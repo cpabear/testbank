@@ -43,16 +43,20 @@ type Part =
   | { kind: "comma" }
   | { kind: "percent" }
   | { kind: "exponent"; plus: boolean }
-  | { kind: "slash" }
+  /** `fixed` is a denominator the code spells out, as "# ?/8" does. */
+  | { kind: "slash"; fixed?: number }
   | { kind: "fill" }
   | { kind: "text" }
   | { kind: "general" }
-  | { kind: "date"; unit: string }
+  /** `elapsed` counts on past a day's worth, as "[h]" does. */
+  | { kind: "date"; unit: string; elapsed?: boolean }
   | { kind: "ampm"; short: boolean };
 
 interface Section {
   parts: Part[];
   color?: string;
+  /** A test, such as "[<=9999999]", that picks the section. */
+  when?: { op: string; value: number };
   isDate: boolean;
   hasDigits: boolean;
 }
@@ -71,6 +75,7 @@ const COLORS: Record<string, string> = {
 function readSection(code: string): Section {
   const parts: Part[] = [];
   let color: string | undefined;
+  let when: Section["when"];
   let index = 0;
   const literal = (text: string) => {
     const last = parts[parts.length - 1];
@@ -97,7 +102,10 @@ function readSection(code: string): Section {
     } else if (char === "[") {
       const end = code.indexOf("]", index);
       const name = code.slice(index + 1, end < 0 ? code.length : end).toLowerCase();
+      const test = /^(<=|>=|<>|<|>|=)\s*(-?\d+(?:\.\d+)?)$/.exec(name);
       if (COLORS[name]) color = COLORS[name];
+      else if (/^(h+|m+|s+)$/.test(name)) parts.push({ kind: "date", unit: name, elapsed: true });
+      else if (test) when = { op: test[1], value: Number(test[2]) };
       index = end < 0 ? code.length : end + 1;
     } else if ((match = /^General/i.exec(rest))) {
       parts.push({ kind: "general" });
@@ -124,8 +132,9 @@ function readSection(code: string): Section {
       parts.push({ kind: "percent" });
       index += 1;
     } else if (char === "/") {
-      parts.push({ kind: "slash" });
-      index += 1;
+      const fixed = /^\/([1-9]\d*)/.exec(rest);
+      parts.push(fixed ? { kind: "slash", fixed: Number(fixed[1]) } : { kind: "slash" });
+      index += fixed ? fixed[0].length : 1;
     } else if (char === "@") {
       parts.push({ kind: "text" });
       index += 1;
@@ -136,7 +145,7 @@ function readSection(code: string): Section {
   }
   const isDate = parts.some((part) => part.kind === "date" || part.kind === "ampm");
   const hasDigits = parts.some((part) => part.kind === "digit");
-  return { parts, color, isDate, hasDigits };
+  return { parts, color, when, isDate, hasDigits };
 }
 
 function splitSections(code: string): string[] {
@@ -336,7 +345,10 @@ function formatFraction(parts: Part[], size: number): string {
   const mixed = head.some(isDigit);
 
   const whole = mixed ? Math.floor(size) : 0;
-  let [top, bottom] = bestFraction(size - whole, 10 ** Math.max(1, bottomMarks) - 1);
+  const fixed = (parts[slash] as { fixed?: number }).fixed;
+  let [top, bottom] = fixed
+    ? [Math.round((size - whole) * fixed), fixed]
+    : bestFraction(size - whole, 10 ** Math.max(1, bottomMarks) - 1);
   let carried = whole;
   if (mixed && top === bottom) {
     carried += 1;
@@ -441,6 +453,10 @@ function formatDateSection(section: Section, serial: number): string | null {
       else if (unit[0] === "d") {
         if (unit.length <= 2) out += pad(date.day);
         else out += unit.length === 3 ? DAY_NAMES[date.weekday].slice(0, 3) : DAY_NAMES[date.weekday];
+      } else if (part.elapsed) {
+        // The whole of the serial, counted in this unit.
+        const per = unit[0] === "h" ? 24 : unit[0] === "m" ? 1440 : 86400;
+        out += pad(Math.floor(serial * per + 1e-7));
       } else if (unit[0] === "h") out += pad(twelveHour ? date.hour % 12 || 12 : date.hour);
       else if (unit[0] === "s") out += pad(date.second);
       else {
@@ -478,7 +494,12 @@ function formatNumber(value: number, code: string): Formatted | null {
   const sections = sectionsOf(code);
   let section = sections[0];
   let signed = true;
-  if (sections.length >= 2 && value < 0) {
+  if (sections.some((each) => each.when)) {
+    // Sections with tests are tried in turn; the first without one catches the rest.
+    const passes = ({ op, value: limit }: { op: string; value: number }) =>
+      op === "<=" ? value <= limit : op === ">=" ? value >= limit : op === "<" ? value < limit : op === ">" ? value > limit : op === "=" ? value === limit : value !== limit;
+    section = sections.find((each) => (each.when ? passes(each.when) : true)) ?? sections[0];
+  } else if (sections.length >= 2 && value < 0) {
     section = sections[1];
     signed = false;
   } else if (sections.length >= 3 && value === 0) section = sections[2];

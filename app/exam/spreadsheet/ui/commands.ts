@@ -5,6 +5,7 @@
 import { cellName, isSingleCell, rangeCols, rangeName, rangeRows } from "../engine/address";
 import type { CellRef, Range } from "../engine/address";
 import type { Calc } from "../engine/evaluate";
+import { tableAt, tableBody } from "../engine/filters";
 import { FORMATS, changeDecimals, isGeneral } from "../engine/format";
 import {
   activeCell,
@@ -77,6 +78,17 @@ export const stepFontSize =
         ? FONT_SIZES.find((each) => each > size) ?? size
         : [...FONT_SIZES].reverse().find((each) => each < size) ?? size;
     return next === size ? session : patchStyle({ size: next })(session);
+  };
+
+/** The Orientation menu's ways of turning text. */
+export const orient =
+  (how: "counter" | "clockwise" | "vertical" | "up" | "down"): Command =>
+  (session) => {
+    const now = activeStyle(session);
+    const turns = { counter: 45, clockwise: -45, up: 90, down: -90, vertical: 0 };
+    // Choosing the way the text is already turned puts it back straight.
+    if (how === "vertical") return patchStyle({ stacked: !now.stacked, rotation: undefined })(session);
+    return patchStyle({ rotation: now.rotation === turns[how] ? undefined : turns[how], stacked: undefined })(session);
   };
 
 export const setAlign =
@@ -290,12 +302,13 @@ export function dataRange(session: Session): Range {
 export const sort =
   (calc: Calc, keys: SortKey[] | "ascending" | "descending", header?: boolean): Command =>
   (session) => {
-    const range = dataRange(session);
+    const at = activeCell(session);
+    const table = tableAt(activeSheet(session), at.row, at.col);
+    const range = table ? tableBody(table) : dataRange(session);
     const valueAt = (row: number, col: number) => calc.value(session.active, row, col);
-    const skipTop = header ?? hasHeaderRow(range, valueAt);
+    const skipTop = table ? false : (header ?? hasHeaderRow(range, valueAt));
     const body = skipTop ? { ...range, top: range.top + 1 } : range;
     if (body.top > body.bottom) return session;
-    const at = activeCell(session);
     const col = Math.min(Math.max(at.col, range.left), range.right);
     const by = typeof keys === "string" ? [{ col, descending: keys === "descending" }] : keys;
     return change(session, (sheet) => sortRange(sheet, body, by, valueAt));
@@ -314,26 +327,6 @@ export function dropDuplicates(session: Session, calc: Calc): { session: Session
   });
   return { session: next, removed, kept: rangeRows(body) - removed };
 }
-
-/** Dresses the data as a table: a strong header row over banded rows. */
-export const formatAsTable: Command = (session) => {
-  const range = dataRange(session);
-  const rule = { style: "thin" as const, color: "#8ea9db" };
-  return change(session, (sheet) =>
-    updateStyles(sheet, range, (style, row) => {
-      const header = row === range.top;
-      const banded = (row - range.top) % 2 === 1;
-      return {
-        ...style,
-        bold: header ? true : style.bold,
-        color: header ? "#ffffff" : style.color,
-        fill: header ? "#4472c4" : banded ? "#d9e1f2" : undefined,
-        top: rule,
-        bottom: rule,
-      };
-    }),
-  );
-};
 
 export const fill =
   (direction: "down" | "right" | "up" | "left"): Command =>

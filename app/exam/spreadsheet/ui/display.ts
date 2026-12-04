@@ -48,6 +48,8 @@ export function shownAt(
   width: number,
   zoom: number,
   showFormulas: boolean,
+  /** The style the cell ends up with, when something besides itself dresses it. */
+  dressed?: CellStyle,
 ): Shown | null {
   const cell = getCell(sheet, row, col);
   if (!cell || (cell.value === undefined && cell.formula === undefined)) return null;
@@ -57,7 +59,7 @@ export function shownAt(
   const cached = known.get(key);
   if (cached !== undefined) return cached;
 
-  const style = cell.style ?? NO_STYLE;
+  const style = dressed ?? cell.style ?? NO_STYLE;
   let shown: Shown | null;
   if (showFormulas && cell.formula !== undefined) {
     shown = { text: `=${cell.formula}`, align: style.align ?? "left", kind: "text" };
@@ -93,7 +95,7 @@ export function shownAt(
 /** The plain text a cell shows, for copying and for searching by value. */
 export function shownText(sheet: Sheet, sheetIndex: number, calc: Calc, row: number, col: number): string {
   const cell = getCell(sheet, row, col);
-  if (!cell) return "";
+  if (!cell || (cell.value === undefined && cell.formula === undefined)) return "";
   const value = calc.value(sheetIndex, row, col);
   return formatValue(value, cell.style?.format)?.text.trim() ?? "";
 }

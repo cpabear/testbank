@@ -24,8 +24,9 @@ import {
   selectionOf,
 } from "../engine/session";
 import type { Session } from "../engine/session";
+import { filterBlocks, resizeTable } from "../engine/filters";
+import type { FilterBlock, FilterOwner } from "../engine/filters";
 import {
-  borderAt,
   colWidth,
   fillRange,
   getCell,
@@ -34,14 +35,22 @@ import {
   setHidden,
   setLineSizes,
 } from "../engine/workbook";
+import { DEFAULT_FONT_SIZE } from "../engine/workbook";
 import type { Border, Sheet } from "../engine/workbook";
 import { CELL_PADDING, shownAt } from "./display";
-import { fontCss, fontOf, fontPixels, textWidth } from "./measure";
+import { looksOf } from "./looks";
+import { fillCss, hasFill } from "./paint";
+import { fontCss, fontOf, lineOf, textWidth } from "./measure";
 
 export const ROW_HEADER_WIDTH = 40;
 export const COL_HEADER_HEIGHT = 20;
 
 export type Update = (change: (session: Session) => Session) => void;
+
+/** The buttons that sit on cells: a filter's, and a total cell's list of functions. */
+export type SheetButton =
+  | { kind: "filter"; owner: FilterOwner; col: number }
+  | { kind: "total"; table: number; col: number };
 
 export interface GridHandle {
   focus(): void;
@@ -73,6 +82,8 @@ interface GridProps {
   onStartEdit: () => void;
   onMenu: (kind: "cell" | "row" | "col", x: number, y: number) => void;
   onAutofit: (axis: "row" | "col", index: number) => void;
+  /** A drop-down button on the sheet was pressed; the box is the button's, on screen. */
+  onButton: (button: SheetButton, box: DOMRect) => void;
   /** Told when a selection starts and stops being dragged out. */
   onDragging: (dragging: boolean) => void;
   /** Ranges the formula being typed refers to, each in its own color. */
@@ -138,7 +149,7 @@ function geometryOf(sheet: Sheet, zoom: number): Geometry {
   };
 }
 
-const BORDER_WIDTH: Record<Border["style"], number> = { thin: 1, medium: 2, thick: 3, double: 3 };
+const BORDER_WIDTH: Record<Border["style"], number> = { thin: 1, medium: 2, thick: 3, double: 3, dashed: 1, dotted: 1 };
 
 // ---- One pane -----------------------------------------------------------
 
@@ -158,6 +169,25 @@ interface PaneProps {
   fillTo: Range | null;
   editing: CellRef | null;
   renderEditor: GridProps["renderEditor"];
+  filters: FilterBlock[];
+}
+
+/** A filter's drop-down button: an arrow, or a funnel once its column is filtered. */
+function FilterButton({ block, col, style }: { block: FilterBlock; col: number; style: CSSProperties }) {
+  const on = block.criteria[col] !== undefined;
+  return (
+    <span
+      className={`ss-filterbtn${on ? " ss-filterbtn--on" : ""}`}
+      data-role="filter"
+      data-owner={block.owner}
+      data-col={col}
+      style={style}
+    >
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        {on ? <path d="M3 4h10l-4 4.5V13l-2-1.2V8.5z" /> : <path d="M4.5 6.5h7L8 10.5z" />}
+      </svg>
+    </span>
+  );
 }
 
 function Pane(props: PaneProps) {
@@ -174,6 +204,7 @@ function Pane(props: PaneProps) {
     width: xOf(range.right + 1) - xOf(range.left),
     height: yOf(range.bottom + 1) - yOf(range.top),
   });
+  const looks = looksOf(sheet);
   const filled = (row: number, col: number) => {
     const cell = getCell(sheet, row, col);
     return !!cell && (cell.value !== undefined || cell.formula !== undefined);
@@ -205,24 +236,72 @@ function Pane(props: PaneProps) {
   const drawCell = (row: number, col: number, merge: Range | undefined) => {
     const area = merge ?? { top: row, left: col, bottom: row, right: col };
     const box = rect(area);
-    const cell = getCell(sheet, row, col);
-    const style = cell?.style ?? {};
+    const style = looks.style(row, col);
     const key = `${row}:${col}`;
-    if (style.fill || merge) {
+    if (hasFill(style) || merge) {
       fills.push(
-        <i key={key} className="ss-fill" style={{ left: box.left, top: box.top, width: box.width + 1, height: box.height + 1, background: style.fill ?? "#fff" }} />,
+        <i key={key} className="ss-fill" style={{ left: box.left, top: box.top, width: box.width + 1, height: box.height + 1, background: fillCss(style) ?? "#fff" }} />,
+      );
+    }
+    for (const [side, border] of [["up", style.diagonalUp], ["down", style.diagonalDown]] as const) {
+      if (!border) continue;
+      const thick = BORDER_WIDTH[border.style];
+      borders.push(
+        <svg key={`${key}${side}`} className="ss-diagonal" style={{ left: box.left, top: box.top, width: box.width + 1, height: box.height + 1 }}>
+          <line
+            x1={0}
+            y1={side === "up" ? box.height + 1 : 0}
+            x2={box.width + 1}
+            y2={side === "up" ? 0 : box.height + 1}
+            stroke={border.color}
+            strokeWidth={border.style === "double" ? 1 : thick}
+            strokeDasharray={border.style === "dashed" ? "4 2" : border.style === "dotted" ? "1 2" : undefined}
+          />
+        </svg>,
       );
     }
     if (props.editing && props.editing.row === row && props.editing.col === col) return;
-    const shown = shownAt(sheet, sheetIndex, calc, row, col, box.width - 1, zoom, view.showFormulas);
+    const shown = shownAt(sheet, sheetIndex, calc, row, col, box.width - 1, zoom, view.showFormulas, style);
+    // A caption along the top or bottom edge; in an empty cell it can stand as a prompt.
+    if (style.label && style.labelShow !== "hidden" && (shown || style.labelShow !== "visible")) {
+      const place = style.labelAt ?? "tl";
+      texts.push(
+        <div
+          key={`${key}label`}
+          className="ss-text ss-label"
+          style={{
+            left: box.left + 1,
+            top: box.top + 1,
+            width: box.width - 1,
+            height: box.height - 1,
+            fontSize: 9 * zoom,
+            fontWeight: style.labelBold ? 700 : undefined,
+            fontStyle: style.labelItalic ? "italic" : undefined,
+            color: style.labelColor ?? "#7f7f7f",
+            justifyContent: place[1] === "l" ? "flex-start" : place[1] === "r" ? "flex-end" : "center",
+            alignItems: place[0] === "t" ? "flex-start" : "flex-end",
+          }}
+        >
+          {style.label}
+        </div>,
+      );
+    }
     if (!shown) return;
 
     // Text too long for its cell runs on over the empty cells beside it.
     let left = box.left + 1;
     let width = box.width - 1;
-    const font = fontOf(style, zoom);
+    let face = style;
     const indent = (style.indent ?? 0) * 8 * zoom;
-    if (shown.kind === "text" && !style.wrap && !merge) {
+    const [padTop, padRight, padBottom, padLeft] = (style.padding ?? [0, 0, 0, 0]).map((each) => each * zoom);
+    const turned = !!style.rotation || !!style.stacked;
+    if (style.shrink && !style.wrap && !turned) {
+      // Shrink to fit: the type gets smaller until the text is no wider than the cell.
+      const needed = textWidth(shown.text, fontOf(style, zoom)) + 2 * CELL_PADDING * zoom + indent + padLeft + padRight;
+      if (needed > width) face = { ...style, size: Math.max(1, ((style.size ?? DEFAULT_FONT_SIZE) * width) / needed) };
+    }
+    const font = fontOf(face, zoom);
+    if (shown.kind === "text" && !style.wrap && !merge && !turned && !style.shrink && !style.ellipsis) {
       const needed = textWidth(shown.text, font) + 2 * CELL_PADDING * zoom + indent;
       let spare = needed - width;
       const grow = (step: 1 | -1) => {
@@ -230,7 +309,7 @@ function Pane(props: PaneProps) {
           if (filled(row, at) || mergeAt(sheet, row, at)) break;
           const gained = xOf(at + 1) - xOf(at);
           if (gained === 0) continue;
-          if (!getCell(sheet, row, at)?.style?.fill && view.verticalLines) {
+          if (!looks.style(row, at).fill && view.verticalLines) {
             const lineX = step > 0 ? xOf(at) : xOf(at + 1);
             erasers.push(<i key={`${key}:${at}`} className="ss-eraser" style={{ left: lineX, top: box.top + 1, height: box.height - 1 }} />);
           }
@@ -248,20 +327,40 @@ function Pane(props: PaneProps) {
       top: box.top + 1,
       width,
       height: box.height - 1,
-      font: fontCss(style, zoom),
+      font: fontCss(face, zoom),
       color: style.color ?? shown.color,
       justifyContent: shown.spread ? "space-between" : shown.align === "left" ? "flex-start" : shown.align === "right" ? "flex-end" : "center",
       alignItems: style.valign === "bottom" ? "flex-end" : style.valign === "middle" ? "center" : "flex-start",
-      textDecoration: style.underline ? "underline" : undefined,
+      textDecorationLine: [style.underline && "underline", style.strike && "line-through"].filter(Boolean).join(" ") || undefined,
       textDecorationStyle: style.underline === "double" ? "double" : undefined,
       // Text at the top of a cell sits a pixel clear of the gridline above.
-      paddingTop: style.valign === "bottom" || style.valign === "middle" ? 0 : zoom,
-      paddingLeft: CELL_PADDING * zoom + (shown.align === "left" ? indent : 0),
-      paddingRight: CELL_PADDING * zoom + (shown.align === "right" ? indent : 0),
+      paddingTop: padTop + (style.valign === "bottom" || style.valign === "middle" ? 0 : zoom),
+      paddingBottom: padBottom,
+      paddingLeft: padLeft + CELL_PADDING * zoom + (shown.align === "left" ? indent : 0),
+      paddingRight: padRight + CELL_PADDING * zoom + (shown.align === "right" ? indent : 0),
     };
+    // Turned text is laid out in the box its turned shape needs.
+    let turnedText: ReactNode = null;
+    if (style.stacked) turnedText = <span className="ss-text__stack">{shown.text}</span>;
+    else if (style.rotation) {
+      const angle = (style.rotation * Math.PI) / 180;
+      const wide = textWidth(shown.text, font);
+      const tall = lineOf(face, zoom);
+      const boxWide = Math.abs(wide * Math.cos(angle)) + Math.abs(tall * Math.sin(angle));
+      const boxTall = Math.abs(wide * Math.sin(angle)) + Math.abs(tall * Math.cos(angle));
+      turnedText = (
+        <span className="ss-text__turn" style={{ width: boxWide, height: boxTall }}>
+          <span style={{ transform: `translate(-50%, -50%) rotate(${-style.rotation}deg)` }}>{shown.text}</span>
+        </span>
+      );
+    }
     texts.push(
-      <div key={key} className={`ss-text${style.wrap ? " ss-text--wrap" : ""}`} style={css}>
-        {shown.spread ? (
+      <div key={key} className={`ss-text${style.wrap ? " ss-text--wrap" : ""}${style.ellipsis && !style.wrap ? " ss-text--dots" : ""}`} style={css}>
+        {turnedText ? (
+          turnedText
+        ) : style.ellipsis && !style.wrap ? (
+          <span>{shown.text}</span>
+        ) : shown.spread ? (
           <>
             <span>{shown.spread[0]}</span>
             <span>{shown.spread[1]}</span>
@@ -288,6 +387,8 @@ function Pane(props: PaneProps) {
         [upright ? "borderLeft" : "borderTop"]: `1px solid ${border.color}`,
         [upright ? "borderRight" : "borderBottom"]: `1px solid ${border.color}`,
       });
+    } else if (border.style === "dashed" || border.style === "dotted") {
+      Object.assign(style, { background: "none", [upright ? "borderLeft" : "borderTop"]: `1px ${border.style} ${border.color}` });
     } else style.background = border.color;
     borders.push(<i key={key} className="ss-border" style={style} />);
   };
@@ -303,20 +404,56 @@ function Pane(props: PaneProps) {
           drawnMerges.add(merge);
           drawCell(merge.top, merge.left, merge);
         }
-      } else if (getCell(sheet, row, col)) drawCell(row, col, undefined);
+      } else if (getCell(sheet, row, col) || looks.dressed(row, col)) drawCell(row, col, undefined);
       if (col < cols[0] || col > cols[1] || xOf(col + 1) === xOf(col)) continue;
       const wide = xOf(col + 1) - xOf(col);
       const tall = yOf(row + 1) - yOf(row);
-      if (!merge || merge.top === row) edge(`t${row}:${col}`, borderAt(sheet, row, col, "top"), xOf(col), yOf(row), wide, false);
-      if (!merge || merge.left === col) edge(`l${row}:${col}`, borderAt(sheet, row, col, "left"), xOf(col), yOf(row), tall, true);
-      if (row === rows[1] || row === sheet.rows - 1) edge(`b${row}:${col}`, borderAt(sheet, row, col, "bottom"), xOf(col), yOf(row + 1), wide, false);
-      if (col === cols[1] || col === sheet.cols - 1) edge(`r${row}:${col}`, borderAt(sheet, row, col, "right"), xOf(col + 1), yOf(row), tall, true);
+      if (!merge || merge.top === row) edge(`t${row}:${col}`, looks.border(row, col, "top"), xOf(col), yOf(row), wide, false);
+      if (!merge || merge.left === col) edge(`l${row}:${col}`, looks.border(row, col, "left"), xOf(col), yOf(row), tall, true);
+      if (row === rows[1] || row === sheet.rows - 1) edge(`b${row}:${col}`, looks.border(row, col, "bottom"), xOf(col), yOf(row + 1), wide, false);
+      if (col === cols[1] || col === sheet.cols - 1) edge(`r${row}:${col}`, looks.border(row, col, "right"), xOf(col + 1), yOf(row), tall, true);
+    }
+  }
+
+  // The drop-down buttons of the filters whose button row is a row of cells.
+  const buttons: ReactNode[] = [];
+  for (const block of props.filters) {
+    if (block.buttons < rows[0] || block.buttons > rows[1] || yOf(block.buttons + 1) === yOf(block.buttons)) continue;
+    for (let col = Math.max(block.rows.left, cols[0]); col <= Math.min(block.rows.right, cols[1]); col += 1) {
+      const wide = xOf(col + 1) - xOf(col);
+      if (wide < 6) continue;
+      const size = Math.min(Math.round(17 * zoom), yOf(block.buttons + 1) - yOf(block.buttons) - 2, wide - 2);
+      buttons.push(
+        <FilterButton
+          key={`${block.owner}:${col}`}
+          block={block}
+          col={col}
+          style={{ left: xOf(col + 1) - size - 1, top: yOf(block.buttons + 1) - size - 1, width: size, height: size }}
+        />,
+      );
     }
   }
 
   // The selection: a tint over all of it but the active cell, and a frame.
   const selected = selectedRange(session);
   const active = activeCell(session);
+  for (const table of sheet.tables) {
+    const { bottom: last, right: end } = table.range;
+    if (table.resizeHandle && last >= rows[0] && last <= rows[1] && end >= cols[0] && end <= cols[1] && yOf(last + 1) > yOf(last)) {
+      buttons.push(<i key={`grip${table.id}`} className="ss-tablegrip" data-role="tablegrip" data-owner={table.id} style={{ left: xOf(end + 1) - 6, top: yOf(last + 1) - 6 }} />);
+    }
+    const onTotal = table.total && table.totalList && active.row === last && active.col >= table.range.left && active.col <= end;
+    if (onTotal && !props.editing && last >= rows[0] && last <= rows[1] && active.col >= cols[0] && active.col <= cols[1]) {
+      const size = Math.min(Math.round(17 * zoom), yOf(last + 1) - yOf(last) - 2);
+      buttons.push(
+        <span key={`total${table.id}`} className="ss-filterbtn" data-role="total" data-owner={table.id} data-col={active.col} style={{ left: xOf(active.col + 1) + 1, top: yOf(last + 1) - size - 1, width: size, height: size }}>
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4.5 6.5h7L8 10.5z" />
+          </svg>
+        </span>,
+      );
+    }
+  }
   const activeArea = mergeAt(sheet, active.row, active.col) ?? { top: active.row, left: active.col, bottom: active.row, right: active.col };
   const tints: Range[] = [
     { ...selected, bottom: activeArea.top - 1 },
@@ -343,6 +480,7 @@ function Pane(props: PaneProps) {
         {erasers}
         {texts}
         {borders}
+        {buttons}
         {tints.map((range, index) => {
           const box = rect(range);
           return <i key={index} className="ss-tint" style={{ left: box.left, top: box.top, width: box.width + 1, height: box.height + 1 }} />;
@@ -385,6 +523,7 @@ type Drag =
   | { kind: "select"; anchor: CellRef }
   | { kind: "point"; anchor: CellRef }
   | { kind: "fill"; source: Range }
+  | { kind: "table"; id: number; from: Range }
   | { kind: "lines"; axis: "row" | "col"; anchor: number }
   | { kind: "resize"; axis: "row" | "col"; index: number; start: number; size: number };
 
@@ -394,6 +533,7 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
   const zoom = session.view.zoom;
   const scroll = scrollOf(session);
   const geometry = useMemo(() => geometryOf(sheet, zoom), [sheet, zoom]);
+  const filters = useMemo(() => filterBlocks(sheet), [sheet]);
   const { rowOff, colOff, frozenWidth, frozenHeight } = geometry;
 
   const viewport = useRef<HTMLDivElement>(null);
@@ -537,12 +677,29 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     return across > 0 ? { ...source, right: to.col } : { ...source, left: to.col };
   };
 
+  /** Opens a filter's panel when what was pressed is one of its buttons. */
+  const pressFilter = (target: HTMLElement): boolean => {
+    const button = target.closest<HTMLElement>('[data-role="filter"], [data-role="total"]');
+    if (!button) return false;
+    if (!props.onLeaveEdit()) return true;
+    const col = Number(button.dataset.col);
+    const owner = button.dataset.owner === "sheet" ? "sheet" : Number(button.dataset.owner);
+    if (button.dataset.role === "total") props.onButton({ kind: "total", table: Number(button.dataset.owner), col }, button.getBoundingClientRect());
+    else props.onButton({ kind: "filter", owner, col }, button.getBoundingClientRect());
+    return true;
+  };
+
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.button !== 0) return;
     const target = event.target as HTMLElement;
     if (target.closest(".ss-editor")) return;
+    if (pressFilter(target)) return;
     const cell = cellAt(event.clientX, event.clientY);
-    if (target.dataset.role === "fill" && !props.pointing) {
+    const gripped = target.dataset.role === "tablegrip" ? sheet.tables.find((each) => each.id === Number(target.dataset.owner)) : undefined;
+    if (gripped && !props.pointing) {
+      if (!props.onLeaveEdit()) return;
+      drag.current = { kind: "table", id: gripped.id, from: gripped.range };
+    } else if (target.dataset.role === "fill" && !props.pointing) {
       if (!props.onLeaveEdit()) return;
       drag.current = { kind: "fill", source: selectedRange(session) };
     } else if (props.pointing) {
@@ -570,13 +727,22 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
         return focus.row === cell.row && focus.col === cell.col ? s : select(s, held.anchor, cell);
       });
     } else if (held.kind === "point") props.onPoint(rangeOf(held.anchor, cell));
-    else setFillTo(fillTarget(held.source, cell));
+    else if (held.kind === "table") {
+      const least = held.from.top + (sheet.tables.find((each) => each.id === held.id)?.header ? 1 : 0);
+      setFillTo({ ...held.from, bottom: Math.max(cell.row, least), right: Math.max(cell.col, held.from.left) });
+    } else setFillTo(fillTarget(held.source, cell));
   };
 
   const onPointerUp = () => {
     const held = drag.current;
     drag.current = null;
     if (held?.kind === "select") props.onDragging(false);
+    if (held?.kind === "table") {
+      const wanted = fillTo;
+      setFillTo(null);
+      if (wanted) update((s) => change(s, (current) => resizeTable(current, held.id, wanted) ?? current));
+      return;
+    }
     if (held?.kind !== "fill") return;
     const target = fillTo;
     setFillTo(null);
@@ -600,6 +766,7 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
 
   const onHeaderDown = (axis: "row" | "col") => (event: PointerEvent<HTMLDivElement>) => {
     if (event.button !== 0) return;
+    if (pressFilter(event.target as HTMLElement)) return;
     const grip = (event.target as HTMLElement).dataset.resize;
     if (!props.onLeaveEdit()) return;
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -674,6 +841,7 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     const shift = axis === "col" ? frozenWidth - colOff[scroll.col] : frozenHeight - rowOff[scroll.row];
     const [low, high] = axis === "col" ? [selected.left, selected.right] : [selected.top, selected.bottom];
     const cells: ReactNode[] = [];
+    const inHeadings = axis === "col" ? filters.filter((block) => block.buttons === -1) : [];
     const add = (index: number, start: number, pinned: boolean) => {
       const length = offsets[index + 1] - offsets[index];
       const hiddenNext = index + 1 < offsets.length - 1 && offsets[index + 2] === offsets[index + 1];
@@ -686,6 +854,12 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
           style={axis === "col" ? { left: start, width: length } : { top: start, height: length }}
         >
           {axis === "col" ? columnName(index) : index + 1}
+          {inHeadings.map(
+            (block) =>
+              index >= block.rows.left &&
+              index <= block.rows.right &&
+              length >= 20 && <FilterButton key={block.owner} block={block} col={index} style={{ right: 1, bottom: 1 }} />,
+          )}
           <span className="ss-head__grip" data-resize={index} onDoubleClick={() => props.onAutofit(axis, index)} />
         </div>,
       );
@@ -708,6 +882,7 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     fillTo,
     editing: props.editing,
     renderEditor: props.renderEditor,
+    filters,
   };
   const scrollRows: [number, number] = [scroll.row, lastRow];
   const scrollCols: [number, number] = [scroll.col, lastCol];
@@ -760,7 +935,7 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
           if (props.pointing) event.preventDefault();
         }}
         onDoubleClick={(event) => {
-          if (!(event.target as HTMLElement).closest(".ss-editor, .ss-handle")) props.onStartEdit();
+          if (!(event.target as HTMLElement).closest(".ss-editor, .ss-handle, .ss-filterbtn, .ss-tablegrip")) props.onStartEdit();
         }}
         onContextMenu={(event) => {
           event.preventDefault();

@@ -13,6 +13,8 @@ import {
   moveSheet,
   newWorkbook,
   removeSheet,
+  rowHidden,
+  colHidden,
 } from "./workbook";
 import type { Clip, Sheet, Workbook } from "./workbook";
 
@@ -243,7 +245,7 @@ function isFilled(sheet: Sheet, row: number, col: number): boolean {
 }
 
 function visible(sheet: Sheet, cell: CellRef): boolean {
-  return !sheet.hiddenRows[cell.row] && !sheet.hiddenCols[cell.col];
+  return !rowHidden(sheet, cell.row) && !colHidden(sheet, cell.col);
 }
 
 /** One step from a cell, skipping hidden rows and columns and merged-over cells. */

@@ -28,12 +28,12 @@ import {
   deleteLines,
   dropDuplicates,
   fill,
-  formatAsTable,
   formatLabel,
   hide,
   insertLines,
   isMerged,
   merge,
+  orient,
   patchStyle,
   setAlign,
   setFormat,
@@ -48,226 +48,27 @@ import {
 import type { Command } from "./commands";
 import { zoomToSelection } from "./dialogs";
 import { borderIcon, icon, libraryIcon } from "./icons";
+import { TableDesign } from "./TableDesign";
+import { TableGallery } from "./TableGallery";
+import {
+  activeTable,
+  attempt,
+  clearFilterCommand,
+  filterCommand,
+  filterIsOn,
+  filterIsSet,
+  reapplyCommand,
+  styleTable,
+} from "./tables";
 import { FONT_NAMES, FONT_SIZES, fontStack } from "./measure";
-import { Menu } from "./Menu";
-import type { MenuItem, MenuPlace } from "./Menu";
+import type { MenuItem } from "./Menu";
+import { Palette } from "./Palette";
+import { BigButton, BigDrop, Drop, Group, IconButton, caret } from "./ribbonparts";
 
 const TABS = ["HOME", "INSERT", "FORMULAS", "DATA", "VIEW"] as const;
-type Tab = (typeof TABS)[number];
-
-// ---- Building blocks ----------------------------------------------------
-
-interface DropProps {
-  title: string;
-  className: string;
-  items: () => MenuItem[];
-  children: ReactNode;
-  menuClass?: string;
-  maxHeight?: number;
-}
-
-/** A button that opens a menu under itself. */
-function Drop(props: DropProps) {
-  const [place, setPlace] = useState<MenuPlace | null>(null);
-  const button = useRef<HTMLButtonElement>(null);
-  // A press on the button while its menu is open closes the menu first; that
-  // same press must not then open it again.
-  const pressedAt = useRef(-1);
-  const closedAt = useRef(-1000);
-  return (
-    <>
-      <button
-        ref={button}
-        type="button"
-        title={props.title}
-        aria-label={props.title}
-        aria-haspopup="menu"
-        aria-expanded={place !== null}
-        className={`${props.className}${place ? " ss-rb--open" : ""}`}
-        onPointerDown={() => {
-          pressedAt.current = performance.now();
-        }}
-        onClick={() => {
-          if (Math.abs(pressedAt.current - closedAt.current) < 30) return;
-          const box = button.current!.getBoundingClientRect();
-          setPlace({ x: box.left, y: box.bottom, flipY: box.top });
-        }}
-      >
-        {props.children}
-      </button>
-      {place && (
-        <Menu
-          items={props.items()}
-          place={place}
-          label={props.title}
-          className={props.menuClass}
-          maxHeight={props.maxHeight}
-          onClose={() => {
-            closedAt.current = performance.now();
-            setPlace(null);
-          }}
-        />
-      )}
-    </>
-  );
-}
-
-const caret = <span className="ss-rb__caret" aria-hidden="true" />;
-
-interface IconButtonProps {
-  title: string;
-  pressed?: boolean;
-  onClick: () => void;
-  children: ReactNode;
-}
-
-function IconButton(props: IconButtonProps) {
-  return (
-    <button
-      type="button"
-      title={props.title}
-      aria-label={props.title}
-      aria-pressed={props.pressed}
-      className={`ss-rb ss-rb--icon${props.pressed ? " ss-rb--on" : ""}`}
-      onClick={props.onClick}
-    >
-      {props.children}
-    </button>
-  );
-}
-
-interface BigProps {
-  title: string;
-  label: string;
-  icon: ReactNode;
-}
-
-function BigButton(props: BigProps & { pressed?: boolean; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      title={props.title}
-      aria-pressed={props.pressed}
-      className={`ss-rb ss-rb--big${props.pressed ? " ss-rb--on" : ""}`}
-      onClick={props.onClick}
-    >
-      {props.icon}
-      <span>{props.label}</span>
-    </button>
-  );
-}
-
-function BigDrop(props: BigProps & { items: () => MenuItem[]; menuClass?: string; maxHeight?: number }) {
-  return (
-    <Drop
-      title={props.title}
-      className="ss-rb ss-rb--big"
-      items={props.items}
-      menuClass={props.menuClass}
-      maxHeight={props.maxHeight}
-    >
-      {props.icon}
-      <span>{props.label}</span>
-      {caret}
-    </Drop>
-  );
-}
-
-function Group({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="ss-group" role="group" aria-label={label}>
-      <div className="ss-group__body">{children}</div>
-      <div className="ss-group__label">{label}</div>
-    </div>
-  );
-}
-
-// ---- Colors -------------------------------------------------------------
-
-const THEME = [
-  "#ffffff",
-  "#000000",
-  "#e7e6e6",
-  "#44546a",
-  "#5b9bd5",
-  "#ed7d31",
-  "#a5a5a5",
-  "#ffc000",
-  "#4472c4",
-  "#70ad47",
-];
-const STANDARD = [
-  "#c00000",
-  "#ff0000",
-  "#ffc000",
-  "#ffff00",
-  "#92d050",
-  "#00b050",
-  "#00b0f0",
-  "#0070c0",
-  "#002060",
-  "#7030a0",
-];
-
-function mix(color: string, toward: number, amount: number): string {
-  const channel = (at: number) => {
-    const value = parseInt(color.slice(at, at + 2), 16);
-    return Math.round(value + (toward - value) * amount)
-      .toString(16)
-      .padStart(2, "0");
-  };
-  return `#${channel(1)}${channel(3)}${channel(5)}`;
-}
-
-/** Five tints and shades of a theme color, lightest first. */
-function shades(color: string): string[] {
-  if (color === "#ffffff") return [0.05, 0.15, 0.25, 0.35, 0.5].map((by) => mix(color, 0, by));
-  if (color === "#000000") return [0.5, 0.35, 0.25, 0.15, 0.05].map((by) => mix(color, 255, by));
-  return [
-    mix(color, 255, 0.8),
-    mix(color, 255, 0.6),
-    mix(color, 255, 0.4),
-    mix(color, 0, 0.25),
-    mix(color, 0, 0.5),
-  ];
-}
-
-function Palette(props: { none: string; onPick: (color: string | undefined) => void }) {
-  const swatch = (color: string, key: string) => (
-    <button
-      key={key}
-      type="button"
-      className="ss-swatch"
-      title={color}
-      aria-label={color}
-      style={{ background: color }}
-      onClick={() => props.onPick(color)}
-    />
-  );
-  return (
-    <div className="ss-palette">
-      <div className="ss-menu__heading">Theme Colors</div>
-      <div className="ss-palette__row ss-palette__row--apart">
-        {THEME.map((color) => swatch(color, color))}
-      </div>
-      {[0, 1, 2, 3, 4].map((row) => (
-        <div key={row} className="ss-palette__row">
-          {THEME.map((color) => swatch(shades(color)[row], color))}
-        </div>
-      ))}
-      <div className="ss-menu__heading">Standard Colors</div>
-      <div className="ss-palette__row ss-palette__row--apart">
-        {STANDARD.map((color) => swatch(color, color))}
-      </div>
-      <button type="button" className="ss-menu__item ss-palette__none" onClick={() => props.onPick(undefined)}>
-        <span className="ss-menu__icon">
-          <i className="ss-swatch ss-swatch--none" />
-        </span>
-        {props.none}
-      </button>
-    </div>
-  );
-}
+/** A tab that shows only while the selection is inside a table. */
+const TABLE_TAB = "TABLE DESIGN";
+type Tab = (typeof TABS)[number] | typeof TABLE_TAB;
 
 // ---- Named cell styles --------------------------------------------------
 
@@ -458,7 +259,22 @@ type Toggle = Exclude<keyof ViewOptions, "zoom">;
 
 export function Ribbon({ api }: { api: SheetApi }) {
   const { session, calc, run } = api;
-  const [tab, setTab] = useState<Tab>("HOME");
+  const [picked, setTab] = useState<Tab>("HOME");
+  const table = activeTable(session);
+  const tab: Tab = picked === TABLE_TAB && !table ? "HOME" : picked;
+  // A table that has just been made brings its own tab forward.
+  const knownTables = useRef(new Set<number>());
+  useEffect(() => {
+    if (table && !knownTables.current.has(table.id)) setTab(TABLE_TAB);
+    knownTables.current = new Set(session.workbook.sheets.flatMap((each) => each.tables.map((made) => made.id)));
+  }, [table, session.workbook]);
+  const filterOn = filterIsOn(session);
+  const filterSet = filterIsSet(session);
+  const filterItems: MenuItem[] = [
+    { label: "Filter", icon: icon.filter, checked: filterOn || undefined, onPick: () => run(filterCommand) },
+    { label: "Clear Filter", icon: icon.filterClear, disabled: !filterSet, onPick: () => run(clearFilterCommand) },
+    { label: "Reapply", icon: icon.filterAgain, disabled: !filterOn, onPick: () => run(reapplyCommand) },
+  ];
   const [collapsed, setCollapsed] = useState(false);
   const strip = useRef<HTMLDivElement>(null);
   // Which ends of the strip have commands scrolled out of sight.
@@ -509,7 +325,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
       const frozen = change(s, (current) => ({ ...current, frozenRows: rows, frozenCols: cols }));
       return scrollTo(frozen, rows, cols);
     });
-  const palette = (none: string, pick: (color: string | undefined) => CellStyle) => (): MenuItem[] => [
+  const palette = (none: string, now: string | undefined, pick: (color: string | undefined) => CellStyle) => (): MenuItem[] => [
     {
       kind: "custom",
       render: (close) => (
@@ -519,6 +335,10 @@ export function Ribbon({ api }: { api: SheetApi }) {
             close();
             run(patchStyle(pick(color)));
           }}
+          onMore={() => {
+            close();
+            api.open("moreColors", { color: now, onPick: (color: string) => run(patchStyle(pick(color))) });
+          }}
         />
       ),
     },
@@ -526,7 +346,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
 
   const home = (
     <>
-      <Group label="Fonts">
+      <Group label="Fonts" onLaunch={() => api.open("formatCells", "Font")}>
         <div className="ss-rows">
           <div className="ss-row">
             <Drop
@@ -596,13 +416,16 @@ export function Ribbon({ api }: { api: SheetApi }) {
             <Drop
               title="Border"
               className="ss-rb ss-rb--split"
-              items={() =>
-                BORDER_MENU.map((entry) =>
-                  entry === null
-                    ? { kind: "separator" }
-                    : { label: entry.label, icon: entry.icon, onPick: () => run(borders(entry.kind)) },
-                )
-              }
+              items={() => [
+                ...BORDER_MENU.map(
+                  (entry): MenuItem =>
+                    entry === null
+                      ? { kind: "separator" }
+                      : { label: entry.label, icon: entry.icon, onPick: () => run(borders(entry.kind)) },
+                ),
+                { kind: "separator" },
+                { label: "More Borders...", onPick: () => api.open("formatCells", "Border") },
+              ]}
             >
               {icon.borders}
               {caret}
@@ -612,7 +435,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
               title="Background Color"
               className="ss-rb ss-rb--icon"
               menuClass="ss-menu--plain"
-              items={palette("No Color", (color) => ({ fill: color }))}
+              items={palette("No Color", style.fill, (color) => ({ fill: color, pattern: undefined, gradient: undefined }))}
             >
               <span className="ss-inked" style={{ borderColor: style.fill ?? "#ffffff" }}>
                 {icon.bucket}
@@ -622,7 +445,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
               title="Font Color"
               className="ss-rb ss-rb--icon"
               menuClass="ss-menu--plain"
-              items={palette("Automatic", (color) => ({ color }))}
+              items={palette("Automatic", style.color, (color) => ({ color }))}
             >
               <span className="ss-inked ss-glyph ss-glyph--color" style={{ borderColor: style.color ?? "#000000" }}>
                 A
@@ -632,7 +455,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
         </div>
       </Group>
 
-      <Group label="Alignment">
+      <Group label="Alignment" onLaunch={() => api.open("formatCells", "Alignment")}>
         <div className="ss-rows">
           <div className="ss-row ss-row--apart">
             <IconButton
@@ -656,6 +479,23 @@ export function Ribbon({ api }: { api: SheetApi }) {
             >
               {icon.alignBottom}
             </IconButton>
+            <i className="ss-rule" />
+            <Drop
+              title="Orientation"
+              className="ss-rb ss-rb--split"
+              items={() => [
+                { label: "Angle Counterclockwise", checked: style.rotation === 45 || undefined, onPick: () => run(orient("counter")) },
+                { label: "Angle Clockwise", checked: style.rotation === -45 || undefined, onPick: () => run(orient("clockwise")) },
+                { label: "Vertical Text", checked: style.stacked || undefined, onPick: () => run(orient("vertical")) },
+                { label: "Rotate Text Up", checked: style.rotation === 90 || undefined, onPick: () => run(orient("up")) },
+                { label: "Rotate Text Down", checked: style.rotation === -90 || undefined, onPick: () => run(orient("down")) },
+                { kind: "separator" },
+                { label: "Format Cell Alignment", onPick: () => api.open("formatCells", "Alignment") },
+              ]}
+            >
+              {icon.orientation}
+              {caret}
+            </Drop>
           </div>
           <div className="ss-row ss-row--apart">
             <IconButton title="Left Align" pressed={style.align === "left"} onClick={() => run(setAlign("left"))}>
@@ -724,19 +564,23 @@ export function Ribbon({ api }: { api: SheetApi }) {
         </div>
       </Group>
 
-      <Group label="Numbers">
+      <Group label="Numbers" onLaunch={() => api.open("formatCells", "Number")}>
         <div className="ss-rows">
           <div className="ss-row">
             <Drop
               title="Number Format"
               className="ss-rb ss-combo ss-combo--format"
-              items={() =>
-                NUMBER_FORMATS.map((each) => ({
-                  label: each.label,
-                  checked: formatLabel(style.format) === each.label,
-                  onPick: () => run(setFormat(each.code)),
-                }))
-              }
+              items={() => [
+                ...NUMBER_FORMATS.map(
+                  (each): MenuItem => ({
+                    label: each.label,
+                    checked: formatLabel(style.format) === each.label,
+                    onPick: () => run(setFormat(each.code)),
+                  }),
+                ),
+                { kind: "separator" },
+                { label: "More Number Formats...", onPick: () => api.open("formatCells", "Number") },
+              ]}
             >
               <span>{formatLabel(style.format)}</span>
               {caret}
@@ -761,6 +605,27 @@ export function Ribbon({ api }: { api: SheetApi }) {
       </Group>
 
       <Group label="Styles">
+        <BigDrop
+          title="Format Table"
+          label="Format Table"
+          icon={icon.table}
+          menuClass="ss-menu--plain"
+          maxHeight={420}
+          items={() => [
+            {
+              kind: "custom",
+              render: (close) => (
+                <TableGallery
+                  current={table?.style}
+                  onPick={(look) => {
+                    close();
+                    attempt(api, styleTable(look));
+                  }}
+                />
+              ),
+            },
+          ]}
+        />
         <BigDrop
           title="Cell Styles"
           label="Cell Styles"
@@ -892,6 +757,8 @@ export function Ribbon({ api }: { api: SheetApi }) {
             { label: "Sort A to Z", icon: icon.sortUp, onPick: () => run(sort(calc, "ascending")) },
             { label: "Sort Z to A", icon: icon.sortDown, onPick: () => run(sort(calc, "descending")) },
             { label: "Custom Sort...", onPick: () => api.open("sort") },
+            { kind: "separator" },
+            ...filterItems,
           ]}
         />
         <BigDrop
@@ -910,7 +777,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
 
   const insert = (
     <Group label="Tables">
-      <BigButton title="Format as Table" label="Table" icon={icon.table} onClick={() => run(formatAsTable)} />
+      <BigButton title="Table" label="Table" icon={icon.table} onClick={() => api.open("createTable")} />
     </Group>
   );
 
@@ -980,6 +847,17 @@ export function Ribbon({ api }: { api: SheetApi }) {
           </div>
         </div>
         <BigButton title="Custom Sort..." label="Sort" icon={icon.customSort} onClick={() => api.open("sort")} />
+        <BigButton title="Filter" label="Filter" icon={icon.filterLarge} pressed={filterOn} onClick={() => run(filterCommand)} />
+        <div className="ss-rows">
+          <button type="button" className="ss-rb ss-rb--wide" title="Clear Filter" disabled={!filterSet} onClick={() => run(clearFilterCommand)}>
+            {icon.filterClear}
+            <span>Clear</span>
+          </button>
+          <button type="button" className="ss-rb ss-rb--wide" title="Reapply" disabled={!filterOn} onClick={() => run(reapplyCommand)}>
+            {icon.filterAgain}
+            <span>Reapply</span>
+          </button>
+        </div>
       </Group>
       <Group label="Data Tools">
         <BigButton
@@ -1072,6 +950,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
     FORMULAS: formulas,
     DATA: data,
     VIEW: viewTab,
+    [TABLE_TAB]: table ? <TableDesign api={api} table={table} /> : null,
   };
 
   return (
@@ -1079,17 +958,17 @@ export function Ribbon({ api }: { api: SheetApi }) {
       className={`ss-ribbon${collapsed ? " ss-ribbon--collapsed" : ""}`}
       onMouseDown={(event) => {
         // Using the ribbon must not take the keyboard away from the cells.
-        event.preventDefault();
+        if (!(event.target as HTMLElement).closest("input")) event.preventDefault();
       }}
     >
       <div className="ss-ribbon__tabs" role="tablist" aria-label="Ribbon">
-        {TABS.map((each) => (
+        {([...TABS, ...(table ? [TABLE_TAB] : [])] as Tab[]).map((each) => (
           <button
             key={each}
             type="button"
             role="tab"
             aria-selected={each === tab && !collapsed}
-            className={`ss-ribbon__tab${each === tab && !collapsed ? " ss-ribbon__tab--on" : ""}`}
+            className={`ss-ribbon__tab${each === tab && !collapsed ? " ss-ribbon__tab--on" : ""}${each === TABLE_TAB ? " ss-ribbon__tab--extra" : ""}`}
             onClick={() => {
               setTab(each);
               setCollapsed(false);
