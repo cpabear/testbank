@@ -1,0 +1,42 @@
+/** A block of a question stem. Kept structured so nothing is rendered as raw HTML. */
+export type StemBlock =
+  | { kind: "p"; text: string }
+  | { kind: "ul"; items: string[] }
+  | { kind: "table"; rows: [label: string, value: string][] };
+
+export interface Choice {
+  id: string;
+  text: string;
+}
+
+export interface McqQuestion {
+  id: string;
+  stem: StemBlock[];
+  choices: Choice[];
+  /** The id of the correct choice. */
+  answer: string;
+  /** Why the answer is right. Not shown by the exam interface itself. */
+  explanation: string;
+}
+
+export interface Testlet {
+  id: string;
+  questions: McqQuestion[];
+}
+
+export interface Exam {
+  id: string;
+  /** Shown in the header ribbon, e.g. "AUD Practice Test". */
+  title: string;
+  durationSeconds: number;
+  testlets: Testlet[];
+}
+
+/** The first line of a stem, for the overview list. */
+export function stemSummary(question: McqQuestion): string {
+  const first = question.stem[0];
+  if (!first) return "";
+  if (first.kind === "p") return first.text;
+  if (first.kind === "ul") return first.items.join("; ");
+  return first.rows.map(([label]) => label).join("; ");
+}

@@ -1,0 +1,10 @@
+@import "tailwindcss" source(".");
+
+@theme {
+  --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif;
+}
+
+html,
+body {
+  background: #ececec;
+}

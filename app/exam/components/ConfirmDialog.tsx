@@ -1,0 +1,65 @@
+import type { ReactNode } from "react";
+
+import { Modal } from "./Modal";
+
+interface ConfirmDialogProps {
+  heading: string;
+  children: ReactNode;
+  cancelLabel: string;
+  confirmLabel: string;
+  onCancel: () => void;
+  onConfirm: () => void;
+}
+
+/** The orange-edged decision box: a warning, a way back, and a way forward. */
+export function ConfirmDialog(props: ConfirmDialogProps) {
+  return (
+    <Modal
+      label={props.heading}
+      className="exam-confirm"
+      backdrop="heavy"
+      onClose={props.onCancel}
+    >
+      <div className="exam-confirm__body">
+        <h2 className="exam-confirm__heading">
+          <span className="exam-confirm__badge" aria-hidden="true">
+            !
+          </span>
+          {props.heading}
+        </h2>
+        {props.children}
+      </div>
+      <div className="exam-confirm__actions">
+        <button type="button" className="exam-confirm__cancel" onClick={props.onCancel}>
+          {props.cancelLabel}
+        </button>
+        <button type="button" className="exam-button" onClick={props.onConfirm}>
+          {props.confirmLabel}
+        </button>
+      </div>
+    </Modal>
+  );
+}
+
+/** The "Navigate to 2 | 3 | 5" strip inside a confirmation. */
+export function JumpList(props: {
+  label: string;
+  items: number[];
+  onGoTo: (itemIndex: number) => void;
+}) {
+  return (
+    <div className="exam-confirm__jump">
+      <span>{props.label}</span>
+      <ul>
+        {props.items.map((i) => (
+          <li key={i}>
+            <button type="button" onClick={() => props.onGoTo(i)}>
+              <span className="exam-sr-only">Question </span>
+              {i + 1}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
