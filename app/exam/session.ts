@@ -1,8 +1,12 @@
-import type { Exam } from "./types";
+import { scoreSimulation } from "./simulation/responses";
+import type { ResponseChanges, Responses } from "./simulation/types";
+import type { Exam, Question } from "./types";
 
 export interface TestletProgress {
-  /** Question id to chosen choice id. */
+  /** Multiple-choice question id to chosen choice id. */
   answers: Record<string, string>;
+  /** Simulation id to the responses given in it. An entry is never empty. */
+  responses: Record<string, Responses>;
   /** Question ids the candidate set a reminder on. */
   reminders: Record<string, true>;
 }
@@ -20,6 +24,7 @@ export interface SessionState {
 
 export type SessionAction =
   | { type: "answer"; questionId: string; choiceId: string }
+  | { type: "respond"; questionId: string; changes: ResponseChanges }
   | { type: "toggleReminder"; questionId: string }
   | { type: "toggleReveal"; questionId: string }
   | { type: "goTo"; itemIndex: number }
@@ -31,7 +36,7 @@ export function initialSession(exam: Exam): SessionState {
   return {
     testletIndex: 0,
     itemIndex: 0,
-    progress: exam.testlets.map(() => ({ answers: {}, reminders: {} })),
+    progress: exam.testlets.map(() => ({ answers: {}, responses: {}, reminders: {} })),
     revealed: {},
     finished: false,
   };
@@ -42,6 +47,23 @@ function toggle(set: Record<string, true>, id: string): Record<string, true> {
   if (next[id]) delete next[id];
   else next[id] = true;
   return next;
+}
+
+/** Applies changes to a simulation's responses; null removes a response. */
+function applyChanges(responses: Responses | undefined, changes: ResponseChanges): Responses {
+  const next = { ...responses };
+  for (const [id, value] of Object.entries(changes)) {
+    if (value === null) delete next[id];
+    else next[id] = value;
+  }
+  return next;
+}
+
+/** Whether any answer has been given to a question. */
+export function isAttempted(progress: TestletProgress, question: Question): boolean {
+  return question.kind === "tbs"
+    ? question.id in progress.responses
+    : question.id in progress.answers;
 }
 
 export function sessionReducer(exam: Exam) {
@@ -57,6 +79,14 @@ export function sessionReducer(exam: Exam) {
           ...p,
           answers: { ...p.answers, [action.questionId]: action.choiceId },
         }));
+      case "respond":
+        return updateTestlet((p) => {
+          const next = applyChanges(p.responses[action.questionId], action.changes);
+          const responses = { ...p.responses, [action.questionId]: next };
+          // A simulation with every response cleared is unattempted again.
+          if (Object.keys(next).length === 0) delete responses[action.questionId];
+          return { ...p, responses };
+        });
       case "toggleReminder":
         return updateTestlet((p) => ({
           ...p,
@@ -80,14 +110,30 @@ export function sessionReducer(exam: Exam) {
   };
 }
 
-export function scoreExam(exam: Exam, state: SessionState) {
-  let correct = 0;
-  let total = 0;
+export interface ExamScore {
+  /** Multiple-choice questions answered correctly, and how many there are. */
+  questions: { correct: number; total: number };
+  /** Simulation responses that are correct, and how many are asked for. */
+  responses: { correct: number; total: number };
+}
+
+export function scoreExam(exam: Exam, state: SessionState): ExamScore {
+  const score: ExamScore = {
+    questions: { correct: 0, total: 0 },
+    responses: { correct: 0, total: 0 },
+  };
   exam.testlets.forEach((testlet, i) => {
+    const progress = state.progress[i];
     for (const question of testlet.questions) {
-      total += 1;
-      if (state.progress[i].answers[question.id] === question.answer) correct += 1;
+      if (question.kind === "tbs") {
+        const result = scoreSimulation(question, progress.responses[question.id] ?? {});
+        score.responses.correct += result.correct;
+        score.responses.total += result.total;
+      } else {
+        score.questions.total += 1;
+        if (progress.answers[question.id] === question.answer) score.questions.correct += 1;
+      }
     }
   });
-  return { correct, total };
+  return score;
 }

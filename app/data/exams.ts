@@ -14,6 +14,7 @@ const audSample: Exam = {
       id: "aud-sample-1",
       questions: [
         {
+          kind: "mcq",
           id: "aud-evidence-reliability",
           stem: [
             {
@@ -32,6 +33,7 @@ const audSample: Exam = {
             "Evidence from an independent source outside the entity, obtained directly by the auditor, is more reliable than evidence the entity generates or than oral representations (AU-C 500).",
         },
         {
+          kind: "mcq",
           id: "aud-performance-materiality",
           stem: [
             {
@@ -51,6 +53,7 @@ const audSample: Exam = {
             "Overall materiality is $840,000 x 5% = $42,000. Performance materiality is 75% of that, $31,500.",
         },
         {
+          kind: "mcq",
           id: "aud-independence-direct-interest",
           stem: [
             {
@@ -69,6 +72,7 @@ const audSample: Exam = {
             "Any direct financial interest in an attest client impairs independence, whatever its size. Fully insured deposits, automobile loans collateralized by the automobile, and credit card balances of $10,000 or less kept current are all permitted.",
         },
         {
+          kind: "mcq",
           id: "aud-qualified-opinion",
           stem: [
             {
@@ -87,6 +91,7 @@ const audSample: Exam = {
             "A misstatement that is material but not pervasive calls for a qualified opinion. An adverse opinion requires the misstatement to be both material and pervasive, and a disclaimer addresses an inability to obtain evidence (AU-C 705).",
         },
         {
+          kind: "mcq",
           id: "aud-test-of-controls",
           stem: [
             {
@@ -110,6 +115,7 @@ const audSample: Exam = {
       id: "aud-sample-2",
       questions: [
         {
+          kind: "mcq",
           id: "aud-projected-misstatement",
           stem: [
             {
@@ -140,6 +146,7 @@ const audSample: Exam = {
             "The sample is overstated by $10,000, or 4% of its $250,000 book value. Projecting that rate to the population gives $2,000,000 x 4% = $80,000.",
         },
         {
+          kind: "mcq",
           id: "aud-subsequent-event",
           stem: [
             {
@@ -158,6 +165,7 @@ const audSample: Exam = {
             "The condition that caused the loss, the fire, arose after the balance sheet date, so this is a nonrecognized subsequent event. It is disclosed when omitting it would make the statements misleading, and the year-end amounts are not adjusted.",
         },
         {
+          kind: "mcq",
           id: "aud-management-override",
           stem: [
             {
@@ -176,6 +184,7 @@ const audSample: Exam = {
             "Management override of controls is a risk in every entity and is always treated as a significant risk. Improper revenue recognition is also presumed to be a fraud risk, but that presumption can be rebutted (AU-C 240).",
         },
         {
+          kind: "mcq",
           id: "far-credit-loss-expense",
           stem: [
             {
@@ -206,6 +215,7 @@ const audSample: Exam = {
             "The allowance should end at $600,000 x 3% = $18,000. It already holds a credit balance of $8,000, so the expense is the $10,000 needed to bring it there.",
         },
         {
+          kind: "mcq",
           id: "aud-soc1-type2",
           stem: [
             {

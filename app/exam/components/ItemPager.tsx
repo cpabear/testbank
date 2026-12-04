@@ -1,5 +1,5 @@
 import { FlagIcon } from "../icons";
-import type { TestletProgress } from "../session";
+import { type TestletProgress, isAttempted } from "../session";
 import type { Testlet } from "../types";
 
 interface ItemPagerProps {
@@ -16,7 +16,7 @@ export function ItemPager({ testlet, progress, itemIndex, onGoTo }: ItemPagerPro
       <ol className="exam-pager">
         {testlet.questions.map((question, i) => {
           const current = i === itemIndex;
-          const attempted = question.id in progress.answers;
+          const attempted = isAttempted(progress, question);
           const reminder = question.id in progress.reminders;
           const classes = ["exam-pager__link"];
           if (current) classes.push("exam-pager__link--current");

@@ -1,5 +1,5 @@
 import { FlagIcon } from "../icons";
-import type { TestletProgress } from "../session";
+import { type TestletProgress, isAttempted } from "../session";
 import { type Testlet, stemSummary } from "../types";
 import { Modal } from "./Modal";
 
@@ -36,7 +36,7 @@ export function Overview(props: OverviewProps) {
         </div>
         <ol className="exam-overview__list">
           {testlet.questions.map((question, i) => {
-            const attempted = question.id in progress.answers;
+            const attempted = isAttempted(progress, question);
             const reminder = question.id in progress.reminders;
             const classes = ["exam-overview__row"];
             if (i === props.itemIndex) classes.push("exam-overview__row--current");
