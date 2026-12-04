@@ -201,6 +201,16 @@ export const icon = {
       <path className="f" d="M17.6 17.2c-2.4.2-3.8 1.6-4 4.4-.1 1.2-.6 2-1.6 2.6 3.4.6 6.6-.8 7.4-3.6.4-1.4-.4-2.8-1.8-3.4z" />
     </>,
   ),
+  cellEditors: large(
+    <>
+      <path className="k" d="M4.5 6.5h23v15h-23z" />
+      <path className="f" opacity=".45" d="M4.5 6.5h23v4h-23z" />
+      <path className="a" d="M8 15.5h9" strokeWidth="1.5" />
+      <path className="k" d="M20.5 13.5h4v4h-4z" />
+      <path className="f" d="M21.4 15l1.1 1.4 1.1-1.4z" />
+      <path className="k" d="M12 24.5h8" />
+    </>,
+  ),
   insertCells: large(
     <>
       <path className="k" d="M5.5 7.5h11v5h-11zM5.5 12.5h11v5h-11zM5.5 17.5h11v5h-11zM11 7.5v15" />

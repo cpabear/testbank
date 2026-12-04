@@ -20,7 +20,12 @@ export type DialogName =
   | "createTable"
   | "resizeTable"
   | "formatCells"
-  | "moreColors";
+  | "moreColors"
+  | "goToSpecial"
+  | "protect"
+  | "headers"
+  | "formatComment"
+  | "cellType";
 
 /** What the ribbon, the menus and the dialogs are given to work with. */
 export interface SheetApi {

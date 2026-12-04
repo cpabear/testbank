@@ -10,16 +10,18 @@ import {
 } from "react";
 import type { CSSProperties, HTMLAttributes, PointerEvent, ReactNode } from "react";
 
-import { columnName, rangeOf } from "../engine/address";
+import { columnName, parseKey, rangeOf } from "../engine/address";
 import type { CellRef, Range } from "../engine/address";
 import type { Calc } from "../engine/evaluate";
 import {
   activeCell,
   activeSheet,
   change,
+  extendTo,
   scrollOf,
   scrollTo,
   select,
+  selectAlso,
   selectedRange,
   selectionOf,
 } from "../engine/session";
@@ -36,7 +38,8 @@ import {
   setLineSizes,
 } from "../engine/workbook";
 import { DEFAULT_FONT_SIZE } from "../engine/workbook";
-import type { Border, Sheet } from "../engine/workbook";
+import type { Border, Control, Sheet } from "../engine/workbook";
+import type { Scalar } from "../engine/values";
 import { CELL_PADDING, shownAt } from "./display";
 import { looksOf } from "./looks";
 import { fillCss, hasFill } from "./paint";
@@ -80,10 +83,16 @@ interface GridProps {
   /** Ends any edit in progress; false when it could not be ended. */
   onLeaveEdit: () => boolean;
   onStartEdit: () => void;
-  onMenu: (kind: "cell" | "row" | "col", x: number, y: number) => void;
+  /** A right-click menu is wanted; for a cell's, `cell` is the one it will act on. */
+  onMenu: (kind: "cell" | "row" | "col", x: number, y: number, cell?: CellRef) => void;
   onAutofit: (axis: "row" | "col", index: number) => void;
   /** A drop-down button on the sheet was pressed; the box is the button's, on screen. */
   onButton: (button: SheetButton, box: DOMRect) => void;
+  /** A control in a cell was pressed: which cell, and which of its items if it lists any. */
+  onControl: (cell: CellRef, item: number | null, box: DOMRect) => void;
+  /** The cell whose comment is being written, and what to do with the text when it is left. */
+  noteEditing: CellRef | null;
+  onNoteDone: (text: string) => void;
   /** Told when a selection starts and stops being dragged out. */
   onDragging: (dragging: boolean) => void;
   /** Ranges the formula being typed refers to, each in its own color. */
@@ -170,6 +179,45 @@ interface PaneProps {
   editing: CellRef | null;
   renderEditor: GridProps["renderEditor"];
   filters: FilterBlock[];
+  /** The cell whose comment the pointer is over, and the one being written. */
+  noteShown: CellRef | null;
+  noteEditing: CellRef | null;
+  onNoteDone: (text: string) => void;
+}
+
+/** A cell's control: a button, a check box, or a list of choices. */
+function ControlView({ control, value, row, col }: { control: Control; value: Scalar; row: number; col: number }) {
+  const at = { "data-role": "control", "data-row": row, "data-col": col };
+  if (control.kind === "button") {
+    return (
+      <span className="ss-ctl ss-ctl--button" {...at}>
+        {control.text}
+      </span>
+    );
+  }
+  if (control.kind === "checkbox") {
+    return (
+      <span className="ss-ctl ss-ctl--check" {...at}>
+        <i className={`ss-ctl__box${value === true ? " ss-ctl__box--on" : ""}`} />
+        {control.caption}
+      </span>
+    );
+  }
+  if (control.kind === "combo") return null;
+  const chosen = typeof value === "string" ? value.split(",") : value === null ? [] : [String(value)];
+  return (
+    <span className={`ss-ctl ss-ctl--list${control.across ? " ss-ctl--across" : ""}`}>
+      {control.items.map((item, index) => {
+        const on = chosen.includes(item);
+        return (
+          <span key={index} className={control.kind === "buttons" ? `ss-ctl__toggle${on ? " ss-ctl__toggle--on" : ""}` : "ss-ctl__item"} {...at} data-item={index}>
+            {control.kind !== "buttons" && <i className={`ss-ctl__box${control.kind === "radios" ? " ss-ctl__box--round" : ""}${on ? " ss-ctl__box--on" : ""}`} />}
+            {item}
+          </span>
+        );
+      })}
+    </span>
+  );
 }
 
 /** A filter's drop-down button: an arrow, or a funnel once its column is filtered. */
@@ -215,6 +263,7 @@ function Pane(props: PaneProps) {
   const erasers: ReactNode[] = [];
   const texts: ReactNode[] = [];
   const borders: ReactNode[] = [];
+  const marks: ReactNode[] = [];
 
   const right = Math.min(xOf(cols[1] + 1), colOff[sheet.cols]);
   const bottom = Math.min(yOf(rows[1] + 1), rowOff[sheet.rows]);
@@ -260,7 +309,17 @@ function Pane(props: PaneProps) {
         </svg>,
       );
     }
+    const cell = getCell(sheet, row, col);
+    if (cell?.note) marks.push(<i key={key} className="ss-notemark" style={{ left: box.left + box.width - 6, top: box.top + 1 }} />);
     if (props.editing && props.editing.row === row && props.editing.col === col) return;
+    if (cell?.control && cell.control.kind !== "combo") {
+      texts.push(
+        <div key={`${key}ctl`} className="ss-text ss-text--ctl" style={{ left: box.left + 1, top: box.top + 1, width: box.width - 1, height: box.height - 1, font: fontCss(style, zoom), color: style.color }}>
+          <ControlView control={cell.control} value={calc.value(sheetIndex, row, col)} row={row} col={col} />
+        </div>,
+      );
+      return;
+    }
     const shown = shownAt(sheet, sheetIndex, calc, row, col, box.width - 1, zoom, view.showFormulas, style);
     // A caption along the top or bottom edge; in an empty cell it can stand as a prompt.
     if (style.label && style.labelShow !== "hidden" && (shown || style.labelShow !== "visible")) {
@@ -461,6 +520,62 @@ function Pane(props: PaneProps) {
     { top: activeArea.top, bottom: activeArea.bottom, left: selected.left, right: activeArea.left - 1 },
     { top: activeArea.top, bottom: activeArea.bottom, left: activeArea.right + 1, right: selected.right },
   ].filter((range) => range.top <= range.bottom && range.left <= range.right);
+  const extra = selectionOf(session).more ?? [];
+  const activeControl = getCell(sheet, active.row, active.col)?.control;
+  if (activeControl?.kind === "combo" && !props.editing && active.row >= rows[0] && active.row <= rows[1] && active.col >= cols[0] && active.col <= cols[1]) {
+    const box = rect(activeArea);
+    const size = Math.min(Math.round(17 * zoom), box.height - 2);
+    buttons.push(
+      <span key="combo" className="ss-filterbtn" data-role="control" data-row={active.row} data-col={active.col} style={{ left: box.left + box.width - size, top: box.top + box.height - size, width: size, height: size }}>
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M4.5 6.5h7L8 10.5z" />
+        </svg>
+      </span>,
+    );
+  }
+  // Comments: the pinned ones, the one under the pointer, and the one being written.
+  const notes: ReactNode[] = [];
+  const noteBox = (at: CellRef, writing: boolean) => {
+    const note = getCell(sheet, at.row, at.col)?.note;
+    if (!note && !writing) return;
+    if (at.row < rows[0] || at.row > rows[1] || at.col < cols[0] || at.col > cols[1]) return;
+    const box = rect(mergeAt(sheet, at.row, at.col) ?? rangeOf(at));
+    const left = box.left + box.width + 12;
+    const top = Math.max(2, box.top - 8);
+    notes.push(
+      <svg key={`${at.row}:${at.col}arrow`} className="ss-notearrow" style={{ left: box.left + box.width - 2, top, width: 16, height: Math.max(12, box.top - top + 6) }}>
+        <path d={`M2 ${box.top - top + 3} L14 3 M2 ${box.top - top + 3} l5 -1 M2 ${box.top - top + 3} l2 -4.5`} />
+      </svg>,
+      writing ? (
+        <textarea
+          key={`${at.row}:${at.col}`}
+          className="ss-note ss-note--edit"
+          aria-label="Comment"
+          autoFocus
+          defaultValue={note?.text ?? ""}
+          style={{ left, top, background: note?.fill, color: note?.color }}
+          onBlur={(event) => props.onNoteDone(event.currentTarget.value)}
+          onKeyDown={(event) => {
+            event.stopPropagation();
+            if (event.key === "Escape") event.currentTarget.blur();
+          }}
+        />
+      ) : (
+        <div key={`${at.row}:${at.col}`} className="ss-note" style={{ left, top, background: note?.fill, color: note?.color }}>
+          {note?.text}
+        </div>
+      ),
+    );
+  };
+  const writing = props.noteEditing;
+  for (const [key, cell] of Object.entries(sheet.cells)) {
+    if (!cell.note?.pinned) continue;
+    const at = parseKey(key);
+    if (!(writing && writing.row === at.row && writing.col === at.col)) noteBox(at, false);
+  }
+  const hovered = props.noteShown;
+  if (hovered && !getCell(sheet, hovered.row, hovered.col)?.note?.pinned && !(writing && writing.row === hovered.row && writing.col === hovered.col)) noteBox(hovered, false);
+  if (writing) noteBox(writing, true);
   const frame = rect(selected);
   const clip = session.clip && session.clip.sheetId === sheet.id ? rect(session.clip.range) : null;
   const preview = props.fillTo ? rect(props.fillTo) : null;
@@ -480,7 +595,12 @@ function Pane(props: PaneProps) {
         {erasers}
         {texts}
         {borders}
+        {marks}
         {buttons}
+        {extra.map((range, index) => {
+          const box = rect(range);
+          return <i key={`x${index}`} className="ss-tint ss-tint--more" style={{ left: box.left, top: box.top, width: box.width + 1, height: box.height + 1 }} />;
+        })}
         {tints.map((range, index) => {
           const box = rect(range);
           return <i key={index} className="ss-tint" style={{ left: box.left, top: box.top, width: box.width + 1, height: box.height + 1 }} />;
@@ -502,6 +622,7 @@ function Pane(props: PaneProps) {
             <i className="ss-handle" data-role="fill" style={{ left: frame.left + frame.width - 3, top: frame.top + frame.height - 3 }} />
           </>
         )}
+        {notes}
         {preview && <i className="ss-preview" style={{ left: preview.left - 1, top: preview.top - 1, width: preview.width + 3, height: preview.height + 3 }} />}
         {editBox && editingHere && (
           <div className="ss-editor" style={{ left: editBox.left - 1, top: editBox.top - 1 }}>
@@ -520,7 +641,7 @@ function Pane(props: PaneProps) {
 // ---- The grid -----------------------------------------------------------
 
 type Drag =
-  | { kind: "select"; anchor: CellRef }
+  | { kind: "select"; anchor: CellRef; also: boolean }
   | { kind: "point"; anchor: CellRef }
   | { kind: "fill"; source: Range }
   | { kind: "table"; id: number; from: Range }
@@ -543,6 +664,8 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
   const [size, setSize] = useState({ width: 600, height: 400 });
   const [fillTo, setFillTo] = useState<Range | null>(null);
   const [guide, setGuide] = useState<{ axis: "row" | "col"; at: number } | null>(null);
+  const [hover, setHover] = useState<CellRef | null>(null);
+  const hasNotes = useMemo(() => Object.values(sheet.cells).some((cell) => cell.note), [sheet]);
 
   useLayoutEffect(() => {
     const element = viewport.current!;
@@ -692,7 +815,16 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.button !== 0) return;
     const target = event.target as HTMLElement;
-    if (target.closest(".ss-editor")) return;
+    if (target.closest(".ss-editor, .ss-note--edit")) return;
+    const control = props.pointing ? null : target.closest<HTMLElement>('[data-role="control"]');
+    if (control) {
+      if (!props.onLeaveEdit()) return;
+      const at = { row: Number(control.dataset.row), col: Number(control.dataset.col) };
+      update((s) => select(s, at));
+      viewport.current!.focus({ preventScroll: true });
+      props.onControl(at, control.dataset.item === undefined ? null : Number(control.dataset.item), control.getBoundingClientRect());
+      return;
+    }
     if (pressFilter(target)) return;
     const cell = cellAt(event.clientX, event.clientY);
     const gripped = target.dataset.role === "tablegrip" ? sheet.tables.find((each) => each.id === Number(target.dataset.owner)) : undefined;
@@ -708,8 +840,9 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     } else {
       if (!props.onLeaveEdit()) return;
       const anchor = event.shiftKey ? selectionOf(session).anchor : cell;
-      update((s) => select(s, anchor, cell));
-      drag.current = { kind: "select", anchor };
+      const also = (event.ctrlKey || event.metaKey) && !event.shiftKey;
+      update((s) => (also ? selectAlso(s, cell) : select(s, anchor, cell)));
+      drag.current = { kind: "select", anchor, also };
       props.onDragging(true);
       viewport.current!.focus({ preventScroll: true });
     }
@@ -718,13 +851,21 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
 
   const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
     const held = drag.current;
+    if (!held && hasNotes) {
+      const over = cellAt(event.clientX, event.clientY);
+      const merged = mergeAt(sheet, over.row, over.col);
+      const at = merged ? { row: merged.top, col: merged.left } : over;
+      const next = getCell(sheet, at.row, at.col)?.note ? at : null;
+      if ((next?.row ?? -1) !== (hover?.row ?? -1) || (next?.col ?? -1) !== (hover?.col ?? -1)) setHover(next);
+    }
     if (!held || held.kind === "lines" || held.kind === "resize") return;
     nudge(event.clientX, event.clientY);
     const cell = cellAt(event.clientX, event.clientY);
     if (held.kind === "select") {
       update((s) => {
         const { focus } = selectionOf(s);
-        return focus.row === cell.row && focus.col === cell.col ? s : select(s, held.anchor, cell);
+        if (focus.row === cell.row && focus.col === cell.col) return s;
+        return held.also ? extendTo(s, held.anchor, cell) : select(s, held.anchor, cell);
       });
     } else if (held.kind === "point") props.onPoint(rangeOf(held.anchor, cell));
     else if (held.kind === "table") {
@@ -841,19 +982,31 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     const shift = axis === "col" ? frozenWidth - colOff[scroll.col] : frozenHeight - rowOff[scroll.row];
     const [low, high] = axis === "col" ? [selected.left, selected.right] : [selected.top, selected.bottom];
     const cells: ReactNode[] = [];
+    const also = (selectionOf(session).more ?? []).map((range): [number, number] => (axis === "col" ? [range.left, range.right] : [range.top, range.bottom]));
     const inHeadings = axis === "col" ? filters.filter((block) => block.buttons === -1) : [];
     const add = (index: number, start: number, pinned: boolean) => {
       const length = offsets[index + 1] - offsets[index];
       const hiddenNext = index + 1 < offsets.length - 1 && offsets[index + 2] === offsets[index + 1];
       if (length === 0) return;
-      const on = index >= low && index <= high;
+      const on = (index >= low && index <= high) || also.some(([from, to]) => index >= from && index <= to);
+      const dress = axis === "col" ? sheet.colHeadings[index] : sheet.rowHeadings[index];
+      const look: CSSProperties = dress
+        ? {
+            background: dress.fill,
+            color: dress.color,
+            fontWeight: dress.bold ? 700 : undefined,
+            fontStyle: dress.italic ? "italic" : undefined,
+            justifyContent: dress.align === "left" ? "flex-start" : dress.align === "right" ? "flex-end" : undefined,
+            padding: dress.align && dress.align !== "center" ? "0 3px" : undefined,
+          }
+        : {};
       cells.push(
         <div
           key={`${pinned ? "p" : "s"}${index}`}
           className={`ss-head ss-head--${axis}${on ? " ss-head--on" : ""}${pinned ? " ss-head--pinned" : ""}${hiddenNext ? " ss-head--gap" : ""}`}
-          style={axis === "col" ? { left: start, width: length } : { top: start, height: length }}
+          style={axis === "col" ? { left: start, width: length, ...look } : { top: start, height: length, ...look }}
         >
-          {axis === "col" ? columnName(index) : index + 1}
+          {dress?.text ?? (axis === "col" ? columnName(index) : index + 1)}
           {inHeadings.map(
             (block) =>
               index >= block.rows.left &&
@@ -883,6 +1036,9 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     editing: props.editing,
     renderEditor: props.renderEditor,
     filters,
+    noteShown: hover,
+    noteEditing: props.noteEditing,
+    onNoteDone: props.onNoteDone,
   };
   const scrollRows: [number, number] = [scroll.row, lastRow];
   const scrollCols: [number, number] = [scroll.col, lastCol];
@@ -930,21 +1086,23 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
+        onPointerLeave={() => setHover(null)}
         onMouseDown={(event) => {
           // Keep the caret in the formula while its cells are being picked.
           if (props.pointing) event.preventDefault();
         }}
         onDoubleClick={(event) => {
-          if (!(event.target as HTMLElement).closest(".ss-editor, .ss-handle, .ss-filterbtn, .ss-tablegrip")) props.onStartEdit();
+          if (!(event.target as HTMLElement).closest(".ss-editor, .ss-handle, .ss-filterbtn, .ss-tablegrip, .ss-note, .ss-ctl")) props.onStartEdit();
         }}
         onContextMenu={(event) => {
           event.preventDefault();
-          if ((event.target as HTMLElement).closest(".ss-editor")) return;
+          if ((event.target as HTMLElement).closest(".ss-editor, .ss-note--edit")) return;
           if (!props.onLeaveEdit()) return;
           const cell = cellAt(event.clientX, event.clientY);
           const inside = cell.row >= selected.top && cell.row <= selected.bottom && cell.col >= selected.left && cell.col <= selected.right;
           if (!inside) update((s) => select(s, cell));
-          props.onMenu("cell", event.clientX, event.clientY);
+          const merged = mergeAt(sheet, cell.row, cell.col);
+          props.onMenu("cell", event.clientX, event.clientY, inside ? activeCell(session) : merged ? { row: merged.top, col: merged.left } : cell);
         }}
         {...props.viewportProps}
       >

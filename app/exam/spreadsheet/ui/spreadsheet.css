@@ -2302,3 +2302,209 @@
   box-sizing: border-box;
   background: #fff;
 }
+
+/* ---- More than one range, comments and cell controls ------------------- */
+
+.ss-tint--more {
+  box-sizing: border-box;
+  border: 1px solid var(--ss-green);
+}
+
+.ss-notemark {
+  width: 0;
+  height: 0;
+  border-top: 5px solid #e21a1a;
+  border-left: 5px solid transparent;
+  pointer-events: none;
+}
+
+.ss-pane__sheet > .ss-note {
+  position: absolute;
+  z-index: 3;
+  box-sizing: border-box;
+  min-width: 96px;
+  min-height: 56px;
+  max-width: 240px;
+  padding: 2px 4px;
+  border: 1px solid #000;
+  background: #ffffe1;
+  color: #000;
+  font: 12px/1.3 Arial, sans-serif;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  box-shadow: 1px 1px 2px rgb(0 0 0 / 0.25);
+  pointer-events: none;
+}
+
+.ss-pane__sheet > .ss-note--edit {
+  width: 120px;
+  height: 64px;
+  resize: both;
+  outline: 0;
+  pointer-events: auto;
+}
+
+.ss-pane__sheet > .ss-notearrow {
+  position: absolute;
+  z-index: 3;
+  overflow: visible;
+  fill: none;
+  stroke: #000;
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+.ss-text--ctl {
+  align-items: stretch;
+  padding: 1px;
+  overflow: hidden;
+}
+
+.ss-ctl {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  cursor: default;
+}
+
+.ss-ctl[data-role],
+.ss-ctl [data-role] {
+  pointer-events: auto;
+}
+
+.ss-ctl--button {
+  justify-content: center;
+  border: 1px solid #a6a6a6;
+  border-radius: 2px;
+  background: #e6e6e6;
+}
+
+.ss-ctl--button:active,
+.ss-ctl__toggle:active {
+  background: #cfcfcf;
+}
+
+.ss-ctl--check {
+  padding-left: 2px;
+}
+
+.ss-ctl--list {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding-left: 2px;
+}
+
+.ss-ctl--list.ss-ctl--across {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+}
+
+.ss-ctl__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ss-ctl__toggle {
+  padding: 0 7px;
+  border: 1px solid #a6a6a6;
+  border-radius: 2px;
+  background: #f1f1f1;
+}
+
+.ss-ctl__toggle--on {
+  border-color: var(--ss-green);
+  background: #cfe8dc;
+}
+
+.ss-ctl__box {
+  flex: none;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border: 1px solid #6b6b6b;
+  background: #fff;
+}
+
+.ss-ctl__box--round {
+  border-radius: 50%;
+}
+
+.ss-ctl__box--on {
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5.2l2.4 2.4 4.6-5.2' fill='none' stroke='%23217346' stroke-width='1.6'/%3E%3C/svg%3E")
+    center / 10px no-repeat;
+}
+
+.ss-ctl__box--round.ss-ctl__box--on {
+  background: radial-gradient(circle, #217346 0 3px, #fff 3.5px);
+}
+
+.ss-dialog--special {
+  width: 350px;
+}
+
+.ss-dialog--protect {
+  width: 270px;
+}
+
+.ss-dialog--headers {
+  width: 300px;
+}
+
+.ss-special {
+  display: flex;
+  gap: 18px;
+}
+
+.ss-special > div {
+  flex: 1;
+}
+
+.ss-form .ss-special .ss-check {
+  margin-bottom: 4px;
+}
+
+.ss-form .ss-check--sub {
+  margin-left: 20px;
+  color: #444;
+}
+
+.ss-form__lead {
+  margin: 0 0 8px;
+}
+
+.ss-protect {
+  margin-bottom: 4px;
+  padding: 7px 9px 1px;
+  border: 1px solid #c4c4c4;
+  background: #fff;
+  overflow: auto;
+}
+
+.ss-form .ss-protect .ss-check {
+  margin-bottom: 5px;
+}
+
+.ss-dialog--headers .ss-fc__tabs {
+  margin-bottom: 10px;
+}
+
+.ss-form .ss-form__tall {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.ss-form textarea {
+  padding: 4px 6px;
+  border: 1px solid #c4c4c4;
+  background: #fff;
+  font: inherit;
+  resize: vertical;
+}

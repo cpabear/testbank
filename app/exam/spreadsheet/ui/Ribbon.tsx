@@ -44,8 +44,11 @@ import {
   stepIndent,
   toggleStyle,
   toggleUnderline,
+  setControl,
+  setLocked,
 } from "./commands";
 import type { Command } from "./commands";
+import { CONTROL_NAMES } from "./moredialogs";
 import { zoomToSelection } from "./dialogs";
 import { borderIcon, icon, libraryIcon } from "./icons";
 import { TableDesign } from "./TableDesign";
@@ -645,6 +648,23 @@ export function Ribbon({ api }: { api: SheetApi }) {
             },
           ]}
         />
+        <BigDrop
+          title="Cell Editors"
+          label="Cell Editors"
+          icon={icon.cellEditors}
+          items={() => [
+            {
+              label: "Cell Type",
+              submenu: [
+                ...(["button", "checkbox", "combo"] as const).map((kind) => ({ label: CONTROL_NAMES[kind], onPick: () => api.open("cellType", kind) })),
+                { kind: "separator" as const },
+                ...(["checks", "radios", "buttons"] as const).map((kind) => ({ label: CONTROL_NAMES[kind], onPick: () => api.open("cellType", kind) })),
+                { kind: "separator" as const },
+                { label: "Clear CellType", onPick: () => run(setControl(undefined)) },
+              ],
+            },
+          ]}
+        />
       </Group>
 
       <Group label="Cells">
@@ -692,6 +712,12 @@ export function Ribbon({ api }: { api: SheetApi }) {
             { label: "Hide Columns", onPick: () => run(hide("col", true)) },
             { label: "Unhide Rows", onPick: () => run(hide("row", false)) },
             { label: "Unhide Columns", onPick: () => run(hide("col", false)) },
+            { kind: "separator" },
+            { label: "Headers...", onPick: () => api.open("headers") },
+            sheet.protection
+              ? { label: "Unprotect Sheet", onPick: () => run((s) => change(s, (each) => ({ ...each, protection: null }))) }
+              : { label: "Protect Sheet...", onPick: () => api.open("protect") },
+            style.unlocked ? { label: "Lock Cells", onPick: () => run(setLocked(true)) } : { label: "Unlock Cells", onPick: () => run(setLocked(false)) },
           ]}
         />
       </Group>
@@ -741,6 +767,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
                 { label: "Clear All", icon: icon.eraser, onPick: () => run(clear("all")) },
                 { label: "Clear Format", onPick: () => run(clear("format")) },
                 { label: "Clear Content", onPick: () => run(clear("content")) },
+                { label: "Clear Comments", onPick: () => run(clear("comments")) },
               ]}
             >
               {icon.eraser}
@@ -769,6 +796,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
             { label: "Find...", icon: icon.find, onPick: () => api.open("find") },
             { label: "Replace...", onPick: () => api.open("replace") },
             { label: "Go To...", icon: icon.goTo, onPick: () => api.open("goto") },
+            { label: "Go To Special...", onPick: () => api.open("goToSpecial") },
           ]}
         />
       </Group>

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, ClipboardEvent, KeyboardEvent } from "react";
 
 import { cellName, parseKey, rangeContains, rangeName, rangeOf } from "../engine/address";
@@ -10,9 +10,11 @@ import {
   activeCell,
   activeSheet,
   advance,
+  change,
   commit,
   deleteSheet,
   insertSheet,
+  isReplay,
   move,
   redo,
   reorderSheet,
@@ -34,6 +36,9 @@ import {
   mapSheet,
   mergeAt,
   normalizeFormula,
+  colWidth,
+  patchCell,
+  setCellValue,
   pasteClip,
   pasteText,
   renameSheet,
@@ -54,6 +59,7 @@ import {
   isOneCell,
   lastCell,
   selectAll,
+  setNote,
   sort,
   toggleStyle,
   toggleUnderline,
@@ -65,6 +71,7 @@ import { FilterPanel } from "./FilterPanel";
 import type { FilterTarget } from "./FilterPanel";
 import { filterByCell, tableTotalCell } from "./tables";
 import { TOTAL_FUNCTIONS, expandTables } from "../engine/filters";
+import { LOCKED, canSelect, isLocked, protectionProblem } from "../engine/protection";
 import { CELL_PADDING, shownText } from "./display";
 import { callAt, canPoint, completionAt, cycleAbsolute, formulaRefs, syntaxParts } from "./editing";
 import { FormulaBar } from "./FormulaBar";
@@ -116,7 +123,7 @@ function isTyping(target: EventTarget): boolean {
   return target instanceof HTMLElement && target.matches("input, textarea, select");
 }
 
-export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
+export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps) {
   const sheet = activeSheet(session);
   const zoom = session.view.zoom;
   const [fontEpoch, setFontEpoch] = useState(0);
@@ -128,6 +135,26 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
   const [dialog, setDialog] = useState<{ name: DialogName; arg?: unknown } | null>(null);
   const [filterPanel, setFilterPanel] = useState<FilterTarget | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [noteAt, setNoteAt] = useState<{ sheetId: number; cell: CellRef } | null>(null);
+  // A protected sheet turns away whatever its protection does not allow.
+  const update: Update = useCallback(
+    (work) =>
+      apply((s) => {
+        const next = work(s);
+        if (next === s || isReplay(next)) return next;
+        const was = activeSheet(s);
+        const now = next.workbook.sheets.find((each) => each.id === was.id);
+        const problem = now && now !== was ? protectionProblem(was, now) : null;
+        if (problem) {
+          queueMicrotask(() => setNotice(problem));
+          return s;
+        }
+        const shown = activeSheet(next);
+        if (shown.protection && next.selections !== s.selections && !canSelect(shown, activeCell(next))) return { ...next, selections: s.selections };
+        return next;
+      }),
+    [apply],
+  );
   const [picked, setPicked] = useState(0);
   const [dragging, setDragging] = useState(false);
   const clipText = useRef<string | null>(null);
@@ -170,6 +197,9 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
     keepCaret?: boolean;
   }) => {
     const cell = activeCell(session);
+    if (sheet.protection && isLocked(sheet, cell.row, cell.col)) return setNotice(LOCKED);
+    const control = getCell(sheet, cell.row, cell.col)?.control;
+    if (control && control.kind !== "combo") return;
     const original = inputText(getCell(sheet, cell.row, cell.col));
     const text = options.text ?? original;
     const picked = options.select;
@@ -454,6 +484,47 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
     return <FormulaInput label="Cell entry" className="ss-input--cell" style={css} {...editorProps("cell")} />;
   };
 
+  // ---- Comments and controls ----------------------------------------------
+
+  const writeNote = (cell: CellRef = activeCell(session)) => {
+    if (leaveEdit()) setNoteAt({ sheetId: sheet.id, cell });
+  };
+  const noteDone = (text: string) => {
+    const held = noteAt;
+    setNoteAt(null);
+    setTimeout(() => {
+      if (document.activeElement === document.body) grid.current?.focus();
+    });
+    if (!held) return;
+    update((s) => {
+      const index = s.workbook.sheets.findIndex((each) => each.id === held.sheetId);
+      if (index < 0) return s;
+      const old = getCell(s.workbook.sheets[index], held.cell.row, held.cell.col)?.note;
+      if ((old?.text ?? "") === text) return s;
+      const note = text.trim() === "" ? undefined : { ...old, text };
+      return commit(s, mapSheet(s.workbook, index, (each) => patchCell(each, held.cell.row, held.cell.col, { note })));
+    });
+  };
+  const pressControl = (cell: CellRef, item: number | null, box: DOMRect) => {
+    const control = getCell(sheet, cell.row, cell.col)?.control;
+    if (!control) return;
+    const now = calc.value(session.active, cell.row, cell.col);
+    const put = (value: string | boolean | undefined) => update((s) => change(s, (each) => setCellValue(each, cell.row, cell.col, value)));
+    if (control.kind === "checkbox") put(now !== true);
+    else if (control.kind === "combo") {
+      setMenu({
+        label: "Choices",
+        place: { x: box.right - colWidth(sheet, cell.col) * zoom, y: box.bottom + 1, flipY: box.top },
+        items: control.items.map((each) => ({ label: each, onPick: () => update((s) => change(s, (target) => setCellInput(target, cell.row, cell.col, each))) })),
+      });
+    } else if (item !== null && control.kind === "checks") {
+      const chosen = typeof now === "string" && now !== "" ? now.split(",") : [];
+      const name = control.items[item];
+      const next = control.items.filter((each) => (each === name ? !chosen.includes(each) : chosen.includes(each)));
+      put(next.length > 0 ? next.join(",") : undefined);
+    } else if (item !== null && control.kind !== "button") put(now === control.items[item] && control.kind === "buttons" ? undefined : control.items[item]);
+  };
+
   // ---- Keys on the sheet --------------------------------------------------
 
   const api: SheetApi = {
@@ -538,7 +609,13 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
         return startEdit({ text: "", mode: "enter" });
       case "F2":
         event.preventDefault();
-        return startEdit({ mode: "edit" });
+        return shiftKey ? writeNote() : startEdit({ mode: "edit" });
+      case " ":
+        if (getCell(sheet, here.row, here.col)?.control?.kind === "checkbox") {
+          event.preventDefault();
+          return pressControl(here, null, event.currentTarget.getBoundingClientRect());
+        }
+        break;
       case "Escape":
         if (session.clip) {
           event.stopPropagation();
@@ -592,7 +669,7 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
 
   // ---- Menus --------------------------------------------------------------
 
-  const openMenu = (kind: "cell" | "row" | "col", x: number, y: number) => {
+  const openMenu = (kind: "cell" | "row" | "col", x: number, y: number, cell?: CellRef) => {
     const run = api.run;
     const sorting: MenuItem = {
       label: "Sort",
@@ -602,6 +679,17 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
         { label: "Custom Sort...", onPick: () => api.open("sort") },
       ],
     };
+    // The selection may have moved with this very click, so the cell is the one handed in.
+    const here = cell ?? activeCell(session);
+    const note = getCell(sheet, here.row, here.col)?.note;
+    const comments: MenuItem[] = note
+      ? [
+          { label: "Edit Comment", onPick: () => writeNote(here) },
+          { label: "Delete Comment", onPick: () => run(setNote(undefined)) },
+          { label: "Show/Hide Comments", onPick: () => run(setNote({ ...note, pinned: note.pinned ? undefined : true })) },
+          { label: "Format Comment...", onPick: () => api.open("formatComment") },
+        ]
+      : [{ label: "Insert Comment", onPick: () => writeNote(here) }];
     const items: MenuItem[] =
       kind === "cell"
         ? [
@@ -611,6 +699,8 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
             { kind: "separator" },
             { label: "Filter", onPick: () => run(filterByCell) },
             sorting,
+            { kind: "separator" },
+            ...comments,
             { kind: "separator" },
             { label: "Format Cells...", onPick: () => api.open("formatCells") },
           ]
@@ -744,6 +834,9 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
         onStartEdit={() => startEdit({ mode: "edit" })}
         onMenu={openMenu}
         onAutofit={(axis, index) => update(autofit(axis, calc, index))}
+        onControl={pressControl}
+        noteEditing={noteAt && noteAt.sheetId === sheet.id ? noteAt.cell : null}
+        onNoteDone={noteDone}
         onButton={(button, box) => {
           if (button.kind === "filter") {
             setFilterPanel({ owner: button.owner, col: button.col, x: box.left, y: box.bottom + 1 });

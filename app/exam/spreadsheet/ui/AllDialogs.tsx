@@ -3,6 +3,7 @@ import { Dialogs } from "./dialogs";
 import type { CustomFilterArg, TopFilterArg } from "./FilterPanel";
 import { FormatCellsDialog } from "./FormatCells";
 import type { FormatTab } from "./FormatCells";
+import { CellTypeDialog, CommentDialog, GoToSpecialDialog, HeadersDialog, ProtectDialog } from "./moredialogs";
 import { ColorsDialog } from "./Palette";
 import { CustomFilterDialog, TableRangeDialog, TopFilterDialog } from "./tabledialogs";
 
@@ -22,6 +23,16 @@ export function AllDialogs({ name, arg, api }: { name: DialogName | null; arg?: 
       const colors = arg as { color?: string; onPick: (color: string) => void };
       return <ColorsDialog color={colors.color} onPick={colors.onPick} onClose={api.close} />;
     }
+    case "goToSpecial":
+      return <GoToSpecialDialog api={api} />;
+    case "protect":
+      return <ProtectDialog api={api} />;
+    case "headers":
+      return <HeadersDialog api={api} />;
+    case "formatComment":
+      return <CommentDialog api={api} />;
+    case "cellType":
+      return <CellTypeDialog key={String(arg)} api={api} arg={arg} />;
     default:
       return <Dialogs name={name} api={api} />;
   }

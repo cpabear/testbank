@@ -26,6 +26,8 @@ export interface Selection {
   anchor: CellRef;
   focus: CellRef;
   active?: CellRef;
+  /** Further ranges selected along with the main one. */
+  more?: Range[];
 }
 
 export interface ViewOptions {
@@ -146,6 +148,35 @@ export function selectRange(session: Session, range: Range): Session {
   return select(session, { row: range.top, col: range.left }, { row: range.bottom, col: range.right });
 }
 
+/** Every selected range: the main one first, then any picked along with it. */
+export function selectedRanges(session: Session): Range[] {
+  return [selectedRange(session), ...(selectionOf(session).more ?? [])];
+}
+
+/** Selects several ranges at once; the first holds the active cell. */
+export function selectRanges(session: Session, ranges: Range[]): Session {
+  if (ranges.length === 0) return session;
+  const sheet = activeSheet(session);
+  const main = selectRange(session, ranges[0]);
+  if (ranges.length === 1) return main;
+  return { ...main, selections: { ...main.selections, [sheet.id]: { ...selectionOf(main), more: ranges.slice(1) } } };
+}
+
+/** Starts another range at `cell`, keeping what is selected already (Ctrl+click). */
+export function selectAlso(session: Session, cell: CellRef): Session {
+  const kept = selectedRanges(session);
+  return selectRanges(select(session, cell), [rangeOf(cell), ...kept]);
+}
+
+/** Moves the far corner of the main range and leaves the other ranges be. */
+export function extendTo(session: Session, anchor: CellRef, focus: CellRef): Session {
+  const more = selectionOf(session).more;
+  const next = select(session, anchor, focus);
+  if (!more) return next;
+  const sheet = activeSheet(session);
+  return { ...next, selections: { ...next.selections, [sheet.id]: { ...selectionOf(next), more } } };
+}
+
 function snapshot(session: Session): Snapshot {
   return { workbook: session.workbook, active: session.active, selections: session.selections };
 }
@@ -161,6 +192,7 @@ function settle(session: Session): Session {
       anchor: clampCell(sheet, selection.anchor),
       focus: clampCell(sheet, selection.focus),
       active: selection.active && clampCell(sheet, selection.active),
+      more: selection.more,
     };
   }
   return { ...session, active, selections };
@@ -186,28 +218,40 @@ export function canRedo(session: Session): boolean {
   return session.future.length > 0;
 }
 
+const replays = new WeakSet<Session>();
+
+/** Whether this session came from Undo or Redo rather than from a fresh change. */
+export function isReplay(session: Session): boolean {
+  return replays.has(session);
+}
+
+function replayed(session: Session): Session {
+  replays.add(session);
+  return session;
+}
+
 export function undo(session: Session): Session {
   const last = session.past[session.past.length - 1];
   if (!last) return session;
-  return {
+  return replayed({
     ...session,
     ...last,
     clip: null,
     past: session.past.slice(0, -1),
     future: [...session.future, snapshot(session)],
-  };
+  });
 }
 
 export function redo(session: Session): Session {
   const next = session.future[session.future.length - 1];
   if (!next) return session;
-  return {
+  return replayed({
     ...session,
     ...next,
     clip: null,
     past: [...session.past, snapshot(session)],
     future: session.future.slice(0, -1),
-  };
+  });
 }
 
 // ---- Sheets -------------------------------------------------------------
