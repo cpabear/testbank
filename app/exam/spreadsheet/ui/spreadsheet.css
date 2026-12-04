@@ -204,7 +204,7 @@
 
 .ss-group__label {
   height: 18px;
-  color: #666;
+  color: #444;
   font-size: 11px;
   line-height: 14px;
   text-align: center;
@@ -263,10 +263,18 @@
   box-sizing: border-box;
   border: 1px solid transparent;
   color: #333;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.15;
   white-space: nowrap;
   cursor: default;
+}
+
+/* The small pictures are drawn on a 16px grid and shown a little larger. */
+.ss-rb--icon > .ss-icon,
+.ss-rb--split > .ss-icon,
+.ss-rb--text > .ss-icon {
+  width: 18px;
+  height: 18px;
 }
 
 .ss .ss-rb:hover,
@@ -386,8 +394,8 @@
 /* The buttons that are a letter rather than a picture. */
 .ss-glyph {
   color: var(--ss-blue);
-  font-size: 15px;
-  line-height: 16px;
+  font-size: 17px;
+  line-height: 18px;
 }
 
 .ss-glyph--bold {
@@ -407,15 +415,15 @@
 .ss-glyph--double {
   padding: 0 1px;
   border-bottom: 3px double currentColor;
-  line-height: 14px;
+  line-height: 15px;
 }
 
 .ss-glyph--grow {
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .ss-glyph--shrink {
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .ss-glyph--grow i,
@@ -445,9 +453,9 @@
 
 .ss-glyph--color {
   color: #333;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
-  line-height: 13px;
+  line-height: 14px;
 }
 
 /* A picture over a bar of the color it will apply. */
