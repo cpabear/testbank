@@ -13,5 +13,14 @@
 	"observability": {
 		"enabled": true
 	},
-	"upload_source_maps": true
+	"upload_source_maps": true,
+	/**
+	 * Branch previews (`wrangler preview`, run by Workers Builds on every branch
+	 * but main) refuse to start without this block. It is empty because the
+	 * Worker has no bindings yet. Previews do not inherit production bindings,
+	 * so when D1 and R2 arrive, point the same binding names at preview-safe
+	 * resources here.
+	 * https://developers.cloudflare.com/workers/previews/configuration/
+	 */
+	"previews": {}
 }
