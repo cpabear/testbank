@@ -25,7 +25,10 @@ export type DialogName =
   | "protect"
   | "headers"
   | "formatComment"
-  | "cellType";
+  | "cellType"
+  | "quickRule"
+  | "newRule"
+  | "manageRules";
 
 /** What the ribbon, the menus and the dialogs are given to work with. */
 export interface SheetApi {

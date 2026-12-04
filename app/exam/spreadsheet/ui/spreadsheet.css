@@ -2508,3 +2508,268 @@
   font: inherit;
   resize: vertical;
 }
+
+/* ---- Conditional formatting ------------------------------------------ */
+
+.ss-databar {
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  pointer-events: none;
+}
+
+.ss-pane__sheet > .ss-cellicon {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+.ss-ruleicon {
+  display: block;
+  flex: none;
+}
+
+.ss-rulegallery {
+  display: grid;
+  gap: 4px;
+  padding: 4px 10px 8px 34px;
+}
+
+.ss-rulegallery--three {
+  grid-template-columns: repeat(3, 40px);
+}
+
+.ss-rulegallery--four {
+  grid-template-columns: repeat(4, 40px);
+}
+
+.ss-rulegallery--icons {
+  grid-template-columns: repeat(2, 104px);
+  gap: 2px 6px;
+}
+
+.ss-menu .ss-rulegallery button {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 40px;
+  padding: 3px;
+  border: 1px solid transparent;
+  background: none;
+}
+
+.ss-menu .ss-rulegallery--icons button {
+  height: 26px;
+  padding: 3px 5px;
+}
+
+.ss-menu .ss-rulegallery button:hover {
+  border-color: #9fd5b7;
+  background: #d3f0e0;
+}
+
+.ss-ruleswatch {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #b7b7b7;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+.ss-ruleswatch--bars {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3px;
+}
+
+.ss-ruleswatch--bars > i {
+  display: block;
+  height: 4px;
+}
+
+.ss-dialog--quickrule {
+  width: 560px;
+}
+
+.ss-dialog--rule {
+  width: 590px;
+}
+
+.ss-dialog--rules {
+  width: 720px;
+}
+
+.ss-quickrule,
+.ss-ruleform__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.ss-form .ss-quickrule > input:not([type]),
+.ss-form .ss-ruleform__row > input:not([type]) {
+  flex: 1 1 60px;
+}
+
+.ss-form .ss-ruleform__points > input:not([type]),
+.ss-form .ss-ruleform__points > select {
+  width: 100%;
+}
+
+.ss-form .ss-quickrule > select,
+.ss-form .ss-ruleform__row > select {
+  flex: 0 1 auto;
+}
+
+.ss-form .ss-ruleform__row > .ss-ruleform__wide {
+  flex: 1 1 100%;
+}
+
+.ss-form .ss-quickrule .ss-check,
+.ss-form .ss-ruleform__row .ss-check,
+.ss-form .ss-formatchoice .ss-check {
+  margin-bottom: 0;
+}
+
+.ss-formatchoice {
+  display: flex;
+  flex: 1 1 250px;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.ss-form .ss-formatchoice > select {
+  flex: none;
+}
+
+.ss-formatchoice__custom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.ss-formatchoice__color {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ss-ruletypes {
+  margin: 0 0 12px;
+  padding: 2px;
+  border: 1px solid #c4c4c4;
+  background: #fff;
+  list-style: none;
+}
+
+.ss-ruletypes > li {
+  padding: 3px 7px;
+  cursor: default;
+}
+
+.ss-ruletypes > li:hover {
+  background: #e9f5ee;
+}
+
+.ss-ruletypes > .ss-ruletypes__on {
+  background: #cce8d8;
+}
+
+.ss-ruleform {
+  min-height: 150px;
+  margin-bottom: 2px;
+  padding: 10px 12px 3px;
+  border: 1px solid #c4c4c4;
+}
+
+.ss-ruleform > b {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.ss-ruleform__points {
+  display: grid;
+  gap: 7px 10px;
+  align-items: center;
+  margin-bottom: 9px;
+}
+
+.ss-ruleform__points > b {
+  font-weight: 600;
+}
+
+.ss-rulepreview {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 24px;
+  border: 1px solid #c4c4c4;
+  box-sizing: border-box;
+  background: #fff;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ss-rulepreview > i {
+  align-self: stretch;
+  width: 70%;
+  margin: 2px auto 2px 2px;
+}
+
+.ss-rulepreview--icons {
+  gap: 4px;
+}
+
+.ss-rules__bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.ss-rules__list {
+  height: 210px;
+  margin-bottom: 2px;
+  border: 1px solid #c4c4c4;
+  background: #fff;
+  overflow: auto;
+}
+
+.ss-rules__list table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ss-rules__list th {
+  position: sticky;
+  top: 0;
+  padding: 4px 8px;
+  border-bottom: 1px solid #c4c4c4;
+  background: #f1f1f1;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ss-rules__list td {
+  padding: 4px 8px;
+  border-bottom: 1px solid #e3e3e3;
+  vertical-align: middle;
+}
+
+.ss-rules__list td:last-child {
+  text-align: center;
+}
+
+.ss-rules__list .ss-rules__on > td {
+  background: #e3f3ea;
+}
+
+.ss-form .ss-rules__list input:not([type]) {
+  width: 130px;
+}

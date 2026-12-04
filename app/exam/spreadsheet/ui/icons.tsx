@@ -201,6 +201,15 @@ export const icon = {
       <path className="f" d="M17.6 17.2c-2.4.2-3.8 1.6-4 4.4-.1 1.2-.6 2-1.6 2.6 3.4.6 6.6-.8 7.4-3.6.4-1.4-.4-2.8-1.8-3.4z" />
     </>,
   ),
+  conditional: large(
+    <>
+      <path className="k" d="M4.5 4.5h23v19h-23zM4.5 10.8h23M4.5 17.2h23M16 4.5v19" />
+      <path fill="#f8696b" d="M5 5h10.5v5.3H5z" />
+      <path fill="#ffeb84" d="M5 11.3h10.5v5.4H5z" />
+      <path fill="#63be7b" d="M5 17.7h10.5V23H5z" />
+      <path fill="#638ec6" d="M16.5 5h9v5.3h-9zM16.5 11.3h5v5.4h-5zM16.5 17.7h7.5V23h-7.5z" />
+    </>,
+  ),
   cellEditors: large(
     <>
       <path className="k" d="M4.5 6.5h23v15h-23z" />

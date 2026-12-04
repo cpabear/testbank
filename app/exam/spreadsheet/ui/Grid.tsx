@@ -40,8 +40,11 @@ import {
 import { DEFAULT_FONT_SIZE } from "../engine/workbook";
 import type { Border, Control, Sheet } from "../engine/workbook";
 import type { Scalar } from "../engine/values";
+import { blend } from "../engine/rules";
 import { CELL_PADDING, shownAt } from "./display";
 import { looksOf } from "./looks";
+import { RuleIcon } from "./ruleicons";
+import { dressingOf } from "./rulelooks";
 import { fillCss, hasFill } from "./paint";
 import { fontCss, fontOf, lineOf, textWidth } from "./measure";
 
@@ -181,6 +184,8 @@ interface PaneProps {
   filters: FilterBlock[];
   /** The cell whose comment the pointer is over, and the one being written. */
   noteShown: CellRef | null;
+  /** The cell under the pointer, kept only while a rule goes by it. */
+  over: CellRef | null;
   noteEditing: CellRef | null;
   onNoteDone: (text: string) => void;
 }
@@ -252,7 +257,7 @@ function Pane(props: PaneProps) {
     width: xOf(range.right + 1) - xOf(range.left),
     height: yOf(range.bottom + 1) - yOf(range.top),
   });
-  const looks = looksOf(sheet);
+  const looks = looksOf(sheet, dressingOf(sheet, sheetIndex, calc, session, props.over));
   const filled = (row: number, col: number) => {
     const cell = getCell(sheet, row, col);
     return !!cell && (cell.value !== undefined || cell.formula !== undefined);
@@ -310,6 +315,32 @@ function Pane(props: PaneProps) {
       );
     }
     const cell = getCell(sheet, row, col);
+    const extra = looks.extra(row, col);
+    if (extra?.bar && extra.bar.fraction > 0) {
+      const { color, gradient, fraction } = extra.bar;
+      fills.push(
+        <i
+          key={`${key}bar`}
+          className="ss-databar"
+          style={{
+            left: box.left + 2,
+            top: box.top + 2,
+            width: Math.max(1, (box.width - 3) * fraction),
+            height: box.height - 3,
+            background: gradient ? `linear-gradient(90deg, ${color}, ${blend(color, "#ffffff", 0.85)})` : color,
+            borderColor: gradient ? color : undefined,
+          }}
+        />,
+      );
+    }
+    if (extra?.icon) {
+      const size = Math.max(6, Math.min(Math.round(16 * zoom), box.height - 2));
+      marks.push(
+        <span key={`${key}icon`} className="ss-cellicon" style={{ left: box.left + 2, top: box.top + (box.height - size) / 2 + 1, width: size, height: size }}>
+          <RuleIcon set={extra.icon.set} index={extra.icon.index} size={size} />
+        </span>,
+      );
+    }
     if (cell?.note) marks.push(<i key={key} className="ss-notemark" style={{ left: box.left + box.width - 6, top: box.top + 1 }} />);
     if (props.editing && props.editing.row === row && props.editing.col === col) return;
     if (cell?.control && cell.control.kind !== "combo") {
@@ -320,7 +351,7 @@ function Pane(props: PaneProps) {
       );
       return;
     }
-    const shown = shownAt(sheet, sheetIndex, calc, row, col, box.width - 1, zoom, view.showFormulas, style);
+    const shown = extra?.hideText && !view.showFormulas ? null : shownAt(sheet, sheetIndex, calc, row, col, box.width - 1, zoom, view.showFormulas, style);
     // A caption along the top or bottom edge; in an empty cell it can stand as a prompt.
     if (style.label && style.labelShow !== "hidden" && (shown || style.labelShow !== "visible")) {
       const place = style.labelAt ?? "tl";
@@ -666,6 +697,8 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
   const [guide, setGuide] = useState<{ axis: "row" | "col"; at: number } | null>(null);
   const [hover, setHover] = useState<CellRef | null>(null);
   const hasNotes = useMemo(() => Object.values(sheet.cells).some((cell) => cell.note), [sheet]);
+  const [over, setOver] = useState<CellRef | null>(null);
+  const watched = sheet.rules.some((rule) => rule.kind === "state" && rule.state === "hover");
 
   useLayoutEffect(() => {
     const element = viewport.current!;
@@ -851,6 +884,10 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
 
   const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
     const held = drag.current;
+    if (watched) {
+      const at = cellAt(event.clientX, event.clientY);
+      if (at.row !== over?.row || at.col !== over?.col) setOver(at);
+    }
     if (!held && hasNotes) {
       const over = cellAt(event.clientX, event.clientY);
       const merged = mergeAt(sheet, over.row, over.col);
@@ -1037,6 +1074,7 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     renderEditor: props.renderEditor,
     filters,
     noteShown: hover,
+    over: watched ? over : null,
     noteEditing: props.noteEditing,
     onNoteDone: props.onNoteDone,
   };
@@ -1086,7 +1124,10 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        onPointerLeave={() => setHover(null)}
+        onPointerLeave={() => {
+          setHover(null);
+          setOver(null);
+        }}
         onMouseDown={(event) => {
           // Keep the caret in the formula while its cells are being picked.
           if (props.pointing) event.preventDefault();

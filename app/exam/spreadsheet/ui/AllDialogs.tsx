@@ -5,6 +5,7 @@ import { FormatCellsDialog } from "./FormatCells";
 import type { FormatTab } from "./FormatCells";
 import { CellTypeDialog, CommentDialog, GoToSpecialDialog, HeadersDialog, ProtectDialog } from "./moredialogs";
 import { ColorsDialog } from "./Palette";
+import { NewRuleDialog, QuickRuleDialog, RulesManagerDialog } from "./rules";
 import { CustomFilterDialog, TableRangeDialog, TopFilterDialog } from "./tabledialogs";
 
 /** Whichever dialog is open, if one is. */
@@ -33,6 +34,12 @@ export function AllDialogs({ name, arg, api }: { name: DialogName | null; arg?: 
       return <CommentDialog api={api} />;
     case "cellType":
       return <CellTypeDialog key={String(arg)} api={api} arg={arg} />;
+    case "quickRule":
+      return <QuickRuleDialog key={String(arg)} api={api} arg={arg} />;
+    case "newRule":
+      return <NewRuleDialog key={JSON.stringify(arg)} api={api} arg={arg} />;
+    case "manageRules":
+      return <RulesManagerDialog api={api} />;
     default:
       return <Dialogs name={name} api={api} />;
   }

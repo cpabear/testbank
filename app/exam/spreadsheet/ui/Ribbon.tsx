@@ -66,6 +66,7 @@ import {
 import { FONT_NAMES, FONT_SIZES, fontStack } from "./measure";
 import type { MenuItem } from "./Menu";
 import { Palette } from "./Palette";
+import { ruleMenu } from "./rules";
 import { BigButton, BigDrop, Drop, Group, IconButton, caret } from "./ribbonparts";
 
 const TABS = ["HOME", "INSERT", "FORMULAS", "DATA", "VIEW"] as const;
@@ -608,6 +609,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
       </Group>
 
       <Group label="Styles">
+        <BigDrop title="Conditional Format" label="Conditional Format" icon={icon.conditional} menuClass="ss-menu--rules" maxHeight={520} items={() => ruleMenu(api)} />
         <BigDrop
           title="Format Table"
           label="Format Table"

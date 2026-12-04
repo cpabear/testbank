@@ -262,7 +262,11 @@ export type Rule = {
   | { kind: "scale"; points: ScalePoint[] }
   | { kind: "bar"; color: string; gradient: boolean; min: ScalePoint; max: ScalePoint; barOnly?: boolean }
   | { kind: "icons"; set: IconSetName; reverse?: boolean; iconOnly?: boolean }
+  | { kind: "state"; state: CellState; scope: "row" | "col" | "cell"; format: CellStyle }
 );
+
+/** What a cell can be in at the moment: under the pointer, active, selected, or locked on a protected sheet. */
+export type CellState = "hover" | "active" | "selected" | "readonly";
 
 // ---- Data validation ----------------------------------------------------
 
