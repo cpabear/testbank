@@ -20,7 +20,7 @@ export interface Shown {
 }
 
 /** Space kept clear on each side of a cell's text, before zoom. */
-export const CELL_PADDING = 2.5;
+export const CELL_PADDING = 1.5;
 
 const NO_STYLE: CellStyle = {};
 const memory = new WeakMap<Calc, Map<string, Shown | null>>();

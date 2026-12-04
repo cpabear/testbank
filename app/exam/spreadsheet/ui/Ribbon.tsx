@@ -70,7 +70,10 @@ interface DropProps {
 function Drop(props: DropProps) {
   const [place, setPlace] = useState<MenuPlace | null>(null);
   const button = useRef<HTMLButtonElement>(null);
-  const closedAt = useRef(0);
+  // A press on the button while its menu is open closes the menu first; that
+  // same press must not then open it again.
+  const pressedAt = useRef(-1);
+  const closedAt = useRef(-1000);
   return (
     <>
       <button
@@ -81,9 +84,11 @@ function Drop(props: DropProps) {
         aria-haspopup="menu"
         aria-expanded={place !== null}
         className={`${props.className}${place ? " ss-rb--open" : ""}`}
+        onPointerDown={() => {
+          pressedAt.current = performance.now();
+        }}
         onClick={() => {
-          // The press that closed the menu must not open it again.
-          if (performance.now() - closedAt.current < 400) return;
+          if (Math.abs(pressedAt.current - closedAt.current) < 30) return;
           const box = button.current!.getBoundingClientRect();
           setPlace({ x: box.left, y: box.bottom, flipY: box.top });
         }}
@@ -609,7 +614,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
               menuClass="ss-menu--plain"
               items={palette("No Color", (color) => ({ fill: color }))}
             >
-              <span className="ss-inked" style={{ borderColor: style.fill ?? "#ffff00" }}>
+              <span className="ss-inked" style={{ borderColor: style.fill ?? "#ffffff" }}>
                 {icon.bucket}
               </span>
             </Drop>
@@ -619,7 +624,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
               menuClass="ss-menu--plain"
               items={palette("Automatic", (color) => ({ color }))}
             >
-              <span className="ss-inked ss-glyph ss-glyph--color" style={{ borderColor: style.color ?? "#ff0000" }}>
+              <span className="ss-inked ss-glyph ss-glyph--color" style={{ borderColor: style.color ?? "#000000" }}>
                 A
               </span>
             </Drop>

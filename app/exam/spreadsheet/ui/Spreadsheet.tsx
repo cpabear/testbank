@@ -65,7 +65,7 @@ import { FormulaBar } from "./FormulaBar";
 import { FormulaInput } from "./FormulaInput";
 import { Grid } from "./Grid";
 import type { EditorPlace, GridHandle, Update } from "./Grid";
-import { fontOf, fontPixels, forgetWidths, textWidth } from "./measure";
+import { fontCss, fontOf, forgetWidths, lineOf, textWidth } from "./measure";
 import { Menu } from "./Menu";
 import type { MenuItem, MenuPlace } from "./Menu";
 import { Ribbon } from "./Ribbon";
@@ -417,19 +417,22 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
     if (!edit) return null;
     const style = styleAt(sheet, edit.cell.row, edit.cell.col);
     const font = fontOf(style, zoom);
-    const line = Math.round(fontPixels(style, zoom) * 1.2);
+    const line = lineOf(style, zoom);
     const lines = edit.text.split("\n");
     const pad = CELL_PADDING * zoom;
     const widest = Math.max(...lines.map((each) => textWidth(each, font)));
     const width = Math.min(place.maxWidth, Math.max(place.width, Math.ceil(widest + 2 * pad) + 8));
     const height = Math.max(place.height, lines.length * line + 5);
+    // The entry sits where the cell's own text does, so starting to type
+    // does not move it.
+    const spare = Math.max(0, height - 4 - lines.length * line);
+    const above = style.valign === "bottom" ? spare : style.valign === "middle" ? spare / 2 : zoom;
     const css = {
       width,
       height,
-      font,
-      lineHeight: `${line}px`,
+      font: fontCss(style, zoom),
       "--ss-pad": `${pad}px`,
-      "--ss-pad-top": `${Math.max(0, height - 4 - lines.length * line)}px`,
+      "--ss-pad-top": `${above}px`,
     } as CSSProperties;
     return <FormulaInput label="Cell entry" className="ss-input--cell" style={css} {...editorProps("cell")} />;
   };

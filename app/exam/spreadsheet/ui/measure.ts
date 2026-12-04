@@ -38,6 +38,18 @@ export function fontOf(style: CellStyle, zoom: number): string {
   return `${slant}${weight}${fontPixels(style, zoom).toFixed(2)}px ${fontStack(style.font)}`;
 }
 
+/** The height of one line of a cell's text, in CSS pixels. */
+export function lineOf(style: CellStyle, zoom: number): number {
+  return Math.round(fontPixels(style, zoom) * 1.2);
+}
+
+/** `fontOf` with the line height folded in, for an element's `font`. */
+export function fontCss(style: CellStyle, zoom: number): string {
+  const slant = style.italic ? "italic " : "";
+  const weight = style.bold ? "bold " : "";
+  return `${slant}${weight}${fontPixels(style, zoom).toFixed(2)}px/${lineOf(style, zoom)}px ${fontStack(style.font)}`;
+}
+
 let context: CanvasRenderingContext2D | null | undefined;
 const widths = new Map<string, number>();
 let currentFont = "";

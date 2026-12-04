@@ -36,7 +36,7 @@ import {
 } from "../engine/workbook";
 import type { Border, Sheet } from "../engine/workbook";
 import { CELL_PADDING, shownAt } from "./display";
-import { fontOf, fontPixels, textWidth } from "./measure";
+import { fontCss, fontOf, fontPixels, textWidth } from "./measure";
 
 export const ROW_HEADER_WIDTH = 40;
 export const COL_HEADER_HEIGHT = 20;
@@ -248,13 +248,14 @@ function Pane(props: PaneProps) {
       top: box.top + 1,
       width,
       height: box.height - 1,
-      font,
-      lineHeight: `${Math.round(fontPixels(style, zoom) * 1.2)}px`,
+      font: fontCss(style, zoom),
       color: style.color ?? shown.color,
       justifyContent: shown.spread ? "space-between" : shown.align === "left" ? "flex-start" : shown.align === "right" ? "flex-end" : "center",
-      alignItems: style.valign === "top" ? "flex-start" : style.valign === "middle" ? "center" : "flex-end",
+      alignItems: style.valign === "bottom" ? "flex-end" : style.valign === "middle" ? "center" : "flex-start",
       textDecoration: style.underline ? "underline" : undefined,
       textDecorationStyle: style.underline === "double" ? "double" : undefined,
+      // Text at the top of a cell sits a pixel clear of the gridline above.
+      paddingTop: style.valign === "bottom" || style.valign === "middle" ? 0 : zoom,
       paddingLeft: CELL_PADDING * zoom + (shown.align === "left" ? indent : 0),
       paddingRight: CELL_PADDING * zoom + (shown.align === "right" ? indent : 0),
     };
