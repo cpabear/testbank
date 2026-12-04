@@ -126,8 +126,377 @@
   background: #fff;
 }
 
+.ss-ribbon__tabs,
+.ss-ribbon__body {
+  position: relative;
+}
+
 .ss-ribbon__body {
   height: 110px;
+}
+
+/* Wider than the window as a rule: the arrows at its ends slide it along. */
+.ss-ribbon__strip {
+  display: flex;
+  height: 100%;
+  padding-left: 1px;
+  overflow: hidden;
+}
+
+.ss .ss-ribbon__slide {
+  position: absolute;
+  top: 0;
+  bottom: 17px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  border: 1px solid var(--ss-edge);
+  border-width: 0 1px;
+  background: #fff;
+}
+
+.ss .ss-ribbon__slide--left {
+  left: 0;
+}
+
+.ss .ss-ribbon__slide--right {
+  right: 0;
+}
+
+.ss .ss-ribbon__fold {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 17px;
+  background: #fff;
+}
+
+.ss-ribbon__tabs .ss-ribbon__fold {
+  right: 2px;
+  bottom: 5px;
+}
+
+.ss .ss-ribbon__slide:hover,
+.ss .ss-ribbon__fold:hover {
+  background: #e6e6e6;
+}
+
+.ss-group {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  padding: 0 5px;
+  border-right: 1px solid #e1e1e1;
+}
+
+.ss-group__body {
+  display: flex;
+  align-items: flex-start;
+  height: 92px;
+}
+
+.ss-group__label {
+  height: 18px;
+  color: #666;
+  font-size: 11px;
+  line-height: 14px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Two rows of small controls, or three, stacked beside the tall buttons. */
+.ss-rows {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  margin-top: 9px;
+}
+
+.ss-rows + .ss-rows {
+  margin-left: 8px;
+}
+
+.ss-row {
+  display: flex;
+  align-items: center;
+  height: 39px;
+}
+
+.ss .ss-row--apart > .ss-rb + .ss-rb {
+  margin-left: 4px;
+}
+
+.ss-rows--text {
+  padding-left: 8px;
+  border-left: 1px solid #e1e1e1;
+}
+
+.ss-rows--three {
+  margin-top: 1px;
+}
+
+.ss-rows--three .ss-row {
+  height: 30px;
+}
+
+/* A hairline between two clusters of buttons in a row. */
+.ss-rule {
+  flex: none;
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: #d9d9d9;
+}
+
+.ss .ss-rb {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  color: #333;
+  font-size: 12px;
+  line-height: 1.15;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.ss .ss-rb:hover,
+.ss .ss-rb--open {
+  background: #e6e6e6;
+}
+
+.ss .ss-rb--on,
+.ss .ss-rb--on:hover {
+  background: #d5d5d5;
+}
+
+.ss .ss-rb--icon {
+  width: 24px;
+  height: 24px;
+}
+
+.ss .ss-rb--split {
+  gap: 5px;
+  width: 38px;
+  height: 26px;
+}
+
+.ss .ss-rb--text {
+  gap: 6px;
+  height: 28px;
+  padding: 0 6px 0 5px;
+}
+
+.ss .ss-rb--lead {
+  padding-right: 4px;
+}
+
+.ss .ss-rb--tail {
+  width: 15px;
+  height: 28px;
+}
+
+.ss .ss-rb--big {
+  flex-direction: column;
+  justify-content: flex-start;
+  min-width: 50px;
+  max-width: 76px;
+  height: 87px;
+  margin-top: 1px;
+  padding: 9px 5px 0;
+  text-align: center;
+  white-space: normal;
+}
+
+.ss-rb--big .ss-icon {
+  margin-bottom: 6px;
+}
+
+.ss-rb--big .ss-rb__caret {
+  margin-top: 5px;
+}
+
+.ss .ss-rb--check {
+  gap: 6px;
+  justify-content: flex-start;
+  height: 24px;
+  padding: 0 8px 0 4px;
+  font-size: 13px;
+}
+
+.ss-rb--check input {
+  width: 13px;
+  height: 13px;
+  accent-color: var(--ss-blue);
+}
+
+.ss-rb__caret {
+  flex: none;
+  width: 0;
+  height: 0;
+  border: solid transparent;
+  border-width: 4px 3.5px 0;
+  border-top-color: #555;
+}
+
+.ss .ss-combo {
+  justify-content: space-between;
+  height: 26px;
+  padding: 0 6px;
+  border-color: #c6c6c6;
+  background: #fff;
+}
+
+.ss .ss-combo:hover,
+.ss .ss-combo.ss-rb--open {
+  border-color: #8a8a8a;
+  background: #fff;
+}
+
+.ss-combo > span:first-child {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+}
+
+.ss .ss-combo--font {
+  width: 100px;
+}
+
+.ss .ss-combo--size {
+  width: 50px;
+  margin-left: -1px;
+}
+
+.ss .ss-combo--format {
+  width: 117px;
+}
+
+/* The buttons that are a letter rather than a picture. */
+.ss-glyph {
+  color: var(--ss-blue);
+  font-size: 15px;
+  line-height: 16px;
+}
+
+.ss-glyph--bold {
+  font-weight: 700;
+}
+
+.ss-glyph--italic {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+
+.ss-glyph--underline {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ss-glyph--double {
+  padding: 0 1px;
+  border-bottom: 3px double currentColor;
+  line-height: 14px;
+}
+
+.ss-glyph--grow {
+  font-size: 16px;
+}
+
+.ss-glyph--shrink {
+  font-size: 12px;
+}
+
+.ss-glyph--grow i,
+.ss-glyph--shrink i {
+  position: relative;
+  top: -6px;
+  margin-left: 1px;
+  color: var(--ss-blue);
+  font-size: 6px;
+  font-style: normal;
+}
+
+.ss-glyph--shrink i {
+  top: -4px;
+}
+
+.ss-glyph--percent {
+  font-weight: 700;
+}
+
+.ss-glyph--comma {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 8px;
+}
+
+.ss-glyph--color {
+  color: #333;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 13px;
+}
+
+/* A picture over a bar of the color it will apply. */
+.ss-inked {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 16px;
+  border-bottom: 3px solid;
+}
+
+.ss-inked .ss-icon {
+  height: 14px;
+}
+
+.ss-icon {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  color: var(--ss-blue, #367fc9);
+}
+
+.ss-icon text {
+  stroke: none;
+  font-family: Roboto, Arial, sans-serif;
+}
+
+.ss-icon .a {
+  stroke: #ef6c33;
+}
+
+.ss-icon .k {
+  stroke: #5b5b5b;
+}
+
+.ss-icon .f {
+  fill: currentColor;
+  stroke: none;
+}
+
+.ss-icon .fa {
+  fill: #ef6c33;
+  stroke: none;
+}
+
+.ss-icon .fk {
+  fill: #5b5b5b;
+  stroke: none;
 }
 
 /* ---- Formula bar ------------------------------------------------------ */
@@ -873,6 +1242,90 @@
   background: #f1f1f1;
   color: #444;
   font-weight: 700;
+}
+
+/* A menu that is one picture, not a list: the colors, the cell styles. */
+.ss-menu--plain {
+  padding: 0;
+}
+
+.ss-palette {
+  width: 226px;
+  padding-bottom: 3px;
+}
+
+.ss-palette__row {
+  display: flex;
+  gap: 3px;
+  padding: 0 9px;
+}
+
+.ss-palette__row--apart {
+  padding-top: 7px;
+  padding-bottom: 6px;
+}
+
+.ss-palette__row:has(+ .ss-menu__heading) {
+  padding-bottom: 8px;
+}
+
+.ss-menu .ss-swatch {
+  display: block;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border: 1px solid #c6c6c6;
+  cursor: default;
+}
+
+.ss-menu .ss-swatch:hover {
+  border-color: #fff;
+  outline: 1px solid #f29436;
+}
+
+.ss-menu .ss-swatch--none {
+  width: 16px;
+  height: 16px;
+  background: linear-gradient(to top right, transparent 45%, #e03b3b 45% 55%, transparent 55%) #fff;
+}
+
+.ss-menu .ss-palette__none {
+  margin-top: 2px;
+}
+
+.ss-gallery {
+  width: 452px;
+  padding-bottom: 4px;
+}
+
+.ss-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 9px 10px 10px;
+}
+
+.ss-menu .ss-gallery__item {
+  height: 24px;
+  padding: 0 5px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 4px #e0e0e0;
+  color: #000;
+  font: 14px/1 Calibri, Carlito, Arial, sans-serif;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.ss-menu .ss-gallery__item:hover {
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 4px #f29436;
 }
 
 /* ---- Dialogs ---------------------------------------------------------- */

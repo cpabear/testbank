@@ -315,6 +315,26 @@ export function dropDuplicates(session: Session, calc: Calc): { session: Session
   return { session: next, removed, kept: rangeRows(body) - removed };
 }
 
+/** Dresses the data as a table: a strong header row over banded rows. */
+export const formatAsTable: Command = (session) => {
+  const range = dataRange(session);
+  const rule = { style: "thin" as const, color: "#8ea9db" };
+  return change(session, (sheet) =>
+    updateStyles(sheet, range, (style, row) => {
+      const header = row === range.top;
+      const banded = (row - range.top) % 2 === 1;
+      return {
+        ...style,
+        bold: header ? true : style.bold,
+        color: header ? "#ffffff" : style.color,
+        fill: header ? "#4472c4" : banded ? "#d9e1f2" : undefined,
+        top: rule,
+        bottom: rule,
+      };
+    }),
+  );
+};
+
 export const fill =
   (direction: "down" | "right" | "up" | "left"): Command =>
   (session) => {
