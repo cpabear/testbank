@@ -3005,3 +3005,361 @@
 .ss-dialog:focus {
   outline: none;
 }
+
+/* ---- Names, rich text, tags and the sheet tab's commands ---------------- */
+
+.ss-work {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.ss-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.ss-body--left {
+  flex-direction: row;
+}
+
+.ss-body--right {
+  flex-direction: row-reverse;
+}
+
+.ss-body > .ss-grid {
+  min-width: 0;
+}
+
+.ss-body > .ss-tabs {
+  flex: none;
+  border-top: 1px solid var(--ss-edge);
+  background: #f6f6f6;
+}
+
+.ss-body--top > .ss-tabs {
+  height: 26px;
+}
+
+.ss-body--top > .ss-tabs::after {
+  display: none;
+}
+
+.ss .ss-body--top .ss-tab {
+  margin-top: 1px;
+  border-top-color: transparent;
+  border-bottom: 0;
+}
+
+.ss-tabs--side {
+  flex-direction: column;
+  width: 112px;
+  min-width: 0;
+  padding: 6px 0 0;
+}
+
+.ss-body--left > .ss-tabs--side {
+  border-right: 1px solid #c1c1c1;
+}
+
+.ss-body--right > .ss-tabs--side {
+  border-left: 1px solid #c1c1c1;
+}
+
+.ss-tabs--side::after {
+  display: none;
+}
+
+.ss-tabs--side .ss-tabs__strip {
+  flex-direction: column;
+  margin-left: 0;
+  overflow-y: auto;
+}
+
+.ss .ss-tabs--side .ss-tab {
+  width: 100%;
+  margin-top: 0;
+  border: 0;
+  text-align: left;
+}
+
+.ss .ss-tabs--side .ss-tab--on {
+  box-shadow: inset 3px 0 var(--ss-green);
+}
+
+.ss .ss-tabs--side .ss-tabs__add {
+  align-self: flex-start;
+  height: 26px;
+  margin: 2px 0 0 4px;
+}
+
+/* A colored tab is filled with its color; in front it keeps a band of it. */
+.ss .ss-tab--colored {
+  background: var(--ss-tab-color);
+  color: var(--ss-tab-ink);
+}
+
+.ss .ss-tab--colored:hover {
+  color: var(--ss-tab-ink);
+  filter: brightness(1.08);
+}
+
+.ss .ss-tab--colored.ss-tab--on {
+  background: linear-gradient(#fff 35%, var(--ss-tab-color) 190%);
+  box-shadow: inset 0 -3px var(--ss-tab-color);
+  color: #222;
+}
+
+.ss .ss-tabs--side .ss-tab--colored.ss-tab--on {
+  box-shadow: inset 4px 0 var(--ss-tab-color);
+}
+
+/* The Selection pane, docked beside the cells. */
+.ss-pane-side {
+  flex: none;
+  width: 208px;
+  padding: 10px 10px 0;
+  border-top: 1px solid var(--ss-edge);
+  border-left: 1px solid #c8c8c8;
+  box-sizing: border-box;
+  background: #fff;
+  font-size: 13px;
+}
+
+.ss-pane-side header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.ss-pane-side h2 {
+  margin: 0;
+  color: var(--ss-green);
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.ss .ss-pane-side header button {
+  width: 22px;
+  height: 22px;
+  color: #444;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.ss-pane-side__bar {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #d6d6d6;
+}
+
+.ss-pane-side__bar span {
+  flex: 1;
+}
+
+.ss .ss-pane-side .ss-button {
+  min-width: 0;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid #c4c4c4;
+  background: #fdfdfd;
+  font-size: 12px;
+}
+
+.ss .ss-pane-side__step {
+  width: 16px;
+  height: 18px;
+  border: 1px solid #ababab;
+  font-size: 8px;
+}
+
+.ss .ss-pane-side button:disabled {
+  color: #9a9a9a;
+}
+
+.ss-pane-side__none {
+  margin: 12px 2px;
+  color: #777;
+  line-height: 1.4;
+}
+
+/* Name Manager and New Name. */
+.ss-dialog--names {
+  width: 620px;
+}
+
+.ss-names__bar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.ss-form .ss-names__filter {
+  margin: 0 0 0 auto;
+}
+
+.ss-form .ss-names__filter > span:first-child {
+  min-width: 0;
+}
+
+.ss-form .ss-names__filter select {
+  flex: none;
+  width: 200px;
+}
+
+.ss-rules__list.ss-names__list {
+  height: 240px;
+}
+
+.ss-names__list tbody tr {
+  cursor: default;
+}
+
+.ss-rules__list.ss-names__list td:last-child {
+  text-align: left;
+}
+
+.ss-names__list td {
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ss-dialog--name {
+  width: 390px;
+}
+
+.ss-form .ss-name__scope {
+  flex: none;
+  width: 130px;
+}
+
+.ss-form .ss-name__comment {
+  align-items: flex-start;
+}
+
+.ss-form textarea {
+  flex: 1;
+  min-width: 0;
+  height: 64px;
+  padding: 4px 6px;
+  border: 1px solid #c4c4c4;
+  box-sizing: border-box;
+  background: #fff;
+  font: inherit;
+  resize: vertical;
+}
+
+/* Rich text. */
+.ss-dialog--richtext {
+  width: 630px;
+}
+
+.ss-dialog--richtext .ss-dialog__body {
+  padding: 8px 10px 0;
+}
+
+.ss-richtext__title {
+  margin: 4px 0 6px;
+  color: #d9652b;
+  font-size: 18px;
+}
+
+.ss-richtext__bar {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  padding: 3px 4px;
+  border-bottom: 1px solid #e3e3e3;
+  background: #fff;
+}
+
+.ss-richtext__bar select {
+  height: 24px;
+  border: 0;
+  background: #fff;
+  font-size: 12px;
+}
+
+.ss-richtext__bar select:first-child {
+  width: 124px;
+}
+
+.ss .ss-richtext__bar button {
+  min-width: 26px;
+  height: 24px;
+  padding: 0 5px;
+  color: #333;
+  font-size: 13px;
+}
+
+.ss .ss-richtext__bar button:hover,
+.ss .ss-richtext__bar button[aria-pressed="true"] {
+  background: #dcdcdc;
+}
+
+.ss-richtext__bar sup,
+.ss-richtext__bar sub {
+  font-size: 9px;
+}
+
+.ss-richtext__color span {
+  border-bottom: 3px solid;
+  line-height: 1;
+}
+
+.ss-richtext__color i {
+  margin-left: 3px;
+  font-size: 9px;
+  font-style: normal;
+}
+
+.ss-richtext__box {
+  height: 190px;
+  padding: 8px 10px;
+  background: #fff;
+  outline: none;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.ss-dialog--richtext .ss-dialog__buttons {
+  padding: 10px 0 10px;
+}
+
+/* Tags, Move or Copy, Unhide. */
+.ss-dialog--tag {
+  width: 336px;
+}
+
+.ss-form .ss-dialog--tag label > span:first-child,
+.ss-dialog--tag .ss-form label > span:first-child {
+  min-width: 34px;
+}
+
+.ss-dialog--tag .ss-button {
+  min-width: 70px;
+}
+
+.ss-dialog--movesheet {
+  width: 330px;
+}
+
+.ss-dialog--movesheet .ss-listbox {
+  align-items: stretch;
+  margin-bottom: 8px;
+}
+
+.ss .ss-dialog--movesheet .ss-listbox select {
+  height: 96px;
+}

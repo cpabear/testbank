@@ -954,7 +954,15 @@ function rewriteFormulas(workbook: Workbook, change: (formula: string, sheet: Sh
     touched = true;
     return { ...sheet, cells };
   });
-  return touched ? { ...workbook, sheets } : workbook;
+  // A name is read from the sheet it is kept to; one for the whole workbook from no sheet at all.
+  const nowhere = { id: -1, name: "" } as Sheet;
+  const names = workbook.names.map((entry) => {
+    const formula = change(entry.formula, workbook.sheets.find((sheet) => sheet.id === entry.scope) ?? nowhere);
+    if (formula === entry.formula) return entry;
+    touched = true;
+    return { ...entry, formula };
+  });
+  return touched ? { ...workbook, sheets, names } : workbook;
 }
 
 /** Whether a reference written on `home` with this sheet name points at `target`. */
@@ -1122,8 +1130,10 @@ export function addSheet(workbook: Workbook, at = workbook.sheets.length): Workb
 }
 
 export function removeSheet(workbook: Workbook, index: number): Workbook {
-  if (workbook.sheets.length <= 1) return workbook;
-  return { ...workbook, sheets: workbook.sheets.filter((_, at) => at !== index) };
+  const gone = workbook.sheets[index];
+  // The last sheet in view stays.
+  if (!gone || workbook.sheets.filter((sheet, at) => at !== index && !sheet.hidden).length === 0) return workbook;
+  return { ...workbook, sheets: workbook.sheets.filter((_, at) => at !== index), names: workbook.names.filter((entry) => entry.scope !== gone.id) };
 }
 
 /** Why a sheet name cannot be used, or null when it can. */

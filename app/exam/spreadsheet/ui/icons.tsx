@@ -363,6 +363,26 @@ export const icon = {
       <path className="k" d="M4.5 12h23M12 6.5v19" strokeWidth="2" />
     </>,
   ),
+  unfreeze: large(
+    <>
+      <path className="k" d="M4.5 6.5h23v19h-23zM4.5 12h23M4.5 16.5h23M4.5 21h23M12 6.5v19M20 6.5v19" />
+      <path className="f" opacity=".45" d="M4.5 6.5h23V12h-23z" />
+    </>,
+  ),
+  selectionPane: large(
+    <>
+      <path d="M13 4.5h14.5v13H13z" fill="#f5c342" stroke="#c99a1c" />
+      <path className="k" d="M4.5 12.5h15v13h-15z" fill="#fff" />
+      <path className="k" d="M19 19l5.5 2.2-2.3 1 1.5 3-1.2.6-1.5-3-1.9 1.6z" fill="#fff" />
+    </>,
+  ),
+  nameManager: large(
+    <>
+      <path className="k" d="M5 13.5l8-7h13.5v19H5z" fill="#fff" />
+      <circle className="k" cx="10.5" cy="14.5" r="1.6" />
+      <path className="f" d="M13 17.5h10v1.4H13zM13 20.8h10v1.4H13z" />
+    </>,
+  ),
   showFormulas: large(
     <>
       <path className="k" d="M4.5 6.5h23v19h-23zM4.5 12h23" />

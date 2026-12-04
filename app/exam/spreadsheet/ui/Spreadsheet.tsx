@@ -14,11 +14,11 @@ import {
   change,
   commit,
   deleteSheet,
+  hideSheet,
   insertSheet,
   isReplay,
   move,
   redo,
-  reorderSheet,
   select,
   selectRange,
   scrollOf,
@@ -49,7 +49,10 @@ import {
   styleAt,
   usedRange,
 } from "../engine/workbook";
+import { visibleSheets } from "../engine/names";
 import type { DialogName, SheetApi } from "./api";
+import { SelectionPane } from "./namedialogs";
+import { Palette } from "./Palette";
 import {
   autofit,
   clear,
@@ -696,7 +699,7 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
 
   // ---- Menus --------------------------------------------------------------
 
-  const openMenu = (kind: "cell" | "row" | "col", x: number, y: number, cell?: CellRef) => {
+  const openMenu = (kind: "cell" | "row" | "col" | "corner", x: number, y: number, cell?: CellRef) => {
     const run = api.run;
     const sorting: MenuItem = {
       label: "Sort",
@@ -717,56 +720,95 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
           { label: "Format Comment...", onPick: () => api.open("formatComment") },
         ]
       : [{ label: "Insert Comment", onPick: () => writeNote(here) }];
+    const naming: MenuItem[] = [
+      { label: "Define Name...", onPick: () => api.open("newName") },
+      { label: "Tag...", onPick: () => api.open("tag", "cell") },
+    ];
+    const format: MenuItem = { label: "Format Cells...", onPick: () => api.open("formatCells") };
+    const line: MenuItem = { kind: "separator" };
     const items: MenuItem[] =
       kind === "cell"
         ? [
             { label: "Insert...", onPick: () => api.open("insertCells") },
             { label: "Delete...", onPick: () => api.open("deleteCells") },
             { label: "Clear Contents", onPick: () => run(clear("content")) },
-            { kind: "separator" },
+            line,
             { label: "Filter", onPick: () => run(filterByCell) },
             sorting,
-            { kind: "separator" },
+            line,
             ...comments,
-            { kind: "separator" },
-            { label: "Format Cells...", onPick: () => api.open("formatCells") },
+            line,
+            format,
+            line,
+            { label: "Rich text...", onPick: () => api.open("richText") },
+            ...naming,
           ]
-        : [
-            { label: "Insert", onPick: () => run(insertLines(kind)) },
-            { label: "Delete", onPick: () => run(deleteLines(kind)) },
-            { label: "Clear Contents", onPick: () => run(clear("content")) },
-            { kind: "separator" },
-            { label: "Hide", onPick: () => run(hide(kind, true)) },
-            { label: "Unhide", onPick: () => run(hide(kind, false)) },
-            { kind: "separator" },
-            kind === "row"
-              ? { label: "Row Height...", onPick: () => api.open("rowHeight") }
-              : { label: "Column Width...", onPick: () => api.open("colWidth") },
-            {
-              label: kind === "row" ? "AutoFit Row Height" : "AutoFit Column Width",
-              onPick: () => run(autofit(kind, calc)),
-            },
-          ];
+        : kind === "corner"
+          ? [{ label: "Clear Contents", onPick: () => run(clear("content")) }, line, { label: "Filter", onPick: () => run(filterByCell) }, sorting, line, ...comments, line, format, line, ...naming]
+          : [
+              { label: "Insert", onPick: () => run(insertLines(kind)) },
+              { label: "Delete", onPick: () => run(deleteLines(kind)) },
+              { label: "Clear Contents", onPick: () => run(clear("content")) },
+              line,
+              format,
+              { label: "Tag...", onPick: () => api.open("tag", "cell") },
+              line,
+              kind === "row" ? { label: "Row Height...", onPick: () => api.open("rowHeight") } : { label: "Column Width...", onPick: () => api.open("colWidth") },
+              { label: "Hide", onPick: () => run(hide(kind, true)) },
+              { label: "Unhide...", onPick: () => run(hide(kind, false)) },
+              line,
+              { label: "Headers...", onPick: () => api.open("headers") },
+            ];
     setMenu({ items, place: { x, y }, label: "Cell commands" });
   };
 
   const [renaming, setRenaming] = useState<number | null>(null);
   const openTabMenu = (index: number, x: number, y: number) => {
-    const count = session.workbook.sheets.length;
+    const { sheets } = session.workbook;
+    const shown = visibleSheets(session.workbook).length;
+    const target = sheets[index];
+    const color = (tabColor: string | undefined) => update((s) => commit(s, mapSheet(s.workbook, index, (each) => ({ ...each, tabColor }))));
     setMenu({
       label: "Sheet commands",
       place: { x, y, flipY: y },
       items: [
         { label: "Insert", onPick: () => update((s) => insertSheet(s, index)) },
-        { label: "Delete", disabled: count < 2, onPick: () => update((s) => deleteSheet(s, index)) },
-        { label: "Rename", onPick: () => setRenaming(index) },
-        { kind: "separator" },
-        { label: "Move Left", disabled: index === 0, onPick: () => update((s) => reorderSheet(s, index, index - 1)) },
+        { label: "Delete", disabled: shown < 2, onPick: () => update((s) => deleteSheet(s, index)) },
+        { label: "Move or Copy...", onPick: () => api.open("moveSheet", index) },
         {
-          label: "Move Right",
-          disabled: index === count - 1,
-          onPick: () => update((s) => reorderSheet(s, index, index + 1)),
+          label: "SheetTab Position",
+          submenu: (["left", "right", "bottom", "top"] as const).map((side) => ({
+            label: side[0].toUpperCase() + side.slice(1),
+            onPick: () => update((s) => setView(s, { tabPosition: side })),
+          })),
         },
+        target.protection
+          ? { label: "Unprotect Sheet", onPick: () => api.run((s) => change(s, (each) => ({ ...each, protection: null }))) }
+          : { label: "Protect Sheet...", onPick: () => api.open("protect") },
+        {
+          label: "Tab Color",
+          submenu: [
+            {
+              kind: "custom",
+              render: (close) => (
+                <Palette
+                  none="No Color"
+                  onPick={(picked) => {
+                    close();
+                    color(picked);
+                  }}
+                  onMore={() => {
+                    close();
+                    api.open("moreColors", { color: target.tabColor, onPick: color });
+                  }}
+                />
+              ),
+            },
+          ],
+        },
+        { label: "Hide", disabled: shown < 2, onPick: () => update((s) => hideSheet(s, index, true)) },
+        { label: "Unhide...", disabled: sheets.every((each) => !each.hidden), onPick: () => api.open("unhideSheet") },
+        { label: "Tag...", onPick: () => api.open("tag", "sheet") },
       ],
     });
   };
@@ -799,6 +841,39 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
 
   const editingHere = edit && edit.sheetId === sheet.id ? edit.cell : null;
   const shownEntry = inputText(getCell(sheet, at.row, at.col));
+
+  const position = session.view.tabPosition;
+  const sheetTabs = session.view.tabStrip ? (
+    <SheetTabs
+      side={position === "left" || position === "right"}
+      sheets={session.workbook.sheets}
+      active={session.active}
+      canAdd={session.view.newTab}
+      renaming={renaming}
+      onShow={(index) => {
+        // A formula being typed can go on to point at another sheet.
+        if (edit && edit.text.startsWith("=")) {
+          setEdit({ ...edit, where: "bar", stamp: edit.stamp + 1 });
+          update((s) => showSheet(s, index));
+        } else leaveEdit((s) => showSheet(s, index));
+      }}
+      onAdd={() => leaveEdit((s) => insertSheet(s))}
+      onMenu={(index, x, y) => {
+        if (leaveEdit((s) => showSheet(s, index))) openTabMenu(index, x, y);
+      }}
+      onStartRename={(index) => {
+        if (leaveEdit((s) => showSheet(s, index))) setRenaming(index);
+      }}
+      onRename={(index, name) => {
+        setRenaming(null);
+        grid.current?.focus();
+        if (name === null || name === session.workbook.sheets[index].name) return;
+        const problem = sheetNameProblem(session.workbook, index, name);
+        if (problem) setNotice(problem);
+        else update((s) => commit(s, renameSheet(s.workbook, index, name)));
+      }}
+    />
+  ) : null;
 
   return (
     <div className="ss" onContextMenu={(event) => event.preventDefault()}>
@@ -848,6 +923,9 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
           )
         }
       />
+      <div className="ss-work">
+        <div className={`ss-body ss-body--${position}`}>
+          {position !== "bottom" && sheetTabs}
       <Grid
         ref={grid}
         session={session}
@@ -886,39 +964,11 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
           onCut: (event) => onCopy(event, true),
           onPaste,
         }}
-        tabs={
-          session.view.tabStrip ? (
-            <SheetTabs
-              sheets={session.workbook.sheets}
-              active={session.active}
-              canAdd={session.view.newTab}
-              renaming={renaming}
-              onShow={(index) => {
-                // A formula being typed can go on to point at another sheet.
-                if (edit && edit.text.startsWith("=")) {
-                  setEdit({ ...edit, where: "bar", stamp: edit.stamp + 1 });
-                  update((s) => showSheet(s, index));
-                } else leaveEdit((s) => showSheet(s, index));
-              }}
-              onAdd={() => leaveEdit((s) => insertSheet(s))}
-              onMenu={(index, x, y) => {
-                if (leaveEdit((s) => showSheet(s, index))) openTabMenu(index, x, y);
-              }}
-              onStartRename={(index) => {
-                if (leaveEdit((s) => showSheet(s, index))) setRenaming(index);
-              }}
-              onRename={(index, name) => {
-                setRenaming(null);
-                grid.current?.focus();
-                if (name === null || name === session.workbook.sheets[index].name) return;
-                const problem = sheetNameProblem(session.workbook, index, name);
-                if (problem) setNotice(problem);
-                else update((s) => commit(s, renameSheet(s.workbook, index, name)));
-              }}
-            />
-          ) : null
-        }
-      />
+        tabs={position === "bottom" ? sheetTabs : null}
+        />
+        </div>
+        {session.view.selectionPane && <SelectionPane onClose={() => update((s) => setView(s, { selectionPane: false }))} />}
+      </div>
       <StatusBar
         mode={edit ? (edit.mode === "enter" ? "Enter" : "Edit") : "Ready"}
         totals={totals}

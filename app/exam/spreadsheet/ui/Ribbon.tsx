@@ -10,6 +10,7 @@ import {
   change,
   deleteSheet,
   insertSheet,
+  scrollOf,
   scrollTo,
   selectedRange,
   setView,
@@ -261,7 +262,7 @@ const SUMS = [
   ["Min", "MIN"],
 ] as const;
 
-type Toggle = Exclude<keyof ViewOptions, "zoom">;
+type Toggle = "rowHeaders" | "colHeaders" | "verticalLines" | "horizontalLines" | "tabStrip" | "newTab";
 
 export function Ribbon({ api }: { api: SheetApi }) {
   const { session, calc, run } = api;
@@ -330,6 +331,14 @@ export function Ribbon({ api }: { api: SheetApi }) {
     run((s) => {
       const frozen = change(s, (current) => ({ ...current, frozenRows: rows, frozenCols: cols }));
       return scrollTo(frozen, rows, cols);
+    });
+  /** Holds the last rows or columns in place; the view stays where it is, short of them. */
+  const freezeEnd = (lines: { frozenEndRows?: number; frozenEndCols?: number }) =>
+    run((s) => {
+      const frozen = change(s, (current) => ({ ...current, ...lines }));
+      const now = activeSheet(frozen);
+      const view = scrollOf(frozen);
+      return scrollTo(frozen, Math.min(view.row, now.rows - now.frozenEndRows - 1), Math.min(view.col, now.cols - now.frozenEndCols - 1));
     });
   const palette = (none: string, now: string | undefined, pick: (color: string | undefined) => CellStyle) => (): MenuItem[] => [
     {
@@ -851,6 +860,9 @@ export function Ribbon({ api }: { api: SheetApi }) {
           }
         />
       </Group>
+      <Group label="Names">
+        <BigButton title="Name Manager" label="Name Manager" icon={icon.nameManager} onClick={() => api.open("names")} />
+      </Group>
       <Group label="Formula Auditing">
         <BigButton
           title="Show Formulas"
@@ -1027,12 +1039,32 @@ export function Ribbon({ api }: { api: SheetApi }) {
             },
             { label: "Freeze Top Row", onPick: () => freeze(1, 0) },
             { label: "Freeze First Column", onPick: () => freeze(0, 1) },
-            {
-              label: "Unfreeze Panes",
-              disabled: sheet.frozenRows === 0 && sheet.frozenCols === 0,
-              onPick: () => freeze(0, 0),
-            },
+            { label: "Freeze Bottom Row", onPick: () => freezeEnd({ frozenEndRows: 1 }) },
+            { label: "Freeze Last Column", onPick: () => freezeEnd({ frozenEndCols: 1 }) },
           ]}
+        />
+        <BigButton
+          title="Unfreeze Panes"
+          label="Unfreeze Panes"
+          icon={icon.unfreeze}
+          onClick={() =>
+            run((s) => {
+              const was = activeSheet(s);
+              const view = scrollOf(s);
+              const next = change(s, (current) => ({ ...current, frozenRows: 0, frozenCols: 0, frozenEndRows: 0, frozenEndCols: 0 }));
+              // Lines that were held at the top or left stay in view once they are let go.
+              return next === s ? s : scrollTo(next, view.row <= was.frozenRows ? 0 : view.row, view.col <= was.frozenCols ? 0 : view.col);
+            })
+          }
+        />
+      </Group>
+      <Group label="Pane">
+        <BigButton
+          title="Selection Pane"
+          label="Selection Pane"
+          icon={icon.selectionPane}
+          pressed={view.selectionPane}
+          onClick={() => show({ selectionPane: !view.selectionPane })}
         />
       </Group>
     </>

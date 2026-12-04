@@ -33,7 +33,13 @@ export type DialogName =
   | "textToColumns"
   | "group"
   | "subtotal"
-  | "outlineSettings";
+  | "outlineSettings"
+  | "names"
+  | "newName"
+  | "richText"
+  | "tag"
+  | "moveSheet"
+  | "unhideSheet";
 
 /** What the ribbon, the menus and the dialogs are given to work with. */
 export interface SheetApi {
