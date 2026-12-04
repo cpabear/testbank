@@ -1,0 +1,887 @@
+import { describe, expect, it } from "vitest";
+
+import { parseCellName, parseRangeName, rangeName, columnName, columnIndex } from "./address";
+import { Calc } from "./evaluate";
+import { changeDecimals, editText, formatGeneral, formatValue, FORMATS } from "./format";
+import { isValidFormula, parseFormula, formulaText, shiftFormula, referencesIn } from "./formula";
+import { FUNCTIONS, FUNCTION_NAMES } from "./functions";
+import { parseInput } from "./input";
+import { CellError } from "./values";
+import type { Scalar } from "./values";
+import {
+  addSheet,
+  applyBorders,
+  borderAt,
+  changeLines,
+  clearRange,
+  copyRange,
+  currentRegion,
+  fillRange,
+  fillWithin,
+  findCells,
+  getCell,
+  hasHeaderRow,
+  inputText,
+  mapSheet,
+  mergeRange,
+  newWorkbook,
+  pasteClip,
+  pasteText,
+  removeDuplicates,
+  renameSheet,
+  replaceInCells,
+  setCellInput,
+  setStyle,
+  shiftCells,
+  sortRange,
+} from "./workbook";
+import type { Workbook } from "./workbook";
+import {
+  activeCell,
+  advance,
+  change,
+  deleteSheet,
+  insertSheet,
+  move,
+  newSession,
+  redo,
+  select,
+  selectedRange,
+  undo,
+} from "./session";
+
+// ---- Helpers ------------------------------------------------------------
+
+function at(name: string) {
+  return parseCellName(name)!;
+}
+
+/** A one-sheet workbook from entries typed into named cells. */
+function book(entries: Record<string, string>, base: Workbook = newWorkbook(), sheet = 0): Workbook {
+  let workbook = base;
+  for (const [name, text] of Object.entries(entries)) {
+    const { row, col } = at(name);
+    workbook = mapSheet(workbook, sheet, (s) => setCellInput(s, row, col, text));
+  }
+  return workbook;
+}
+
+function plain(value: Scalar) {
+  return value instanceof CellError ? value.code : value;
+}
+
+function read(workbook: Workbook, name: string, sheet = 0) {
+  const { row, col } = at(name);
+  return plain(new Calc(workbook).value(sheet, row, col));
+}
+
+/** The value of one formula, optionally over some cells. */
+function calc(formula: string, entries: Record<string, string> = {}) {
+  return read(book({ ...entries, T200: formula }), "T200");
+}
+
+function formula(workbook: Workbook, name: string, sheet = 0) {
+  const { row, col } = at(name);
+  return getCell(workbook.sheets[sheet], row, col)?.formula;
+}
+
+function shown(value: Scalar, code?: string) {
+  return formatValue(value, code)?.text;
+}
+
+const narrow = (text: string) => text.length <= 8;
+
+// ---- Addresses ----------------------------------------------------------
+
+describe("addresses", () => {
+  it("names columns past Z", () => {
+    expect(columnName(0)).toBe("A");
+    expect(columnName(25)).toBe("Z");
+    expect(columnName(26)).toBe("AA");
+    expect(columnName(701)).toBe("ZZ");
+    expect(columnIndex("AA")).toBe(26);
+    expect(columnIndex("zz")).toBe(701);
+  });
+
+  it("reads cells and ranges", () => {
+    expect(parseCellName("$b$3")).toEqual({ row: 2, col: 1 });
+    expect(parseCellName("B0")).toBeNull();
+    expect(parseRangeName("C5:A1")).toEqual({ top: 0, left: 0, bottom: 4, right: 2 });
+    expect(rangeName({ top: 0, left: 0, bottom: 4, right: 2 })).toBe("A1:C5");
+    expect(rangeName({ top: 1, left: 1, bottom: 1, right: 1 })).toBe("B2");
+  });
+});
+
+// ---- Formulas -----------------------------------------------------------
+
+describe("the formula language", () => {
+  it("follows the usual order of operations", () => {
+    expect(calc("=1+2*3")).toBe(7);
+    expect(calc("=(1+2)*3")).toBe(9);
+    expect(calc("=2^3^2")).toBe(64);
+    expect(calc("=-2^2")).toBe(4);
+    expect(calc("=10%*50")).toBe(5);
+    expect(calc("=1+2&3")).toBe("33");
+    expect(calc("=2*3=6")).toBe(true);
+  });
+
+  it("joins and compares", () => {
+    expect(calc('="a"&"b"&1')).toBe("ab1");
+    expect(calc('="apple"<"Banana"')).toBe(true);
+    expect(calc('=1<"a"')).toBe(true);
+    expect(calc('="A"="a"')).toBe(true);
+    expect(calc("=1<>2")).toBe(true);
+    expect(calc("=A1=0")).toBe(true);
+    expect(calc('=A1=""')).toBe(true);
+  });
+
+  it("reads text as numbers where a number is needed", () => {
+    expect(calc('="3"+1')).toBe(4);
+    expect(calc("=TRUE+1")).toBe(2);
+    expect(calc('="50%"*2')).toBe(1);
+    expect(calc('="abc"+1')).toBe("#VALUE!");
+  });
+
+  it("gives the standard errors", () => {
+    expect(calc("=5/0")).toBe("#DIV/0!");
+    expect(calc("=SQRT(-1)")).toBe("#NUM!");
+    expect(calc("=NOSUCH(1)")).toBe("#NAME?");
+    expect(calc("=bogus")).toBe("#NAME?");
+    expect(calc("=NA()")).toBe("#N/A");
+    expect(calc("=Sheet9!A1")).toBe("#REF!");
+    expect(calc("=1+#N/A")).toBe("#N/A");
+    expect(calc("=10^400")).toBe("#NUM!");
+  });
+
+  it("follows references", () => {
+    const cells = { A1: "5", A2: "7", A3: "x", B1: "=A1*2", B2: "=$A$2+B1" };
+    expect(calc("=B2", cells)).toBe(17);
+    expect(calc("=SUM(A1:A3)", cells)).toBe(12);
+    expect(calc("=SUM(A:A)", cells)).toBe(12);
+    expect(calc("=SUM(1:1)", cells)).toBe(15);
+    expect(calc("=A9", cells)).toBe(0);
+    expect(calc("=A3", cells)).toBe("x");
+  });
+
+  it("reads other sheets, quoted names included", () => {
+    let workbook = addSheet(book({ A1: "=Sheet2!B2+1", A2: "='My Data'!B2" }));
+    workbook = addSheet(workbook);
+    workbook = renameSheet(workbook, 2, "My Data");
+    workbook = book({ B2: "10" }, workbook, 1);
+    workbook = book({ B2: "20" }, workbook, 2);
+    expect(read(workbook, "A1")).toBe(11);
+    expect(read(workbook, "A2")).toBe(20);
+  });
+
+  it("reads a loop as 0 where it closes", () => {
+    expect(read(book({ A1: "=A1" }), "A1")).toBe(0);
+    expect(read(book({ A1: "=B1+1", B1: "=A1+1" }), "A1")).toBe(2);
+  });
+
+  it("picks the cell on its own row from a column", () => {
+    const workbook = book({ A1: "1", A2: "2", A3: "3", C2: "=A1:A3*10", C9: "=A1:A3" });
+    expect(read(workbook, "C2")).toBe(20);
+    expect(read(workbook, "C9")).toBe("#VALUE!");
+  });
+
+  it("writes formulas back out in a settled spelling", () => {
+    expect(formulaText(parseFormula("sum( a1:b2 , 3 )*-(2+ x)"))).toBe("SUM(A1:B2,3)*-(2+x)");
+    expect(formulaText(parseFormula("'It''s'!$A1&\"q\"\"q\""))).toBe("'It''s'!$A1&\"q\"\"q\"");
+    expect(formulaText(parseFormula("IF(A1,,2)"))).toBe("IF(A1,,2)");
+    expect(formulaText(parseFormula("LOG10(100)+A1B"))).toBe("LOG10(100)+A1B");
+  });
+
+  it("rejects what it cannot read", () => {
+    expect(isValidFormula("1+")).toBe(false);
+    expect(isValidFormula("SUM(1,2")).toBe(false);
+    expect(isValidFormula("1 2")).toBe(false);
+    expect(isValidFormula("A1:")).toBe(false);
+    expect(isValidFormula("SUM(A1:A2)")).toBe(true);
+  });
+
+  it("shifts relative references and keeps absolute ones", () => {
+    const size = { rows: 200, cols: 20 };
+    expect(shiftFormula("A1+$A1+A$1+$A$1", 1, 1, size)).toBe("B2+$A2+B$1+$A$1");
+    expect(shiftFormula("SUM(A1:B2)", 2, 0, size)).toBe("SUM(A3:B4)");
+    expect(shiftFormula("A1", -1, 0, size)).toBe("#REF!");
+    expect(shiftFormula("SUM(B:B)", 0, 1, size)).toBe("SUM(C:C)");
+  });
+
+  it("finds the references in a formula being typed", () => {
+    const found = referencesIn("SUM(A1:B2)+C3*");
+    expect(found.map((item) => item.token.text)).toEqual(["A1:B2", "C3"]);
+    expect(found[0].token.start).toBe(4);
+  });
+});
+
+// ---- Functions ----------------------------------------------------------
+
+describe("functions", () => {
+  const cells = { A1: "1", A2: "2", A3: "3", A4: "4", A5: "text", A6: "TRUE", B1: "10", B2: "20", B3: "30", B4: "40" };
+
+  it("every function has a description and a category", () => {
+    expect(FUNCTION_NAMES.length).toBeGreaterThan(180);
+    for (const name of FUNCTION_NAMES) {
+      const spec = FUNCTIONS[name];
+      expect(spec.about.length, name).toBeGreaterThan(5);
+      expect(spec.syntax.startsWith(`${name}(`), name).toBe(true);
+      expect(spec.min, name).toBeLessThanOrEqual(spec.max);
+    }
+  });
+
+  it("adds and counts", () => {
+    expect(calc("=SUM(A1:A6)", cells)).toBe(10);
+    expect(calc('=SUM(1,"2",TRUE)', cells)).toBe(4);
+    expect(calc("=AVERAGE(A1:A6)", cells)).toBe(2.5);
+    expect(calc("=COUNT(A1:A6)", cells)).toBe(4);
+    expect(calc("=COUNTA(A1:A7)", cells)).toBe(6);
+    expect(calc("=COUNTBLANK(A1:A8)", cells)).toBe(2);
+    expect(calc("=MAX(A1:B4)", cells)).toBe(40);
+    expect(calc("=MIN(A1:B4)", cells)).toBe(1);
+    expect(calc("=PRODUCT(A1:A4)", cells)).toBe(24);
+    expect(calc("=SUMPRODUCT(A1:A4,B1:B4)", cells)).toBe(300);
+    expect(calc("=AVERAGE(C1:C3)", cells)).toBe("#DIV/0!");
+    expect(calc("=SUM()", cells)).toBe("#VALUE!");
+  });
+
+  it("applies conditions", () => {
+    expect(calc('=COUNTIF(A1:A4,">2")', cells)).toBe(2);
+    expect(calc("=COUNTIF(A1:A4,2)", cells)).toBe(1);
+    expect(calc('=COUNTIF(A1:A6,"t*")', cells)).toBe(1);
+    expect(calc('=SUMIF(A1:A4,">=2",B1:B4)', cells)).toBe(90);
+    expect(calc('=SUMIF(A1:A4,"<>2")', cells)).toBe(8);
+    expect(calc('=SUMIFS(B1:B4,A1:A4,">1",A1:A4,"<4")', cells)).toBe(50);
+    expect(calc('=AVERAGEIF(A1:A4,">2",B1:B4)', cells)).toBe(35);
+    expect(calc('=COUNTIFS(A1:A4,">1",B1:B4,"<40")', cells)).toBe(2);
+    expect(calc('=MAXIFS(B1:B4,A1:A4,"<3")', cells)).toBe(20);
+  });
+
+  it("rounds the way a person would", () => {
+    expect(calc("=ROUND(2.5,0)")).toBe(3);
+    expect(calc("=ROUND(-2.5,0)")).toBe(-3);
+    expect(calc("=ROUND(1.005,2)")).toBe(1.01);
+    expect(calc("=ROUND(1234.567,-2)")).toBe(1200);
+    expect(calc("=ROUNDUP(1.1,0)")).toBe(2);
+    expect(calc("=ROUNDUP(-1.1,0)")).toBe(-2);
+    expect(calc("=ROUNDDOWN(-1.9,0)")).toBe(-1);
+    expect(calc("=ROUNDDOWN(1.19,1)")).toBe(1.1);
+    expect(calc("=INT(-1.5)")).toBe(-2);
+    expect(calc("=TRUNC(-1.5)")).toBe(-1);
+    expect(calc("=MOD(-3,2)")).toBe(1);
+    expect(calc("=MOD(5.5,2)")).toBe(1.5);
+    expect(calc("=CEILING(2.1,0.5)")).toBe(2.5);
+    expect(calc("=FLOOR(2.9,0.5)")).toBe(2.5);
+    expect(calc("=MROUND(7,5)")).toBe(5);
+    expect(calc("=ABS(-3)+SIGN(-9)+POWER(2,10)")).toBe(1026);
+  });
+
+  it("decides", () => {
+    expect(calc('=IF(1>2,"a","b")')).toBe("b");
+    expect(calc("=IF(TRUE,5)")).toBe(5);
+    expect(calc("=IF(FALSE,5)")).toBe(false);
+    expect(calc('=IFERROR(1/0,"none")')).toBe("none");
+    expect(calc("=IFERROR(4/2,0)")).toBe(2);
+    expect(calc('=IFNA(VLOOKUP(9,A1:B4,2,FALSE),"missing")', cells)).toBe("missing");
+    expect(calc("=AND(TRUE,1,2>1)")).toBe(true);
+    expect(calc("=OR(FALSE,0)")).toBe(false);
+    expect(calc("=NOT(TRUE)")).toBe(false);
+    expect(calc('=IFS(1>2,"a",2>1,"b")')).toBe("b");
+    expect(calc('=SWITCH(2,1,"one",2,"two","other")')).toBe("two");
+    expect(calc('=SWITCH(9,1,"one","other")')).toBe("other");
+    expect(calc("=IF(A1=1,B1,1/0)", cells)).toBe(10);
+  });
+
+  it("looks things up", () => {
+    expect(calc("=VLOOKUP(3,A1:B4,2,FALSE)", cells)).toBe(30);
+    expect(calc("=VLOOKUP(3.5,A1:B4,2)", cells)).toBe(30);
+    expect(calc("=VLOOKUP(0,A1:B4,2)", cells)).toBe("#N/A");
+    expect(calc("=VLOOKUP(3,A1:B4,3,FALSE)", cells)).toBe("#REF!");
+    expect(calc("=HLOOKUP(1,A1:B4,3,FALSE)", cells)).toBe(3);
+    expect(calc("=INDEX(B1:B4,2)", cells)).toBe(20);
+    expect(calc("=INDEX(A1:B4,4,2)", cells)).toBe(40);
+    expect(calc("=SUM(INDEX(A1:B4,0,2))", cells)).toBe(100);
+    expect(calc("=MATCH(30,B1:B4,0)", cells)).toBe(3);
+    expect(calc("=MATCH(35,B1:B4)", cells)).toBe(3);
+    expect(calc("=INDEX(A1:A4,MATCH(40,B1:B4,0))", cells)).toBe(4);
+    expect(calc('=XLOOKUP(20,B1:B4,A1:A4,"no")', cells)).toBe(2);
+    expect(calc('=XLOOKUP(21,B1:B4,A1:A4,"no")', cells)).toBe("no");
+    expect(calc('=CHOOSE(2,"a","b","c")')).toBe("b");
+    expect(calc("=ROW(B7)+COLUMN(B7)")).toBe(9);
+    expect(calc("=ROWS(A1:B4)*COLUMNS(A1:B4)")).toBe(8);
+    expect(calc("=SUM(OFFSET(A1,1,1,2,1))", cells)).toBe(50);
+    expect(calc('=INDIRECT("B"&2)', cells)).toBe(20);
+  });
+
+  it("handles text", () => {
+    expect(calc('=LEFT("hello",2)&RIGHT("hello",3)&MID("hello",2,2)')).toBe("helloel");
+    expect(calc('=LEN("hello")')).toBe(5);
+    expect(calc('=UPPER("a")&LOWER("B")&PROPER("jOHN o\'neil")')).toBe("AbJohn O'Neil");
+    expect(calc('=TRIM("  a   b  ")')).toBe("a b");
+    expect(calc('=CONCATENATE("a",1,TRUE)')).toBe("a1TRUE");
+    expect(calc('=TEXTJOIN(", ",TRUE,A1:A3,"")', cells)).toBe("1, 2, 3");
+    expect(calc('=FIND("l","hello")')).toBe(3);
+    expect(calc('=FIND("L","hello")')).toBe("#VALUE!");
+    expect(calc('=SEARCH("L?O","hello")')).toBe(3);
+    expect(calc('=SUBSTITUTE("a-b-c","-","+")')).toBe("a+b+c");
+    expect(calc('=SUBSTITUTE("a-b-c","-","+",2)')).toBe("a-b+c");
+    expect(calc('=REPLACE("abcdef",2,3,"X")')).toBe("aXef");
+    expect(calc('=REPT("ab",3)')).toBe("ababab");
+    expect(calc('=EXACT("a","A")')).toBe(false);
+    expect(calc('=VALUE("1,234.5")')).toBe(1234.5);
+    expect(calc('=TEXT(1234.5,"#,##0.00")')).toBe("1,234.50");
+    expect(calc('=TEXT(0.25,"0%")')).toBe("25%");
+    expect(calc('=TEXT(DATE(2024,1,15),"mmmm d, yyyy")')).toBe("January 15, 2024");
+    expect(calc("=FIXED(1234.567,1)")).toBe("1,234.6");
+    expect(calc("=DOLLAR(-1234.567)")).toBe("($1,234.57)");
+  });
+
+  it("works with dates", () => {
+    expect(calc("=DATE(2024,1,1)")).toBe(45292);
+    expect(calc("=DATE(2024,13,1)")).toBe(45658);
+    expect(calc("=YEAR(45292)*10000+MONTH(45292)*100+DAY(45292)")).toBe(20240101);
+    expect(calc("=EDATE(DATE(2024,1,31),1)=DATE(2024,2,29)")).toBe(true);
+    expect(calc("=EOMONTH(DATE(2024,1,15),1)=DATE(2024,2,29)")).toBe(true);
+    expect(calc("=DAYS(DATE(2024,3,1),DATE(2024,2,1))")).toBe(29);
+    expect(calc("=DAYS360(DATE(2024,1,1),DATE(2024,12,31))")).toBe(360);
+    expect(calc("=DAYS360(DATE(2024,1,30),DATE(2024,2,1))")).toBe(1);
+    expect(calc("=WEEKDAY(DATE(2024,1,1))")).toBe(2);
+    expect(calc("=WEEKDAY(DATE(2024,1,1),2)")).toBe(1);
+    expect(calc('=DATEDIF(DATE(2020,1,15),DATE(2024,3,10),"Y")')).toBe(4);
+    expect(calc('=DATEDIF(DATE(2020,1,15),DATE(2024,3,10),"M")')).toBe(49);
+    expect(calc('=DATEDIF(DATE(2020,1,15),DATE(2024,3,10),"YM")')).toBe(1);
+    expect(calc("=YEARFRAC(DATE(2024,1,1),DATE(2024,7,1))")).toBe(0.5);
+    expect(calc("=HOUR(0.75)*100+MINUTE(0.75)")).toBe(1800);
+    expect(calc("=TIME(12,30,0)")).toBeCloseTo(0.5208333, 6);
+    expect(calc("=NETWORKDAYS(DATE(2024,1,1),DATE(2024,1,7))")).toBe(5);
+    expect(calc("=WORKDAY(DATE(2024,1,5),1)=DATE(2024,1,8)")).toBe(true);
+    expect(calc('="1/2/2024"+1')).toBe(45294);
+    expect(calc('=DATEVALUE("1/2/2024")')).toBe(45293);
+  });
+
+  it("does the time value of money", () => {
+    expect(calc("=PMT(0.05/12,60,10000)")).toBeCloseTo(-188.7123, 3);
+    expect(calc("=PMT(0,10,1000)")).toBe(-100);
+    expect(calc("=PV(0.05,10,-100)")).toBeCloseTo(772.1735, 3);
+    expect(calc("=PV(0.08,5,0,-1000)")).toBeCloseTo(680.5832, 3);
+    expect(calc("=FV(0.05,10,-100)")).toBeCloseTo(1257.7893, 3);
+    expect(calc("=FV(0.05,10,-100,0,1)")).toBeCloseTo(1320.6787, 3);
+    expect(calc("=NPER(0.05,-100,1000)")).toBeCloseTo(14.2067, 3);
+    expect(calc("=RATE(60,-188.7123,10000)*12")).toBeCloseTo(0.05, 5);
+    expect(calc("=NPV(0.1,100,200,300)")).toBeCloseTo(481.5928, 3);
+    expect(calc("=IPMT(0.05/12,1,60,10000)")).toBeCloseTo(-41.6667, 3);
+    expect(calc("=PPMT(0.05/12,1,60,10000)")).toBeCloseTo(-147.0457, 3);
+    expect(calc("=CUMIPMT(0.05/12,60,10000,1,12,0)")).toBeCloseTo(-458.9955, 3);
+    expect(calc("=CUMPRINC(0.05/12,60,10000,1,12,0)")).toBeCloseTo(-1805.5522, 3);
+    expect(calc("=EFFECT(0.12,12)")).toBeCloseTo(0.126825, 6);
+    expect(calc("=NOMINAL(0.126825,12)")).toBeCloseTo(0.12, 6);
+  });
+
+  it("finds rates of return", () => {
+    const flows = { A1: "-1000", A2: "300", A3: "400", A4: "500", B1: "1/1/2024", B2: "1/1/2025", B3: "1/1/2026", B4: "1/1/2027" };
+    expect(calc("=IRR(A1:A4)", flows)).toBeCloseTo(0.088963, 5);
+    expect(calc("=NPV(IRR(A1:A4),A2:A4)+A1", flows)).toBeCloseTo(0, 6);
+    expect(calc("=MIRR(A1:A4,0.1,0.12)", flows)).toBeCloseTo(0.098157, 5);
+    expect(calc("=XNPV(0.1,A1:A4,B1:B4)", flows)).toBeCloseTo(-21.3, 0);
+    expect(calc("=XNPV(XIRR(A1:A4,B1:B4),A1:A4,B1:B4)", flows)).toBeCloseTo(0, 5);
+    expect(calc("=IRR(A2:A4)", flows)).toBe("#NUM!");
+  });
+
+  it("depreciates", () => {
+    expect(calc("=SLN(10000,1000,5)")).toBe(1800);
+    expect(calc("=SYD(10000,1000,5,1)")).toBe(3000);
+    expect(calc("=SYD(10000,1000,5,5)")).toBe(600);
+    expect(calc("=DDB(10000,1000,5,1)")).toBe(4000);
+    expect(calc("=DDB(10000,1000,5,2)")).toBe(2400);
+    expect(calc("=DDB(10000,1000,5,5)")).toBeCloseTo(296, 6);
+    expect(calc("=DB(10000,1000,5,1)")).toBeCloseTo(3690, 6);
+    expect(calc("=DB(10000,1000,5,2)")).toBeCloseTo(2328.39, 2);
+  });
+
+  it("summarizes data", () => {
+    expect(calc("=MEDIAN(A1:A4)", cells)).toBe(2.5);
+    expect(calc("=MODE(1,2,2,3,3,3)")).toBe(3);
+    expect(calc("=STDEV(A1:A4)", cells)).toBeCloseTo(1.290994, 6);
+    expect(calc("=STDEV.P(A1:A4)", cells)).toBeCloseTo(1.118034, 6);
+    expect(calc("=VAR(A1:A4)", cells)).toBeCloseTo(1.666667, 6);
+    expect(calc("=LARGE(B1:B4,2)", cells)).toBe(30);
+    expect(calc("=SMALL(B1:B4,2)", cells)).toBe(20);
+    expect(calc("=RANK(30,B1:B4)", cells)).toBe(2);
+    expect(calc("=PERCENTILE(A1:A4,0.5)", cells)).toBe(2.5);
+    expect(calc("=QUARTILE(A1:A4,1)", cells)).toBe(1.75);
+    expect(calc("=CORREL(A1:A4,B1:B4)", cells)).toBeCloseTo(1, 10);
+    expect(calc("=SLOPE(B1:B4,A1:A4)", cells)).toBeCloseTo(10, 10);
+    expect(calc("=INTERCEPT(B1:B4,A1:A4)", cells)).toBeCloseTo(0, 10);
+    expect(calc("=FORECAST(5,B1:B4,A1:A4)", cells)).toBeCloseTo(50, 10);
+    expect(calc("=SUBTOTAL(9,A1:A4)", cells)).toBe(10);
+  });
+
+  it("answers questions about values", () => {
+    expect(calc("=ISBLANK(C9)", cells)).toBe(true);
+    expect(calc("=ISBLANK(A1)", cells)).toBe(false);
+    expect(calc("=ISNUMBER(A1)", cells)).toBe(true);
+    expect(calc("=ISTEXT(A5)", cells)).toBe(true);
+    expect(calc("=ISLOGICAL(A6)", cells)).toBe(true);
+    expect(calc("=ISERROR(1/0)")).toBe(true);
+    expect(calc("=ISERR(NA())")).toBe(false);
+    expect(calc("=ISNA(NA())")).toBe(true);
+    expect(calc("=ISEVEN(4)")).toBe(true);
+    expect(calc("=ERROR.TYPE(1/0)")).toBe(2);
+  });
+});
+
+// ---- Typed entries ------------------------------------------------------
+
+describe("typed entries", () => {
+  it("reads numbers in their common spellings", () => {
+    expect(parseInput("42")).toEqual({ value: 42 });
+    expect(parseInput("-5")).toEqual({ value: -5 });
+    expect(parseInput(".5")).toEqual({ value: 0.5 });
+    expect(parseInput("5.")).toEqual({ value: 5 });
+    expect(parseInput("(500)")).toEqual({ value: -500 });
+    expect(parseInput("1,234")).toEqual({ value: 1234, format: "#,##0" });
+    expect(parseInput("1,234.50")).toEqual({ value: 1234.5, format: "#,##0.00" });
+    expect(parseInput("50%")).toEqual({ value: 0.5, format: "0%" });
+    expect(parseInput("12.5%")).toEqual({ value: 0.125, format: "0.00%" });
+    expect(parseInput("$1,234.50")).toEqual({ value: 1234.5, format: "$#,##0.00" });
+    expect(parseInput("-$5")).toEqual({ value: -5, format: "$#,##0" });
+    expect(parseInput("1e3")).toEqual({ value: 1000, format: "0.00E+00" });
+    expect(parseInput("1 1/2")).toEqual({ value: 1.5, format: "# ?/?" });
+  });
+
+  it("reads dates, times and logical values", () => {
+    expect(parseInput("1/2/2024")).toEqual({ value: 45293, format: "m/d/yyyy" });
+    expect(parseInput("1/2/24")).toEqual({ value: 45293, format: "m/d/yyyy" });
+    expect(parseInput("2024-01-02")).toEqual({ value: 45293, format: "m/d/yyyy" });
+    expect(parseInput("1/2", 2024)).toEqual({ value: 45293, format: "d-mmm" });
+    expect(parseInput("Jan 2, 2024")).toEqual({ value: 45293, format: "d-mmm-yy" });
+    expect(parseInput("12:30").value).toBeCloseTo(0.5208333, 6);
+    expect(parseInput("12:30").format).toBe("h:mm");
+    expect(parseInput("1:30 PM")).toEqual({ value: 0.5625, format: "h:mm AM/PM" });
+    expect(parseInput("true")).toEqual({ value: true });
+    expect(parseInput("2/30/2024")).toEqual({ value: "2/30/2024" });
+  });
+
+  it("leaves the rest as text", () => {
+    expect(parseInput("hello")).toEqual({ value: "hello" });
+    expect(parseInput("'123")).toEqual({ value: "123" });
+    expect(parseInput("1-2")).toEqual({ value: "1-2" });
+    expect(parseInput("12 apples")).toEqual({ value: "12 apples" });
+    expect(parseInput("")).toEqual({ value: null });
+  });
+});
+
+// ---- Number formats -----------------------------------------------------
+
+describe("number formats", () => {
+  it("shows General numbers in up to eleven characters", () => {
+    expect(formatGeneral(1234567.891)).toBe("1234567.891");
+    expect(formatGeneral(1 / 3)).toBe("0.333333333");
+    expect(formatGeneral(0.1 + 0.2)).toBe("0.3");
+    expect(formatGeneral(-5)).toBe("-5");
+    expect(formatGeneral(12345678901)).toBe("12345678901");
+    expect(formatGeneral(123456789012345)).toBe("1.23457E+14");
+    expect(formatGeneral(1e-10)).toBe("1E-10");
+    expect(formatGeneral(0)).toBe("0");
+  });
+
+  it("fits General numbers to a narrow cell", () => {
+    expect(formatGeneral(1 / 3, narrow)).toBe("0.333333");
+    expect(formatGeneral(1234567.891, narrow)).toBe("1234568");
+    expect(formatGeneral(123456789012345, narrow)).toBe("1.23E+14");
+    expect(formatGeneral(0.000012345, narrow)).toBe("1.23E-05");
+    expect(formatGeneral(0.0001234, narrow)).toBe("0.000123");
+    expect(formatGeneral(123456789, narrow)).toBe("1.23E+08");
+    expect(formatGeneral(123456789, (text) => text.length <= 3)).toBeNull();
+  });
+
+  it("applies digit placeholders", () => {
+    expect(shown(1234.5, "0.00")).toBe("1234.50");
+    expect(shown(1234567, "#,##0")).toBe("1,234,567");
+    expect(shown(-1234.5, "#,##0.00")).toBe("-1,234.50");
+    expect(shown(0.5, "#,##0.00")).toBe("0.50");
+    expect(shown(1234.5, "$#,##0.00")).toBe("$1,234.50");
+    expect(shown(0.256, "0%")).toBe("26%");
+    expect(shown(0.256, "0.00%")).toBe("25.60%");
+    expect(shown(1234.5, "0.00E+00")).toBe("1.23E+03");
+    expect(shown(0.00012, "0.0E+00")).toBe("1.2E-04");
+    expect(shown(123456789, "000-00-0000")).toBe("123-45-6789");
+    expect(shown(5, "000")).toBe("005");
+    expect(shown(1.5, "#.##")).toBe("1.5");
+    expect(shown(1234567, "#,##0,")).toBe("1,235");
+    expect(shown(2.675, "0.00")).toBe("2.68");
+  });
+
+  it("chooses a section by sign", () => {
+    expect(shown(-5, "#,##0.00;(#,##0.00)")).toBe("(5.00)");
+    expect(shown(5, "#,##0.00;(#,##0.00)")).toBe("5.00");
+    expect(shown(0, '0;-0;"zero"')).toBe("zero");
+    expect(formatValue(-5, "0;[Red]-0")?.color).toBe("#ff0000");
+    expect(shown("note", '0;-0;0;"<"@">"')).toBe("<note>");
+  });
+
+  it("writes dates and times", () => {
+    expect(shown(45293, "m/d/yyyy")).toBe("1/2/2024");
+    expect(shown(45293, "mm/dd/yy")).toBe("01/02/24");
+    expect(shown(45293, FORMATS.longDate)).toBe("Tuesday, January 02, 2024");
+    expect(shown(45293, "d-mmm-yy")).toBe("2-Jan-24");
+    expect(shown(0.5, FORMATS.time)).toBe("12:00:00 PM");
+    expect(shown(0.5208333333, "h:mm")).toBe("12:30");
+    expect(shown(0.75, "h:mm AM/PM")).toBe("6:00 PM");
+    expect(shown(45293.75, "m/d/yyyy h:mm")).toBe("1/2/2024 18:00");
+    expect(formatValue(-1, "m/d/yyyy")).toBeNull();
+  });
+
+  it("writes fractions", () => {
+    expect(shown(1.5, "# ?/?")).toBe("1 1/2");
+    expect(shown(0.25, "# ?/?")).toBe(" 1/4");
+    expect(shown(2, "# ?/?")).toBe("2    ");
+    expect(shown(1.3125, "# ??/??")).toBe("1  5/16");
+  });
+
+  it("spreads accounting formats across the cell", () => {
+    expect(formatValue(1234.5, FORMATS.accounting)?.spread).toEqual([" $", "1,234.50 "]);
+    expect(formatValue(-1234.5, FORMATS.accounting)?.spread).toEqual([" $", "(1,234.50)"]);
+    expect(formatValue(0, FORMATS.accounting)?.spread).toEqual([" $", "-   "]);
+    expect(shown("abc", FORMATS.accounting)).toBe(" abc ");
+  });
+
+  it("shows other kinds of value as they are", () => {
+    expect(shown(true)).toBe("TRUE");
+    expect(shown(new CellError("#N/A"), "0.00")).toBe("#N/A");
+    expect(shown("text", "0.00")).toBe("text");
+    expect(shown(null, "0.00")).toBe("");
+    expect(shown(12.5, "@")).toBe("12.5");
+  });
+
+  it("adds and removes decimal places", () => {
+    expect(changeDecimals("0.00", 1)).toBe("0.000");
+    expect(changeDecimals("0.0", -1)).toBe("0");
+    expect(changeDecimals("0", -1)).toBe("0");
+    expect(changeDecimals("0%", 1)).toBe("0.0%");
+    expect(changeDecimals("$#,##0.00", -1)).toBe("$#,##0.0");
+    expect(changeDecimals("0E+00", 1)).toBe("0.0E+00");
+    expect(changeDecimals(undefined, 1, 1234.5)).toBe("0.00");
+    expect(changeDecimals(undefined, -1, 1234.5)).toBe("0");
+    expect(changeDecimals("m/d/yyyy", 1)).toBe("m/d/yyyy");
+    expect(shown(1234.5, changeDecimals(FORMATS.accounting, 1))).toBe(" $1,234.500 ");
+  });
+
+  it("gives the editor something a person would type", () => {
+    expect(editText(45293, "m/d/yyyy")).toBe("1/2/2024");
+    expect(editText(0.5, "0%")).toBe("50%");
+    expect(editText(0.1 + 0.2)).toBe("0.3");
+    expect(editText(true)).toBe("TRUE");
+    expect(editText(undefined)).toBe("");
+  });
+});
+
+// ---- The workbook -------------------------------------------------------
+
+describe("the workbook", () => {
+  it("works out what was typed", () => {
+    const workbook = book({ A1: "50%", A2: "=sum(a1:a1", A3: "'007", A4: "1/2/2024", A5: "=TODAY()" });
+    const sheet = workbook.sheets[0];
+    expect(getCell(sheet, 0, 0)).toEqual({ value: 0.5, style: { format: "0%" } });
+    expect(getCell(sheet, 1, 0)).toEqual({ formula: "SUM(A1:A1)" });
+    expect(getCell(sheet, 2, 0)).toEqual({ value: "007" });
+    expect(inputText(getCell(sheet, 2, 0))).toBe("'007");
+    expect(inputText(getCell(sheet, 3, 0))).toBe("1/2/2024");
+    expect(inputText(getCell(sheet, 1, 0))).toBe("=SUM(A1:A1)");
+    expect(getCell(sheet, 4, 0)?.style?.format).toBe("m/d/yyyy");
+  });
+
+  it("keeps a cell's format when its value changes", () => {
+    let workbook = book({ A1: "50%" });
+    workbook = book({ A1: "25" }, workbook);
+    expect(getCell(workbook.sheets[0], 0, 0)).toEqual({ value: 0.25, style: { format: "0%" } });
+    workbook = book({ A1: "" }, workbook);
+    expect(getCell(workbook.sheets[0], 0, 0)).toEqual({ style: { format: "0%" } });
+    workbook = mapSheet(workbook, 0, (s) => clearRange(s, { top: 0, left: 0, bottom: 0, right: 0 }, "all"));
+    expect(getCell(workbook.sheets[0], 0, 0)).toBeUndefined();
+  });
+
+  it("rewrites formulas when rows are inserted and deleted", () => {
+    let workbook = book({ A1: "1", A2: "2", A3: "3", C5: "=SUM(A1:A3)+A2", D1: "=A3" });
+    workbook = changeLines(workbook, 0, "row", 1, 2);
+    expect(formula(workbook, "C7")).toBe("SUM(A1:A5)+A4");
+    expect(formula(workbook, "D1")).toBe("A5");
+    expect(read(workbook, "C7")).toBe(8);
+    expect(workbook.sheets[0].rows).toBe(202);
+    workbook = changeLines(workbook, 0, "row", 1, -2);
+    expect(formula(workbook, "C5")).toBe("SUM(A1:A3)+A2");
+    workbook = changeLines(workbook, 0, "row", 1, -1);
+    expect(formula(workbook, "C4")).toBe("SUM(A1:A2)+#REF!");
+    expect(read(workbook, "C4")).toBe("#REF!");
+    expect(read(workbook, "D1")).toBe(3);
+  });
+
+  it("rewrites formulas when columns are inserted and deleted", () => {
+    let workbook = book({ A1: "1", B1: "2", C1: "=A1+B1", A3: "=SUM(A1:C1)" });
+    workbook = changeLines(workbook, 0, "col", 0, 1);
+    expect(formula(workbook, "D1")).toBe("B1+C1");
+    expect(formula(workbook, "B3")).toBe("SUM(B1:D1)");
+    workbook = changeLines(workbook, 0, "col", 2, -1);
+    expect(formula(workbook, "C1")).toBe("B1+#REF!");
+    expect(formula(workbook, "B3")).toBe("SUM(B1:C1)");
+  });
+
+  it("follows a sheet through a rename", () => {
+    let workbook = addSheet(book({ A1: "=Sheet2!A1*2" }));
+    workbook = book({ A1: "21" }, workbook, 1);
+    workbook = renameSheet(workbook, 1, "Tax Data");
+    expect(formula(workbook, "A1")).toBe("'Tax Data'!A1*2");
+    expect(read(workbook, "A1")).toBe(42);
+    expect(renameSheet(workbook, 1, "sheet1")).toBe(workbook);
+  });
+
+  it("only rewrites references to the sheet that changed", () => {
+    let workbook = addSheet(book({ A5: "=A1+Sheet2!A1" }));
+    workbook = changeLines(workbook, 1, "row", 0, 1);
+    expect(formula(workbook, "A5")).toBe("A1+Sheet2!A2");
+  });
+
+  it("sorts rows, keeping empty cells last", () => {
+    let workbook = book({ A1: "pear", B1: "3", A2: "apple", B2: "1", A4: "fig", B4: "=B1+B2", C1: "=B1*2", C2: "=B2*2", C4: "=B4*2" });
+    const calc = new Calc(workbook);
+    const range = { top: 0, left: 0, bottom: 3, right: 2 };
+    workbook = mapSheet(workbook, 0, (s) =>
+      sortRange(s, range, [{ col: 0, descending: false }], (row, col) => calc.value(0, row, col)),
+    );
+    const names = [0, 1, 2, 3].map((row) => getCell(workbook.sheets[0], row, 0)?.value);
+    expect(names).toEqual(["apple", "fig", "pear", undefined]);
+    expect(formula(workbook, "C1")).toBe("B1*2");
+    expect(formula(workbook, "C3")).toBe("B3*2");
+    const again = new Calc(workbook);
+    const sortedDown = mapSheet(workbook, 0, (s) =>
+      sortRange(s, range, [{ col: 1, descending: true }], (row, col) => again.value(0, row, col)),
+    );
+    expect(getCell(sortedDown.sheets[0], 3, 0)).toBeUndefined();
+    expect(getCell(sortedDown.sheets[0], 2, 0)?.value).toBe("apple");
+  });
+
+  it("spots a heading row", () => {
+    const workbook = book({ A1: "Item", B1: "Cost", A2: "x", B2: "5", D1: "a", D2: "b" });
+    const calc = new Calc(workbook);
+    const valueAt = (row: number, col: number) => calc.value(0, row, col);
+    expect(hasHeaderRow({ top: 0, left: 0, bottom: 1, right: 1 }, valueAt)).toBe(true);
+    expect(hasHeaderRow({ top: 0, left: 3, bottom: 1, right: 3 }, valueAt)).toBe(false);
+  });
+
+  it("continues a series when filling", () => {
+    let workbook = book({ A1: "1", A2: "3", B1: "Jan", C1: "Item 1", D1: "7", E1: "=A1*2", F1: "1/31/2024", G1: "Mon", G2: "Wed" });
+    workbook = mapSheet(workbook, 0, (s) =>
+      fillRange(s, { top: 0, left: 0, bottom: 1, right: 6 }, { top: 0, left: 0, bottom: 4, right: 6 }, true),
+    );
+    const column = (col: number) => [2, 3, 4].map((row) => getCell(workbook.sheets[0], row, col)?.value);
+    expect(column(0)).toEqual([5, 7, 9]);
+    expect(column(6)).toEqual(["Fri", "Sun", "Tue"]);
+    workbook = book({ B1: "Jan", C1: "Item 1", D1: "7", F1: "1/31/2024" });
+    workbook = book({ E1: "=A1*2" }, workbook);
+    workbook = mapSheet(workbook, 0, (s) =>
+      fillRange(s, { top: 0, left: 1, bottom: 0, right: 5 }, { top: 0, left: 1, bottom: 2, right: 5 }, true),
+    );
+    const sheet = workbook.sheets[0];
+    expect([1, 2].map((row) => getCell(sheet, row, 1)?.value)).toEqual(["Feb", "Mar"]);
+    expect([1, 2].map((row) => getCell(sheet, row, 2)?.value)).toEqual(["Item 2", "Item 3"]);
+    expect([1, 2].map((row) => getCell(sheet, row, 3)?.value)).toEqual([7, 7]);
+    expect([1, 2].map((row) => getCell(sheet, row, 4)?.formula)).toEqual(["A2*2", "A3*2"]);
+    expect([1, 2].map((row) => getCell(sheet, row, 5)?.value)).toEqual([45323, 45324]);
+  });
+
+  it("fills up and to the left, and copies with Fill Down", () => {
+    let workbook = book({ A5: "10", A6: "20", C3: "=B3+1" });
+    workbook = mapSheet(workbook, 0, (s) =>
+      fillRange(s, { top: 4, left: 0, bottom: 5, right: 0 }, { top: 2, left: 0, bottom: 5, right: 0 }, true),
+    );
+    expect([2, 3].map((row) => getCell(workbook.sheets[0], row, 0)?.value)).toEqual([-10, 0]);
+    workbook = mapSheet(workbook, 0, (s) => fillWithin(s, { top: 2, left: 2, bottom: 4, right: 2 }, "down"));
+    expect(formula(workbook, "C5")).toBe("B5+1");
+    workbook = mapSheet(workbook, 0, (s) => fillWithin(s, { top: 2, left: 2, bottom: 2, right: 4 }, "right"));
+    expect(formula(workbook, "E3")).toBe("D3+1");
+  });
+
+  it("copies and pastes, adjusting formulas", () => {
+    let workbook = book({ A1: "1", A2: "2", B1: "=A1*10", B2: "=$A$1+A2" });
+    const clip = copyRange(workbook.sheets[0], { top: 0, left: 1, bottom: 1, right: 1 });
+    const pasted = pasteClip(workbook, 0, { top: 0, left: 3, bottom: 3, right: 3 }, clip);
+    workbook = pasted.workbook;
+    expect(pasted.range).toEqual({ top: 0, left: 3, bottom: 3, right: 3 });
+    expect(formula(workbook, "D1")).toBe("C1*10");
+    expect(formula(workbook, "D2")).toBe("$A$1+C2");
+    expect(formula(workbook, "D3")).toBe("C3*10");
+    expect(formula(workbook, "B1")).toBe("A1*10");
+  });
+
+  it("cuts and pastes, taking references along", () => {
+    let workbook = book({ A1: "5", B1: "=A1*2", C1: "=B1+A1" });
+    const clip = copyRange(workbook.sheets[0], { top: 0, left: 0, bottom: 0, right: 1 }, true);
+    workbook = pasteClip(workbook, 0, { top: 4, left: 0, bottom: 4, right: 0 }, clip).workbook;
+    expect(getCell(workbook.sheets[0], 0, 0)).toBeUndefined();
+    expect(formula(workbook, "B5")).toBe("A5*2");
+    expect(formula(workbook, "C1")).toBe("B5+A5");
+    expect(read(workbook, "C1")).toBe(15);
+  });
+
+  it("pastes plain text as rows and columns", () => {
+    const pasted = pasteText(newWorkbook().sheets[0], { row: 1, col: 1 }, "a\t1\r\nb\t=B2*2\n");
+    expect(pasted.range).toEqual({ top: 1, left: 1, bottom: 2, right: 2 });
+    expect(getCell(pasted.sheet, 1, 2)?.value).toBe(1);
+    expect(getCell(pasted.sheet, 2, 2)?.formula).toBe("B2*2");
+  });
+
+  it("pushes cells aside and pulls them back", () => {
+    let workbook = book({ A1: "1", B1: "2", C1: "3", A2: "=B1" });
+    workbook = shiftCells(workbook, 0, { top: 0, left: 1, bottom: 0, right: 1 }, "right");
+    expect(getCell(workbook.sheets[0], 0, 2)?.value).toBe(2);
+    expect(getCell(workbook.sheets[0], 0, 1)).toBeUndefined();
+    expect(formula(workbook, "A2")).toBe("C1");
+    workbook = shiftCells(workbook, 0, { top: 0, left: 1, bottom: 0, right: 1 }, "left");
+    expect(getCell(workbook.sheets[0], 0, 1)?.value).toBe(2);
+    expect(formula(workbook, "A2")).toBe("B1");
+  });
+
+  it("merges cells around the first value", () => {
+    let workbook = book({ B1: "kept", A2: "lost" });
+    workbook = mapSheet(workbook, 0, (s) => mergeRange(s, { top: 0, left: 0, bottom: 1, right: 1 }, "center"));
+    const sheet = workbook.sheets[0];
+    expect(getCell(sheet, 0, 0)).toEqual({ value: "kept", style: { align: "center" } });
+    expect(getCell(sheet, 1, 0)).toBeUndefined();
+    expect(sheet.merges).toEqual([{ top: 0, left: 0, bottom: 1, right: 1 }]);
+    const across = mergeRange(newWorkbook().sheets[0], { top: 0, left: 0, bottom: 1, right: 2 }, "across");
+    expect(across.merges).toHaveLength(2);
+  });
+
+  it("draws a border once, whichever cell it belongs to", () => {
+    let sheet = applyBorders(newWorkbook().sheets[0], { top: 1, left: 1, bottom: 2, right: 2 }, "outside");
+    expect(borderAt(sheet, 1, 1, "top")?.style).toBe("thin");
+    expect(borderAt(sheet, 0, 1, "bottom")?.style).toBe("thin");
+    expect(borderAt(sheet, 1, 1, "bottom")).toBeUndefined();
+    sheet = applyBorders(sheet, { top: 0, left: 1, bottom: 0, right: 1 }, "thickBottom");
+    expect(borderAt(sheet, 1, 1, "top")?.style).toBe("thick");
+    sheet = applyBorders(sheet, { top: 1, left: 1, bottom: 2, right: 2 }, "none");
+    expect(borderAt(sheet, 1, 1, "top")).toBeUndefined();
+    expect(Object.keys(sheet.cells)).toHaveLength(0);
+  });
+
+  it("finds and replaces", () => {
+    let workbook = book({ A1: "Cash", A2: "cash flow", A3: "=LEN(\"cash\")", B1: "other" });
+    const sheet = workbook.sheets[0];
+    const textAt = (row: number, col: number) => inputText(getCell(sheet, row, col));
+    const loose = { matchCase: false, wholeCell: false };
+    expect(findCells(sheet, "cash", loose, textAt)).toHaveLength(3);
+    expect(findCells(sheet, "cash", { matchCase: true, wholeCell: false }, textAt)).toHaveLength(2);
+    expect(findCells(sheet, "cash", { matchCase: false, wholeCell: true }, textAt)).toHaveLength(1);
+    const replaced = replaceInCells(sheet, findCells(sheet, "cash", loose, textAt), "cash", "Net", loose);
+    expect(replaced.changed).toBe(3);
+    workbook = mapSheet(workbook, 0, () => replaced.sheet);
+    expect(getCell(workbook.sheets[0], 1, 0)?.value).toBe("Net flow");
+    expect(read(workbook, "A3")).toBe(3);
+  });
+
+  it("removes repeated rows", () => {
+    const workbook = book({ A1: "a", B1: "1", A2: "b", B2: "2", A3: "A", B3: "1", A4: "c", B4: "3" });
+    const calc = new Calc(workbook);
+    const result = removeDuplicates(workbook.sheets[0], { top: 0, left: 0, bottom: 3, right: 1 }, (row, col) =>
+      calc.value(0, row, col),
+    );
+    expect(result.removed).toBe(1);
+    expect([0, 1, 2, 3].map((row) => getCell(result.sheet, row, 0)?.value)).toEqual(["a", "b", "c", undefined]);
+  });
+
+  it("finds the block of data around a cell", () => {
+    const workbook = book({ B2: "1", C2: "2", B3: "3", D4: "4", F9: "far" });
+    expect(currentRegion(workbook.sheets[0], { row: 1, col: 1 })).toEqual({ top: 1, left: 1, bottom: 3, right: 3 });
+    expect(currentRegion(workbook.sheets[0], { row: 6, col: 0 })).toEqual({ top: 6, left: 0, bottom: 6, right: 0 });
+  });
+});
+
+// ---- The session --------------------------------------------------------
+
+describe("the session", () => {
+  const type = (name: string, text: string) => (session: ReturnType<typeof newSession>) =>
+    change(session, (sheet) => setCellInput(sheet, at(name).row, at(name).col, text));
+
+  it("undoes and redoes", () => {
+    let session = type("A1", "1")(newSession());
+    session = type("A1", "2")(session);
+    expect(getCell(session.workbook.sheets[0], 0, 0)?.value).toBe(2);
+    session = undo(session);
+    expect(getCell(session.workbook.sheets[0], 0, 0)?.value).toBe(1);
+    session = undo(undo(session));
+    expect(getCell(session.workbook.sheets[0], 0, 0)).toBeUndefined();
+    session = redo(redo(session));
+    expect(getCell(session.workbook.sheets[0], 0, 0)?.value).toBe(2);
+    session = type("B1", "x")(undo(session));
+    expect(redo(session)).toBe(session);
+  });
+
+  it("does not record a change that changed nothing", () => {
+    const session = newSession();
+    expect(change(session, (sheet) => sheet)).toBe(session);
+  });
+
+  it("moves the active cell and stops at the edges", () => {
+    let session = newSession();
+    session = move(session, -1, 0);
+    expect(activeCell(session)).toEqual({ row: 0, col: 0 });
+    session = move(move(session, 1, 0), 0, 1);
+    expect(activeCell(session)).toEqual({ row: 1, col: 1 });
+    session = move(session, 1, 1, true);
+    expect(selectedRange(session)).toEqual({ top: 1, left: 1, bottom: 2, right: 2 });
+    session = move(session, 0, 1, false, true);
+    expect(activeCell(session)).toEqual({ row: 1, col: 19 });
+  });
+
+  it("jumps along a run of data", () => {
+    let session = type("A1", "1")(newSession());
+    session = type("A2", "2")(session);
+    session = type("A3", "3")(session);
+    session = type("A7", "9")(session);
+    session = move(select(session, { row: 0, col: 0 }), 1, 0, false, true);
+    expect(activeCell(session)).toEqual({ row: 2, col: 0 });
+    session = move(session, 1, 0, false, true);
+    expect(activeCell(session)).toEqual({ row: 6, col: 0 });
+    session = move(session, 1, 0, false, true);
+    expect(activeCell(session)).toEqual({ row: 199, col: 0 });
+  });
+
+  it("treats a merged cell as one", () => {
+    let session = change(newSession(), (sheet) => mergeRange(sheet, { top: 1, left: 1, bottom: 2, right: 2 }, "cells"));
+    session = select(session, { row: 2, col: 2 });
+    expect(activeCell(session)).toEqual({ row: 1, col: 1 });
+    expect(selectedRange(session)).toEqual({ top: 1, left: 1, bottom: 2, right: 2 });
+    session = move(session, 1, 0);
+    expect(activeCell(session)).toEqual({ row: 3, col: 2 });
+  });
+
+  it("walks through a selection with Enter and Tab", () => {
+    let session = select(newSession(), { row: 0, col: 0 }, { row: 1, col: 1 });
+    const walk: string[] = [];
+    for (let step = 0; step < 4; step += 1) {
+      session = advance(session, 1, 0);
+      walk.push(`${activeCell(session).row},${activeCell(session).col}`);
+    }
+    expect(walk).toEqual(["1,0", "0,1", "1,1", "0,0"]);
+    expect(selectedRange(session)).toEqual({ top: 0, left: 0, bottom: 1, right: 1 });
+    session = advance(select(session, { row: 4, col: 4 }), 0, 1);
+    expect(activeCell(session)).toEqual({ row: 4, col: 5 });
+  });
+
+  it("adds and removes sheets", () => {
+    let session = insertSheet(newSession());
+    expect(session.workbook.sheets.map((sheet) => sheet.name)).toEqual(["Sheet1", "Sheet2"]);
+    expect(session.active).toBe(1);
+    session = deleteSheet(session);
+    expect(session.workbook.sheets).toHaveLength(1);
+    expect(session.active).toBe(0);
+    expect(deleteSheet(session)).toBe(session);
+    expect(undo(session).workbook.sheets).toHaveLength(2);
+  });
+
+  it("applies a style to a range and keeps it tidy", () => {
+    let session = change(newSession(), (sheet) => setStyle(sheet, { top: 0, left: 0, bottom: 1, right: 1 }, { bold: true }));
+    expect(Object.keys(session.workbook.sheets[0].cells)).toHaveLength(4);
+    session = change(session, (sheet) => setStyle(sheet, { top: 0, left: 0, bottom: 1, right: 1 }, { bold: false }));
+    expect(Object.keys(session.workbook.sheets[0].cells)).toHaveLength(0);
+  });
+});

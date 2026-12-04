@@ -1,0 +1,306 @@
+/**
+ * A spreadsheet in use: the workbook, plus what the person has selected, how
+ * they are looking at it, and the earlier states that Undo goes back to.
+ */
+import { rangeOf } from "./address";
+import type { CellRef, Range } from "./address";
+import {
+  addSheet,
+  expandToMerges,
+  getCell,
+  mapSheet,
+  mergeAt,
+  moveSheet,
+  newWorkbook,
+  removeSheet,
+} from "./workbook";
+import type { Clip, Sheet, Workbook } from "./workbook";
+
+/**
+ * The selection runs from `anchor` to `focus`. The active cell is the anchor,
+ * unless Enter or Tab has walked it elsewhere inside the selection.
+ */
+export interface Selection {
+  anchor: CellRef;
+  focus: CellRef;
+  active?: CellRef;
+}
+
+export interface ViewOptions {
+  rowHeaders: boolean;
+  colHeaders: boolean;
+  verticalLines: boolean;
+  horizontalLines: boolean;
+  tabStrip: boolean;
+  newTab: boolean;
+  /** 1 is 100%. */
+  zoom: number;
+  showFormulas: boolean;
+}
+
+interface Snapshot {
+  workbook: Workbook;
+  active: number;
+  selections: Record<number, Selection>;
+}
+
+export interface Session extends Snapshot {
+  view: ViewOptions;
+  /** What Copy or Cut last picked up. */
+  clip: Clip | null;
+  past: Snapshot[];
+  future: Snapshot[];
+}
+
+const HISTORY_LIMIT = 100;
+const HOME: Selection = { anchor: { row: 0, col: 0 }, focus: { row: 0, col: 0 } };
+
+export const DEFAULT_VIEW: ViewOptions = {
+  rowHeaders: true,
+  colHeaders: true,
+  verticalLines: true,
+  horizontalLines: true,
+  tabStrip: true,
+  newTab: true,
+  zoom: 1,
+  showFormulas: false,
+};
+
+export function newSession(): Session {
+  return {
+    workbook: newWorkbook(),
+    active: 0,
+    selections: {},
+    view: DEFAULT_VIEW,
+    clip: null,
+    past: [],
+    future: [],
+  };
+}
+
+export function activeSheet(session: Session): Sheet {
+  return session.workbook.sheets[session.active];
+}
+
+export function selectionOf(session: Session): Selection {
+  return session.selections[activeSheet(session).id] ?? HOME;
+}
+
+/** The selected cells, widened so that no merged cell is cut in two. */
+export function selectedRange(session: Session): Range {
+  const { anchor, focus } = selectionOf(session);
+  return expandToMerges(activeSheet(session), rangeOf(anchor, focus));
+}
+
+/** The cell that typing goes into: the top-left one, when the anchor is merged. */
+export function activeCell(session: Session): CellRef {
+  const selection = selectionOf(session);
+  const at = selection.active ?? selection.anchor;
+  const merge = mergeAt(activeSheet(session), at.row, at.col);
+  return merge ? { row: merge.top, col: merge.left } : at;
+}
+
+function clampCell(sheet: Sheet, cell: CellRef): CellRef {
+  return {
+    row: Math.max(0, Math.min(cell.row, sheet.rows - 1)),
+    col: Math.max(0, Math.min(cell.col, sheet.cols - 1)),
+  };
+}
+
+export function select(session: Session, anchor: CellRef, focus: CellRef = anchor): Session {
+  const sheet = activeSheet(session);
+  const next = { anchor: clampCell(sheet, anchor), focus: clampCell(sheet, focus) };
+  return { ...session, selections: { ...session.selections, [sheet.id]: next } };
+}
+
+export function selectRange(session: Session, range: Range): Session {
+  return select(session, { row: range.top, col: range.left }, { row: range.bottom, col: range.right });
+}
+
+function snapshot(session: Session): Snapshot {
+  return { workbook: session.workbook, active: session.active, selections: session.selections };
+}
+
+/** Selections can be left pointing past the edge after rows or sheets go. */
+function settle(session: Session): Session {
+  const active = Math.max(0, Math.min(session.active, session.workbook.sheets.length - 1));
+  const selections: Record<number, Selection> = {};
+  for (const sheet of session.workbook.sheets) {
+    const selection = session.selections[sheet.id];
+    if (!selection) continue;
+    selections[sheet.id] = {
+      anchor: clampCell(sheet, selection.anchor),
+      focus: clampCell(sheet, selection.focus),
+      active: selection.active && clampCell(sheet, selection.active),
+    };
+  }
+  return { ...session, active, selections };
+}
+
+/** Takes on a changed workbook, remembering the one before it for Undo. */
+export function commit(session: Session, workbook: Workbook, keepClip = false): Session {
+  if (workbook === session.workbook) return session;
+  const past = [...session.past, snapshot(session)].slice(-HISTORY_LIMIT);
+  return settle({ ...session, workbook, past, future: [], clip: keepClip ? session.clip : null });
+}
+
+/** Changes the sheet in view and remembers the workbook before the change. */
+export function change(session: Session, edit: (sheet: Sheet) => Sheet): Session {
+  return commit(session, mapSheet(session.workbook, session.active, edit));
+}
+
+export function canUndo(session: Session): boolean {
+  return session.past.length > 0;
+}
+
+export function canRedo(session: Session): boolean {
+  return session.future.length > 0;
+}
+
+export function undo(session: Session): Session {
+  const last = session.past[session.past.length - 1];
+  if (!last) return session;
+  return {
+    ...session,
+    ...last,
+    clip: null,
+    past: session.past.slice(0, -1),
+    future: [...session.future, snapshot(session)],
+  };
+}
+
+export function redo(session: Session): Session {
+  const next = session.future[session.future.length - 1];
+  if (!next) return session;
+  return {
+    ...session,
+    ...next,
+    clip: null,
+    past: [...session.past, snapshot(session)],
+    future: session.future.slice(0, -1),
+  };
+}
+
+// ---- Sheets -------------------------------------------------------------
+
+export function showSheet(session: Session, index: number): Session {
+  if (index < 0 || index >= session.workbook.sheets.length) return session;
+  return { ...session, active: index };
+}
+
+export function insertSheet(session: Session, at = session.workbook.sheets.length): Session {
+  return { ...commit(session, addSheet(session.workbook, at)), active: at };
+}
+
+export function deleteSheet(session: Session, index = session.active): Session {
+  const next = commit(session, removeSheet(session.workbook, index));
+  if (next === session) return session;
+  const active = session.active > index || session.active >= next.workbook.sheets.length
+    ? Math.max(0, session.active - 1)
+    : session.active;
+  return { ...next, active };
+}
+
+export function reorderSheet(session: Session, from: number, to: number): Session {
+  const next = commit(session, moveSheet(session.workbook, from, to));
+  if (next === session) return session;
+  const shown = activeSheet(session).id;
+  return { ...next, active: next.workbook.sheets.findIndex((sheet) => sheet.id === shown) };
+}
+
+// ---- Moving around ------------------------------------------------------
+
+function isFilled(sheet: Sheet, row: number, col: number): boolean {
+  const cell = getCell(sheet, row, col);
+  return !!cell && (cell.value !== undefined || cell.formula !== undefined);
+}
+
+function visible(sheet: Sheet, cell: CellRef): boolean {
+  return !sheet.hiddenRows[cell.row] && !sheet.hiddenCols[cell.col];
+}
+
+/** One step from a cell, skipping hidden rows and columns and merged-over cells. */
+function stepFrom(sheet: Sheet, from: CellRef, rows: number, cols: number): CellRef {
+  const merge = mergeAt(sheet, from.row, from.col);
+  let row = from.row;
+  let col = from.col;
+  if (merge) {
+    // Leave a merged cell by its far edge.
+    if (rows > 0) row = merge.bottom;
+    if (rows < 0) row = merge.top;
+    if (cols > 0) col = merge.right;
+    if (cols < 0) col = merge.left;
+  }
+  for (;;) {
+    const next = { row: row + rows, col: col + cols };
+    if (next.row < 0 || next.col < 0 || next.row >= sheet.rows || next.col >= sheet.cols) return from;
+    row = next.row;
+    col = next.col;
+    if (visible(sheet, next)) return next;
+  }
+}
+
+/** The far end of a run of filled cells, or the next filled cell, or the edge. */
+function jumpFrom(sheet: Sheet, from: CellRef, rows: number, cols: number): CellRef {
+  const inside = (cell: CellRef) =>
+    cell.row >= 0 && cell.col >= 0 && cell.row < sheet.rows && cell.col < sheet.cols;
+  const ahead = (cell: CellRef): CellRef => ({ row: cell.row + rows, col: cell.col + cols });
+  let at = from;
+  const next = ahead(at);
+  if (!inside(next)) return from;
+  if (isFilled(sheet, at.row, at.col) && isFilled(sheet, next.row, next.col)) {
+    while (inside(ahead(at)) && isFilled(sheet, ahead(at).row, ahead(at).col)) at = ahead(at);
+    return at;
+  }
+  at = next;
+  while (inside(ahead(at)) && !isFilled(sheet, at.row, at.col)) at = ahead(at);
+  return at;
+}
+
+/**
+ * Moves the active cell, or with `extend` the far corner of the selection.
+ * `jump` goes to the edge of the data instead of one cell over.
+ */
+export function move(session: Session, rows: number, cols: number, extend = false, jump = false): Session {
+  const sheet = activeSheet(session);
+  const { anchor, focus } = selectionOf(session);
+  const from = extend ? focus : anchor;
+  const to = jump ? jumpFrom(sheet, from, rows, cols) : stepFrom(sheet, from, rows, cols);
+  return extend ? select(session, anchor, to) : select(session, to);
+}
+
+/**
+ * Where Enter or Tab goes next. Inside a selection of several cells the active
+ * cell walks through it and wraps; otherwise it simply moves on.
+ */
+export function advance(session: Session, rows: number, cols: number): Session {
+  const sheet = activeSheet(session);
+  const range = selectedRange(session);
+  const selection = selectionOf(session);
+  const start = activeCell(session);
+  const merge = mergeAt(sheet, start.row, start.col);
+  const tall = range.bottom - range.top + 1;
+  const wide = range.right - range.left + 1;
+  const single = merge
+    ? merge.top === range.top && merge.bottom === range.bottom && merge.left === range.left && merge.right === range.right
+    : tall === 1 && wide === 1;
+  if (single) return move(session, rows, cols);
+  let { row, col } = start;
+  for (let guard = 0; guard < tall * wide; guard += 1) {
+    if (rows !== 0) {
+      row += rows;
+      if (row > range.bottom) (row = range.top), (col = col >= range.right ? range.left : col + 1);
+      if (row < range.top) (row = range.bottom), (col = col <= range.left ? range.right : col - 1);
+    } else {
+      col += cols;
+      if (col > range.right) (col = range.left), (row = row >= range.bottom ? range.top : row + 1);
+      if (col < range.left) (col = range.right), (row = row <= range.top ? range.bottom : row - 1);
+    }
+    const over = mergeAt(sheet, row, col);
+    if ((!over || (over.top === row && over.left === col)) && visible(sheet, { row, col })) break;
+  }
+  return {
+    ...session,
+    selections: { ...session.selections, [sheet.id]: { ...selection, active: { row, col } } },
+  };
+}

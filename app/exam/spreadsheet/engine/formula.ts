@@ -496,6 +496,57 @@ export function restructureFormula(
   });
 }
 
+/** A block of cells that moved as one, `rows` down and `cols` right. */
+export interface BlockMove {
+  top: number;
+  left: number;
+  bottom: number;
+  right: number;
+  rows: number;
+  cols: number;
+}
+
+/**
+ * The formula as it reads after a block of cells was moved: a reference that
+ * pointed into the block follows it to where it went.
+ */
+export function relocateFormula(
+  formula: string,
+  move: BlockMove,
+  applies: (sheet: string | undefined) => boolean,
+  size: SheetSize,
+  target?: string,
+): string {
+  const within = (corner: Corner) =>
+    corner.row !== null &&
+    corner.col !== null &&
+    corner.row >= move.top &&
+    corner.row <= move.bottom &&
+    corner.col >= move.left &&
+    corner.col <= move.right;
+  const shift = (corner: Corner): Corner => ({
+    ...corner,
+    row: corner.row! + move.rows,
+    col: corner.col! + move.cols,
+  });
+  // `target` names the sheet the block went to, when it changed sheets.
+  const sheetOf = (node: RefNode | RangeNode) => (target === undefined ? node.sheet : target);
+  return rewriteFormula(formula, (node) => {
+    if (!applies(node.sheet)) return node;
+    if (node.type === "ref") {
+      if (!within(node.at)) return node;
+      const at = shift(node.at);
+      return inside(at, size) ? { ...node, sheet: sheetOf(node), at } : REF_ERROR;
+    }
+    if (!within(node.from) || !within(node.to)) return node;
+    const from = shift(node.from);
+    const to = shift(node.to);
+    return inside(from, size) && inside(to, size)
+      ? { ...node, sheet: sheetOf(node), from, to }
+      : REF_ERROR;
+  });
+}
+
 /** Points every reference to sheet `from` at `to` instead (a sheet was renamed). */
 export function renameSheetInFormula(formula: string, from: string, to: string): string {
   const same = (name: string | undefined) => name?.toLowerCase() === from.toLowerCase();
