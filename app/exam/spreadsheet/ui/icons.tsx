@@ -36,6 +36,14 @@ const letters = (top: string, bottom: string) => (
 const funnel = "M2.5 3h11L9.3 8.2v4.3l-2.6 1.3V8.2z";
 
 export const icon = {
+  orientation: small(
+    <>
+      <text className="f" x="1" y="11" fontSize="8" fontWeight="700" transform="rotate(-40 5 10)">
+        ab
+      </text>
+      <path className="a" d="M9 13.5l5-5M14 8.5v3.2M14 8.5h-3.2" />
+    </>
+  ),
   alignTop: small(<path d="M2 3.5h12M4.5 6.5h7M4.5 9.5h7" />),
   alignMiddle: small(<path d="M4.5 4.5h7M2 8h12M4.5 11.5h7" />),
   alignBottom: small(<path d="M4.5 6.5h7M4.5 9.5h7M2 12.5h12" />),

@@ -1895,3 +1895,410 @@
 .ss-form .ss-custom__join .ss-check {
   margin: 0;
 }
+
+/* ---- Turned text, captions and diagonal lines --------------------------- */
+
+.ss-text__stack {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: -1px;
+}
+
+.ss-text__turn {
+  position: relative;
+  flex: none;
+}
+
+.ss-text__turn > span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  white-space: pre;
+}
+
+.ss-text--dots > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ss-label {
+  padding: 0 2px;
+  line-height: 1.1;
+}
+
+.ss-pane__sheet > .ss-diagonal {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* ---- Format Cells ------------------------------------------------------- */
+
+.ss-group__label {
+  position: relative;
+}
+
+.ss .ss-group__launch {
+  position: absolute;
+  right: -4px;
+  bottom: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+}
+
+.ss .ss-group__launch:hover {
+  background: #e6e6e6;
+}
+
+.ss-group__launch svg {
+  width: 9px;
+  height: 9px;
+  fill: none;
+  stroke: #666;
+  stroke-width: 1.1;
+}
+
+.ss-menu .ss-swatch--more {
+  width: 16px;
+  height: 16px;
+  background: conic-gradient(#e03b3b, #f2c230, #4caf50, #2f8fd8, #8e44ad, #e03b3b);
+}
+
+.ss .ss-colorfield {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 6px 0 4px;
+  border: 1px solid #c4c4c4;
+  background: #fff;
+}
+
+.ss-colorfield > i {
+  display: block;
+  width: 42px;
+  height: 16px;
+  border: 1px solid #c6c6c6;
+  box-sizing: border-box;
+}
+
+.ss-colorfield__none {
+  background: linear-gradient(to top right, transparent 46%, #e03b3b 46% 54%, transparent 54%) #fff !important;
+}
+
+.ss-dialog--colors {
+  width: 330px;
+}
+
+.ss-colors {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2px;
+  margin-bottom: 10px;
+}
+
+.ss .ss-colors__cell {
+  height: 18px;
+  border: 1px solid #d0d0d0;
+}
+
+.ss .ss-colors__cell:hover,
+.ss .ss-colors__cell--on {
+  border-color: #fff;
+  outline: 2px solid #f29436;
+}
+
+.ss-colors__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ss-form .ss-colors__row label {
+  flex: 1;
+  margin: 0;
+}
+
+.ss-form .ss-colors__row label > span:first-child {
+  min-width: 0;
+}
+
+.ss-colors__sample {
+  display: flex;
+  border: 1px solid #c4c4c4;
+}
+
+.ss-colors__sample i {
+  display: block;
+  width: 34px;
+  height: 24px;
+}
+
+.ss-dialog--format {
+  width: 580px;
+}
+
+.ss-fc {
+  padding-top: 8px;
+}
+
+.ss-fc__tabs {
+  display: flex;
+  border-bottom: 1px solid #c4c4c4;
+}
+
+.ss .ss-fc__tabs button {
+  height: 28px;
+  margin-bottom: -1px;
+  padding: 0 11px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  font-size: 13px;
+}
+
+.ss .ss-fc__tabs button:hover {
+  color: var(--ss-green);
+}
+
+.ss .ss-fc__tabs .ss-fc__tab--on {
+  border-color: #c4c4c4;
+  background: #f0f0f0;
+}
+
+.ss-fc__body {
+  height: 316px;
+  padding: 12px 2px 0;
+  overflow: auto;
+}
+
+.ss-fc__columns,
+.ss-fc__number {
+  display: flex;
+  gap: 16px;
+}
+
+.ss-fc__columns + .ss-fc__columns {
+  margin-top: 10px;
+}
+
+.ss-fc__grow,
+.ss-fc__options {
+  flex: 1;
+  min-width: 0;
+}
+
+.ss-fc__categories {
+  flex: none;
+  width: 130px;
+}
+
+.ss-fc__caption {
+  margin: 0 0 4px;
+}
+
+.ss .ss-fc__list {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 8px;
+  padding: 0;
+  border: 1px solid #c4c4c4;
+  background: #fff;
+}
+
+.ss-fc__list option {
+  padding: 2px 6px;
+}
+
+.ss-fc__options > input {
+  width: 100%;
+  margin-bottom: 6px;
+}
+
+.ss-fc__sample {
+  height: 26px;
+  margin-bottom: 10px;
+  padding: 0 8px;
+  border: 1px solid #c4c4c4;
+  overflow: hidden;
+  background: #fff;
+  line-height: 26px;
+  white-space: nowrap;
+}
+
+.ss-fc__orientation {
+  flex: none;
+  width: 150px;
+}
+
+.ss-fc__dials {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ss .ss-fc__stack {
+  width: 30px;
+  border: 1px solid #c4c4c4;
+  background: #fff;
+  line-height: 1.5;
+}
+
+.ss .ss-fc__stack--on,
+.ss .ss-fc__toggle--on,
+.ss .ss-fc__edge--on {
+  background: #d5d5d5;
+}
+
+.ss-fc__dial {
+  width: 96px;
+  height: 170px;
+  border: 1px solid #c4c4c4;
+  background: #fff;
+  cursor: pointer;
+}
+
+.ss-fc__preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 70px;
+  border: 1px solid #c4c4c4;
+  overflow: hidden;
+  background: #fff;
+  white-space: nowrap;
+}
+
+.ss-fc__lines {
+  flex: none;
+  width: 150px;
+}
+
+.ss-fc__linelist {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+  border: 1px solid #c4c4c4;
+  background: #fff;
+}
+
+.ss .ss-fc__linelist button {
+  height: 22px;
+  padding: 0 6px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.ss .ss-fc__linelist button:hover {
+  background: #eee;
+}
+
+.ss .ss-fc__linelist .ss-fc__line--on {
+  outline: 1px solid #217346;
+  outline-offset: -2px;
+  background: #e3efe7;
+}
+
+.ss-fc__linelist svg {
+  width: 100%;
+  height: 8px;
+}
+
+.ss-fc__presets {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ss-fc__borderbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ss-fc__edges {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ss .ss-fc__edge,
+.ss .ss-fc__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid #c4c4c4;
+  background: #fff;
+}
+
+.ss .ss-fc__edge:disabled {
+  opacity: 0.35;
+}
+
+.ss-fc__edge svg {
+  width: 16px;
+  height: 16px;
+}
+
+.ss-fc__borderview {
+  flex: 1;
+  height: 108px;
+  border: 1px solid #c4c4c4;
+}
+
+.ss-fc__labelfont {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 9px;
+}
+
+.ss-fc__labelfont > span:first-child {
+  min-width: 88px;
+}
+
+.ss-fc__pads {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 12px;
+}
+
+.ss-form .ss-fc__pads label > span:first-child {
+  min-width: 48px;
+}
+
+.ss-fc__padview {
+  position: relative;
+  display: flex;
+  min-height: 90px;
+  border: 1px solid #c4c4c4;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+.ss-fc__padview > span:last-child {
+  flex: 1;
+  background: #e3efe7;
+}
+
+.ss-fc__padlabel {
+  position: absolute;
+  color: #7f7f7f;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.ss-dialog--format input[type="number"] {
+  flex: none;
+  width: 64px;
+  height: 26px;
+  padding: 0 2px 0 6px;
+  border: 1px solid #c4c4c4;
+  box-sizing: border-box;
+  background: #fff;
+}

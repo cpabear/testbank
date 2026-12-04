@@ -18,7 +18,9 @@ export type DialogName =
   | "customFilter"
   | "topFilter"
   | "createTable"
-  | "resizeTable";
+  | "resizeTable"
+  | "formatCells"
+  | "moreColors";
 
 /** What the ribbon, the menus and the dialogs are given to work with. */
 export interface SheetApi {

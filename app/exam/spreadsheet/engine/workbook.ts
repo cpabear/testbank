@@ -28,7 +28,22 @@ export const DEFAULT_ROW_HEIGHT = 20;
 export const DEFAULT_FONT = "Calibri";
 export const DEFAULT_FONT_SIZE = 11;
 
-export type BorderStyle = "thin" | "medium" | "thick" | "double";
+export type BorderStyle = "thin" | "medium" | "thick" | "double" | "dashed" | "dotted";
+
+/** A fill drawn in two colors: the pattern's own over the cell's fill. */
+export type PatternKind =
+  | "gray75"
+  | "gray50"
+  | "gray25"
+  | "gray12"
+  | "horizontal"
+  | "vertical"
+  | "down"
+  | "up"
+  | "grid";
+
+/** Where a cell's caption sits: top or bottom; left, center or right. */
+export type LabelPlace = "tl" | "tc" | "tr" | "bl" | "bc" | "br";
 
 export interface Border {
   style: BorderStyle;
@@ -68,8 +83,19 @@ export interface CellStyle {
   unlocked?: boolean;
   /** Room kept clear inside the cell: top, right, bottom, left. */
   padding?: [number, number, number, number];
-  /** A small caption printed in the cell's top corner. */
+  /** A small caption printed along the cell's top or bottom edge. */
   label?: string;
+  labelAt?: LabelPlace;
+  /** "auto" shows the caption in an empty cell too, as a prompt. */
+  labelShow?: "auto" | "visible" | "hidden";
+  labelBold?: boolean;
+  labelItalic?: boolean;
+  labelColor?: string;
+  pattern?: { kind: PatternKind; color: string };
+  /** A fill that shades from the cell's fill color into another. */
+  gradient?: { to: string; direction: "horizontal" | "vertical" | "down" | "up" };
+  /** Text too long for the cell ends in three dots instead of being cut off. */
+  ellipsis?: boolean;
 }
 
 /** A comment pinned to a cell. */
@@ -683,11 +709,9 @@ export function borderAt(sheet: Sheet, row: number, col: number, side: Side): Bo
   return getCell(sheet, row + rowStep, col + colStep)?.style?.[OPPOSITE[side]];
 }
 
-export function applyBorders(sheet: Sheet, target: Range, kind: BorderKind, color = "#000000"): Sheet {
-  const range = clampRange(sheet, target);
-  const cells = { ...sheet.cells };
-  const line = (style: BorderStyle): Border => ({ style, color });
-  const setSide = (row: number, col: number, side: Side, border: Border | undefined) => {
+/** Sets one side of one cell in a map of cells that is being changed. */
+function sideSetter(cells: Record<string, Cell>) {
+  return (row: number, col: number, side: Side, border: Border | undefined) => {
     const cell = cells[cellKey(row, col)];
     const style = { ...cell?.style };
     if (border) style[side] = border;
@@ -702,6 +726,44 @@ export function applyBorders(sheet: Sheet, target: Range, kind: BorderKind, colo
       put(cells, row + rowStep, col + colStep, { ...beside, style: besideStyle });
     }
   };
+}
+
+export type EdgeName = "top" | "bottom" | "left" | "right" | "across" | "upright" | "diagonalUp" | "diagonalDown";
+
+/**
+ * Sets, or with null removes, chosen lines of a range: its four outer edges,
+ * the lines across and upright between its cells, and its cells' diagonals.
+ */
+export function setEdges(sheet: Sheet, target: Range, edges: Partial<Record<EdgeName, Border | null>>): Sheet {
+  const range = clampRange(sheet, target);
+  const cells = { ...sheet.cells };
+  const setSide = sideSetter(cells);
+  eachInRange(range, (row, col) => {
+    const put1 = (side: Side, border: Border | null | undefined) => {
+      if (border !== undefined) setSide(row, col, side, border ?? undefined);
+    };
+    put1("top", row === range.top ? edges.top : edges.across);
+    put1("left", col === range.left ? edges.left : edges.upright);
+    if (row === range.bottom) put1("bottom", edges.bottom);
+    if (col === range.right) put1("right", edges.right);
+    for (const side of ["diagonalUp", "diagonalDown"] as const) {
+      const border = edges[side];
+      if (border === undefined) continue;
+      const cell = cells[cellKey(row, col)];
+      const style = { ...cell?.style };
+      if (border) style[side] = border;
+      else delete style[side];
+      put(cells, row, col, { ...cell, style });
+    }
+  });
+  return { ...sheet, cells };
+}
+
+export function applyBorders(sheet: Sheet, target: Range, kind: BorderKind, color = "#000000"): Sheet {
+  const range = clampRange(sheet, target);
+  const cells = { ...sheet.cells };
+  const line = (style: BorderStyle): Border => ({ style, color });
+  const setSide = sideSetter(cells);
   const edge = (side: Side, border: Border | undefined) => {
     eachInRange(range, (row, col) => {
       const onEdge =

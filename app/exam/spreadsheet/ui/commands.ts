@@ -80,6 +80,17 @@ export const stepFontSize =
     return next === size ? session : patchStyle({ size: next })(session);
   };
 
+/** The Orientation menu's ways of turning text. */
+export const orient =
+  (how: "counter" | "clockwise" | "vertical" | "up" | "down"): Command =>
+  (session) => {
+    const now = activeStyle(session);
+    const turns = { counter: 45, clockwise: -45, up: 90, down: -90, vertical: 0 };
+    // Choosing the way the text is already turned puts it back straight.
+    if (how === "vertical") return patchStyle({ stacked: !now.stacked, rotation: undefined })(session);
+    return patchStyle({ rotation: now.rotation === turns[how] ? undefined : turns[how], stacked: undefined })(session);
+  };
+
 export const setAlign =
   (align: NonNullable<CellStyle["align"]>): Command =>
   (session) =>

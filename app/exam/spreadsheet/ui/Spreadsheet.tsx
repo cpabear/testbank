@@ -611,6 +611,8 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
             { kind: "separator" },
             { label: "Filter", onPick: () => run(filterByCell) },
             sorting,
+            { kind: "separator" },
+            { label: "Format Cells...", onPick: () => api.open("formatCells") },
           ]
         : [
             { label: "Insert", onPick: () => run(insertLines(kind)) },

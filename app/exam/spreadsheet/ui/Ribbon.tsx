@@ -33,6 +33,7 @@ import {
   insertLines,
   isMerged,
   merge,
+  orient,
   patchStyle,
   setAlign,
   setFormat,
@@ -61,99 +62,13 @@ import {
 } from "./tables";
 import { FONT_NAMES, FONT_SIZES, fontStack } from "./measure";
 import type { MenuItem } from "./Menu";
+import { Palette } from "./Palette";
 import { BigButton, BigDrop, Drop, Group, IconButton, caret } from "./ribbonparts";
 
 const TABS = ["HOME", "INSERT", "FORMULAS", "DATA", "VIEW"] as const;
 /** A tab that shows only while the selection is inside a table. */
 const TABLE_TAB = "TABLE DESIGN";
 type Tab = (typeof TABS)[number] | typeof TABLE_TAB;
-
-// ---- Colors -------------------------------------------------------------
-
-const THEME = [
-  "#ffffff",
-  "#000000",
-  "#e7e6e6",
-  "#44546a",
-  "#5b9bd5",
-  "#ed7d31",
-  "#a5a5a5",
-  "#ffc000",
-  "#4472c4",
-  "#70ad47",
-];
-const STANDARD = [
-  "#c00000",
-  "#ff0000",
-  "#ffc000",
-  "#ffff00",
-  "#92d050",
-  "#00b050",
-  "#00b0f0",
-  "#0070c0",
-  "#002060",
-  "#7030a0",
-];
-
-function mix(color: string, toward: number, amount: number): string {
-  const channel = (at: number) => {
-    const value = parseInt(color.slice(at, at + 2), 16);
-    return Math.round(value + (toward - value) * amount)
-      .toString(16)
-      .padStart(2, "0");
-  };
-  return `#${channel(1)}${channel(3)}${channel(5)}`;
-}
-
-/** Five tints and shades of a theme color, lightest first. */
-function shades(color: string): string[] {
-  if (color === "#ffffff") return [0.05, 0.15, 0.25, 0.35, 0.5].map((by) => mix(color, 0, by));
-  if (color === "#000000") return [0.5, 0.35, 0.25, 0.15, 0.05].map((by) => mix(color, 255, by));
-  return [
-    mix(color, 255, 0.8),
-    mix(color, 255, 0.6),
-    mix(color, 255, 0.4),
-    mix(color, 0, 0.25),
-    mix(color, 0, 0.5),
-  ];
-}
-
-function Palette(props: { none: string; onPick: (color: string | undefined) => void }) {
-  const swatch = (color: string, key: string) => (
-    <button
-      key={key}
-      type="button"
-      className="ss-swatch"
-      title={color}
-      aria-label={color}
-      style={{ background: color }}
-      onClick={() => props.onPick(color)}
-    />
-  );
-  return (
-    <div className="ss-palette">
-      <div className="ss-menu__heading">Theme Colors</div>
-      <div className="ss-palette__row ss-palette__row--apart">
-        {THEME.map((color) => swatch(color, color))}
-      </div>
-      {[0, 1, 2, 3, 4].map((row) => (
-        <div key={row} className="ss-palette__row">
-          {THEME.map((color) => swatch(shades(color)[row], color))}
-        </div>
-      ))}
-      <div className="ss-menu__heading">Standard Colors</div>
-      <div className="ss-palette__row ss-palette__row--apart">
-        {STANDARD.map((color) => swatch(color, color))}
-      </div>
-      <button type="button" className="ss-menu__item ss-palette__none" onClick={() => props.onPick(undefined)}>
-        <span className="ss-menu__icon">
-          <i className="ss-swatch ss-swatch--none" />
-        </span>
-        {props.none}
-      </button>
-    </div>
-  );
-}
 
 // ---- Named cell styles --------------------------------------------------
 
@@ -410,7 +325,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
       const frozen = change(s, (current) => ({ ...current, frozenRows: rows, frozenCols: cols }));
       return scrollTo(frozen, rows, cols);
     });
-  const palette = (none: string, pick: (color: string | undefined) => CellStyle) => (): MenuItem[] => [
+  const palette = (none: string, now: string | undefined, pick: (color: string | undefined) => CellStyle) => (): MenuItem[] => [
     {
       kind: "custom",
       render: (close) => (
@@ -420,6 +335,10 @@ export function Ribbon({ api }: { api: SheetApi }) {
             close();
             run(patchStyle(pick(color)));
           }}
+          onMore={() => {
+            close();
+            api.open("moreColors", { color: now, onPick: (color: string) => run(patchStyle(pick(color))) });
+          }}
         />
       ),
     },
@@ -427,7 +346,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
 
   const home = (
     <>
-      <Group label="Fonts">
+      <Group label="Fonts" onLaunch={() => api.open("formatCells", "Font")}>
         <div className="ss-rows">
           <div className="ss-row">
             <Drop
@@ -497,13 +416,16 @@ export function Ribbon({ api }: { api: SheetApi }) {
             <Drop
               title="Border"
               className="ss-rb ss-rb--split"
-              items={() =>
-                BORDER_MENU.map((entry) =>
-                  entry === null
-                    ? { kind: "separator" }
-                    : { label: entry.label, icon: entry.icon, onPick: () => run(borders(entry.kind)) },
-                )
-              }
+              items={() => [
+                ...BORDER_MENU.map(
+                  (entry): MenuItem =>
+                    entry === null
+                      ? { kind: "separator" }
+                      : { label: entry.label, icon: entry.icon, onPick: () => run(borders(entry.kind)) },
+                ),
+                { kind: "separator" },
+                { label: "More Borders...", onPick: () => api.open("formatCells", "Border") },
+              ]}
             >
               {icon.borders}
               {caret}
@@ -513,7 +435,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
               title="Background Color"
               className="ss-rb ss-rb--icon"
               menuClass="ss-menu--plain"
-              items={palette("No Color", (color) => ({ fill: color }))}
+              items={palette("No Color", style.fill, (color) => ({ fill: color, pattern: undefined, gradient: undefined }))}
             >
               <span className="ss-inked" style={{ borderColor: style.fill ?? "#ffffff" }}>
                 {icon.bucket}
@@ -523,7 +445,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
               title="Font Color"
               className="ss-rb ss-rb--icon"
               menuClass="ss-menu--plain"
-              items={palette("Automatic", (color) => ({ color }))}
+              items={palette("Automatic", style.color, (color) => ({ color }))}
             >
               <span className="ss-inked ss-glyph ss-glyph--color" style={{ borderColor: style.color ?? "#000000" }}>
                 A
@@ -533,7 +455,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
         </div>
       </Group>
 
-      <Group label="Alignment">
+      <Group label="Alignment" onLaunch={() => api.open("formatCells", "Alignment")}>
         <div className="ss-rows">
           <div className="ss-row ss-row--apart">
             <IconButton
@@ -557,6 +479,23 @@ export function Ribbon({ api }: { api: SheetApi }) {
             >
               {icon.alignBottom}
             </IconButton>
+            <i className="ss-rule" />
+            <Drop
+              title="Orientation"
+              className="ss-rb ss-rb--split"
+              items={() => [
+                { label: "Angle Counterclockwise", checked: style.rotation === 45 || undefined, onPick: () => run(orient("counter")) },
+                { label: "Angle Clockwise", checked: style.rotation === -45 || undefined, onPick: () => run(orient("clockwise")) },
+                { label: "Vertical Text", checked: style.stacked || undefined, onPick: () => run(orient("vertical")) },
+                { label: "Rotate Text Up", checked: style.rotation === 90 || undefined, onPick: () => run(orient("up")) },
+                { label: "Rotate Text Down", checked: style.rotation === -90 || undefined, onPick: () => run(orient("down")) },
+                { kind: "separator" },
+                { label: "Format Cell Alignment", onPick: () => api.open("formatCells", "Alignment") },
+              ]}
+            >
+              {icon.orientation}
+              {caret}
+            </Drop>
           </div>
           <div className="ss-row ss-row--apart">
             <IconButton title="Left Align" pressed={style.align === "left"} onClick={() => run(setAlign("left"))}>
@@ -625,19 +564,23 @@ export function Ribbon({ api }: { api: SheetApi }) {
         </div>
       </Group>
 
-      <Group label="Numbers">
+      <Group label="Numbers" onLaunch={() => api.open("formatCells", "Number")}>
         <div className="ss-rows">
           <div className="ss-row">
             <Drop
               title="Number Format"
               className="ss-rb ss-combo ss-combo--format"
-              items={() =>
-                NUMBER_FORMATS.map((each) => ({
-                  label: each.label,
-                  checked: formatLabel(style.format) === each.label,
-                  onPick: () => run(setFormat(each.code)),
-                }))
-              }
+              items={() => [
+                ...NUMBER_FORMATS.map(
+                  (each): MenuItem => ({
+                    label: each.label,
+                    checked: formatLabel(style.format) === each.label,
+                    onPick: () => run(setFormat(each.code)),
+                  }),
+                ),
+                { kind: "separator" },
+                { label: "More Number Formats...", onPick: () => api.open("formatCells", "Number") },
+              ]}
             >
               <span>{formatLabel(style.format)}</span>
               {caret}

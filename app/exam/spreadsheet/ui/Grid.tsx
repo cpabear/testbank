@@ -35,10 +35,12 @@ import {
   setHidden,
   setLineSizes,
 } from "../engine/workbook";
+import { DEFAULT_FONT_SIZE } from "../engine/workbook";
 import type { Border, Sheet } from "../engine/workbook";
 import { CELL_PADDING, shownAt } from "./display";
 import { looksOf } from "./looks";
-import { fontCss, fontOf, fontPixels, textWidth } from "./measure";
+import { fillCss, hasFill } from "./paint";
+import { fontCss, fontOf, lineOf, textWidth } from "./measure";
 
 export const ROW_HEADER_WIDTH = 40;
 export const COL_HEADER_HEIGHT = 20;
@@ -147,7 +149,7 @@ function geometryOf(sheet: Sheet, zoom: number): Geometry {
   };
 }
 
-const BORDER_WIDTH: Record<Border["style"], number> = { thin: 1, medium: 2, thick: 3, double: 3 };
+const BORDER_WIDTH: Record<Border["style"], number> = { thin: 1, medium: 2, thick: 3, double: 3, dashed: 1, dotted: 1 };
 
 // ---- One pane -----------------------------------------------------------
 
@@ -236,21 +238,70 @@ function Pane(props: PaneProps) {
     const box = rect(area);
     const style = looks.style(row, col);
     const key = `${row}:${col}`;
-    if (style.fill || merge) {
+    if (hasFill(style) || merge) {
       fills.push(
-        <i key={key} className="ss-fill" style={{ left: box.left, top: box.top, width: box.width + 1, height: box.height + 1, background: style.fill ?? "#fff" }} />,
+        <i key={key} className="ss-fill" style={{ left: box.left, top: box.top, width: box.width + 1, height: box.height + 1, background: fillCss(style) ?? "#fff" }} />,
+      );
+    }
+    for (const [side, border] of [["up", style.diagonalUp], ["down", style.diagonalDown]] as const) {
+      if (!border) continue;
+      const thick = BORDER_WIDTH[border.style];
+      borders.push(
+        <svg key={`${key}${side}`} className="ss-diagonal" style={{ left: box.left, top: box.top, width: box.width + 1, height: box.height + 1 }}>
+          <line
+            x1={0}
+            y1={side === "up" ? box.height + 1 : 0}
+            x2={box.width + 1}
+            y2={side === "up" ? 0 : box.height + 1}
+            stroke={border.color}
+            strokeWidth={border.style === "double" ? 1 : thick}
+            strokeDasharray={border.style === "dashed" ? "4 2" : border.style === "dotted" ? "1 2" : undefined}
+          />
+        </svg>,
       );
     }
     if (props.editing && props.editing.row === row && props.editing.col === col) return;
     const shown = shownAt(sheet, sheetIndex, calc, row, col, box.width - 1, zoom, view.showFormulas, style);
+    // A caption along the top or bottom edge; in an empty cell it can stand as a prompt.
+    if (style.label && style.labelShow !== "hidden" && (shown || style.labelShow !== "visible")) {
+      const place = style.labelAt ?? "tl";
+      texts.push(
+        <div
+          key={`${key}label`}
+          className="ss-text ss-label"
+          style={{
+            left: box.left + 1,
+            top: box.top + 1,
+            width: box.width - 1,
+            height: box.height - 1,
+            fontSize: 9 * zoom,
+            fontWeight: style.labelBold ? 700 : undefined,
+            fontStyle: style.labelItalic ? "italic" : undefined,
+            color: style.labelColor ?? "#7f7f7f",
+            justifyContent: place[1] === "l" ? "flex-start" : place[1] === "r" ? "flex-end" : "center",
+            alignItems: place[0] === "t" ? "flex-start" : "flex-end",
+          }}
+        >
+          {style.label}
+        </div>,
+      );
+    }
     if (!shown) return;
 
     // Text too long for its cell runs on over the empty cells beside it.
     let left = box.left + 1;
     let width = box.width - 1;
-    const font = fontOf(style, zoom);
+    let face = style;
     const indent = (style.indent ?? 0) * 8 * zoom;
-    if (shown.kind === "text" && !style.wrap && !merge) {
+    const [padTop, padRight, padBottom, padLeft] = (style.padding ?? [0, 0, 0, 0]).map((each) => each * zoom);
+    const turned = !!style.rotation || !!style.stacked;
+    if (style.shrink && !style.wrap && !turned) {
+      // Shrink to fit: the type gets smaller until the text is no wider than the cell.
+      const needed = textWidth(shown.text, fontOf(style, zoom)) + 2 * CELL_PADDING * zoom + indent + padLeft + padRight;
+      if (needed > width) face = { ...style, size: Math.max(1, ((style.size ?? DEFAULT_FONT_SIZE) * width) / needed) };
+    }
+    const font = fontOf(face, zoom);
+    if (shown.kind === "text" && !style.wrap && !merge && !turned && !style.shrink && !style.ellipsis) {
       const needed = textWidth(shown.text, font) + 2 * CELL_PADDING * zoom + indent;
       let spare = needed - width;
       const grow = (step: 1 | -1) => {
@@ -276,20 +327,40 @@ function Pane(props: PaneProps) {
       top: box.top + 1,
       width,
       height: box.height - 1,
-      font: fontCss(style, zoom),
+      font: fontCss(face, zoom),
       color: style.color ?? shown.color,
       justifyContent: shown.spread ? "space-between" : shown.align === "left" ? "flex-start" : shown.align === "right" ? "flex-end" : "center",
       alignItems: style.valign === "bottom" ? "flex-end" : style.valign === "middle" ? "center" : "flex-start",
-      textDecoration: style.underline ? "underline" : undefined,
+      textDecorationLine: [style.underline && "underline", style.strike && "line-through"].filter(Boolean).join(" ") || undefined,
       textDecorationStyle: style.underline === "double" ? "double" : undefined,
       // Text at the top of a cell sits a pixel clear of the gridline above.
-      paddingTop: style.valign === "bottom" || style.valign === "middle" ? 0 : zoom,
-      paddingLeft: CELL_PADDING * zoom + (shown.align === "left" ? indent : 0),
-      paddingRight: CELL_PADDING * zoom + (shown.align === "right" ? indent : 0),
+      paddingTop: padTop + (style.valign === "bottom" || style.valign === "middle" ? 0 : zoom),
+      paddingBottom: padBottom,
+      paddingLeft: padLeft + CELL_PADDING * zoom + (shown.align === "left" ? indent : 0),
+      paddingRight: padRight + CELL_PADDING * zoom + (shown.align === "right" ? indent : 0),
     };
+    // Turned text is laid out in the box its turned shape needs.
+    let turnedText: ReactNode = null;
+    if (style.stacked) turnedText = <span className="ss-text__stack">{shown.text}</span>;
+    else if (style.rotation) {
+      const angle = (style.rotation * Math.PI) / 180;
+      const wide = textWidth(shown.text, font);
+      const tall = lineOf(face, zoom);
+      const boxWide = Math.abs(wide * Math.cos(angle)) + Math.abs(tall * Math.sin(angle));
+      const boxTall = Math.abs(wide * Math.sin(angle)) + Math.abs(tall * Math.cos(angle));
+      turnedText = (
+        <span className="ss-text__turn" style={{ width: boxWide, height: boxTall }}>
+          <span style={{ transform: `translate(-50%, -50%) rotate(${-style.rotation}deg)` }}>{shown.text}</span>
+        </span>
+      );
+    }
     texts.push(
-      <div key={key} className={`ss-text${style.wrap ? " ss-text--wrap" : ""}`} style={css}>
-        {shown.spread ? (
+      <div key={key} className={`ss-text${style.wrap ? " ss-text--wrap" : ""}${style.ellipsis && !style.wrap ? " ss-text--dots" : ""}`} style={css}>
+        {turnedText ? (
+          turnedText
+        ) : style.ellipsis && !style.wrap ? (
+          <span>{shown.text}</span>
+        ) : shown.spread ? (
           <>
             <span>{shown.spread[0]}</span>
             <span>{shown.spread[1]}</span>
@@ -316,6 +387,8 @@ function Pane(props: PaneProps) {
         [upright ? "borderLeft" : "borderTop"]: `1px solid ${border.color}`,
         [upright ? "borderRight" : "borderBottom"]: `1px solid ${border.color}`,
       });
+    } else if (border.style === "dashed" || border.style === "dotted") {
+      Object.assign(style, { background: "none", [upright ? "borderLeft" : "borderTop"]: `1px ${border.style} ${border.color}` });
     } else style.background = border.color;
     borders.push(<i key={key} className="ss-border" style={style} />);
   };
