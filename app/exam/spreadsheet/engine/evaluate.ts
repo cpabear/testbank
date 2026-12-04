@@ -202,6 +202,15 @@ export class Calc implements Host {
     return result;
   }
 
+  /** Works out a formula as though it stood in a cell, without it being there. */
+  compute(sheet: number, row: number, col: number, formula: string): Scalar {
+    try {
+      return evaluateFormula(formula, { host: this, sheet, row, col });
+    } catch (error) {
+      return error instanceof CellError ? error : ERR.VALUE;
+    }
+  }
+
   sheetIndex(name: string): number {
     const wanted = name.toLowerCase();
     return this.workbook.sheets.findIndex((sheet) => sheet.name.toLowerCase() === wanted);

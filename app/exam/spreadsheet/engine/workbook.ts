@@ -28,7 +28,22 @@ export const DEFAULT_ROW_HEIGHT = 20;
 export const DEFAULT_FONT = "Calibri";
 export const DEFAULT_FONT_SIZE = 11;
 
-export type BorderStyle = "thin" | "medium" | "thick" | "double";
+export type BorderStyle = "thin" | "medium" | "thick" | "double" | "dashed" | "dotted";
+
+/** A fill drawn in two colors: the pattern's own over the cell's fill. */
+export type PatternKind =
+  | "gray75"
+  | "gray50"
+  | "gray25"
+  | "gray12"
+  | "horizontal"
+  | "vertical"
+  | "down"
+  | "up"
+  | "grid";
+
+/** Where a cell's caption sits: top or bottom; left, center or right. */
+export type LabelPlace = "tl" | "tc" | "tr" | "bl" | "bc" | "br";
 
 export interface Border {
   style: BorderStyle;
@@ -54,13 +69,288 @@ export interface CellStyle {
   right?: Border;
   bottom?: Border;
   left?: Border;
+  /** Lines from corner to corner: rising to the right, and falling. */
+  diagonalUp?: Border;
+  diagonalDown?: Border;
+  strike?: boolean;
+  /** Degrees the text is turned counter-clockwise, from -90 to 90. */
+  rotation?: number;
+  /** Letters standing one above the next instead of side by side. */
+  stacked?: boolean;
+  /** Text made smaller until it fits its cell. */
+  shrink?: boolean;
+  /** Every cell is locked unless this says not; it matters on a protected sheet. */
+  unlocked?: boolean;
+  /** Room kept clear inside the cell: top, right, bottom, left. */
+  padding?: [number, number, number, number];
+  /** A small caption printed along the cell's top or bottom edge. */
+  label?: string;
+  labelAt?: LabelPlace;
+  /** "auto" shows the caption in an empty cell too, as a prompt. */
+  labelShow?: "auto" | "visible" | "hidden";
+  labelBold?: boolean;
+  labelItalic?: boolean;
+  labelColor?: string;
+  pattern?: { kind: PatternKind; color: string };
+  /** A fill that shades from the cell's fill color into another. */
+  gradient?: { to: string; direction: "horizontal" | "vertical" | "down" | "up" };
+  /** Text too long for the cell ends in three dots instead of being cut off. */
+  ellipsis?: boolean;
 }
+
+/** A comment pinned to a cell. */
+export interface Note {
+  text: string;
+  /** Kept on show, rather than only while the pointer is over its cell. */
+  pinned?: boolean;
+  fill?: string;
+  color?: string;
+}
+
+/** A stretch of a cell's text with a look of its own. */
+export interface Run {
+  text: string;
+  bold?: boolean;
+  italic?: boolean;
+  underline?: boolean;
+  strike?: boolean;
+  color?: string;
+  font?: string;
+  size?: number;
+  script?: "super" | "sub";
+}
+
+/** A control that stands in a cell and sets its value. */
+export type Control =
+  | { kind: "button"; text: string }
+  | { kind: "checkbox"; caption: string }
+  | { kind: "combo"; items: string[] }
+  | { kind: "checks" | "radios" | "buttons"; items: string[]; across: boolean };
 
 /** A cell holds a typed value or a formula (without its "="), never both. */
 export interface Cell {
   value?: number | string | boolean;
   formula?: string;
   style?: CellStyle;
+  note?: Note;
+  /** Free text kept with the cell; it shows nowhere on the sheet. */
+  tag?: string;
+  control?: Control;
+  /** How the text value is dressed, stretch by stretch. */
+  runs?: Run[];
+}
+
+// ---- Filters and tables -------------------------------------------------
+
+export type TestOp =
+  | "="
+  | "<>"
+  | ">"
+  | ">="
+  | "<"
+  | "<="
+  | "begins"
+  | "notBegins"
+  | "ends"
+  | "notEnds"
+  | "contains"
+  | "excludes";
+
+export interface Test {
+  op: TestOp;
+  value: string;
+}
+
+/** What a filter lets through in one column. */
+export type Criterion =
+  | { kind: "values"; keep: string[] }
+  | { kind: "custom"; first: Test; second?: Test; either: boolean }
+  | { kind: "top"; count: number; bottom: boolean; percent: boolean }
+  | { kind: "average"; above: boolean };
+
+/**
+ * A filter over a block of rows. Its drop-down buttons sit in the row above
+ * the block, or in the column headings when the block starts at the top.
+ */
+export interface AutoFilter {
+  range: Range;
+  criteria: Record<number, Criterion>;
+}
+
+export interface Table {
+  id: number;
+  name: string;
+  /** Everything the table covers, heading and total rows included. */
+  range: Range;
+  /** "Light1" to "Light21", "Medium1" to "Medium28", "Dark1" to "Dark11", or "". */
+  style: string;
+  header: boolean;
+  total: boolean;
+  bandRows: boolean;
+  bandCols: boolean;
+  firstCol: boolean;
+  lastCol: boolean;
+  filterButton: boolean;
+  resizeHandle: boolean;
+  autoExpand: boolean;
+  /** Total cells offer a list of functions to choose from. */
+  totalList: boolean;
+  criteria: Record<number, Criterion>;
+}
+
+// ---- Conditional formats ------------------------------------------------
+
+export type Comparison = "between" | "notBetween" | "=" | "<>" | ">" | "<" | ">=" | "<=";
+
+export type RuleTest =
+  | { kind: "value"; op: Comparison; a: string; b?: string }
+  | { kind: "text"; op: "contains" | "excludes" | "begins" | "ends"; text: string }
+  | { kind: "date"; when: DateSpan }
+  | { kind: "blank"; blank: boolean }
+  | { kind: "error"; error: boolean }
+  | { kind: "rank"; count: number; bottom: boolean; percent: boolean }
+  | { kind: "average"; how: "above" | "below" | "aboveEqual" | "belowEqual" | "above1" | "below1" | "above2" | "below2" | "above3" | "below3" }
+  | { kind: "repeat"; unique: boolean }
+  | { kind: "formula"; formula: string };
+
+export type DateSpan =
+  | "yesterday"
+  | "today"
+  | "tomorrow"
+  | "last7"
+  | "lastWeek"
+  | "thisWeek"
+  | "nextWeek"
+  | "lastMonth"
+  | "thisMonth"
+  | "nextMonth";
+
+export interface ScalePoint {
+  type: "min" | "max" | "number" | "percent" | "percentile" | "formula";
+  value?: string;
+  color: string;
+}
+
+export type IconSetName =
+  | "arrows3"
+  | "arrows3Gray"
+  | "triangles3"
+  | "arrows4"
+  | "arrows4Gray"
+  | "arrows5"
+  | "arrows5Gray"
+  | "lights3"
+  | "lights3Rimmed"
+  | "signs3"
+  | "lights4"
+  | "redToBlack4"
+  | "symbols3Circled"
+  | "symbols3"
+  | "flags3"
+  | "stars3"
+  | "ratings4"
+  | "quarters5"
+  | "ratings5"
+  | "boxes5";
+
+export type Rule = {
+  id: number;
+  ranges: Range[];
+  stop?: boolean;
+} & (
+  | { kind: "highlight"; test: RuleTest; format: CellStyle }
+  | { kind: "scale"; points: ScalePoint[] }
+  | { kind: "bar"; color: string; gradient: boolean; min: ScalePoint; max: ScalePoint; barOnly?: boolean }
+  | { kind: "icons"; set: IconSetName; reverse?: boolean; iconOnly?: boolean }
+  | { kind: "state"; state: CellState; scope: "row" | "col" | "cell"; format: CellStyle }
+);
+
+/** What a cell can be in at the moment: under the pointer, active, selected, or locked on a protected sheet. */
+export type CellState = "hover" | "active" | "selected" | "readonly";
+
+// ---- Data validation ----------------------------------------------------
+
+export type ValidationKind = "any" | "whole" | "decimal" | "list" | "date" | "time" | "length" | "custom";
+
+export interface Validation {
+  ranges: Range[];
+  kind: ValidationKind;
+  op: Comparison;
+  /** A number, a date, a formula, or for a list its entries or a range. */
+  a: string;
+  b: string;
+  ignoreBlank: boolean;
+  dropdown: boolean;
+  showInput: boolean;
+  inputTitle: string;
+  inputMessage: string;
+  showError: boolean;
+  errorStyle: "stop" | "warning" | "information";
+  errorTitle: string;
+  errorMessage: string;
+  highlight: "circle" | "dogear" | "icon";
+  highlightColor: string;
+}
+
+// ---- Outline ------------------------------------------------------------
+
+/** A run of rows or columns that can be folded away together. */
+export interface Group {
+  from: number;
+  to: number;
+  folded?: boolean;
+}
+
+export interface Outline {
+  rows: Group[];
+  cols: Group[];
+  /** The fold button sits below (or right of) the lines it folds. */
+  below: boolean;
+  right: boolean;
+  showRows: boolean;
+  showCols: boolean;
+}
+
+// ---- Protection ---------------------------------------------------------
+
+/** What a protected sheet still allows. */
+export interface Protection {
+  selectLocked: boolean;
+  selectUnlocked: boolean;
+  formatCells: boolean;
+  sort: boolean;
+  filter: boolean;
+  resizeRows: boolean;
+  resizeCols: boolean;
+  editObjects: boolean;
+  dragInsertRows: boolean;
+  dragInsertCols: boolean;
+  insertRows: boolean;
+  insertCols: boolean;
+  deleteRows: boolean;
+  deleteCols: boolean;
+  formatRows: boolean;
+  formatCols: boolean;
+}
+
+/** How one row or column heading has been dressed. */
+export interface Heading {
+  text?: string;
+  fill?: string;
+  color?: string;
+  bold?: boolean;
+  italic?: boolean;
+  align?: "left" | "center" | "right";
+}
+
+/** A name that stands for a formula, most often a reference. */
+export interface DefinedName {
+  name: string;
+  /** Without its "=". */
+  formula: string;
+  /** The id of the sheet it is limited to; none means the whole workbook. */
+  scope?: number;
+  comment?: string;
 }
 
 export interface Sheet {
@@ -78,11 +368,30 @@ export interface Sheet {
   merges: Range[];
   frozenRows: number;
   frozenCols: number;
+  /** Rows and columns held in place at the far edges. */
+  frozenEndRows: number;
+  frozenEndCols: number;
+  filter: AutoFilter | null;
+  /** Rows a filter has put out of sight. */
+  filteredRows: Record<number, true>;
+  tables: Table[];
+  rules: Rule[];
+  validations: Validation[];
+  /** Entries that break their validation rule are ringed. */
+  circled: boolean;
+  outline: Outline;
+  protection: Protection | null;
+  rowHeadings: Record<number, Heading>;
+  colHeadings: Record<number, Heading>;
+  tabColor?: string;
+  tag?: string;
+  hidden?: boolean;
 }
 
 export interface Workbook {
   sheets: Sheet[];
   nextId: number;
+  names: DefinedName[];
 }
 
 type Axis = "row" | "col";
@@ -105,11 +414,23 @@ export function newSheet(id: number, name: string): Sheet {
     merges: [],
     frozenRows: 0,
     frozenCols: 0,
+    frozenEndRows: 0,
+    frozenEndCols: 0,
+    filter: null,
+    filteredRows: {},
+    tables: [],
+    rules: [],
+    validations: [],
+    circled: false,
+    outline: { rows: [], cols: [], below: true, right: true, showRows: true, showCols: true },
+    protection: null,
+    rowHeadings: {},
+    colHeadings: {},
   };
 }
 
 export function newWorkbook(): Workbook {
-  return { sheets: [newSheet(1, "Sheet1")], nextId: 2 };
+  return { sheets: [newSheet(1, "Sheet1")], nextId: 2, names: [] };
 }
 
 export function getCell(sheet: Sheet, row: number, col: number): Cell | undefined {
@@ -122,13 +443,27 @@ export function styleAt(sheet: Sheet, row: number, col: number): CellStyle {
   return sheet.cells[cellKey(row, col)]?.style ?? NO_STYLE;
 }
 
+function folded(groups: Group[], at: number): boolean {
+  for (const group of groups) if (group.folded && at >= group.from && at <= group.to) return true;
+  return false;
+}
+
+/** Out of sight: hidden by hand, filtered out, or folded into its group. */
+export function rowHidden(sheet: Sheet, row: number): boolean {
+  return !!sheet.hiddenRows[row] || !!sheet.filteredRows[row] || folded(sheet.outline.rows, row);
+}
+
+export function colHidden(sheet: Sheet, col: number): boolean {
+  return !!sheet.hiddenCols[col] || folded(sheet.outline.cols, col);
+}
+
 export function colWidth(sheet: Sheet, col: number): number {
-  if (sheet.hiddenCols[col]) return 0;
+  if (colHidden(sheet, col)) return 0;
   return sheet.colWidths[col] ?? sheet.defaultWidth;
 }
 
 export function rowHeight(sheet: Sheet, row: number): number {
-  if (sheet.hiddenRows[row]) return 0;
+  if (rowHidden(sheet, row)) return 0;
   return sheet.rowHeights[row] ?? sheet.defaultHeight;
 }
 
@@ -150,12 +485,23 @@ function isBlank(cell: Cell | undefined): boolean {
 
 function tidy(cell: Cell): Cell | undefined {
   const style = cell.style && Object.keys(cell.style).length > 0 ? cell.style : undefined;
-  if (cell.value === undefined && cell.formula === undefined && !style) return undefined;
   const out: Cell = {};
   if (cell.formula !== undefined) out.formula = cell.formula;
   else if (cell.value !== undefined) out.value = cell.value;
   if (style) out.style = style;
-  return out;
+  if (cell.note) out.note = cell.note;
+  if (cell.tag) out.tag = cell.tag;
+  if (cell.control) out.control = cell.control;
+  // Dressed text is only as good as the text it dresses.
+  if (cell.runs && typeof out.value === "string" && cell.runs.map((run) => run.text).join("") === out.value) {
+    out.runs = cell.runs;
+  }
+  return Object.keys(out).length === 0 ? undefined : out;
+}
+
+/** What stays with a cell when something new is typed into it. */
+function keepsakes(cell: Cell | undefined): Cell {
+  return cell ? { note: cell.note, tag: cell.tag, control: cell.control } : {};
 }
 
 function put(cells: Record<string, Cell>, row: number, col: number, cell: Cell | undefined) {
@@ -296,14 +642,23 @@ export function setCellInput(sheet: Sheet, row: number, col: number, text: strin
     next = { value };
   }
   const cells = { ...sheet.cells };
-  put(cells, row, col, { ...next, style });
+  put(cells, row, col, { ...keepsakes(old), ...next, style });
   return { ...sheet, cells };
 }
 
 /** Sets a value directly, with no reading of what it might mean. */
 export function setCellValue(sheet: Sheet, row: number, col: number, value: Cell["value"]): Sheet {
   const cells = { ...sheet.cells };
-  put(cells, row, col, { value, style: getCell(sheet, row, col)?.style });
+  const old = getCell(sheet, row, col);
+  put(cells, row, col, { ...keepsakes(old), value, style: old?.style });
+  return { ...sheet, cells };
+}
+
+/** Changes what a cell carries besides its value: a note, a tag, a control. */
+export function patchCell(sheet: Sheet, row: number, col: number, patch: Partial<Cell>): Sheet {
+  if (!inSheet(sheet, row, col)) return sheet;
+  const cells = { ...sheet.cells };
+  put(cells, row, col, { ...cells[cellKey(row, col)], ...patch });
   return { ...sheet, cells };
 }
 
@@ -358,11 +713,9 @@ export function borderAt(sheet: Sheet, row: number, col: number, side: Side): Bo
   return getCell(sheet, row + rowStep, col + colStep)?.style?.[OPPOSITE[side]];
 }
 
-export function applyBorders(sheet: Sheet, target: Range, kind: BorderKind, color = "#000000"): Sheet {
-  const range = clampRange(sheet, target);
-  const cells = { ...sheet.cells };
-  const line = (style: BorderStyle): Border => ({ style, color });
-  const setSide = (row: number, col: number, side: Side, border: Border | undefined) => {
+/** Sets one side of one cell in a map of cells that is being changed. */
+function sideSetter(cells: Record<string, Cell>) {
+  return (row: number, col: number, side: Side, border: Border | undefined) => {
     const cell = cells[cellKey(row, col)];
     const style = { ...cell?.style };
     if (border) style[side] = border;
@@ -377,6 +730,44 @@ export function applyBorders(sheet: Sheet, target: Range, kind: BorderKind, colo
       put(cells, row + rowStep, col + colStep, { ...beside, style: besideStyle });
     }
   };
+}
+
+export type EdgeName = "top" | "bottom" | "left" | "right" | "across" | "upright" | "diagonalUp" | "diagonalDown";
+
+/**
+ * Sets, or with null removes, chosen lines of a range: its four outer edges,
+ * the lines across and upright between its cells, and its cells' diagonals.
+ */
+export function setEdges(sheet: Sheet, target: Range, edges: Partial<Record<EdgeName, Border | null>>): Sheet {
+  const range = clampRange(sheet, target);
+  const cells = { ...sheet.cells };
+  const setSide = sideSetter(cells);
+  eachInRange(range, (row, col) => {
+    const put1 = (side: Side, border: Border | null | undefined) => {
+      if (border !== undefined) setSide(row, col, side, border ?? undefined);
+    };
+    put1("top", row === range.top ? edges.top : edges.across);
+    put1("left", col === range.left ? edges.left : edges.upright);
+    if (row === range.bottom) put1("bottom", edges.bottom);
+    if (col === range.right) put1("right", edges.right);
+    for (const side of ["diagonalUp", "diagonalDown"] as const) {
+      const border = edges[side];
+      if (border === undefined) continue;
+      const cell = cells[cellKey(row, col)];
+      const style = { ...cell?.style };
+      if (border) style[side] = border;
+      else delete style[side];
+      put(cells, row, col, { ...cell, style });
+    }
+  });
+  return { ...sheet, cells };
+}
+
+export function applyBorders(sheet: Sheet, target: Range, kind: BorderKind, color = "#000000"): Sheet {
+  const range = clampRange(sheet, target);
+  const cells = { ...sheet.cells };
+  const line = (style: BorderStyle): Border => ({ style, color });
+  const setSide = sideSetter(cells);
   const edge = (side: Side, border: Border | undefined) => {
     eachInRange(range, (row, col) => {
       const onEdge =
@@ -429,18 +820,21 @@ export function applyBorders(sheet: Sheet, target: Range, kind: BorderKind, colo
   return { ...sheet, cells };
 }
 
-export function clearRange(sheet: Sheet, target: Range, what: "all" | "format" | "content"): Sheet {
+export function clearRange(sheet: Sheet, target: Range, what: "all" | "format" | "content" | "comments"): Sheet {
   const range = clampRange(sheet, target);
   const cells = { ...sheet.cells };
   eachInRange(range, (row, col) => {
     const cell = cells[cellKey(row, col)];
     if (!cell) return;
     if (what === "all") delete cells[cellKey(row, col)];
-    else if (what === "content") put(cells, row, col, { style: cell.style });
-    else put(cells, row, col, { value: cell.value, formula: cell.formula });
+    else if (what === "content") put(cells, row, col, { ...cell, value: undefined, formula: undefined, runs: undefined });
+    else if (what === "comments") put(cells, row, col, { ...cell, note: undefined });
+    else put(cells, row, col, { ...cell, style: undefined, runs: undefined });
   });
   const merges =
-    what === "content" ? sheet.merges : sheet.merges.filter((merge) => !rangesIntersect(merge, range));
+    what === "content" || what === "comments"
+      ? sheet.merges
+      : sheet.merges.filter((merge) => !rangesIntersect(merge, range));
   return { ...sheet, cells, merges };
 }
 
@@ -589,16 +983,49 @@ export function changeLines(workbook: Workbook, sheetIndex: number, axis: Axis, 
   const sizes = axis === "row" ? "rowHeights" : "colWidths";
   const hidden = axis === "row" ? "hiddenRows" : "hiddenCols";
   const frozen = axis === "row" ? "frozenRows" : "frozenCols";
+  const headings = axis === "row" ? "rowHeadings" : "colHeadings";
+  const carried = (range: Range) => moveRange(range, axis, index, count);
+  const movedAll = (ranges: Range[]) => ranges.map(carried).filter((range): range is Range => range !== null);
+  const groups = (list: Group[]): Group[] =>
+    list.flatMap((group) => {
+      const span = moveRange({ top: group.from, bottom: group.to, left: group.from, right: group.to }, "row", index, count);
+      return span ? [{ ...group, from: span.top, to: span.bottom }] : [];
+    });
+  const filterRange = sheet.filter && carried(sheet.filter.range);
   const changed: Sheet = {
     ...sheet,
     cells,
     [axis === "row" ? "rows" : "cols"]: length + count,
     [sizes]: moveKeys(sheet[sizes], index, count),
     [hidden]: moveKeys(sheet[hidden], index, count),
+    [headings]: moveKeys(sheet[headings], index, count),
     [frozen]: Math.min(sheet[frozen], length + count - 1),
     merges: sheet.merges
       .map((merge) => moveRange(merge, axis, index, count))
       .filter((merge): merge is Range => merge !== null && (rangeRows(merge) > 1 || rangeCols(merge) > 1)),
+    filteredRows: axis === "row" ? moveKeys(sheet.filteredRows, index, count) : sheet.filteredRows,
+    filter: sheet.filter && filterRange ? { ...sheet.filter, range: filterRange, criteria: axis === "col" ? moveKeys(sheet.filter.criteria, index, count) : sheet.filter.criteria } : null,
+    tables: sheet.tables.flatMap((table) => {
+      const range = carried(table.range);
+      if (!range) return [];
+      // A table that loses its heading row loses the headings with it.
+      const header = table.header && !(axis === "row" && count < 0 && table.range.top >= index && table.range.top < index - count);
+      const criteria = axis === "col" ? moveKeys(table.criteria, index, count) : table.criteria;
+      return [{ ...table, range, header, criteria }];
+    }),
+    rules: sheet.rules.flatMap((rule) => {
+      const ranges = movedAll(rule.ranges);
+      return ranges.length > 0 ? [{ ...rule, ranges }] : [];
+    }),
+    validations: sheet.validations.flatMap((rule) => {
+      const ranges = movedAll(rule.ranges);
+      return ranges.length > 0 ? [{ ...rule, ranges }] : [];
+    }),
+    outline: {
+      ...sheet.outline,
+      rows: axis === "row" ? groups(sheet.outline.rows) : sheet.outline.rows,
+      cols: axis === "col" ? groups(sheet.outline.cols) : sheet.outline.cols,
+    },
   };
   const edit: StructureEdit = { axis, index, count };
   const size = { rows: changed.rows, cols: changed.cols };
@@ -691,7 +1118,7 @@ export function addSheet(workbook: Workbook, at = workbook.sheets.length): Workb
   const sheet = newSheet(workbook.nextId, freeName(workbook));
   const sheets = [...workbook.sheets];
   sheets.splice(at, 0, sheet);
-  return { sheets, nextId: workbook.nextId + 1 };
+  return { ...workbook, sheets, nextId: workbook.nextId + 1 };
 }
 
 export function removeSheet(workbook: Workbook, index: number): Workbook {

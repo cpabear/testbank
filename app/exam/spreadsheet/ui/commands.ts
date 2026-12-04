@@ -5,6 +5,7 @@
 import { cellName, isSingleCell, rangeCols, rangeName, rangeRows } from "../engine/address";
 import type { CellRef, Range } from "../engine/address";
 import type { Calc } from "../engine/evaluate";
+import { tableAt, tableBody } from "../engine/filters";
 import { FORMATS, changeDecimals, isGeneral } from "../engine/format";
 import {
   activeCell,
@@ -14,6 +15,7 @@ import {
   select,
   selectRange,
   selectedRange,
+  selectedRanges,
 } from "../engine/session";
 import type { Session } from "../engine/session";
 import {
@@ -24,6 +26,7 @@ import {
   currentRegion,
   fillWithin,
   getCell,
+  patchCell,
   hasHeaderRow,
   mergeAt,
   mergeRange,
@@ -39,7 +42,8 @@ import {
   updateStyles,
   usedRange,
 } from "../engine/workbook";
-import type { BorderKind, CellStyle, Sheet, SortKey } from "../engine/workbook";
+import type { BorderKind, Cell, CellStyle, Control, Note, Protection, Sheet, SortKey, Workbook } from "../engine/workbook";
+import { needing } from "../engine/protection";
 import { DEFAULT_FONT_SIZE, DEFAULT_ROW_HEIGHT } from "../engine/workbook";
 import { CELL_PADDING, shownWidth } from "./display";
 import { FONT_SIZES, fontOf, fontPixels, wrappedLines } from "./measure";
@@ -52,10 +56,21 @@ export function activeStyle(session: Session): CellStyle {
   return styleAt(activeSheet(session), at.row, at.col);
 }
 
+/** Changes the sheet once for every selected range. */
+export function overSelection(session: Session, edit: (sheet: Sheet, range: Range) => Sheet): Session {
+  return change(session, (sheet) => selectedRanges(session).reduce(edit, sheet));
+}
+
+/** Marks the sheet in view as the outcome of a command that one permission covers. */
+function permitted(workbook: Workbook, index: number, permission: keyof Protection): Workbook {
+  needing(workbook.sheets[index], permission);
+  return workbook;
+}
+
 export const patchStyle =
   (patch: CellStyle): Command =>
   (session) =>
-    change(session, (sheet) => setStyle(sheet, selectedRange(session), patch));
+    overSelection(session, (sheet, range) => setStyle(sheet, range, patch));
 
 export const toggleStyle =
   (key: "bold" | "italic" | "wrap"): Command =>
@@ -79,6 +94,17 @@ export const stepFontSize =
     return next === size ? session : patchStyle({ size: next })(session);
   };
 
+/** The Orientation menu's ways of turning text. */
+export const orient =
+  (how: "counter" | "clockwise" | "vertical" | "up" | "down"): Command =>
+  (session) => {
+    const now = activeStyle(session);
+    const turns = { counter: 45, clockwise: -45, up: 90, down: -90, vertical: 0 };
+    // Choosing the way the text is already turned puts it back straight.
+    if (how === "vertical") return patchStyle({ stacked: !now.stacked, rotation: undefined })(session);
+    return patchStyle({ rotation: now.rotation === turns[how] ? undefined : turns[how], stacked: undefined })(session);
+  };
+
 export const setAlign =
   (align: NonNullable<CellStyle["align"]>): Command =>
   (session) =>
@@ -92,8 +118,8 @@ export const setValign =
 export const stepIndent =
   (direction: 1 | -1): Command =>
   (session) =>
-    change(session, (sheet) =>
-      updateStyles(sheet, selectedRange(session), (style) => {
+    overSelection(session, (sheet, range) =>
+      updateStyles(sheet, range, (style) => {
         const indent = Math.max(0, Math.min(15, (style.indent ?? 0) + direction));
         // Indented text sits against the left edge unless told otherwise.
         const align = indent > 0 && style.align !== "right" ? "left" : style.align;
@@ -104,7 +130,7 @@ export const stepIndent =
 export const borders =
   (kind: BorderKind): Command =>
   (session) =>
-    change(session, (sheet) => applyBorders(sheet, selectedRange(session), kind));
+    overSelection(session, (sheet, range) => applyBorders(sheet, range, kind));
 
 export const setFormat =
   (format: string | undefined): Command =>
@@ -117,8 +143,8 @@ export const stepDecimals =
     const at = activeCell(session);
     const value = calc.value(session.active, at.row, at.col);
     const sample = typeof value === "number" ? value : 0;
-    return change(session, (sheet) =>
-      updateStyles(sheet, selectedRange(session), (style) => ({
+    return overSelection(session, (sheet, range) =>
+      updateStyles(sheet, range, (style) => ({
         ...style,
         format: changeDecimals(style.format, direction, sample),
       })),
@@ -126,9 +152,39 @@ export const stepDecimals =
   };
 
 export const clear =
-  (what: "all" | "format" | "content"): Command =>
+  (what: "all" | "format" | "content" | "comments"): Command =>
   (session) =>
-    change(session, (sheet) => clearRange(sheet, selectedRange(session), what));
+    overSelection(session, (sheet, range) => clearRange(sheet, range, what));
+
+/** Changes the active cell alone: its comment, its control, its tag. */
+export const patchActive =
+  (patch: Partial<Cell>): Command =>
+  (session) => {
+    const at = activeCell(session);
+    return change(session, (sheet) => patchCell(sheet, at.row, at.col, patch));
+  };
+
+export const setNote = (note: Note | undefined): Command => patchActive({ note });
+
+/** Puts a control in every selected cell, or with none takes the controls away. */
+export const setControl =
+  (control: Control | undefined): Command =>
+  (session) =>
+    overSelection(session, (sheet, range) => {
+      let next = sheet;
+      for (let row = range.top; row <= range.bottom; row += 1) {
+        for (let col = range.left; col <= range.right; col += 1) {
+          if (control || getCell(next, row, col)?.control) next = patchCell(next, row, col, { control });
+        }
+      }
+      return next;
+    });
+
+/** Locks or unlocks the selected cells; it matters once the sheet is protected. */
+export const setLocked =
+  (locked: boolean): Command =>
+  (session) =>
+    overSelection(session, (sheet, range) => updateStyles(sheet, range, (style) => ({ ...style, unlocked: locked ? undefined : true })));
 
 /** Whether the selection is, or holds, a merged cell. */
 export function isMerged(session: Session): boolean {
@@ -173,7 +229,7 @@ export const insertLines =
   (session) => {
     const range = selectedRange(session);
     const [index, count] = axis === "row" ? [range.top, rangeRows(range)] : [range.left, rangeCols(range)];
-    return commit(session, changeLines(session.workbook, session.active, axis, index, count));
+    return commit(session, permitted(changeLines(session.workbook, session.active, axis, index, count), session.active, axis === "row" ? "insertRows" : "insertCols"));
   };
 
 export const deleteLines =
@@ -184,7 +240,7 @@ export const deleteLines =
     const sheet = activeSheet(session);
     // A sheet keeps at least one row and one column.
     if (count >= (axis === "row" ? sheet.rows : sheet.cols)) return session;
-    return commit(session, changeLines(session.workbook, session.active, axis, index, -count));
+    return commit(session, permitted(changeLines(session.workbook, session.active, axis, index, -count), session.active, axis === "row" ? "deleteRows" : "deleteCols"));
   };
 
 export const shift =
@@ -290,15 +346,16 @@ export function dataRange(session: Session): Range {
 export const sort =
   (calc: Calc, keys: SortKey[] | "ascending" | "descending", header?: boolean): Command =>
   (session) => {
-    const range = dataRange(session);
+    const at = activeCell(session);
+    const table = tableAt(activeSheet(session), at.row, at.col);
+    const range = table ? tableBody(table) : dataRange(session);
     const valueAt = (row: number, col: number) => calc.value(session.active, row, col);
-    const skipTop = header ?? hasHeaderRow(range, valueAt);
+    const skipTop = table ? false : (header ?? hasHeaderRow(range, valueAt));
     const body = skipTop ? { ...range, top: range.top + 1 } : range;
     if (body.top > body.bottom) return session;
-    const at = activeCell(session);
     const col = Math.min(Math.max(at.col, range.left), range.right);
     const by = typeof keys === "string" ? [{ col, descending: keys === "descending" }] : keys;
-    return change(session, (sheet) => sortRange(sheet, body, by, valueAt));
+    return change(session, (sheet) => needing(sortRange(sheet, body, by, valueAt), "sort"));
   };
 
 /** Removes repeated rows, and reports how many went. */
@@ -314,26 +371,6 @@ export function dropDuplicates(session: Session, calc: Calc): { session: Session
   });
   return { session: next, removed, kept: rangeRows(body) - removed };
 }
-
-/** Dresses the data as a table: a strong header row over banded rows. */
-export const formatAsTable: Command = (session) => {
-  const range = dataRange(session);
-  const rule = { style: "thin" as const, color: "#8ea9db" };
-  return change(session, (sheet) =>
-    updateStyles(sheet, range, (style, row) => {
-      const header = row === range.top;
-      const banded = (row - range.top) % 2 === 1;
-      return {
-        ...style,
-        bold: header ? true : style.bold,
-        color: header ? "#ffffff" : style.color,
-        fill: header ? "#4472c4" : banded ? "#d9e1f2" : undefined,
-        top: rule,
-        bottom: rule,
-      };
-    }),
-  );
-};
 
 export const fill =
   (direction: "down" | "right" | "up" | "left"): Command =>

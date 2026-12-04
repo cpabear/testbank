@@ -36,6 +36,14 @@ const letters = (top: string, bottom: string) => (
 const funnel = "M2.5 3h11L9.3 8.2v4.3l-2.6 1.3V8.2z";
 
 export const icon = {
+  orientation: small(
+    <>
+      <text className="f" x="1" y="11" fontSize="8" fontWeight="700" transform="rotate(-40 5 10)">
+        ab
+      </text>
+      <path className="a" d="M9 13.5l5-5M14 8.5v3.2M14 8.5h-3.2" />
+    </>
+  ),
   alignTop: small(<path d="M2 3.5h12M4.5 6.5h7M4.5 9.5h7" />),
   alignMiddle: small(<path d="M4.5 4.5h7M2 8h12M4.5 11.5h7" />),
   alignBottom: small(<path d="M4.5 6.5h7M4.5 9.5h7M2 12.5h12" />),
@@ -191,6 +199,25 @@ export const icon = {
       <path className="f" opacity=".45" d="M7 8h14v10H7z" />
       <path className="k" d="M28.5 4.5 17 18" strokeWidth="2" />
       <path className="f" d="M17.6 17.2c-2.4.2-3.8 1.6-4 4.4-.1 1.2-.6 2-1.6 2.6 3.4.6 6.6-.8 7.4-3.6.4-1.4-.4-2.8-1.8-3.4z" />
+    </>,
+  ),
+  conditional: large(
+    <>
+      <path className="k" d="M4.5 4.5h23v19h-23zM4.5 10.8h23M4.5 17.2h23M16 4.5v19" />
+      <path fill="#f8696b" d="M5 5h10.5v5.3H5z" />
+      <path fill="#ffeb84" d="M5 11.3h10.5v5.4H5z" />
+      <path fill="#63be7b" d="M5 17.7h10.5V23H5z" />
+      <path fill="#638ec6" d="M16.5 5h9v5.3h-9zM16.5 11.3h5v5.4h-5zM16.5 17.7h7.5V23h-7.5z" />
+    </>,
+  ),
+  cellEditors: large(
+    <>
+      <path className="k" d="M4.5 6.5h23v15h-23z" />
+      <path className="f" opacity=".45" d="M4.5 6.5h23v4h-23z" />
+      <path className="a" d="M8 15.5h9" strokeWidth="1.5" />
+      <path className="k" d="M20.5 13.5h4v4h-4z" />
+      <path className="f" d="M21.4 15l1.1 1.4 1.1-1.4z" />
+      <path className="k" d="M12 24.5h8" />
     </>,
   ),
   insertCells: large(
