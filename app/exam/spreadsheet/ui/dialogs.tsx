@@ -72,7 +72,7 @@ export function Dialog(props: DialogProps) {
   return props.floating ? panel : <div className="ss-veil">{panel}</div>;
 }
 
-function Buttons({ children }: { children: ReactNode }) {
+export function Buttons({ children }: { children: ReactNode }) {
   return <div className="ss-dialog__buttons">{children}</div>;
 }
 

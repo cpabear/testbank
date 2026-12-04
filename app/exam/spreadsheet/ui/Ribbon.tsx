@@ -28,7 +28,6 @@ import {
   deleteLines,
   dropDuplicates,
   fill,
-  formatAsTable,
   formatLabel,
   hide,
   insertLines,
@@ -48,139 +47,26 @@ import {
 import type { Command } from "./commands";
 import { zoomToSelection } from "./dialogs";
 import { borderIcon, icon, libraryIcon } from "./icons";
+import { TableDesign } from "./TableDesign";
+import { TableGallery } from "./TableGallery";
+import {
+  activeTable,
+  attempt,
+  clearFilterCommand,
+  filterCommand,
+  filterIsOn,
+  filterIsSet,
+  reapplyCommand,
+  styleTable,
+} from "./tables";
 import { FONT_NAMES, FONT_SIZES, fontStack } from "./measure";
-import { Menu } from "./Menu";
-import type { MenuItem, MenuPlace } from "./Menu";
+import type { MenuItem } from "./Menu";
+import { BigButton, BigDrop, Drop, Group, IconButton, caret } from "./ribbonparts";
 
 const TABS = ["HOME", "INSERT", "FORMULAS", "DATA", "VIEW"] as const;
-type Tab = (typeof TABS)[number];
-
-// ---- Building blocks ----------------------------------------------------
-
-interface DropProps {
-  title: string;
-  className: string;
-  items: () => MenuItem[];
-  children: ReactNode;
-  menuClass?: string;
-  maxHeight?: number;
-}
-
-/** A button that opens a menu under itself. */
-function Drop(props: DropProps) {
-  const [place, setPlace] = useState<MenuPlace | null>(null);
-  const button = useRef<HTMLButtonElement>(null);
-  // A press on the button while its menu is open closes the menu first; that
-  // same press must not then open it again.
-  const pressedAt = useRef(-1);
-  const closedAt = useRef(-1000);
-  return (
-    <>
-      <button
-        ref={button}
-        type="button"
-        title={props.title}
-        aria-label={props.title}
-        aria-haspopup="menu"
-        aria-expanded={place !== null}
-        className={`${props.className}${place ? " ss-rb--open" : ""}`}
-        onPointerDown={() => {
-          pressedAt.current = performance.now();
-        }}
-        onClick={() => {
-          if (Math.abs(pressedAt.current - closedAt.current) < 30) return;
-          const box = button.current!.getBoundingClientRect();
-          setPlace({ x: box.left, y: box.bottom, flipY: box.top });
-        }}
-      >
-        {props.children}
-      </button>
-      {place && (
-        <Menu
-          items={props.items()}
-          place={place}
-          label={props.title}
-          className={props.menuClass}
-          maxHeight={props.maxHeight}
-          onClose={() => {
-            closedAt.current = performance.now();
-            setPlace(null);
-          }}
-        />
-      )}
-    </>
-  );
-}
-
-const caret = <span className="ss-rb__caret" aria-hidden="true" />;
-
-interface IconButtonProps {
-  title: string;
-  pressed?: boolean;
-  onClick: () => void;
-  children: ReactNode;
-}
-
-function IconButton(props: IconButtonProps) {
-  return (
-    <button
-      type="button"
-      title={props.title}
-      aria-label={props.title}
-      aria-pressed={props.pressed}
-      className={`ss-rb ss-rb--icon${props.pressed ? " ss-rb--on" : ""}`}
-      onClick={props.onClick}
-    >
-      {props.children}
-    </button>
-  );
-}
-
-interface BigProps {
-  title: string;
-  label: string;
-  icon: ReactNode;
-}
-
-function BigButton(props: BigProps & { pressed?: boolean; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      title={props.title}
-      aria-pressed={props.pressed}
-      className={`ss-rb ss-rb--big${props.pressed ? " ss-rb--on" : ""}`}
-      onClick={props.onClick}
-    >
-      {props.icon}
-      <span>{props.label}</span>
-    </button>
-  );
-}
-
-function BigDrop(props: BigProps & { items: () => MenuItem[]; menuClass?: string; maxHeight?: number }) {
-  return (
-    <Drop
-      title={props.title}
-      className="ss-rb ss-rb--big"
-      items={props.items}
-      menuClass={props.menuClass}
-      maxHeight={props.maxHeight}
-    >
-      {props.icon}
-      <span>{props.label}</span>
-      {caret}
-    </Drop>
-  );
-}
-
-function Group({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="ss-group" role="group" aria-label={label}>
-      <div className="ss-group__body">{children}</div>
-      <div className="ss-group__label">{label}</div>
-    </div>
-  );
-}
+/** A tab that shows only while the selection is inside a table. */
+const TABLE_TAB = "TABLE DESIGN";
+type Tab = (typeof TABS)[number] | typeof TABLE_TAB;
 
 // ---- Colors -------------------------------------------------------------
 
@@ -458,7 +344,22 @@ type Toggle = Exclude<keyof ViewOptions, "zoom">;
 
 export function Ribbon({ api }: { api: SheetApi }) {
   const { session, calc, run } = api;
-  const [tab, setTab] = useState<Tab>("HOME");
+  const [picked, setTab] = useState<Tab>("HOME");
+  const table = activeTable(session);
+  const tab: Tab = picked === TABLE_TAB && !table ? "HOME" : picked;
+  // A table that has just been made brings its own tab forward.
+  const knownTables = useRef(new Set<number>());
+  useEffect(() => {
+    if (table && !knownTables.current.has(table.id)) setTab(TABLE_TAB);
+    knownTables.current = new Set(session.workbook.sheets.flatMap((each) => each.tables.map((made) => made.id)));
+  }, [table, session.workbook]);
+  const filterOn = filterIsOn(session);
+  const filterSet = filterIsSet(session);
+  const filterItems: MenuItem[] = [
+    { label: "Filter", icon: icon.filter, checked: filterOn || undefined, onPick: () => run(filterCommand) },
+    { label: "Clear Filter", icon: icon.filterClear, disabled: !filterSet, onPick: () => run(clearFilterCommand) },
+    { label: "Reapply", icon: icon.filterAgain, disabled: !filterOn, onPick: () => run(reapplyCommand) },
+  ];
   const [collapsed, setCollapsed] = useState(false);
   const strip = useRef<HTMLDivElement>(null);
   // Which ends of the strip have commands scrolled out of sight.
@@ -762,6 +663,27 @@ export function Ribbon({ api }: { api: SheetApi }) {
 
       <Group label="Styles">
         <BigDrop
+          title="Format Table"
+          label="Format Table"
+          icon={icon.table}
+          menuClass="ss-menu--plain"
+          maxHeight={420}
+          items={() => [
+            {
+              kind: "custom",
+              render: (close) => (
+                <TableGallery
+                  current={table?.style}
+                  onPick={(look) => {
+                    close();
+                    attempt(api, styleTable(look));
+                  }}
+                />
+              ),
+            },
+          ]}
+        />
+        <BigDrop
           title="Cell Styles"
           label="Cell Styles"
           icon={icon.styles}
@@ -892,6 +814,8 @@ export function Ribbon({ api }: { api: SheetApi }) {
             { label: "Sort A to Z", icon: icon.sortUp, onPick: () => run(sort(calc, "ascending")) },
             { label: "Sort Z to A", icon: icon.sortDown, onPick: () => run(sort(calc, "descending")) },
             { label: "Custom Sort...", onPick: () => api.open("sort") },
+            { kind: "separator" },
+            ...filterItems,
           ]}
         />
         <BigDrop
@@ -910,7 +834,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
 
   const insert = (
     <Group label="Tables">
-      <BigButton title="Format as Table" label="Table" icon={icon.table} onClick={() => run(formatAsTable)} />
+      <BigButton title="Table" label="Table" icon={icon.table} onClick={() => api.open("createTable")} />
     </Group>
   );
 
@@ -980,6 +904,17 @@ export function Ribbon({ api }: { api: SheetApi }) {
           </div>
         </div>
         <BigButton title="Custom Sort..." label="Sort" icon={icon.customSort} onClick={() => api.open("sort")} />
+        <BigButton title="Filter" label="Filter" icon={icon.filterLarge} pressed={filterOn} onClick={() => run(filterCommand)} />
+        <div className="ss-rows">
+          <button type="button" className="ss-rb ss-rb--wide" title="Clear Filter" disabled={!filterSet} onClick={() => run(clearFilterCommand)}>
+            {icon.filterClear}
+            <span>Clear</span>
+          </button>
+          <button type="button" className="ss-rb ss-rb--wide" title="Reapply" disabled={!filterOn} onClick={() => run(reapplyCommand)}>
+            {icon.filterAgain}
+            <span>Reapply</span>
+          </button>
+        </div>
       </Group>
       <Group label="Data Tools">
         <BigButton
@@ -1072,6 +1007,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
     FORMULAS: formulas,
     DATA: data,
     VIEW: viewTab,
+    [TABLE_TAB]: table ? <TableDesign api={api} table={table} /> : null,
   };
 
   return (
@@ -1079,17 +1015,17 @@ export function Ribbon({ api }: { api: SheetApi }) {
       className={`ss-ribbon${collapsed ? " ss-ribbon--collapsed" : ""}`}
       onMouseDown={(event) => {
         // Using the ribbon must not take the keyboard away from the cells.
-        event.preventDefault();
+        if (!(event.target as HTMLElement).closest("input")) event.preventDefault();
       }}
     >
       <div className="ss-ribbon__tabs" role="tablist" aria-label="Ribbon">
-        {TABS.map((each) => (
+        {([...TABS, ...(table ? [TABLE_TAB] : [])] as Tab[]).map((each) => (
           <button
             key={each}
             type="button"
             role="tab"
             aria-selected={each === tab && !collapsed}
-            className={`ss-ribbon__tab${each === tab && !collapsed ? " ss-ribbon__tab--on" : ""}`}
+            className={`ss-ribbon__tab${each === tab && !collapsed ? " ss-ribbon__tab--on" : ""}${each === TABLE_TAB ? " ss-ribbon__tab--extra" : ""}`}
             onClick={() => {
               setTab(each);
               setCollapsed(false);

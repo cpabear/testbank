@@ -59,7 +59,12 @@ import {
   toggleUnderline,
 } from "./commands";
 import type { Command } from "./commands";
-import { Dialogs, Notice } from "./dialogs";
+import { AllDialogs } from "./AllDialogs";
+import { Notice } from "./dialogs";
+import { FilterPanel } from "./FilterPanel";
+import type { FilterTarget } from "./FilterPanel";
+import { filterByCell, tableTotalCell } from "./tables";
+import { TOTAL_FUNCTIONS, expandTables } from "../engine/filters";
 import { CELL_PADDING, shownText } from "./display";
 import { callAt, canPoint, completionAt, cycleAbsolute, formulaRefs, syntaxParts } from "./editing";
 import { FormulaBar } from "./FormulaBar";
@@ -120,7 +125,8 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
   const grid = useRef<GridHandle>(null);
   const [edit, setEdit] = useState<Edit | null>(null);
   const [menu, setMenu] = useState<{ items: MenuItem[]; place: MenuPlace; label: string } | null>(null);
-  const [dialog, setDialog] = useState<DialogName | null>(null);
+  const [dialog, setDialog] = useState<{ name: DialogName; arg?: unknown } | null>(null);
+  const [filterPanel, setFilterPanel] = useState<FilterTarget | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [picked, setPicked] = useState(0);
   const [dragging, setDragging] = useState(false);
@@ -199,7 +205,9 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
       let next = s;
       if (text !== edit.original) {
         const workbook = mapSheet(s.workbook, index, (each) => {
-          const filled = setCellInput(each, cell.row, cell.col, text);
+          const typed = setCellInput(each, cell.row, cell.col, text);
+          // Typing beside a table takes the cell into the table.
+          const filled = text === "" ? typed : expandTables(typed, cell.row, cell.col);
           const lines = !text.startsWith("=") && text.includes("\n");
           return lines ? setStyle(filled, rangeOf(cell), { wrap: true }) : filled;
         });
@@ -458,8 +466,8 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
       if (edit && !leaveEdit()) return;
       startEdit({ text, mode: "enter", select: picked });
     },
-    open: (name) => {
-      if (leaveEdit()) setDialog(name);
+    open: (name, arg) => {
+      if (leaveEdit()) setDialog({ name, arg });
     },
     close: () => {
       setDialog(null);
@@ -489,9 +497,9 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
         u: () => update(toggleUnderline("single")),
         d: () => update(fill("down")),
         r: () => update(fill("right")),
-        f: () => setDialog("find"),
-        h: () => setDialog("replace"),
-        g: () => setDialog("goto"),
+        f: () => setDialog({ name: "find" }),
+        h: () => setDialog({ name: "replace" }),
+        g: () => setDialog({ name: "goto" }),
       };
       const chosen = command[key.toLowerCase()];
       if (chosen) {
@@ -601,6 +609,7 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
             { label: "Delete...", onPick: () => api.open("deleteCells") },
             { label: "Clear Contents", onPick: () => run(clear("content")) },
             { kind: "separator" },
+            { label: "Filter", onPick: () => run(filterByCell) },
             sorting,
           ]
         : [
@@ -733,6 +742,20 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
         onStartEdit={() => startEdit({ mode: "edit" })}
         onMenu={openMenu}
         onAutofit={(axis, index) => update(autofit(axis, calc, index))}
+        onButton={(button, box) => {
+          if (button.kind === "filter") {
+            setFilterPanel({ owner: button.owner, col: button.col, x: box.left, y: box.bottom + 1 });
+            return;
+          }
+          setMenu({
+            label: "Total",
+            place: { x: box.left, y: box.bottom + 1, flipY: box.top },
+            items: TOTAL_FUNCTIONS.map((each) => ({
+              label: each.label,
+              onPick: () => api.run(tableTotalCell(button.table, button.col, each.code)),
+            })),
+          });
+        }}
         onDragging={setDragging}
         highlights={highlights}
         viewportProps={{
@@ -781,7 +804,15 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
         onZoom={(next) => update((s) => setView(s, { zoom: next }))}
       />
       {menu && <Menu {...menu} onClose={() => setMenu(null)} />}
-      <Dialogs name={dialog} api={api} />
+      {filterPanel && (
+        <FilterPanel
+          key={`${filterPanel.owner}:${filterPanel.col}`}
+          api={api}
+          target={filterPanel}
+          onClose={() => setFilterPanel(null)}
+        />
+      )}
+      <AllDialogs name={dialog?.name ?? null} arg={dialog?.arg} api={api} />
       {notice && (
         <Notice
           text={notice}
