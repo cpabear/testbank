@@ -257,6 +257,10 @@ representative tasks. No AICPA text is reproduced in this repository.
 - Each FAR question records its `blueprint` code (the codes above), its
   `skill` level (see `app/exam/types.ts`) and a `reference` to the textbook
   page that teaches it (a path under `/far/` on book.cpabear.com).
+- Keep the skill mix inside the blueprint's ranges. The FAR bank has 35
+  Area I, 35 Area II and 30 Area III items: 12 Remembering and
+  Understanding, 51 Application and 37 Analysis. About half are
+  computational, and correct answers fall 25 on each letter.
 - Spread correct answers roughly evenly over A to D within each area. For
   numeric options, place distractors so the key lands on different letters.
 - The explanation says why the key is right, and briefly why the tempting
