@@ -1,4 +1,5 @@
 import type { Exam } from "~/exam/types";
+import type { Bank, BankArea, SectionCode } from "./bank";
 
 /**
  * Sample content, written for this project. It stands in for the D1 question
@@ -228,17 +229,57 @@ const audSample: Exam = {
   ],
 };
 
-const exams: Record<string, Exam> = { [audSample.id]: audSample };
+/**
+ * Every section's question bank (app/data/<section>/index.ts), found at build
+ * time so that a new bank needs no change here. Listed in the order of the
+ * exam's sections: the Core sections, then the Disciplines.
+ */
+const SECTION_ORDER: SectionCode[] = ["AUD", "FAR", "REG", "BAR", "ISC", "TCP"];
+const banks = Object.values(import.meta.glob<{ bank: Bank }>("./*/index.ts", { eager: true }))
+  .map((module) => module.bank)
+  .sort((a, b) => SECTION_ORDER.indexOf(a.section) - SECTION_ORDER.indexOf(b.section));
+
+/** Time allowed per multiple-choice question in an area practice test. */
+const SECONDS_PER_QUESTION = 90;
+
+/** A practice test for one blueprint area: every question written for it, in one testlet. */
+function areaExam(bank: Bank, area: BankArea, index: number): Exam {
+  const section = bank.section.toLowerCase();
+  return {
+    id: `${section}-area-${index + 1}`,
+    title: `${bank.section} Area ${area.code}`,
+    subtitle: area.title,
+    durationSeconds: area.questions.length * SECONDS_PER_QUESTION,
+    testlets: [{ id: `${section}-area-${index + 1}-1`, questions: area.questions }],
+  };
+}
+
+const groups = [
+  { heading: "Sample test", exams: [audSample] },
+  ...banks.map((bank) => ({
+    heading: `${bank.title} (${bank.section})`,
+    exams: bank.areas.map((area, i) => areaExam(bank, area, i)),
+  })),
+];
+
+const exams: Record<string, Exam> = Object.fromEntries(
+  groups.flatMap((group) => group.exams).map((exam) => [exam.id, exam]),
+);
 
 export function getExam(id: string): Exam | undefined {
   return exams[id];
 }
 
+/** The practice tests, grouped by section, for the list on the home page. */
 export function listExams() {
-  return Object.values(exams).map((exam) => ({
-    id: exam.id,
-    title: exam.title,
-    testlets: exam.testlets.length,
-    questions: exam.testlets.reduce((n, t) => n + t.questions.length, 0),
+  return groups.map((group) => ({
+    heading: group.heading,
+    exams: group.exams.map((exam) => ({
+      id: exam.id,
+      title: exam.title,
+      subtitle: exam.subtitle,
+      testlets: exam.testlets.length,
+      questions: exam.testlets.reduce((n, t) => n + t.questions.length, 0),
+    })),
   }));
 }

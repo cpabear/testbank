@@ -1,0 +1,218 @@
+/**
+ * Working out what a formula comes to. `evaluate` walks a parsed formula;
+ * `Calc` does that for the cells of a workbook, each one at most once.
+ */
+import { parseFormula } from "./formula";
+import type { BinaryOperator, Corner, Node } from "./formula";
+import { FUNCTIONS } from "./functions";
+import { serialOfLocal } from "./dates";
+import { cellKey } from "./address";
+import {
+  CellError,
+  ERR,
+  compareValues,
+  isMatrix,
+  rangeMatrix,
+  settle,
+  toNumber,
+  toText,
+} from "./values";
+import type { Arg, Host, Scalar, Scope } from "./values";
+import type { Workbook } from "./workbook";
+
+/**
+ * One value from a result. A range gives the cell on the formula's own row or
+ * column, when it is a single column or row; any other range is not one value.
+ */
+function single(arg: Arg, scope: Scope): Scalar {
+  if (!isMatrix(arg)) return arg;
+  if (arg.rows === 1 && arg.cols === 1) return arg.get(0, 0);
+  const at = arg.origin;
+  if (at && at.sheet === scope.sheet) {
+    const row = scope.row - at.row;
+    const col = scope.col - at.col;
+    if (arg.cols === 1 && row >= 0 && row < arg.rows) return arg.get(row, 0);
+    if (arg.rows === 1 && col >= 0 && col < arg.cols) return arg.get(0, col);
+  }
+  return ERR.VALUE;
+}
+
+function operate(op: BinaryOperator, left: Scalar, right: Scalar): Scalar {
+  if (left instanceof CellError) return left;
+  if (right instanceof CellError) return right;
+  switch (op) {
+    case "+":
+      return toNumber(left) + toNumber(right);
+    case "-":
+      return toNumber(left) - toNumber(right);
+    case "*":
+      return toNumber(left) * toNumber(right);
+    case "/": {
+      const top = toNumber(left);
+      const bottom = toNumber(right);
+      return bottom === 0 ? ERR.DIV0 : top / bottom;
+    }
+    case "^": {
+      const base = toNumber(left);
+      const exponent = toNumber(right);
+      if (base === 0 && exponent < 0) return ERR.DIV0;
+      const result = Math.pow(base, exponent);
+      return Number.isFinite(result) ? result : ERR.NUM;
+    }
+    case "&":
+      return toText(left) + toText(right);
+    case "=":
+      return compareValues(left, right) === 0;
+    case "<>":
+      return compareValues(left, right) !== 0;
+    case "<":
+      return compareValues(left, right) < 0;
+    case ">":
+      return compareValues(left, right) > 0;
+    case "<=":
+      return compareValues(left, right) <= 0;
+    case ">=":
+      return compareValues(left, right) >= 0;
+  }
+}
+
+function sheetOf(name: string | undefined, scope: Scope): number {
+  if (name === undefined) return scope.sheet;
+  const index = scope.host.sheetIndex(name);
+  if (index < 0) throw ERR.REF;
+  return index;
+}
+
+function span(from: Corner, to: Corner, axis: "row" | "col", limit: number): [number, number] {
+  const a = from[axis];
+  const b = to[axis];
+  if (a === null || b === null) return [0, limit - 1];
+  const low = Math.min(a, b);
+  const high = Math.max(a, b);
+  if (low >= limit) throw ERR.REF;
+  return [low, Math.min(high, limit - 1)];
+}
+
+/** Works out a formula. Errors come back as values; nothing is thrown. */
+export function evaluate(node: Node, scope: Scope): Arg {
+  try {
+    return walk(node, scope);
+  } catch (error) {
+    if (error instanceof CellError) return error;
+    throw error;
+  }
+}
+
+function walk(node: Node, scope: Scope): Arg {
+  switch (node.type) {
+    case "number":
+    case "string":
+    case "boolean":
+      return node.value;
+    case "error":
+      return new CellError(node.code);
+    case "empty":
+      return null;
+    case "name":
+      throw ERR.NAME;
+    case "group":
+      return walk(node.inner, scope);
+    case "ref": {
+      const sheet = sheetOf(node.sheet, scope);
+      const size = scope.host.size(sheet);
+      const row = node.at.row!;
+      const col = node.at.col!;
+      if (row >= size.rows || col >= size.cols) throw ERR.REF;
+      return rangeMatrix(scope.host, sheet, row, col, row, col);
+    }
+    case "range": {
+      const sheet = sheetOf(node.sheet, scope);
+      const size = scope.host.size(sheet);
+      const [top, bottom] = span(node.from, node.to, "row", size.rows);
+      const [left, right] = span(node.from, node.to, "col", size.cols);
+      return rangeMatrix(scope.host, sheet, top, left, bottom, right);
+    }
+    case "unary": {
+      const value = toNumber(single(walk(node.operand, scope), scope));
+      return node.op === "-" ? -value : value;
+    }
+    case "percent":
+      return toNumber(single(walk(node.operand, scope), scope)) / 100;
+    case "binary": {
+      const left = single(evaluate(node.left, scope), scope);
+      const right = single(evaluate(node.right, scope), scope);
+      return operate(node.op, left, right);
+    }
+    case "call": {
+      const spec = FUNCTIONS[node.name];
+      if (!spec) throw ERR.NAME;
+      if (node.args.length < spec.min || node.args.length > spec.max) throw ERR.VALUE;
+      // An argument that fails is handed over as an error, for IFERROR to see.
+      return spec.run(
+        node.args.map((arg) => evaluate(arg, scope)),
+        scope,
+      );
+    }
+  }
+}
+
+/** The value a formula leaves in its cell. */
+export function evaluateFormula(formula: string, scope: Scope): Scalar {
+  let tree: Node;
+  try {
+    tree = parseFormula(formula);
+  } catch {
+    return ERR.NAME;
+  }
+  const value = single(evaluate(tree, scope), scope);
+  // A formula that points at an empty cell shows 0.
+  return settle(value === null ? 0 : value);
+}
+
+/**
+ * The calculated values of a workbook. A cell is worked out the first time it
+ * is asked for and remembered; a workbook never changes, so neither does the
+ * answer. A formula that leads back to itself reads as 0 where the loop closes.
+ */
+export class Calc implements Host {
+  private readonly done = new Map<string, Scalar>();
+  private readonly underway = new Set<string>();
+  private readonly moment = serialOfLocal(new Date());
+
+  constructor(readonly workbook: Workbook) {}
+
+  value(sheet: number, row: number, col: number): Scalar {
+    const cell = this.workbook.sheets[sheet]?.cells[cellKey(row, col)];
+    if (!cell) return null;
+    if (cell.formula === undefined) return cell.value ?? null;
+    const key = `${sheet}:${row}:${col}`;
+    const known = this.done.get(key);
+    if (known !== undefined) return known;
+    if (this.underway.has(key)) return 0;
+    this.underway.add(key);
+    let result: Scalar;
+    try {
+      result = evaluateFormula(cell.formula, { host: this, sheet, row, col });
+    } catch (error) {
+      // Running out of stack on a very long chain of cells, for one.
+      result = error instanceof CellError ? error : ERR.VALUE;
+    }
+    this.underway.delete(key);
+    this.done.set(key, result);
+    return result;
+  }
+
+  sheetIndex(name: string): number {
+    const wanted = name.toLowerCase();
+    return this.workbook.sheets.findIndex((sheet) => sheet.name.toLowerCase() === wanted);
+  }
+
+  size(sheet: number): { rows: number; cols: number } {
+    const { rows, cols } = this.workbook.sheets[sheet];
+    return { rows, cols };
+  }
+
+  now(): number {
+    return this.moment;
+  }
+}

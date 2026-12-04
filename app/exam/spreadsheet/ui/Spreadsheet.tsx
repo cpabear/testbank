@@ -1,0 +1,830 @@
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import type { CSSProperties, ClipboardEvent, KeyboardEvent } from "react";
+
+import { cellName, parseKey, rangeContains, rangeName, rangeOf } from "../engine/address";
+import type { CellRef, Range } from "../engine/address";
+import { Calc } from "../engine/evaluate";
+import { formatGeneral } from "../engine/format";
+import { sheetPrefix } from "../engine/formula";
+import {
+  activeCell,
+  activeSheet,
+  advance,
+  commit,
+  deleteSheet,
+  insertSheet,
+  move,
+  redo,
+  reorderSheet,
+  select,
+  selectRange,
+  scrollOf,
+  selectedRange,
+  selectionOf,
+  setView,
+  showSheet,
+  undo,
+} from "../engine/session";
+import type { Session } from "../engine/session";
+import {
+  copyRange,
+  expandToMerges,
+  getCell,
+  inputText,
+  mapSheet,
+  mergeAt,
+  normalizeFormula,
+  pasteClip,
+  pasteText,
+  renameSheet,
+  setCellInput,
+  setStyle,
+  sheetNameProblem,
+  styleAt,
+  usedRange,
+} from "../engine/workbook";
+import type { DialogName, SheetApi } from "./api";
+import {
+  autofit,
+  clear,
+  fill,
+  hide,
+  insertLines,
+  deleteLines,
+  isOneCell,
+  lastCell,
+  selectAll,
+  sort,
+  toggleStyle,
+  toggleUnderline,
+} from "./commands";
+import type { Command } from "./commands";
+import { AllDialogs } from "./AllDialogs";
+import { Notice } from "./dialogs";
+import { FilterPanel } from "./FilterPanel";
+import type { FilterTarget } from "./FilterPanel";
+import { filterByCell, tableTotalCell } from "./tables";
+import { TOTAL_FUNCTIONS, expandTables } from "../engine/filters";
+import { CELL_PADDING, shownText } from "./display";
+import { callAt, canPoint, completionAt, cycleAbsolute, formulaRefs, syntaxParts } from "./editing";
+import { FormulaBar } from "./FormulaBar";
+import { FormulaInput } from "./FormulaInput";
+import { Grid } from "./Grid";
+import type { EditorPlace, GridHandle, Update } from "./Grid";
+import { fontCss, fontOf, forgetWidths, lineOf, textWidth } from "./measure";
+import { Menu } from "./Menu";
+import type { MenuItem, MenuPlace } from "./Menu";
+import { Ribbon } from "./Ribbon";
+import { SheetTabs } from "./SheetTabs";
+import { StatusBar } from "./StatusBar";
+import { FUNCTIONS } from "../engine/functions";
+
+import "@fontsource/carlito/400.css";
+import "@fontsource/carlito/400-italic.css";
+import "@fontsource/carlito/700.css";
+import "@fontsource/carlito/700-italic.css";
+import "./spreadsheet.css";
+
+/** An entry being typed into a cell. */
+interface Edit {
+  sheetId: number;
+  cell: CellRef;
+  text: string;
+  /** What the cell held when the entry began. */
+  original: string;
+  selection: [number, number];
+  /** Rises whenever the caret has to be put somewhere; 0 leaves it alone. */
+  stamp: number;
+  /** In "enter" the arrow keys leave the cell; in "edit" they move the caret. */
+  mode: "enter" | "edit";
+  where: "cell" | "bar";
+  /** The reference last put in by pointing, which pointing again replaces. */
+  point: { start: number; end: number; anchor: CellRef; focus: CellRef; sheetId: number } | null;
+}
+
+interface SpreadsheetProps {
+  session: Session;
+  update: Update;
+  /** False while the window is closed; an entry in progress is then finished. */
+  active: boolean;
+}
+
+const BAD_FORMULA =
+  "This formula cannot be read. Check it for a missing bracket, comma or quotation mark.";
+
+function isTyping(target: EventTarget): boolean {
+  return target instanceof HTMLElement && target.matches("input, textarea, select");
+}
+
+export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
+  const sheet = activeSheet(session);
+  const zoom = session.view.zoom;
+  const [fontEpoch, setFontEpoch] = useState(0);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const calc = useMemo(() => new Calc(session.workbook), [session.workbook, fontEpoch]);
+  const grid = useRef<GridHandle>(null);
+  const [edit, setEdit] = useState<Edit | null>(null);
+  const [menu, setMenu] = useState<{ items: MenuItem[]; place: MenuPlace; label: string } | null>(null);
+  const [dialog, setDialog] = useState<{ name: DialogName; arg?: unknown } | null>(null);
+  const [filterPanel, setFilterPanel] = useState<FilterTarget | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [picked, setPicked] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const clipText = useRef<string | null>(null);
+
+  // Text is measured in Carlito wherever Calibri is missing; measure again once it has loaded.
+  useEffect(() => {
+    let alive = true;
+    const refresh = () => {
+      if (!alive) return;
+      forgetWidths();
+      setFontEpoch((epoch) => epoch + 1);
+    };
+    const faces = ["", "bold ", "italic ", "italic bold "].map((face) => document.fonts.load(`${face}15px Carlito`));
+    Promise.all(faces).then(refresh, refresh);
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const reveal: Command = (s) => {
+    if (!grid.current) return s;
+    const selection = selectionOf(s);
+    const range = selectedRange(s);
+    const size = activeSheet(s);
+    const cell = { ...(selection.active ?? selection.focus) };
+    // A whole row or column has no far end worth scrolling to.
+    const view = scrollOf(s);
+    if (range.top === 0 && range.bottom === size.rows - 1) cell.row = view.row;
+    if (range.left === 0 && range.right === size.cols - 1) cell.col = view.col;
+    return grid.current.reveal(s, cell);
+  };
+
+  // ---- Typing into a cell -------------------------------------------------
+
+  const startEdit = (options: {
+    text?: string;
+    mode: Edit["mode"];
+    where?: Edit["where"];
+    select?: [number, number];
+    keepCaret?: boolean;
+  }) => {
+    const cell = activeCell(session);
+    const original = inputText(getCell(sheet, cell.row, cell.col));
+    const text = options.text ?? original;
+    const picked = options.select;
+    setEdit({
+      sheetId: sheet.id,
+      cell,
+      text,
+      original,
+      selection: picked ? [picked[1], picked[1]] : [text.length, text.length],
+      stamp: options.keepCaret ? 0 : 1,
+      mode: options.mode,
+      where: options.where ?? "cell",
+      point: picked ? { start: picked[0], end: picked[1], anchor: cell, focus: cell, sheetId: sheet.id } : null,
+    });
+    setPicked(0);
+    update((s) => (grid.current ? grid.current.reveal(s, cell) : s));
+  };
+
+  /** Finishes the entry and then does `after`. False if the entry cannot stand. */
+  const leaveEdit = (after?: Command): boolean => {
+    if (!edit) {
+      if (after) update(after);
+      return true;
+    }
+    const { text, cell, sheetId } = edit;
+    if (text.startsWith("=") && text.length > 1 && normalizeFormula(text.slice(1)) === null) {
+      setNotice(BAD_FORMULA);
+      return false;
+    }
+    update((s) => {
+      const index = s.workbook.sheets.findIndex((each) => each.id === sheetId);
+      if (index < 0) return after ? after(s) : s;
+      let next = s;
+      if (text !== edit.original) {
+        const workbook = mapSheet(s.workbook, index, (each) => {
+          const typed = setCellInput(each, cell.row, cell.col, text);
+          // Typing beside a table takes the cell into the table.
+          const filled = text === "" ? typed : expandTables(typed, cell.row, cell.col);
+          const lines = !text.startsWith("=") && text.includes("\n");
+          return lines ? setStyle(filled, rangeOf(cell), { wrap: true }) : filled;
+        });
+        next = commit(s, workbook);
+      }
+      if (next.active !== index) next = showSheet(next, index);
+      return after ? after(next) : next;
+    });
+    setEdit(null);
+    return true;
+  };
+
+  const cancelEdit = () => {
+    if (!edit) return;
+    const index = session.workbook.sheets.findIndex((each) => each.id === edit.sheetId);
+    if (index >= 0 && index !== session.active) update((s) => showSheet(s, index));
+    setEdit(null);
+  };
+
+  // Give the keyboard back to the sheet when an entry ends.
+  const wasEditing = useRef(false);
+  useLayoutEffect(() => {
+    if (wasEditing.current && !edit) {
+      const holder = document.activeElement;
+      if (!holder || holder === document.body) grid.current?.focus();
+    }
+    wasEditing.current = edit !== null;
+  }, [edit]);
+
+  useEffect(() => {
+    if (active) {
+      if (!edit) grid.current?.focus();
+    } else if (edit && !leaveEdit()) {
+      setNotice(null);
+      cancelEdit();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active]);
+
+  const refs = useMemo(
+    () => (edit ? formulaRefs(edit.text, { rows: sheet.rows, cols: sheet.cols }) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [edit?.text, sheet.rows, sheet.cols],
+  );
+  const pointing = edit !== null && canPoint(edit.text, edit.selection, edit.point?.end ?? null);
+  const highlights = edit
+    ? refs
+        .filter((ref) =>
+          ref.sheet === undefined ? edit.sheetId === sheet.id : ref.sheet.toLowerCase() === sheet.name.toLowerCase(),
+        )
+        .map((ref) => ({ range: ref.range, color: ref.color }))
+    : [];
+  const completion = edit ? completionAt(edit.text, edit.selection) : null;
+  const call = edit && !completion ? callAt(edit.text, edit.selection[0]) : null;
+
+  /** Puts a reference to a range into the formula being typed. */
+  const pointAt = (anchor: CellRef, focus: CellRef) => {
+    const whole = expandToMerges(sheet, rangeOf(anchor, focus));
+    const name = isOneCell(sheet, whole) ? cellName(whole.top, whole.left) : rangeName(whole);
+    setEdit((now) => {
+      if (!now) return now;
+      const written = (sheet.id !== now.sheetId ? sheetPrefix(sheet.name) : "") + name;
+      const again = now.point !== null && now.selection[0] === now.point.end && now.selection[1] === now.point.end;
+      const [start, end] = again ? [now.point!.start, now.point!.end] : now.selection;
+      const caret = start + written.length;
+      return {
+        ...now,
+        text: now.text.slice(0, start) + written + now.text.slice(end),
+        selection: [caret, caret],
+        stamp: now.stamp + 1,
+        point: { start, end: caret, anchor, focus, sheetId: sheet.id },
+      };
+    });
+  };
+
+  const pointByKey = (rows: number, cols: number, extend: boolean) => {
+    if (!edit) return;
+    const from = edit.point && edit.point.sheetId === sheet.id ? edit.point : null;
+    const home = edit.sheetId === sheet.id ? edit.cell : activeCell(session);
+    const start = from ? from.focus : home;
+    const focus = {
+      row: Math.max(0, Math.min(sheet.rows - 1, start.row + rows)),
+      col: Math.max(0, Math.min(sheet.cols - 1, start.col + cols)),
+    };
+    pointAt(extend && from ? from.anchor : focus, focus);
+    update((s) => (grid.current ? grid.current.reveal(s, focus) : s));
+  };
+
+  const complete = (name: string) => {
+    setEdit((now) => {
+      const found = now && completionAt(now.text, now.selection);
+      if (!now || !found) return now;
+      const caret = found.start + name.length + 1;
+      return {
+        ...now,
+        text: `${now.text.slice(0, found.start)}${name}(${now.text.slice(found.end)}`,
+        selection: [caret, caret],
+        stamp: now.stamp + 1,
+        point: null,
+      };
+    });
+    setPicked(0);
+  };
+
+  const onEditKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (!edit) return;
+    const { key, shiftKey } = event;
+    const done = (after: Command) => {
+      event.preventDefault();
+      leaveEdit((s) => reveal(after(s)));
+    };
+    if (completion && (key === "ArrowDown" || key === "ArrowUp")) {
+      event.preventDefault();
+      const count = completion.names.length;
+      setPicked((now) => (now + (key === "ArrowDown" ? 1 : count - 1)) % count);
+      return;
+    }
+    if (completion && key === "Tab") {
+      event.preventDefault();
+      complete(completion.names[Math.min(picked, completion.names.length - 1)]);
+      return;
+    }
+    const arrows: Record<string, [number, number]> = {
+      ArrowUp: [-1, 0],
+      ArrowDown: [1, 0],
+      ArrowLeft: [0, -1],
+      ArrowRight: [0, 1],
+    };
+    if (key in arrows && edit.mode === "enter" && !event.ctrlKey && !event.metaKey) {
+      const [rows, cols] = arrows[key];
+      event.preventDefault();
+      if (pointing) pointByKey(rows, cols, shiftKey);
+      else leaveEdit((s) => reveal(move(s, rows, cols)));
+      return;
+    }
+    switch (key) {
+      case "Enter":
+        if (event.altKey) {
+          event.preventDefault();
+          const [start, end] = edit.selection;
+          setEdit({
+            ...edit,
+            text: `${edit.text.slice(0, start)}\n${edit.text.slice(end)}`,
+            selection: [start + 1, start + 1],
+            stamp: edit.stamp + 1,
+            point: null,
+          });
+          return;
+        }
+        return done((s) => advance(s, shiftKey ? -1 : 1, 0));
+      case "Tab":
+        return done((s) => advance(s, 0, shiftKey ? -1 : 1));
+      case "Escape":
+        event.preventDefault();
+        event.stopPropagation();
+        cancelEdit();
+        return;
+      case "F2":
+        event.preventDefault();
+        setEdit({ ...edit, mode: edit.mode === "enter" ? "edit" : "enter" });
+        return;
+      case "F4": {
+        event.preventDefault();
+        const cycled = cycleAbsolute(edit.text, edit.selection[0]);
+        if (cycled) setEdit({ ...edit, ...cycled, stamp: edit.stamp + 1, point: null });
+        return;
+      }
+    }
+  };
+
+  const editorProps = (where: Edit["where"]) => ({
+    text: edit!.text,
+    selection: edit!.selection,
+    stamp: edit!.stamp,
+    focused: edit!.where === where,
+    colors: refs,
+    onChange: (text: string, selection: [number, number]) => {
+      setEdit((now) => now && { ...now, text, selection, point: null });
+      setPicked(0);
+    },
+    onSelect: (selection: [number, number]) =>
+      setEdit((now) =>
+        now && (now.selection[0] !== selection[0] || now.selection[1] !== selection[1]) ? { ...now, selection } : now,
+      ),
+    onKeyDown: onEditKeyDown,
+    onPointerDown: () => setEdit((now) => now && { ...now, mode: "edit", where }),
+    below:
+      edit!.where !== where ? undefined : completion ? (
+        <ul className="ss-suggest" role="listbox" aria-label="Functions">
+          {completion.names.map((name, index) => (
+            <li
+              key={name}
+              role="option"
+              aria-selected={index === picked}
+              className={index === picked ? "ss-suggest__on" : undefined}
+              title={FUNCTIONS[name].about}
+              ref={index === picked ? (item) => item?.scrollIntoView({ block: "nearest" }) : undefined}
+              onMouseDown={(event) => {
+                event.preventDefault();
+                complete(name);
+              }}
+            >
+              {name}
+            </li>
+          ))}
+        </ul>
+      ) : call ? (
+        <div className="ss-hint">
+          {(() => {
+            const parts = syntaxParts(call.name, call.arg);
+            return (
+              <>
+                {parts.before}
+                <b>{parts.current}</b>
+                {parts.after}
+              </>
+            );
+          })()}
+        </div>
+      ) : undefined,
+  });
+
+  const renderEditor = (place: EditorPlace) => {
+    if (!edit) return null;
+    const style = styleAt(sheet, edit.cell.row, edit.cell.col);
+    const font = fontOf(style, zoom);
+    const line = lineOf(style, zoom);
+    const lines = edit.text.split("\n");
+    const pad = CELL_PADDING * zoom;
+    const widest = Math.max(...lines.map((each) => textWidth(each, font)));
+    const width = Math.min(place.maxWidth, Math.max(place.width, Math.ceil(widest + 2 * pad) + 8));
+    const height = Math.max(place.height, lines.length * line + 5);
+    // The entry sits where the cell's own text does, so starting to type
+    // does not move it.
+    const spare = Math.max(0, height - 4 - lines.length * line);
+    const above = style.valign === "bottom" ? spare : style.valign === "middle" ? spare / 2 : zoom;
+    const css = {
+      width,
+      height,
+      font: fontCss(style, zoom),
+      "--ss-pad": `${pad}px`,
+      "--ss-pad-top": `${above}px`,
+    } as CSSProperties;
+    return <FormulaInput label="Cell entry" className="ss-input--cell" style={css} {...editorProps("cell")} />;
+  };
+
+  // ---- Keys on the sheet --------------------------------------------------
+
+  const api: SheetApi = {
+    session,
+    calc,
+    run: (command) => {
+      leaveEdit(command);
+    },
+    enter: (text, picked) => {
+      if (edit && !leaveEdit()) return;
+      startEdit({ text, mode: "enter", select: picked });
+    },
+    open: (name, arg) => {
+      if (leaveEdit()) setDialog({ name, arg });
+    },
+    close: () => {
+      setDialog(null);
+      grid.current?.focus();
+    },
+    tell: setNotice,
+    reveal,
+  };
+
+  const onGridKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (edit || event.target !== event.currentTarget) return;
+    const { key, shiftKey } = event;
+    const ctrl = event.ctrlKey || event.metaKey;
+    const go = (command: Command) => {
+      event.preventDefault();
+      update((s) => reveal(command(s)));
+    };
+    const to = (cell: CellRef) => go((s) => (shiftKey ? select(s, selectionOf(s).anchor, cell) : select(s, cell)));
+    const here = selectionOf(session).focus;
+    if (ctrl && !event.altKey) {
+      const command: Record<string, () => void> = {
+        a: () => update(selectAll),
+        z: () => update((s) => reveal(undo(s))),
+        y: () => update((s) => reveal(redo(s))),
+        b: () => update(toggleStyle("bold")),
+        i: () => update(toggleStyle("italic")),
+        u: () => update(toggleUnderline("single")),
+        d: () => update(fill("down")),
+        r: () => update(fill("right")),
+        f: () => setDialog({ name: "find" }),
+        h: () => setDialog({ name: "replace" }),
+        g: () => setDialog({ name: "goto" }),
+      };
+      const chosen = command[key.toLowerCase()];
+      if (chosen) {
+        event.preventDefault();
+        return chosen();
+      }
+    }
+    switch (key) {
+      case "ArrowUp":
+        return go((s) => move(s, -1, 0, shiftKey, ctrl));
+      case "ArrowDown":
+        return go((s) => move(s, 1, 0, shiftKey, ctrl));
+      case "ArrowLeft":
+        return go((s) => move(s, 0, -1, shiftKey, ctrl));
+      case "ArrowRight":
+        return go((s) => move(s, 0, 1, shiftKey, ctrl));
+      case "Tab":
+        return go((s) => advance(s, 0, shiftKey ? -1 : 1));
+      case "Enter":
+        return go((s) => advance(s, shiftKey ? -1 : 1, 0));
+      case "Home":
+        return to(ctrl ? { row: sheet.frozenRows, col: sheet.frozenCols } : { row: here.row, col: sheet.frozenCols });
+      case "End":
+        if (ctrl) return to(lastCell(session));
+        return;
+      case "PageDown":
+      case "PageUp": {
+        const rows = (grid.current?.pageRows() ?? 10) * (key === "PageDown" ? 1 : -1);
+        return to({ row: Math.max(0, Math.min(sheet.rows - 1, here.row + rows)), col: here.col });
+      }
+      case "Delete":
+        event.preventDefault();
+        return update(clear("content"));
+      case "Backspace":
+        event.preventDefault();
+        return startEdit({ text: "", mode: "enter" });
+      case "F2":
+        event.preventDefault();
+        return startEdit({ mode: "edit" });
+      case "Escape":
+        if (session.clip) {
+          event.stopPropagation();
+          update((s) => ({ ...s, clip: null }));
+        }
+        return;
+    }
+    if (key.length === 1 && !ctrl && !event.altKey) {
+      event.preventDefault();
+      startEdit({ text: key, mode: "enter" });
+    }
+  };
+
+  // ---- Copy and paste -----------------------------------------------------
+
+  const onCopy = (event: ClipboardEvent<HTMLDivElement>, cut: boolean) => {
+    if (edit || isTyping(event.target)) return;
+    event.preventDefault();
+    const range = selectedRange(session);
+    const used = usedRange(sheet);
+    const bottom = used ? Math.max(range.top, Math.min(range.bottom, used.bottom)) : range.top;
+    const right = used ? Math.max(range.left, Math.min(range.right, used.right)) : range.left;
+    const lines: string[] = [];
+    for (let row = range.top; row <= bottom; row += 1) {
+      const cells: string[] = [];
+      for (let col = range.left; col <= right; col += 1) cells.push(shownText(sheet, session.active, calc, row, col));
+      lines.push(cells.join("\t"));
+    }
+    const text = lines.join("\n");
+    event.clipboardData.setData("text/plain", text);
+    clipText.current = text;
+    update((s) => ({ ...s, clip: copyRange(activeSheet(s), selectedRange(s), cut) }));
+  };
+
+  const onPaste = (event: ClipboardEvent<HTMLDivElement>) => {
+    if (edit || isTyping(event.target)) return;
+    event.preventDefault();
+    const text = event.clipboardData.getData("text/plain").replace(/\r\n?/g, "\n");
+    const own = clipText.current !== null && text.replace(/\n$/, "") === clipText.current.replace(/\n$/, "");
+    update((s) => {
+      const target = selectedRange(s);
+      if (s.clip && own) {
+        const pasted = pasteClip(s.workbook, s.active, target, s.clip);
+        return reveal(selectRange(commit(s, pasted.workbook, !s.clip.cut), pasted.range));
+      }
+      if (text === "") return s;
+      const pasted = pasteText(activeSheet(s), { row: target.top, col: target.left }, text);
+      return reveal(selectRange(commit(s, mapSheet(s.workbook, s.active, () => pasted.sheet)), pasted.range));
+    });
+  };
+
+  // ---- Menus --------------------------------------------------------------
+
+  const openMenu = (kind: "cell" | "row" | "col", x: number, y: number) => {
+    const run = api.run;
+    const sorting: MenuItem = {
+      label: "Sort",
+      submenu: [
+        { label: "Sort A to Z", onPick: () => run(sort(calc, "ascending")) },
+        { label: "Sort Z to A", onPick: () => run(sort(calc, "descending")) },
+        { label: "Custom Sort...", onPick: () => api.open("sort") },
+      ],
+    };
+    const items: MenuItem[] =
+      kind === "cell"
+        ? [
+            { label: "Insert...", onPick: () => api.open("insertCells") },
+            { label: "Delete...", onPick: () => api.open("deleteCells") },
+            { label: "Clear Contents", onPick: () => run(clear("content")) },
+            { kind: "separator" },
+            { label: "Filter", onPick: () => run(filterByCell) },
+            sorting,
+            { kind: "separator" },
+            { label: "Format Cells...", onPick: () => api.open("formatCells") },
+          ]
+        : [
+            { label: "Insert", onPick: () => run(insertLines(kind)) },
+            { label: "Delete", onPick: () => run(deleteLines(kind)) },
+            { label: "Clear Contents", onPick: () => run(clear("content")) },
+            { kind: "separator" },
+            { label: "Hide", onPick: () => run(hide(kind, true)) },
+            { label: "Unhide", onPick: () => run(hide(kind, false)) },
+            { kind: "separator" },
+            kind === "row"
+              ? { label: "Row Height...", onPick: () => api.open("rowHeight") }
+              : { label: "Column Width...", onPick: () => api.open("colWidth") },
+            {
+              label: kind === "row" ? "AutoFit Row Height" : "AutoFit Column Width",
+              onPick: () => run(autofit(kind, calc)),
+            },
+          ];
+    setMenu({ items, place: { x, y }, label: "Cell commands" });
+  };
+
+  const [renaming, setRenaming] = useState<number | null>(null);
+  const openTabMenu = (index: number, x: number, y: number) => {
+    const count = session.workbook.sheets.length;
+    setMenu({
+      label: "Sheet commands",
+      place: { x, y, flipY: y },
+      items: [
+        { label: "Insert", onPick: () => update((s) => insertSheet(s, index)) },
+        { label: "Delete", disabled: count < 2, onPick: () => update((s) => deleteSheet(s, index)) },
+        { label: "Rename", onPick: () => setRenaming(index) },
+        { kind: "separator" },
+        { label: "Move Left", disabled: index === 0, onPick: () => update((s) => reorderSheet(s, index, index - 1)) },
+        {
+          label: "Move Right",
+          disabled: index === count - 1,
+          onPick: () => update((s) => reorderSheet(s, index, index + 1)),
+        },
+      ],
+    });
+  };
+
+  // ---- What the bars show -------------------------------------------------
+
+  const at = activeCell(session);
+  const selected = selectedRange(session);
+  const totals = useMemo(() => {
+    if (isOneCell(sheet, selected)) return null;
+    let count = 0;
+    let numbers = 0;
+    let sum = 0;
+    for (const key of Object.keys(sheet.cells)) {
+      const { row, col } = parseKey(key);
+      if (!rangeContains(selected, row, col)) continue;
+      const value = calc.value(session.active, row, col);
+      if (value === null || value === "") continue;
+      count += 1;
+      if (typeof value === "number") {
+        numbers += 1;
+        sum += value;
+      }
+    }
+    if (count < 2) return null;
+    const show = (value: number) => formatGeneral(value) ?? String(value);
+    return { count, average: numbers > 0 ? show(sum / numbers) : null, sum: numbers > 0 ? show(sum) : null };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sheet, calc, selected.top, selected.left, selected.bottom, selected.right]);
+
+  const editingHere = edit && edit.sheetId === sheet.id ? edit.cell : null;
+  const shownEntry = inputText(getCell(sheet, at.row, at.col));
+
+  return (
+    <div className="ss" onContextMenu={(event) => event.preventDefault()}>
+      <Ribbon api={api} />
+      <FormulaBar
+        name={
+          dragging && !isOneCell(sheet, selected)
+            ? `${selected.bottom - selected.top + 1}R x ${selected.right - selected.left + 1}C`
+            : cellName(at.row, at.col)
+        }
+        editing={edit !== null}
+        onGo={(range: Range) => {
+          if (leaveEdit()) update((s) => reveal(selectRange(s, range)));
+          grid.current?.focus();
+        }}
+        onLeaveName={() => grid.current?.focus()}
+        sheet={sheet}
+        onCancel={() => {
+          cancelEdit();
+          grid.current?.focus();
+        }}
+        onAccept={() => {
+          if (leaveEdit()) grid.current?.focus();
+        }}
+        onFunction={() => api.open("function")}
+        input={
+          edit ? (
+            <FormulaInput label="Formula bar" className="ss-input--bar" {...editorProps("bar")} />
+          ) : (
+            <FormulaInput
+              label="Formula bar"
+              className="ss-input--bar"
+              text={shownEntry}
+              selection={[0, 0]}
+              stamp={0}
+              focused={false}
+              colors={[]}
+              onChange={(text, selection) => {
+                // Typing before the focus event has been handled still counts.
+                startEdit({ text, mode: "edit", where: "bar", keepCaret: true });
+                setEdit((now) => now && { ...now, selection });
+              }}
+              onSelect={() => {}}
+              onKeyDown={() => {}}
+              onFocus={() => startEdit({ mode: "edit", where: "bar", keepCaret: true })}
+            />
+          )
+        }
+      />
+      <Grid
+        ref={grid}
+        session={session}
+        calc={calc}
+        update={update}
+        editing={editingHere}
+        renderEditor={renderEditor}
+        pointing={pointing}
+        onPoint={(range) => pointAt({ row: range.top, col: range.left }, { row: range.bottom, col: range.right })}
+        onLeaveEdit={() => leaveEdit()}
+        onStartEdit={() => startEdit({ mode: "edit" })}
+        onMenu={openMenu}
+        onAutofit={(axis, index) => update(autofit(axis, calc, index))}
+        onButton={(button, box) => {
+          if (button.kind === "filter") {
+            setFilterPanel({ owner: button.owner, col: button.col, x: box.left, y: box.bottom + 1 });
+            return;
+          }
+          setMenu({
+            label: "Total",
+            place: { x: box.left, y: box.bottom + 1, flipY: box.top },
+            items: TOTAL_FUNCTIONS.map((each) => ({
+              label: each.label,
+              onPick: () => api.run(tableTotalCell(button.table, button.col, each.code)),
+            })),
+          });
+        }}
+        onDragging={setDragging}
+        highlights={highlights}
+        viewportProps={{
+          onKeyDown: onGridKeyDown,
+          onCopy: (event) => onCopy(event, false),
+          onCut: (event) => onCopy(event, true),
+          onPaste,
+        }}
+        tabs={
+          session.view.tabStrip ? (
+            <SheetTabs
+              sheets={session.workbook.sheets}
+              active={session.active}
+              canAdd={session.view.newTab}
+              renaming={renaming}
+              onShow={(index) => {
+                // A formula being typed can go on to point at another sheet.
+                if (edit && edit.text.startsWith("=")) {
+                  setEdit({ ...edit, where: "bar", stamp: edit.stamp + 1 });
+                  update((s) => showSheet(s, index));
+                } else leaveEdit((s) => showSheet(s, index));
+              }}
+              onAdd={() => leaveEdit((s) => insertSheet(s))}
+              onMenu={(index, x, y) => {
+                if (leaveEdit((s) => showSheet(s, index))) openTabMenu(index, x, y);
+              }}
+              onStartRename={(index) => {
+                if (leaveEdit((s) => showSheet(s, index))) setRenaming(index);
+              }}
+              onRename={(index, name) => {
+                setRenaming(null);
+                grid.current?.focus();
+                if (name === null || name === session.workbook.sheets[index].name) return;
+                const problem = sheetNameProblem(session.workbook, index, name);
+                if (problem) setNotice(problem);
+                else update((s) => commit(s, renameSheet(s.workbook, index, name)));
+              }}
+            />
+          ) : null
+        }
+      />
+      <StatusBar
+        mode={edit ? (edit.mode === "enter" ? "Enter" : "Edit") : "Ready"}
+        totals={totals}
+        zoom={zoom}
+        onZoom={(next) => update((s) => setView(s, { zoom: next }))}
+      />
+      {menu && <Menu {...menu} onClose={() => setMenu(null)} />}
+      {filterPanel && (
+        <FilterPanel
+          key={`${filterPanel.owner}:${filterPanel.col}`}
+          api={api}
+          target={filterPanel}
+          onClose={() => setFilterPanel(null)}
+        />
+      )}
+      <AllDialogs name={dialog?.name ?? null} arg={dialog?.arg} api={api} />
+      {notice && (
+        <Notice
+          text={notice}
+          onClose={() => {
+            setNotice(null);
+            if (edit) setEdit({ ...edit, stamp: edit.stamp + 1 });
+            else grid.current?.focus();
+          }}
+        />
+      )}
+    </div>
+  );
+}

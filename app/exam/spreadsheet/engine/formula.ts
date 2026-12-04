@@ -1,0 +1,580 @@
+/**
+ * The formula language: text to tokens, tokens to a tree, and the tree back to
+ * text. Nothing here computes a value; see evaluate.ts for that.
+ *
+ * A formula is handled without its leading "=" throughout this file.
+ */
+import { columnIndex, columnName } from "./address";
+
+export const ERROR_CODES = [
+  "#DIV/0!",
+  "#N/A",
+  "#NAME?",
+  "#NULL!",
+  "#NUM!",
+  "#REF!",
+  "#VALUE!",
+] as const;
+export type ErrorCode = (typeof ERROR_CODES)[number];
+
+export type BinaryOperator =
+  | "+"
+  | "-"
+  | "*"
+  | "/"
+  | "^"
+  | "&"
+  | "="
+  | "<>"
+  | "<"
+  | ">"
+  | "<="
+  | ">=";
+
+/**
+ * One end of a reference. `row` is null in a whole-column reference ("B:B")
+ * and `col` is null in a whole-row one ("3:5").
+ */
+export interface Corner {
+  row: number | null;
+  col: number | null;
+  absRow: boolean;
+  absCol: boolean;
+}
+
+export interface RefNode {
+  type: "ref";
+  sheet?: string;
+  at: Corner;
+}
+
+export interface RangeNode {
+  type: "range";
+  sheet?: string;
+  from: Corner;
+  to: Corner;
+}
+
+export type Node =
+  | { type: "number"; value: number }
+  | { type: "string"; value: string }
+  | { type: "boolean"; value: boolean }
+  | { type: "error"; code: ErrorCode }
+  | { type: "empty" }
+  | RefNode
+  | RangeNode
+  | { type: "name"; name: string }
+  | { type: "group"; inner: Node }
+  | { type: "unary"; op: "+" | "-"; operand: Node }
+  | { type: "percent"; operand: Node }
+  | { type: "binary"; op: BinaryOperator; left: Node; right: Node }
+  | { type: "call"; name: string; args: Node[] };
+
+export class FormulaSyntaxError extends Error {}
+
+// ---- Tokens -------------------------------------------------------------
+
+export type TokenType =
+  | "number"
+  | "string"
+  | "boolean"
+  | "error"
+  | "ref"
+  | "name"
+  | "operator"
+  | "open"
+  | "close"
+  | "comma";
+
+export interface Token {
+  type: TokenType;
+  text: string;
+  /** Offsets into the formula text, end exclusive. */
+  start: number;
+  end: number;
+}
+
+const SHEET_PREFIX = String.raw`(?:(?:[A-Za-z_][A-Za-z0-9_.]*|'(?:[^']|'')+')!)?`;
+const CELL = String.raw`\$?[A-Za-z]{1,3}\$?[0-9]{1,7}`;
+const COLUMN = String.raw`\$?[A-Za-z]{1,3}`;
+const ROW = String.raw`\$?[0-9]{1,7}`;
+/** The lookahead keeps LOG10( a function and A1B a name. */
+const REFERENCE = new RegExp(
+  `${SHEET_PREFIX}(?:${CELL}(?::${CELL})?|${COLUMN}:${COLUMN}|${ROW}:${ROW})(?![A-Za-z0-9_.(!$:])`,
+  "y",
+);
+const NUMBER = /(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/y;
+const STRING = /"(?:[^"]|"")*"/y;
+const ERROR = /#DIV\/0!|#N\/A|#NAME\?|#NULL!|#NUM!|#REF!|#VALUE!/iy;
+const NAME = /[A-Za-z_][A-Za-z0-9_.]*/y;
+const OPERATOR = /<=|>=|<>|[-+*/^&=<>%]/y;
+
+function matchAt(pattern: RegExp, text: string, index: number): string | null {
+  pattern.lastIndex = index;
+  const match = pattern.exec(text);
+  return match ? match[0] : null;
+}
+
+/** Splits a formula into tokens. Throws on a character that fits nowhere. */
+export function tokenize(text: string): Token[] {
+  const tokens: Token[] = [];
+  let index = 0;
+  const push = (type: TokenType, value: string) => {
+    tokens.push({ type, text: value, start: index, end: index + value.length });
+    index += value.length;
+  };
+  while (index < text.length) {
+    const char = text[index];
+    if (/\s/.test(char)) {
+      index += 1;
+      continue;
+    }
+    let found: string | null;
+    if ((found = matchAt(REFERENCE, text, index))) push("ref", found);
+    else if ((found = matchAt(NUMBER, text, index))) push("number", found);
+    else if ((found = matchAt(STRING, text, index))) push("string", found);
+    else if ((found = matchAt(ERROR, text, index))) push("error", found);
+    else if ((found = matchAt(NAME, text, index))) {
+      const upper = found.toUpperCase();
+      const called = text[index + found.length] === "(";
+      push(!called && (upper === "TRUE" || upper === "FALSE") ? "boolean" : "name", found);
+    } else if ((found = matchAt(OPERATOR, text, index))) push("operator", found);
+    else if (char === "(") push("open", char);
+    else if (char === ")") push("close", char);
+    else if (char === ",") push("comma", char);
+    else throw new FormulaSyntaxError(`Unexpected "${char}"`);
+  }
+  return tokens;
+}
+
+/** Like tokenize, but returns what it could read of a formula still being typed. */
+export function tokenizeLoosely(text: string): Token[] {
+  for (let length = text.length; length > 0; length -= 1) {
+    try {
+      return tokenize(text.slice(0, length));
+    } catch {
+      // Drop the last character and try again.
+    }
+  }
+  return [];
+}
+
+// ---- References ---------------------------------------------------------
+
+function parseCorner(text: string): Corner {
+  const match = /^(\$?)([A-Za-z]*)(\$?)([0-9]*)$/.exec(text)!;
+  const hasCol = match[2] !== "";
+  const hasRow = match[4] !== "";
+  return {
+    col: hasCol ? columnIndex(match[2]) : null,
+    row: hasRow ? Number(match[4]) - 1 : null,
+    // In "$3" the dollar belongs to the row: there is no column for it to fix.
+    absCol: hasCol && match[1] === "$",
+    absRow: hasRow && (hasCol ? match[3] === "$" : match[1] === "$" || match[3] === "$"),
+  };
+}
+
+function parseReference(text: string): RefNode | RangeNode {
+  let sheet: string | undefined;
+  let body = text;
+  const bang = text.lastIndexOf("!");
+  if (bang >= 0) {
+    const raw = text.slice(0, bang);
+    sheet = raw.startsWith("'") ? raw.slice(1, -1).replace(/''/g, "'") : raw;
+    body = text.slice(bang + 1);
+  }
+  const [first, second] = body.split(":");
+  if (second === undefined) return { type: "ref", sheet, at: parseCorner(first) };
+  return { type: "range", sheet, from: parseCorner(first), to: parseCorner(second) };
+}
+
+function cornerText(corner: Corner): string {
+  const col = corner.col === null ? "" : (corner.absCol ? "$" : "") + columnName(corner.col);
+  const row = corner.row === null ? "" : (corner.absRow ? "$" : "") + (corner.row + 1);
+  return col + row;
+}
+
+export function sheetPrefix(name: string | undefined): string {
+  if (name === undefined) return "";
+  const plain = /^[A-Za-z_][A-Za-z0-9_.]*$/.test(name);
+  return `${plain ? name : `'${name.replace(/'/g, "''")}'`}!`;
+}
+
+// ---- Parser -------------------------------------------------------------
+
+const COMPARISONS = new Set(["=", "<>", "<", ">", "<=", ">="]);
+
+class Parser {
+  private index = 0;
+  constructor(private readonly tokens: Token[]) {}
+
+  parse(): Node {
+    if (this.tokens.length === 0) throw new FormulaSyntaxError("Empty formula");
+    const node = this.comparison();
+    if (this.index < this.tokens.length) {
+      throw new FormulaSyntaxError(`Unexpected "${this.tokens[this.index].text}"`);
+    }
+    return node;
+  }
+
+  private peek(): Token | undefined {
+    return this.tokens[this.index];
+  }
+
+  private operator(accept: (text: string) => boolean): string | null {
+    const token = this.peek();
+    if (token?.type !== "operator" || !accept(token.text)) return null;
+    this.index += 1;
+    return token.text;
+  }
+
+  /** One precedence level of left-associative binary operators. */
+  private level(next: () => Node, accept: (text: string) => boolean): Node {
+    let left = next();
+    for (let op = this.operator(accept); op; op = this.operator(accept)) {
+      left = { type: "binary", op: op as BinaryOperator, left, right: next() };
+    }
+    return left;
+  }
+
+  private comparison = (): Node => this.level(this.concat, (op) => COMPARISONS.has(op));
+  private concat = (): Node => this.level(this.additive, (op) => op === "&");
+  private additive = (): Node => this.level(this.term, (op) => op === "+" || op === "-");
+  private term = (): Node => this.level(this.power, (op) => op === "*" || op === "/");
+  private power = (): Node => this.level(this.unary, (op) => op === "^");
+
+  /** A sign binds tighter than "^", as in Excel: -2^2 is 4. */
+  private unary = (): Node => {
+    const op = this.operator((text) => text === "+" || text === "-");
+    if (op) return { type: "unary", op: op as "+" | "-", operand: this.unary() };
+    let node = this.primary();
+    while (this.operator((text) => text === "%")) node = { type: "percent", operand: node };
+    return node;
+  };
+
+  private primary(): Node {
+    const token = this.peek();
+    if (!token) throw new FormulaSyntaxError("The formula ends too soon");
+    this.index += 1;
+    switch (token.type) {
+      case "number":
+        return { type: "number", value: Number(token.text) };
+      case "string":
+        return { type: "string", value: token.text.slice(1, -1).replace(/""/g, '"') };
+      case "boolean":
+        return { type: "boolean", value: token.text.toUpperCase() === "TRUE" };
+      case "error":
+        return { type: "error", code: token.text.toUpperCase() as ErrorCode };
+      case "ref":
+        return parseReference(token.text);
+      case "name":
+        if (this.peek()?.type !== "open") return { type: "name", name: token.text };
+        this.index += 1;
+        return { type: "call", name: token.text.toUpperCase(), args: this.args() };
+      case "open": {
+        const inner = this.comparison();
+        this.expect("close");
+        return { type: "group", inner };
+      }
+      default:
+        throw new FormulaSyntaxError(`Unexpected "${token.text}"`);
+    }
+  }
+
+  /** Arguments up to the closing parenthesis; an omitted one reads as empty. */
+  private args(): Node[] {
+    const args: Node[] = [];
+    if (this.peek()?.type === "close") {
+      this.index += 1;
+      return args;
+    }
+    for (;;) {
+      const next = this.peek();
+      if (next?.type === "comma" || next?.type === "close") args.push({ type: "empty" });
+      else args.push(this.comparison());
+      const after = this.peek();
+      this.index += 1;
+      if (after?.type === "close") return args;
+      if (after?.type !== "comma") throw new FormulaSyntaxError("Expected , or )");
+    }
+  }
+
+  private expect(type: TokenType) {
+    if (this.peek()?.type !== type) throw new FormulaSyntaxError(`Expected ${type}`);
+    this.index += 1;
+  }
+}
+
+const parsed = new Map<string, Node | FormulaSyntaxError>();
+
+/** Parses a formula (without its "="). Results are remembered by text. */
+export function parseFormula(text: string): Node {
+  let result = parsed.get(text);
+  if (result === undefined) {
+    try {
+      result = new Parser(tokenize(text)).parse();
+    } catch (error) {
+      result = error instanceof FormulaSyntaxError ? error : new FormulaSyntaxError(String(error));
+    }
+    if (parsed.size > 5000) parsed.clear();
+    parsed.set(text, result);
+  }
+  if (result instanceof FormulaSyntaxError) throw result;
+  return result;
+}
+
+export function isValidFormula(text: string): boolean {
+  try {
+    parseFormula(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// ---- Tree to text -------------------------------------------------------
+
+function numberText(value: number): string {
+  return String(value).replace("e", "E");
+}
+
+export function formulaText(node: Node): string {
+  switch (node.type) {
+    case "number":
+      return numberText(node.value);
+    case "string":
+      return `"${node.value.replace(/"/g, '""')}"`;
+    case "boolean":
+      return node.value ? "TRUE" : "FALSE";
+    case "error":
+      return node.code;
+    case "empty":
+      return "";
+    case "ref":
+      return sheetPrefix(node.sheet) + cornerText(node.at);
+    case "range":
+      return `${sheetPrefix(node.sheet)}${cornerText(node.from)}:${cornerText(node.to)}`;
+    case "name":
+      return node.name;
+    case "group":
+      return `(${formulaText(node.inner)})`;
+    case "unary":
+      return node.op + formulaText(node.operand);
+    case "percent":
+      return `${formulaText(node.operand)}%`;
+    case "binary":
+      return formulaText(node.left) + node.op + formulaText(node.right);
+    case "call":
+      return `${node.name}(${node.args.map(formulaText).join(",")})`;
+  }
+}
+
+// ---- Rewriting references -----------------------------------------------
+
+type Rewrite = (node: RefNode | RangeNode) => Node;
+
+function rewrite(node: Node, change: Rewrite): Node {
+  switch (node.type) {
+    case "ref":
+    case "range":
+      return change(node);
+    case "group":
+      return { ...node, inner: rewrite(node.inner, change) };
+    case "unary":
+    case "percent":
+      return { ...node, operand: rewrite(node.operand, change) };
+    case "binary":
+      return { ...node, left: rewrite(node.left, change), right: rewrite(node.right, change) };
+    case "call":
+      return { ...node, args: node.args.map((arg) => rewrite(arg, change)) };
+    default:
+      return node;
+  }
+}
+
+function rewriteFormula(formula: string, change: Rewrite): string {
+  let tree: Node;
+  try {
+    tree = parseFormula(formula);
+  } catch {
+    return formula;
+  }
+  return formulaText(rewrite(tree, change));
+}
+
+const REF_ERROR: Node = { type: "error", code: "#REF!" };
+
+export interface SheetSize {
+  rows: number;
+  cols: number;
+}
+
+function inside(corner: Corner, size: SheetSize): boolean {
+  return (
+    (corner.row === null || (corner.row >= 0 && corner.row < size.rows)) &&
+    (corner.col === null || (corner.col >= 0 && corner.col < size.cols))
+  );
+}
+
+/**
+ * The formula as it reads after being copied `rows` down and `cols` right:
+ * relative parts move with it, parts fixed by "$" stay.
+ */
+export function shiftFormula(formula: string, rows: number, cols: number, size: SheetSize): string {
+  if (rows === 0 && cols === 0) return formula;
+  const shift = (corner: Corner): Corner => ({
+    ...corner,
+    row: corner.row === null || corner.absRow ? corner.row : corner.row + rows,
+    col: corner.col === null || corner.absCol ? corner.col : corner.col + cols,
+  });
+  return rewriteFormula(formula, (node) => {
+    if (node.type === "ref") {
+      const at = shift(node.at);
+      return inside(at, size) ? { ...node, at } : REF_ERROR;
+    }
+    const from = shift(node.from);
+    const to = shift(node.to);
+    return inside(from, size) && inside(to, size) ? { ...node, from, to } : REF_ERROR;
+  });
+}
+
+/** Rows or columns being inserted (count > 0) or deleted (count < 0) at `index`. */
+export interface StructureEdit {
+  axis: "row" | "col";
+  index: number;
+  count: number;
+}
+
+/**
+ * The formula as it reads after rows or columns were inserted or deleted.
+ * `applies` says whether a reference to the given sheet name (undefined when
+ * the reference names no sheet) points at the sheet that changed. With
+ * `scope`, only the cells of that block moved, so only references that lie
+ * wholly inside it are rewritten.
+ */
+export function restructureFormula(
+  formula: string,
+  edit: StructureEdit,
+  applies: (sheet: string | undefined) => boolean,
+  size: SheetSize,
+  scope?: { top: number; left: number; bottom: number; right: number },
+): string {
+  const { axis, index, count } = edit;
+  const limit = axis === "row" ? size.rows : size.cols;
+  const deletedEnd = index - count; // exclusive; only meaningful when deleting
+  const get = (corner: Corner) => corner[axis];
+  const set = (corner: Corner, value: number): Corner => ({ ...corner, [axis]: value });
+
+  /** Where a position lands, or null when its row or column is deleted. */
+  const move = (position: number): number | null => {
+    if (position < index) return position;
+    if (count > 0) return position + count;
+    return position < deletedEnd ? null : position + count;
+  };
+
+  const beyond = (corner: Corner) =>
+    scope !== undefined &&
+    (corner.row === null ||
+      corner.col === null ||
+      corner.row < scope.top ||
+      corner.row > scope.bottom ||
+      corner.col < scope.left ||
+      corner.col > scope.right);
+
+  return rewriteFormula(formula, (node) => {
+    if (!applies(node.sheet)) return node;
+    if (node.type === "ref" ? beyond(node.at) : beyond(node.from) || beyond(node.to)) return node;
+    if (node.type === "ref") {
+      const position = get(node.at);
+      if (position === null) return node;
+      const moved = move(position);
+      return moved === null || moved >= limit ? REF_ERROR : { ...node, at: set(node.at, moved) };
+    }
+    const first = get(node.from);
+    const last = get(node.to);
+    if (first === null || last === null) return node;
+    const low = Math.min(first, last);
+    const high = Math.max(first, last);
+    // A range shrinks around deleted rows; it dies only when all of it goes.
+    const newLow = move(low) ?? index;
+    const newHigh = move(high) ?? index - 1;
+    if (newHigh < newLow || newLow >= limit) return REF_ERROR;
+    const lowCorner = first <= last ? node.from : node.to;
+    const highCorner = first <= last ? node.to : node.from;
+    return {
+      ...node,
+      from: set(lowCorner, newLow),
+      to: set(highCorner, Math.min(newHigh, limit - 1)),
+    };
+  });
+}
+
+/** A block of cells that moved as one, `rows` down and `cols` right. */
+export interface BlockMove {
+  top: number;
+  left: number;
+  bottom: number;
+  right: number;
+  rows: number;
+  cols: number;
+}
+
+/**
+ * The formula as it reads after a block of cells was moved: a reference that
+ * pointed into the block follows it to where it went.
+ */
+export function relocateFormula(
+  formula: string,
+  move: BlockMove,
+  applies: (sheet: string | undefined) => boolean,
+  size: SheetSize,
+  target?: string,
+): string {
+  const within = (corner: Corner) =>
+    corner.row !== null &&
+    corner.col !== null &&
+    corner.row >= move.top &&
+    corner.row <= move.bottom &&
+    corner.col >= move.left &&
+    corner.col <= move.right;
+  const shift = (corner: Corner): Corner => ({
+    ...corner,
+    row: corner.row! + move.rows,
+    col: corner.col! + move.cols,
+  });
+  // `target` names the sheet the block went to, when it changed sheets.
+  const sheetOf = (node: RefNode | RangeNode) => (target === undefined ? node.sheet : target);
+  return rewriteFormula(formula, (node) => {
+    if (!applies(node.sheet)) return node;
+    if (node.type === "ref") {
+      if (!within(node.at)) return node;
+      const at = shift(node.at);
+      return inside(at, size) ? { ...node, sheet: sheetOf(node), at } : REF_ERROR;
+    }
+    if (!within(node.from) || !within(node.to)) return node;
+    const from = shift(node.from);
+    const to = shift(node.to);
+    return inside(from, size) && inside(to, size)
+      ? { ...node, sheet: sheetOf(node), from, to }
+      : REF_ERROR;
+  });
+}
+
+/** Points every reference to sheet `from` at `to` instead (a sheet was renamed). */
+export function renameSheetInFormula(formula: string, from: string, to: string): string {
+  const same = (name: string | undefined) => name?.toLowerCase() === from.toLowerCase();
+  let touched = false;
+  const result = rewriteFormula(formula, (node) => {
+    if (!same(node.sheet)) return node;
+    touched = true;
+    return { ...node, sheet: to };
+  });
+  return touched ? result : formula;
+}
+
+/** Every reference in a formula, with where it sits in the text. */
+export function referencesIn(formula: string): { token: Token; node: RefNode | RangeNode }[] {
+  return tokenizeLoosely(formula)
+    .filter((token) => token.type === "ref")
+    .map((token) => ({ token, node: parseReference(token.text) }));
+}

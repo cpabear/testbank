@@ -10,19 +10,29 @@ text in this repository is original.
 
 ## What is here
 
+A question bank for each section, written for the 2027 blueprints and tagged by
+blueprint area, skill level and textbook chapter. Each area of a section is a
+practice test on the home page. Each section has 100 multiple-choice questions
+so far.
+
 The question page, for multiple-choice questions:
 
 - the header ribbon with testlet tabs, the countdown, and the tool bar
 - question numbers, previous/next arrows and reminder flags
 - a four-function **calculator** with memory, a paper tape and keyboard input,
   in a window you can drag
+- a scratch **spreadsheet** in a window you can drag and resize: formulas with
+  more than 180 functions, number formats, fonts, borders and merged cells, fill and
+  sort, several sheets, and a ribbon, formula bar and menus laid out like the
+  exam's
 - the **Overview** of a testlet (attempted, flagged, current)
 - a **Help** window
 - the Submit Testlet dialog, which lists skipped and flagged questions
 - Show Correct Answer, as on a practice test
 
-Not here yet: the spreadsheet tool (its button is present and disabled),
-task-based simulations, saved progress, accounts.
+Not here yet: task-based simulations, saved progress, accounts. The spreadsheet
+leaves out conditional formatting, filters, data validation, text orientation,
+named ranges, comments and sheet protection.
 
 The page never asks the browser for full screen.
 
@@ -31,7 +41,7 @@ The page never asks the browser for full screen.
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm test           # calculator engine
+npm test           # calculator and spreadsheet engines, and the question banks
 npm run typecheck
 npm run build
 npm run deploy     # build, then wrangler deploy
@@ -63,20 +73,54 @@ export async function loader({ params }: Route.LoaderArgs) {
 app/
   routes/exam.tsx        loads an exam and renders <ExamShell>
   routes/home.tsx        list of practice tests
-  data/exams.ts          sample questions (the only data source for now)
+  data/exams.ts          the practice tests: a sample, and one per blueprint area
+  data/bank.ts           the format of a section's question bank
+  data/build.ts          helpers for writing questions (p, ul, table, choices)
+  data/banks.test.ts     checks every bank against its blueprint
+  data/<section>/        one bank per section, e.g. data/aud/index.ts
   exam/
     ExamShell.tsx        the question page; owns timer, session and windows
     session.ts           answers, reminders, testlet progress (a reducer)
     exam.css             every style for the exam screen
     components/          ribbon, toolbar, pager, question, windows, dialogs
     calculator/engine.ts the calculator as a pure function, with tests
+    spreadsheet/engine/  formulas, functions, formats and the workbook, with tests
+    spreadsheet/ui/      the window: ribbon, formula bar, grid, tabs, dialogs
 workers/app.ts           the Worker entry
+docs/research/           what each section tests and how its questions read
 ```
 
-The exam screen is plain React and one plain stylesheet. Only the route file
+The spreadsheet is written for this project and depends on no spreadsheet
+library. Its engine is pure functions over an immutable workbook; its window is
+loaded only when the Spreadsheet button is first pressed.
+
+The exam screen is plain React and plain stylesheets. Only the route file
 and two imports in `ExamShell.tsx` know about React Router, so it can move to
 another framework without being rewritten.
 
 `data/exams.ts` returns whole questions, answer key included, which is fine for
 practice mode. A timed mode that should not reveal answers has to grade on the
 server instead.
+
+## Question banks
+
+Each section's bank is a folder under `app/data`, named for the section in
+lower case. Its `index.ts` exports `bank`: the section's blueprint areas, each
+with its weight range and its questions. `exams.ts` finds every bank on its own,
+so a new section needs no change there.
+
+Before writing questions for a section, read its notes in `docs/research/`
+(for example [docs/research/aud-exam-research.md](docs/research/aud-exam-research.md)):
+the blueprint with its area, group and topic codes, which standards are
+testable when, the style of the AICPA's released questions, and how the
+textbook's chapters map to the blueprint.
+
+`npm test` checks each bank: ids, blueprint codes, skill levels and textbook
+paths; four distinct choices with no "all of the above"; each area's share
+within its blueprint range; each answer letter used for 18–32% of the keys; and
+the key being the longest choice in no more than 40% of questions. To check one
+bank only:
+
+```bash
+BANK=aud npx vitest run app/data
+```

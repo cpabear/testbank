@@ -1,0 +1,188 @@
+/**
+ * What a cell can hold once it is calculated, and how one kind of value is
+ * read as another (text as a number, a number as text, and so on).
+ */
+import type { ErrorCode } from "./formula";
+import { numberFromText } from "./input";
+
+/**
+ * An error is a value like any other: a cell can hold one, and a formula that
+ * reads it usually returns it. Inside functions it is also thrown, which is
+ * how it travels out past whatever was being computed.
+ */
+export class CellError {
+  constructor(readonly code: ErrorCode) {}
+  toString(): string {
+    return this.code;
+  }
+}
+
+export const ERR = {
+  DIV0: new CellError("#DIV/0!"),
+  NA: new CellError("#N/A"),
+  NAME: new CellError("#NAME?"),
+  NULL: new CellError("#NULL!"),
+  NUM: new CellError("#NUM!"),
+  REF: new CellError("#REF!"),
+  VALUE: new CellError("#VALUE!"),
+} as const;
+
+/** `null` is an empty cell. */
+export type Scalar = number | string | boolean | CellError | null;
+
+/** A rectangle of values: a range of cells, or a result that is a table. */
+export interface Matrix {
+  rows: number;
+  cols: number;
+  get(row: number, col: number): Scalar;
+  /** Where the top-left corner sits, when the matrix is a range of cells. */
+  origin?: { sheet: number; row: number; col: number };
+}
+
+export type Arg = Scalar | Matrix;
+
+export function isError(value: unknown): value is CellError {
+  return value instanceof CellError;
+}
+
+export function isMatrix(value: Arg): value is Matrix {
+  return typeof value === "object" && value !== null && !(value instanceof CellError);
+}
+
+/** What the evaluator needs to know about the workbook it is reading. */
+export interface Host {
+  value(sheet: number, row: number, col: number): Scalar;
+  /** The index of the sheet with this name, or -1. */
+  sheetIndex(name: string): number;
+  size(sheet: number): { rows: number; cols: number };
+  /** The current moment as a serial date. */
+  now(): number;
+}
+
+/** The cell a formula is being worked out for. */
+export interface Scope {
+  host: Host;
+  sheet: number;
+  row: number;
+  col: number;
+}
+
+export function rangeMatrix(
+  host: Host,
+  sheet: number,
+  top: number,
+  left: number,
+  bottom: number,
+  right: number,
+): Matrix {
+  return {
+    rows: bottom - top + 1,
+    cols: right - left + 1,
+    get: (row, col) => host.value(sheet, top + row, left + col),
+    origin: { sheet, row: top, col: left },
+  };
+}
+
+export function matrixOf(rows: Scalar[][]): Matrix {
+  return {
+    rows: rows.length,
+    cols: rows[0]?.length ?? 0,
+    get: (row, col) => rows[row]?.[col] ?? null,
+  };
+}
+
+export function eachCell(matrix: Matrix, visit: (value: Scalar, row: number, col: number) => void) {
+  for (let row = 0; row < matrix.rows; row += 1) {
+    for (let col = 0; col < matrix.cols; col += 1) visit(matrix.get(row, col), row, col);
+  }
+}
+
+// ---- Reading one kind of value as another -------------------------------
+
+/** The value as a number. Throws the error it finds, or #VALUE! for other text. */
+export function toNumber(value: Scalar): number {
+  if (typeof value === "number") return value;
+  if (value === null) return 0;
+  if (typeof value === "boolean") return value ? 1 : 0;
+  if (value instanceof CellError) throw value;
+  const number = numberFromText(value);
+  if (number === null) throw ERR.VALUE;
+  return number;
+}
+
+/** A number written out in full, the way it joins onto text. */
+export function numberText(value: number): string {
+  if (!Number.isFinite(value)) return "#NUM!";
+  const text = String(Number(value.toPrecision(15)));
+  const exponent = /^(-?[\d.]+)e([+-])(\d+)$/.exec(text);
+  if (!exponent) return text;
+  return `${exponent[1]}E${exponent[2]}${exponent[3].padStart(2, "0")}`;
+}
+
+export function toText(value: Scalar): string {
+  if (typeof value === "string") return value;
+  if (value === null) return "";
+  if (typeof value === "number") return numberText(value);
+  if (typeof value === "boolean") return value ? "TRUE" : "FALSE";
+  throw value;
+}
+
+export function toBoolean(value: Scalar): boolean {
+  if (typeof value === "boolean") return value;
+  if (value === null) return false;
+  if (typeof value === "number") return value !== 0;
+  if (value instanceof CellError) throw value;
+  if (/^true$/i.test(value)) return true;
+  if (/^false$/i.test(value)) return false;
+  throw ERR.VALUE;
+}
+
+function rank(value: number | string | boolean): number {
+  return typeof value === "number" ? 0 : typeof value === "string" ? 1 : 2;
+}
+
+function standIn(other: Scalar): number | string | boolean {
+  return typeof other === "string" ? "" : typeof other === "boolean" ? false : 0;
+}
+
+/**
+ * Orders two values the way sorting and "<" do: numbers before text before
+ * TRUE/FALSE, text without regard to case. An empty cell takes on the kind of
+ * whatever it is compared with.
+ */
+export function compareValues(a: Scalar, b: Scalar): number {
+  if (a instanceof CellError) throw a;
+  if (b instanceof CellError) throw b;
+  const left = a ?? standIn(b);
+  const right = b ?? standIn(a);
+  const byKind = rank(left) - rank(right);
+  if (byKind !== 0) return byKind;
+  if (typeof left === "string") {
+    const x = left.toLowerCase();
+    const y = (right as string).toLowerCase();
+    return x < y ? -1 : x > y ? 1 : 0;
+  }
+  return Number(left) - Number(right);
+}
+
+/** Rounds half away from zero, without the surprises of binary fractions. */
+export function roundTo(value: number, digits: number): number {
+  if (!Number.isFinite(value)) return value;
+  const sign = value < 0 ? -1 : 1;
+  const size = Math.abs(value);
+  const nudge = 1 + Number.EPSILON;
+  if (digits >= 0) {
+    const factor = 10 ** digits;
+    const rounded = Math.round(size * factor * nudge) / factor;
+    return Number.isFinite(rounded) ? sign * rounded : value;
+  }
+  const factor = 10 ** -digits;
+  return sign * Math.round((size / factor) * nudge) * factor;
+}
+
+/** Tidies a result for a cell: no negative zero, and no infinities. */
+export function settle(value: Scalar): Scalar {
+  if (typeof value !== "number") return value;
+  if (!Number.isFinite(value)) return ERR.NUM;
+  return value === 0 ? 0 : value;
+}

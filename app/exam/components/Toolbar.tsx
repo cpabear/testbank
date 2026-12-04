@@ -5,9 +5,11 @@ import { CalculatorIcon, ClockFace, HelpIcon, OverviewIcon, SpreadsheetIcon } fr
 interface ToolbarProps {
   secondsRemaining: number;
   calculatorOpen: boolean;
+  spreadsheetOpen: boolean;
   overviewOpen: boolean;
   helpOpen: boolean;
   onToggleCalculator: () => void;
+  onToggleSpreadsheet: () => void;
   onOpenOverview: () => void;
   onToggleHelp: () => void;
   onSubmit: () => void;
@@ -27,7 +29,6 @@ function Tool(props: {
   icon: ReactNode;
   pressed?: boolean;
   disabled?: boolean;
-  title?: string;
   onClick?: () => void;
 }) {
   return (
@@ -36,7 +37,6 @@ function Tool(props: {
       className={`exam-tool exam-tool--${props.name}`}
       aria-pressed={props.pressed}
       disabled={props.disabled}
-      title={props.title}
       onClick={props.onClick}
     >
       {props.icon}
@@ -77,8 +77,8 @@ export function Toolbar(props: ToolbarProps) {
           name="spreadsheet"
           label="Spreadsheet"
           icon={<SpreadsheetIcon />}
-          disabled
-          title="The spreadsheet is not available in this practice test yet."
+          pressed={props.spreadsheetOpen}
+          onClick={props.onToggleSpreadsheet}
         />
         <Tool
           name="overview"

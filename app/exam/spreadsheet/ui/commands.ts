@@ -1,0 +1,449 @@
+/**
+ * What the ribbon, the menus and the keyboard do to a spreadsheet: each takes
+ * the session as it is and returns the session as it should be.
+ */
+import { cellName, isSingleCell, rangeCols, rangeName, rangeRows } from "../engine/address";
+import type { CellRef, Range } from "../engine/address";
+import type { Calc } from "../engine/evaluate";
+import { tableAt, tableBody } from "../engine/filters";
+import { FORMATS, changeDecimals, isGeneral } from "../engine/format";
+import {
+  activeCell,
+  activeSheet,
+  change,
+  commit,
+  select,
+  selectRange,
+  selectedRange,
+} from "../engine/session";
+import type { Session } from "../engine/session";
+import {
+  applyBorders,
+  changeLines,
+  clearRange,
+  colWidth,
+  currentRegion,
+  fillWithin,
+  getCell,
+  hasHeaderRow,
+  mergeAt,
+  mergeRange,
+  removeDuplicates,
+  setCellInput,
+  setHidden,
+  setLineSizes,
+  setStyle,
+  shiftCells,
+  sortRange,
+  styleAt,
+  unmergeRange,
+  updateStyles,
+  usedRange,
+} from "../engine/workbook";
+import type { BorderKind, CellStyle, Sheet, SortKey } from "../engine/workbook";
+import { DEFAULT_FONT_SIZE, DEFAULT_ROW_HEIGHT } from "../engine/workbook";
+import { CELL_PADDING, shownWidth } from "./display";
+import { FONT_SIZES, fontOf, fontPixels, wrappedLines } from "./measure";
+
+export type Command = (session: Session) => Session;
+
+/** The style the ribbon reports: that of the active cell. */
+export function activeStyle(session: Session): CellStyle {
+  const at = activeCell(session);
+  return styleAt(activeSheet(session), at.row, at.col);
+}
+
+export const patchStyle =
+  (patch: CellStyle): Command =>
+  (session) =>
+    change(session, (sheet) => setStyle(sheet, selectedRange(session), patch));
+
+export const toggleStyle =
+  (key: "bold" | "italic" | "wrap"): Command =>
+  (session) =>
+    patchStyle({ [key]: !activeStyle(session)[key] })(session);
+
+export const toggleUnderline =
+  (kind: "single" | "double"): Command =>
+  (session) =>
+    patchStyle({ underline: activeStyle(session).underline === kind ? undefined : kind })(session);
+
+/** Steps the font size up or down the list of sizes on offer. */
+export const stepFontSize =
+  (direction: 1 | -1): Command =>
+  (session) => {
+    const size = activeStyle(session).size ?? DEFAULT_FONT_SIZE;
+    const next =
+      direction > 0
+        ? FONT_SIZES.find((each) => each > size) ?? size
+        : [...FONT_SIZES].reverse().find((each) => each < size) ?? size;
+    return next === size ? session : patchStyle({ size: next })(session);
+  };
+
+/** The Orientation menu's ways of turning text. */
+export const orient =
+  (how: "counter" | "clockwise" | "vertical" | "up" | "down"): Command =>
+  (session) => {
+    const now = activeStyle(session);
+    const turns = { counter: 45, clockwise: -45, up: 90, down: -90, vertical: 0 };
+    // Choosing the way the text is already turned puts it back straight.
+    if (how === "vertical") return patchStyle({ stacked: !now.stacked, rotation: undefined })(session);
+    return patchStyle({ rotation: now.rotation === turns[how] ? undefined : turns[how], stacked: undefined })(session);
+  };
+
+export const setAlign =
+  (align: NonNullable<CellStyle["align"]>): Command =>
+  (session) =>
+    patchStyle({ align: activeStyle(session).align === align ? undefined : align })(session);
+
+export const setValign =
+  (valign: NonNullable<CellStyle["valign"]>): Command =>
+  (session) =>
+    patchStyle({ valign })(session);
+
+export const stepIndent =
+  (direction: 1 | -1): Command =>
+  (session) =>
+    change(session, (sheet) =>
+      updateStyles(sheet, selectedRange(session), (style) => {
+        const indent = Math.max(0, Math.min(15, (style.indent ?? 0) + direction));
+        // Indented text sits against the left edge unless told otherwise.
+        const align = indent > 0 && style.align !== "right" ? "left" : style.align;
+        return { ...style, indent, align };
+      }),
+    );
+
+export const borders =
+  (kind: BorderKind): Command =>
+  (session) =>
+    change(session, (sheet) => applyBorders(sheet, selectedRange(session), kind));
+
+export const setFormat =
+  (format: string | undefined): Command =>
+  (session) =>
+    patchStyle({ format: isGeneral(format) ? undefined : format })(session);
+
+export const stepDecimals =
+  (direction: 1 | -1, calc: Calc): Command =>
+  (session) => {
+    const at = activeCell(session);
+    const value = calc.value(session.active, at.row, at.col);
+    const sample = typeof value === "number" ? value : 0;
+    return change(session, (sheet) =>
+      updateStyles(sheet, selectedRange(session), (style) => ({
+        ...style,
+        format: changeDecimals(style.format, direction, sample),
+      })),
+    );
+  };
+
+export const clear =
+  (what: "all" | "format" | "content"): Command =>
+  (session) =>
+    change(session, (sheet) => clearRange(sheet, selectedRange(session), what));
+
+/** Whether the selection is, or holds, a merged cell. */
+export function isMerged(session: Session): boolean {
+  const range = selectedRange(session);
+  return activeSheet(session).merges.some(
+    (merge) => merge.top >= range.top && merge.bottom <= range.bottom && merge.left >= range.left && merge.right <= range.right,
+  );
+}
+
+export const merge =
+  (mode: "center" | "across" | "cells" | "unmerge" | "toggle"): Command =>
+  (session) => {
+    const range = selectedRange(session);
+    const undo = mode === "unmerge" || (mode === "toggle" && isMerged(session));
+    if (undo) return change(session, (sheet) => unmergeRange(sheet, range));
+    if (isSingleCell(range)) return session;
+    const merged = change(session, (sheet) => mergeRange(sheet, range, mode === "toggle" ? "center" : mode));
+    return select(merged, { row: range.top, col: range.left }, { row: range.bottom, col: range.right });
+  };
+
+// ---- Rows, columns and cells --------------------------------------------
+
+function wholeRows(session: Session): boolean {
+  const range = selectedRange(session);
+  return range.left === 0 && range.right === activeSheet(session).cols - 1;
+}
+
+function wholeCols(session: Session): boolean {
+  const range = selectedRange(session);
+  return range.top === 0 && range.bottom === activeSheet(session).rows - 1;
+}
+
+/** What the selection is made of, for menus that depend on it. */
+export function selectionKind(session: Session): "rows" | "cols" | "cells" | "sheet" {
+  const rows = wholeRows(session);
+  const cols = wholeCols(session);
+  return rows && cols ? "sheet" : rows ? "rows" : cols ? "cols" : "cells";
+}
+
+export const insertLines =
+  (axis: "row" | "col"): Command =>
+  (session) => {
+    const range = selectedRange(session);
+    const [index, count] = axis === "row" ? [range.top, rangeRows(range)] : [range.left, rangeCols(range)];
+    return commit(session, changeLines(session.workbook, session.active, axis, index, count));
+  };
+
+export const deleteLines =
+  (axis: "row" | "col"): Command =>
+  (session) => {
+    const range = selectedRange(session);
+    const [index, count] = axis === "row" ? [range.top, rangeRows(range)] : [range.left, rangeCols(range)];
+    const sheet = activeSheet(session);
+    // A sheet keeps at least one row and one column.
+    if (count >= (axis === "row" ? sheet.rows : sheet.cols)) return session;
+    return commit(session, changeLines(session.workbook, session.active, axis, index, -count));
+  };
+
+export const shift =
+  (direction: "right" | "down" | "left" | "up"): Command =>
+  (session) =>
+    commit(session, shiftCells(session.workbook, session.active, selectedRange(session), direction));
+
+export const hide =
+  (axis: "row" | "col", hidden: boolean): Command =>
+  (session) => {
+    const range = selectedRange(session);
+    const [from, to] = axis === "row" ? [range.top, range.bottom] : [range.left, range.right];
+    return change(session, (sheet) => setHidden(sheet, axis, from, to, hidden));
+  };
+
+export const sizeLines =
+  (axis: "row" | "col", size: number): Command =>
+  (session) => {
+    const range = selectedRange(session);
+    const [from, to] = axis === "row" ? [range.top, range.bottom] : [range.left, range.right];
+    return change(session, (sheet) => setLineSizes(setHidden(sheet, axis, from, to, false), axis, from, to, size));
+  };
+
+export const defaultSize =
+  (axis: "row" | "col", size: number): Command =>
+  (session) =>
+    change(session, (sheet) =>
+      axis === "row" ? { ...sheet, defaultHeight: Math.round(size) } : { ...sheet, defaultWidth: Math.round(size) },
+    );
+
+/** The width a column needs to show everything in it, before zoom. */
+function fittedWidth(sheet: Sheet, sheetIndex: number, calc: Calc, col: number): number | undefined {
+  let widest = 0;
+  for (let row = 0; row < sheet.rows; row += 1) {
+    if (getCell(sheet, row, col)) widest = Math.max(widest, shownWidth(sheet, sheetIndex, calc, row, col, 1));
+  }
+  return widest === 0 ? undefined : Math.ceil(widest);
+}
+
+/** The height a row needs for its tallest text, before zoom. */
+function fittedHeight(sheet: Sheet, row: number): number | undefined {
+  let tallest = 0;
+  for (let col = 0; col < sheet.cols; col += 1) {
+    const cell = getCell(sheet, row, col);
+    if (!cell || mergeAt(sheet, row, col)) continue;
+    const style = cell.style ?? {};
+    const line = Math.round(fontPixels(style, 1) * 1.2);
+    let lines = 1;
+    if (typeof cell.value === "string") {
+      const room = colWidth(sheet, col) - 1 - 2 * CELL_PADDING;
+      lines = style.wrap ? wrappedLines(cell.value, fontOf(style, 1), room) : cell.value.split("\n").length;
+    }
+    tallest = Math.max(tallest, lines * line + 2);
+  }
+  return tallest === 0 ? undefined : Math.max(tallest, DEFAULT_ROW_HEIGHT);
+}
+
+export const autofit =
+  (axis: "row" | "col", calc: Calc, only?: number): Command =>
+  (session) => {
+    const range = selectedRange(session);
+    let [from, to] = axis === "row" ? [range.top, range.bottom] : [range.left, range.right];
+    // A double click on one header fits that line, or all the selected ones.
+    if (only !== undefined) {
+      const whole = axis === "row" ? wholeRows(session) : wholeCols(session);
+      if (!whole || only < from || only > to) from = to = only;
+    }
+    return change(session, (sheet) => {
+      let next = sheet;
+      for (let at = from; at <= to; at += 1) {
+        const size = axis === "col" ? fittedWidth(sheet, session.active, calc, at) : fittedHeight(sheet, at);
+        next = setLineSizes(next, axis, at, at, size);
+      }
+      return next;
+    });
+  };
+
+// ---- Data ---------------------------------------------------------------
+
+/** Whether a range is a single cell, counting one merged cell as single. */
+export function isOneCell(sheet: Sheet, range: Range): boolean {
+  if (isSingleCell(range)) return true;
+  const over = mergeAt(sheet, range.top, range.left);
+  return !!over && over.bottom === range.bottom && over.right === range.right && over.top === range.top && over.left === range.left;
+}
+
+/** The cells a sort or a tidy-up works on: the selection, or the data around it. */
+export function dataRange(session: Session): Range {
+  const range = selectedRange(session);
+  const sheet = activeSheet(session);
+  if (isOneCell(sheet, range)) return currentRegion(sheet, activeCell(session));
+  const used = usedRange(sheet);
+  if (!used) return range;
+  // Whole rows or columns mean the filled part of them.
+  return {
+    top: Math.max(range.top, used.top),
+    left: Math.max(range.left, used.left),
+    bottom: Math.max(Math.min(range.bottom, used.bottom), Math.max(range.top, used.top)),
+    right: Math.max(Math.min(range.right, used.right), Math.max(range.left, used.left)),
+  };
+}
+
+export const sort =
+  (calc: Calc, keys: SortKey[] | "ascending" | "descending", header?: boolean): Command =>
+  (session) => {
+    const at = activeCell(session);
+    const table = tableAt(activeSheet(session), at.row, at.col);
+    const range = table ? tableBody(table) : dataRange(session);
+    const valueAt = (row: number, col: number) => calc.value(session.active, row, col);
+    const skipTop = table ? false : (header ?? hasHeaderRow(range, valueAt));
+    const body = skipTop ? { ...range, top: range.top + 1 } : range;
+    if (body.top > body.bottom) return session;
+    const col = Math.min(Math.max(at.col, range.left), range.right);
+    const by = typeof keys === "string" ? [{ col, descending: keys === "descending" }] : keys;
+    return change(session, (sheet) => sortRange(sheet, body, by, valueAt));
+  };
+
+/** Removes repeated rows, and reports how many went. */
+export function dropDuplicates(session: Session, calc: Calc): { session: Session; removed: number; kept: number } {
+  const range = dataRange(session);
+  const valueAt = (row: number, col: number) => calc.value(session.active, row, col);
+  const body = hasHeaderRow(range, valueAt) ? { ...range, top: range.top + 1 } : range;
+  let removed = 0;
+  const next = change(session, (sheet) => {
+    const result = removeDuplicates(sheet, body, valueAt);
+    removed = result.removed;
+    return result.sheet;
+  });
+  return { session: next, removed, kept: rangeRows(body) - removed };
+}
+
+export const fill =
+  (direction: "down" | "right" | "up" | "left"): Command =>
+  (session) => {
+    const range = selectedRange(session);
+    const sheet = activeSheet(session);
+    // One cell (or one line of them) takes from the cell before it.
+    let from = range;
+    if (direction === "down" && range.top === range.bottom && range.top > 0) from = { ...range, top: range.top - 1 };
+    if (direction === "right" && range.left === range.right && range.left > 0) from = { ...range, left: range.left - 1 };
+    if (direction === "up" && range.top === range.bottom && range.bottom < sheet.rows - 1) from = { ...range, bottom: range.bottom + 1 };
+    if (direction === "left" && range.left === range.right && range.right < sheet.cols - 1) from = { ...range, right: range.right + 1 };
+    return change(session, (current) => fillWithin(current, from, direction));
+  };
+
+// ---- AutoSum ------------------------------------------------------------
+
+function isNumberAt(sheet: Sheet, calc: Calc, sheetIndex: number, row: number, col: number): boolean {
+  if (row < 0 || col < 0 || !getCell(sheet, row, col)) return false;
+  return typeof calc.value(sheetIndex, row, col) === "number";
+}
+
+/** The run of numbers ending just above or just left of a cell. */
+function runBefore(session: Session, calc: Calc, at: CellRef): Range | null {
+  const sheet = activeSheet(session);
+  const number = (row: number, col: number) => isNumberAt(sheet, calc, session.active, row, col);
+  if (number(at.row - 1, at.col)) {
+    let top = at.row - 1;
+    while (number(top - 1, at.col)) top -= 1;
+    return { top, bottom: at.row - 1, left: at.col, right: at.col };
+  }
+  if (number(at.row, at.col - 1)) {
+    let left = at.col - 1;
+    while (number(at.row, left - 1)) left -= 1;
+    return { top: at.row, bottom: at.row, left, right: at.col - 1 };
+  }
+  return null;
+}
+
+/**
+ * What the Sum button does. With one cell selected it proposes a formula to
+ * type, guessing the numbers above or to the left. With several selected it
+ * writes the totals straight in, under each column (or beside a single row).
+ */
+export function autoSum(
+  session: Session,
+  calc: Calc,
+  name: string,
+): { entry: string; select?: [number, number] } | { session: Session } {
+  const range = selectedRange(session);
+  const sheet = activeSheet(session);
+  if (isOneCell(sheet, range)) {
+    const guess = runBefore(session, calc, activeCell(session));
+    const inside = guess ? rangeName(guess) : "";
+    const entry = `=${name}(${inside})`;
+    return { entry, select: [name.length + 2, name.length + 2 + inside.length] };
+  }
+  const acrossOnly = range.top === range.bottom;
+  const next = change(session, (current) => {
+    let filled = current;
+    if (acrossOnly) {
+      const col = Math.min(range.right + 1, current.cols - 1);
+      if (col > range.right) filled = setCellInput(filled, range.top, col, `=${name}(${rangeName(range)})`);
+    } else {
+      const row = Math.min(range.bottom + 1, current.rows - 1);
+      if (row > range.bottom) {
+        for (let col = range.left; col <= range.right; col += 1) {
+          const above = { top: range.top, bottom: range.bottom, left: col, right: col };
+          filled = setCellInput(filled, row, col, `=${name}(${rangeName(above)})`);
+        }
+      }
+    }
+    return filled;
+  });
+  return { session: next };
+}
+
+// ---- Getting about ------------------------------------------------------
+
+/** Where Ctrl+End goes: the last cell of the filled part of the sheet. */
+export function lastCell(session: Session): CellRef {
+  const used = usedRange(activeSheet(session));
+  return used ? { row: used.bottom, col: used.right } : { row: 0, col: 0 };
+}
+
+export const selectAll: Command = (session) => {
+  const sheet = activeSheet(session);
+  return selectRange(session, { top: 0, left: 0, bottom: sheet.rows - 1, right: sheet.cols - 1 });
+};
+
+/** What the name box shows for a selection while it is being dragged out. */
+export function sizeLabel(range: Range): string {
+  return `${rangeRows(range)}R x ${rangeCols(range)}C`;
+}
+
+export function activeName(session: Session): string {
+  const at = activeCell(session);
+  return cellName(at.row, at.col);
+}
+
+/** Named number formats, as the ribbon lists them. */
+export const NUMBER_FORMATS: { label: string; code: string | undefined }[] = [
+  { label: "General", code: undefined },
+  { label: "Number", code: FORMATS.number },
+  { label: "Currency", code: FORMATS.currency },
+  { label: "Accounting", code: FORMATS.accounting },
+  { label: "Short Date", code: FORMATS.shortDate },
+  { label: "Long Date", code: FORMATS.longDate },
+  { label: "Time", code: FORMATS.time },
+  { label: "Percentage", code: FORMATS.percent },
+  { label: "Fraction", code: FORMATS.fraction },
+  { label: "Scientific", code: FORMATS.scientific },
+  { label: "Text", code: FORMATS.text },
+];
+
+/** The name the ribbon shows for a format code. */
+export function formatLabel(code: string | undefined): string {
+  if (isGeneral(code)) return "General";
+  return NUMBER_FORMATS.find((each) => each.code === code)?.label ?? "Custom";
+}
