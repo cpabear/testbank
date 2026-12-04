@@ -1,4 +1,6 @@
-import type { Exam } from "~/exam/types";
+import type { Exam, Question } from "~/exam/types";
+
+import { audSimulationTestlets } from "./simulations";
 
 /**
  * Sample content, written for this project. It stands in for the D1 question
@@ -235,6 +237,11 @@ const audSample: Exam = {
         },
       ],
     },
+    // Three testlets of simulations follow the two of questions, as on the exam.
+    ...audSimulationTestlets.map((questions, i) => ({
+      id: `aud-sample-${i + 3}`,
+      questions,
+    })),
   ],
 };
 
@@ -244,11 +251,16 @@ export function getExam(id: string): Exam | undefined {
   return exams[id];
 }
 
+function count(exam: Exam, kind: Question["kind"]): number {
+  return exam.testlets.reduce((n, t) => n + t.questions.filter((q) => q.kind === kind).length, 0);
+}
+
 export function listExams() {
   return Object.values(exams).map((exam) => ({
     id: exam.id,
     title: exam.title,
     testlets: exam.testlets.length,
-    questions: exam.testlets.reduce((n, t) => n + t.questions.length, 0),
+    questions: count(exam, "mcq"),
+    simulations: count(exam, "tbs"),
   }));
 }

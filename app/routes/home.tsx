@@ -39,6 +39,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
               <span className="text-lg text-[#043a4e]">{exam.title}</span>
               <span className="text-sm text-gray-600">
                 {exam.testlets} testlets, {exam.questions} questions
+                {exam.simulations > 0 && `, ${exam.simulations} simulations`}
               </span>
             </Link>
           </li>
