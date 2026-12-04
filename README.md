@@ -12,8 +12,8 @@ text in this repository is original.
 
 A question bank for each section, written for the 2027 blueprints and tagged by
 blueprint area, skill level and textbook chapter. Each area of a section is a
-practice test on the home page. AUD, BAR and ISC have 100 multiple-choice questions
-each so far.
+practice test on the home page. AUD, BAR, ISC and TCP have 100 multiple-choice
+questions each so far.
 
 The question page, for multiple-choice questions:
 
