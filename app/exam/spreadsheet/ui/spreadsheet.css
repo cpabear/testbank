@@ -1174,6 +1174,8 @@
   position: fixed;
   z-index: 70;
   min-width: 150px;
+  /* A list longer than the screen scrolls inside itself. */
+  max-height: calc(100dvh - 4px);
   padding: 3px 0;
   border: 1px solid #c8c8c8;
   box-sizing: border-box;

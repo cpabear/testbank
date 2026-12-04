@@ -18,6 +18,7 @@ import {
   reorderSheet,
   select,
   selectRange,
+  scrollOf,
   selectedRange,
   selectionOf,
   setView,
@@ -141,8 +142,16 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
   }, []);
 
   const reveal: Command = (s) => {
+    if (!grid.current) return s;
     const selection = selectionOf(s);
-    return grid.current ? grid.current.reveal(s, selection.active ?? selection.focus) : s;
+    const range = selectedRange(s);
+    const size = activeSheet(s);
+    const cell = { ...(selection.active ?? selection.focus) };
+    // A whole row or column has no far end worth scrolling to.
+    const view = scrollOf(s);
+    if (range.top === 0 && range.bottom === size.rows - 1) cell.row = view.row;
+    if (range.left === 0 && range.right === size.cols - 1) cell.col = view.col;
+    return grid.current.reveal(s, cell);
   };
 
   // ---- Typing into a cell -------------------------------------------------

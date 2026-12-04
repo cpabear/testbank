@@ -788,6 +788,29 @@ describe("the workbook", () => {
     expect([0, 1, 2, 3].map((row) => getCell(result.sheet, row, 0)?.value)).toEqual(["a", "b", "c", undefined]);
   });
 
+  it("keeps formulas true when repeated rows go", () => {
+    const workbook = book({
+      A1: "a", B1: "1", C1: "=B1*2",
+      A2: "b", B2: "2", C2: "=B2*2",
+      A3: "a", B3: "1", C3: "=B3*2",
+      A4: "c", B4: "3", C4: "=B4*$E$9",
+      B5: "=SUM(B1:B4)",
+      E9: "10",
+    });
+    const calc = new Calc(workbook);
+    const result = removeDuplicates(workbook.sheets[0], { top: 0, left: 0, bottom: 4, right: 2 }, (row, col) =>
+      calc.value(0, row, col),
+    );
+    expect(result.removed).toBe(1);
+    const after = mapSheet(workbook, 0, () => result.sheet);
+    // The row that moved up still reads its own row; the cell beside the data stays put.
+    expect(getCell(after.sheets[0], 2, 2)?.formula).toBe("B3*$E$9");
+    expect(read(after, "C3")).toBe(30);
+    // The total moved up with the data and no longer counts the row that went.
+    expect(getCell(after.sheets[0], 3, 1)?.formula).toBe("SUM(B1:B3)");
+    expect(read(after, "B4")).toBe(6);
+  });
+
   it("finds the block of data around a cell", () => {
     const workbook = book({ B2: "1", C2: "2", B3: "3", D4: "4", F9: "far" });
     expect(currentRegion(workbook.sheets[0], { row: 1, col: 1 })).toEqual({ top: 1, left: 1, bottom: 3, right: 3 });

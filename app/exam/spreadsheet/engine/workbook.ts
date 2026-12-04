@@ -823,7 +823,11 @@ export function hasHeaderRow(range: Range, valueAt: (row: number, col: number) =
   return textOnTop > 0 && differs;
 }
 
-/** Deletes the rows of a range that repeat an earlier row, closing the gaps. */
+/**
+ * Deletes the rows of a range that repeat an earlier row, closing the gaps.
+ * Formulas in the range read afterwards as if those cells had been deleted:
+ * a total under the data still totals the data that is left.
+ */
 export function removeDuplicates(
   sheet: Sheet,
   target: Range,
@@ -848,14 +852,21 @@ export function removeDuplicates(
   if (removed === 0) return { sheet, removed };
   const cells = { ...sheet.cells };
   const size = { rows: sheet.rows, cols: sheet.cols };
+  const kept = new Set(keep);
+  const dropped: number[] = [];
+  for (let row = range.bottom; row >= range.top; row -= 1) if (!kept.has(row)) dropped.push(row);
+  const here = (name: string | undefined) => name === undefined || name.toLowerCase() === sheet.name.toLowerCase();
+  const closeUp = (formula: string) =>
+    dropped.reduce(
+      (text, row) => restructureFormula(text, { axis: "row", index: row, count: -1 }, here, size, range),
+      formula,
+    );
   for (let index = 0; index < rangeRows(range); index += 1) {
     const to = range.top + index;
     const from = keep[index];
     for (let col = range.left; col <= range.right; col += 1) {
       const cell = from === undefined ? undefined : sheet.cells[cellKey(from, col)];
-      if (cell?.formula !== undefined && from !== to) {
-        put(cells, to, col, { ...cell, formula: shiftFormula(cell.formula, to - from, 0, size) });
-      } else put(cells, to, col, cell);
+      put(cells, to, col, cell?.formula === undefined ? cell : { ...cell, formula: closeUp(cell.formula) });
     }
   }
   return { sheet: { ...sheet, cells }, removed };

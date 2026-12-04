@@ -448,13 +448,16 @@ export interface StructureEdit {
 /**
  * The formula as it reads after rows or columns were inserted or deleted.
  * `applies` says whether a reference to the given sheet name (undefined when
- * the reference names no sheet) points at the sheet that changed.
+ * the reference names no sheet) points at the sheet that changed. With
+ * `scope`, only the cells of that block moved, so only references that lie
+ * wholly inside it are rewritten.
  */
 export function restructureFormula(
   formula: string,
   edit: StructureEdit,
   applies: (sheet: string | undefined) => boolean,
   size: SheetSize,
+  scope?: { top: number; left: number; bottom: number; right: number },
 ): string {
   const { axis, index, count } = edit;
   const limit = axis === "row" ? size.rows : size.cols;
@@ -469,8 +472,18 @@ export function restructureFormula(
     return position < deletedEnd ? null : position + count;
   };
 
+  const beyond = (corner: Corner) =>
+    scope !== undefined &&
+    (corner.row === null ||
+      corner.col === null ||
+      corner.row < scope.top ||
+      corner.row > scope.bottom ||
+      corner.col < scope.left ||
+      corner.col > scope.right);
+
   return rewriteFormula(formula, (node) => {
     if (!applies(node.sheet)) return node;
+    if (node.type === "ref" ? beyond(node.at) : beyond(node.from) || beyond(node.to)) return node;
     if (node.type === "ref") {
       const position = get(node.at);
       if (position === null) return node;
