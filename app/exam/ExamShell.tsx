@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 
 import { initialCalcState, press } from "./calculator/engine";
@@ -16,6 +16,11 @@ import { initialSession, scoreExam, sessionReducer } from "./session";
 import type { Exam } from "./types";
 
 import "./exam.css";
+
+/** Loaded on first use: most questions are answered without it. */
+const SpreadsheetWindow = lazy(() => import("./spreadsheet/ui/SpreadsheetWindow"));
+
+type ToolWindow = "calculator" | "spreadsheet" | "help";
 
 /**
  * Counts down against a fixed deadline rather than by subtracting a second per
@@ -50,7 +55,9 @@ export function ExamShell({ exam }: { exam: Exam }) {
   const [calc, pressCalc] = useReducer(press, initialCalcState);
   const [calculatorOpen, setCalculatorOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
-  const [frontWindow, setFrontWindow] = useState<"calculator" | "help">("calculator");
+  // The spreadsheet stays mounted once opened, so that closing it keeps its contents.
+  const [spreadsheet, setSpreadsheet] = useState<"unused" | "open" | "closed">("unused");
+  const [frontWindow, setFrontWindow] = useState<ToolWindow>("calculator");
   const [dialog, setDialog] = useState<Dialog>(null);
   const [attempt, setAttempt] = useState(0);
 
@@ -124,12 +131,17 @@ export function ExamShell({ exam }: { exam: Exam }) {
       <Toolbar
         secondsRemaining={remaining}
         calculatorOpen={calculatorOpen}
+        spreadsheetOpen={spreadsheet === "open"}
         overviewOpen={dialog === "overview"}
         helpOpen={helpOpen}
         active={!session.finished}
         onToggleCalculator={() => {
           setCalculatorOpen((open) => !open);
           setFrontWindow("calculator");
+        }}
+        onToggleSpreadsheet={() => {
+          setSpreadsheet((now) => (now === "open" ? "closed" : "open"));
+          setFrontWindow("spreadsheet");
         }}
         onOpenOverview={() => setDialog("overview")}
         onToggleHelp={() => {
@@ -213,6 +225,18 @@ export function ExamShell({ exam }: { exam: Exam }) {
       >
         <Calculator state={calc} press={pressCalc} />
       </FloatingWindow>
+
+      {spreadsheet !== "unused" && (
+        <Suspense fallback={null}>
+          <SpreadsheetWindow
+            key={attempt}
+            open={spreadsheet === "open"}
+            front={frontWindow === "spreadsheet"}
+            onActivate={() => setFrontWindow("spreadsheet")}
+            onClose={() => setSpreadsheet("closed")}
+          />
+        </Suspense>
+      )}
 
       <FloatingWindow
         title="Help"

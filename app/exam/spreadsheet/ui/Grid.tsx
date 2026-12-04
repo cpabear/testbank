@@ -73,6 +73,8 @@ interface GridProps {
   onStartEdit: () => void;
   onMenu: (kind: "cell" | "row" | "col", x: number, y: number) => void;
   onAutofit: (axis: "row" | "col", index: number) => void;
+  /** Told when a selection starts and stops being dragged out. */
+  onDragging: (dragging: boolean) => void;
   /** Ranges the formula being typed refers to, each in its own color. */
   highlights: { range: Range; color: string }[];
   viewportProps: HTMLAttributes<HTMLDivElement>;
@@ -334,7 +336,7 @@ function Pane(props: PaneProps) {
 
   return (
     <div className="ss-pane" style={props.box}>
-      <div className="ss-pane__sheet" style={{ transform: `translate(${-props.originX}px, ${-props.originY}px)` }}>
+      <div className="ss-pane__sheet" style={{ left: -props.originX, top: -props.originY }}>
         {lines}
         {fills}
         {erasers}
@@ -499,7 +501,6 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
   /** The cell under a point of the screen, held to the edges of the sheet. */
   const cellAt = (clientX: number, clientY: number): CellRef => {
     const { session: now, geometry: shape } = live.current;
-    const target = activeSheet(now);
     const at = scrollOf(now);
     const box = viewport.current!.getBoundingClientRect();
     const x = clientX - box.left;
@@ -507,7 +508,6 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     const sheetX = x < shape.frozenWidth ? x : x - shape.frozenWidth + shape.colOff[at.col];
     const sheetY = y < shape.frozenHeight ? y : y - shape.frozenHeight + shape.rowOff[at.row];
     return { row: lineAt(shape.rowOff, Math.max(0, sheetY)), col: lineAt(shape.colOff, Math.max(0, sheetX)) };
-    void target;
   };
 
   /** Scrolls a step when a drag is held past the edge of the grid. */
@@ -552,6 +552,7 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
       const anchor = event.shiftKey ? selectionOf(session).anchor : cell;
       update((s) => select(s, anchor, cell));
       drag.current = { kind: "select", anchor };
+      props.onDragging(true);
       viewport.current!.focus({ preventScroll: true });
     }
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -574,6 +575,7 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
   const onPointerUp = () => {
     const held = drag.current;
     drag.current = null;
+    if (held?.kind === "select") props.onDragging(false);
     if (held?.kind !== "fill") return;
     const target = fillTo;
     setFillTo(null);

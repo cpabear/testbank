@@ -289,11 +289,6 @@
   opacity: 0.35;
 }
 
-/* Not built yet, but it keeps its place and its full strength in the row. */
-.exam .exam-tool--spreadsheet:disabled {
-  opacity: 1;
-}
-
 .exam .exam-submit {
   align-self: start;
   justify-self: end;
