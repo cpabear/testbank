@@ -441,7 +441,14 @@ define(
     const pick = whole(args[0]);
     const name = names[(pick > 100 ? pick - 100 : pick) - 1];
     if (!name) throw ERR.VALUE;
-    return FUNCTIONS[name].run(args.slice(1), scope);
+    // Other subtotals and filtered rows are left out, and with 101 to 111 rows hidden by hand as well.
+    const seen = args.slice(1).map((arg): Arg => {
+      const origin = isMatrix(arg) ? arg.origin : undefined;
+      const skip = scope.host.passedOver;
+      if (!isMatrix(arg) || !origin || !skip) return arg;
+      return { ...arg, get: (row, col) => (skip.call(scope.host, origin.sheet, origin.row + row, origin.col + col, pick > 100) ? null : arg.get(row, col)) };
+    });
+    return FUNCTIONS[name].run(seen, scope);
   },
 );
 

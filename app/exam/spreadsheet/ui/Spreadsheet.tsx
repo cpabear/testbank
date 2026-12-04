@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { DEFAULT_ERROR, entryAllowed, listItems, validationAt } from "../engine/validation";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, ClipboardEvent, KeyboardEvent } from "react";
 
 import { cellName, parseKey, rangeContains, rangeName, rangeOf } from "../engine/address";
@@ -10,12 +11,14 @@ import {
   activeCell,
   activeSheet,
   advance,
+  change,
   commit,
   deleteSheet,
+  hideSheet,
   insertSheet,
+  isReplay,
   move,
   redo,
-  reorderSheet,
   select,
   selectRange,
   scrollOf,
@@ -34,6 +37,9 @@ import {
   mapSheet,
   mergeAt,
   normalizeFormula,
+  colWidth,
+  patchCell,
+  setCellValue,
   pasteClip,
   pasteText,
   renameSheet,
@@ -43,7 +49,10 @@ import {
   styleAt,
   usedRange,
 } from "../engine/workbook";
+import { visibleSheets } from "../engine/names";
 import type { DialogName, SheetApi } from "./api";
+import { SelectionPane } from "./namedialogs";
+import { Palette } from "./Palette";
 import {
   autofit,
   clear,
@@ -54,6 +63,7 @@ import {
   isOneCell,
   lastCell,
   selectAll,
+  setNote,
   sort,
   toggleStyle,
   toggleUnderline,
@@ -65,6 +75,7 @@ import { FilterPanel } from "./FilterPanel";
 import type { FilterTarget } from "./FilterPanel";
 import { filterByCell, tableTotalCell } from "./tables";
 import { TOTAL_FUNCTIONS, expandTables } from "../engine/filters";
+import { LOCKED, canSelect, isLocked, protectionProblem } from "../engine/protection";
 import { CELL_PADDING, shownText } from "./display";
 import { callAt, canPoint, completionAt, cycleAbsolute, formulaRefs, syntaxParts } from "./editing";
 import { FormulaBar } from "./FormulaBar";
@@ -116,7 +127,7 @@ function isTyping(target: EventTarget): boolean {
   return target instanceof HTMLElement && target.matches("input, textarea, select");
 }
 
-export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
+export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps) {
   const sheet = activeSheet(session);
   const zoom = session.view.zoom;
   const [fontEpoch, setFontEpoch] = useState(0);
@@ -128,6 +139,26 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
   const [dialog, setDialog] = useState<{ name: DialogName; arg?: unknown } | null>(null);
   const [filterPanel, setFilterPanel] = useState<FilterTarget | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [noteAt, setNoteAt] = useState<{ sheetId: number; cell: CellRef } | null>(null);
+  // A protected sheet turns away whatever its protection does not allow.
+  const update: Update = useCallback(
+    (work) =>
+      apply((s) => {
+        const next = work(s);
+        if (next === s || isReplay(next)) return next;
+        const was = activeSheet(s);
+        const now = next.workbook.sheets.find((each) => each.id === was.id);
+        const problem = now && now !== was ? protectionProblem(was, now) : null;
+        if (problem) {
+          queueMicrotask(() => setNotice(problem));
+          return s;
+        }
+        const shown = activeSheet(next);
+        if (shown.protection && next.selections !== s.selections && !canSelect(shown, activeCell(next))) return { ...next, selections: s.selections };
+        return next;
+      }),
+    [apply],
+  );
   const [picked, setPicked] = useState(0);
   const [dragging, setDragging] = useState(false);
   const clipText = useRef<string | null>(null);
@@ -170,6 +201,9 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
     keepCaret?: boolean;
   }) => {
     const cell = activeCell(session);
+    if (sheet.protection && isLocked(sheet, cell.row, cell.col)) return setNotice(LOCKED);
+    const control = getCell(sheet, cell.row, cell.col)?.control;
+    if (control && control.kind !== "combo") return;
     const original = inputText(getCell(sheet, cell.row, cell.col));
     const text = options.text ?? original;
     const picked = options.select;
@@ -198,6 +232,21 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
     if (text.startsWith("=") && text.length > 1 && normalizeFormula(text.slice(1)) === null) {
       setNotice(BAD_FORMULA);
       return false;
+    }
+    // An entry that breaks its cell's validation rule is turned away, or let through with a word of warning.
+    const home = session.workbook.sheets.findIndex((each) => each.id === sheetId);
+    const rule = home >= 0 && text !== edit.original ? validationAt(session.workbook.sheets[home], cell.row, cell.col) : undefined;
+    if (rule?.showError) {
+      const probe = new Calc(mapSheet(session.workbook, home, (each) => setCellInput(each, cell.row, cell.col, text)));
+      const read = { value: (row: number, col: number) => probe.value(home, row, col), compute: (formula: string, row: number, col: number) => probe.compute(home, row, col, formula) };
+      if (!entryAllowed(rule, probe.value(home, cell.row, cell.col), read, cell.row, cell.col)) {
+        const message = [rule.errorTitle, rule.errorMessage || DEFAULT_ERROR].filter((part) => part !== "").join(": ");
+        if (rule.errorStyle === "stop") {
+          setNotice(message);
+          return false;
+        }
+        queueMicrotask(() => setNotice(message));
+      }
     }
     update((s) => {
       const index = s.workbook.sheets.findIndex((each) => each.id === sheetId);
@@ -454,6 +503,58 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
     return <FormulaInput label="Cell entry" className="ss-input--cell" style={css} {...editorProps("cell")} />;
   };
 
+  // ---- Comments and controls ----------------------------------------------
+
+  const writeNote = (cell: CellRef = activeCell(session)) => {
+    if (leaveEdit()) setNoteAt({ sheetId: sheet.id, cell });
+  };
+  const noteDone = (text: string) => {
+    const held = noteAt;
+    setNoteAt(null);
+    setTimeout(() => {
+      if (document.activeElement === document.body) grid.current?.focus();
+    });
+    if (!held) return;
+    update((s) => {
+      const index = s.workbook.sheets.findIndex((each) => each.id === held.sheetId);
+      if (index < 0) return s;
+      const old = getCell(s.workbook.sheets[index], held.cell.row, held.cell.col)?.note;
+      if ((old?.text ?? "") === text) return s;
+      const note = text.trim() === "" ? undefined : { ...old, text };
+      return commit(s, mapSheet(s.workbook, index, (each) => patchCell(each, held.cell.row, held.cell.col, { note })));
+    });
+  };
+  const pressControl = (cell: CellRef, item: number | null, box: DOMRect) => {
+    const control = getCell(sheet, cell.row, cell.col)?.control;
+    if (!control) {
+      // A cell held to a list offers its entries.
+      const rule = validationAt(sheet, cell.row, cell.col);
+      if (rule?.kind !== "list") return;
+      const read = { value: (row: number, col: number) => calc.value(session.active, row, col), compute: (formula: string, row: number, col: number) => calc.compute(session.active, row, col, formula) };
+      setMenu({
+        label: "Choices",
+        place: { x: box.left - colWidth(sheet, cell.col) * zoom - 1, y: box.bottom + 1, flipY: box.top },
+        items: listItems(rule, read).map((each) => ({ label: each, onPick: () => update((s) => change(s, (target) => setCellInput(target, cell.row, cell.col, each))) })),
+      });
+      return;
+    }
+    const now = calc.value(session.active, cell.row, cell.col);
+    const put = (value: string | boolean | undefined) => update((s) => change(s, (each) => setCellValue(each, cell.row, cell.col, value)));
+    if (control.kind === "checkbox") put(now !== true);
+    else if (control.kind === "combo") {
+      setMenu({
+        label: "Choices",
+        place: { x: box.right - colWidth(sheet, cell.col) * zoom, y: box.bottom + 1, flipY: box.top },
+        items: control.items.map((each) => ({ label: each, onPick: () => update((s) => change(s, (target) => setCellInput(target, cell.row, cell.col, each))) })),
+      });
+    } else if (item !== null && control.kind === "checks") {
+      const chosen = typeof now === "string" && now !== "" ? now.split(",") : [];
+      const name = control.items[item];
+      const next = control.items.filter((each) => (each === name ? !chosen.includes(each) : chosen.includes(each)));
+      put(next.length > 0 ? next.join(",") : undefined);
+    } else if (item !== null && control.kind !== "button") put(now === control.items[item] && control.kind === "buttons" ? undefined : control.items[item]);
+  };
+
   // ---- Keys on the sheet --------------------------------------------------
 
   const api: SheetApi = {
@@ -538,7 +639,13 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
         return startEdit({ text: "", mode: "enter" });
       case "F2":
         event.preventDefault();
-        return startEdit({ mode: "edit" });
+        return shiftKey ? writeNote() : startEdit({ mode: "edit" });
+      case " ":
+        if (getCell(sheet, here.row, here.col)?.control?.kind === "checkbox") {
+          event.preventDefault();
+          return pressControl(here, null, event.currentTarget.getBoundingClientRect());
+        }
+        break;
       case "Escape":
         if (session.clip) {
           event.stopPropagation();
@@ -592,7 +699,7 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
 
   // ---- Menus --------------------------------------------------------------
 
-  const openMenu = (kind: "cell" | "row" | "col", x: number, y: number) => {
+  const openMenu = (kind: "cell" | "row" | "col" | "corner", x: number, y: number, cell?: CellRef) => {
     const run = api.run;
     const sorting: MenuItem = {
       label: "Sort",
@@ -602,54 +709,106 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
         { label: "Custom Sort...", onPick: () => api.open("sort") },
       ],
     };
+    // The selection may have moved with this very click, so the cell is the one handed in.
+    const here = cell ?? activeCell(session);
+    const note = getCell(sheet, here.row, here.col)?.note;
+    const comments: MenuItem[] = note
+      ? [
+          { label: "Edit Comment", onPick: () => writeNote(here) },
+          { label: "Delete Comment", onPick: () => run(setNote(undefined)) },
+          { label: "Show/Hide Comments", onPick: () => run(setNote({ ...note, pinned: note.pinned ? undefined : true })) },
+          { label: "Format Comment...", onPick: () => api.open("formatComment") },
+        ]
+      : [{ label: "Insert Comment", onPick: () => writeNote(here) }];
+    const naming: MenuItem[] = [
+      { label: "Define Name...", onPick: () => api.open("newName") },
+      { label: "Tag...", onPick: () => api.open("tag", "cell") },
+    ];
+    const format: MenuItem = { label: "Format Cells...", onPick: () => api.open("formatCells") };
+    const line: MenuItem = { kind: "separator" };
     const items: MenuItem[] =
       kind === "cell"
         ? [
             { label: "Insert...", onPick: () => api.open("insertCells") },
             { label: "Delete...", onPick: () => api.open("deleteCells") },
             { label: "Clear Contents", onPick: () => run(clear("content")) },
-            { kind: "separator" },
+            line,
             { label: "Filter", onPick: () => run(filterByCell) },
             sorting,
-            { kind: "separator" },
-            { label: "Format Cells...", onPick: () => api.open("formatCells") },
+            line,
+            ...comments,
+            line,
+            format,
+            line,
+            { label: "Rich text...", onPick: () => api.open("richText") },
+            ...naming,
           ]
-        : [
-            { label: "Insert", onPick: () => run(insertLines(kind)) },
-            { label: "Delete", onPick: () => run(deleteLines(kind)) },
-            { label: "Clear Contents", onPick: () => run(clear("content")) },
-            { kind: "separator" },
-            { label: "Hide", onPick: () => run(hide(kind, true)) },
-            { label: "Unhide", onPick: () => run(hide(kind, false)) },
-            { kind: "separator" },
-            kind === "row"
-              ? { label: "Row Height...", onPick: () => api.open("rowHeight") }
-              : { label: "Column Width...", onPick: () => api.open("colWidth") },
-            {
-              label: kind === "row" ? "AutoFit Row Height" : "AutoFit Column Width",
-              onPick: () => run(autofit(kind, calc)),
-            },
-          ];
+        : kind === "corner"
+          ? [{ label: "Clear Contents", onPick: () => run(clear("content")) }, line, { label: "Filter", onPick: () => run(filterByCell) }, sorting, line, ...comments, line, format, line, ...naming]
+          : [
+              { label: "Insert", onPick: () => run(insertLines(kind)) },
+              { label: "Delete", onPick: () => run(deleteLines(kind)) },
+              { label: "Clear Contents", onPick: () => run(clear("content")) },
+              line,
+              format,
+              { label: "Tag...", onPick: () => api.open("tag", "cell") },
+              line,
+              kind === "row" ? { label: "Row Height...", onPick: () => api.open("rowHeight") } : { label: "Column Width...", onPick: () => api.open("colWidth") },
+              { label: "Hide", onPick: () => run(hide(kind, true)) },
+              { label: "Unhide...", onPick: () => run(hide(kind, false)) },
+              line,
+              { label: "Headers...", onPick: () => api.open("headers") },
+            ];
     setMenu({ items, place: { x, y }, label: "Cell commands" });
   };
 
   const [renaming, setRenaming] = useState<number | null>(null);
   const openTabMenu = (index: number, x: number, y: number) => {
-    const count = session.workbook.sheets.length;
+    const { sheets } = session.workbook;
+    const shown = visibleSheets(session.workbook).length;
+    const target = sheets[index];
+    const color = (tabColor: string | undefined) => update((s) => commit(s, mapSheet(s.workbook, index, (each) => ({ ...each, tabColor }))));
     setMenu({
       label: "Sheet commands",
       place: { x, y, flipY: y },
       items: [
         { label: "Insert", onPick: () => update((s) => insertSheet(s, index)) },
-        { label: "Delete", disabled: count < 2, onPick: () => update((s) => deleteSheet(s, index)) },
-        { label: "Rename", onPick: () => setRenaming(index) },
-        { kind: "separator" },
-        { label: "Move Left", disabled: index === 0, onPick: () => update((s) => reorderSheet(s, index, index - 1)) },
+        { label: "Delete", disabled: shown < 2, onPick: () => update((s) => deleteSheet(s, index)) },
+        { label: "Move or Copy...", onPick: () => api.open("moveSheet", index) },
         {
-          label: "Move Right",
-          disabled: index === count - 1,
-          onPick: () => update((s) => reorderSheet(s, index, index + 1)),
+          label: "SheetTab Position",
+          submenu: (["left", "right", "bottom", "top"] as const).map((side) => ({
+            label: side[0].toUpperCase() + side.slice(1),
+            onPick: () => update((s) => setView(s, { tabPosition: side })),
+          })),
         },
+        target.protection
+          ? { label: "Unprotect Sheet", onPick: () => api.run((s) => change(s, (each) => ({ ...each, protection: null }))) }
+          : { label: "Protect Sheet...", onPick: () => api.open("protect") },
+        {
+          label: "Tab Color",
+          submenu: [
+            {
+              kind: "custom",
+              render: (close) => (
+                <Palette
+                  none="No Color"
+                  onPick={(picked) => {
+                    close();
+                    color(picked);
+                  }}
+                  onMore={() => {
+                    close();
+                    api.open("moreColors", { color: target.tabColor, onPick: color });
+                  }}
+                />
+              ),
+            },
+          ],
+        },
+        { label: "Hide", disabled: shown < 2, onPick: () => update((s) => hideSheet(s, index, true)) },
+        { label: "Unhide...", disabled: sheets.every((each) => !each.hidden), onPick: () => api.open("unhideSheet") },
+        { label: "Tag...", onPick: () => api.open("tag", "sheet") },
       ],
     });
   };
@@ -682,6 +841,39 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
 
   const editingHere = edit && edit.sheetId === sheet.id ? edit.cell : null;
   const shownEntry = inputText(getCell(sheet, at.row, at.col));
+
+  const position = session.view.tabPosition;
+  const sheetTabs = session.view.tabStrip ? (
+    <SheetTabs
+      side={position === "left" || position === "right"}
+      sheets={session.workbook.sheets}
+      active={session.active}
+      canAdd={session.view.newTab}
+      renaming={renaming}
+      onShow={(index) => {
+        // A formula being typed can go on to point at another sheet.
+        if (edit && edit.text.startsWith("=")) {
+          setEdit({ ...edit, where: "bar", stamp: edit.stamp + 1 });
+          update((s) => showSheet(s, index));
+        } else leaveEdit((s) => showSheet(s, index));
+      }}
+      onAdd={() => leaveEdit((s) => insertSheet(s))}
+      onMenu={(index, x, y) => {
+        if (leaveEdit((s) => showSheet(s, index))) openTabMenu(index, x, y);
+      }}
+      onStartRename={(index) => {
+        if (leaveEdit((s) => showSheet(s, index))) setRenaming(index);
+      }}
+      onRename={(index, name) => {
+        setRenaming(null);
+        grid.current?.focus();
+        if (name === null || name === session.workbook.sheets[index].name) return;
+        const problem = sheetNameProblem(session.workbook, index, name);
+        if (problem) setNotice(problem);
+        else update((s) => commit(s, renameSheet(s.workbook, index, name)));
+      }}
+    />
+  ) : null;
 
   return (
     <div className="ss" onContextMenu={(event) => event.preventDefault()}>
@@ -731,6 +923,9 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
           )
         }
       />
+      <div className="ss-work">
+        <div className={`ss-body ss-body--${position}`}>
+          {position !== "bottom" && sheetTabs}
       <Grid
         ref={grid}
         session={session}
@@ -744,6 +939,9 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
         onStartEdit={() => startEdit({ mode: "edit" })}
         onMenu={openMenu}
         onAutofit={(axis, index) => update(autofit(axis, calc, index))}
+        onControl={pressControl}
+        noteEditing={noteAt && noteAt.sheetId === sheet.id ? noteAt.cell : null}
+        onNoteDone={noteDone}
         onButton={(button, box) => {
           if (button.kind === "filter") {
             setFilterPanel({ owner: button.owner, col: button.col, x: box.left, y: box.bottom + 1 });
@@ -766,39 +964,11 @@ export function Spreadsheet({ session, update, active }: SpreadsheetProps) {
           onCut: (event) => onCopy(event, true),
           onPaste,
         }}
-        tabs={
-          session.view.tabStrip ? (
-            <SheetTabs
-              sheets={session.workbook.sheets}
-              active={session.active}
-              canAdd={session.view.newTab}
-              renaming={renaming}
-              onShow={(index) => {
-                // A formula being typed can go on to point at another sheet.
-                if (edit && edit.text.startsWith("=")) {
-                  setEdit({ ...edit, where: "bar", stamp: edit.stamp + 1 });
-                  update((s) => showSheet(s, index));
-                } else leaveEdit((s) => showSheet(s, index));
-              }}
-              onAdd={() => leaveEdit((s) => insertSheet(s))}
-              onMenu={(index, x, y) => {
-                if (leaveEdit((s) => showSheet(s, index))) openTabMenu(index, x, y);
-              }}
-              onStartRename={(index) => {
-                if (leaveEdit((s) => showSheet(s, index))) setRenaming(index);
-              }}
-              onRename={(index, name) => {
-                setRenaming(null);
-                grid.current?.focus();
-                if (name === null || name === session.workbook.sheets[index].name) return;
-                const problem = sheetNameProblem(session.workbook, index, name);
-                if (problem) setNotice(problem);
-                else update((s) => commit(s, renameSheet(s.workbook, index, name)));
-              }}
-            />
-          ) : null
-        }
-      />
+        tabs={position === "bottom" ? sheetTabs : null}
+        />
+        </div>
+        {session.view.selectionPane && <SelectionPane onClose={() => update((s) => setView(s, { selectionPane: false }))} />}
+      </div>
       <StatusBar
         mode={edit ? (edit.mode === "enter" ? "Enter" : "Edit") : "Ready"}
         totals={totals}

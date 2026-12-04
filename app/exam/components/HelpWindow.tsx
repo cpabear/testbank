@@ -150,8 +150,14 @@ const TOPICS: Topic[] = [
             Ctrl+X and Ctrl+V copy, cut and paste; Ctrl+Z and Ctrl+Y undo and redo.
           </li>
           <li>
-            The tabs along the top hold the formatting, formula, sorting and view commands.
+            The tabs along the top hold the commands: HOME for formatting, conditional formats,
+            tables and filters; FORMULAS for functions and defined names; DATA for sorting,
+            validation, Text to Columns, grouping and subtotals; VIEW for zoom and frozen panes.
             Right-click a cell, a row or column heading, or a sheet tab for more.
+          </li>
+          <li>
+            To name a range, select it, right-click and choose Define Name. Use the name in a
+            formula, as in =SUM(Sales). FORMULAS, Name Manager lists the names you have defined.
           </li>
           <li>
             A cell showing ####### is too narrow for its number. Widen the column by dragging the

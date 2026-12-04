@@ -57,6 +57,10 @@ export interface Host {
   size(sheet: number): { rows: number; cols: number };
   /** The current moment as a serial date. */
   now(): number;
+  /** The formula a defined name stands for (without its "="), as seen from a sheet. */
+  named?(name: string, sheet: number): string | undefined;
+  /** Whether SUBTOTAL passes over a cell: another subtotal, a filtered row, or (when asked) a hidden one. */
+  passedOver?(sheet: number, row: number, col: number, hidden: boolean): boolean;
 }
 
 /** The cell a formula is being worked out for. */
@@ -65,6 +69,8 @@ export interface Scope {
   sheet: number;
   row: number;
   col: number;
+  /** How many defined names deep the formula is, to stop one that leads back to itself. */
+  depth?: number;
 }
 
 export function rangeMatrix(

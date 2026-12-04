@@ -4,7 +4,9 @@
  * column to its contents.
  */
 import { DEFAULT_FONT, DEFAULT_FONT_SIZE } from "../engine/workbook";
-import type { CellStyle } from "../engine/workbook";
+import type { CSSProperties } from "react";
+
+import type { CellStyle, Run } from "../engine/workbook";
 
 /** What each font name falls back to on a machine that does not have it. */
 const STACKS: Record<string, string> = {
@@ -29,6 +31,21 @@ export function fontStack(name: string | undefined): string {
 /** A cell's font size in CSS pixels at a zoom level. */
 export function fontPixels(style: CellStyle, zoom: number): number {
   return ((style.size ?? DEFAULT_FONT_SIZE) * 4 * zoom) / 3;
+}
+
+/** How one run of a cell's text departs from the rest of it. */
+export function runCss(run: Run, zoom: number): CSSProperties {
+  const lines = [run.underline && "underline", run.strike && "line-through"].filter(Boolean).join(" ");
+  const scale = run.script ? 0.7 : 1;
+  return {
+    fontWeight: run.bold ? 700 : undefined,
+    fontStyle: run.italic ? "italic" : undefined,
+    textDecorationLine: lines || undefined,
+    color: run.color,
+    fontFamily: run.font ? fontStack(run.font) : undefined,
+    fontSize: run.size ? `${(((run.size * 4 * zoom) / 3) * scale).toFixed(2)}px` : run.script ? "0.7em" : undefined,
+    verticalAlign: run.script,
+  };
 }
 
 /** The CSS `font` shorthand for a cell. */

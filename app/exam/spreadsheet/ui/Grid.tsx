@@ -10,16 +10,18 @@ import {
 } from "react";
 import type { CSSProperties, HTMLAttributes, PointerEvent, ReactNode } from "react";
 
-import { columnName, rangeOf } from "../engine/address";
+import { columnName, parseKey, rangeOf } from "../engine/address";
 import type { CellRef, Range } from "../engine/address";
 import type { Calc } from "../engine/evaluate";
 import {
   activeCell,
   activeSheet,
   change,
+  extendTo,
   scrollOf,
   scrollTo,
   select,
+  selectAlso,
   selectedRange,
   selectionOf,
 } from "../engine/session";
@@ -27,7 +29,9 @@ import type { Session } from "../engine/session";
 import { filterBlocks, resizeTable } from "../engine/filters";
 import type { FilterBlock, FilterOwner } from "../engine/filters";
 import {
+  colHidden,
   colWidth,
+  rowHidden,
   fillRange,
   getCell,
   mergeAt,
@@ -36,11 +40,19 @@ import {
   setLineSizes,
 } from "../engine/workbook";
 import { DEFAULT_FONT_SIZE } from "../engine/workbook";
-import type { Border, Sheet } from "../engine/workbook";
+import type { Border, Control, Sheet } from "../engine/workbook";
+import type { Scalar } from "../engine/values";
+import { blend } from "../engine/rules";
+import { foldGroup, showLevel } from "../engine/outline";
+import { invalidCells, validationAt } from "../engine/validation";
+import type { Validation } from "../engine/workbook";
+import { OutlineGutter, OutlineLevels, gutterSize } from "./OutlineGutter";
 import { CELL_PADDING, shownAt } from "./display";
 import { looksOf } from "./looks";
+import { RuleIcon } from "./ruleicons";
+import { dressingOf } from "./rulelooks";
 import { fillCss, hasFill } from "./paint";
-import { fontCss, fontOf, lineOf, textWidth } from "./measure";
+import { fontCss, fontOf, lineOf, runCss, textWidth } from "./measure";
 
 export const ROW_HEADER_WIDTH = 40;
 export const COL_HEADER_HEIGHT = 20;
@@ -80,10 +92,16 @@ interface GridProps {
   /** Ends any edit in progress; false when it could not be ended. */
   onLeaveEdit: () => boolean;
   onStartEdit: () => void;
-  onMenu: (kind: "cell" | "row" | "col", x: number, y: number) => void;
+  /** A right-click menu is wanted; for a cell's, `cell` is the one it will act on. */
+  onMenu: (kind: "cell" | "row" | "col" | "corner", x: number, y: number, cell?: CellRef) => void;
   onAutofit: (axis: "row" | "col", index: number) => void;
   /** A drop-down button on the sheet was pressed; the box is the button's, on screen. */
   onButton: (button: SheetButton, box: DOMRect) => void;
+  /** A control in a cell was pressed: which cell, and which of its items if it lists any. */
+  onControl: (cell: CellRef, item: number | null, box: DOMRect) => void;
+  /** The cell whose comment is being written, and what to do with the text when it is left. */
+  noteEditing: CellRef | null;
+  onNoteDone: (text: string) => void;
   /** Told when a selection starts and stops being dragged out. */
   onDragging: (dragging: boolean) => void;
   /** Ranges the formula being typed refers to, each in its own color. */
@@ -117,17 +135,17 @@ function lineAt(offsets: number[], px: number): number {
 }
 
 /** The last row or column that shows, at least in part, in `room` pixels. */
-function lastVisible(offsets: number[], first: number, room: number): number {
+function lastVisible(offsets: number[], first: number, room: number, end = offsets.length - 1): number {
   let last = first;
-  while (last + 2 < offsets.length && offsets[last + 1] - offsets[first] < room) last += 1;
+  while (last + 1 < end && offsets[last + 1] - offsets[first] < room) last += 1;
   return last;
 }
 
 /** The furthest a sheet scrolls: the first line from which the rest all fits. */
-function lastScroll(offsets: number[], frozen: number, room: number): number {
-  const end = offsets[offsets.length - 1];
-  let first = offsets.length - 2;
-  while (first > frozen && end - offsets[first - 1] <= room) first -= 1;
+function lastScroll(offsets: number[], frozen: number, room: number, end = offsets.length - 1): number {
+  const stop = offsets[end];
+  let first = end - 1;
+  while (first > frozen && stop - offsets[first - 1] <= room) first -= 1;
   return Math.max(first, frozen);
 }
 
@@ -136,17 +154,81 @@ interface Geometry {
   colOff: number[];
   frozenWidth: number;
   frozenHeight: number;
+  /** The first row and column frozen at the far edges (the sheet's size when none is), and the room they take. */
+  endRow: number;
+  endCol: number;
+  endWidth: number;
+  endHeight: number;
+}
+
+/** One axis of the view: lines frozen at each end, with a band between them that scrolls from `first`. */
+interface Band {
+  offsets: number[];
+  frozen: number;
+  end: number;
+  first: number;
+  room: number;
+}
+
+function bandOf(shape: Geometry, sheet: Sheet, first: { row: number; col: number }, view: { width: number; height: number }, axis: "row" | "col"): Band {
+  return axis === "row"
+    ? { offsets: shape.rowOff, frozen: sheet.frozenRows, end: shape.endRow, first: first.row, room: Math.max(0, view.height - shape.frozenHeight - shape.endHeight) }
+    : { offsets: shape.colOff, frozen: sheet.frozenCols, end: shape.endCol, first: first.col, room: Math.max(0, view.width - shape.frozenWidth - shape.endWidth) };
+}
+
+/** Where the far frozen lines start in the view: against its edge, or straight after the last line when the rest fits. */
+function tailOf(band: Band): number {
+  return band.offsets[band.frozen] + Math.max(0, Math.min(band.room, band.offsets[band.end] - band.offsets[band.first]));
+}
+
+/** The sheet pixel under a point of the view. */
+function toSheet(band: Band, point: number): number {
+  const { offsets, frozen, end, first } = band;
+  if (point < offsets[frozen]) return point;
+  const tail = tailOf(band);
+  if (end < offsets.length - 1) return point >= tail ? offsets[end] + point - tail : Math.min(point - offsets[frozen] + offsets[first], offsets[end] - 1);
+  return point - offsets[frozen] + offsets[first];
+}
+
+/** Where a sheet pixel falls in the view. */
+function toView(band: Band, at: number): number {
+  const { offsets, frozen, end, first } = band;
+  if (at < offsets[frozen]) return at;
+  if (end < offsets.length - 1 && at >= offsets[end]) return tailOf(band) + at - offsets[end];
+  return Math.min(tailOf(band), Math.max(offsets[frozen], at - offsets[first] + offsets[frozen]));
 }
 
 function geometryOf(sheet: Sheet, zoom: number): Geometry {
   const rowOff = offsetsOf(sheet.rows, (row) => rowHeight(sheet, row), zoom);
   const colOff = offsetsOf(sheet.cols, (col) => colWidth(sheet, col), zoom);
+  const endRow = Math.max(sheet.frozenRows + 1, sheet.rows - sheet.frozenEndRows);
+  const endCol = Math.max(sheet.frozenCols + 1, sheet.cols - sheet.frozenEndCols);
   return {
     rowOff,
     colOff,
     frozenWidth: colOff[sheet.frozenCols],
     frozenHeight: rowOff[sheet.frozenRows],
+    endRow,
+    endCol,
+    endWidth: colOff[sheet.cols] - colOff[endCol],
+    endHeight: rowOff[sheet.rows] - rowOff[endRow],
   };
+}
+
+const INVALID = new WeakMap<Calc, WeakMap<Sheet, Map<number, Validation>>>();
+
+/** The cells that break their validation rule, worked out once for each state of the sheet. */
+function invalidOf(sheet: Sheet, sheetIndex: number, calc: Calc): Map<number, Validation> {
+  let bySheet = INVALID.get(calc);
+  if (!bySheet) INVALID.set(calc, (bySheet = new WeakMap()));
+  let found = bySheet.get(sheet);
+  if (!found) {
+    found = new Map();
+    const read = { value: (row: number, col: number) => calc.value(sheetIndex, row, col), compute: (formula: string, row: number, col: number) => calc.compute(sheetIndex, row, col, formula) };
+    for (const cell of invalidCells(sheet, read)) found.set(cell.row * 16384 + cell.col, cell.rule);
+    bySheet.set(sheet, found);
+  }
+  return found;
 }
 
 const BORDER_WIDTH: Record<Border["style"], number> = { thin: 1, medium: 2, thick: 3, double: 3, dashed: 1, dotted: 1 };
@@ -170,6 +252,47 @@ interface PaneProps {
   editing: CellRef | null;
   renderEditor: GridProps["renderEditor"];
   filters: FilterBlock[];
+  /** The cell whose comment the pointer is over, and the one being written. */
+  noteShown: CellRef | null;
+  /** The cell under the pointer, kept only while a rule goes by it. */
+  over: CellRef | null;
+  noteEditing: CellRef | null;
+  onNoteDone: (text: string) => void;
+}
+
+/** A cell's control: a button, a check box, or a list of choices. */
+function ControlView({ control, value, row, col }: { control: Control; value: Scalar; row: number; col: number }) {
+  const at = { "data-role": "control", "data-row": row, "data-col": col };
+  if (control.kind === "button") {
+    return (
+      <span className="ss-ctl ss-ctl--button" {...at}>
+        {control.text}
+      </span>
+    );
+  }
+  if (control.kind === "checkbox") {
+    return (
+      <span className="ss-ctl ss-ctl--check" {...at}>
+        <i className={`ss-ctl__box${value === true ? " ss-ctl__box--on" : ""}`} />
+        {control.caption}
+      </span>
+    );
+  }
+  if (control.kind === "combo") return null;
+  const chosen = typeof value === "string" ? value.split(",") : value === null ? [] : [String(value)];
+  return (
+    <span className={`ss-ctl ss-ctl--list${control.across ? " ss-ctl--across" : ""}`}>
+      {control.items.map((item, index) => {
+        const on = chosen.includes(item);
+        return (
+          <span key={index} className={control.kind === "buttons" ? `ss-ctl__toggle${on ? " ss-ctl__toggle--on" : ""}` : "ss-ctl__item"} {...at} data-item={index}>
+            {control.kind !== "buttons" && <i className={`ss-ctl__box${control.kind === "radios" ? " ss-ctl__box--round" : ""}${on ? " ss-ctl__box--on" : ""}`} />}
+            {item}
+          </span>
+        );
+      })}
+    </span>
+  );
 }
 
 /** A filter's drop-down button: an arrow, or a funnel once its column is filtered. */
@@ -204,7 +327,7 @@ function Pane(props: PaneProps) {
     width: xOf(range.right + 1) - xOf(range.left),
     height: yOf(range.bottom + 1) - yOf(range.top),
   });
-  const looks = looksOf(sheet);
+  const looks = looksOf(sheet, dressingOf(sheet, sheetIndex, calc, session, props.over));
   const filled = (row: number, col: number) => {
     const cell = getCell(sheet, row, col);
     return !!cell && (cell.value !== undefined || cell.formula !== undefined);
@@ -215,6 +338,7 @@ function Pane(props: PaneProps) {
   const erasers: ReactNode[] = [];
   const texts: ReactNode[] = [];
   const borders: ReactNode[] = [];
+  const marks: ReactNode[] = [];
 
   const right = Math.min(xOf(cols[1] + 1), colOff[sheet.cols]);
   const bottom = Math.min(yOf(rows[1] + 1), rowOff[sheet.rows]);
@@ -260,8 +384,44 @@ function Pane(props: PaneProps) {
         </svg>,
       );
     }
+    const cell = getCell(sheet, row, col);
+    const extra = looks.extra(row, col);
+    if (extra?.bar && extra.bar.fraction > 0) {
+      const { color, gradient, fraction } = extra.bar;
+      fills.push(
+        <i
+          key={`${key}bar`}
+          className="ss-databar"
+          style={{
+            left: box.left + 2,
+            top: box.top + 2,
+            width: Math.max(1, (box.width - 3) * fraction),
+            height: box.height - 3,
+            background: gradient ? `linear-gradient(90deg, ${color}, ${blend(color, "#ffffff", 0.85)})` : color,
+            borderColor: gradient ? color : undefined,
+          }}
+        />,
+      );
+    }
+    if (extra?.icon) {
+      const size = Math.max(6, Math.min(Math.round(16 * zoom), box.height - 2));
+      marks.push(
+        <span key={`${key}icon`} className="ss-cellicon" style={{ left: box.left + 2, top: box.top + (box.height - size) / 2 + 1, width: size, height: size }}>
+          <RuleIcon set={extra.icon.set} index={extra.icon.index} size={size} />
+        </span>,
+      );
+    }
+    if (cell?.note) marks.push(<i key={key} className="ss-notemark" style={{ left: box.left + box.width - 6, top: box.top + 1 }} />);
     if (props.editing && props.editing.row === row && props.editing.col === col) return;
-    const shown = shownAt(sheet, sheetIndex, calc, row, col, box.width - 1, zoom, view.showFormulas, style);
+    if (cell?.control && cell.control.kind !== "combo") {
+      texts.push(
+        <div key={`${key}ctl`} className="ss-text ss-text--ctl" style={{ left: box.left + 1, top: box.top + 1, width: box.width - 1, height: box.height - 1, font: fontCss(style, zoom), color: style.color }}>
+          <ControlView control={cell.control} value={calc.value(sheetIndex, row, col)} row={row} col={col} />
+        </div>,
+      );
+      return;
+    }
+    const shown = extra?.hideText && !view.showFormulas ? null : shownAt(sheet, sheetIndex, calc, row, col, box.width - 1, zoom, view.showFormulas, style);
     // A caption along the top or bottom edge; in an empty cell it can stand as a prompt.
     if (style.label && style.labelShow !== "hidden" && (shown || style.labelShow !== "visible")) {
       const place = style.labelAt ?? "tl";
@@ -339,6 +499,9 @@ function Pane(props: PaneProps) {
       paddingLeft: padLeft + CELL_PADDING * zoom + (shown.align === "left" ? indent : 0),
       paddingRight: padRight + CELL_PADDING * zoom + (shown.align === "right" ? indent : 0),
     };
+    // Text written in runs keeps each run's own look.
+    const runs = cell?.runs && cell.runs.map((run) => run.text).join("") === shown.text ? cell.runs : null;
+    const written: ReactNode = runs ? runs.map((run, index) => <span key={index} style={runCss(run, zoom)}>{run.text}</span>) : shown.text;
     // Turned text is laid out in the box its turned shape needs.
     let turnedText: ReactNode = null;
     if (style.stacked) turnedText = <span className="ss-text__stack">{shown.text}</span>;
@@ -366,7 +529,9 @@ function Pane(props: PaneProps) {
             <span>{shown.spread[1]}</span>
           </>
         ) : style.wrap ? (
-          <span style={{ textAlign: shown.align, width: "100%" }}>{shown.text}</span>
+          <span style={{ textAlign: shown.align, width: "100%" }}>{written}</span>
+        ) : runs ? (
+          <span>{written}</span>
         ) : (
           shown.text
         )}
@@ -461,6 +626,111 @@ function Pane(props: PaneProps) {
     { top: activeArea.top, bottom: activeArea.bottom, left: selected.left, right: activeArea.left - 1 },
     { top: activeArea.top, bottom: activeArea.bottom, left: activeArea.right + 1, right: selected.right },
   ].filter((range) => range.top <= range.bottom && range.left <= range.right);
+  const extra = selectionOf(session).more ?? [];
+  const activeControl = getCell(sheet, active.row, active.col)?.control;
+  if (activeControl?.kind === "combo" && !props.editing && active.row >= rows[0] && active.row <= rows[1] && active.col >= cols[0] && active.col <= cols[1]) {
+    const box = rect(activeArea);
+    const size = Math.min(Math.round(17 * zoom), box.height - 2);
+    buttons.push(
+      <span key="combo" className="ss-filterbtn" data-role="control" data-row={active.row} data-col={active.col} style={{ left: box.left + box.width - size, top: box.top + box.height - size, width: size, height: size }}>
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M4.5 6.5h7L8 10.5z" />
+        </svg>
+      </span>,
+    );
+  }
+  // Comments: the pinned ones, the one under the pointer, and the one being written.
+  const notes: ReactNode[] = [];
+  const inPane = (at: CellRef) => at.row >= rows[0] && at.row <= rows[1] && at.col >= cols[0] && at.col <= cols[1];
+  // Validation: a list's drop button and the input message at the active cell, and rings round what is wrong.
+  const rule = sheet.validations.length > 0 ? validationAt(sheet, active.row, active.col) : undefined;
+  if (rule && !props.editing && inPane(active)) {
+    const box = rect(activeArea);
+    if (rule.kind === "list" && rule.dropdown && !activeControl) {
+      const size = Math.min(Math.round(17 * zoom), box.height);
+      buttons.push(
+        <span key="pick" className="ss-filterbtn" data-role="control" data-row={active.row} data-col={active.col} style={{ left: box.left + box.width + 1, top: box.top + box.height - size, width: size, height: size }}>
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4.5 6.5h7L8 10.5z" />
+          </svg>
+        </span>,
+      );
+    }
+    if (rule.showInput && (rule.inputTitle !== "" || rule.inputMessage !== "")) {
+      notes.push(
+        <div key="hint" className="ss-hint" style={{ left: box.left + Math.round(box.width / 2), top: box.top + box.height + 5 }}>
+          {rule.inputTitle !== "" && <b>{rule.inputTitle}</b>}
+          {rule.inputMessage}
+        </div>,
+      );
+    }
+  }
+  if (sheet.circled && sheet.validations.length > 0) {
+    for (const [key, broken] of invalidOf(sheet, sheetIndex, calc)) {
+      const at = { row: Math.floor(key / 16384), col: key % 16384 };
+      const merged = mergeAt(sheet, at.row, at.col);
+      if (!inPane(at) || rowHidden(sheet, at.row) || colHidden(sheet, at.col) || (merged && (merged.top !== at.row || merged.left !== at.col))) continue;
+      const box = rect(merged ?? rangeOf(at));
+      const color = broken.highlightColor || "#ff0000";
+      if (broken.highlight === "dogear") {
+        notes.push(<i key={`bad${key}`} className="ss-dogear" style={{ left: box.left + 1, top: box.top + 1, borderTopColor: color }} />);
+      } else if (broken.highlight === "icon") {
+        notes.push(
+          <svg key={`bad${key}`} className="ss-circle" viewBox="0 0 14 14" style={{ left: box.left + box.width + 2, top: box.top + Math.max(0, (box.height - 14) / 2), width: 14, height: 14 }}>
+            <circle cx="7" cy="7" r="6.5" fill={color} />
+            <path d="M7 3.2v5M7 10v1.2" stroke="#fff" strokeWidth="1.8" />
+          </svg>,
+        );
+      } else {
+        notes.push(
+          <svg key={`bad${key}`} className="ss-circle" style={{ left: box.left - 5, top: box.top - 3, width: box.width + 10, height: box.height + 6 }}>
+            <ellipse cx="50%" cy="50%" rx={(box.width + 8) / 2} ry={(box.height + 4) / 2} fill="none" stroke={color} strokeWidth="1.5" />
+          </svg>,
+        );
+      }
+    }
+  }
+  const noteBox = (at: CellRef, writing: boolean) => {
+    const note = getCell(sheet, at.row, at.col)?.note;
+    if (!note && !writing) return;
+    if (at.row < rows[0] || at.row > rows[1] || at.col < cols[0] || at.col > cols[1]) return;
+    const box = rect(mergeAt(sheet, at.row, at.col) ?? rangeOf(at));
+    const left = box.left + box.width + 12;
+    const top = Math.max(2, box.top - 8);
+    notes.push(
+      <svg key={`${at.row}:${at.col}arrow`} className="ss-notearrow" style={{ left: box.left + box.width - 2, top, width: 16, height: Math.max(12, box.top - top + 6) }}>
+        <path d={`M2 ${box.top - top + 3} L14 3 M2 ${box.top - top + 3} l5 -1 M2 ${box.top - top + 3} l2 -4.5`} />
+      </svg>,
+      writing ? (
+        <textarea
+          key={`${at.row}:${at.col}`}
+          className="ss-note ss-note--edit"
+          aria-label="Comment"
+          autoFocus
+          defaultValue={note?.text ?? ""}
+          style={{ left, top, background: note?.fill, color: note?.color }}
+          onBlur={(event) => props.onNoteDone(event.currentTarget.value)}
+          onKeyDown={(event) => {
+            event.stopPropagation();
+            if (event.key === "Escape") event.currentTarget.blur();
+          }}
+        />
+      ) : (
+        <div key={`${at.row}:${at.col}`} className="ss-note" style={{ left, top, background: note?.fill, color: note?.color }}>
+          {note?.text}
+        </div>
+      ),
+    );
+  };
+  const writing = props.noteEditing;
+  for (const [key, cell] of Object.entries(sheet.cells)) {
+    if (!cell.note?.pinned) continue;
+    const at = parseKey(key);
+    if (!(writing && writing.row === at.row && writing.col === at.col)) noteBox(at, false);
+  }
+  const hovered = props.noteShown;
+  if (hovered && !getCell(sheet, hovered.row, hovered.col)?.note?.pinned && !(writing && writing.row === hovered.row && writing.col === hovered.col)) noteBox(hovered, false);
+  if (writing) noteBox(writing, true);
   const frame = rect(selected);
   const clip = session.clip && session.clip.sheetId === sheet.id ? rect(session.clip.range) : null;
   const preview = props.fillTo ? rect(props.fillTo) : null;
@@ -480,7 +750,12 @@ function Pane(props: PaneProps) {
         {erasers}
         {texts}
         {borders}
+        {marks}
         {buttons}
+        {extra.map((range, index) => {
+          const box = rect(range);
+          return <i key={`x${index}`} className="ss-tint ss-tint--more" style={{ left: box.left, top: box.top, width: box.width + 1, height: box.height + 1 }} />;
+        })}
         {tints.map((range, index) => {
           const box = rect(range);
           return <i key={index} className="ss-tint" style={{ left: box.left, top: box.top, width: box.width + 1, height: box.height + 1 }} />;
@@ -502,6 +777,7 @@ function Pane(props: PaneProps) {
             <i className="ss-handle" data-role="fill" style={{ left: frame.left + frame.width - 3, top: frame.top + frame.height - 3 }} />
           </>
         )}
+        {notes}
         {preview && <i className="ss-preview" style={{ left: preview.left - 1, top: preview.top - 1, width: preview.width + 3, height: preview.height + 3 }} />}
         {editBox && editingHere && (
           <div className="ss-editor" style={{ left: editBox.left - 1, top: editBox.top - 1 }}>
@@ -520,7 +796,7 @@ function Pane(props: PaneProps) {
 // ---- The grid -----------------------------------------------------------
 
 type Drag =
-  | { kind: "select"; anchor: CellRef }
+  | { kind: "select"; anchor: CellRef; also: boolean }
   | { kind: "point"; anchor: CellRef }
   | { kind: "fill"; source: Range }
   | { kind: "table"; id: number; from: Range }
@@ -534,7 +810,7 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
   const scroll = scrollOf(session);
   const geometry = useMemo(() => geometryOf(sheet, zoom), [sheet, zoom]);
   const filters = useMemo(() => filterBlocks(sheet), [sheet]);
-  const { rowOff, colOff, frozenWidth, frozenHeight } = geometry;
+  const { rowOff, colOff, frozenWidth, frozenHeight, endRow, endCol, endWidth, endHeight } = geometry;
 
   const viewport = useRef<HTMLDivElement>(null);
   const vertical = useRef<HTMLDivElement>(null);
@@ -543,6 +819,10 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
   const [size, setSize] = useState({ width: 600, height: 400 });
   const [fillTo, setFillTo] = useState<Range | null>(null);
   const [guide, setGuide] = useState<{ axis: "row" | "col"; at: number } | null>(null);
+  const [hover, setHover] = useState<CellRef | null>(null);
+  const hasNotes = useMemo(() => Object.values(sheet.cells).some((cell) => cell.note), [sheet]);
+  const [over, setOver] = useState<CellRef | null>(null);
+  const watched = sheet.rules.some((rule) => rule.kind === "state" && rule.state === "hover");
 
   useLayoutEffect(() => {
     const element = viewport.current!;
@@ -553,12 +833,16 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     return () => observer.disconnect();
   }, []);
 
-  const roomX = Math.max(0, size.width - frozenWidth);
-  const roomY = Math.max(0, size.height - frozenHeight);
-  const lastRow = lastVisible(rowOff, scroll.row, roomY);
-  const lastCol = lastVisible(colOff, scroll.col, roomX);
-  const maxRow = lastScroll(rowOff, sheet.frozenRows, roomY);
-  const maxCol = lastScroll(colOff, sheet.frozenCols, roomX);
+  const rowBand = bandOf(geometry, sheet, scroll, size, "row");
+  const colBand = bandOf(geometry, sheet, scroll, size, "col");
+  const roomX = colBand.room;
+  const roomY = rowBand.room;
+  const endTop = tailOf(rowBand);
+  const endLeft = tailOf(colBand);
+  const lastRow = lastVisible(rowOff, scroll.row, roomY, endRow);
+  const lastCol = lastVisible(colOff, scroll.col, roomX, endCol);
+  const maxRow = lastScroll(rowOff, sheet.frozenRows, roomY, endRow);
+  const maxCol = lastScroll(colOff, sheet.frozenCols, roomX, endCol);
 
   // The latest values, for handlers that outlive a render.
   const live = useRef({ session, geometry, size, maxRow, maxCol });
@@ -568,8 +852,8 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     const target = activeSheet(from);
     const shape = geometryOf(target, from.view.zoom);
     const at = scrollOf(from);
-    const fit = (offsets: number[], frozen: number, first: number, index: number, room: number) => {
-      if (index < frozen) return first;
+    const fit = (offsets: number[], frozen: number, end: number, first: number, index: number, room: number) => {
+      if (index < frozen || index >= end) return first;
       if (index < first) return index;
       let next = first;
       while (next < index && offsets[index + 1] - offsets[next] > room) next += 1;
@@ -577,8 +861,8 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     };
     const merge = mergeAt(target, cell.row, cell.col);
     const view = live.current.size;
-    const row = fit(shape.rowOff, target.frozenRows, at.row, merge?.bottom ?? cell.row, view.height - shape.frozenHeight);
-    const col = fit(shape.colOff, target.frozenCols, at.col, merge?.right ?? cell.col, view.width - shape.frozenWidth);
+    const row = fit(shape.rowOff, target.frozenRows, shape.endRow, at.row, merge?.bottom ?? cell.row, view.height - shape.frozenHeight - shape.endHeight);
+    const col = fit(shape.colOff, target.frozenCols, shape.endCol, at.col, merge?.right ?? cell.col, view.width - shape.frozenWidth - shape.endWidth);
     return scrollTo(from, Math.min(row, merge?.top ?? cell.row) < target.frozenRows ? row : Math.min(row, Math.max(merge?.top ?? cell.row, target.frozenRows)), Math.min(col, Math.max(merge?.left ?? cell.col, target.frozenCols)));
   }, []);
 
@@ -590,7 +874,7 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
       pageRows: () => {
         const { session: now, geometry: shape, size: view } = live.current;
         const first = scrollOf(now).row;
-        return Math.max(1, lastVisible(shape.rowOff, first, view.height - shape.frozenHeight) - first);
+        return Math.max(1, lastVisible(shape.rowOff, first, view.height - shape.frozenHeight - shape.endHeight, shape.endRow) - first);
       },
     }),
     [reveal],
@@ -641,13 +925,12 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
 
   /** The cell under a point of the screen, held to the edges of the sheet. */
   const cellAt = (clientX: number, clientY: number): CellRef => {
-    const { session: now, geometry: shape } = live.current;
+    const { session: now, geometry: shape, size: view } = live.current;
     const at = scrollOf(now);
+    const target = activeSheet(now);
     const box = viewport.current!.getBoundingClientRect();
-    const x = clientX - box.left;
-    const y = clientY - box.top;
-    const sheetX = x < shape.frozenWidth ? x : x - shape.frozenWidth + shape.colOff[at.col];
-    const sheetY = y < shape.frozenHeight ? y : y - shape.frozenHeight + shape.rowOff[at.row];
+    const sheetX = toSheet(bandOf(shape, target, at, view, "col"), clientX - box.left);
+    const sheetY = toSheet(bandOf(shape, target, at, view, "row"), clientY - box.top);
     return { row: lineAt(shape.rowOff, Math.max(0, sheetY)), col: lineAt(shape.colOff, Math.max(0, sheetX)) };
   };
 
@@ -692,7 +975,16 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.button !== 0) return;
     const target = event.target as HTMLElement;
-    if (target.closest(".ss-editor")) return;
+    if (target.closest(".ss-editor, .ss-note--edit")) return;
+    const control = props.pointing ? null : target.closest<HTMLElement>('[data-role="control"]');
+    if (control) {
+      if (!props.onLeaveEdit()) return;
+      const at = { row: Number(control.dataset.row), col: Number(control.dataset.col) };
+      update((s) => select(s, at));
+      viewport.current!.focus({ preventScroll: true });
+      props.onControl(at, control.dataset.item === undefined ? null : Number(control.dataset.item), control.getBoundingClientRect());
+      return;
+    }
     if (pressFilter(target)) return;
     const cell = cellAt(event.clientX, event.clientY);
     const gripped = target.dataset.role === "tablegrip" ? sheet.tables.find((each) => each.id === Number(target.dataset.owner)) : undefined;
@@ -708,8 +1000,9 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     } else {
       if (!props.onLeaveEdit()) return;
       const anchor = event.shiftKey ? selectionOf(session).anchor : cell;
-      update((s) => select(s, anchor, cell));
-      drag.current = { kind: "select", anchor };
+      const also = (event.ctrlKey || event.metaKey) && !event.shiftKey;
+      update((s) => (also ? selectAlso(s, cell) : select(s, anchor, cell)));
+      drag.current = { kind: "select", anchor, also };
       props.onDragging(true);
       viewport.current!.focus({ preventScroll: true });
     }
@@ -718,13 +1011,25 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
 
   const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
     const held = drag.current;
+    if (watched) {
+      const at = cellAt(event.clientX, event.clientY);
+      if (at.row !== over?.row || at.col !== over?.col) setOver(at);
+    }
+    if (!held && hasNotes) {
+      const over = cellAt(event.clientX, event.clientY);
+      const merged = mergeAt(sheet, over.row, over.col);
+      const at = merged ? { row: merged.top, col: merged.left } : over;
+      const next = getCell(sheet, at.row, at.col)?.note ? at : null;
+      if ((next?.row ?? -1) !== (hover?.row ?? -1) || (next?.col ?? -1) !== (hover?.col ?? -1)) setHover(next);
+    }
     if (!held || held.kind === "lines" || held.kind === "resize") return;
     nudge(event.clientX, event.clientY);
     const cell = cellAt(event.clientX, event.clientY);
     if (held.kind === "select") {
       update((s) => {
         const { focus } = selectionOf(s);
-        return focus.row === cell.row && focus.col === cell.col ? s : select(s, held.anchor, cell);
+        if (focus.row === cell.row && focus.col === cell.col) return s;
+        return held.also ? extendTo(s, held.anchor, cell) : select(s, held.anchor, cell);
       });
     } else if (held.kind === "point") props.onPoint(rangeOf(held.anchor, cell));
     else if (held.kind === "table") {
@@ -839,21 +1144,34 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     const first = axis === "col" ? scroll.col : scroll.row;
     const last = axis === "col" ? lastCol : lastRow;
     const shift = axis === "col" ? frozenWidth - colOff[scroll.col] : frozenHeight - rowOff[scroll.row];
+    const [end, tail] = axis === "col" ? [endCol, endLeft] : [endRow, endTop];
     const [low, high] = axis === "col" ? [selected.left, selected.right] : [selected.top, selected.bottom];
     const cells: ReactNode[] = [];
+    const also = (selectionOf(session).more ?? []).map((range): [number, number] => (axis === "col" ? [range.left, range.right] : [range.top, range.bottom]));
     const inHeadings = axis === "col" ? filters.filter((block) => block.buttons === -1) : [];
     const add = (index: number, start: number, pinned: boolean) => {
       const length = offsets[index + 1] - offsets[index];
       const hiddenNext = index + 1 < offsets.length - 1 && offsets[index + 2] === offsets[index + 1];
       if (length === 0) return;
-      const on = index >= low && index <= high;
+      const on = (index >= low && index <= high) || also.some(([from, to]) => index >= from && index <= to);
+      const dress = axis === "col" ? sheet.colHeadings[index] : sheet.rowHeadings[index];
+      const look: CSSProperties = dress
+        ? {
+            background: dress.fill,
+            color: dress.color,
+            fontWeight: dress.bold ? 700 : undefined,
+            fontStyle: dress.italic ? "italic" : undefined,
+            justifyContent: dress.align === "left" ? "flex-start" : dress.align === "right" ? "flex-end" : undefined,
+            padding: dress.align && dress.align !== "center" ? "0 3px" : undefined,
+          }
+        : {};
       cells.push(
         <div
           key={`${pinned ? "p" : "s"}${index}`}
           className={`ss-head ss-head--${axis}${on ? " ss-head--on" : ""}${pinned ? " ss-head--pinned" : ""}${hiddenNext ? " ss-head--gap" : ""}`}
-          style={axis === "col" ? { left: start, width: length } : { top: start, height: length }}
+          style={axis === "col" ? { left: start, width: length, ...look } : { top: start, height: length, ...look }}
         >
-          {axis === "col" ? columnName(index) : index + 1}
+          {dress?.text ?? (axis === "col" ? columnName(index) : index + 1)}
           {inHeadings.map(
             (block) =>
               index >= block.rows.left &&
@@ -866,6 +1184,7 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     };
     for (let index = first; index <= last; index += 1) add(index, offsets[index] + shift, false);
     for (let index = 0; index < frozen; index += 1) add(index, offsets[index], true);
+    for (let index = end; index < offsets.length - 1; index += 1) add(index, tail + offsets[index] - offsets[end], true);
     return cells;
   };
 
@@ -883,21 +1202,61 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     editing: props.editing,
     renderEditor: props.renderEditor,
     filters,
+    noteShown: hover,
+    over: watched ? over : null,
+    noteEditing: props.noteEditing,
+    onNoteDone: props.onNoteDone,
   };
-  const scrollRows: [number, number] = [scroll.row, lastRow];
-  const scrollCols: [number, number] = [scroll.col, lastCol];
-  const frozenRows: [number, number] = [0, sheet.frozenRows - 1];
-  const frozenCols: [number, number] = [0, sheet.frozenCols - 1];
+  const rowGroups = sheet.outline.showRows ? sheet.outline.rows : [];
+  const colGroups = sheet.outline.showCols ? sheet.outline.cols : [];
+  const outWidth = gutterSize(rowGroups);
+  const outHeight = gutterSize(colGroups);
+  const along = (axis: "row" | "col") => {
+    const band = axis === "row" ? rowBand : colBand;
+    return (line: number) => toView(band, band.offsets[Math.max(0, Math.min(line, band.offsets.length - 1))]);
+  };
+  const fold = (axis: "row" | "col") => (index: number, folded: boolean) => {
+    if (props.onLeaveEdit()) update((s) => change(s, (each) => foldGroup(each, axis, index, folded)));
+  };
+  const level = (axis: "row" | "col") => (depth: number) => {
+    if (props.onLeaveEdit()) update((s) => change(s, (each) => showLevel(each, axis, depth)));
+  };
+  // Up to three bands each way: frozen at the start, scrolling, frozen at the far edge.
+  type Strip = { name: string; at: number; size: number; origin: number; lines: [number, number] };
+  const strips = (band: Band, last: number, frozenSize: number, tail: number, endSize: number): Strip[] => [
+    { name: "scroll", at: frozenSize, size: Math.max(0, tail - frozenSize), origin: band.offsets[band.first], lines: [band.first, last] },
+    ...(band.frozen > 0 ? [{ name: "start", at: 0, size: frozenSize, origin: 0, lines: [0, band.frozen - 1] as [number, number] }] : []),
+    ...(endSize > 0 ? [{ name: "end", at: tail, size: endSize, origin: band.offsets[band.end], lines: [band.end, band.offsets.length - 2] as [number, number] }] : []),
+  ];
+  const rowStrips = strips(rowBand, lastRow, frozenHeight, endTop, endHeight);
+  const colStrips = strips(colBand, lastCol, frozenWidth, endLeft, endWidth);
 
   return (
     <div
       className={`ss-grid${session.view.rowHeaders ? "" : " ss-grid--no-rows"}${session.view.colHeaders ? "" : " ss-grid--no-cols"}`}
-      style={{ "--ss-row-head": `${Math.round(ROW_HEADER_WIDTH * zoom)}px`, "--ss-col-head": `${Math.round(COL_HEADER_HEIGHT * zoom)}px` } as CSSProperties}
+      style={{ "--ss-row-head": `${Math.round(ROW_HEADER_WIDTH * zoom)}px`, "--ss-col-head": `${Math.round(COL_HEADER_HEIGHT * zoom)}px`, "--ss-out-w": `${outWidth}px`, "--ss-out-h": `${outHeight}px` } as CSSProperties}
     >
+      {(outWidth > 0 || outHeight > 0) && <div className="ss-outline ss-outline__blank" />}
+      {outWidth > 0 && (
+        <>
+          <OutlineLevels axis="row" groups={rowGroups} onLevel={level("row")} />
+          <OutlineGutter axis="row" groups={rowGroups} after={sheet.outline.below} size={sheet.rows} at={along("row")} onFold={fold("row")} />
+        </>
+      )}
+      {outHeight > 0 && (
+        <>
+          <OutlineLevels axis="col" groups={colGroups} onLevel={level("col")} />
+          <OutlineGutter axis="col" groups={colGroups} after={sheet.outline.right} size={sheet.cols} at={along("col")} onFold={fold("col")} />
+        </>
+      )}
       <div
         className="ss-corner"
         onPointerDown={() => {
           if (props.onLeaveEdit()) update((s) => select(s, { row: 0, col: 0 }, { row: sheet.rows - 1, col: sheet.cols - 1 }));
+        }}
+        onContextMenu={(event) => {
+          event.preventDefault();
+          if (props.onLeaveEdit()) props.onMenu("corner", event.clientX, event.clientY, { row: 0, col: 0 });
         }}
       />
       <div
@@ -930,43 +1289,53 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
+        onPointerLeave={() => {
+          setHover(null);
+          setOver(null);
+        }}
         onMouseDown={(event) => {
           // Keep the caret in the formula while its cells are being picked.
           if (props.pointing) event.preventDefault();
         }}
         onDoubleClick={(event) => {
-          if (!(event.target as HTMLElement).closest(".ss-editor, .ss-handle, .ss-filterbtn, .ss-tablegrip")) props.onStartEdit();
+          if (!(event.target as HTMLElement).closest(".ss-editor, .ss-handle, .ss-filterbtn, .ss-tablegrip, .ss-note, .ss-ctl")) props.onStartEdit();
         }}
         onContextMenu={(event) => {
           event.preventDefault();
-          if ((event.target as HTMLElement).closest(".ss-editor")) return;
+          if ((event.target as HTMLElement).closest(".ss-editor, .ss-note--edit")) return;
           if (!props.onLeaveEdit()) return;
           const cell = cellAt(event.clientX, event.clientY);
           const inside = cell.row >= selected.top && cell.row <= selected.bottom && cell.col >= selected.left && cell.col <= selected.right;
           if (!inside) update((s) => select(s, cell));
-          props.onMenu("cell", event.clientX, event.clientY);
+          const merged = mergeAt(sheet, cell.row, cell.col);
+          props.onMenu("cell", event.clientX, event.clientY, inside ? activeCell(session) : merged ? { row: merged.top, col: merged.left } : cell);
         }}
         {...props.viewportProps}
       >
-        <Pane {...shared} box={{ left: frozenWidth, top: frozenHeight, width: roomX, height: roomY }} originX={colOff[scroll.col]} originY={rowOff[scroll.row]} rows={scrollRows} cols={scrollCols} />
-        {sheet.frozenRows > 0 && (
-          <Pane {...shared} box={{ left: frozenWidth, top: 0, width: roomX, height: frozenHeight }} originX={colOff[scroll.col]} originY={0} rows={frozenRows} cols={scrollCols} />
-        )}
-        {sheet.frozenCols > 0 && (
-          <Pane {...shared} box={{ left: 0, top: frozenHeight, width: frozenWidth, height: roomY }} originX={0} originY={rowOff[scroll.row]} rows={scrollRows} cols={frozenCols} />
-        )}
-        {sheet.frozenRows > 0 && sheet.frozenCols > 0 && (
-          <Pane {...shared} box={{ left: 0, top: 0, width: frozenWidth, height: frozenHeight }} originX={0} originY={0} rows={frozenRows} cols={frozenCols} />
+        {rowStrips.map((down) =>
+          colStrips.map((across) => (
+            <Pane
+              key={`${down.name}:${across.name}`}
+              {...shared}
+              box={{ left: across.at, top: down.at, width: across.size, height: down.size }}
+              originX={across.origin}
+              originY={down.origin}
+              rows={down.lines}
+              cols={across.lines}
+            />
+          )),
         )}
         {sheet.frozenRows > 0 && <i className="ss-freeze" style={{ left: 0, top: frozenHeight, width: "100%", height: 1 }} />}
         {sheet.frozenCols > 0 && <i className="ss-freeze" style={{ left: frozenWidth, top: 0, width: 1, height: "100%" }} />}
+        {endHeight > 0 && <i className="ss-freeze" style={{ left: 0, top: endTop - 1, width: "100%", height: 1 }} />}
+        {endWidth > 0 && <i className="ss-freeze" style={{ left: endLeft - 1, top: 0, width: 1, height: "100%" }} />}
         {guide && (
           <i
             className="ss-guide"
             style={
               guide.axis === "col"
-                ? { left: guide.at < frozenWidth ? guide.at : guide.at - colOff[scroll.col] + frozenWidth, top: 0, width: 1, height: "100%" }
-                : { top: guide.at < frozenHeight ? guide.at : guide.at - rowOff[scroll.row] + frozenHeight, left: 0, height: 1, width: "100%" }
+                ? { left: toView(colBand, guide.at), top: 0, width: 1, height: "100%" }
+                : { top: toView(rowBand, guide.at), left: 0, height: 1, width: "100%" }
             }
           />
         )}

@@ -17,6 +17,7 @@ import {
   colHidden,
 } from "./workbook";
 import type { Clip, Sheet, Workbook } from "./workbook";
+import { copySheet, moveSheetBefore, setSheetHidden, visibleSheets } from "./names";
 
 /**
  * The selection runs from `anchor` to `focus`. The active cell is the anchor,
@@ -26,6 +27,8 @@ export interface Selection {
   anchor: CellRef;
   focus: CellRef;
   active?: CellRef;
+  /** Further ranges selected along with the main one. */
+  more?: Range[];
 }
 
 export interface ViewOptions {
@@ -38,6 +41,10 @@ export interface ViewOptions {
   /** 1 is 100%. */
   zoom: number;
   showFormulas: boolean;
+  /** The side of the cells the sheet tabs stand on. */
+  tabPosition: "bottom" | "top" | "left" | "right";
+  /** The pane that lists a sheet's shapes, pictures and charts. */
+  selectionPane: boolean;
 }
 
 interface Snapshot {
@@ -68,6 +75,8 @@ export const DEFAULT_VIEW: ViewOptions = {
   newTab: true,
   zoom: 1,
   showFormulas: false,
+  tabPosition: "bottom",
+  selectionPane: false,
 };
 
 export function newSession(): Session {
@@ -146,6 +155,35 @@ export function selectRange(session: Session, range: Range): Session {
   return select(session, { row: range.top, col: range.left }, { row: range.bottom, col: range.right });
 }
 
+/** Every selected range: the main one first, then any picked along with it. */
+export function selectedRanges(session: Session): Range[] {
+  return [selectedRange(session), ...(selectionOf(session).more ?? [])];
+}
+
+/** Selects several ranges at once; the first holds the active cell. */
+export function selectRanges(session: Session, ranges: Range[]): Session {
+  if (ranges.length === 0) return session;
+  const sheet = activeSheet(session);
+  const main = selectRange(session, ranges[0]);
+  if (ranges.length === 1) return main;
+  return { ...main, selections: { ...main.selections, [sheet.id]: { ...selectionOf(main), more: ranges.slice(1) } } };
+}
+
+/** Starts another range at `cell`, keeping what is selected already (Ctrl+click). */
+export function selectAlso(session: Session, cell: CellRef): Session {
+  const kept = selectedRanges(session);
+  return selectRanges(select(session, cell), [rangeOf(cell), ...kept]);
+}
+
+/** Moves the far corner of the main range and leaves the other ranges be. */
+export function extendTo(session: Session, anchor: CellRef, focus: CellRef): Session {
+  const more = selectionOf(session).more;
+  const next = select(session, anchor, focus);
+  if (!more) return next;
+  const sheet = activeSheet(session);
+  return { ...next, selections: { ...next.selections, [sheet.id]: { ...selectionOf(next), more } } };
+}
+
 function snapshot(session: Session): Snapshot {
   return { workbook: session.workbook, active: session.active, selections: session.selections };
 }
@@ -161,6 +199,7 @@ function settle(session: Session): Session {
       anchor: clampCell(sheet, selection.anchor),
       focus: clampCell(sheet, selection.focus),
       active: selection.active && clampCell(sheet, selection.active),
+      more: selection.more,
     };
   }
   return { ...session, active, selections };
@@ -186,34 +225,46 @@ export function canRedo(session: Session): boolean {
   return session.future.length > 0;
 }
 
+const replays = new WeakSet<Session>();
+
+/** Whether this session came from Undo or Redo rather than from a fresh change. */
+export function isReplay(session: Session): boolean {
+  return replays.has(session);
+}
+
+function replayed(session: Session): Session {
+  replays.add(session);
+  return session;
+}
+
 export function undo(session: Session): Session {
   const last = session.past[session.past.length - 1];
   if (!last) return session;
-  return {
+  return replayed({
     ...session,
     ...last,
     clip: null,
     past: session.past.slice(0, -1),
     future: [...session.future, snapshot(session)],
-  };
+  });
 }
 
 export function redo(session: Session): Session {
   const next = session.future[session.future.length - 1];
   if (!next) return session;
-  return {
+  return replayed({
     ...session,
     ...next,
     clip: null,
     past: [...session.past, snapshot(session)],
     future: session.future.slice(0, -1),
-  };
+  });
 }
 
 // ---- Sheets -------------------------------------------------------------
 
 export function showSheet(session: Session, index: number): Session {
-  if (index < 0 || index >= session.workbook.sheets.length) return session;
+  if (index < 0 || index >= session.workbook.sheets.length || session.workbook.sheets[index].hidden) return session;
   return { ...session, active: index };
 }
 
@@ -221,20 +272,37 @@ export function insertSheet(session: Session, at = session.workbook.sheets.lengt
   return { ...commit(session, addSheet(session.workbook, at)), active: at };
 }
 
-export function deleteSheet(session: Session, index = session.active): Session {
-  const next = commit(session, removeSheet(session.workbook, index));
+/** The sheet in view nearest to an index, for when the one there cannot be shown. */
+function nearestShown(workbook: Workbook, index: number): number {
+  const shown = visibleSheets(workbook);
+  return shown.find((each) => each >= index) ?? shown[shown.length - 1] ?? 0;
+}
+
+/** Commits a change to the sheets and keeps the same sheet in front, or `front` when given. */
+function commitSheets(session: Session, workbook: Workbook, front?: number): Session {
+  const next = commit(session, workbook);
   if (next === session) return session;
-  const active = session.active > index || session.active >= next.workbook.sheets.length
-    ? Math.max(0, session.active - 1)
-    : session.active;
-  return { ...next, active };
+  const shown = front ?? activeSheet(session).id;
+  const at = next.workbook.sheets.findIndex((sheet) => sheet.id === shown && !sheet.hidden);
+  return { ...next, active: at >= 0 ? at : nearestShown(next.workbook, Math.min(session.active, next.workbook.sheets.length - 1)) };
+}
+
+export function deleteSheet(session: Session, index = session.active): Session {
+  return commitSheets(session, removeSheet(session.workbook, index));
 }
 
 export function reorderSheet(session: Session, from: number, to: number): Session {
-  const next = commit(session, moveSheet(session.workbook, from, to));
-  if (next === session) return session;
-  const shown = activeSheet(session).id;
-  return { ...next, active: next.workbook.sheets.findIndex((sheet) => sheet.id === shown) };
+  return commitSheets(session, moveSheet(session.workbook, from, to));
+}
+
+/** Moves a sheet before another, or leaves it and puts a copy there; either way it ends in front. */
+export function moveOrCopySheet(session: Session, index: number, before: number, copy: boolean): Session {
+  if (!copy) return commitSheets(session, moveSheetBefore(session.workbook, index, before), session.workbook.sheets[index]?.id);
+  return commitSheets(session, copySheet(session.workbook, index, before), session.workbook.nextId);
+}
+
+export function hideSheet(session: Session, index: number, hidden: boolean): Session {
+  return commitSheets(session, setSheetHidden(session.workbook, index, hidden), hidden ? undefined : session.workbook.sheets[index]?.id);
 }
 
 // ---- Moving around ------------------------------------------------------

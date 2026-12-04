@@ -10,6 +10,7 @@ import {
   change,
   deleteSheet,
   insertSheet,
+  scrollOf,
   scrollTo,
   selectedRange,
   setView,
@@ -44,8 +45,13 @@ import {
   stepIndent,
   toggleStyle,
   toggleUnderline,
+  setControl,
+  setLocked,
 } from "./commands";
 import type { Command } from "./commands";
+import { CONTROL_NAMES } from "./moredialogs";
+import { groupCommand, splitSource, wholeAxis } from "./datadialogs";
+import { autoOutline, clearOutline, setDetail } from "../engine/outline";
 import { zoomToSelection } from "./dialogs";
 import { borderIcon, icon, libraryIcon } from "./icons";
 import { TableDesign } from "./TableDesign";
@@ -63,6 +69,7 @@ import {
 import { FONT_NAMES, FONT_SIZES, fontStack } from "./measure";
 import type { MenuItem } from "./Menu";
 import { Palette } from "./Palette";
+import { ruleMenu } from "./rules";
 import { BigButton, BigDrop, Drop, Group, IconButton, caret } from "./ribbonparts";
 
 const TABS = ["HOME", "INSERT", "FORMULAS", "DATA", "VIEW"] as const;
@@ -255,7 +262,7 @@ const SUMS = [
   ["Min", "MIN"],
 ] as const;
 
-type Toggle = Exclude<keyof ViewOptions, "zoom">;
+type Toggle = "rowHeaders" | "colHeaders" | "verticalLines" | "horizontalLines" | "tabStrip" | "newTab";
 
 export function Ribbon({ api }: { api: SheetApi }) {
   const { session, calc, run } = api;
@@ -324,6 +331,14 @@ export function Ribbon({ api }: { api: SheetApi }) {
     run((s) => {
       const frozen = change(s, (current) => ({ ...current, frozenRows: rows, frozenCols: cols }));
       return scrollTo(frozen, rows, cols);
+    });
+  /** Holds the last rows or columns in place; the view stays where it is, short of them. */
+  const freezeEnd = (lines: { frozenEndRows?: number; frozenEndCols?: number }) =>
+    run((s) => {
+      const frozen = change(s, (current) => ({ ...current, ...lines }));
+      const now = activeSheet(frozen);
+      const view = scrollOf(frozen);
+      return scrollTo(frozen, Math.min(view.row, now.rows - now.frozenEndRows - 1), Math.min(view.col, now.cols - now.frozenEndCols - 1));
     });
   const palette = (none: string, now: string | undefined, pick: (color: string | undefined) => CellStyle) => (): MenuItem[] => [
     {
@@ -605,6 +620,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
       </Group>
 
       <Group label="Styles">
+        <BigDrop title="Conditional Format" label="Conditional Format" icon={icon.conditional} menuClass="ss-menu--rules" maxHeight={520} items={() => ruleMenu(api)} />
         <BigDrop
           title="Format Table"
           label="Format Table"
@@ -642,6 +658,23 @@ export function Ribbon({ api }: { api: SheetApi }) {
                   }}
                 />
               ),
+            },
+          ]}
+        />
+        <BigDrop
+          title="Cell Editors"
+          label="Cell Editors"
+          icon={icon.cellEditors}
+          items={() => [
+            {
+              label: "Cell Type",
+              submenu: [
+                ...(["button", "checkbox", "combo"] as const).map((kind) => ({ label: CONTROL_NAMES[kind], onPick: () => api.open("cellType", kind) })),
+                { kind: "separator" as const },
+                ...(["checks", "radios", "buttons"] as const).map((kind) => ({ label: CONTROL_NAMES[kind], onPick: () => api.open("cellType", kind) })),
+                { kind: "separator" as const },
+                { label: "Clear CellType", onPick: () => run(setControl(undefined)) },
+              ],
             },
           ]}
         />
@@ -692,6 +725,12 @@ export function Ribbon({ api }: { api: SheetApi }) {
             { label: "Hide Columns", onPick: () => run(hide("col", true)) },
             { label: "Unhide Rows", onPick: () => run(hide("row", false)) },
             { label: "Unhide Columns", onPick: () => run(hide("col", false)) },
+            { kind: "separator" },
+            { label: "Headers...", onPick: () => api.open("headers") },
+            sheet.protection
+              ? { label: "Unprotect Sheet", onPick: () => run((s) => change(s, (each) => ({ ...each, protection: null }))) }
+              : { label: "Protect Sheet...", onPick: () => api.open("protect") },
+            style.unlocked ? { label: "Lock Cells", onPick: () => run(setLocked(true)) } : { label: "Unlock Cells", onPick: () => run(setLocked(false)) },
           ]}
         />
       </Group>
@@ -741,6 +780,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
                 { label: "Clear All", icon: icon.eraser, onPick: () => run(clear("all")) },
                 { label: "Clear Format", onPick: () => run(clear("format")) },
                 { label: "Clear Content", onPick: () => run(clear("content")) },
+                { label: "Clear Comments", onPick: () => run(clear("comments")) },
               ]}
             >
               {icon.eraser}
@@ -769,6 +809,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
             { label: "Find...", icon: icon.find, onPick: () => api.open("find") },
             { label: "Replace...", onPick: () => api.open("replace") },
             { label: "Go To...", icon: icon.goTo, onPick: () => api.open("goto") },
+            { label: "Go To Special...", onPick: () => api.open("goToSpecial") },
           ]}
         />
       </Group>
@@ -819,6 +860,9 @@ export function Ribbon({ api }: { api: SheetApi }) {
           }
         />
       </Group>
+      <Group label="Names">
+        <BigButton title="Name Manager" label="Name Manager" icon={icon.nameManager} onClick={() => api.open("names")} />
+      </Group>
       <Group label="Formula Auditing">
         <BigButton
           title="Show Formulas"
@@ -830,6 +874,19 @@ export function Ribbon({ api }: { api: SheetApi }) {
       </Group>
     </>
   );
+
+  const grouping = (on: boolean) => {
+    const axis = wholeAxis(session);
+    if (axis) run(groupCommand(axis, on));
+    else api.open("group", on ? "group" : "ungroup");
+  };
+  const detail = (show: boolean) =>
+    run((s) => {
+      const picked = selectedRange(s);
+      const target = activeSheet(s);
+      const done = setDetail(target, "row", picked.top, picked.bottom, show) ?? setDetail(target, "col", picked.left, picked.right, show);
+      return done ? change(s, () => done) : s;
+    });
 
   const data = (
     <>
@@ -860,6 +917,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
         </div>
       </Group>
       <Group label="Data Tools">
+        <BigButton title="Text to Columns" label="Text to Columns" icon={icon.textToColumns} onClick={() => (splitSource(session) ? api.open("textToColumns") : api.tell("No data was selected to parse."))} />
         <BigButton
           title="Remove Duplicates"
           label="Remove Duplicates"
@@ -875,6 +933,54 @@ export function Ribbon({ api }: { api: SheetApi }) {
             );
           }}
         />
+        <BigDrop
+          title="Data Validation"
+          label="Data Validation"
+          icon={icon.validation}
+          items={() => [
+            { label: "Data Validation", onPick: () => api.open("validation") },
+            { label: "Circle Invalid Data", onPick: () => run((s) => change(s, (each) => ({ ...each, circled: true }))) },
+            { label: "Clear Invalid Circles", onPick: () => run((s) => change(s, (each) => ({ ...each, circled: false }))) },
+          ]}
+        />
+      </Group>
+      <Group label="Outline" onLaunch={() => api.open("outlineSettings")}>
+        <BigDrop
+          title="Group"
+          label="Group"
+          icon={icon.group}
+          items={() => [
+            { label: "Group...", onPick: () => grouping(true) },
+            {
+              label: "Auto Outline",
+              onPick: () => {
+                const outlined = autoOutline(sheet);
+                if (outlined) run((s) => change(s, () => outlined));
+                else api.tell("Cannot create an outline.");
+              },
+            },
+          ]}
+        />
+        <BigDrop
+          title="Ungroup"
+          label="Ungroup"
+          icon={icon.ungroup}
+          items={() => [
+            { label: "Ungroup...", onPick: () => grouping(false) },
+            { label: "Clear Outline", onPick: () => run((s) => change(s, clearOutline)) },
+          ]}
+        />
+        <BigButton title="Subtotal" label="Subtotal" icon={icon.subtotal} onClick={() => api.open("subtotal")} />
+        <div className="ss-rows">
+          <button type="button" className="ss-rb ss-rb--wide" title="Show Detail" onClick={() => detail(true)}>
+            {icon.showDetail}
+            <span>Show Detail</span>
+          </button>
+          <button type="button" className="ss-rb ss-rb--wide" title="Hide Detail" onClick={() => detail(false)}>
+            {icon.hideDetail}
+            <span>Hide Detail</span>
+          </button>
+        </div>
       </Group>
     </>
   );
@@ -933,12 +1039,32 @@ export function Ribbon({ api }: { api: SheetApi }) {
             },
             { label: "Freeze Top Row", onPick: () => freeze(1, 0) },
             { label: "Freeze First Column", onPick: () => freeze(0, 1) },
-            {
-              label: "Unfreeze Panes",
-              disabled: sheet.frozenRows === 0 && sheet.frozenCols === 0,
-              onPick: () => freeze(0, 0),
-            },
+            { label: "Freeze Bottom Row", onPick: () => freezeEnd({ frozenEndRows: 1 }) },
+            { label: "Freeze Last Column", onPick: () => freezeEnd({ frozenEndCols: 1 }) },
           ]}
+        />
+        <BigButton
+          title="Unfreeze Panes"
+          label="Unfreeze Panes"
+          icon={icon.unfreeze}
+          onClick={() =>
+            run((s) => {
+              const was = activeSheet(s);
+              const view = scrollOf(s);
+              const next = change(s, (current) => ({ ...current, frozenRows: 0, frozenCols: 0, frozenEndRows: 0, frozenEndCols: 0 }));
+              // Lines that were held at the top or left stay in view once they are let go.
+              return next === s ? s : scrollTo(next, view.row <= was.frozenRows ? 0 : view.row, view.col <= was.frozenCols ? 0 : view.col);
+            })
+          }
+        />
+      </Group>
+      <Group label="Pane">
+        <BigButton
+          title="Selection Pane"
+          label="Selection Pane"
+          icon={icon.selectionPane}
+          pressed={view.selectionPane}
+          onClick={() => show({ selectionPane: !view.selectionPane })}
         />
       </Group>
     </>

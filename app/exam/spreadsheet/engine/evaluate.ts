@@ -18,6 +18,7 @@ import {
   toText,
 } from "./values";
 import type { Arg, Host, Scalar, Scope } from "./values";
+import { rowHidden } from "./workbook";
 import type { Workbook } from "./workbook";
 
 /**
@@ -113,8 +114,17 @@ function walk(node: Node, scope: Scope): Arg {
       return new CellError(node.code);
     case "empty":
       return null;
-    case "name":
-      throw ERR.NAME;
+    case "name": {
+      const formula = scope.host.named?.(node.name, scope.sheet);
+      if (formula === undefined || (scope.depth ?? 0) > 20) throw ERR.NAME;
+      let tree: Node;
+      try {
+        tree = parseFormula(formula);
+      } catch {
+        throw ERR.NAME;
+      }
+      return walk(tree, { ...scope, depth: (scope.depth ?? 0) + 1 });
+    }
     case "group":
       return walk(node.inner, scope);
     case "ref": {
@@ -202,6 +212,15 @@ export class Calc implements Host {
     return result;
   }
 
+  /** Works out a formula as though it stood in a cell, without it being there. */
+  compute(sheet: number, row: number, col: number, formula: string): Scalar {
+    try {
+      return evaluateFormula(formula, { host: this, sheet, row, col });
+    } catch (error) {
+      return error instanceof CellError ? error : ERR.VALUE;
+    }
+  }
+
   sheetIndex(name: string): number {
     const wanted = name.toLowerCase();
     return this.workbook.sheets.findIndex((sheet) => sheet.name.toLowerCase() === wanted);
@@ -214,5 +233,20 @@ export class Calc implements Host {
 
   now(): number {
     return this.moment;
+  }
+
+  named(name: string, sheet: number): string | undefined {
+    const wanted = name.toLowerCase();
+    const id = this.workbook.sheets[sheet]?.id;
+    const found = this.workbook.names.filter((each) => each.name.toLowerCase() === wanted && (each.scope === undefined || each.scope === id));
+    // A name kept to the sheet comes before one for the whole workbook.
+    return (found.find((each) => each.scope !== undefined) ?? found[0])?.formula;
+  }
+
+  passedOver(sheet: number, row: number, col: number, hidden: boolean): boolean {
+    const home = this.workbook.sheets[sheet];
+    if (!home) return false;
+    if (home.filteredRows[row] || (hidden && rowHidden(home, row))) return true;
+    return /^\s*SUBTOTAL\s*\(/i.test(home.cells[cellKey(row, col)]?.formula ?? "");
   }
 }
