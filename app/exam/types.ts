@@ -39,6 +39,8 @@ export interface Exam {
   id: string;
   /** Shown in the header ribbon, e.g. "AUD Practice Test". */
   title: string;
+  /** A longer description for the list of practice tests, e.g. the blueprint area's name. */
+  subtitle?: string;
   durationSeconds: number;
   testlets: Testlet[];
 }
