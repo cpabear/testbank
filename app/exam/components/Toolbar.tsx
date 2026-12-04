@@ -22,6 +22,7 @@ function clockParts(seconds: number) {
 }
 
 function Tool(props: {
+  name: "calculator" | "spreadsheet" | "overview" | "help";
   label: string;
   icon: ReactNode;
   pressed?: boolean;
@@ -32,7 +33,7 @@ function Tool(props: {
   return (
     <button
       type="button"
-      className="exam-tool"
+      className={`exam-tool exam-tool--${props.name}`}
       aria-pressed={props.pressed}
       disabled={props.disabled}
       title={props.title}
@@ -66,25 +67,34 @@ export function Toolbar(props: ToolbarProps) {
 
       <div className="exam-tools">
         <Tool
+          name="calculator"
           label="Calc."
           icon={<CalculatorIcon />}
           pressed={props.calculatorOpen}
           onClick={props.onToggleCalculator}
         />
         <Tool
+          name="spreadsheet"
           label="Spreadsheet"
           icon={<SpreadsheetIcon />}
           disabled
           title="The spreadsheet is not available in this practice test yet."
         />
         <Tool
+          name="overview"
           label="Overview"
           icon={<OverviewIcon />}
           pressed={props.overviewOpen}
           disabled={!props.active}
           onClick={props.onOpenOverview}
         />
-        <Tool label="Help" icon={<HelpIcon />} pressed={props.helpOpen} onClick={props.onToggleHelp} />
+        <Tool
+          name="help"
+          label="Help"
+          icon={<HelpIcon />}
+          pressed={props.helpOpen}
+          onClick={props.onToggleHelp}
+        />
       </div>
 
       <button

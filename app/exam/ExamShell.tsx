@@ -73,7 +73,6 @@ export function ExamShell({ exam }: { exam: Exam }) {
   const indexesWhere = (test: (questionId: string) => boolean) =>
     testlet.questions.flatMap((q, i) => (test(q.id) ? [i] : []));
   const skipped = indexesWhere((id) => !(id in progress.answers));
-  const flagged = indexesWhere((id) => id in progress.reminders);
   const score = session.finished ? scoreExam(exam, session) : null;
 
   const itemArrows = (placement: "top" | "bottom") => (
@@ -189,13 +188,15 @@ export function ExamShell({ exam }: { exam: Exam }) {
               </div>
               <div className="exam-card__footer">
                 {itemArrows("bottom")}
-                <button
-                  type="button"
-                  className={`exam-button exam-card__reveal${revealed ? " exam-card__reveal--on" : ""}`}
-                  onClick={() => dispatch({ type: "toggleReveal", questionId: question.id })}
-                >
-                  {revealed ? "Hide Correct Answer" : "Show Correct Answer"}
-                </button>
+                <div className="exam-card__reveal">
+                  <button
+                    type="button"
+                    className={`exam-button${revealed ? " exam-button--on" : ""}`}
+                    onClick={() => dispatch({ type: "toggleReveal", questionId: question.id })}
+                  >
+                    {revealed ? "Hide Correct Answer" : "Show Correct Answer"}
+                  </button>
+                </div>
               </div>
             </section>
           </>
@@ -240,9 +241,7 @@ export function ExamShell({ exam }: { exam: Exam }) {
           heading={
             skipped.length > 0
               ? "You have skipped one or more questions in this testlet."
-              : flagged.length > 0
-                ? "You have set a reminder on one or more questions in this testlet."
-                : "You are about to submit this testlet."
+              : "You cannot return to this testlet after you select SUBMIT TESTLET."
           }
           cancelLabel="Return to Testlet"
           confirmLabel="Submit Testlet"
@@ -252,23 +251,22 @@ export function ExamShell({ exam }: { exam: Exam }) {
             dispatch({ type: "submitTestlet" });
           }}
         >
-          {(skipped.length > 0 || flagged.length > 0) && (
-            <JumpList
-              label="Navigate to"
-              items={skipped.length > 0 ? skipped : flagged}
-              onGoTo={(i) => {
-                goTo(i);
-                setDialog(null);
-              }}
-            />
+          {skipped.length > 0 && (
+            <>
+              <JumpList
+                label="Navigate to"
+                items={skipped}
+                onGoTo={(i) => {
+                  goTo(i);
+                  setDialog(null);
+                }}
+              />
+              <p>
+                Select SUBMIT TESTLET to confirm, or select a question number above to go back to
+                it. You cannot return to this testlet after you select SUBMIT TESTLET.
+              </p>
+            </>
           )}
-          <p>
-            Select SUBMIT TESTLET to confirm
-            {skipped.length > 0 || flagged.length > 0
-              ? ", or select a question number above to go back to it"
-              : ""}
-            . You cannot return to this testlet once it is submitted.
-          </p>
         </ConfirmDialog>
       )}
 

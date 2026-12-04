@@ -8,33 +8,31 @@ type IconProps = SVGProps<SVGSVGElement>;
 
 const base = { "aria-hidden": true, focusable: false } as const;
 
+/** The display and the keys are cut out of the body, so a shadow cast by the icon shows in them. */
 export function CalculatorIcon(props: IconProps) {
-  const keys = [22, 29, 36].flatMap((y) => [16.5, 23, 29.5].map((x) => [x, y]));
+  const body = "M13.4 7h24a2 2 0 0 1 2 2v33a2 2 0 0 1-2 2h-24a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z";
+  const display = "M14.4 10.5h21.3V18H14.4z";
+  const keys = [22, 29.4, 36.4].flatMap((y) =>
+    [16, 23.4, 30.8].map((x) => `M${x} ${y}h3.6v3.7h-3.6z`),
+  );
   return (
     <svg viewBox="0 0 50 50" width="50" height="50" {...base} {...props}>
-      <rect x="11" y="5" width="28" height="39" rx="3" fill="currentColor" />
-      <rect x="15" y="9" width="20" height="8" rx="1" fill="#fff" />
-      <text x="33.5" y="15.4" textAnchor="end" fontSize="6.5" fontWeight="700" fill="currentColor">
+      <path d={[body, display, ...keys].join("")} fill="currentColor" fillRule="evenodd" />
+      <text x="34" y="16.9" textAnchor="end" fontSize="7" fontWeight="700" fill="currentColor">
         123
       </text>
-      {keys.map(([x, y]) => (
-        <rect key={`${x}-${y}`} x={x} y={y} width="4" height="4" fill="#fff" />
-      ))}
     </svg>
   );
 }
 
 export function SpreadsheetIcon(props: IconProps) {
+  const cells = [14, 21.5, 28.6, 35.9].flatMap((y) => [8.8, 20.1, 31.8].map((x) => [x, y]));
   return (
     <svg viewBox="0 0 50 50" width="50" height="50" {...base} {...props}>
-      <rect x="7" y="7" width="36" height="35" fill="none" stroke="currentColor" strokeWidth="2" />
-      <rect x="7" y="7" width="36" height="7" fill="currentColor" />
-      <path
-        d="M19 14v28M31 14v28M7 21h36M7 28h36M7 35h36"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
+      <rect x="7.2" y="7" width="36" height="36" fill="currentColor" />
+      {cells.map(([x, y]) => (
+        <rect key={`${x}-${y}`} x={x} y={y} width="9.8" height={y > 35 ? 4.8 : 5.3} fill="#fff" />
+      ))}
     </svg>
   );
 }
@@ -42,12 +40,19 @@ export function SpreadsheetIcon(props: IconProps) {
 export function OverviewIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 50 50" width="50" height="50" {...base} {...props}>
-      {[13, 26.5, 40].map((y, i) => (
+      {[9, 23, 37].map((y, i) => (
         <g key={y}>
-          <text x="7" y={y} fontSize="12" fontWeight="900" fill="currentColor">
+          <text
+            x="5.3"
+            y={y + 5.6}
+            textAnchor="middle"
+            fontSize="12.5"
+            fontWeight="700"
+            fill="currentColor"
+          >
             {i + 1}
           </text>
-          <rect x="18" y={y - 6.5} width="26" height="4" fill="currentColor" />
+          <rect x="13.8" y={y} width="32" height="4" fill="currentColor" />
         </g>
       ))}
     </svg>
@@ -57,11 +62,13 @@ export function OverviewIcon(props: IconProps) {
 export function HelpIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 50 50" width="50" height="50" {...base} {...props}>
-      <path
-        d="M14.5 17.5C14.5 10.6 19 6.5 25.4 6.5c6.3 0 10.6 3.9 10.6 9.6 0 4.300-2.200 6.700-5.200 9-2.300 1.800-3 3-3 5.400v1h-6.300v-1.700c0-4 1.400-6.200 4.600-8.600 2.300-1.700 3.300-2.900 3.300-4.900 0-2.300-1.600-3.800-4.100-3.800-2.700 0-4.300 1.800-4.400 5z"
-        fill="currentColor"
-      />
-      <circle cx="24.7" cy="39.3" r="4" fill="currentColor" />
+      <g transform="translate(-2.2 0) scale(1.09 1)">
+        <path
+          d="M14.5 17.5C14.5 10.6 19 6.5 25.4 6.5c6.3 0 10.6 3.9 10.6 9.6 0 4.300-2.200 6.700-5.200 9-2.300 1.800-3 3-3 5.400v1h-6.300v-1.700c0-4 1.400-6.200 4.600-8.600 2.300-1.700 3.300-2.900 3.300-4.900 0-2.300-1.600-3.800-4.100-3.800-2.700 0-4.300 1.800-4.400 5z"
+          fill="currentColor"
+        />
+        <circle cx="24.7" cy="39.3" r="4" fill="currentColor" />
+      </g>
     </svg>
   );
 }
@@ -102,11 +109,20 @@ export function DoneIcon(props: IconProps) {
   );
 }
 
-/** The reminder flag. */
+/** The reminder flag: 10 by 15, with a notch that leaves two square feet. */
 export function BookmarkIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 10 15" width="10" height="15" {...base} {...props}>
-      <path d="M0 0h10v15l-5-4.500L0 15z" fill="currentColor" />
+      <path d="M0 0h10v15H8v-1L5 11l-3 3v1H0z" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** The small reminder flag beside a question number: 6 by 12, cut to a notch at the foot. */
+export function FlagIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 6 12" width="6" height="12" {...base} {...props}>
+      <path d="M0 0h6v12L3 9 0 12z" fill="currentColor" />
     </svg>
   );
 }
@@ -122,8 +138,15 @@ export function ArrowIcon({ direction, ...props }: IconProps & { direction: "lef
 export function BackspaceIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 18 12" width="16" height="11" {...base} {...props}>
-      <path d="M6 0h10.500A1.500 1.500 0 0 1 18 1.500v9a1.500 1.500 0 0 1-1.500 1.500H6L0 6z" fill="currentColor" />
-      <path d="M8.300 3.300l5.400 5.400M13.700 3.300L8.300 8.700" stroke="#fafafa" strokeWidth="1.600" />
+      <path
+        d="M6 0h10.500A1.500 1.500 0 0 1 18 1.500v9a1.500 1.500 0 0 1-1.500 1.500H6L0 6z"
+        fill="currentColor"
+      />
+      <path
+        d="M8.300 3.300l5.400 5.400M13.700 3.300L8.300 8.700"
+        stroke="#fafafa"
+        strokeWidth="1.600"
+      />
     </svg>
   );
 }
@@ -131,7 +154,7 @@ export function BackspaceIcon(props: IconProps) {
 export function CheckIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 17 14" width="17" height="14" {...base} {...props}>
-      <path d="M1.500 7.500l4.500 4.500L15.500 2" fill="none" stroke="currentColor" strokeWidth="3" />
+      <path d="M1.800 7.600l4.600 4.400 8.200-10.800" fill="none" stroke="currentColor" strokeWidth="4.200" />
     </svg>
   );
 }
@@ -139,7 +162,7 @@ export function CheckIcon(props: IconProps) {
 export function CrossIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 15 15" width="15" height="15" {...base} {...props}>
-      <path d="M2 2l11 11M13 2L2 13" fill="none" stroke="currentColor" strokeWidth="3" />
+      <path d="M2 2l11 11M13 2L2 13" fill="none" stroke="currentColor" strokeWidth="4.200" />
     </svg>
   );
 }
@@ -153,7 +176,7 @@ export function ClockFace(props: IconProps) {
       {ticks.map((angle) => (
         <rect
           key={angle}
-          x={angle % 90 === 0 ? -3 : -1.500}
+          x={angle % 90 === 0 ? -3 : -1.5}
           y="-50"
           width={angle % 90 === 0 ? 6 : 3}
           height={angle % 90 === 0 ? 16 : 12}

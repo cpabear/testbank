@@ -7,6 +7,7 @@ import {
   initialCalcState,
   keyFromKeyboard,
   press,
+  splitTapeLine,
 } from "./engine";
 
 const run = (keys: CalcKey[], from: CalcState = initialCalcState) =>
@@ -126,6 +127,34 @@ describe("tape", () => {
     const state = run(k("12+3", "CLEAR TAPE", "="));
     expect(state.display).toBe("15");
     expect(state.tape).toEqual(["3+", R, "15="]);
+  });
+});
+
+describe("splitting a tape line", () => {
+  it.each([
+    ["420,000", "420,000", ""],
+    ["7.5%x", "7.5%", "x"],
+    ["31,500=", "31,500", "="],
+    ["9√", "9", "√"],
+    ["31/x", "3", "1/x"],
+    ["4M+", "4", "M+"],
+    ["-5-", "-5", "-"],
+    ["-5", "-5", ""],
+    ["7.5%", "7.5%", ""],
+    ["Clear", "Clear", ""],
+    ["Divide By Zero Error", "Divide By Zero Error", ""],
+    [TAPE_RULE, TAPE_RULE, ""],
+  ])("%s", (line, value, operation) => {
+    expect(splitTapeLine(line)).toEqual([value, operation]);
+  });
+
+  it("splits every line the calculator prints after a number", () => {
+    const state = run(k("12+3×4÷5-6=", "MS", "M+", "M-", "MR", "MC", "9√", "4", "1/x"));
+    for (const line of state.tape) {
+      const [value, operation] = splitTapeLine(line);
+      expect(value + operation).toBe(line);
+      if (line !== R && /[^\d.,-]$/.test(line)) expect(operation).not.toBe("");
+    }
   });
 });
 

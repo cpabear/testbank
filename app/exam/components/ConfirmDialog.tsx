@@ -4,7 +4,8 @@ import { Modal } from "./Modal";
 
 interface ConfirmDialogProps {
   heading: string;
-  children: ReactNode;
+  /** Anything under the heading. Without it the box is the small one-line warning. */
+  children?: ReactNode;
   cancelLabel: string;
   confirmLabel: string;
   onCancel: () => void;
@@ -13,18 +14,22 @@ interface ConfirmDialogProps {
 
 /** The orange-edged decision box: a warning, a way back, and a way forward. */
 export function ConfirmDialog(props: ConfirmDialogProps) {
+  const brief = !props.children;
+  // Focus is shown where it lands: on the heading, or on the whole one-line warning.
+  const focusHere = { tabIndex: -1, "data-autofocus": true };
   return (
     <Modal
       label={props.heading}
-      className="exam-confirm"
+      className={`exam-confirm${brief ? " exam-confirm--brief" : ""}`}
       backdrop="heavy"
       onClose={props.onCancel}
     >
-      <div className="exam-confirm__body">
-        <h2 className="exam-confirm__heading">
+      <div className="exam-confirm__body" {...(brief ? focusHere : null)}>
+        <h2 className="exam-confirm__heading" {...(brief ? null : focusHere)}>
           <span className="exam-confirm__badge" aria-hidden="true">
             !
           </span>
+          <span className="exam-sr-only">Warning! </span>
           {props.heading}
         </h2>
         {props.children}

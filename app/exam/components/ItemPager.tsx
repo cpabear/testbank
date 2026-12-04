@@ -1,4 +1,4 @@
-import { BookmarkIcon } from "../icons";
+import { FlagIcon } from "../icons";
 import type { TestletProgress } from "../session";
 import type { Testlet } from "../types";
 
@@ -36,7 +36,7 @@ export function ItemPager({ testlet, progress, itemIndex, onGoTo }: ItemPagerPro
                   {reminder ? ", reminder set" : ""}
                 </span>
               </button>
-              <BookmarkIcon
+              <FlagIcon
                 className="exam-pager__flag"
                 style={{ visibility: reminder ? "visible" : "hidden" }}
               />

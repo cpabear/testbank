@@ -12,6 +12,8 @@
   --exam-teal-dark: #032b3a;
   --exam-orange: #d5440b;
   --exam-orange-dark: #bd3d0a;
+  --exam-orange-deep: #732506;
+  --exam-rust: #a72f00;
   --exam-page: #ececec;
   --exam-muted: #a4aeb3;
   --exam-green: #008040;
@@ -60,19 +62,18 @@
 
 /* A solid orange action: Submit Testlet, Show Correct Answer. */
 .exam .exam-button {
-  height: 38px;
-  padding: 0 20px;
+  padding: 10px 20px 7px;
   background: var(--exam-orange);
   color: #fff;
-  font: 400 19px/38px var(--exam-condensed);
-  letter-spacing: 1px;
+  font: 400 18px/20px var(--exam-condensed);
+  letter-spacing: 0.93px;
   text-transform: uppercase;
   white-space: nowrap;
-  box-shadow: 1px 1px 2px #2e2e2e;
+  box-shadow: 0 1px 2px #2e2e2e;
 }
 
 .exam .exam-button:hover {
-  background: var(--exam-orange-dark);
+  background: var(--exam-orange-deep);
 }
 
 /* ---- Header ribbon ---------------------------------------------------- */
@@ -122,7 +123,7 @@
 }
 
 .exam-ribbon__testlet--active {
-  padding-right: 16px;
+  padding-right: 15px;
   border-left: 3px solid var(--exam-orange);
   background: #fff;
   color: var(--exam-orange);
@@ -130,7 +131,7 @@
 }
 
 .exam-ribbon__testlet--active .exam-ribbon__icon {
-  margin-right: 5px;
+  margin-right: 4px;
   color: var(--exam-orange);
 }
 
@@ -139,13 +140,18 @@
   top: 6px;
   right: 5px;
   height: 22px;
-  padding: 0 9px;
+  padding: 2px 9px 0 10px;
+  border-radius: 2px;
   background: var(--exam-green);
   color: #fff;
-  font: 700 15px/22px var(--exam-condensed);
+  font: 700 15px/20px var(--exam-condensed);
   letter-spacing: 1px;
   text-transform: uppercase;
   box-shadow: 0 1px 4px 2px #222;
+}
+
+.exam .exam-ribbon__close:hover {
+  background: #226c08;
 }
 
 /* ---- Timer, tools, submit --------------------------------------------- */
@@ -175,7 +181,7 @@
 
 .exam-timer__digits {
   position: relative;
-  margin: -2px 0 0 95px;
+  margin: 2px 0 0 95px;
   font-size: 80px;
   font-weight: 100;
   line-height: 75px;
@@ -184,54 +190,97 @@
 
 .exam-timer__colon {
   position: relative;
-  top: -6px;
+  top: -1px;
 }
 
 .exam-timer__label {
   position: relative;
   align-self: flex-end;
-  width: 84px;
-  margin: 0 0 5px 5px;
+  width: 80px;
+  margin: 0 0 4.5px 4.5px;
   color: var(--exam-teal-dark);
   font-size: 15px;
   font-weight: 700;
-  line-height: 16px;
+  line-height: 16.5px;
   text-transform: uppercase;
 }
 
+/*
+ * Each tool is a fixed-width cell between two hairlines. The widths are the
+ * measured ones, not what the labels happen to need, so the hairlines land in
+ * the same place whichever version of Roboto the labels are set in.
+ */
 .exam-tools {
   display: flex;
   justify-content: center;
+  gap: 0.8px;
   padding-top: 2px;
 }
 
 .exam .exam-tool {
   display: flex;
+  flex: none;
   flex-direction: column;
   align-items: center;
-  min-width: 72px;
+  width: 72px;
   height: 72px;
-  padding: 0 11px;
-  border-left: 1px solid #ddd;
+  padding: 0 10px;
+  border-right: 1px solid #ddd;
+  border-left: 1px solid #fff;
   color: var(--exam-teal);
 }
 
-.exam .exam-tool:last-child {
-  border-right: 1px solid #ddd;
+.exam .exam-tool:first-child {
+  margin-left: -3px;
+  border-left-color: #ddd;
+}
+
+.exam .exam-tool--spreadsheet {
+  width: 122.6px;
+  padding-right: 13.7px;
+}
+
+.exam .exam-tool--overview {
+  width: 90.9px;
+}
+
+.exam .exam-tool--help {
+  width: 74px;
+  padding-right: 12px;
+}
+
+.exam-tool svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.exam-tool--help svg {
+  margin-top: 0;
 }
 
 .exam-tool__label {
-  margin-top: -3px;
+  margin-top: -4px;
   font-size: 14px;
   line-height: 20px;
   text-transform: uppercase;
 }
 
-.exam .exam-tool[aria-pressed="true"],
-.exam .exam-tool:not(:disabled):hover {
+.exam-tool--help .exam-tool__label {
+  margin-top: -3px;
+}
+
+/* Pointing at a tool lights its picture; the label only gains an underline. */
+.exam .exam-tool:not(:disabled):hover svg,
+.exam .exam-tool[aria-pressed="true"] {
   color: var(--exam-orange);
 }
 
+.exam .exam-tool:not(:disabled):hover svg,
+.exam .exam-tool[aria-pressed="true"] svg {
+  filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.33));
+}
+
+.exam .exam-tool:not(:disabled):hover .exam-tool__label,
 .exam .exam-tool[aria-pressed="true"] .exam-tool__label {
   text-decoration: underline;
 }
@@ -240,13 +289,18 @@
   opacity: 0.35;
 }
 
+/* Not built yet, but it keeps its place and its full strength in the row. */
+.exam .exam-tool--spreadsheet:disabled {
+  opacity: 1;
+}
+
 .exam .exam-submit {
   align-self: start;
   justify-self: end;
   width: 105px;
   height: 62px;
   margin: 7px 7px 0 0;
-  border-radius: 2px;
+  padding-top: 2px;
   background: var(--exam-orange);
   color: #fff;
   font-size: 18px;
@@ -257,7 +311,7 @@
 }
 
 .exam .exam-submit:not(:disabled):hover {
-  background: var(--exam-orange-dark);
+  background: var(--exam-orange-deep);
 }
 
 .exam .exam-submit:disabled {
@@ -290,12 +344,18 @@
   margin-right: 12px;
 }
 
+/* A number sits at the left of its box, leaving a word space before the flag. */
 .exam .exam-pager__link {
-  min-width: 13px;
+  min-width: 13.1px;
   color: var(--exam-teal);
+  text-align: left;
   font-size: 16px;
   font-weight: 500;
   line-height: 22px;
+}
+
+.exam .exam-pager__link:hover {
+  color: var(--exam-orange);
 }
 
 .exam .exam-pager__link--attempted {
@@ -303,9 +363,7 @@
 }
 
 .exam .exam-pager__link--current {
-  position: relative;
-  top: 3px;
-  min-width: 25px;
+  min-width: 24.7px;
   color: var(--exam-orange-dark);
   font-size: 30px;
   font-weight: 700;
@@ -313,10 +371,11 @@
 }
 
 .exam-pager__flag {
-  width: 6px;
-  height: 12px;
-  margin-left: -1px;
-  color: var(--exam-orange-dark);
+  position: relative;
+  top: -1px;
+  flex: none;
+  margin-left: -2px;
+  color: var(--exam-rust);
 }
 
 /* ---- The question card ------------------------------------------------ */
@@ -332,7 +391,7 @@
   margin-bottom: 7px;
   border-left: 5px solid var(--exam-orange);
   background: #fff;
-  box-shadow: 1px 1px 3px rgb(0 0 0 / 0.35);
+  box-shadow: 1px 2px 3px #999;
 }
 
 .exam-card__nav {
@@ -353,6 +412,24 @@
   color: var(--exam-teal);
 }
 
+/* Above the question the two arrows hug the number between them. */
+.exam .exam-arrow--top:first-child {
+  justify-content: flex-end;
+}
+
+.exam .exam-arrow--top:last-child {
+  justify-content: flex-start;
+}
+
+/* Below it they sit a pixel closer together than the gap between them. */
+.exam .exam-arrow--bottom + .exam-arrow--bottom {
+  margin: 0 1px 0 -1px;
+}
+
+.exam .exam-arrow:not(:disabled):hover {
+  color: var(--exam-orange);
+}
+
 .exam .exam-arrow:disabled {
   color: #777676;
 }
@@ -360,19 +437,23 @@
 .exam-card__number {
   display: flex;
   align-items: flex-start;
-  margin: 0 10px 0 9px;
+  margin: 0 10px 0 8px;
   color: var(--exam-orange-dark);
   font: 700 38px/44px var(--exam-condensed);
 }
 
 .exam .exam-reminder {
   display: flex;
-  margin: 6px 0 0 3px;
+  margin: 5px 0 0 4px;
   color: #777676;
 }
 
+.exam .exam-reminder:focus {
+  outline: 1px dotted var(--exam-teal);
+}
+
 .exam .exam-reminder--set {
-  color: var(--exam-orange);
+  color: #d74c15;
 }
 
 .exam-card__body {
@@ -388,24 +469,26 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  gap: 15px;
+  gap: 16px;
   height: 78px;
-  padding-bottom: 10px;
+  padding: 0 2px 10px 0;
 }
 
-.exam .exam-card__reveal {
+/* Holds the width of the longer label, so the shorter one keeps its left edge. */
+.exam-card__reveal {
   position: absolute;
   right: 17px;
   bottom: 21px;
   width: 232px;
-  height: 36px;
-  padding: 0;
-  line-height: 36px;
 }
 
-.exam .exam-card__reveal--on,
-.exam .exam-card__reveal--on:hover {
-  background: #7a2706;
+.exam .exam-card__reveal .exam-button {
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+.exam .exam-card__reveal .exam-button--on {
+  background: var(--exam-orange-deep);
 }
 
 /* ---- Multiple choice -------------------------------------------------- */
@@ -414,9 +497,13 @@
   font-family: Arial, Helvetica, sans-serif;
   font-size: 16px;
   line-height: 18.67px;
+  letter-spacing: -0.26px;
+  word-spacing: 0.25px;
 }
 
 .exam-mcq__stem {
+  box-sizing: content-box;
+  max-width: 880px;
   margin: 25px 0 0 102px;
   padding-right: 24px;
 }
@@ -465,14 +552,14 @@
   position: relative;
   display: flex;
   align-items: flex-start;
-  margin: 0 16px 16px 8px;
+  margin: 0 2px 16px 8px;
 }
 
 .exam-mcq__option input {
   flex: none;
   width: 13px;
   height: 13px;
-  margin: 4px 25px 0 0;
+  margin: 3px 25.5px 0 0;
   cursor: pointer;
 }
 
@@ -495,14 +582,15 @@
 .exam-mcq__verdict {
   position: absolute;
   top: 2px;
-  left: -23px;
+  left: -22px;
 }
 
 .exam-mcq__option--correct .exam-mcq__verdict {
-  color: #2e8b4e;
+  color: #397f39;
 }
 
 .exam-mcq__option--incorrect .exam-mcq__verdict {
+  top: 1px;
   color: var(--exam-red);
 }
 
@@ -539,28 +627,30 @@
 }
 
 .exam-window__title {
+  margin-top: 11.6px;
   padding-left: 12px;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 300;
-  line-height: 42px;
+  line-height: 20px;
 }
 
 .exam .exam-window__close {
-  width: 27px;
-  height: 27px;
-  margin: 6px 7px 0 0;
+  width: 27.3px;
+  height: 26px;
+  margin: 7px 7px 0 0;
   background: var(--exam-orange);
   color: #fff;
-  font: 16px/27px Arial, sans-serif;
+  font: 16px/26px Arial, sans-serif;
 }
 
 .exam .exam-window__close:hover {
-  background: var(--exam-orange-dark);
+  background: var(--exam-orange-deep);
 }
 
+/* Placed by its left edge, so hiding the tape shrinks the window where it stands. */
 .exam-window--calculator {
   top: 150px;
-  right: 0;
+  left: calc(100vw - 445px);
 }
 
 .exam-window--help {
@@ -575,20 +665,27 @@
   resize: both;
 }
 
+.exam-window--help .exam-window__title {
+  margin-top: 10px;
+}
+
 /* ---- Calculator ------------------------------------------------------- */
 
 .exam-calc {
   display: flex;
   gap: 6px;
-  padding: 8px 7px 5px;
+  padding: 7.6px 7px 2.6px;
   background: #fafafa;
   color: var(--exam-teal);
 }
 
+.exam-calc--notape {
+  padding-right: 8px;
+}
+
 .exam-calc__pad {
+  flex: none;
   width: 203px;
-  padding-right: 3px;
-  box-sizing: content-box;
 }
 
 .exam-calc__tapebar {
@@ -596,25 +693,35 @@
   gap: 2px;
 }
 
+.exam-calc__tapetoggle {
+  position: relative;
+  display: flex;
+  flex: none;
+  width: 122.2px;
+}
+
+/* The 2px of padding sets each label 1px below centre, where the exam's sit. */
 .exam .exam-calc__key,
 .exam .exam-calc__tapebutton {
+  padding-top: 2px;
   border: 1px solid #c0c0c0;
   border-radius: 3px;
   background: #fafafa;
   color: var(--exam-teal);
   font-size: 13px;
   font-weight: 700;
+  line-height: 20px;
   box-shadow: 0 1px 2px #dfdfdf;
 }
 
 .exam .exam-calc__key:hover,
 .exam .exam-calc__tapebutton:hover {
-  background: #ececec;
+  background: #e8e8e8;
 }
 
 .exam .exam-calc__key:active {
-  background: #d4d4d4;
-  box-shadow: inset 0 0 7px #777;
+  border-color: #9a9a9a;
+  box-shadow: inset 0 0 7px #888;
 }
 
 .exam .exam-calc__tapebutton {
@@ -624,30 +731,71 @@
   text-transform: uppercase;
 }
 
+/* Raised while the tape is put away, pushed in while it is out. */
 .exam .exam-calc__tapebutton--toggle {
-  flex: none;
-  width: 122px;
+  background: linear-gradient(#fff 0, #fff 2%, #e4e4e4 15%, #e4e4e4 83%, #d6d6d6);
+  color: #606060;
 }
 
-.exam .exam-calc__tapebutton[aria-pressed="true"] {
+.exam .exam-calc__tapebutton--toggle:hover {
+  background: #d8d8d8;
+}
+
+.exam .exam-calc__tapebutton--toggle[aria-pressed="true"] {
   border-color: #8b8b8b;
   background: #d4d4d4;
+  color: var(--exam-teal);
   box-shadow: inset 0 0 7px #777;
+}
+
+.exam-calc__tip {
+  position: absolute;
+  top: 46.4px;
+  left: 73px;
+  z-index: 1;
+  display: none;
+  min-width: 65px;
+  padding: 5px 3px;
+  border: 1px solid #6c6c6c;
+  border-radius: 4px;
+  background: #fff;
+  color: #4c4c4c;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 1px 1px 4px #666;
+  pointer-events: none;
+}
+
+.exam-calc__tapetoggle:hover .exam-calc__tip,
+.exam-calc__tapebutton:focus-visible + .exam-calc__tip {
+  display: block;
+}
+
+/* The pointer of the tip. It sits over the top border and breaks it. */
+.exam-calc__tip svg {
+  position: absolute;
+  top: -11px;
+  left: 24px;
+  fill: #fff;
+  stroke: #6c6c6c;
 }
 
 .exam-calc__display {
   display: block;
-  height: 32px;
-  margin-top: 6px;
-  padding: 0 6px;
+  height: 34px;
+  margin-top: 5.3px;
+  padding: 2px 6px 0;
   overflow: hidden;
   border: 1px solid #c4c4c4;
   border-radius: 4px;
-  background: linear-gradient(#dbe2e2, #fff 28%, #fff 60%, #eef6f6);
+  background: linear-gradient(#dbe2e2 0, #fff 28%, #eff7f7);
   color: #000;
   font-size: 16px;
   font-weight: 300;
-  line-height: 32px;
+  line-height: 30px;
   text-align: right;
   white-space: nowrap;
 }
@@ -655,30 +803,66 @@
 .exam-calc__keys {
   display: grid;
   grid-template-columns: repeat(5, 37px);
-  grid-auto-rows: 30px;
-  gap: 6.5px 4.5px;
-  margin-top: 7px;
+  grid-auto-rows: 31px;
+  gap: 5.17px 4.4px;
+  margin-top: 5.4px;
+}
+
+.exam-calc__key svg {
+  position: relative;
+  left: -1px;
+  margin: 0 auto;
 }
 
 .exam .exam-calc__key--digit {
   font-weight: 900;
 }
 
+.exam .exam-calc__key--digit:hover {
+  background: #dfeff5;
+}
+
+.exam .exam-calc__key--digit:active {
+  border-color: #a1a1a1;
+  box-shadow: inset 0 0 7px #8da2a9;
+}
+
 .exam .exam-calc__key--operator {
+  border-color: #b7b7b7;
   font-size: 18px;
-  line-height: 1;
+}
+
+.exam .exam-calc__key--operator:hover {
+  background: #dbdbdb;
+}
+
+.exam .exam-calc__key--operator:active {
+  border-color: #8c8c8c;
+}
+
+/*
+ * The radical sign is drawn light, in the reader's own serif face, on its key
+ * and on the tape alike.
+ */
+.exam .exam-calc__root {
+  font-family: serif;
+  font-weight: 400;
 }
 
 .exam .exam-calc__key--sign {
   font-size: 16px;
 }
 
+/* A little wider than its two columns, and not quite touching the next key. */
 .exam .exam-calc__key--wide {
   grid-column: span 2;
+  margin-right: -2.4px;
 }
 
 .exam .exam-calc__key--equals {
   grid-row: span 2;
+  margin: 1.6px 0;
+  padding-top: 4px;
   border: 0;
   background: var(--exam-teal);
   color: #fafafa;
@@ -686,39 +870,50 @@
 }
 
 .exam .exam-calc__key--equals:hover {
-  background: var(--exam-teal-dark);
+  background: #032d3d;
+}
+
+.exam .exam-calc__key--equals:active {
+  box-shadow: inset 0 0 7px #606060;
 }
 
 .exam-calc__memory {
   display: flex;
   width: 162px;
   height: 30px;
-  margin-top: 5px;
+  margin-top: 5.2px;
+  color: #000;
+  font: 400 11px/20px var(--exam-condensed);
+}
+
+.exam-calc__memorylabel,
+.exam-calc__memoryvalue {
+  padding: 5px 4px 3px;
   border: 1px solid #c4c4c4;
-  border-radius: 3px;
-  font-size: 10px;
-  line-height: 28px;
 }
 
 .exam-calc__memorylabel {
-  padding: 0 4px;
-  border-right: 1px solid #c4c4c4;
-  background: #ececec;
-  font-weight: 500;
+  flex: none;
+  width: 34px;
+  border-radius: 3px 0 0 3px;
+  background: linear-gradient(#fff 0, #fff 2%, #eee 6%, #ebebeb);
 }
 
 .exam-calc__memoryvalue {
   flex: 1;
-  padding: 0 4px;
   overflow: hidden;
-  background: #fff;
-  color: #000;
+  border-left: 0;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(#dbe2e2 0, #fff 28%, #eff7f7);
 }
 
 .exam-calc__tape {
+  flex: none;
+  align-self: flex-start;
   width: 220px;
-  height: 319px;
-  padding: 6px 8px;
+  height: 320px;
+  margin-top: 0.4px;
+  padding: 8px;
   overflow-y: auto;
   border: 1px solid #a6a6a6;
   border-radius: 3px;
@@ -726,15 +921,19 @@
   color: #000;
   font-size: 14px;
   font-weight: 300;
-  line-height: 18px;
+  line-height: 20px;
   text-align: right;
+  white-space: nowrap;
   box-shadow: inset 0 0 7px #919191;
 }
 
-.exam-calc__tape hr {
-  margin: 8px 0;
-  border: 0;
-  border-top: 1px dashed #000;
+.exam-calc__tape div {
+  margin-bottom: 2px;
+}
+
+/* The operation is set a little apart from its number. */
+.exam-calc__tape span {
+  margin-left: 5px;
 }
 
 /* ---- Help ------------------------------------------------------------- */
@@ -750,9 +949,10 @@
   flex: none;
   width: 252px;
   margin: 8px 0 12px 8px;
-  padding: 10px 15px;
+  padding: 6px;
   overflow-y: auto;
   background: #eee;
+  font-size: 14.667px;
 }
 
 .exam-help__topics ul {
@@ -762,9 +962,11 @@
 }
 
 .exam .exam-help__topics button {
+  display: block;
+  width: 100%;
+  padding: 4px 4px 4px 9px;
   color: var(--exam-teal);
-  font-size: 15px;
-  line-height: 24px;
+  line-height: 16px;
   text-align: left;
 }
 
@@ -773,39 +975,37 @@
 }
 
 .exam .exam-help__topics button[aria-current] {
-  font-weight: 700;
+  padding-left: 4px;
+  border-left: 5px solid var(--exam-teal);
+  background: #ddd;
+  color: var(--exam-orange);
+  text-decoration: underline;
 }
 
 .exam-help__topic {
   flex: 1;
   min-width: 0;
-  padding: 14px 24px 24px 15px;
+  padding: 8px 15px 24px;
   overflow-y: auto;
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: 14.667px;
+  line-height: normal;
 }
 
 .exam-help__topic h2 {
-  margin: 0 0 16px;
+  margin: 0;
   font-size: 32px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 37px;
 }
 
-.exam-help__topic p {
-  max-width: 68ch;
-  margin: 0 0 14px;
+.exam-help__topic p,
+.exam-help__topic ul {
+  margin: 14.667px 0;
 }
 
 .exam-help__topic ul {
-  max-width: 68ch;
-  margin: 0 0 14px;
-  padding-left: 24px;
+  padding-left: 40px;
   list-style: disc;
-}
-
-.exam-help__topic li {
-  margin-bottom: 6px;
 }
 
 /* ---- Modal dialogs ---------------------------------------------------- */
@@ -824,16 +1024,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgb(48 48 48 / 0.79);
+  background: rgb(51 51 51 / 0.8);
 }
 
 .exam-overview {
   top: 20px;
-  left: 50%;
-  width: 985px;
+  left: max(8px, 50% - 493px);
+  width: 987px;
   max-width: calc(100vw - 16px);
   max-height: calc(100dvh - 40px);
-  transform: translateX(-50%);
 }
 
 .exam-overview .exam-window__titlebar {
@@ -841,7 +1040,7 @@
 }
 
 .exam-overview__body {
-  padding: 0 11px 5px 7px;
+  padding: 0 12px 8px 8px;
   overflow-y: auto;
 }
 
@@ -849,20 +1048,21 @@
   display: flex;
   align-items: center;
   height: 36px;
-  font-family: var(--exam-condensed);
 }
 
 .exam-overview__head span {
-  width: 98px;
-  padding-left: 8px;
-  color: var(--exam-orange-dark);
-  font-size: 14px;
+  width: 90px;
+  padding-left: 7px;
+  color: var(--exam-rust);
+  font: 300 14px/20px var(--exam-condensed);
   text-transform: uppercase;
 }
 
 .exam-overview__head em {
+  padding-left: 9px;
   color: #555;
-  font-size: 17px;
+  font-weight: 300;
+  line-height: 20px;
 }
 
 .exam-overview__list {
@@ -871,19 +1071,21 @@
   list-style: none;
 }
 
+/* Rows touch, so the two tints run down the list as unbroken stripes. */
 .exam .exam-overview__row {
   display: flex;
   gap: 5px;
   width: 100%;
-  margin-bottom: 3px;
   color: var(--exam-teal);
-  line-height: 27px;
   text-align: left;
 }
 
+/* 30px rows, with the text set 1px below centre. */
 .exam-overview__number,
 .exam-overview__text {
+  padding-top: 2px;
   background: #fff;
+  line-height: 28px;
 }
 
 .exam-overview__list li:nth-child(odd) .exam-overview__number,
@@ -896,28 +1098,29 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  gap: 3px;
+  gap: 0.24em;
   width: 88px;
-  font-size: 17px;
+  padding-right: 0.5px;
   font-weight: 700;
 }
 
 .exam-overview__flag {
-  width: 7px;
-  height: 11px;
-  color: #999;
+  flex: none;
+  align-self: flex-start;
+  margin-top: 6px;
+  color: #7d7d7d;
 }
 
 .exam-overview__flag--set {
-  color: var(--exam-orange);
+  color: var(--exam-rust);
 }
 
 .exam-overview__text {
   flex: 1;
   min-width: 0;
-  padding: 0 16px 0 8px;
+  padding-right: 14px;
+  padding-left: 7.5px;
   overflow: hidden;
-  font-size: 16px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -937,8 +1140,12 @@
 }
 
 .exam .exam-overview__row--current .exam-overview__number {
-  color: #a72f00;
+  color: var(--exam-rust);
   font-size: 18px;
+}
+
+.exam-overview__row--current .exam-overview__flag {
+  margin-top: 7px;
 }
 
 .exam-confirm {
@@ -946,7 +1153,12 @@
   max-width: calc(100vw - 32px);
   border-left: 5px solid var(--exam-orange);
   background: #fff;
-  box-shadow: 0 0 10px rgb(0 0 0 / 0.5);
+  box-shadow: 2px 2px 4px #333;
+}
+
+/* A plain warning with nothing to choose from is a smaller box. */
+.exam-confirm--brief {
+  width: 655px;
 }
 
 .exam-confirm:focus {
@@ -954,64 +1166,109 @@
 }
 
 .exam-confirm__body {
-  padding: 26px 25px 25px;
+  padding: 0 25px 25px;
+}
+
+.exam-confirm--brief .exam-confirm__body {
+  padding-top: 10px;
+}
+
+/* Focus lands here when the box opens, and is shown, as on the exam. */
+.exam-confirm__body:focus,
+.exam-confirm__heading:focus {
+  outline: 1px dotted var(--exam-teal);
 }
 
 .exam-confirm__body p {
+  position: relative;
+  top: 1px;
   margin: 0;
-  line-height: 21px;
+  line-height: 20.8px;
 }
 
 .exam-confirm__heading {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 15px 0 26px;
+  margin: 10px 0;
+  padding: 27px 0 8px;
+  border-bottom: 1px solid #4d7381;
   color: var(--exam-teal);
   font-size: 30px;
   font-weight: 400;
-  line-height: 38px;
+  line-height: 30px;
 }
 
+.exam-confirm--brief .exam-confirm__heading {
+  border-bottom: 0;
+  color: #000;
+  font-size: 16px;
+  line-height: 16px;
+}
+
+.exam-confirm__heading + p {
+  margin-top: 25px;
+}
+
+/* Taller than a line of the heading; the margins keep it from stretching one. */
 .exam-confirm__badge {
   flex: none;
   width: 32px;
   height: 32px;
+  margin: 4px 0 0;
+  padding-left: 2px;
   border-radius: 3px;
   background: #f6cd61;
-  color: #3b2f00;
-  font-size: 26px;
+  color: #3c3c3c;
+  font-size: 29px;
   font-weight: 700;
   line-height: 32px;
   text-align: center;
 }
 
+.exam-confirm--brief .exam-confirm__badge {
+  margin: -8px 0;
+}
+
 .exam-confirm__jump {
   display: flex;
-  align-items: baseline;
-  margin: 0 17px 16px 0;
-  padding: 11px 15px 13px;
-  border: 1px solid #ddd;
+  align-items: flex-start;
+  min-height: 53px;
+  margin: 25px 15.3px 15px 0;
+  padding: 15px 15px 0;
+  border: 1px solid #e6e6e6;
   background: #fbfbfb;
+  line-height: 20px;
+}
+
+.exam-confirm__jump > span {
+  flex: none;
+  width: 82.7px;
 }
 
 .exam-confirm__jump ul {
   display: flex;
   flex-wrap: wrap;
-  margin: 0 0 0 4px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.exam-confirm__jump li + li {
-  border-left: 1px solid #ccc;
+.exam-confirm__jump li {
+  height: 18px;
+  margin-bottom: 18px;
+  padding: 0 8px;
+  border-right: 1px solid #c3c3c3;
+}
+
+.exam-confirm__jump li:last-child {
+  border-right: 0;
 }
 
 .exam .exam-confirm__jump button {
-  padding: 0 8px 0 7px;
   color: var(--exam-teal);
-  font-size: 21px;
-  line-height: 22px;
+  font-size: 20px;
+  line-height: 18px;
 }
 
 .exam .exam-confirm__jump button:hover {
@@ -1020,23 +1277,29 @@
 
 .exam-confirm__actions {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  height: 73px;
-  padding: 0 15px 0 30px;
+  height: 74px;
+  padding: 17px 15px 0 25px;
+  border-top: 1px solid #c6cdcf;
   background: #d6dee0;
 }
 
+.exam .exam-confirm__actions .exam-confirm__cancel {
+  margin-top: 8.8px;
+}
+
 .exam .exam-confirm__cancel {
+  padding: 1px 6px;
   color: var(--exam-teal);
-  font: 400 19px/38px var(--exam-condensed);
-  letter-spacing: 1px;
+  font: 400 18px/20px var(--exam-condensed);
+  letter-spacing: 0.88px;
   text-decoration: underline;
   text-transform: uppercase;
 }
 
 .exam .exam-confirm__cancel:hover {
-  color: var(--exam-orange);
+  text-decoration: none;
 }
 
 /* ---- After the last testlet ------------------------------------------- */

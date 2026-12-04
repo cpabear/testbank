@@ -29,8 +29,25 @@ export type CalcKey =
   | "MC" | "MR" | "MS" | "M+" | "M-"
   | "CLEAR TAPE";
 
-/** A tape line that is drawn as a rule rather than printed. */
+/** The tape line printed under an operation, before its result: a row of hyphens. */
 export const TAPE_RULE = "--------------------------------";
+
+/** What can follow the number on a tape line. Longer suffixes come first: "M+" before "+". */
+const TAPE_SUFFIXES = ["1/x", "MC", "MR", "MS", "M+", "M-", "+", "-", "x", "÷", "=", "√"];
+
+/**
+ * Splits a tape line into its number and the operation printed after it, so the
+ * two can be set apart: "7.5%x" is ["7.5%", "x"], "31/x" is ["3", "1/x"]. A line
+ * that is only a number, a rule or a message comes back whole.
+ */
+export function splitTapeLine(line: string): [value: string, operation: string] {
+  if (line === TAPE_RULE) return [line, ""];
+  for (const suffix of TAPE_SUFFIXES) {
+    const value = line.slice(0, -suffix.length);
+    if (line.endsWith(suffix) && /\d%?$/.test(value)) return [value, suffix];
+  }
+  return [line, ""];
+}
 
 export const MAX_DIGITS = 12;
 
