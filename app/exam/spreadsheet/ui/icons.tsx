@@ -210,6 +210,54 @@ export const icon = {
       <path fill="#638ec6" d="M16.5 5h9v5.3h-9zM16.5 11.3h5v5.4h-5zM16.5 17.7h7.5V23h-7.5z" />
     </>,
   ),
+  textToColumns: large(
+    <>
+      <path className="k" d="M3.5 7.5h10v17h-10zM18.5 7.5h10v17h-10zM23.5 7.5v17" />
+      <path className="f" opacity=".5" d="M3.5 7.5h10v4h-10zM18.5 7.5h10v4h-10z" />
+      <path className="a" d="M12 18h8M17.5 15.5 20 18l-2.5 2.5" strokeWidth="1.5" />
+    </>,
+  ),
+  validation: large(
+    <>
+      <path className="k" d="M4.5 6.5h17v6h-17zM4.5 12.5h17v6h-17z" />
+      <path className="a" d="m7.5 9.3 1.8 1.8 3.2-3.4" strokeWidth="1.6" />
+      <circle cx="21.5" cy="21.5" r="6" fill="#fff" stroke="#c0392b" strokeWidth="1.5" />
+      <path d="m17.4 25.6 8.2-8.2" stroke="#c0392b" strokeWidth="1.5" />
+    </>,
+  ),
+  group: large(
+    <>
+      <path className="k" d="M12.5 5.5h15v21h-15zM12.5 12.5h15M12.5 19.5h15" />
+      <path className="f" opacity=".5" d="M12.5 12.5h15v7h-15z" />
+      <path className="a" d="M8.5 9.5h-4v13h4M4.5 16H2" strokeWidth="1.5" />
+    </>,
+  ),
+  ungroup: large(
+    <>
+      <path className="k" d="M12.5 5.5h15v21h-15zM12.5 12.5h15M12.5 19.5h15" />
+      <path className="a" d="M8.5 9.5h-4v4M4.5 18.5v4h4" strokeWidth="1.5" />
+      <path d="m2.5 14.5 4 3M6.5 14.5l-4 3" stroke="#c0392b" strokeWidth="1.3" />
+    </>,
+  ),
+  subtotal: large(
+    <>
+      <path className="k" d="M4.5 5.5h23v21h-23zM4.5 11.5h23M4.5 16.5h23M4.5 21.5h23" />
+      <path className="f" opacity=".55" d="M4.5 21.5h23v5h-23z" />
+      <path className="a" d="M19 9h-6.5l3 3.5-3 3.5H19" strokeWidth="1.5" />
+    </>,
+  ),
+  showDetail: small(
+    <>
+      <path className="k" d="M2.5 2.5h11v11h-11z" />
+      <path className="a" d="M8 5v6M5 8h6" strokeWidth="1.5" />
+    </>,
+  ),
+  hideDetail: small(
+    <>
+      <path className="k" d="M2.5 2.5h11v11h-11z" />
+      <path className="a" d="M5 8h6" strokeWidth="1.5" />
+    </>,
+  ),
   cellEditors: large(
     <>
       <path className="k" d="M4.5 6.5h23v15h-23z" />

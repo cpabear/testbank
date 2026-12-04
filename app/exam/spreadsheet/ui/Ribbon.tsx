@@ -49,6 +49,8 @@ import {
 } from "./commands";
 import type { Command } from "./commands";
 import { CONTROL_NAMES } from "./moredialogs";
+import { groupCommand, splitSource, wholeAxis } from "./datadialogs";
+import { autoOutline, clearOutline, setDetail } from "../engine/outline";
 import { zoomToSelection } from "./dialogs";
 import { borderIcon, icon, libraryIcon } from "./icons";
 import { TableDesign } from "./TableDesign";
@@ -861,6 +863,19 @@ export function Ribbon({ api }: { api: SheetApi }) {
     </>
   );
 
+  const grouping = (on: boolean) => {
+    const axis = wholeAxis(session);
+    if (axis) run(groupCommand(axis, on));
+    else api.open("group", on ? "group" : "ungroup");
+  };
+  const detail = (show: boolean) =>
+    run((s) => {
+      const picked = selectedRange(s);
+      const target = activeSheet(s);
+      const done = setDetail(target, "row", picked.top, picked.bottom, show) ?? setDetail(target, "col", picked.left, picked.right, show);
+      return done ? change(s, () => done) : s;
+    });
+
   const data = (
     <>
       <Group label="Sort & Filter">
@@ -890,6 +905,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
         </div>
       </Group>
       <Group label="Data Tools">
+        <BigButton title="Text to Columns" label="Text to Columns" icon={icon.textToColumns} onClick={() => (splitSource(session) ? api.open("textToColumns") : api.tell("No data was selected to parse."))} />
         <BigButton
           title="Remove Duplicates"
           label="Remove Duplicates"
@@ -905,6 +921,54 @@ export function Ribbon({ api }: { api: SheetApi }) {
             );
           }}
         />
+        <BigDrop
+          title="Data Validation"
+          label="Data Validation"
+          icon={icon.validation}
+          items={() => [
+            { label: "Data Validation", onPick: () => api.open("validation") },
+            { label: "Circle Invalid Data", onPick: () => run((s) => change(s, (each) => ({ ...each, circled: true }))) },
+            { label: "Clear Invalid Circles", onPick: () => run((s) => change(s, (each) => ({ ...each, circled: false }))) },
+          ]}
+        />
+      </Group>
+      <Group label="Outline" onLaunch={() => api.open("outlineSettings")}>
+        <BigDrop
+          title="Group"
+          label="Group"
+          icon={icon.group}
+          items={() => [
+            { label: "Group...", onPick: () => grouping(true) },
+            {
+              label: "Auto Outline",
+              onPick: () => {
+                const outlined = autoOutline(sheet);
+                if (outlined) run((s) => change(s, () => outlined));
+                else api.tell("Cannot create an outline.");
+              },
+            },
+          ]}
+        />
+        <BigDrop
+          title="Ungroup"
+          label="Ungroup"
+          icon={icon.ungroup}
+          items={() => [
+            { label: "Ungroup...", onPick: () => grouping(false) },
+            { label: "Clear Outline", onPick: () => run((s) => change(s, clearOutline)) },
+          ]}
+        />
+        <BigButton title="Subtotal" label="Subtotal" icon={icon.subtotal} onClick={() => api.open("subtotal")} />
+        <div className="ss-rows">
+          <button type="button" className="ss-rb ss-rb--wide" title="Show Detail" onClick={() => detail(true)}>
+            {icon.showDetail}
+            <span>Show Detail</span>
+          </button>
+          <button type="button" className="ss-rb ss-rb--wide" title="Hide Detail" onClick={() => detail(false)}>
+            {icon.hideDetail}
+            <span>Hide Detail</span>
+          </button>
+        </div>
       </Group>
     </>
   );

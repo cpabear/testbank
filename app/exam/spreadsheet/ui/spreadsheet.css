@@ -143,6 +143,13 @@
   overflow: hidden;
 }
 
+/* Room at the end, so the button that hides the ribbon never covers the last group's launcher. */
+.ss-ribbon__strip::after {
+  flex: none;
+  width: 20px;
+  content: "";
+}
+
 .ss .ss-ribbon__slide {
   position: absolute;
   top: 0;
@@ -684,7 +691,7 @@
 .ss-grid {
   display: grid;
   flex: 1;
-  grid-template: var(--ss-col-head) minmax(0, 1fr) 26px / var(--ss-row-head) minmax(0, 1fr) 22px;
+  grid-template: var(--ss-out-h, 0px) var(--ss-col-head) minmax(0, 1fr) 26px / var(--ss-out-w, 0px) var(--ss-row-head) minmax(0, 1fr) 22px;
   min-height: 0;
   border-top: 1px solid var(--ss-edge);
 }
@@ -698,7 +705,7 @@
 }
 
 .ss-corner {
-  grid-area: 1 / 1;
+  grid-area: 2 / 2;
   border-right: 1px solid var(--ss-line);
   border-bottom: 1px solid var(--ss-line);
   background:
@@ -716,12 +723,12 @@
 }
 
 .ss-heads--col {
-  grid-area: 1 / 2;
+  grid-area: 2 / 3;
   border-bottom: 1px solid var(--ss-line);
 }
 
 .ss-heads--row {
-  grid-area: 2 / 1;
+  grid-area: 3 / 2;
   border-right: 1px solid var(--ss-line);
 }
 
@@ -794,7 +801,7 @@
 
 .ss-cells {
   position: relative;
-  grid-area: 2 / 2;
+  grid-area: 3 / 3;
   overflow: hidden;
   background: #fff;
   color: #000;
@@ -906,7 +913,7 @@
 }
 
 .ss-bar--v {
-  grid-area: 1 / 3 / 3 / 4;
+  grid-area: 1 / 4 / 4 / 5;
   overflow: hidden scroll;
   border-left: 1px solid var(--ss-edge);
   background: #f6f6f6;
@@ -986,7 +993,7 @@
 
 .ss-bottom {
   display: flex;
-  grid-area: 3 / 1 / 4 / 4;
+  grid-area: 4 / 1 / 5 / 5;
   min-width: 0;
   border-top: 1px solid #c1c1c1;
   background: #f6f6f6;
@@ -2772,4 +2779,229 @@
 
 .ss-form .ss-rules__list input:not([type]) {
   width: 130px;
+}
+
+/* ---- Outlines, validation and the other data tools --------------------- */
+
+.ss-outline {
+  position: relative;
+  background: #f1f1f1;
+  overflow: hidden;
+}
+
+.ss-outline--row {
+  grid-area: 3 / 1;
+  border-right: 1px solid var(--ss-line);
+}
+
+.ss-outline--col {
+  grid-area: 1 / 3;
+  border-bottom: 1px solid var(--ss-line);
+}
+
+.ss-outline__levels--row {
+  grid-area: 2 / 1;
+  border-right: 1px solid var(--ss-line);
+  border-bottom: 1px solid var(--ss-line);
+}
+
+.ss-outline__levels--col {
+  grid-area: 1 / 2;
+  border-right: 1px solid var(--ss-line);
+  border-bottom: 1px solid var(--ss-line);
+}
+
+.ss-outline__blank {
+  grid-area: 1 / 1;
+  border-right: 1px solid var(--ss-line);
+  border-bottom: 1px solid var(--ss-line);
+}
+
+.ss .ss-outline__btn {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 1px solid #6b6b6b;
+  box-sizing: border-box;
+  background: #fff;
+  color: #333;
+  font: 9px/1 Arial, sans-serif;
+}
+
+.ss .ss-outline__btn:hover {
+  background: #d3f0e0;
+}
+
+.ss-outline__line {
+  position: absolute;
+  background: #6b6b6b;
+}
+
+.ss-pane__sheet > .ss-circle,
+.ss-pane__sheet > .ss-hint,
+.ss-pane__sheet > .ss-dogear {
+  position: absolute;
+  pointer-events: none;
+}
+
+.ss-circle {
+  overflow: visible;
+}
+
+.ss-dogear {
+  width: 0;
+  height: 0;
+  border-top: 7px solid #ff0000;
+  border-right: 7px solid transparent;
+}
+
+.ss-hint {
+  z-index: 3;
+  width: max-content;
+  max-width: 220px;
+  padding: 4px 7px;
+  border: 1px solid #8a8a8a;
+  background: #ffffe1;
+  color: #000;
+  font: 12px/1.35 Arial, sans-serif;
+  white-space: pre-wrap;
+  box-shadow: 1px 1px 3px rgb(0 0 0 / 25%);
+}
+
+.ss-hint > b {
+  display: block;
+}
+
+.ss-dialog--validation {
+  width: 430px;
+}
+
+.ss-validation {
+  min-height: 218px;
+  padding-top: 10px;
+}
+
+.ss-form__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.ss-form__row > span:first-child {
+  flex: none;
+  min-width: 86px;
+}
+
+.ss .ss-dialog__buttons .ss-button--left {
+  margin-right: auto;
+}
+
+.ss-dialog--group {
+  width: 270px;
+}
+
+.ss-dialog--subtotal {
+  width: 350px;
+}
+
+.ss-subtotal__into {
+  max-height: 96px;
+  margin-bottom: 10px;
+}
+
+.ss-dialog--split {
+  width: 560px;
+}
+
+.ss-split__preview {
+  height: 150px;
+  margin: 0 0 4px;
+  border: 1px solid #c4c4c4;
+  background: #fff;
+  overflow: auto;
+}
+
+.ss-split__raw,
+.ss-split__fixed {
+  padding: 4px 6px;
+  font: 13px/18px "Courier New", monospace;
+  white-space: pre;
+}
+
+.ss-split__preview table {
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.ss-split__preview th,
+.ss-split__preview td {
+  min-width: 44px;
+  height: 20px;
+  padding: 1px 8px;
+  border-right: 1px solid #555;
+  text-align: left;
+  white-space: pre;
+}
+
+.ss-split__preview th {
+  border-bottom: 1px solid #c4c4c4;
+  background: #f1f1f1;
+  font-weight: 400;
+  cursor: default;
+}
+
+.ss-split__preview .ss-split__on {
+  background: #1f1f1f;
+  color: #fff;
+}
+
+.ss-split__marks {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 8px;
+}
+
+.ss-split__marks > div {
+  flex: 1;
+}
+
+.ss-split__marks b {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.ss-form .ss-split__marks .ss-check {
+  margin-bottom: 5px;
+}
+
+.ss-form .ss-split__other {
+  flex: none;
+  width: 30px;
+}
+
+.ss-split__fixed span {
+  display: inline-block;
+  width: 1ch;
+  box-sizing: border-box;
+}
+
+.ss-split__ruler {
+  border-bottom: 1px solid #c4c4c4;
+  color: #666;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ss-split__fixed .ss-split__break {
+  box-shadow: -1px 0 #c0392b;
+}
+
+.ss-dialog:focus {
+  outline: none;
 }

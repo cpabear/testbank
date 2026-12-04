@@ -1,3 +1,4 @@
+import { DEFAULT_ERROR, entryAllowed, listItems, validationAt } from "../engine/validation";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, ClipboardEvent, KeyboardEvent } from "react";
 
@@ -228,6 +229,21 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     if (text.startsWith("=") && text.length > 1 && normalizeFormula(text.slice(1)) === null) {
       setNotice(BAD_FORMULA);
       return false;
+    }
+    // An entry that breaks its cell's validation rule is turned away, or let through with a word of warning.
+    const home = session.workbook.sheets.findIndex((each) => each.id === sheetId);
+    const rule = home >= 0 && text !== edit.original ? validationAt(session.workbook.sheets[home], cell.row, cell.col) : undefined;
+    if (rule?.showError) {
+      const probe = new Calc(mapSheet(session.workbook, home, (each) => setCellInput(each, cell.row, cell.col, text)));
+      const read = { value: (row: number, col: number) => probe.value(home, row, col), compute: (formula: string, row: number, col: number) => probe.compute(home, row, col, formula) };
+      if (!entryAllowed(rule, probe.value(home, cell.row, cell.col), read, cell.row, cell.col)) {
+        const message = [rule.errorTitle, rule.errorMessage || DEFAULT_ERROR].filter((part) => part !== "").join(": ");
+        if (rule.errorStyle === "stop") {
+          setNotice(message);
+          return false;
+        }
+        queueMicrotask(() => setNotice(message));
+      }
     }
     update((s) => {
       const index = s.workbook.sheets.findIndex((each) => each.id === sheetId);
@@ -507,7 +523,18 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
   };
   const pressControl = (cell: CellRef, item: number | null, box: DOMRect) => {
     const control = getCell(sheet, cell.row, cell.col)?.control;
-    if (!control) return;
+    if (!control) {
+      // A cell held to a list offers its entries.
+      const rule = validationAt(sheet, cell.row, cell.col);
+      if (rule?.kind !== "list") return;
+      const read = { value: (row: number, col: number) => calc.value(session.active, row, col), compute: (formula: string, row: number, col: number) => calc.compute(session.active, row, col, formula) };
+      setMenu({
+        label: "Choices",
+        place: { x: box.left - colWidth(sheet, cell.col) * zoom - 1, y: box.bottom + 1, flipY: box.top },
+        items: listItems(rule, read).map((each) => ({ label: each, onPick: () => update((s) => change(s, (target) => setCellInput(target, cell.row, cell.col, each))) })),
+      });
+      return;
+    }
     const now = calc.value(session.active, cell.row, cell.col);
     const put = (value: string | boolean | undefined) => update((s) => change(s, (each) => setCellValue(each, cell.row, cell.col, value)));
     if (control.kind === "checkbox") put(now !== true);

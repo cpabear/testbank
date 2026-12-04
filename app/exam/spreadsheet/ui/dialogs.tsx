@@ -42,6 +42,8 @@ export function Dialog(props: DialogProps) {
     <div
       ref={box}
       role="dialog"
+      // Focusable, so that a click on its plain text keeps the keyboard (Escape, Tab) in the dialog.
+      tabIndex={-1}
       aria-label={props.title}
       aria-modal={!props.floating}
       className={`ss-dialog ${props.floating ? "ss-dialog--floating" : ""} ${props.className ?? ""}`}

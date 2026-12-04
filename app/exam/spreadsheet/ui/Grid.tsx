@@ -29,7 +29,9 @@ import type { Session } from "../engine/session";
 import { filterBlocks, resizeTable } from "../engine/filters";
 import type { FilterBlock, FilterOwner } from "../engine/filters";
 import {
+  colHidden,
   colWidth,
+  rowHidden,
   fillRange,
   getCell,
   mergeAt,
@@ -41,6 +43,10 @@ import { DEFAULT_FONT_SIZE } from "../engine/workbook";
 import type { Border, Control, Sheet } from "../engine/workbook";
 import type { Scalar } from "../engine/values";
 import { blend } from "../engine/rules";
+import { foldGroup, showLevel } from "../engine/outline";
+import { invalidCells, validationAt } from "../engine/validation";
+import type { Validation } from "../engine/workbook";
+import { OutlineGutter, OutlineLevels, gutterSize } from "./OutlineGutter";
 import { CELL_PADDING, shownAt } from "./display";
 import { looksOf } from "./looks";
 import { RuleIcon } from "./ruleicons";
@@ -159,6 +165,22 @@ function geometryOf(sheet: Sheet, zoom: number): Geometry {
     frozenWidth: colOff[sheet.frozenCols],
     frozenHeight: rowOff[sheet.frozenRows],
   };
+}
+
+const INVALID = new WeakMap<Calc, WeakMap<Sheet, Map<number, Validation>>>();
+
+/** The cells that break their validation rule, worked out once for each state of the sheet. */
+function invalidOf(sheet: Sheet, sheetIndex: number, calc: Calc): Map<number, Validation> {
+  let bySheet = INVALID.get(calc);
+  if (!bySheet) INVALID.set(calc, (bySheet = new WeakMap()));
+  let found = bySheet.get(sheet);
+  if (!found) {
+    found = new Map();
+    const read = { value: (row: number, col: number) => calc.value(sheetIndex, row, col), compute: (formula: string, row: number, col: number) => calc.compute(sheetIndex, row, col, formula) };
+    for (const cell of invalidCells(sheet, read)) found.set(cell.row * 16384 + cell.col, cell.rule);
+    bySheet.set(sheet, found);
+  }
+  return found;
 }
 
 const BORDER_WIDTH: Record<Border["style"], number> = { thin: 1, medium: 2, thick: 3, double: 3, dashed: 1, dotted: 1 };
@@ -566,6 +588,55 @@ function Pane(props: PaneProps) {
   }
   // Comments: the pinned ones, the one under the pointer, and the one being written.
   const notes: ReactNode[] = [];
+  const inPane = (at: CellRef) => at.row >= rows[0] && at.row <= rows[1] && at.col >= cols[0] && at.col <= cols[1];
+  // Validation: a list's drop button and the input message at the active cell, and rings round what is wrong.
+  const rule = sheet.validations.length > 0 ? validationAt(sheet, active.row, active.col) : undefined;
+  if (rule && !props.editing && inPane(active)) {
+    const box = rect(activeArea);
+    if (rule.kind === "list" && rule.dropdown && !activeControl) {
+      const size = Math.min(Math.round(17 * zoom), box.height);
+      buttons.push(
+        <span key="pick" className="ss-filterbtn" data-role="control" data-row={active.row} data-col={active.col} style={{ left: box.left + box.width + 1, top: box.top + box.height - size, width: size, height: size }}>
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4.5 6.5h7L8 10.5z" />
+          </svg>
+        </span>,
+      );
+    }
+    if (rule.showInput && (rule.inputTitle !== "" || rule.inputMessage !== "")) {
+      notes.push(
+        <div key="hint" className="ss-hint" style={{ left: box.left + Math.round(box.width / 2), top: box.top + box.height + 5 }}>
+          {rule.inputTitle !== "" && <b>{rule.inputTitle}</b>}
+          {rule.inputMessage}
+        </div>,
+      );
+    }
+  }
+  if (sheet.circled && sheet.validations.length > 0) {
+    for (const [key, broken] of invalidOf(sheet, sheetIndex, calc)) {
+      const at = { row: Math.floor(key / 16384), col: key % 16384 };
+      const merged = mergeAt(sheet, at.row, at.col);
+      if (!inPane(at) || rowHidden(sheet, at.row) || colHidden(sheet, at.col) || (merged && (merged.top !== at.row || merged.left !== at.col))) continue;
+      const box = rect(merged ?? rangeOf(at));
+      const color = broken.highlightColor || "#ff0000";
+      if (broken.highlight === "dogear") {
+        notes.push(<i key={`bad${key}`} className="ss-dogear" style={{ left: box.left + 1, top: box.top + 1, borderTopColor: color }} />);
+      } else if (broken.highlight === "icon") {
+        notes.push(
+          <svg key={`bad${key}`} className="ss-circle" viewBox="0 0 14 14" style={{ left: box.left + box.width + 2, top: box.top + Math.max(0, (box.height - 14) / 2), width: 14, height: 14 }}>
+            <circle cx="7" cy="7" r="6.5" fill={color} />
+            <path d="M7 3.2v5M7 10v1.2" stroke="#fff" strokeWidth="1.8" />
+          </svg>,
+        );
+      } else {
+        notes.push(
+          <svg key={`bad${key}`} className="ss-circle" style={{ left: box.left - 5, top: box.top - 3, width: box.width + 10, height: box.height + 6 }}>
+            <ellipse cx="50%" cy="50%" rx={(box.width + 8) / 2} ry={(box.height + 4) / 2} fill="none" stroke={color} strokeWidth="1.5" />
+          </svg>,
+        );
+      }
+    }
+  }
   const noteBox = (at: CellRef, writing: boolean) => {
     const note = getCell(sheet, at.row, at.col)?.note;
     if (!note && !writing) return;
@@ -1078,6 +1149,23 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     noteEditing: props.noteEditing,
     onNoteDone: props.onNoteDone,
   };
+  const rowGroups = sheet.outline.showRows ? sheet.outline.rows : [];
+  const colGroups = sheet.outline.showCols ? sheet.outline.cols : [];
+  const outWidth = gutterSize(rowGroups);
+  const outHeight = gutterSize(colGroups);
+  const along = (axis: "row" | "col") => {
+    const [offsets, frozen, first, pinned] = axis === "row" ? [rowOff, sheet.frozenRows, scroll.row, frozenHeight] : [colOff, sheet.frozenCols, scroll.col, frozenWidth];
+    return (line: number) => {
+      const at = Math.max(0, Math.min(line, offsets.length - 1));
+      return at < frozen ? offsets[at] : Math.max(pinned, offsets[at] - offsets[first] + pinned);
+    };
+  };
+  const fold = (axis: "row" | "col") => (index: number, folded: boolean) => {
+    if (props.onLeaveEdit()) update((s) => change(s, (each) => foldGroup(each, axis, index, folded)));
+  };
+  const level = (axis: "row" | "col") => (depth: number) => {
+    if (props.onLeaveEdit()) update((s) => change(s, (each) => showLevel(each, axis, depth)));
+  };
   const scrollRows: [number, number] = [scroll.row, lastRow];
   const scrollCols: [number, number] = [scroll.col, lastCol];
   const frozenRows: [number, number] = [0, sheet.frozenRows - 1];
@@ -1086,8 +1174,21 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
   return (
     <div
       className={`ss-grid${session.view.rowHeaders ? "" : " ss-grid--no-rows"}${session.view.colHeaders ? "" : " ss-grid--no-cols"}`}
-      style={{ "--ss-row-head": `${Math.round(ROW_HEADER_WIDTH * zoom)}px`, "--ss-col-head": `${Math.round(COL_HEADER_HEIGHT * zoom)}px` } as CSSProperties}
+      style={{ "--ss-row-head": `${Math.round(ROW_HEADER_WIDTH * zoom)}px`, "--ss-col-head": `${Math.round(COL_HEADER_HEIGHT * zoom)}px`, "--ss-out-w": `${outWidth}px`, "--ss-out-h": `${outHeight}px` } as CSSProperties}
     >
+      {(outWidth > 0 || outHeight > 0) && <div className="ss-outline ss-outline__blank" />}
+      {outWidth > 0 && (
+        <>
+          <OutlineLevels axis="row" groups={rowGroups} onLevel={level("row")} />
+          <OutlineGutter axis="row" groups={rowGroups} after={sheet.outline.below} size={sheet.rows} at={along("row")} onFold={fold("row")} />
+        </>
+      )}
+      {outHeight > 0 && (
+        <>
+          <OutlineLevels axis="col" groups={colGroups} onLevel={level("col")} />
+          <OutlineGutter axis="col" groups={colGroups} after={sheet.outline.right} size={sheet.cols} at={along("col")} onFold={fold("col")} />
+        </>
+      )}
       <div
         className="ss-corner"
         onPointerDown={() => {
