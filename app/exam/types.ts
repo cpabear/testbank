@@ -9,8 +9,17 @@ export interface Choice {
   text: string;
 }
 
+/** The skill levels of the CPA Exam blueprints, lowest to highest. */
+export type SkillLevel = "Remembering and Understanding" | "Application" | "Analysis" | "Evaluation";
+
 export interface McqQuestion {
   id: string;
+  /**
+   * Where the question sits in its section's blueprint: area, group and topic,
+   * e.g. "II-C-4". See docs/research/aud-exam-research.md for AUD's codes.
+   */
+  blueprint?: string;
+  skill?: SkillLevel;
   stem: StemBlock[];
   choices: Choice[];
   /** The id of the correct choice. */
