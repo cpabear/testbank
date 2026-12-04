@@ -14,7 +14,8 @@ const TOPICS: Topic[] = [
         <p>
           A practice test is divided into testlets. The bar across the top of the screen shows
           every testlet: the one you are working in is highlighted, later ones are locked, and
-          submitted ones are marked as done.
+          submitted ones are marked as done. The first testlets hold multiple-choice questions and
+          the later ones hold task-based simulations.
         </p>
         <p>Within a testlet, move between questions in any order:</p>
         <ul>
@@ -62,6 +63,128 @@ const TOPICS: Topic[] = [
     ),
   },
   {
+    title: "Task-Based Simulations",
+    body: (
+      <>
+        <p>
+          A simulation is a longer task, with documents to read and several responses to give. The
+          task fills the left of the screen; the rest of the screen is the workspace, where its
+          exhibits open. A long task scrolls, and the arrows to the next task are at its end.
+        </p>
+        <p>
+          Each place for a response carries a small mark showing how it is answered, and each kind
+          opens something to answer in:
+        </p>
+        <ul>
+          <li>A cell marked with a list opens a list of options. Choose one and select Accept.</li>
+          <li>
+            A cell marked 123 opens a box for a number. Type it and select Accept, or press Enter.
+          </li>
+          <li>
+            Underlined text in a document opens a list of revisions for that text, described under
+            Document Review.
+          </li>
+          <li>A journal entry is a table of such cells, described under Journal Entries.</li>
+        </ul>
+        <p>
+          In each of them, Cancel closes without changing anything, and Reset clears a response you
+          accepted earlier: select it once and it reads Confirm; select it again to clear. A task
+          counts as attempted once it holds any response, and you can change every response until
+          you submit the testlet.
+        </p>
+        <p>
+          In this practice test the last link among the exhibits, Show Correct Answer, opens the
+          answers to the task and the reasoning behind each. The exam itself has no such link.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Exhibits",
+    body: (
+      <>
+        <p>
+          The documents a simulation draws on are listed above the task. Select a title to open
+          that exhibit in a window of its own; the title turns orange while its window is open.
+        </p>
+        <ul>
+          <li>Drag a window by its title bar to move it.</li>
+          <li>Drag any edge or corner to resize it. A long exhibit scrolls inside its window.</li>
+          <li>Select a window to bring it in front of the others.</li>
+          <li>
+            With two or more open, the buttons at the right of the exhibits bar lay them out:
+            cascade overlaps them so every title shows, and tile places them side by side.
+          </li>
+          <li>
+            Close a window with the button in its corner, or all of them with close all exhibits.
+          </li>
+        </ul>
+        <p>
+          Exhibits belong to their task. They are put away when you go to another task and are as
+          you left them when you come back.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Entering Numbers",
+    body: (
+      <>
+        <p>
+          Type digits, and a decimal point if the task asks for one. Anything else you type is
+          ignored, so 1,250 and $1250 are both read as 1250. Under the box, the formatted response
+          shows the number as it will be recorded, rounded as the task requires.
+        </p>
+        <p>
+          For a negative number, type a minus sign first or put the number in parentheses. An
+          accepted negative number is shown in parentheses.
+        </p>
+        <p>
+          A zero is a response; an empty cell is not. If the answer is zero, enter 0 rather than
+          leaving the cell blank.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Document Review",
+    body: (
+      <>
+        <p>
+          Some simulations give you a draft to correct. Each passage you may change is underlined
+          with dashes and followed by a small tag. Select the passage to see its choices:
+        </p>
+        <ul>
+          <li>[Original text] keeps the passage as it is.</li>
+          <li>[Delete Text] removes it from the document.</li>
+          <li>Any other choice replaces it.</li>
+        </ul>
+        <p>
+          Once you accept a choice the passage is shown in bold with a check on its tag, and a
+          deleted passage is struck through. Keeping the original is a response like any other: a
+          passage you never open is left unanswered.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Journal Entries",
+    body: (
+      <>
+        <p>
+          Each line of the table takes an account, chosen from a list, and an amount in the Debit
+          or the Credit column. Use one line for each account and leave the lines you do not need
+          empty. The order of the lines does not matter.
+        </p>
+        <p>
+          If the situation calls for no entry, check No Entry Required above the table. Checking it
+          clears and locks the table, and you are asked to confirm first if the table already holds
+          responses. Uncheck it to prepare an entry after all.
+        </p>
+      </>
+    ),
+  },
+  {
     title: "Reminders",
     body: (
       <>
@@ -83,7 +206,7 @@ const TOPICS: Topic[] = [
         <p>
           The Overview lists every question in the current testlet with the start of its text. Use
           it to see at a glance which questions you have answered and which you have flagged, then
-          select a row to go to that question.
+          select a row to go to that question. A simulation is listed by the start of its task.
         </p>
       </>
     ),
@@ -191,7 +314,6 @@ const TOPICS: Topic[] = [
           follows the exam so that the screen is familiar on exam day, but it is not affiliated with
           or endorsed by the AICPA, NASBA or Prometric, and its questions are written for practice.
         </p>
-        <p>Task-based simulations are not part of it yet.</p>
       </>
     ),
   },

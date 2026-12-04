@@ -1,5 +1,6 @@
 import type { Exam } from "~/exam/types";
 import type { Bank, BankArea, SectionCode } from "./bank";
+import { audSimulationTestlets } from "./simulations";
 
 /**
  * Sample content, written for this project. It stands in for the D1 question
@@ -226,6 +227,11 @@ const audSample: Exam = {
         },
       ],
     },
+    // Three testlets of simulations follow the two of questions, as on the exam.
+    ...audSimulationTestlets.map((questions, i) => ({
+      id: `aud-sample-${i + 3}`,
+      questions,
+    })),
   ],
 };
 
@@ -270,6 +276,14 @@ export function getExam(id: string): Exam | undefined {
   return exams[id];
 }
 
+/** How many of an exam's items are simulations, or how many are not. */
+function count(exam: Exam, simulations: boolean): number {
+  return exam.testlets.reduce(
+    (n, t) => n + t.questions.filter((q) => (q.kind === "tbs") === simulations).length,
+    0,
+  );
+}
+
 /** The practice tests, grouped by section, for the list on the home page. */
 export function listExams() {
   return groups.map((group) => ({
@@ -279,7 +293,8 @@ export function listExams() {
       title: exam.title,
       subtitle: exam.subtitle,
       testlets: exam.testlets.length,
-      questions: exam.testlets.reduce((n, t) => n + t.questions.length, 0),
+      questions: count(exam, false),
+      simulations: count(exam, true),
     })),
   }));
 }

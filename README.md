@@ -15,10 +15,14 @@ blueprint area, skill level and textbook chapter. Each area of a section is a
 practice test on the home page. Each section has 100 multiple-choice questions
 so far.
 
-The question page, for multiple-choice questions:
+The exam screen, for multiple-choice questions and task-based simulations:
 
 - the header ribbon with testlet tabs, the countdown, and the tool bar
 - question numbers, previous/next arrows and reminder flags
+- **task-based simulations**: the task in a column on the left and a workspace
+  beside it, with exhibits that open in windows you can drag, resize, cascade
+  and tile. A task is answered through option lists, numeric entry, document
+  review (keep, replace or delete marked text) and journal entries
 - a four-function **calculator** with memory, a paper tape and keyboard input,
   in a window you can drag
 - a scratch **spreadsheet** in a window you can drag and resize, with a ribbon,
@@ -30,9 +34,15 @@ The question page, for multiple-choice questions:
 - the **Overview** of a testlet (attempted, flagged, current)
 - a **Help** window
 - the Submit Testlet dialog, which lists skipped and flagged questions
-- Show Correct Answer, as on a practice test
+- Show Correct Answer, as on a practice test: for a simulation it opens the
+  answers and the reasoning for each as one more exhibit
 
-Not here yet: task-based simulations, saved progress, accounts.
+The AUD sample test has two testlets of multiple-choice questions and three of
+simulations, two in each. The question banks hold multiple-choice questions only
+so far.
+
+Not here yet: saved progress, accounts, highlighting text in an exhibit, and
+simulations that are answered with research in the authoritative literature.
 
 The spreadsheet has every command the sample test's spreadsheet shows. A few
 do less than the sample's:
@@ -57,7 +67,7 @@ The page never asks the browser for full screen.
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm test           # calculator and spreadsheet engines, and the question banks
+npm test           # calculator, spreadsheet and simulation logic, and the question banks
 npm run typecheck
 npm run build
 npm run deploy     # build, then wrangler deploy
@@ -90,15 +100,19 @@ app/
   routes/exam.tsx        loads an exam and renders <ExamShell>
   routes/home.tsx        list of practice tests
   data/exams.ts          the practice tests: a sample, and one per blueprint area
+  data/simulations.ts    the sample test's simulations
   data/bank.ts           the format of a section's question bank
   data/build.ts          helpers for writing questions (p, ul, table, choices)
   data/banks.test.ts     checks every bank against its blueprint
   data/<section>/        one bank per section, e.g. data/aud/index.ts
   exam/
     ExamShell.tsx        the question page; owns timer, session and windows
-    session.ts           answers, reminders, testlet progress (a reducer)
-    exam.css             every style for the exam screen
+    session.ts           answers, responses, reminders, testlet progress (a reducer)
+    exam.css             the styles of the exam screen
     components/          ribbon, toolbar, pager, question, windows, dialogs
+    simulation/          task-based simulations: types, components, simulation.css,
+                         and the logic behind them (number entry, window layout,
+                         grading, the answer key) as pure functions, with tests
     calculator/engine.ts the calculator as a pure function, with tests
     spreadsheet/engine/  formulas, functions, formats and the workbook, with tests
     spreadsheet/ui/      the window: ribbon, formula bar, grid, tabs, dialogs
@@ -113,6 +127,12 @@ loaded only when the Spreadsheet button is first pressed.
 The exam screen is plain React and plain stylesheets. Only the route file
 and two imports in `ExamShell.tsx` know about React Router, so it can move to
 another framework without being rewritten.
+
+A simulation is data, like a question: blocks of prose, response tables,
+documents to revise and journal entries, with the answer and its rationale beside
+each place a response goes. An item is a multiple-choice question unless it is
+marked `kind: "tbs"`. A candidate's work on a simulation is a flat map from a
+response's id to a string, so it can be stored and graded without the page.
 
 `data/exams.ts` returns whole questions, answer key included, which is fine for
 practice mode. A timed mode that should not reveal answers has to grade on the

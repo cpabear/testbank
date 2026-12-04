@@ -48,6 +48,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
                   <span className="shrink-0 text-sm text-gray-600">
                     {exam.testlets === 1 ? "1 testlet" : `${exam.testlets} testlets`},{" "}
                     {exam.questions} questions
+                    {exam.simulations > 0 && `, ${exam.simulations} simulations`}
                   </span>
                 </Link>
               </li>
