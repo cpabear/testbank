@@ -28,7 +28,18 @@ export type DialogName =
   | "cellType"
   | "quickRule"
   | "newRule"
-  | "manageRules";
+  | "manageRules"
+  | "validation"
+  | "textToColumns"
+  | "group"
+  | "subtotal"
+  | "outlineSettings"
+  | "names"
+  | "newName"
+  | "richText"
+  | "tag"
+  | "moveSheet"
+  | "unhideSheet";
 
 /** What the ribbon, the menus and the dialogs are given to work with. */
 export interface SheetApi {

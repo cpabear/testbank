@@ -12,9 +12,21 @@ export interface Choice {
   text: string;
 }
 
+/** The skill levels of the CPA Exam blueprints, lowest to highest. */
+export type SkillLevel = "Remembering and Understanding" | "Application" | "Analysis" | "Evaluation";
+
 export interface McqQuestion {
-  kind: "mcq";
+  /** Optional: an item is a multiple-choice question unless it says it is a simulation. */
+  kind?: "mcq";
   id: string;
+  /**
+   * Where the question sits in its section's blueprint: area, group and topic,
+   * e.g. "II-C-4". See docs/research/aud-exam-research.md for AUD's codes.
+   */
+  blueprint?: string;
+  skill?: SkillLevel;
+  /** The page of the companion textbook that teaches the topic: a path on book.cpabear.com. */
+  reference?: string;
   stem: StemBlock[];
   choices: Choice[];
   /** The id of the correct choice. */
@@ -36,6 +48,8 @@ export interface Exam {
   id: string;
   /** Shown in the header ribbon, e.g. "AUD Practice Test". */
   title: string;
+  /** A longer description for the list of practice tests, e.g. the blueprint area's name. */
+  subtitle?: string;
   durationSeconds: number;
   testlets: Testlet[];
 }

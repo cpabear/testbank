@@ -17,6 +17,7 @@ import {
   colHidden,
 } from "./workbook";
 import type { Clip, Sheet, Workbook } from "./workbook";
+import { copySheet, moveSheetBefore, setSheetHidden, visibleSheets } from "./names";
 
 /**
  * The selection runs from `anchor` to `focus`. The active cell is the anchor,
@@ -40,6 +41,10 @@ export interface ViewOptions {
   /** 1 is 100%. */
   zoom: number;
   showFormulas: boolean;
+  /** The side of the cells the sheet tabs stand on. */
+  tabPosition: "bottom" | "top" | "left" | "right";
+  /** The pane that lists a sheet's shapes, pictures and charts. */
+  selectionPane: boolean;
 }
 
 interface Snapshot {
@@ -70,6 +75,8 @@ export const DEFAULT_VIEW: ViewOptions = {
   newTab: true,
   zoom: 1,
   showFormulas: false,
+  tabPosition: "bottom",
+  selectionPane: false,
 };
 
 export function newSession(): Session {
@@ -257,7 +264,7 @@ export function redo(session: Session): Session {
 // ---- Sheets -------------------------------------------------------------
 
 export function showSheet(session: Session, index: number): Session {
-  if (index < 0 || index >= session.workbook.sheets.length) return session;
+  if (index < 0 || index >= session.workbook.sheets.length || session.workbook.sheets[index].hidden) return session;
   return { ...session, active: index };
 }
 
@@ -265,20 +272,37 @@ export function insertSheet(session: Session, at = session.workbook.sheets.lengt
   return { ...commit(session, addSheet(session.workbook, at)), active: at };
 }
 
-export function deleteSheet(session: Session, index = session.active): Session {
-  const next = commit(session, removeSheet(session.workbook, index));
+/** The sheet in view nearest to an index, for when the one there cannot be shown. */
+function nearestShown(workbook: Workbook, index: number): number {
+  const shown = visibleSheets(workbook);
+  return shown.find((each) => each >= index) ?? shown[shown.length - 1] ?? 0;
+}
+
+/** Commits a change to the sheets and keeps the same sheet in front, or `front` when given. */
+function commitSheets(session: Session, workbook: Workbook, front?: number): Session {
+  const next = commit(session, workbook);
   if (next === session) return session;
-  const active = session.active > index || session.active >= next.workbook.sheets.length
-    ? Math.max(0, session.active - 1)
-    : session.active;
-  return { ...next, active };
+  const shown = front ?? activeSheet(session).id;
+  const at = next.workbook.sheets.findIndex((sheet) => sheet.id === shown && !sheet.hidden);
+  return { ...next, active: at >= 0 ? at : nearestShown(next.workbook, Math.min(session.active, next.workbook.sheets.length - 1)) };
+}
+
+export function deleteSheet(session: Session, index = session.active): Session {
+  return commitSheets(session, removeSheet(session.workbook, index));
 }
 
 export function reorderSheet(session: Session, from: number, to: number): Session {
-  const next = commit(session, moveSheet(session.workbook, from, to));
-  if (next === session) return session;
-  const shown = activeSheet(session).id;
-  return { ...next, active: next.workbook.sheets.findIndex((sheet) => sheet.id === shown) };
+  return commitSheets(session, moveSheet(session.workbook, from, to));
+}
+
+/** Moves a sheet before another, or leaves it and puts a copy there; either way it ends in front. */
+export function moveOrCopySheet(session: Session, index: number, before: number, copy: boolean): Session {
+  if (!copy) return commitSheets(session, moveSheetBefore(session.workbook, index, before), session.workbook.sheets[index]?.id);
+  return commitSheets(session, copySheet(session.workbook, index, before), session.workbook.nextId);
+}
+
+export function hideSheet(session: Session, index: number, hidden: boolean): Session {
+  return commitSheets(session, setSheetHidden(session.workbook, index, hidden), hidden ? undefined : session.workbook.sheets[index]?.id);
 }
 
 // ---- Moving around ------------------------------------------------------

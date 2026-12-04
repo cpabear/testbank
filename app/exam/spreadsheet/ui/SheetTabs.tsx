@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 
 import type { Sheet } from "../engine/workbook";
 
@@ -6,6 +7,8 @@ interface SheetTabsProps {
   sheets: Sheet[];
   active: number;
   canAdd: boolean;
+  /** Tabs stacked at the left or right of the cells rather than in a row. */
+  side?: boolean;
   /** The sheet whose name is being typed over, if any. */
   renaming: number | null;
   onShow: (index: number) => void;
@@ -14,6 +17,14 @@ interface SheetTabsProps {
   onStartRename: (index: number) => void;
   /** Called with null when the renaming was abandoned. */
   onRename: (index: number, name: string | null) => void;
+}
+
+/** Black or white, whichever reads on a color. */
+function inkOn(color: string): string {
+  const hex = /^#([0-9a-f]{6})$/i.exec(color)?.[1];
+  if (!hex) return "#000";
+  const [red, green, blue] = [0, 2, 4].map((at) => parseInt(hex.slice(at, at + 2), 16));
+  return red * 0.299 + green * 0.587 + blue * 0.114 > 150 ? "#000" : "#fff";
 }
 
 /** The sheet tabs under the cells, with arrows for when they do not all fit. */
@@ -55,22 +66,26 @@ export function SheetTabs(props: SheetTabsProps) {
   };
 
   return (
-    <div className="ss-tabs" onMouseDown={(event) => {
+    <div className={`ss-tabs${props.side ? " ss-tabs--side" : ""}`} onMouseDown={(event) => {
       if (!(event.target as HTMLElement).closest("input")) event.preventDefault();
     }}>
-      <button type="button" className="ss-tabs__arrow" aria-label="Scroll to earlier sheets" disabled={!edges.left} onClick={() => scroll(-90)}>
-        <svg viewBox="0 0 8 8" aria-hidden="true">
-          <path d="M6 0v8L1 4z" />
-        </svg>
-      </button>
-      <button type="button" className="ss-tabs__arrow" aria-label="Scroll to later sheets" disabled={!edges.right} onClick={() => scroll(90)}>
-        <svg viewBox="0 0 8 8" aria-hidden="true">
-          <path d="M2 0v8l5-4z" />
-        </svg>
-      </button>
+      {!props.side && (
+        <>
+          <button type="button" className="ss-tabs__arrow" aria-label="Scroll to earlier sheets" disabled={!edges.left} onClick={() => scroll(-90)}>
+            <svg viewBox="0 0 8 8" aria-hidden="true">
+              <path d="M6 0v8L1 4z" />
+            </svg>
+          </button>
+          <button type="button" className="ss-tabs__arrow" aria-label="Scroll to later sheets" disabled={!edges.right} onClick={() => scroll(90)}>
+            <svg viewBox="0 0 8 8" aria-hidden="true">
+              <path d="M2 0v8l5-4z" />
+            </svg>
+          </button>
+        </>
+      )}
       <div ref={strip} className="ss-tabs__strip" role="tablist" aria-label="Sheets" onScroll={measure}>
         {props.sheets.map((sheet, index) =>
-          props.renaming === index ? (
+          sheet.hidden ? null : props.renaming === index ? (
             <input
               key={sheet.id}
               className="ss-tab ss-tab--on ss-tab--naming"
@@ -94,7 +109,8 @@ export function SheetTabs(props: SheetTabsProps) {
               type="button"
               role="tab"
               aria-selected={index === props.active}
-              className={`ss-tab${index === props.active ? " ss-tab--on" : ""}`}
+              className={`ss-tab${index === props.active ? " ss-tab--on" : ""}${sheet.tabColor ? " ss-tab--colored" : ""}`}
+              style={sheet.tabColor ? ({ "--ss-tab-color": sheet.tabColor, "--ss-tab-ink": inkOn(sheet.tabColor) } as CSSProperties) : undefined}
               onClick={() => props.onShow(index)}
               onDoubleClick={() => props.onStartRename(index)}
               onContextMenu={(event) => {

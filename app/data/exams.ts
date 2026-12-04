@@ -1,5 +1,5 @@
-import type { Exam, Question } from "~/exam/types";
-
+import type { Exam } from "~/exam/types";
+import type { Bank, BankArea, SectionCode } from "./bank";
 import { audSimulationTestlets } from "./simulations";
 
 /**
@@ -16,7 +16,6 @@ const audSample: Exam = {
       id: "aud-sample-1",
       questions: [
         {
-          kind: "mcq",
           id: "aud-evidence-reliability",
           stem: [
             {
@@ -35,7 +34,6 @@ const audSample: Exam = {
             "Evidence from an independent source outside the entity, obtained directly by the auditor, is more reliable than evidence the entity generates or than oral representations (AU-C 500).",
         },
         {
-          kind: "mcq",
           id: "aud-performance-materiality",
           stem: [
             {
@@ -55,7 +53,6 @@ const audSample: Exam = {
             "Overall materiality is $840,000 x 5% = $42,000. Performance materiality is 75% of that, $31,500.",
         },
         {
-          kind: "mcq",
           id: "aud-independence-direct-interest",
           stem: [
             {
@@ -74,7 +71,6 @@ const audSample: Exam = {
             "Any direct financial interest in an attest client impairs independence, whatever its size. Fully insured deposits, automobile loans collateralized by the automobile, and credit card balances of $10,000 or less kept current are all permitted.",
         },
         {
-          kind: "mcq",
           id: "aud-qualified-opinion",
           stem: [
             {
@@ -93,7 +89,6 @@ const audSample: Exam = {
             "A misstatement that is material but not pervasive calls for a qualified opinion. An adverse opinion requires the misstatement to be both material and pervasive, and a disclaimer addresses an inability to obtain evidence (AU-C 705).",
         },
         {
-          kind: "mcq",
           id: "aud-test-of-controls",
           stem: [
             {
@@ -117,7 +112,6 @@ const audSample: Exam = {
       id: "aud-sample-2",
       questions: [
         {
-          kind: "mcq",
           id: "aud-projected-misstatement",
           stem: [
             {
@@ -148,7 +142,6 @@ const audSample: Exam = {
             "The sample is overstated by $10,000, or 4% of its $250,000 book value. Projecting that rate to the population gives $2,000,000 x 4% = $80,000.",
         },
         {
-          kind: "mcq",
           id: "aud-subsequent-event",
           stem: [
             {
@@ -167,7 +160,6 @@ const audSample: Exam = {
             "The condition that caused the loss, the fire, arose after the balance sheet date, so this is a nonrecognized subsequent event. It is disclosed when omitting it would make the statements misleading, and the year-end amounts are not adjusted.",
         },
         {
-          kind: "mcq",
           id: "aud-management-override",
           stem: [
             {
@@ -186,7 +178,6 @@ const audSample: Exam = {
             "Management override of controls is a risk in every entity and is always treated as a significant risk. Improper revenue recognition is also presumed to be a fraud risk, but that presumption can be rebutted (AU-C 240).",
         },
         {
-          kind: "mcq",
           id: "far-credit-loss-expense",
           stem: [
             {
@@ -217,7 +208,6 @@ const audSample: Exam = {
             "The allowance should end at $600,000 x 3% = $18,000. It already holds a credit balance of $8,000, so the expense is the $10,000 needed to bring it there.",
         },
         {
-          kind: "mcq",
           id: "aud-soc1-type2",
           stem: [
             {
@@ -245,22 +235,66 @@ const audSample: Exam = {
   ],
 };
 
-const exams: Record<string, Exam> = { [audSample.id]: audSample };
+/**
+ * Every section's question bank (app/data/<section>/index.ts), found at build
+ * time so that a new bank needs no change here. Listed in the order of the
+ * exam's sections: the Core sections, then the Disciplines.
+ */
+const SECTION_ORDER: SectionCode[] = ["AUD", "FAR", "REG", "BAR", "ISC", "TCP"];
+const banks = Object.values(import.meta.glob<{ bank: Bank }>("./*/index.ts", { eager: true }))
+  .map((module) => module.bank)
+  .sort((a, b) => SECTION_ORDER.indexOf(a.section) - SECTION_ORDER.indexOf(b.section));
+
+/** Time allowed per multiple-choice question in an area practice test. */
+const SECONDS_PER_QUESTION = 90;
+
+/** A practice test for one blueprint area: every question written for it, in one testlet. */
+function areaExam(bank: Bank, area: BankArea, index: number): Exam {
+  const section = bank.section.toLowerCase();
+  return {
+    id: `${section}-area-${index + 1}`,
+    title: `${bank.section} Area ${area.code}`,
+    subtitle: area.title,
+    durationSeconds: area.questions.length * SECONDS_PER_QUESTION,
+    testlets: [{ id: `${section}-area-${index + 1}-1`, questions: area.questions }],
+  };
+}
+
+const groups = [
+  { heading: "Sample test", exams: [audSample] },
+  ...banks.map((bank) => ({
+    heading: `${bank.title} (${bank.section})`,
+    exams: bank.areas.map((area, i) => areaExam(bank, area, i)),
+  })),
+];
+
+const exams: Record<string, Exam> = Object.fromEntries(
+  groups.flatMap((group) => group.exams).map((exam) => [exam.id, exam]),
+);
 
 export function getExam(id: string): Exam | undefined {
   return exams[id];
 }
 
-function count(exam: Exam, kind: Question["kind"]): number {
-  return exam.testlets.reduce((n, t) => n + t.questions.filter((q) => q.kind === kind).length, 0);
+/** How many of an exam's items are simulations, or how many are not. */
+function count(exam: Exam, simulations: boolean): number {
+  return exam.testlets.reduce(
+    (n, t) => n + t.questions.filter((q) => (q.kind === "tbs") === simulations).length,
+    0,
+  );
 }
 
+/** The practice tests, grouped by section, for the list on the home page. */
 export function listExams() {
-  return Object.values(exams).map((exam) => ({
-    id: exam.id,
-    title: exam.title,
-    testlets: exam.testlets.length,
-    questions: count(exam, "mcq"),
-    simulations: count(exam, "tbs"),
+  return groups.map((group) => ({
+    heading: group.heading,
+    exams: group.exams.map((exam) => ({
+      id: exam.id,
+      title: exam.title,
+      subtitle: exam.subtitle,
+      testlets: exam.testlets.length,
+      questions: count(exam, false),
+      simulations: count(exam, true),
+    })),
   }));
 }
