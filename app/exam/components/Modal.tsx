@@ -15,7 +15,10 @@ export function Modal({ label, className, backdrop, onClose, children }: ModalPr
 
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
-    dialogRef.current?.focus({ preventScroll: true });
+    const dialog = dialogRef.current;
+    // A dialog may mark the part that should take focus; otherwise the box itself does.
+    const target = dialog?.querySelector<HTMLElement>("[data-autofocus]") ?? dialog;
+    target?.focus({ preventScroll: true });
     return () => previous?.focus?.({ preventScroll: true });
   }, []);
 

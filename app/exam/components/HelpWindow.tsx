@@ -157,8 +157,9 @@ const TOPICS: Topic[] = [
 ];
 
 export function HelpWindow() {
-  const [selected, setSelected] = useState(0);
-  const topic = TOPICS[selected];
+  // Opens on a bare title page, with no topic chosen yet.
+  const [selected, setSelected] = useState<number | null>(null);
+  const topic = selected === null ? null : TOPICS[selected];
   return (
     <div className="exam-help">
       <nav className="exam-help__topics" aria-label="Help topics">
@@ -177,8 +178,8 @@ export function HelpWindow() {
         </ul>
       </nav>
       <article className="exam-help__topic">
-        <h2>{topic.title}</h2>
-        {topic.body}
+        <h2>{topic ? topic.title : "Practice Test Help"}</h2>
+        {topic ? topic.body : <p>Select a topic from the list.</p>}
       </article>
     </div>
   );

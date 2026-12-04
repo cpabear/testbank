@@ -1,11 +1,11 @@
-import { type Dispatch, type ReactNode, useEffect, useRef, useState } from "react";
+import { type Dispatch, type ReactNode, useEffect, useId, useRef, useState } from "react";
 
 import {
   type CalcKey,
   type CalcState,
-  TAPE_RULE,
   formatNumber,
   keyFromKeyboard,
+  splitTapeLine,
 } from "../calculator/engine";
 import { BackspaceIcon } from "../icons";
 
@@ -39,7 +39,7 @@ const KEYS: KeyDef[] = [
   { key: "CE", name: "Clear entry" },
   { key: "C", name: "Clear" },
   { key: "±", name: "Change sign", className: "exam-calc__key--sign" },
-  { key: "√", name: "Square root" },
+  { key: "√", name: "Square root", className: "exam-calc__root" },
   digit("7"),
   digit("8"),
   digit("9"),
@@ -62,6 +62,7 @@ const KEYS: KeyDef[] = [
 
 export function Calculator({ state, press }: CalculatorProps) {
   const [tapeOpen, setTapeOpen] = useState(true);
+  const tipId = useId();
   const tapeRef = useRef<HTMLDivElement>(null);
 
   // Keep the newest line of the tape in view, as a paper roll would.
@@ -72,7 +73,7 @@ export function Calculator({ state, press }: CalculatorProps) {
 
   return (
     <div
-      className="exam-calc"
+      className={`exam-calc${tapeOpen ? "" : " exam-calc--notape"}`}
       onKeyDown={(event) => {
         if (event.ctrlKey || event.metaKey || event.altKey) return;
         const key = keyFromKeyboard(event.key);
@@ -84,15 +85,23 @@ export function Calculator({ state, press }: CalculatorProps) {
     >
       <div className="exam-calc__pad">
         <div className="exam-calc__tapebar">
-          <button
-            type="button"
-            className="exam-calc__tapebutton exam-calc__tapebutton--toggle"
-            aria-pressed={tapeOpen}
-            title={tapeOpen ? "Hide Tape" : "Show Tape"}
-            onClick={() => setTapeOpen((open) => !open)}
-          >
-            Tape
-          </button>
+          <span className="exam-calc__tapetoggle">
+            <button
+              type="button"
+              className="exam-calc__tapebutton exam-calc__tapebutton--toggle"
+              aria-pressed={tapeOpen}
+              aria-describedby={tipId}
+              onClick={() => setTapeOpen((open) => !open)}
+            >
+              Tape
+            </button>
+            <span id={tipId} role="tooltip" className="exam-calc__tip">
+              <svg viewBox="0 0 14 11" width="14" height="11" aria-hidden="true">
+                <path d="M0 11 6.5.5h1L14 11" />
+              </svg>
+              {tapeOpen ? "Hide Tape" : "Show Tape"}
+            </span>
+          </span>
           <button
             type="button"
             className="exam-calc__tapebutton"
@@ -126,9 +135,19 @@ export function Calculator({ state, press }: CalculatorProps) {
       </div>
       {tapeOpen && (
         <div ref={tapeRef} className="exam-calc__tape" aria-label="Calculator tape">
-          {state.tape.map((line, i) =>
-            line === TAPE_RULE ? <hr key={i} /> : <div key={i}>{line}</div>,
-          )}
+          {state.tape.map((line, i) => {
+            const [value, operation] = splitTapeLine(line);
+            return (
+              <div key={i}>
+                {value}
+                {operation && (
+                  <span className={operation === "√" ? "exam-calc__root" : undefined}>
+                    {operation}
+                  </span>
+                )}
+              </div>
+            );
+          })}
         </div>
       )}
     </div>

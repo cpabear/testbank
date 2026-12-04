@@ -1,4 +1,4 @@
-import { BookmarkIcon } from "../icons";
+import { FlagIcon } from "../icons";
 import type { TestletProgress } from "../session";
 import { type Testlet, stemSummary } from "../types";
 import { Modal } from "./Modal";
@@ -55,7 +55,7 @@ export function Overview(props: OverviewProps) {
                   <span className="exam-overview__number">
                     <span className="exam-sr-only">Question </span>
                     {i + 1}
-                    <BookmarkIcon
+                    <FlagIcon
                       className={`exam-overview__flag${reminder ? " exam-overview__flag--set" : ""}`}
                     />
                     <span className="exam-sr-only">

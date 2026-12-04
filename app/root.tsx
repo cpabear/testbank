@@ -11,12 +11,13 @@ import type { Route } from "./+types/root";
 // Self-hosted so the exam screen never waits on a third-party font server.
 import "@fontsource/roboto/100.css";
 import "@fontsource/roboto/300.css";
+import "@fontsource/roboto/300-italic.css";
 import "@fontsource/roboto/400.css";
 import "@fontsource/roboto/500.css";
 import "@fontsource/roboto/700.css";
 import "@fontsource/roboto/900.css";
+import "@fontsource/roboto-condensed/300.css";
 import "@fontsource/roboto-condensed/400.css";
-import "@fontsource/roboto-condensed/400-italic.css";
 import "@fontsource/roboto-condensed/700.css";
 import "./app.css";
 
