@@ -46,6 +46,8 @@ interface Snapshot {
 
 export interface Session extends Snapshot {
   view: ViewOptions;
+  /** The first row and column in view on each sheet, past any frozen ones. */
+  scrolls: Record<number, CellRef>;
   /** What Copy or Cut last picked up. */
   clip: Clip | null;
   past: Snapshot[];
@@ -72,6 +74,7 @@ export function newSession(): Session {
     active: 0,
     selections: {},
     view: DEFAULT_VIEW,
+    scrolls: {},
     clip: null,
     past: [],
     future: [],
@@ -84,6 +87,30 @@ export function activeSheet(session: Session): Sheet {
 
 export function selectionOf(session: Session): Selection {
   return session.selections[activeSheet(session).id] ?? HOME;
+}
+
+export function scrollOf(session: Session): CellRef {
+  const sheet = activeSheet(session);
+  const at = session.scrolls[sheet.id];
+  return {
+    row: Math.max(sheet.frozenRows, Math.min(at?.row ?? 0, sheet.rows - 1)),
+    col: Math.max(sheet.frozenCols, Math.min(at?.col ?? 0, sheet.cols - 1)),
+  };
+}
+
+export function scrollTo(session: Session, row: number, col: number): Session {
+  const sheet = activeSheet(session);
+  const now = scrollOf(session);
+  const next = {
+    row: Math.max(sheet.frozenRows, Math.min(row, sheet.rows - 1)),
+    col: Math.max(sheet.frozenCols, Math.min(col, sheet.cols - 1)),
+  };
+  if (next.row === now.row && next.col === now.col) return session;
+  return { ...session, scrolls: { ...session.scrolls, [sheet.id]: next } };
+}
+
+export function setView(session: Session, patch: Partial<ViewOptions>): Session {
+  return { ...session, view: { ...session.view, ...patch } };
 }
 
 /** The selected cells, widened so that no merged cell is cut in two. */
