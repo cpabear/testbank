@@ -990,10 +990,22 @@
   align-items: stretch;
   min-width: 120px;
   padding-left: 18px;
-  border-right: 8px solid transparent;
-  background: radial-gradient(circle, #999 1px, transparent 1.4px) right -6px center / 4px 5px repeat-y;
-  background-origin: border-box;
   box-sizing: border-box;
+}
+
+/* Three dots where the tabs give way to the scrollbar. */
+.ss-tabs::after {
+  flex: none;
+  align-self: center;
+  width: 2px;
+  height: 2px;
+  margin: 0 5px 0 auto;
+  border-radius: 50%;
+  background: #8c8c8c;
+  box-shadow:
+    0 -4px 0 #8c8c8c,
+    0 4px 0 #8c8c8c;
+  content: "";
 }
 
 .ss .ss-tabs__arrow {

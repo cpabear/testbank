@@ -16,13 +16,18 @@ The question page, for multiple-choice questions:
 - question numbers, previous/next arrows and reminder flags
 - a four-function **calculator** with memory, a paper tape and keyboard input,
   in a window you can drag
+- a scratch **spreadsheet** in a window you can drag and resize: formulas with
+  more than 180 functions, number formats, fonts, borders and merged cells, fill and
+  sort, several sheets, and a ribbon, formula bar and menus laid out like the
+  exam's
 - the **Overview** of a testlet (attempted, flagged, current)
 - a **Help** window
 - the Submit Testlet dialog, which lists skipped and flagged questions
 - Show Correct Answer, as on a practice test
 
-Not here yet: the spreadsheet tool (its button is present and disabled),
-task-based simulations, saved progress, accounts.
+Not here yet: task-based simulations, saved progress, accounts. The spreadsheet
+leaves out conditional formatting, filters, data validation, text orientation,
+named ranges, comments and sheet protection.
 
 The page never asks the browser for full screen.
 
@@ -31,7 +36,7 @@ The page never asks the browser for full screen.
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm test           # calculator engine
+npm test           # calculator and spreadsheet engines
 npm run typecheck
 npm run build
 npm run deploy     # build, then wrangler deploy
@@ -70,10 +75,16 @@ app/
     exam.css             every style for the exam screen
     components/          ribbon, toolbar, pager, question, windows, dialogs
     calculator/engine.ts the calculator as a pure function, with tests
+    spreadsheet/engine/  formulas, functions, formats and the workbook, with tests
+    spreadsheet/ui/      the window: ribbon, formula bar, grid, tabs, dialogs
 workers/app.ts           the Worker entry
 ```
 
-The exam screen is plain React and one plain stylesheet. Only the route file
+The spreadsheet is written for this project and depends on no spreadsheet
+library. Its engine is pure functions over an immutable workbook; its window is
+loaded only when the Spreadsheet button is first pressed.
+
+The exam screen is plain React and plain stylesheets. Only the route file
 and two imports in `ExamShell.tsx` know about React Router, so it can move to
 another framework without being rewritten.
 

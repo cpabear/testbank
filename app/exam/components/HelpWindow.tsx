@@ -127,6 +127,41 @@ const TOPICS: Topic[] = [
     ),
   },
   {
+    title: "Spreadsheet",
+    body: (
+      <>
+        <p>
+          Select Spreadsheet to open a blank workbook for your own calculations. Nothing in it is
+          graded. Drag it by its title bar to move it, and by its lower right corner to resize it.
+          Save &amp; Close puts it away with its contents, which stay for the rest of the exam.
+        </p>
+        <ul>
+          <li>
+            Type into a cell and press Enter. Begin with = for a formula, such as =SUM(B2:B6) or
+            =B2*C2. While you type a formula, select cells with the mouse or the arrow keys to add
+            them to it.
+          </li>
+          <li>
+            Press F2, or double-click, to edit a cell. Esc abandons the change. F4 switches a
+            reference between relative and absolute, as in $B$2.
+          </li>
+          <li>
+            Drag the small square at the corner of the selection to fill neighboring cells. Ctrl+C,
+            Ctrl+X and Ctrl+V copy, cut and paste; Ctrl+Z and Ctrl+Y undo and redo.
+          </li>
+          <li>
+            The tabs along the top hold the formatting, formula, sorting and view commands.
+            Right-click a cell, a row or column heading, or a sheet tab for more.
+          </li>
+          <li>
+            A cell showing ####### is too narrow for its number. Widen the column by dragging the
+            edge of its heading, or double-click that edge to fit it.
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
     title: "Submitting a Testlet",
     body: (
       <>
@@ -150,7 +185,7 @@ const TOPICS: Topic[] = [
           follows the exam so that the screen is familiar on exam day, but it is not affiliated with
           or endorsed by the AICPA, NASBA or Prometric, and its questions are written for practice.
         </p>
-        <p>The spreadsheet tool and the task-based simulations are not part of it yet.</p>
+        <p>Task-based simulations are not part of it yet.</p>
       </>
     ),
   },
