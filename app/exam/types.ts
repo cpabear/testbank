@@ -20,6 +20,8 @@ export interface McqQuestion {
    */
   blueprint?: string;
   skill?: SkillLevel;
+  /** The page of the companion textbook that teaches the topic: a path on book.cpabear.com. */
+  reference?: string;
   stem: StemBlock[];
   choices: Choice[];
   /** The id of the correct choice. */

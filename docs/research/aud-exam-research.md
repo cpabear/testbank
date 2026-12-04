@@ -175,8 +175,10 @@ Content a change supersedes stops being tested at the same time.
 | SQMS 1 and SQMS 2 (quality management) | Current. SQMS 1 has eight components: the firm's risk assessment process; governance and leadership; relevant ethical requirements; acceptance and continuance of client relationships and engagements; engagement performance; resources; information and communication; and monitoring and remediation. | Gleim AUD update, April 2026 |
 | COSO component name | Write "information and communication". Older texts use "information system and communication". | Gleim AUD update, April 2026 |
 | GAO *Government Auditing Standards*, 2024 revision | Audit organizations need a risk-based **quality management** system, evaluated at least annually, and an external peer review at least once every 3 years. CPE stays at 80 hours every 2 years, 24 of them directly related to government. | Gleim AUD update, April 2026 |
-| SAS 149, group audits (effective for periods ending on or after Dec 15, 2026) | By the policy above, testable from the first quarter of 2027. *(Inferred, not confirmed by the AICPA.)* Keep group-audit questions to principles that both the old and new AU-C 600 share. | Inference from policy |
-| Uniform Guidance (2 CFR 200), 2024 revision | The single audit threshold rose from $750,000 to **$1,000,000** in federal awards expended, for fiscal years beginning on or after October 1, 2024. *(From memory of 2 CFR 200.501 as revised; verify before you write anything that needs other new thresholds.)* | Not confirmed in these sources |
+| SAS 149, group audits (effective for periods ending on or after Dec 15, 2026) | Testable from **January 1, 2027**. Component auditors are members of the engagement team. The auditor may still make reference to a **referred-to auditor**, which is the only way to divide responsibility. Use these terms. | Textbook, "Using the work of others" |
+| SSARS 27 (issued April 2025; effective for periods ending on or after Dec 15, 2026) | Testable from **January 1, 2027**. AR-C 70 does not apply to financial statements prepared during a consulting engagement (CS 100) when preparing them is not the primary objective. | Textbook, "Accounting and review services" |
+| SAS 150 (issued July 2026), amending AU-C 505 and AU-C 330 | Adds a requirement to confirm cash held by third parties, sets new conditions for negative confirmations, and recognizes direct access to external information. Effective for periods ending on or after Dec 15, 2028, so **not testable before January 1, 2029**. Until then, test the current AU-C 505. | Textbook, "External confirmations" |
+| Uniform Guidance (2 CFR 200), 2024 revision | The single audit threshold rose from $750,000 to **$1,000,000** in federal awards expended, for fiscal years beginning on or after October 1, 2024. Major programs must cover at least 40% of federal awards expended, or 20% for a low-risk auditee. | Textbook, "Uniform Guidance for single audits" |
 
 ## How AICPA multiple-choice questions read
 
@@ -214,12 +216,42 @@ representative tasks. No AICPA text is reproduced in this repository.
   one is not a giveaway. "All of the above" and "none of the above" are not
   used. "I and II only" is rare in current items.
 
+## The companion textbook
+
+[book.cpabear.com](https://book.cpabear.com/) is the textbook for this
+platform. Its AUD part has 61 pages under `/aud/`, listed in
+https://book.cpabear.com/sitemap.xml, and they follow the blueprint closely.
+Each question's `reference` is the path of the page that teaches its topic,
+so a candidate can go from a missed question to the reading. Prefer the
+book's terminology. Where the book notes exam timing, such as a 2026 versus
+2027 difference, follow it.
+
+| Chapter | Path | Blueprint areas |
+| --- | --- | --- |
+| Ethics, professional responsibilities and general principles | `/aud/ethics-professional-responsibilities-and-general-principles/…` | I |
+| Audit planning and risk assessment | `/aud/audit-planning-and-risk-assessment/…` | II |
+| Internal control | `/aud/internal-control/…` | II-C |
+| Audit evidence and procedures | `/aud/audit-evidence-and-procedures/…` | II-F, III-A to III-D |
+| Audit sampling | `/aud/audit-sampling/…` | III-C |
+| Auditing specific accounts and transactions | `/aud/auditing-specific-accounts-and-transactions/…` | II-G, III-D, III-E |
+| Completing the audit and reporting | `/aud/completing-the-audit-and-reporting/…` | III-F to III-H, IV |
+| Attestation and review engagements | `/aud/attestation-and-review-engagements/…` | I-C, II-G-4, III-E-6, IV-B to IV-D |
+
 ## Conventions for this repository
 
 - **Original wording only.** Do not copy items from the AICPA, review
   courses or textbooks. Write a new scenario that tests the same concept.
-- Each AUD question records its `blueprint` code (the codes above) and its
-  `skill` level (see `app/exam/types.ts`).
+- Questions live in `app/data/<section>/area<N>.ts`. Each section's
+  `index.ts` exports a `Bank` (`app/data/bank.ts`) that lists the areas with
+  their blueprint weights. `app/data/banks.test.ts` checks every bank: ids,
+  four choices, blueprint codes, skills, textbook references, area shares
+  inside the blueprint ranges, an even spread of keys, and how often the key
+  is the longest choice. Run one bank with `BANK=aud npx vitest run app/data`.
+- Each question records its `blueprint` code (the codes above), its `skill`
+  level (see `app/exam/types.ts`) and its textbook `reference`.
+- Keep the skill mix inside the blueprint's ranges. The AUD bank has 37
+  Remembering and Understanding, 40 Application, 17 Analysis and 6
+  Evaluation items.
 - Spread correct answers roughly evenly over A to D within each area, and
   shuffle so the correct option is not habitually the longest.
 - The explanation says why the key is right, and briefly why the tempting
@@ -242,6 +274,8 @@ representative tasks. No AICPA text is reproduced in this repository.
 - AICPA, *Released Questions from the 2021 Uniform CPA Exam: Auditing &
   Attestation*, as reprinted by UWorld Roger CPA Review:
   https://www.uworld.com/assets/TestInterface/data/cpa/aicpareleasedquestions/2021%20AIPCA%20Released%20Questions%20for%20AUD.pdf
+- CPA Bear textbook, AUD chapters and the 2027 blueprint page:
+  https://book.cpabear.com/aud and https://book.cpabear.com/blueprint/2027
 - Gleim CPA Review, *Updates to Auditing and Attestation, 2026 Edition*
   (April 2026):
   https://www.gleim.com/public/accounting/updates/CPA_AUD_2026_Updates_April_2026.pdf
