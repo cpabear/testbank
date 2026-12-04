@@ -16,18 +16,34 @@ The question page, for multiple-choice questions:
 - question numbers, previous/next arrows and reminder flags
 - a four-function **calculator** with memory, a paper tape and keyboard input,
   in a window you can drag
-- a scratch **spreadsheet** in a window you can drag and resize: formulas with
-  more than 180 functions, number formats, fonts, borders and merged cells, fill and
-  sort, several sheets, and a ribbon, formula bar and menus laid out like the
-  exam's
+- a scratch **spreadsheet** in a window you can drag and resize, with a ribbon,
+  formula bar and menus laid out like the exam's: formulas with more than 180
+  functions and defined names, number formats, fonts, borders and merged cells,
+  the Format Cells dialog, conditional formatting, filters and tables, sorting,
+  data validation, Text to Columns, grouping and subtotals, comments, sheet
+  protection, frozen panes and several sheets
 - the **Overview** of a testlet (attempted, flagged, current)
 - a **Help** window
 - the Submit Testlet dialog, which lists skipped and flagged questions
 - Show Correct Answer, as on a practice test
 
-Not here yet: task-based simulations, saved progress, accounts. The spreadsheet
-leaves out conditional formatting, filters, data validation, text orientation,
-named ranges, comments and sheet protection.
+Not here yet: task-based simulations, saved progress, accounts.
+
+The spreadsheet has every command the sample test's spreadsheet shows. A few
+do less than the sample's:
+
+- Cell Editors has no Range Template type.
+- The Header Cells dialog sets six properties of a heading, not the full list.
+- The Padding tab of Format Cells has no label margins.
+- A conditional format on a cell's state knows hover, active, selected and
+  read-only.
+- Go To Special finds nothing for Current array and Objects, because a sheet
+  holds neither.
+- A Warning or Information validation alert shows its message and keeps the
+  entry; it does not ask whether to continue.
+- Subtotal's "Page break between groups" has no effect: nothing prints.
+- The Selection pane is always empty. It lists shapes, pictures and charts,
+  and no command adds one.
 
 The page never asks the browser for full screen.
 
