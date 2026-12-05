@@ -33,9 +33,7 @@ const TOPICS: Topic[] = [
       <>
         <p>
           The clock in the upper left counts down the time left for the whole test, in hours and
-          minutes. It keeps running while tools and dialogs are open, and during breaks, except
-          the standard break midway through a full-length test, which stops it for up to 15
-          minutes.
+          minutes. It keeps running while tools and dialogs are open.
         </p>
         <p>
           There is no separate limit for a testlet or a question, so how you divide the time is up
@@ -312,30 +310,6 @@ const TOPICS: Topic[] = [
           Submitting is final. Once you confirm, you cannot return to the testlet you submitted.
           The calculator, the spreadsheet and Help close, and the next testlet starts with the
           calculator and the spreadsheet cleared.
-        </p>
-      </>
-    ),
-  },
-  {
-    title: "Breaks",
-    body: (
-      <>
-        <p>
-          After you submit a testlet, and before the next one starts, you are offered a break.
-          Select Take a Break to take it, or Continue Exam to go straight on. The tools are not
-          available between testlets.
-        </p>
-        <ul>
-          <li>During an optional break, the exam clock keeps running.</li>
-          <li>
-            The standard break, midway through a full-length test, stops the clock for up to 15
-            minutes. A countdown shows what is left of it; when it runs out, the clock starts again.
-          </li>
-          <li>Select Continue Exam to end a break and start the next testlet.</li>
-        </ul>
-        <p>
-          On test day you would sign out with the test center staff, and show your ID and enter
-          your launch code to come back. This practice test skips those steps.
         </p>
       </>
     ),

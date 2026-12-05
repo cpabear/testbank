@@ -38,10 +38,6 @@ The exam screen, for multiple-choice questions and task-based simulations:
 - the Submit Testlet dialog, which lists skipped questions. Submitting closes
   the tools, and the next testlet starts with the calculator and the
   spreadsheet cleared
-- **breaks** between testlets: an optional break, with the exam clock running,
-  after each testlet, except that the break after the third testlet of the AUD
-  sample stops the clock for up to 15 minutes. There is no launch code to enter
-  on the way back
 - Show Correct Answer, as on a practice test: for a simulation it opens the
   answers and the reasoning for each as one more exhibit
 

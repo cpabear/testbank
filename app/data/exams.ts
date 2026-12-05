@@ -11,7 +11,6 @@ const audSample: Exam = {
   id: "aud-sample",
   title: "AUD Practice Test",
   durationSeconds: 4 * 60 * 60,
-  standardBreakAfter: 3,
   testlets: [
     {
       id: "aud-sample-1",

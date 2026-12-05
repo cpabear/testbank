@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { breakKind, initialSession, isAttempted, scoreExam, sessionReducer } from "./session";
+import { initialSession, isAttempted, scoreExam, sessionReducer } from "./session";
 import type { TbsQuestion } from "./simulation/types";
 import type { Exam, McqQuestion } from "./types";
 
@@ -50,50 +50,7 @@ const exam: Exam = {
 const reduce = sessionReducer(exam);
 const start = () => initialSession(exam);
 /** The session with the first testlet submitted, so that the simulation is current. */
-const atSimulation = () => reduce(reduce(start(), { type: "submitTestlet" }), { type: "endBreak" });
-
-describe("breaks between testlets", () => {
-  const threeTestlets: Exam = {
-    ...exam,
-    standardBreakAfter: 2,
-    testlets: [
-      { id: "t1", questions: [question] },
-      { id: "t2", questions: [question] },
-      { id: "t3", questions: [question] },
-    ],
-  };
-  const reduce3 = sessionReducer(threeTestlets);
-
-  it("offers a break after every testlet but the last", () => {
-    let state = reduce3(initialSession(threeTestlets), { type: "submitTestlet" });
-    expect(state).toMatchObject({ testletIndex: 1, itemIndex: 0, breakStage: "offered" });
-    expect(breakKind(threeTestlets, state)).toBe("optional");
-
-    state = reduce3(state, { type: "takeBreak" });
-    expect(state.breakStage).toBe("taking");
-    state = reduce3(state, { type: "endBreak" });
-    expect(state.breakStage).toBeNull();
-    expect(breakKind(threeTestlets, state)).toBeNull();
-
-    state = reduce3(state, { type: "submitTestlet" });
-    expect(breakKind(threeTestlets, state)).toBe("standard");
-    state = reduce3(reduce3(state, { type: "endBreak" }), { type: "submitTestlet" });
-    expect(state).toMatchObject({ finished: true, breakStage: null });
-  });
-
-  it("cannot submit the next testlet from its break screen", () => {
-    const onBreak = reduce3(initialSession(threeTestlets), { type: "submitTestlet" });
-    expect(reduce3(onBreak, { type: "submitTestlet" })).toBe(onBreak);
-  });
-
-  it("ends a break when time runs out", () => {
-    const onBreak = reduce3(initialSession(threeTestlets), { type: "submitTestlet" });
-    expect(reduce3(onBreak, { type: "timeExpired" })).toMatchObject({
-      finished: true,
-      breakStage: null,
-    });
-  });
-});
+const atSimulation = () => reduce(start(), { type: "submitTestlet" });
 
 describe("simulation responses in a session", () => {
   it("starts with nothing attempted", () => {
@@ -146,7 +103,7 @@ describe("simulation responses in a session", () => {
 
   it("scores questions and simulation responses apart", () => {
     let state = reduce(start(), { type: "answer", questionId: "q1", choiceId: "B" });
-    state = reduce(reduce(state, { type: "submitTestlet" }), { type: "endBreak" });
+    state = reduce(state, { type: "submitTestlet" });
     state = reduce(state, {
       type: "respond",
       questionId: "s1",
