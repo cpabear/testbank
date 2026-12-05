@@ -16,7 +16,7 @@ const run = (keys: CalcKey[], from: CalcState = initialCalcState) =>
 /** Splits "12+3=" into keys. Multi-character keys go in as separate array items. */
 const k = (...parts: string[]) =>
   parts.flatMap((part) =>
-    /^(1\/x|CE|C|MC|MR|MS|M\+|M-|CLEAR TAPE)$/.test(part)
+    /^(1\/x|CE|C|DEL|MC|MR|MS|M\+|M-|CLEAR TAPE)$/.test(part)
       ? [part as CalcKey]
       : (part.split("") as CalcKey[]),
   );
@@ -59,7 +59,42 @@ describe("matches the reference calculator", () => {
     ["C is printed on the tape", k("4", "MS", "C"), "0", ["4MS", "Clear"]],
   ];
 
-  it.each(cases)("%s", (_name, keys, display, tape) => {
+  // Keyed in on 2026-12-05. DEL is the keyboard's Delete key.
+  const moreCases: [name: string, keys: CalcKey[], display: string, tape: string[]][] = [
+    ["a number typed after = is the left-hand side of the next =", k("2+3=4="), "7", ["2", "3+", R, "5=", "3+", R, "7="]],
+    ["CE after =, then a number", k("2+3=", "CE", "4="), "7", ["2", "3+", R, "5=", "3+", R, "7="]],
+    ["CE keeps the pending operation", k("5+3", "CE", "="), "5", ["5", "0+", R, "5="]],
+    ["CE before the right-hand side", k("5+", "CE", "="), "5", ["5", "0+", R, "5="]],
+    ["two operators after = work out the result with itself", k("6×7=+-1="), "83", ["6", "7x", R, "42=", "42", "42+", "1-", R, "83="]],
+    ["a number after =, then two operators", k("6×7=5+-1="), "9", ["6", "7x", R, "42=", "5", "5+", "1-", R, "9="]],
+    ["± does not complete a pending operation", k("5+±-3="), "8", ["5", "5", "3+", R, "8="]],
+    ["√ after = is the left-hand side of the next =", k("2+3=√="), "5.2360679775", ["2", "3+", R, "5=", "5√", R, "2.2360679775=", "3+", R, "5.2360679775="]],
+    ["√ does not complete a pending operation", k("4+√-1="), "5", ["4", "4√", R, "2=", "4", "1+", R, "5="]],
+    ["MR does not complete a pending operation", k("4", "MS", "C", "5+", "MR", "-1="), "6", ["4MS", "Clear", "5", "4MR", "5", "1+", R, "6="]],
+    ["percent of the left-hand number itself", k("200+%="), "600", ["200", "200%+", "400=", "400+", R, "600="]],
+    ["Delete after = keeps the operation and its result", k("9÷3=", "DEL", "9-3="), "-2.66666666667", ["9", "3÷", R, "3=", "9÷", "3-", R, "-2.66666666667="]],
+    ["Delete in the right-hand side", k("5+3", "DEL", "="), "5", ["5", "0+", R, "5="]],
+    ["Delete after =, then =", k("9÷3=", "DEL", "="), "Divide By Zero Error", ["9", "3÷", R, "3=", "0÷", R, "Divide By Zero Error"]],
+    ["Delete leaves an error showing", k("1÷0=", "DEL", "5"), "5", ["1", "0÷", R, "Divide By Zero Error"]],
+    ["± after = is the left-hand side of the next =", k("2+3=±="), "-2", ["2", "3+", R, "5=", "3+", R, "-2="]],
+    ["backspace edits a result", k("6×7=⌫"), "4", ["6", "7x", R, "42="]],
+    ["backspace before the right-hand side", k("5+⌫="), "5", ["5", "0+", R, "5="]],
+    ["backspace in the right-hand side", k("12+3⌫="), "12", ["12", "0+", R, "12="]],
+    ["a number typed after a repeated =", k("2+3==4="), "7", ["2", "3+", R, "5=", "3+", R, "8=", "3+", R, "7="]],
+    ["1/x after = is the left-hand side of the next =", k("2+3=", "1/x", "="), "3.2", ["2", "3+", R, "5=", "51/x", R, "0.2=", "3+", R, "3.2="]],
+    ["= twice with no right-hand side", k("3+=="), "9", ["3", "3+", R, "6=", "3+", R, "9="]],
+    ["backspace clears an error", k("1÷0=⌫"), "0", ["1", "0÷", R, "Divide By Zero Error"]],
+    ["CE clears an error", k("1÷0=", "CE"), "0", ["1", "0÷", R, "Divide By Zero Error"]],
+    ["MR leaves an error showing", k("1÷0=", "MR"), "Divide By Zero Error", ["1", "0÷", R, "Divide By Zero Error"]],
+    ["subtracting a number from itself", k("8-="), "0", ["8", "8-", R, "0="]],
+    ["an operator works out the one before it", k("2+3×="), "25", ["2", "3+", "5x", R, "25="]],
+    ["a leading decimal point", k("0.5+.5="), "1", ["0.5", "0.5+", R, "1="]],
+    ["Delete after =, then a new right-hand side", k("5+3=", "DEL", "2="), "10", ["5", "3+", R, "8=", "2+", R, "10="]],
+    ["backspace to nothing", k("7⌫⌫4="), "4", []],
+    ["± in the right-hand side", k("5+2±="), "3", ["5", "-2+", R, "3="]],
+  ];
+
+  it.each([...cases, ...moreCases])("%s", (_name, keys, display, tape) => {
     const state = run(keys);
     expect(state.display).toBe(display);
     expect(state.tape).toEqual(tape);
@@ -84,10 +119,6 @@ describe("entry", () => {
   it("does not negate zero", () => {
     expect(run(k("±")).display).toBe("0");
   });
-
-  it("leaves a result alone on backspace", () => {
-    expect(run(k("6×7=⌫")).display).toBe("42");
-  });
 });
 
 describe("errors", () => {
@@ -107,7 +138,7 @@ describe("memory", () => {
   it("stores, accumulates and recalls", () => {
     const state = run(k("5", "M+", "3", "M-", "MR"));
     expect(state.display).toBe("2");
-    expect(state.memory).toBe(2);
+    expect(state.memory).toBe("2");
     expect(state.tape).toEqual(["5M+", "3M-", "2MR"]);
   });
 
@@ -127,6 +158,60 @@ describe("tape", () => {
     const state = run(k("12+3", "CLEAR TAPE", "="));
     expect(state.display).toBe("15");
     expect(state.tape).toEqual(["3+", R, "15="]);
+  });
+});
+
+describe("paste", () => {
+  const paste = (text: string, from: CalcState = initialCalcState) => press(from, { paste: text });
+
+  it.each([
+    ["1,234.5", "1,234.5"],
+    ["  -42 ", "-42"],
+    ["+7", "7"],
+    [".25", "0.25"],
+    ["12.50", "12.50"],
+    ["0.1234567890123", "0.123456789012"],
+    ["123456789012", "123,456,789,012"],
+  ])("%s shows %s", (text, display) => {
+    const state = paste(text);
+    expect(state.display).toBe(display);
+    expect(state.error).toBeNull();
+    expect(state.tape).toEqual([]);
+  });
+
+  it.each([
+    ["abc", "Paste Error"],
+    ["$100", "Paste Error"],
+    ["12 34", "Paste Error"],
+    ["", "Paste Error"],
+    ["1234567890123", "Overflow Error"],
+    ["1e5", "Overflow Error"],
+  ])("%s is an error: %s", (text, message) => {
+    const state = paste(text, run(k("5+")));
+    expect(state.display).toBe(message);
+    expect(state.error).toBe(message);
+    expect(state.tape).toEqual(["5", message]);
+    // The calculation in progress is gone, as after any error.
+    expect(state.op).toBeNull();
+  });
+
+  it("works as the right-hand side of a pending operation", () => {
+    const state = run(k("="), paste("1,000", run(k("250+"))));
+    expect(state.display).toBe("1,250");
+    expect(state.tape).toEqual(["250", "1,000+", R, "1,250="]);
+  });
+
+  it("is replaced by the next digit typed, as a result is", () => {
+    expect(run(k("3"), paste("12")).display).toBe("3");
+  });
+
+  it("is extended by digits when pasted in the middle of a number", () => {
+    expect(run(k("3"), paste("12", run(k("9")))).display).toBe("123");
+  });
+
+  it("does nothing while an error is showing", () => {
+    const error = run(k("1÷0="));
+    expect(paste("5", error)).toEqual(error);
   });
 });
 
@@ -161,17 +246,30 @@ describe("splitting a tape line", () => {
 describe("keyboard", () => {
   it.each([
     ["7", "7"],
+    [".", "."],
+    ["+", "+"],
+    ["-", "-"],
+    ["_", "-"],
     ["*", "×"],
     ["/", "÷"],
+    ["?", "÷"],
+    ["%", "%"],
+    ["=", "="],
     ["Enter", "="],
     ["Backspace", "⌫"],
-    ["Delete", "CE"],
+    ["Delete", "DEL"],
   ])("%s is %s", (key, expected) => {
     expect(keyFromKeyboard(key)).toBe(expected);
   });
 
+  it("takes the keypad's decimal key as a point, whatever it types", () => {
+    expect(keyFromKeyboard(",", "NumpadDecimal")).toBe(".");
+    expect(keyFromKeyboard(",", "Comma")).toBeNull();
+  });
+
   it("ignores keys that are not on the calculator", () => {
-    expect(keyFromKeyboard("a")).toBeNull();
-    expect(keyFromKeyboard("Tab")).toBeNull();
+    for (const key of ["a", "x", "X", ",", "Escape", "Tab", " "]) {
+      expect(keyFromKeyboard(key)).toBeNull();
+    }
   });
 });

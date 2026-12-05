@@ -88,7 +88,7 @@ export function JournalEntry({ journal, number }: { journal: JournalBlock; numbe
           label="No Entry Required"
           className="exam-confirm exam-confirm--small"
           backdrop="heavy"
-          onClose={() => setConfirming(false)}
+          onEscape={() => setConfirming(false)}
         >
           <div className="exam-confirm__body">
             <h2 className="exam-confirm__heading" tabIndex={-1} data-autofocus>

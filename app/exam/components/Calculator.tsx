@@ -1,17 +1,28 @@
-import { type Dispatch, type ReactNode, useEffect, useId, useRef, useState } from "react";
+import {
+  type Dispatch,
+  type ReactNode,
+  useEffect,
+  useId,
+  useReducer,
+  useRef,
+  useState,
+} from "react";
 
 import {
+  type CalcAction,
   type CalcKey,
   type CalcState,
-  formatNumber,
+  initialCalcState,
   keyFromKeyboard,
+  press as pressKey,
   splitTapeLine,
 } from "../calculator/engine";
 import { BackspaceIcon } from "../icons";
+import { FloatingWindow } from "./FloatingWindow";
 
 interface CalculatorProps {
   state: CalcState;
-  press: Dispatch<CalcKey>;
+  press: Dispatch<CalcAction>;
 }
 
 interface KeyDef {
@@ -63,7 +74,52 @@ const KEYS: KeyDef[] = [
 export function Calculator({ state, press }: CalculatorProps) {
   const [tapeOpen, setTapeOpen] = useState(true);
   const tipId = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
   const tapeRef = useRef<HTMLDivElement>(null);
+  const latest = useRef(state);
+  latest.current = state;
+
+  // The calculator takes the keyboard whenever focus is anywhere in its window,
+  // title bar included, from the moment it opens. Listening on the document is
+  // what lets it also take a paste, which the browser sends to the page as a
+  // whole rather than to the button that has focus.
+  useEffect(() => {
+    const root = rootRef.current!;
+    const host = root.closest<HTMLElement>('[role="dialog"]') ?? root;
+    const focused = () => host.contains(document.activeElement);
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!focused() || event.altKey || event.defaultPrevented) return;
+      if (event.ctrlKey || event.metaKey) {
+        if (event.key.toLowerCase() !== "c") return;
+        // Text selected on the tape is copied as it is; otherwise, the display.
+        const selection = window.getSelection();
+        if (selection && !selection.isCollapsed && host.contains(selection.anchorNode)) return;
+        event.preventDefault();
+        const { display, error } = latest.current;
+        if (!error) navigator.clipboard?.writeText(display).catch(() => {});
+        return;
+      }
+      const key = keyFromKeyboard(event.key, event.code);
+      if (!key) return;
+      // Enter would otherwise also click whichever key has focus.
+      event.preventDefault();
+      press(key);
+    };
+
+    const onPaste = (event: ClipboardEvent) => {
+      if (!focused()) return;
+      event.preventDefault();
+      press({ paste: event.clipboardData?.getData("text/plain") ?? "" });
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("paste", onPaste);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("paste", onPaste);
+    };
+  }, [press]);
 
   // Keep the newest line of the tape in view, as a paper roll would.
   useEffect(() => {
@@ -72,17 +128,7 @@ export function Calculator({ state, press }: CalculatorProps) {
   }, [state.tape, tapeOpen]);
 
   return (
-    <div
-      className={`exam-calc${tapeOpen ? "" : " exam-calc--notape"}`}
-      onKeyDown={(event) => {
-        if (event.ctrlKey || event.metaKey || event.altKey) return;
-        const key = keyFromKeyboard(event.key);
-        if (!key) return;
-        // Enter would otherwise also click whichever key has focus.
-        event.preventDefault();
-        press(key);
-      }}
-    >
+    <div ref={rootRef} className={`exam-calc${tapeOpen ? "" : " exam-calc--notape"}`}>
       <div className="exam-calc__pad">
         <div className="exam-calc__tapebar">
           <span className="exam-calc__tapetoggle">
@@ -129,7 +175,7 @@ export function Calculator({ state, press }: CalculatorProps) {
         <div className="exam-calc__memory">
           <span className="exam-calc__memorylabel">MEM:</span>
           <span className="exam-calc__memoryvalue" aria-label="Memory">
-            {formatNumber(state.memory)}
+            {state.memory}
           </span>
         </div>
       </div>
@@ -151,5 +197,25 @@ export function Calculator({ state, press }: CalculatorProps) {
         </div>
       )}
     </div>
+  );
+}
+
+interface CalculatorWindowProps {
+  open: boolean;
+  front: boolean;
+  onActivate: () => void;
+  onClose: () => void;
+}
+
+/**
+ * The calculator in its window. It keeps its display, memory and tape while it
+ * is closed; a new key, given at each testlet, starts it again from zero.
+ */
+export function CalculatorWindow(props: CalculatorWindowProps) {
+  const [state, press] = useReducer(pressKey, initialCalcState);
+  return (
+    <FloatingWindow title="Calculator" className="exam-window--calculator" {...props}>
+      <Calculator state={state} press={press} />
+    </FloatingWindow>
   );
 }

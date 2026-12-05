@@ -8,10 +8,9 @@ import {
   useRef,
   useState,
 } from "react";
-import { Link, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 
-import { initialCalcState, press } from "./calculator/engine";
-import { Calculator } from "./components/Calculator";
+import { CalculatorWindow } from "./components/Calculator";
 import { ConfirmDialog, JumpList } from "./components/ConfirmDialog";
 import { FloatingWindow } from "./components/FloatingWindow";
 import { HeaderRibbon } from "./components/HeaderRibbon";
@@ -21,7 +20,7 @@ import { McqItem } from "./components/McqItem";
 import { Overview } from "./components/Overview";
 import { Toolbar } from "./components/Toolbar";
 import { ArrowIcon, BookmarkIcon } from "./icons";
-import { initialSession, isAttempted, scoreExam, sessionReducer } from "./session";
+import { initialSession, isAttempted, sessionReducer } from "./session";
 import { SimulationItem } from "./simulation/SimulationItem";
 import type { ResponseChanges } from "./simulation/types";
 import type { Exam } from "./types";
@@ -38,14 +37,14 @@ type FrontWindow = "calculator" | "spreadsheet" | "help" | "exhibits";
  * Counts down against a fixed deadline rather than by subtracting a second per
  * tick, so a throttled background tab cannot make the clock run slow.
  */
-function useCountdown(totalSeconds: number, running: boolean, restartKey: number) {
+function useCountdown(totalSeconds: number, running: boolean) {
   const [remaining, setRemaining] = useState(totalSeconds);
   const deadline = useRef(0);
 
   useEffect(() => {
     setRemaining(totalSeconds);
     deadline.current = Date.now() + totalSeconds * 1000;
-  }, [totalSeconds, restartKey]);
+  }, [totalSeconds]);
 
   useEffect(() => {
     if (!running) return;
@@ -53,33 +52,33 @@ function useCountdown(totalSeconds: number, running: boolean, restartKey: number
       setRemaining(Math.max(0, Math.ceil((deadline.current - Date.now()) / 1000)));
     const timer = setInterval(tick, 1000);
     return () => clearInterval(timer);
-  }, [running, restartKey]);
+  }, [running]);
 
   return remaining;
 }
 
-type Dialog = "overview" | "submit" | "close" | null;
+type Dialog = "overview" | "submit" | null;
 
 export function ExamShell({ exam }: { exam: Exam }) {
   const navigate = useNavigate();
   const reducer = useMemo(() => sessionReducer(exam), [exam]);
   const [session, dispatch] = useReducer(reducer, exam, initialSession);
-  const [calc, pressCalc] = useReducer(press, initialCalcState);
   const [calculatorOpen, setCalculatorOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   // The spreadsheet stays mounted once opened, so that closing it keeps its contents.
   const [spreadsheet, setSpreadsheet] = useState<"unused" | "open" | "closed">("unused");
   const [frontWindow, setFrontWindow] = useState<FrontWindow>("calculator");
   const [dialog, setDialog] = useState<Dialog>(null);
-  const [attempt, setAttempt] = useState(0);
 
-  const remaining = useCountdown(exam.durationSeconds, !session.finished, attempt);
+  const remaining = useCountdown(exam.durationSeconds, !session.finished);
   useEffect(() => {
-    if (remaining === 0 && !session.finished) {
-      setDialog(null);
-      dispatch({ type: "timeExpired" });
-    }
+    if (remaining === 0 && !session.finished) dispatch({ type: "timeExpired" });
   }, [remaining, session.finished]);
+  // The test ends when the last testlet is submitted or the clock runs out.
+  // There is no score screen: it goes straight back to the testbank.
+  useEffect(() => {
+    if (session.finished) navigate("/");
+  }, [session.finished, navigate]);
 
   const testlet = exam.testlets[session.testletIndex];
   const progress = session.progress[session.testletIndex];
@@ -90,13 +89,20 @@ export function ExamShell({ exam }: { exam: Exam }) {
 
   const goTo = (itemIndex: number) => dispatch({ type: "goTo", itemIndex });
   const skipped = testlet.questions.flatMap((q, i) => (isAttempted(progress, q) ? [] : [i]));
-  const score = session.finished ? scoreExam(exam, session) : null;
   const respond = useCallback(
     (questionId: string, changes: ResponseChanges) =>
       dispatch({ type: "respond", questionId, changes }),
     [],
   );
   const showExhibits = useCallback(() => setFrontWindow("exhibits"), []);
+  // The tools are put away when a testlet is submitted. The calculator and the
+  // spreadsheet are keyed by testlet, so each testlet starts with them cleared.
+  const toolsKey = String(session.testletIndex);
+  const putToolsAway = () => {
+    setCalculatorOpen(false);
+    setHelpOpen(false);
+    setSpreadsheet("unused");
+  };
 
   const itemArrows = (placement: "top" | "bottom") => (
     <>
@@ -141,8 +147,9 @@ export function ExamShell({ exam }: { exam: Exam }) {
       <HeaderRibbon
         title={exam.title}
         testletCount={exam.testlets.length}
-        activeTestlet={session.finished ? exam.testlets.length : session.testletIndex}
-        onClose={() => (session.finished ? navigate("/") : setDialog("close"))}
+        activeTestlet={session.testletIndex}
+        // As in the exam, this leaves at once, without asking.
+        onClose={() => navigate("/")}
       />
       <Toolbar
         secondsRemaining={remaining}
@@ -150,7 +157,6 @@ export function ExamShell({ exam }: { exam: Exam }) {
         spreadsheetOpen={spreadsheet === "open"}
         overviewOpen={dialog === "overview"}
         helpOpen={helpOpen}
-        active={!session.finished}
         onToggleCalculator={() => {
           setCalculatorOpen((open) => !open);
           setFrontWindow("calculator");
@@ -167,117 +173,78 @@ export function ExamShell({ exam }: { exam: Exam }) {
         onSubmit={() => setDialog("submit")}
       />
 
-      <main className={`exam-items${question.kind === "tbs" && !score ? " exam-items--tbs" : ""}`}>
-        {score ? (
-          <section className="exam-card exam-result" aria-labelledby="exam-result-heading">
-            <h1 id="exam-result-heading">
-              {remaining === 0 ? "Time has expired." : "Practice test complete."}
-            </h1>
-            <p className="exam-result__score">
-              You answered <strong>{score.questions.correct}</strong> of{" "}
-              <strong>{score.questions.total}</strong> questions correctly.
-              {score.responses.total > 0 && (
-                <>
-                  <br />
-                  In the simulations, <strong>{score.responses.correct}</strong> of{" "}
-                  <strong>{score.responses.total}</strong> responses were correct.
-                </>
-              )}
-            </p>
-            <div className="exam-result__actions">
-              <button
-                type="button"
-                className="exam-button"
-                onClick={() => {
-                  dispatch({ type: "restart" });
-                  setAttempt((n) => n + 1);
-                }}
-              >
-                Start Over
-              </button>
-              <Link to="/" className="exam-confirm__cancel">
-                Back to Testbank
-              </Link>
-            </div>
+      <main className={`exam-items${question.kind === "tbs" ? " exam-items--tbs" : ""}`}>
+        <ItemPager
+          testlet={testlet}
+          progress={progress}
+          itemIndex={session.itemIndex}
+          onGoTo={goTo}
+        />
+        {question.kind === "tbs" ? (
+          <section
+            className="exam-card exam-card--tbs"
+            aria-label={`Question ${session.itemIndex + 1}`}
+          >
+            <div className="exam-card__nav">{itemArrows("top")}</div>
+            {/* Every simulation of the testlet stays mounted, so each keeps its exhibits open. */}
+            {testlet.questions.map(
+              (q, i) =>
+                q.kind === "tbs" && (
+                  <SimulationItem
+                    key={q.id}
+                    question={q}
+                    active={i === session.itemIndex}
+                    responses={progress.responses[q.id]}
+                    onRespond={respond}
+                    exhibitsFront={frontWindow === "exhibits"}
+                    onActivateExhibits={showExhibits}
+                    footer={itemArrows("bottom")}
+                  />
+                ),
+            )}
           </section>
         ) : (
-          <>
-            <ItemPager
-              testlet={testlet}
-              progress={progress}
-              itemIndex={session.itemIndex}
-              onGoTo={goTo}
-            />
-            {question.kind === "tbs" ? (
-              <section
-                className="exam-card exam-card--tbs"
-                aria-label={`Question ${session.itemIndex + 1}`}
-              >
-                <div className="exam-card__nav">{itemArrows("top")}</div>
-                {/* Every simulation of the testlet stays mounted, so each keeps its exhibits open. */}
-                {testlet.questions.map(
-                  (q, i) =>
-                    q.kind === "tbs" && (
-                      <SimulationItem
-                        key={`${attempt}:${q.id}`}
-                        question={q}
-                        active={i === session.itemIndex}
-                        responses={progress.responses[q.id]}
-                        onRespond={respond}
-                        exhibitsFront={frontWindow === "exhibits"}
-                        onActivateExhibits={showExhibits}
-                        footer={itemArrows("bottom")}
-                      />
-                    ),
-                )}
-              </section>
-            ) : (
-              <section className="exam-card" aria-label={`Question ${session.itemIndex + 1}`}>
-                <div className="exam-card__nav">{itemArrows("top")}</div>
-                <div className="exam-card__body">
-                  <McqItem
-                    key={question.id}
-                    question={question}
-                    selected={progress.answers[question.id]}
-                    revealed={revealed}
-                    onSelect={(choiceId) =>
-                      dispatch({ type: "answer", questionId: question.id, choiceId })
-                    }
-                  />
-                </div>
-                <div className="exam-card__footer">
-                  {itemArrows("bottom")}
-                  <div className="exam-card__reveal">
-                    <button
-                      type="button"
-                      className={`exam-button${revealed ? " exam-button--on" : ""}`}
-                      onClick={() => dispatch({ type: "toggleReveal", questionId: question.id })}
-                    >
-                      {revealed ? "Hide Correct Answer" : "Show Correct Answer"}
-                    </button>
-                  </div>
-                </div>
-              </section>
-            )}
-          </>
+          <section className="exam-card" aria-label={`Question ${session.itemIndex + 1}`}>
+            <div className="exam-card__nav">{itemArrows("top")}</div>
+            <div className="exam-card__body">
+              <McqItem
+                key={question.id}
+                question={question}
+                selected={progress.answers[question.id]}
+                revealed={revealed}
+                onSelect={(choiceId) =>
+                  dispatch({ type: "answer", questionId: question.id, choiceId })
+                }
+              />
+            </div>
+            <div className="exam-card__footer">
+              {itemArrows("bottom")}
+              <div className="exam-card__reveal">
+                <button
+                  type="button"
+                  className={`exam-button${revealed ? " exam-button--on" : ""}`}
+                  onClick={() => dispatch({ type: "toggleReveal", questionId: question.id })}
+                >
+                  {revealed ? "Hide Correct Answer" : "Show Correct Answer"}
+                </button>
+              </div>
+            </div>
+          </section>
         )}
       </main>
 
-      <FloatingWindow
-        title="Calculator"
-        className="exam-window--calculator"
+      <CalculatorWindow
+        key={toolsKey}
         open={calculatorOpen}
         front={frontWindow === "calculator"}
         onActivate={() => setFrontWindow("calculator")}
         onClose={() => setCalculatorOpen(false)}
-      >
-        <Calculator state={calc} press={pressCalc} />
-      </FloatingWindow>
+      />
 
       {spreadsheet !== "unused" && (
         <Suspense fallback={null}>
           <SpreadsheetWindow
-            key={attempt}
+            key={toolsKey}
             open={spreadsheet === "open"}
             front={frontWindow === "spreadsheet"}
             onActivate={() => setFrontWindow("spreadsheet")}
@@ -320,6 +287,7 @@ export function ExamShell({ exam }: { exam: Exam }) {
           onCancel={() => setDialog(null)}
           onConfirm={() => {
             setDialog(null);
+            putToolsAway();
             dispatch({ type: "submitTestlet" });
           }}
         >
@@ -339,21 +307,6 @@ export function ExamShell({ exam }: { exam: Exam }) {
               </p>
             </>
           )}
-        </ConfirmDialog>
-      )}
-
-      {dialog === "close" && (
-        <ConfirmDialog
-          heading="Close this practice test?"
-          cancelLabel="Return to Test"
-          confirmLabel="Close Practice Test"
-          onCancel={() => setDialog(null)}
-          onConfirm={() => navigate("/")}
-        >
-          <p>
-            Your answers are not saved. If you close the test now, you will start again from the
-            first question next time.
-          </p>
         </ConfirmDialog>
       )}
     </div>

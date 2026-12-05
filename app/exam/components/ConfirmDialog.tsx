@@ -22,7 +22,7 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
       label={props.heading}
       className={`exam-confirm${brief ? " exam-confirm--brief" : ""}`}
       backdrop="heavy"
-      onClose={props.onCancel}
+      onEscape={props.onCancel}
     >
       <div className="exam-confirm__body" {...(brief ? focusHere : null)}>
         <h2 className="exam-confirm__heading" {...(brief ? null : focusHere)}>

@@ -17,7 +17,7 @@ export function Overview(props: OverviewProps) {
   const { testlet, progress } = props;
   const title = `Testlet ${props.testletNumber} Overview`;
   return (
-    <Modal label={title} className="exam-window exam-overview" backdrop="light" onClose={props.onClose}>
+    <Modal label={title} className="exam-window exam-overview" backdrop="light">
       <div className="exam-window__titlebar">
         <span className="exam-window__title">{title}</span>
         <button

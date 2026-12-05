@@ -37,7 +37,7 @@ const TOPICS: Topic[] = [
         </p>
         <p>
           There is no separate limit for a testlet or a question, so how you divide the time is up
-          to you. When the clock reaches 0:00 the test ends and your answers so far are scored.
+          to you. When the clock reaches 0:00 the test ends and you return to the testbank.
         </p>
       </>
     ),
@@ -120,8 +120,13 @@ const TOPICS: Topic[] = [
           </li>
         </ul>
         <p>
+          To highlight part of an exhibit, select the text with the mouse and choose Highlight from
+          the menu that appears. To remove highlighting, select any part of it and choose Remove
+          Highlight; each highlight the selection touches is removed whole.
+        </p>
+        <p>
           Exhibits belong to their task. They are put away when you go to another task and are as
-          you left them when you come back.
+          you left them, highlighting included, when you come back.
         </p>
       </>
     ),
@@ -217,7 +222,8 @@ const TOPICS: Topic[] = [
       <>
         <p>
           Select Calc. to open the calculator. Drag it by its title bar to move it. It stays open,
-          and keeps its numbers, as you move between questions.
+          and keeps its numbers, as you move between questions. Submitting a testlet closes it and
+          clears it, memory and tape included.
         </p>
         <ul>
           <li>
@@ -225,14 +231,21 @@ const TOPICS: Topic[] = [
             before addition: 2 + 3 × 4 = gives 20.
           </li>
           <li>
-            % turns the number on the display into that percentage of the running total: 200 + 10 %
-            shows 20, and = then gives 220.
+            % turns the number on the display into that percentage of the number before the
+            operator: 200 + 10 % shows 20, and = then gives 220.
           </li>
           <li>
             Pressing a second operator before entering a number does not replace the first. Press C
             and start again instead.
           </li>
-          <li>CE clears the number being entered. C clears the whole calculation.</li>
+          <li>
+            Pressing = again repeats the last operation on the display. A number entered after =
+            takes the place of the result: 2 + 3 = 4 = gives 7.
+          </li>
+          <li>
+            CE clears the number on the display, and C the whole calculation. The backspace key
+            removes the last digit, of a result too.
+          </li>
           <li>
             MS stores the display in memory, M+ and M- add it to or subtract it from memory, MR
             recalls memory, and MC clears it.
@@ -243,8 +256,11 @@ const TOPICS: Topic[] = [
           </li>
         </ul>
         <p>
-          With the calculator selected you can also type: digits, + - * /, Enter for =, Backspace,
-          and Delete for CE.
+          While the calculator is open and selected you can also type: digits, the point, + - * /
+          and %, Enter or = for =, and Backspace. Delete clears the display but keeps the operation
+          you chose. Ctrl+V pastes a number into the display, ignoring any commas; anything that
+          is not a number shows Paste Error. Ctrl+C copies the display. Close the calculator with
+          its × button or the Calculator button: Escape does not close it.
         </p>
       </>
     ),
@@ -256,7 +272,8 @@ const TOPICS: Topic[] = [
         <p>
           Select Spreadsheet to open a blank workbook for your own calculations. Nothing in it is
           graded. Drag it by its title bar to move it, and by its lower right corner to resize it.
-          Save &amp; Close puts it away with its contents, which stay for the rest of the exam.
+          Save &amp; Close puts it away with its contents, which stay until you submit the testlet:
+          each testlet starts with a blank workbook.
         </p>
         <ul>
           <li>
@@ -296,11 +313,16 @@ const TOPICS: Topic[] = [
       <>
         <p>
           Select Submit Testlet when you have finished the questions in a testlet. You are told if
-          any question is unanswered or still flagged, and can jump straight to it.
+          any question is unanswered, and can jump straight to it.
         </p>
         <p>
-          Submitting is final. Once you confirm, the next testlet opens and you cannot return to
-          the one you submitted.
+          Submitting is final. Once you confirm, you cannot return to the testlet you submitted.
+          The calculator, the spreadsheet and Help close, and the next testlet starts with the
+          calculator and the spreadsheet cleared.
+        </p>
+        <p>
+          Submitting the last testlet ends the test and returns you to the testbank. To check an
+          answer as you go, use Show Correct Answer.
         </p>
       </>
     ),

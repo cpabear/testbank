@@ -14,6 +14,7 @@ interface FloatingWindowProps {
 /**
  * A draggable tool window (the calculator, help). It does not block the page:
  * the question stays usable behind it, and it stays open across questions.
+ * Only its close button closes it: not Escape, and not a click elsewhere.
  */
 export function FloatingWindow(props: FloatingWindowProps) {
   const { open, onClose } = props;
@@ -60,9 +61,6 @@ export function FloatingWindow(props: FloatingWindowProps) {
       className={`exam-window${props.front ? " exam-window--front" : ""} ${props.className ?? ""}`}
       style={position ? { ...position, right: "auto" } : undefined}
       onPointerDownCapture={props.onActivate}
-      onKeyDown={(event) => {
-        if (event.key === "Escape") onClose();
-      }}
     >
       <div
         className="exam-window__titlebar"

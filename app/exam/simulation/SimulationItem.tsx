@@ -13,10 +13,12 @@ import { DocBlocks } from "./DocBlocks";
 import { DocumentReview } from "./DocumentReview";
 import { ExhibitBar } from "./ExhibitBar";
 import { ExhibitWindow } from "./ExhibitWindow";
+import { Highlightable } from "./Highlightable";
 import { JournalEntry } from "./JournalEntry";
 import { OptionListDialog } from "./OptionListDialog";
 import { ResponseGrid } from "./ResponseGrid";
 import { type Control, SimulationContext, type SimulationContextValue } from "./context";
+import type { Span } from "./highlight";
 import { type Rect, cascadeRect, tileRects } from "./layout";
 import type { DocBlock, ResponseChanges, Responses, TbsBlock, TbsQuestion } from "./types";
 
@@ -26,6 +28,7 @@ import "./simulation.css";
 const ANSWER_KEY = "answer-key";
 
 const NO_RESPONSES: Responses = {};
+const NO_HIGHLIGHTS: readonly Span[] = [];
 
 const viewport = () => ({ width: window.innerWidth, height: window.innerHeight });
 
@@ -78,6 +81,8 @@ export function SimulationItem(props: SimulationItemProps) {
   const [control, setControl] = useState<Control | null>(null);
   // The open exhibits from back to front.
   const [windows, setWindows] = useState<OpenWindow[]>([]);
+  // What is highlighted in each exhibit, kept while its window is closed.
+  const [highlights, setHighlights] = useState<Record<string, readonly Span[]>>({});
   const rootRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const scrollTop = useRef(0);
@@ -243,13 +248,18 @@ export function SimulationItem(props: SimulationItemProps) {
               onActivate={() => raise(link.id)}
               onClose={() => setWindows((now) => now.filter((w) => w.id !== link.id))}
             >
-              <div className="exam-doc">
-                {exhibit ? (
-                  <DocBlocks blocks={exhibit.blocks} />
-                ) : (
-                  <AnswerKey question={question} />
-                )}
-              </div>
+              <Highlightable
+                highlights={highlights[link.id] ?? NO_HIGHLIGHTS}
+                onChange={(spans) => setHighlights((now) => ({ ...now, [link.id]: spans }))}
+              >
+                <div className="exam-doc">
+                  {exhibit ? (
+                    <DocBlocks blocks={exhibit.blocks} />
+                  ) : (
+                    <AnswerKey question={question} />
+                  )}
+                </div>
+              </Highlightable>
             </ExhibitWindow>
           );
         })}

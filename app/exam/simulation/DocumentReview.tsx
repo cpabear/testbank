@@ -52,8 +52,7 @@ function ReviewPanel({ segment, saved, onAccept, onReset, onCancel }: PanelProps
       aria-labelledby={`${name}-title`}
       className="exam-review__panel"
       onKeyDown={(event) => {
-        if (event.key === "Escape") onCancel();
-        else if (event.key === "Enter" && !(event.target as HTMLElement).closest("button")) {
+        if (event.key === "Enter" && !(event.target as HTMLElement).closest("button")) {
           // Focus is about to return to the cell; without this the same key press would reopen it.
           event.preventDefault();
           accept();

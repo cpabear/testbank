@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { initialSession, isAttempted, scoreExam, sessionReducer } from "./session";
+import { initialSession, isAttempted, sessionReducer } from "./session";
 import type { TbsQuestion } from "./simulation/types";
 import type { Exam, McqQuestion } from "./types";
 
@@ -100,25 +100,20 @@ describe("simulation responses in a session", () => {
     reduce(before, { type: "respond", questionId: "s1", changes: { "g.B1": "7" } });
     expect(before.progress[1].responses).toEqual({});
   });
+});
 
-  it("scores questions and simulation responses apart", () => {
-    let state = reduce(start(), { type: "answer", questionId: "q1", choiceId: "B" });
-    state = reduce(state, { type: "submitTestlet" });
-    state = reduce(state, {
-      type: "respond",
-      questionId: "s1",
-      changes: { "g.B1": "1250", "g.C1": "0" },
-    });
-    expect(scoreExam(exam, state)).toEqual({
-      questions: { correct: 1, total: 1 },
-      responses: { correct: 1, total: 2 },
-    });
+describe("the end of the test", () => {
+  it("comes when the last testlet is submitted", () => {
+    const state = reduce(atSimulation(), { type: "submitTestlet" });
+    expect(state.finished).toBe(true);
+    expect(state.testletIndex).toBe(1);
   });
 
-  it("scores an untouched simulation as nothing right", () => {
-    expect(scoreExam(exam, start())).toEqual({
-      questions: { correct: 0, total: 1 },
-      responses: { correct: 0, total: 2 },
-    });
+  it("comes when the clock runs out", () => {
+    expect(reduce(start(), { type: "timeExpired" }).finished).toBe(true);
+  });
+
+  it("does not come before the last testlet is submitted", () => {
+    expect(atSimulation().finished).toBe(false);
   });
 });
