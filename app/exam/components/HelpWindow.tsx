@@ -33,7 +33,9 @@ const TOPICS: Topic[] = [
       <>
         <p>
           The clock in the upper left counts down the time left for the whole test, in hours and
-          minutes. It keeps running while tools and dialogs are open.
+          minutes. It keeps running while tools and dialogs are open, and during breaks, except
+          the standard break midway through a full-length test, which stops it for up to 15
+          minutes.
         </p>
         <p>
           There is no separate limit for a testlet or a question, so how you divide the time is up
@@ -120,8 +122,13 @@ const TOPICS: Topic[] = [
           </li>
         </ul>
         <p>
+          To highlight part of an exhibit, select the text with the mouse and choose Highlight from
+          the menu that appears. To remove highlighting, select any part of it and choose Remove
+          Highlight; each highlight the selection touches is removed whole.
+        </p>
+        <p>
           Exhibits belong to their task. They are put away when you go to another task and are as
-          you left them when you come back.
+          you left them, highlighting included, when you come back.
         </p>
       </>
     ),
@@ -217,7 +224,8 @@ const TOPICS: Topic[] = [
       <>
         <p>
           Select Calc. to open the calculator. Drag it by its title bar to move it. It stays open,
-          and keeps its numbers, as you move between questions.
+          and keeps its numbers, as you move between questions. Submitting a testlet closes it and
+          clears it, memory and tape included.
         </p>
         <ul>
           <li>
@@ -243,8 +251,9 @@ const TOPICS: Topic[] = [
           </li>
         </ul>
         <p>
-          With the calculator selected you can also type: digits, + - * /, Enter for =, Backspace,
-          and Delete for CE.
+          While the calculator is open and selected you can also type: digits, + - * /, Enter for
+          =, Backspace, and Delete for CE. Ctrl+V pastes a number into the display, ignoring any
+          commas; anything that is not a number shows Paste Error. Ctrl+C copies the display.
         </p>
       </>
     ),
@@ -256,7 +265,8 @@ const TOPICS: Topic[] = [
         <p>
           Select Spreadsheet to open a blank workbook for your own calculations. Nothing in it is
           graded. Drag it by its title bar to move it, and by its lower right corner to resize it.
-          Save &amp; Close puts it away with its contents, which stay for the rest of the exam.
+          Save &amp; Close puts it away with its contents, which stay until you submit the testlet:
+          each testlet starts with a blank workbook.
         </p>
         <ul>
           <li>
@@ -296,11 +306,36 @@ const TOPICS: Topic[] = [
       <>
         <p>
           Select Submit Testlet when you have finished the questions in a testlet. You are told if
-          any question is unanswered or still flagged, and can jump straight to it.
+          any question is unanswered, and can jump straight to it.
         </p>
         <p>
-          Submitting is final. Once you confirm, the next testlet opens and you cannot return to
-          the one you submitted.
+          Submitting is final. Once you confirm, you cannot return to the testlet you submitted.
+          The calculator, the spreadsheet and Help close, and the next testlet starts with the
+          calculator and the spreadsheet cleared.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Breaks",
+    body: (
+      <>
+        <p>
+          After you submit a testlet, and before the next one starts, you are offered a break.
+          Select Take a Break to take it, or Continue Exam to go straight on. The tools are not
+          available between testlets.
+        </p>
+        <ul>
+          <li>During an optional break, the exam clock keeps running.</li>
+          <li>
+            The standard break, midway through a full-length test, stops the clock for up to 15
+            minutes. A countdown shows what is left of it; when it runs out, the clock starts again.
+          </li>
+          <li>Select Continue Exam to end a break and start the next testlet.</li>
+        </ul>
+        <p>
+          On test day you would sign out with the test center staff, and show your ID and enter
+          your launch code to come back. This practice test skips those steps.
         </p>
       </>
     ),

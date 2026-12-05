@@ -188,3 +188,22 @@ export function ClockFace(props: IconProps) {
     </svg>
   );
 }
+
+/** A stopwatch with speed lines, for the break screen. */
+export function StopwatchIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 60 48" width="60" height="48" {...base} {...props}>
+      <path
+        d="M2 22h12M5 28h10M8 34h8"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+      <circle cx="38" cy="27" r="17" fill="none" stroke="currentColor" strokeWidth="4" />
+      <path d="M34 4h8M38 4v6M51 11l3-3" fill="none" stroke="currentColor" strokeWidth="4" />
+      <path d="M38 27V17" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
+      <circle cx="38" cy="27" r="3" fill="currentColor" />
+    </svg>
+  );
+}

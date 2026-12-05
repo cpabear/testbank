@@ -23,8 +23,10 @@ The exam screen, for multiple-choice questions and task-based simulations:
   beside it, with exhibits that open in windows you can drag, resize, cascade
   and tile. A task is answered through option lists, numeric entry, document
   review (keep, replace or delete marked text) and journal entries
-- a four-function **calculator** with memory, a paper tape and keyboard input,
-  in a window you can drag
+- **highlighting** in exhibits: select text and choose Highlight or Remove
+  Highlight. Highlights stay while the exhibit is closed or another task is open
+- a four-function **calculator** with memory, a paper tape, keyboard input and
+  paste and copy (Ctrl+V, Ctrl+C), in a window you can drag
 - a scratch **spreadsheet** in a window you can drag and resize, with a ribbon,
   formula bar and menus laid out like the exam's: formulas with more than 180
   functions and defined names, number formats, fonts, borders and merged cells,
@@ -33,7 +35,13 @@ The exam screen, for multiple-choice questions and task-based simulations:
   protection, frozen panes and several sheets
 - the **Overview** of a testlet (attempted, flagged, current)
 - a **Help** window
-- the Submit Testlet dialog, which lists skipped and flagged questions
+- the Submit Testlet dialog, which lists skipped questions. Submitting closes
+  the tools, and the next testlet starts with the calculator and the
+  spreadsheet cleared
+- **breaks** between testlets: an optional break, with the exam clock running,
+  after each testlet, except that the break after the third testlet of the AUD
+  sample stops the clock for up to 15 minutes. There is no launch code to enter
+  on the way back
 - Show Correct Answer, as on a practice test: for a simulation it opens the
   answers and the reasoning for each as one more exhibit
 
@@ -41,8 +49,8 @@ The AUD sample test has two testlets of multiple-choice questions and three of
 simulations, two in each. The question banks hold multiple-choice questions only
 so far.
 
-Not here yet: saved progress, accounts, highlighting text in an exhibit, and
-simulations that are answered with research in the authoritative literature.
+Not here yet: saved progress, accounts, and simulations that are answered with
+research in the authoritative literature.
 
 The spreadsheet has every command the sample test's spreadsheet shows. A few
 do less than the sample's:

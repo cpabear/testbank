@@ -130,6 +130,61 @@ describe("tape", () => {
   });
 });
 
+describe("paste", () => {
+  const paste = (text: string, from: CalcState = initialCalcState) => press(from, { paste: text });
+
+  it.each([
+    ["1,234.5", "1,234.5", 1234.5],
+    ["  -42 ", "-42", -42],
+    ["+7", "7", 7],
+    [".25", "0.25", 0.25],
+    ["12.50", "12.50", 12.5],
+    ["0.1234567890123", "0.123456789012", 0.123456789012],
+    ["123456789012", "123,456,789,012", 123456789012],
+  ])("%s shows %s", (text, display, value) => {
+    const state = paste(text);
+    expect(state.display).toBe(display);
+    expect(state.value).toBe(value);
+    expect(state.error).toBeNull();
+    expect(state.tape).toEqual([]);
+  });
+
+  it.each([
+    ["abc", "Paste Error"],
+    ["$100", "Paste Error"],
+    ["12 34", "Paste Error"],
+    ["", "Paste Error"],
+    ["1234567890123", "Overflow Error"],
+    ["1e5", "Overflow Error"],
+  ])("%s is an error: %s", (text, message) => {
+    const state = paste(text, run(k("5+")));
+    expect(state.display).toBe(message);
+    expect(state.error).toBe(message);
+    expect(state.tape).toEqual(["5", message]);
+    // The calculation in progress is gone, as after any error.
+    expect(state.op).toBeNull();
+  });
+
+  it("works as the right-hand side of a pending operation", () => {
+    const state = run(k("="), paste("1,000", run(k("250+"))));
+    expect(state.display).toBe("1,250");
+    expect(state.tape).toEqual(["250", "1,000+", R, "1,250="]);
+  });
+
+  it("is replaced by the next digit typed, as a result is", () => {
+    expect(run(k("3"), paste("12")).display).toBe("3");
+  });
+
+  it("is extended by digits when pasted in the middle of a number", () => {
+    expect(run(k("3"), paste("12", run(k("9")))).display).toBe("123");
+  });
+
+  it("does nothing while an error is showing", () => {
+    const error = run(k("1÷0="));
+    expect(paste("5", error)).toEqual(error);
+  });
+});
+
 describe("splitting a tape line", () => {
   it.each([
     ["420,000", "420,000", ""],

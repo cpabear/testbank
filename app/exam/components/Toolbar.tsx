@@ -15,6 +15,8 @@ interface ToolbarProps {
   onSubmit: () => void;
   /** False once the exam is over, when there is nothing left to submit or review. */
   active: boolean;
+  /** False between testlets: a break screen shows only the clock. */
+  showTools: boolean;
 }
 
 /** The countdown shows hours and minutes, never seconds. */
@@ -65,46 +67,50 @@ export function Toolbar(props: ToolbarProps) {
         </span>
       </div>
 
-      <div className="exam-tools">
-        <Tool
-          name="calculator"
-          label="Calc."
-          icon={<CalculatorIcon />}
-          pressed={props.calculatorOpen}
-          onClick={props.onToggleCalculator}
-        />
-        <Tool
-          name="spreadsheet"
-          label="Spreadsheet"
-          icon={<SpreadsheetIcon />}
-          pressed={props.spreadsheetOpen}
-          onClick={props.onToggleSpreadsheet}
-        />
-        <Tool
-          name="overview"
-          label="Overview"
-          icon={<OverviewIcon />}
-          pressed={props.overviewOpen}
-          disabled={!props.active}
-          onClick={props.onOpenOverview}
-        />
-        <Tool
-          name="help"
-          label="Help"
-          icon={<HelpIcon />}
-          pressed={props.helpOpen}
-          onClick={props.onToggleHelp}
-        />
-      </div>
+      {props.showTools && (
+        <>
+          <div className="exam-tools">
+            <Tool
+              name="calculator"
+              label="Calc."
+              icon={<CalculatorIcon />}
+              pressed={props.calculatorOpen}
+              onClick={props.onToggleCalculator}
+            />
+            <Tool
+              name="spreadsheet"
+              label="Spreadsheet"
+              icon={<SpreadsheetIcon />}
+              pressed={props.spreadsheetOpen}
+              onClick={props.onToggleSpreadsheet}
+            />
+            <Tool
+              name="overview"
+              label="Overview"
+              icon={<OverviewIcon />}
+              pressed={props.overviewOpen}
+              disabled={!props.active}
+              onClick={props.onOpenOverview}
+            />
+            <Tool
+              name="help"
+              label="Help"
+              icon={<HelpIcon />}
+              pressed={props.helpOpen}
+              onClick={props.onToggleHelp}
+            />
+          </div>
 
-      <button
-        type="button"
-        className="exam-submit"
-        disabled={!props.active}
-        onClick={props.onSubmit}
-      >
-        Submit Testlet
-      </button>
+          <button
+            type="button"
+            className="exam-submit"
+            disabled={!props.active}
+            onClick={props.onSubmit}
+          >
+            Submit Testlet
+          </button>
+        </>
+      )}
     </div>
   );
 }

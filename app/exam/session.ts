@@ -11,13 +11,22 @@ export interface TestletProgress {
   reminders: Record<string, true>;
 }
 
+/**
+ * Between testlets, the break screen comes before the next testlet: first the
+ * offer of a break, then the break itself if the candidate takes it.
+ */
+export type BreakStage = "offered" | "taking";
+
 export interface SessionState {
+  /** The testlet in progress; during a break, the one that follows it. */
   testletIndex: number;
   itemIndex: number;
   /** One entry per testlet, in order. */
   progress: TestletProgress[];
   /** Question ids whose correct answer is being shown. */
   revealed: Record<string, true>;
+  /** Set from the submission of a testlet until the next one starts. */
+  breakStage: BreakStage | null;
   /** Set once the last testlet is submitted or the clock runs out. */
   finished: boolean;
 }
@@ -29,6 +38,8 @@ export type SessionAction =
   | { type: "toggleReveal"; questionId: string }
   | { type: "goTo"; itemIndex: number }
   | { type: "submitTestlet" }
+  | { type: "takeBreak" }
+  | { type: "endBreak" }
   | { type: "timeExpired" }
   | { type: "restart" };
 
@@ -38,8 +49,18 @@ export function initialSession(exam: Exam): SessionState {
     itemIndex: 0,
     progress: exam.testlets.map(() => ({ answers: {}, responses: {}, reminders: {} })),
     revealed: {},
+    breakStage: null,
     finished: false,
   };
+}
+
+/**
+ * Which break is on screen: the standard one, which stops the exam clock for up
+ * to 15 minutes, or an optional one, during which the clock keeps running.
+ */
+export function breakKind(exam: Exam, state: SessionState): "standard" | "optional" | null {
+  if (state.breakStage === null) return null;
+  return state.testletIndex === exam.standardBreakAfter ? "standard" : "optional";
 }
 
 function toggle(set: Record<string, true>, id: string): Record<string, true> {
@@ -100,10 +121,20 @@ export function sessionReducer(exam: Exam) {
       }
       case "submitTestlet":
         // A submitted testlet cannot be returned to, as in the exam.
+        if (state.breakStage !== null || state.finished) return state;
         if (state.testletIndex >= exam.testlets.length - 1) return { ...state, finished: true };
-        return { ...state, testletIndex: state.testletIndex + 1, itemIndex: 0 };
+        return {
+          ...state,
+          testletIndex: state.testletIndex + 1,
+          itemIndex: 0,
+          breakStage: "offered",
+        };
+      case "takeBreak":
+        return state.breakStage === "offered" ? { ...state, breakStage: "taking" } : state;
+      case "endBreak":
+        return { ...state, breakStage: null };
       case "timeExpired":
-        return { ...state, finished: true };
+        return { ...state, breakStage: null, finished: true };
       case "restart":
         return initialSession(exam);
     }

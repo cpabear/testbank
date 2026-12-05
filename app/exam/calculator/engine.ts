@@ -16,6 +16,9 @@
  * - The tape is an adding-machine roll: the first number alone, then each
  *   later number followed by the operator that consumed it, a rule, and the
  *   result followed by "=".
+ * - A number can be pasted in (Ctrl+V). Commas are ignored; anything else that
+ *   is not a plain number is a "Paste Error", and one too long to show is an
+ *   "Overflow Error".
  */
 
 export type Operator = "+" | "-" | "×" | "÷";
@@ -28,6 +31,9 @@ export type CalcKey =
   | "⌫" | "CE" | "C"
   | "MC" | "MR" | "MS" | "M+" | "M-"
   | "CLEAR TAPE";
+
+/** A key press, or text pasted from the clipboard. */
+export type CalcAction = CalcKey | { paste: string };
 
 /** The tape line printed under an operation, before its result: a row of hyphens. */
 export const TAPE_RULE = "--------------------------------";
@@ -267,7 +273,41 @@ function storeInMemory(s: CalcState, memory: number, label: string): CalcState |
   };
 }
 
-export function press(s: CalcState, key: CalcKey): CalcState {
+/** A pasted number: optional sign, digits with at most one point, and maybe an exponent. */
+const PASTED_NUMBER = /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i;
+
+function pasteNumber(s: CalcState, text: string): CalcState {
+  if (s.error) return s;
+  const raw = text.trim().replace(/,/g, "");
+  if (!PASTED_NUMBER.test(raw)) return fail(s, s.tape, "Paste Error");
+
+  let entry = raw.replace(/^\+/, "").replace(/^(-?)\./, (_, sign: string) => `${sign}0.`);
+  // Too long to show as pasted: integers stay whole, fractions are rounded.
+  if (entry.replace("-", "").length > MAX_DIGITS && !entry.endsWith(".")) {
+    const n = Number(entry);
+    entry = Number.isInteger(n) ? String(n) : String(Number(n.toPrecision(MAX_DIGITS)));
+  }
+  // The display never shows an exponent: 1e5 pasted, or 1e-7 after rounding.
+  if (/e/i.test(entry)) return fail(s, s.tape, "Overflow Error");
+  const value = Number(entry);
+  // A leading "0." does not count against a number between -1 and 1.
+  const allowed = Math.abs(value) < 1 ? MAX_DIGITS + 1 : MAX_DIGITS;
+  if (entry.replace(/[.-]/g, "").length > allowed) return fail(s, s.tape, "Overflow Error");
+
+  return {
+    ...s,
+    // Mid-number, further digits go on the end of what was pasted; otherwise
+    // the next digit starts a new number, as after a result.
+    entry: s.entry === null ? null : entry,
+    value: value === 0 ? 0 : value,
+    display: formatEntry(entry),
+    hasOperand: true,
+  };
+}
+
+export function press(s: CalcState, action: CalcAction): CalcState {
+  if (typeof action === "object") return pasteNumber(s, action.paste);
+  const key = action;
   switch (key) {
     case "CLEAR TAPE":
       return { ...s, tape: [] };

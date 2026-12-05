@@ -116,3 +116,35 @@ export function GripIcon(props: IconProps) {
     </svg>
   );
 }
+
+/** A marker pen, drawing a line under itself. */
+export function MarkerIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" width="16" height="16" {...base} {...props}>
+      <path
+        d="M10.5 1.5l4 4-7.5 7.5H3v-4z M9 3l4 4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinejoin="round"
+      />
+      <path d="M1 15h14" stroke="#e0c000" strokeWidth="2" />
+    </svg>
+  );
+}
+
+/** A marker pen, struck through. */
+export function UnmarkIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" width="16" height="16" {...base} {...props}>
+      <path
+        d="M10.5 1.5l4 4-7.5 7.5H3v-4z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinejoin="round"
+      />
+      <path d="M1.5 1.5l13 13" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}

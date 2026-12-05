@@ -52,6 +52,12 @@ export interface Exam {
   subtitle?: string;
   durationSeconds: number;
   testlets: Testlet[];
+  /**
+   * The number of testlets after which the break stops the exam clock, for up
+   * to 15 minutes, as at the midpoint of a CPA Exam section. The breaks after
+   * the other testlets leave it running.
+   */
+  standardBreakAfter?: number;
 }
 
 /** The first line of a question, for the overview list. */

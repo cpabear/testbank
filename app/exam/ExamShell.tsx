@@ -10,8 +10,8 @@ import {
 } from "react";
 import { Link, useNavigate } from "react-router";
 
-import { initialCalcState, press } from "./calculator/engine";
-import { Calculator } from "./components/Calculator";
+import { BreakScreen } from "./components/BreakScreen";
+import { CalculatorWindow } from "./components/Calculator";
 import { ConfirmDialog, JumpList } from "./components/ConfirmDialog";
 import { FloatingWindow } from "./components/FloatingWindow";
 import { HeaderRibbon } from "./components/HeaderRibbon";
@@ -21,7 +21,7 @@ import { McqItem } from "./components/McqItem";
 import { Overview } from "./components/Overview";
 import { Toolbar } from "./components/Toolbar";
 import { ArrowIcon, BookmarkIcon } from "./icons";
-import { initialSession, isAttempted, scoreExam, sessionReducer } from "./session";
+import { breakKind, initialSession, isAttempted, scoreExam, sessionReducer } from "./session";
 import { SimulationItem } from "./simulation/SimulationItem";
 import type { ResponseChanges } from "./simulation/types";
 import type { Exam } from "./types";
@@ -34,25 +34,35 @@ const SpreadsheetWindow = lazy(() => import("./spreadsheet/ui/SpreadsheetWindow"
 /** What can lie in front: one of the tools, or a simulation's exhibits as a group. */
 type FrontWindow = "calculator" | "spreadsheet" | "help" | "exhibits";
 
+/** The standard break stops the exam clock for up to this long. */
+const STANDARD_BREAK_SECONDS = 15 * 60;
+
 /**
- * Counts down against a fixed deadline rather than by subtracting a second per
- * tick, so a throttled background tab cannot make the clock run slow.
+ * Counts down against a deadline rather than by subtracting a second per tick,
+ * so a throttled background tab cannot make the clock run slow. Stopped, it
+ * keeps what was left to the millisecond, and goes on from there when started.
  */
 function useCountdown(totalSeconds: number, running: boolean, restartKey: number) {
   const [remaining, setRemaining] = useState(totalSeconds);
-  const deadline = useRef(0);
+  const leftMs = useRef(totalSeconds * 1000);
 
   useEffect(() => {
+    leftMs.current = totalSeconds * 1000;
     setRemaining(totalSeconds);
-    deadline.current = Date.now() + totalSeconds * 1000;
   }, [totalSeconds, restartKey]);
 
   useEffect(() => {
     if (!running) return;
-    const tick = () =>
-      setRemaining(Math.max(0, Math.ceil((deadline.current - Date.now()) / 1000)));
+    const deadline = Date.now() + leftMs.current;
+    const tick = () => {
+      leftMs.current = Math.max(0, deadline - Date.now());
+      setRemaining(Math.ceil(leftMs.current / 1000));
+    };
     const timer = setInterval(tick, 1000);
-    return () => clearInterval(timer);
+    return () => {
+      clearInterval(timer);
+      tick();
+    };
   }, [running, restartKey]);
 
   return remaining;
@@ -64,7 +74,6 @@ export function ExamShell({ exam }: { exam: Exam }) {
   const navigate = useNavigate();
   const reducer = useMemo(() => sessionReducer(exam), [exam]);
   const [session, dispatch] = useReducer(reducer, exam, initialSession);
-  const [calc, pressCalc] = useReducer(press, initialCalcState);
   const [calculatorOpen, setCalculatorOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   // The spreadsheet stays mounted once opened, so that closing it keeps its contents.
@@ -73,7 +82,12 @@ export function ExamShell({ exam }: { exam: Exam }) {
   const [dialog, setDialog] = useState<Dialog>(null);
   const [attempt, setAttempt] = useState(0);
 
-  const remaining = useCountdown(exam.durationSeconds, !session.finished, attempt);
+  const onBreak = session.breakStage !== null;
+  const kind = breakKind(exam, session);
+  const onStandardBreak = kind === "standard" && session.breakStage === "taking";
+  const breakRemaining = useCountdown(STANDARD_BREAK_SECONDS, onStandardBreak, attempt);
+  const clockStopped = onStandardBreak && breakRemaining > 0;
+  const remaining = useCountdown(exam.durationSeconds, !session.finished && !clockStopped, attempt);
   useEffect(() => {
     if (remaining === 0 && !session.finished) {
       setDialog(null);
@@ -97,6 +111,14 @@ export function ExamShell({ exam }: { exam: Exam }) {
     [],
   );
   const showExhibits = useCallback(() => setFrontWindow("exhibits"), []);
+  // The tools are put away when a testlet is submitted. The calculator and the
+  // spreadsheet are keyed by testlet, so each testlet starts with them cleared.
+  const toolsKey = `${attempt}:${session.testletIndex}`;
+  const putToolsAway = () => {
+    setCalculatorOpen(false);
+    setHelpOpen(false);
+    setSpreadsheet("unused");
+  };
 
   const itemArrows = (placement: "top" | "bottom") => (
     <>
@@ -141,7 +163,8 @@ export function ExamShell({ exam }: { exam: Exam }) {
       <HeaderRibbon
         title={exam.title}
         testletCount={exam.testlets.length}
-        activeTestlet={session.finished ? exam.testlets.length : session.testletIndex}
+        submitted={session.finished ? exam.testlets.length : session.testletIndex}
+        inProgress={!session.finished && !onBreak}
         onClose={() => (session.finished ? navigate("/") : setDialog("close"))}
       />
       <Toolbar
@@ -151,6 +174,7 @@ export function ExamShell({ exam }: { exam: Exam }) {
         overviewOpen={dialog === "overview"}
         helpOpen={helpOpen}
         active={!session.finished}
+        showTools={!onBreak}
         onToggleCalculator={() => {
           setCalculatorOpen((open) => !open);
           setFrontWindow("calculator");
@@ -167,7 +191,9 @@ export function ExamShell({ exam }: { exam: Exam }) {
         onSubmit={() => setDialog("submit")}
       />
 
-      <main className={`exam-items${question.kind === "tbs" && !score ? " exam-items--tbs" : ""}`}>
+      <main
+        className={`exam-items${question.kind === "tbs" && !score && !onBreak ? " exam-items--tbs" : ""}`}
+      >
         {score ? (
           <section className="exam-card exam-result" aria-labelledby="exam-result-heading">
             <h1 id="exam-result-heading">
@@ -191,6 +217,7 @@ export function ExamShell({ exam }: { exam: Exam }) {
                 onClick={() => {
                   dispatch({ type: "restart" });
                   setAttempt((n) => n + 1);
+                  putToolsAway();
                 }}
               >
                 Start Over
@@ -200,6 +227,15 @@ export function ExamShell({ exam }: { exam: Exam }) {
               </Link>
             </div>
           </section>
+        ) : kind && session.breakStage ? (
+          <BreakScreen
+            kind={kind}
+            stage={session.breakStage}
+            breakSecondsRemaining={breakRemaining}
+            onTakeBreak={() => dispatch({ type: "takeBreak" })}
+            onContinue={() => dispatch({ type: "endBreak" })}
+            onQuit={() => setDialog("close")}
+          />
         ) : (
           <>
             <ItemPager
@@ -263,21 +299,18 @@ export function ExamShell({ exam }: { exam: Exam }) {
         )}
       </main>
 
-      <FloatingWindow
-        title="Calculator"
-        className="exam-window--calculator"
+      <CalculatorWindow
+        key={toolsKey}
         open={calculatorOpen}
         front={frontWindow === "calculator"}
         onActivate={() => setFrontWindow("calculator")}
         onClose={() => setCalculatorOpen(false)}
-      >
-        <Calculator state={calc} press={pressCalc} />
-      </FloatingWindow>
+      />
 
       {spreadsheet !== "unused" && (
         <Suspense fallback={null}>
           <SpreadsheetWindow
-            key={attempt}
+            key={toolsKey}
             open={spreadsheet === "open"}
             front={frontWindow === "spreadsheet"}
             onActivate={() => setFrontWindow("spreadsheet")}
@@ -320,6 +353,7 @@ export function ExamShell({ exam }: { exam: Exam }) {
           onCancel={() => setDialog(null)}
           onConfirm={() => {
             setDialog(null);
+            putToolsAway();
             dispatch({ type: "submitTestlet" });
           }}
         >
