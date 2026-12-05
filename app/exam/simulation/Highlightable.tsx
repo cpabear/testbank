@@ -78,27 +78,19 @@ export function Highlightable({ highlights, onChange, children }: HighlightableP
     };
   }, [supported]);
 
-  // The menu goes away with a click elsewhere, a scroll, or Escape.
+  // The menu goes away with a click elsewhere or a scroll. Escape leaves it, as in the exam.
   useEffect(() => {
     if (!menu) return;
     const dismiss = () => setMenu(null);
     const onPointerDown = (event: PointerEvent) => {
       if (!menuRef.current?.contains(event.target as Node)) dismiss();
     };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      // Escape closes the menu, not the window it is in.
-      event.stopPropagation();
-      dismiss();
-    };
     document.addEventListener("pointerdown", onPointerDown, true);
     document.addEventListener("scroll", dismiss, true);
-    document.addEventListener("keydown", onKeyDown, true);
     window.addEventListener("resize", dismiss);
     return () => {
       document.removeEventListener("pointerdown", onPointerDown, true);
       document.removeEventListener("scroll", dismiss, true);
-      document.removeEventListener("keydown", onKeyDown, true);
       window.removeEventListener("resize", dismiss);
     };
   }, [menu]);

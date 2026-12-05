@@ -57,7 +57,7 @@ function useCountdown(totalSeconds: number, running: boolean, restartKey: number
   return remaining;
 }
 
-type Dialog = "overview" | "submit" | "close" | null;
+type Dialog = "overview" | "submit" | null;
 
 export function ExamShell({ exam }: { exam: Exam }) {
   const navigate = useNavigate();
@@ -148,7 +148,8 @@ export function ExamShell({ exam }: { exam: Exam }) {
         title={exam.title}
         testletCount={exam.testlets.length}
         activeTestlet={session.finished ? exam.testlets.length : session.testletIndex}
-        onClose={() => (session.finished ? navigate("/") : setDialog("close"))}
+        // As in the exam, this leaves at once, without asking.
+        onClose={() => navigate("/")}
       />
       <Toolbar
         secondsRemaining={remaining}
@@ -344,21 +345,6 @@ export function ExamShell({ exam }: { exam: Exam }) {
               </p>
             </>
           )}
-        </ConfirmDialog>
-      )}
-
-      {dialog === "close" && (
-        <ConfirmDialog
-          heading="Close this practice test?"
-          cancelLabel="Return to Test"
-          confirmLabel="Close Practice Test"
-          onCancel={() => setDialog(null)}
-          onConfirm={() => navigate("/")}
-        >
-          <p>
-            Your answers are not saved. If you close the test now, you will start again from the
-            first question next time.
-          </p>
         </ConfirmDialog>
       )}
     </div>

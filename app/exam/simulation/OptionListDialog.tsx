@@ -63,9 +63,8 @@ export function OptionListDialog({
       className={`exam-optionlist${position ? " exam-optionlist--moved" : ""}`}
       style={position ?? undefined}
       onKeyDown={(event) => {
-        if (event.key === "Escape") onCancel();
         // Enter on a button presses that button; anywhere else it accepts.
-        else if (event.key === "Enter" && !(event.target as HTMLElement).closest("button")) {
+        if (event.key === "Enter" && !(event.target as HTMLElement).closest("button")) {
           // Focus is about to return to the cell; without this the same key press would reopen it.
           event.preventDefault();
           accept();

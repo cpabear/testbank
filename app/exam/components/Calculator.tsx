@@ -12,7 +12,6 @@ import {
   type CalcAction,
   type CalcKey,
   type CalcState,
-  formatNumber,
   initialCalcState,
   keyFromKeyboard,
   press as pressKey,
@@ -101,7 +100,7 @@ export function Calculator({ state, press }: CalculatorProps) {
         if (!error) navigator.clipboard?.writeText(display).catch(() => {});
         return;
       }
-      const key = keyFromKeyboard(event.key);
+      const key = keyFromKeyboard(event.key, event.code);
       if (!key) return;
       // Enter would otherwise also click whichever key has focus.
       event.preventDefault();
@@ -176,7 +175,7 @@ export function Calculator({ state, press }: CalculatorProps) {
         <div className="exam-calc__memory">
           <span className="exam-calc__memorylabel">MEM:</span>
           <span className="exam-calc__memoryvalue" aria-label="Memory">
-            {formatNumber(state.memory)}
+            {state.memory}
           </span>
         </div>
       </div>

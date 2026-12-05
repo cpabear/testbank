@@ -40,6 +40,9 @@ The exam screen, for multiple-choice questions and task-based simulations:
   spreadsheet cleared
 - Show Correct Answer, as on a practice test: for a simulation it opens the
   answers and the reasoning for each as one more exhibit
+- windows and dialogs close as the exam's do: with their own buttons, not
+  with Escape or a click outside them (only the Submit Testlet dialog closes
+  with Escape), and Close Practice Test leaves at once
 
 The AUD sample test has two testlets of multiple-choice questions and three of
 simulations, two in each. The question banks hold multiple-choice questions only

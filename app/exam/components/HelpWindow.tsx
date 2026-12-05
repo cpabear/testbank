@@ -231,14 +231,21 @@ const TOPICS: Topic[] = [
             before addition: 2 + 3 × 4 = gives 20.
           </li>
           <li>
-            % turns the number on the display into that percentage of the running total: 200 + 10 %
-            shows 20, and = then gives 220.
+            % turns the number on the display into that percentage of the number before the
+            operator: 200 + 10 % shows 20, and = then gives 220.
           </li>
           <li>
             Pressing a second operator before entering a number does not replace the first. Press C
             and start again instead.
           </li>
-          <li>CE clears the number being entered. C clears the whole calculation.</li>
+          <li>
+            Pressing = again repeats the last operation on the display. A number entered after =
+            takes the place of the result: 2 + 3 = 4 = gives 7.
+          </li>
+          <li>
+            CE clears the number on the display, and C the whole calculation. The backspace key
+            removes the last digit, of a result too.
+          </li>
           <li>
             MS stores the display in memory, M+ and M- add it to or subtract it from memory, MR
             recalls memory, and MC clears it.
@@ -249,9 +256,11 @@ const TOPICS: Topic[] = [
           </li>
         </ul>
         <p>
-          While the calculator is open and selected you can also type: digits, + - * /, Enter for
-          =, Backspace, and Delete for CE. Ctrl+V pastes a number into the display, ignoring any
-          commas; anything that is not a number shows Paste Error. Ctrl+C copies the display.
+          While the calculator is open and selected you can also type: digits, the point, + - * /
+          and %, Enter or = for =, and Backspace. Delete clears the display but keeps the operation
+          you chose. Ctrl+V pastes a number into the display, ignoring any commas; anything that
+          is not a number shows Paste Error. Ctrl+C copies the display. Close the calculator with
+          its × button or the Calculator button: Escape does not close it.
         </p>
       </>
     ),

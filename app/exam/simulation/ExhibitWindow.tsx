@@ -78,9 +78,6 @@ export function ExhibitWindow(props: ExhibitWindowProps) {
         zIndex: props.zIndex,
       }}
       onPointerDownCapture={props.onActivate}
-      onKeyDown={(event) => {
-        if (event.key === "Escape") props.onClose();
-      }}
     >
       <div className="exam-window__titlebar" {...move}>
         <span className="exam-window__title">{props.title}</span>

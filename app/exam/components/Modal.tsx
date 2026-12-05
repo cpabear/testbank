@@ -5,12 +5,19 @@ interface ModalProps {
   className: string;
   /** "light" leaves the page readable behind the dialog; "heavy" is for decisions. */
   backdrop: "light" | "heavy";
-  onClose: () => void;
+  /**
+   * What Escape does. Without it Escape does nothing, as in the exam, where only
+   * a decision box can be backed out of with the keyboard.
+   */
+  onEscape?: () => void;
   children: ReactNode;
 }
 
-/** A dialog that blocks the page until it is answered or dismissed. */
-export function Modal({ label, className, backdrop, onClose, children }: ModalProps) {
+/**
+ * A dialog that blocks the page until it is answered or closed with one of its
+ * own buttons. A click outside it does nothing.
+ */
+export function Modal({ label, className, backdrop, onEscape, children }: ModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -25,8 +32,9 @@ export function Modal({ label, className, backdrop, onClose, children }: ModalPr
   return (
     <div
       className={`exam-backdrop exam-backdrop--${backdrop}`}
-      onPointerDown={(event) => {
-        if (backdrop === "light" && event.target === event.currentTarget) onClose();
+      // A press on the backdrop must not take focus, and the keyboard, away from the dialog.
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) event.preventDefault();
       }}
     >
       <div
@@ -37,7 +45,7 @@ export function Modal({ label, className, backdrop, onClose, children }: ModalPr
         tabIndex={-1}
         className={className}
         onKeyDown={(event) => {
-          if (event.key === "Escape") onClose();
+          if (event.key === "Escape") onEscape?.();
         }}
       >
         {children}
