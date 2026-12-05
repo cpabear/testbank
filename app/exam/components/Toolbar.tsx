@@ -13,8 +13,6 @@ interface ToolbarProps {
   onOpenOverview: () => void;
   onToggleHelp: () => void;
   onSubmit: () => void;
-  /** False once the exam is over, when there is nothing left to submit or review. */
-  active: boolean;
 }
 
 /** The countdown shows hours and minutes, never seconds. */
@@ -28,7 +26,6 @@ function Tool(props: {
   label: string;
   icon: ReactNode;
   pressed?: boolean;
-  disabled?: boolean;
   onClick?: () => void;
 }) {
   return (
@@ -36,7 +33,6 @@ function Tool(props: {
       type="button"
       className={`exam-tool exam-tool--${props.name}`}
       aria-pressed={props.pressed}
-      disabled={props.disabled}
       onClick={props.onClick}
     >
       {props.icon}
@@ -85,7 +81,6 @@ export function Toolbar(props: ToolbarProps) {
           label="Overview"
           icon={<OverviewIcon />}
           pressed={props.overviewOpen}
-          disabled={!props.active}
           onClick={props.onOpenOverview}
         />
         <Tool
@@ -97,12 +92,7 @@ export function Toolbar(props: ToolbarProps) {
         />
       </div>
 
-      <button
-        type="button"
-        className="exam-submit"
-        disabled={!props.active}
-        onClick={props.onSubmit}
-      >
+      <button type="button" className="exam-submit" onClick={props.onSubmit}>
         Submit Testlet
       </button>
     </div>

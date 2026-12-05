@@ -37,7 +37,7 @@ const TOPICS: Topic[] = [
         </p>
         <p>
           There is no separate limit for a testlet or a question, so how you divide the time is up
-          to you. When the clock reaches 0:00 the test ends and your answers so far are scored.
+          to you. When the clock reaches 0:00 the test ends and you return to the testbank.
         </p>
       </>
     ),
@@ -319,6 +319,10 @@ const TOPICS: Topic[] = [
           Submitting is final. Once you confirm, you cannot return to the testlet you submitted.
           The calculator, the spreadsheet and Help close, and the next testlet starts with the
           calculator and the spreadsheet cleared.
+        </p>
+        <p>
+          Submitting the last testlet ends the test and returns you to the testbank. To check an
+          answer as you go, use Show Correct Answer.
         </p>
       </>
     ),

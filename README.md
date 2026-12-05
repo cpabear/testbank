@@ -37,7 +37,8 @@ The exam screen, for multiple-choice questions and task-based simulations:
 - a **Help** window
 - the Submit Testlet dialog, which lists skipped questions. Submitting closes
   the tools, and the next testlet starts with the calculator and the
-  spreadsheet cleared
+  spreadsheet cleared. There are no break or score screens: submitting the
+  last testlet, or running out of time, goes back to the home page
 - Show Correct Answer, as on a practice test: for a simulation it opens the
   answers and the reasoning for each as one more exhibit
 - windows and dialogs close as the exam's do: with their own buttons, not

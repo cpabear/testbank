@@ -270,23 +270,19 @@
 }
 
 /* Pointing at a tool lights its picture; the label only gains an underline. */
-.exam .exam-tool:not(:disabled):hover svg,
+.exam .exam-tool:hover svg,
 .exam .exam-tool[aria-pressed="true"] {
   color: var(--exam-orange);
 }
 
-.exam .exam-tool:not(:disabled):hover svg,
+.exam .exam-tool:hover svg,
 .exam .exam-tool[aria-pressed="true"] svg {
   filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.33));
 }
 
-.exam .exam-tool:not(:disabled):hover .exam-tool__label,
+.exam .exam-tool:hover .exam-tool__label,
 .exam .exam-tool[aria-pressed="true"] .exam-tool__label {
   text-decoration: underline;
-}
-
-.exam .exam-tool:disabled {
-  opacity: 0.35;
 }
 
 .exam .exam-submit {
@@ -305,12 +301,8 @@
   box-shadow: 1px 1px 2px #2e2e2e;
 }
 
-.exam .exam-submit:not(:disabled):hover {
+.exam .exam-submit:hover {
   background: var(--exam-orange-deep);
-}
-
-.exam .exam-submit:disabled {
-  opacity: 0.4;
 }
 
 /* ---- Question numbers ------------------------------------------------- */
@@ -1297,28 +1289,3 @@
   text-decoration: none;
 }
 
-/* ---- After the last testlet ------------------------------------------- */
-
-.exam-result {
-  flex: none;
-  margin-top: 35px;
-  padding: 40px 48px 44px;
-}
-
-.exam-result h1 {
-  margin: 0 0 12px;
-  color: var(--exam-teal);
-  font-size: 31px;
-  font-weight: 400;
-}
-
-.exam-result__score {
-  margin: 0 0 32px;
-  font-size: 18px;
-}
-
-.exam-result__actions {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-}

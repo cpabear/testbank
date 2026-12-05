@@ -1,4 +1,3 @@
-import { scoreSimulation } from "./simulation/responses";
 import type { ResponseChanges, Responses } from "./simulation/types";
 import type { Exam, Question } from "./types";
 
@@ -29,8 +28,7 @@ export type SessionAction =
   | { type: "toggleReveal"; questionId: string }
   | { type: "goTo"; itemIndex: number }
   | { type: "submitTestlet" }
-  | { type: "timeExpired" }
-  | { type: "restart" };
+  | { type: "timeExpired" };
 
 export function initialSession(exam: Exam): SessionState {
   return {
@@ -104,36 +102,6 @@ export function sessionReducer(exam: Exam) {
         return { ...state, testletIndex: state.testletIndex + 1, itemIndex: 0 };
       case "timeExpired":
         return { ...state, finished: true };
-      case "restart":
-        return initialSession(exam);
     }
   };
-}
-
-export interface ExamScore {
-  /** Multiple-choice questions answered correctly, and how many there are. */
-  questions: { correct: number; total: number };
-  /** Simulation responses that are correct, and how many are asked for. */
-  responses: { correct: number; total: number };
-}
-
-export function scoreExam(exam: Exam, state: SessionState): ExamScore {
-  const score: ExamScore = {
-    questions: { correct: 0, total: 0 },
-    responses: { correct: 0, total: 0 },
-  };
-  exam.testlets.forEach((testlet, i) => {
-    const progress = state.progress[i];
-    for (const question of testlet.questions) {
-      if (question.kind === "tbs") {
-        const result = scoreSimulation(question, progress.responses[question.id] ?? {});
-        score.responses.correct += result.correct;
-        score.responses.total += result.total;
-      } else {
-        score.questions.total += 1;
-        if (progress.answers[question.id] === question.answer) score.questions.correct += 1;
-      }
-    }
-  });
-  return score;
 }
