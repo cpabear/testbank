@@ -9,28 +9,40 @@ function round(value: number, decimals: number): number {
   return value < 0 && rounded !== 0 ? -rounded : rounded;
 }
 
+/** The most digits a numeric cell keeps, as in the exam: "1234567890" is 123,456,789. */
+export const MAX_ENTRY_DIGITS = 9;
+
+/** Cuts a number down to its first `max` digits, as the exam does with the number's text. */
+function trimDigits(value: number, max: number): number {
+  const text = String(value);
+  if (text.length <= max) return value;
+  let kept = "";
+  let counted = 0;
+  for (const char of text) {
+    if (counted === max) break;
+    kept += char;
+    if (char !== "." && char !== "-") counted += 1;
+  }
+  return parseFloat(kept);
+}
+
 /**
- * Reads what was typed into a numeric cell. Anything that is not part of a
- * number is ignored, so "$1,250" and "1250 dollars" are both 1250. A leading
- * minus sign or a pair of parentheses makes the number negative. Returns null
- * when there is no digit to read.
+ * Reads what was typed into a numeric cell the way the exam does: a pair of
+ * parentheses makes it negative, everything but digits, "-" and "." is
+ * dropped, and the number at the start of what is left is read ("$1,250" is
+ * 1250, "1e5" is 15, "12-5" is 12). Text with no number in it is 0; only an
+ * empty entry is no answer (null). At most nine digits are kept, and the
+ * number is rounded to the cell's decimals.
  */
 export function parseEntry(text: string, format: NumberFormat = DEFAULT_FORMAT): number | null {
-  const trimmed = text.trim();
-  const negative = /^[^0-9.]*-/.test(trimmed) || /^\(.*\)$/.test(trimmed);
-  let digits = "";
-  let point = false;
-  for (const char of trimmed) {
-    if (char >= "0" && char <= "9") digits += char;
-    else if (char === "." && !point) {
-      digits += ".";
-      point = true;
-    }
-  }
-  if (!/[0-9]/.test(digits)) return null;
-  const value = Number(digits);
-  if (!Number.isFinite(value)) return null;
-  return round(negative ? -value : value, format.decimals ?? 0);
+  if (text.trim() === "") return null;
+  let entry = text;
+  const open = entry.indexOf("(");
+  const close = entry.indexOf(")");
+  if (open > -1 && close > open) entry = "-" + entry.replace(/[()]/g, "");
+  const value = parseFloat(entry.replace(/[^0-9.-]/g, ""));
+  if (Number.isNaN(value)) return 0;
+  return round(trimDigits(value, MAX_ENTRY_DIGITS), format.decimals ?? 0);
 }
 
 /** A number as an accepted response shows it: grouped, negatives in parentheses. */

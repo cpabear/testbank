@@ -19,6 +19,43 @@ No screenshots are included: this repository is public, and the comparison image
 
 The fix list in [§4](#4-prioritized-fix-list) is ordered by how much each gap could change a candidate's answer or habits.
 
+### Update: fixes made
+
+Every P1 and P2 item in §4 is fixed. Where the P3 items are cosmetic, they now follow the sample, as asked. Each fix was checked against the sample in the browser, and the numbers below are from those checks. Unit tests cover the logic: `npx vitest run` passes 666 tests.
+
+| Item | Status | What changed |
+|---|---|---|
+| S1 Shift+click in point mode | Fixed | Shift+click (and Shift+drag) stretches the range being picked from its first cell: `=SUM(` A1, Shift+click B4 gives `=SUM(A1:B4)`. |
+| S5 Scrollbars | **Not a gap** | The app has both scrollbars. Headless Chromium hides native scrollbars (`--hide-scrollbars`); without that flag they show. The sample's are drawn on a canvas, so they showed in the measurements. |
+| Functions (VDB and others) | Fixed | 186 functions added, for 381 in all: VDB; the bond, T-bill and accrued-interest functions; the NORM, T, CHISQ, F, BINOM, GAMMA and BETA families; LINEST, TREND, GROWTH and FREQUENCY; the D functions; XMATCH, TRANSPOSE, ADDRESS, LET and AGGREGATE; and others. 287 of 288 test formulas match SpreadJS to 1e-9. The normal-distribution functions are within 4e-9, because SpreadJS's own normal CDF is slightly off. FILTER, SORT, SORTBY, UNIQUE, SEQUENCE and TEXTSPLIT give `#NAME?`, as they do in the sample. |
+| T2, T3 Numeric entry | Fixed | Ported the sample's rules: paired parentheses mean negative, anything but digits, `.` and `-` is dropped, no number gives 0, and at most 9 integer digits. |
+| Typed entries | Fixed | `1/2` and `1 1/2` stay text. Typing now follows the sample's rules for brackets, `$`, `%`, scientific notation, dates and times, and the format each gives. |
+| S6 Status bar | Fixed | Sum, Count and Average use the active cell's format, in the sample's order (Sum, Count, Average). For General, a value shows 15 digits. |
+| T1 Numeric popover | Fixed | Always opens to the left of the cell. |
+| T5 Tile | Fixed | Fills row by row; a window with an empty cell below it stretches down. Three windows: (1005,115,454×478), (1459,115,454×955), (1005,593,454×478), as in the sample. |
+| T6 Reset | Fixed | Second step reads CONFIRM RESET, with the sample's tooltips ("Click to reset", "Click to confirm reset", "Click to cancel", "Click to accept"). |
+| S7 Number format box | Fixed | Uses the sample's names: a typed entry shows General; `0.00`, `#,##0` and the like show Number; the comma style shows Accounting; `m/d/yyyy` shows Short Date; other codes show Custom. |
+| C1, C2 Calculator | Fixed | Key tooltips use the sample's wording. The window goes back to its first position when reopened. |
+| S2–S4 Formula entry | Fixed, with a correction | The sample's picked ranges do **not** animate. The reference being picked has a dashed border and a light tint; the others are solid with corner squares, in the sample's seven colors. The editing border is `#5292f7`. The autocomplete list is 300 px wide, uses the sample's fonts and shows the highlighted function's description. The argument tip shows the syntax on a gray strip, with the current argument highlighted, and a summary below it. |
+| T8 MCQ spacing | Fixed, with a correction | The cause was not a gap. The sample makes every choice as tall as the tallest one, so the app now does the same. |
+| `# ?/?`, 8 `#`, 15 digits | Fixed | No leading space; as many `#` as fit, so 8 in a default column; each result is held to 15 significant digits. |
+| C3–C5, T7 | Follow the sample | Paste keeps the raw text (`" 42 "`, `+7`) until it is used. Ctrl+C copies only selected text. The calculator and exhibit windows can be dragged partly off-screen. |
+| T4, T9 | Follow the sample | Numeric cells in the sample data show plain numbers. Finished testlet tabs show a plain check mark. |
+| S8 Format Cells | Fixed | Both dialogs were already centered. The app's is now the sample's size (698 px wide), so it sits in the same place. |
+| S9 Fill › Series… | Added | Built from the sample's own behavior, which differs from Excel's. It leaves a single cell alone, even with a Stop Value; Trend changes nothing; months count from the first date and run over (Jan 31 + 1 month = Mar 3). |
+| S10 Format Table | Corrected | The app already had all 11 Dark styles; the gallery scrolls to them. New Table Style… is not built. |
+| S11 Cell Styles | Partly added | Added the 24 themed accent styles in the sample's colors, a six-column gallery and the sample's labels. The cell-type styles (Color, DateTime, Time, Calculator, Month, Slider, OKCancel, Clear), New Cell Style… and Manage Cell States are not built. |
+| S12 Range Template | Not built | Listed in the README. |
+
+Fixed along the way:
+- `DATE()` gave the wrong day when days ran past the end of February in a non-leap year. `DATE(2026,3,0)` gave 3/1/2026 instead of 2/28/2026.
+- The formula argument tip used the data-validation note's style and wrapped onto three lines.
+
+Known gaps that remain:
+- Typing `-1,000` gives text in the app; the sample gives `#VALUE!`.
+- In the sample, pasting `+7` into the calculator and pressing × 2 = gives 2 with an empty tape. The app treats the paste as 7; the sample's result looks like a defect.
+- `COUNTIF` over text with `">150"` still follows Excel (see §2).
+
 ---
 
 ## 1. Calculator
@@ -99,12 +136,12 @@ The same 25 entries were typed into both apps; 23 look the same.
 
 | # | Behavior | Sample | App |
 |---|---|---|---|
-| S5 | **Scrollbars** | Vertical and horizontal scrollbars | **None.** Only the mouse wheel and keyboard scroll. |
+| S5 | Scrollbars | Vertical and horizontal scrollbars | ~~None~~ **Correction:** the app has both. Headless Chromium hid them in the measurements. |
 | S6 | **Status bar sums** use the cells' number format | `Average: 247  Count: 5  Sum: 1,235` | `Average: 246.92  Count: 5  Sum: 1234.6` |
 | S7 | Number format box on the ribbon for a cell typed as `1,000` | General | Shows **Custom**, while the app's own Format Cells opens on **Number**, so the app disagrees with itself |
 | S8 | Where Format Cells opens | Sample position | Centered in the spreadsheet window |
 | S9 | HOME › Editing › Fill | Down, Right, Up, Left, **Series…** | No Series… |
-| S10 | HOME › Styles › Format Table | Light, Medium, **Dark (11)**, **New Table Style…** | Light and Medium only. The Light swatches also look different. |
+| S10 | HOME › Styles › Format Table | Light, Medium, Dark (11), **New Table Style…** | No New Table Style…. (**Correction:** the 11 Dark styles are there; the gallery scrolls to them.) The Light swatches look different. |
 | S11 | HOME › Styles › Cell Styles | Adds a **"Color, DateTime and Other Cell Type Style"** section (Color, DateTime, Time, Calculator, Month, Slider, OKCancel, Clear), **24 themed accent styles**, **New Cell Style…** and **Manage Cell States** | These are missing. |
 | S12 | HOME › Styles › Cell Editors › Cell Type | Includes Range Template | Not included (the README already says so) |
 
@@ -142,7 +179,7 @@ The README says the spreadsheet "has every command the sample test's spreadsheet
 | T5 | **Tile Exhibit Windows** with 3 windows | 2×2 grid filled row by row. A window with an empty cell **below** it stretches down. 1: (1005,115,454×478), 2: (1459,115,454×**955**), 3: (1005,593,454×478) | The **last row** stretches across. 3: (1005,593,**908**×478) | Change `tileRects` in `simulation/layout.ts` to stretch windows down |
 | T6 | Second step of Reset | Button reads **CONFIRM RESET** with tooltip "Click to confirm reset." | Reads **Confirm** and has no tooltip | Change the label and add the tooltip (`ControlActions.tsx`) |
 | T7 | Dragging exhibit windows off-screen | Allowed | Kept inside the viewport | Keep the app's version |
-| T8 | Spacing between MCQ choices | ~53 px | ~37 px | Increase the gap |
+| T8 | Spacing between MCQ choices | ~53 px | ~37 px | Make every choice as tall as the tallest one, as the sample does (the cause of the 53 px) |
 | T9 | Mark on submitted testlet tabs | Plain ✓ | Check mark in a circle | Cosmetic |
 | T10 | Break screen between testlets | Optional Break (TAKE A BREAK / CONTINUE EXAM / QUIT EXAM) | None. The app removed it on purpose. | None |
 
@@ -172,8 +209,8 @@ The README says the spreadsheet "has every command the sample test's spreadsheet
 **P3: cosmetic, or better to leave as is**
 
 14. `# ?/?` leading space; 8 vs 7 `#` characters; 15-digit precision.
-15. Calculator paste and copy quirks (C3, C4), and keeping windows on screen (C5, T7): keep the app's behavior.
-16. Missing ribbon items S9–S12: hide them with [§5](#5-spreadsheet-features-to-hide) rather than build them, and correct the README.
+15. Calculator paste and copy quirks (C3, C4), and keeping windows on screen (C5, T7): keep the app's behavior. (Later decision: follow the sample; done.)
+16. Missing ribbon items S9–S12: hide them with [§5](#5-spreadsheet-features-to-hide) rather than build them, and correct the README. (Later decision: follow the sample. Fill › Series… and the themed cell styles were built; see "Update: fixes made".)
 
 ---
 

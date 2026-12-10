@@ -49,9 +49,12 @@ export interface DateParts {
 
 /** The serial of a calendar day. Months and days out of range roll over. */
 export function serialOf(year: number, month: number, day: number): number {
-  const date = new Date(Date.UTC(2000, month - 1, day));
+  // The month is settled on its first day, in year 2000 so that years below
+  // 100 are not read as 19xx; the days are counted on from there, so that
+  // February 31 of 2026 is March 3 and day 0 of March is the end of February.
+  const date = new Date(Date.UTC(2000, month - 1, 1));
   date.setUTCFullYear(date.getUTCFullYear() - 2000 + year);
-  return date.getTime() / DAY_MS + UNIX_EPOCH;
+  return date.getTime() / DAY_MS + UNIX_EPOCH + day - 1;
 }
 
 export function partsOf(serial: number): DateParts {

@@ -95,6 +95,22 @@ interface NamedStyle {
   formatOnly?: boolean;
 }
 
+/** The six theme colors, and their 20%, 40% and 60% tints, as the sample test's spreadsheet offers them. */
+const ACCENTS: [string, string, string, string][] = [
+  ["#ddebf7", "#bdd7ee", "#9bc3e6", "#5b9bd5"],
+  ["#fce5d6", "#f8cbad", "#f4b184", "#ed7d31"],
+  ["#ececec", "#dadada", "#c8c8c8", "#a5a5a5"],
+  ["#fff3cc", "#ffe699", "#ffd966", "#ffc000"],
+  ["#d9e3f2", "#b4c7e7", "#8eacdb", "#4472c4"],
+  ["#e3efda", "#c7e0b4", "#abd08e", "#70ad47"],
+];
+const THEMED: NamedStyle[] = ["20% - ", "40% - ", "60% - ", ""].flatMap((share, shade) =>
+  ACCENTS.map((tints, index) => ({
+    name: `${share}Accent${index + 1}`,
+    style: { fill: tints[shade], color: shade < 2 ? "#000000" : "#ffffff" },
+  })),
+);
+
 const CELL_STYLES: { group: string; styles: NamedStyle[] }[] = [
   {
     group: "Good, Bad and Neutral",
@@ -106,11 +122,11 @@ const CELL_STYLES: { group: string; styles: NamedStyle[] }[] = [
     ],
   },
   {
-    group: "Data and Model",
+    group: "Data And Model",
     styles: [
       { name: "Calculation", style: { fill: "#f2f2f2", color: "#fa7d00", bold: true, ...boxed("#7f7f7f") } },
       { name: "Check Cell", style: { fill: "#a5a5a5", color: "#ffffff", bold: true, ...boxed("#3f3f3f") } },
-      { name: "Explanatory Text", style: { color: "#7f7f7f", italic: true } },
+      { name: "Explanatory...", style: { color: "#7f7f7f", italic: true } },
       { name: "Input", style: { fill: "#ffcc99", color: "#3f3f76", ...boxed("#7f7f7f") } },
       { name: "Linked Cell", style: { color: "#fa7d00", bottom: { style: "double", color: "#ff8001" } } },
       { name: "Note", style: { fill: "#ffffcc", ...boxed("#b2b2b2") } },
@@ -128,6 +144,10 @@ const CELL_STYLES: { group: string; styles: NamedStyle[] }[] = [
       { name: "Title", style: { size: 18, color: INK, font: "Cambria" } },
       { name: "Total", style: { bold: true, top: thin("#4472c4"), bottom: { style: "double", color: "#4472c4" } } },
     ],
+  },
+  {
+    group: "Themed Cell Style",
+    styles: THEMED,
   },
   {
     group: "Number Format",
@@ -589,7 +609,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
                 ...NUMBER_FORMATS.map(
                   (each): MenuItem => ({
                     label: each.label,
-                    checked: formatLabel(style.format) === each.label,
+                    checked: formatLabel(style.format, style.typedFormat) === each.label,
                     onPick: () => run(setFormat(each.code)),
                   }),
                 ),
@@ -597,7 +617,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
                 { label: "More Number Formats...", onPick: () => api.open("formatCells", "Number") },
               ]}
             >
-              <span>{formatLabel(style.format)}</span>
+              <span>{formatLabel(style.format, style.typedFormat)}</span>
               {caret}
             </Drop>
           </div>
@@ -765,6 +785,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
                 { label: "Right", onPick: () => run(fill("right")) },
                 { label: "Up", onPick: () => run(fill("up")) },
                 { label: "Left", onPick: () => run(fill("left")) },
+                { label: "Series...", onPick: () => api.open("series") },
               ]}
             >
               {icon.fillDown}

@@ -31,9 +31,9 @@ export function StatusBar({ mode, totals, zoom, onZoom }: StatusBarProps) {
       <span className="ss-status__totals" aria-live="polite">
         {totals && (
           <>
-            {totals.average !== null && <span>Average: {totals.average}</span>}
-            <span>Count: {totals.count}</span>
             {totals.sum !== null && <span>Sum: {totals.sum}</span>}
+            <span>Count: {totals.count}</span>
+            {totals.average !== null && <span>Average: {totals.average}</span>}
           </>
         )}
       </span>

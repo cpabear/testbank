@@ -6,7 +6,7 @@
  */
 import { cellKey, parseKey, rangeCols, rangeContains, rangeRows, rangesIntersect } from "./address";
 import type { CellRef, Range } from "./address";
-import { DAY_NAMES, MONTH_NAMES } from "./dates";
+import { DAY_NAMES, MONTH_NAMES, partsOf, serialOf } from "./dates";
 import { editText, isDateFormat, isGeneral, isPercentFormat, isTextFormat } from "./format";
 import {
   formulaText,
@@ -17,7 +17,7 @@ import {
   shiftFormula,
 } from "./formula";
 import type { BlockMove, Node, StructureEdit } from "./formula";
-import { parseInput } from "./input";
+import { parseInput, signedFormula } from "./input";
 import { CellError } from "./values";
 import type { Scalar } from "./values";
 
@@ -65,6 +65,11 @@ export interface CellStyle {
   wrap?: boolean;
   /** A number format code; see format.ts. */
   format?: string;
+  /**
+   * The format came from how a value was typed ("1,000", "$5"). It shows the
+   * same, but the ribbon still calls the cell General, as the exam's does.
+   */
+  typedFormat?: boolean;
   top?: Border;
   right?: Border;
   bottom?: Border;
@@ -474,7 +479,7 @@ export function inputText(cell: Cell | undefined): string {
   if (typeof cell.value === "string" && !isTextFormat(cell.style?.format)) {
     // Text that would read as something else is kept as text by an apostrophe.
     const reread = parseInput(cell.value).value;
-    return reread === cell.value ? cell.value : `'${cell.value}`;
+    return reread === cell.value && !signedFormula(cell.value) ? cell.value : `'${cell.value}`;
   }
   return editText(cell.value, cell.style?.format);
 }
@@ -621,7 +626,7 @@ export function setCellInput(sheet: Sheet, row: number, col: number, text: strin
   const old = getCell(sheet, row, col);
   let style = old?.style;
   const adopt = (format: string | undefined) => {
-    if (format && isGeneral(style?.format)) style = { ...style, format };
+    if (format && isGeneral(style?.format)) style = { ...style, format, typedFormat: true };
   };
   let next: Cell;
   if (isTextFormat(style?.format)) {
@@ -633,6 +638,9 @@ export function setCellInput(sheet: Sheet, row: number, col: number, text: strin
       adopt(impliedFormat(formula));
       next = { formula };
     }
+  } else if (signedFormula(text) && normalizeFormula(text) !== null) {
+    // A leading sign makes a formula of what follows: "-A1", "+B2*2".
+    next = { formula: normalizeFormula(text) as string };
   } else {
     const parsed = parseInput(text);
     let value = parsed.value ?? undefined;
@@ -672,7 +680,10 @@ export function updateStyles(
   const cells = { ...sheet.cells };
   eachInRange(clampRange(sheet, range), (row, col) => {
     const cell = cells[cellKey(row, col)];
-    const style = change(cell?.style ?? NO_STYLE, row, col);
+    const before = cell?.style ?? NO_STYLE;
+    let style = change(before, row, col);
+    // A format set on purpose is no longer the one typing gave the cell.
+    if (style.typedFormat && style.format !== before.format) style = { ...style, typedFormat: undefined };
     const kept: CellStyle = {};
     for (const [key, value] of Object.entries(style)) {
       if (value !== undefined && value !== false && value !== 0) Object.assign(kept, { [key]: value });
@@ -1434,6 +1445,84 @@ export function fillWithin(sheet: Sheet, range: Range, direction: "down" | "righ
           ? { ...range, right: range.left }
           : { ...range, left: range.right };
   return fillRange(sheet, source, range, false);
+}
+
+export interface SeriesOptions {
+  /** Each row of the range is a series, running right; otherwise each column, running down. */
+  rows: boolean;
+  type: "linear" | "growth" | "date" | "auto";
+  unit: "day" | "weekday" | "month" | "year";
+  step: number;
+  stop?: number;
+}
+
+/** A date `count` weekdays after (or before) another, Saturdays and Sundays skipped. */
+function addWeekdays(serial: number, count: number): number {
+  let day = Math.floor(serial);
+  const fraction = serial - day;
+  const way = count < 0 ? -1 : 1;
+  for (let left = Math.abs(Math.trunc(count)); left > 0; ) {
+    day += way;
+    const weekday = partsOf(day).weekday;
+    if (weekday !== 0 && weekday !== 6) left -= 1;
+  }
+  return day + fraction;
+}
+
+/**
+ * Fill > Series: each row or column of the range counts on from its first cell,
+ * whose value `valueAt` gives, a formula's included. As in the sample test's
+ * spreadsheet, the cells after it are replaced, a line that starts with text or
+ * nothing is left alone, a single cell is left alone too, and a series stops
+ * before the first value past the stop value. Months and years count on from
+ * the first date, a day past the end of a month running into the next.
+ */
+export function fillSeries(sheet: Sheet, target: Range, options: SeriesOptions, valueAt: (row: number, col: number) => Scalar): Sheet {
+  const range = clampRange(sheet, target);
+  if (range.top === range.bottom && range.left === range.right) return sheet;
+  const length = options.rows ? rangeCols(range) : rangeRows(range);
+  const [lineFrom, lineTo] = options.rows ? [range.top, range.bottom] : [range.left, range.right];
+  if (options.type === "auto") {
+    // Like dragging the fill handle from the cells the first line starts with.
+    let filled = 1;
+    while (filled < length) {
+      const row = options.rows ? range.top : range.top + filled;
+      const col = options.rows ? range.left + filled : range.left;
+      if (!sheet.cells[cellKey(row, col)]) break;
+      filled += 1;
+    }
+    if (filled >= length) return sheet;
+    const source = options.rows
+      ? { ...range, right: range.left + filled - 1 }
+      : { ...range, bottom: range.top + filled - 1 };
+    return fillRange(sheet, source, range, true);
+  }
+  const cells = { ...sheet.cells };
+  for (let line = lineFrom; line <= lineTo; line += 1) {
+    const first: CellRef = options.rows ? { row: line, col: range.left } : { row: range.top, col: line };
+    const start = valueAt(first.row, first.col);
+    if (typeof start !== "number") continue;
+    const style = sheet.cells[cellKey(first.row, first.col)]?.style;
+    const { year, month, day } = partsOf(start);
+    const time = start - Math.floor(start);
+    let value = start;
+    for (let step = 1; step < length; step += 1) {
+      if (options.type === "linear") value = start + options.step * step;
+      else if (options.type === "growth") value = start * options.step ** step;
+      else if (options.unit === "day") value = start + options.step * step;
+      else if (options.unit === "weekday") value = addWeekdays(value, options.step);
+      else {
+        const months = options.step * step * (options.unit === "year" ? 12 : 1);
+        value = serialOf(year, month + months, day) + time;
+      }
+      value = Number(value.toPrecision(15));
+      if (options.stop !== undefined && (options.stop >= start ? value > options.stop : value < options.stop)) break;
+      const row = options.rows ? line : range.top + step;
+      const col = options.rows ? range.left + step : line;
+      put(cells, row, col, { value, style });
+    }
+  }
+  return { ...sheet, cells };
 }
 
 // ---- Copy and paste -----------------------------------------------------

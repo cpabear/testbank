@@ -5,8 +5,9 @@ import type { CSSProperties, ClipboardEvent, KeyboardEvent } from "react";
 import { cellName, parseKey, rangeContains, rangeName, rangeOf } from "../engine/address";
 import type { CellRef, Range } from "../engine/address";
 import { Calc } from "../engine/evaluate";
-import { formatGeneral } from "../engine/format";
+import { formatGeneral, formatValue, isGeneral } from "../engine/format";
 import { sheetPrefix } from "../engine/formula";
+import { fifteen } from "../engine/values";
 import {
   activeCell,
   activeSheet,
@@ -307,7 +308,17 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
         .filter((ref) =>
           ref.sheet === undefined ? edit.sheetId === sheet.id : ref.sheet.toLowerCase() === sheet.name.toLowerCase(),
         )
-        .map((ref) => ({ range: ref.range, color: ref.color }))
+        .map((ref) => ({
+          range: ref.range,
+          color: ref.color,
+          // The reference being pointed at right now is drawn dashed and tinted.
+          active:
+            edit.point !== null &&
+            ref.start === edit.point.start &&
+            ref.end === edit.point.end &&
+            edit.selection[0] === edit.point.end &&
+            edit.selection[1] === edit.point.end,
+        }))
     : [];
   const completion = edit ? completionAt(edit.text, edit.selection) : null;
   const call = edit && !completion ? callAt(edit.text, edit.selection[0]) : null;
@@ -459,7 +470,9 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
                 complete(name);
               }}
             >
-              {name}
+              <span className="ss-suggest__name">{name}</span>
+              {/* The highlighted function says what it does, as in the exam. */}
+              {index === picked && <span className="ss-suggest__about">{FUNCTIONS[name].about}</span>}
             </li>
           ))}
         </ul>
@@ -468,13 +481,18 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
           {(() => {
             const parts = syntaxParts(call.name, call.arg);
             return (
-              <>
+              <p className="ss-hint__syntax">
                 {parts.before}
-                <b>{parts.current}</b>
+                <mark>{parts.current}</mark>
                 {parts.after}
-              </>
+              </p>
             );
           })()}
+          {/* Under the syntax, the exam says what the function does. */}
+          <p className="ss-hint__about">
+            <span>Summary</span>
+            {FUNCTIONS[call.name].about}
+          </p>
         </div>
       ) : undefined,
   });
@@ -834,10 +852,17 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
       }
     }
     if (count < 2) return null;
-    const show = (value: number) => formatGeneral(value) ?? String(value);
+    // Totals take the active cell's number format, and General shows all
+    // fifteen digits, as the exam's status bar does.
+    const format = getCell(sheet, at.row, at.col)?.style?.format;
+    const show = (value: number) => {
+      const exact = fifteen(value);
+      if (!isGeneral(format)) return formatValue(exact, format)?.text.trim() ?? String(exact);
+      return /e/.test(String(exact)) ? (formatGeneral(exact) ?? String(exact)) : String(exact);
+    };
     return { count, average: numbers > 0 ? show(sum / numbers) : null, sum: numbers > 0 ? show(sum) : null };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sheet, calc, selected.top, selected.left, selected.bottom, selected.right]);
+  }, [sheet, calc, selected.top, selected.left, selected.bottom, selected.right, at.row, at.col]);
 
   const editingHere = edit && edit.sheetId === sheet.id ? edit.cell : null;
   const shownEntry = inputText(getCell(sheet, at.row, at.col));
@@ -934,7 +959,12 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
         editing={editingHere}
         renderEditor={renderEditor}
         pointing={pointing}
-        onPoint={(range) => pointAt({ row: range.top, col: range.left }, { row: range.bottom, col: range.right })}
+        onPoint={(anchor, focus, extend) => {
+          // Shift with a click stretches the reference just pointed at.
+          const last = edit?.point;
+          const stretch = extend && last && last.sheetId === sheet.id && edit!.selection[0] === last.end && edit!.selection[1] === last.end;
+          pointAt(stretch ? last.anchor : anchor, focus);
+        }}
         onLeaveEdit={() => leaveEdit()}
         onStartEdit={() => startEdit({ mode: "edit" })}
         onMenu={openMenu}

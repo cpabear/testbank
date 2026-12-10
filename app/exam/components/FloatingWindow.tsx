@@ -7,6 +7,10 @@ interface FloatingWindowProps {
   className?: string;
   /** Raises this window above the other floating one. */
   front: boolean;
+  /** Lets the window be dragged anywhere, even past the screen's edges. */
+  freeDrag?: boolean;
+  /** Opens the window where the stylesheet puts it, not where it was left. */
+  reopenInPlace?: boolean;
   onActivate: () => void;
   children: ReactNode;
 }
@@ -25,7 +29,8 @@ export function FloatingWindow(props: FloatingWindowProps) {
 
   useEffect(() => {
     if (open) windowRef.current?.focus({ preventScroll: true });
-  }, [open]);
+    else if (props.reopenInPlace) setPosition(null);
+  }, [open, props.reopenInPlace]);
 
   if (!open) return null;
 
@@ -38,13 +43,19 @@ export function FloatingWindow(props: FloatingWindowProps) {
 
   const drag = (event: PointerEvent<HTMLDivElement>) => {
     if (!grip.current) return;
+    const left = event.clientX - grip.current.dx;
+    const top = event.clientY - grip.current.dy;
+    if (props.freeDrag) {
+      setPosition({ left, top });
+      return;
+    }
     const box = windowRef.current!.getBoundingClientRect();
     // Keep the title bar reachable, whatever the pointer does.
     const maxLeft = window.innerWidth - box.width;
     const maxTop = window.innerHeight - 40;
     setPosition({
-      left: Math.min(Math.max(event.clientX - grip.current.dx, 0), Math.max(maxLeft, 0)),
-      top: Math.min(Math.max(event.clientY - grip.current.dy, 0), Math.max(maxTop, 0)),
+      left: Math.min(Math.max(left, 0), Math.max(maxLeft, 0)),
+      top: Math.min(Math.max(top, 0), Math.max(maxTop, 0)),
     });
   };
 

@@ -6,7 +6,6 @@ import {
   type Edge,
   type Rect,
   WINDOW_MAX_HEIGHT,
-  clampPosition,
   resizeBox,
 } from "./layout";
 import { useDrag } from "./useDrag";
@@ -37,14 +36,12 @@ export function ExhibitWindow(props: ExhibitWindowProps) {
     windowRef.current?.focus({ preventScroll: true });
   }, []);
 
+  // As in the exam, a window goes wherever it is dragged, off the screen
+  // included; Cascade and Tile bring it back.
   const move = useDrag(
     (event) =>
       (event.target as HTMLElement).closest("button") ? null : { left: rect.left, top: rect.top },
-    (origin, dx, dy) =>
-      onChange({
-        ...rect,
-        ...clampPosition(origin.left + dx, origin.top + dy, rect.width, viewport()),
-      }),
+    (origin, dx, dy) => onChange({ ...rect, left: origin.left + dx, top: origin.top + dy }),
   );
 
   const resize = useDrag(

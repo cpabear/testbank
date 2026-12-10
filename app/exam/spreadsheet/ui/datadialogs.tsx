@@ -12,9 +12,11 @@ import { DEFAULT_SPLIT, sourceText, splitText, textToColumns } from "../engine/t
 import type { ColumnFormat, SplitOptions } from "../engine/textsplit";
 import { DEFAULT_VALIDATION, setValidation, validationAt } from "../engine/validation";
 import type { ValidationDraft } from "../engine/validation";
+import { parseInput } from "../engine/input";
 import { currentRegion } from "../engine/workbook";
-import type { Comparison, Outline, ValidationKind } from "../engine/workbook";
+import type { Comparison, Outline, SeriesOptions, ValidationKind } from "../engine/workbook";
 import type { SheetApi } from "./api";
+import { series } from "./commands";
 import { Buttons, Dialog } from "./dialogs";
 import { ColorField } from "./Palette";
 
@@ -454,6 +456,100 @@ export function GroupDialog({ api, arg }: { api: SheetApi; arg: unknown }) {
           <input type="radio" name="axis" checked={axis === "col"} onChange={() => setAxis("col")} />
           Columns
         </label>
+        <Buttons>
+          <OkCancel onCancel={api.close} />
+        </Buttons>
+      </form>
+    </Dialog>
+  );
+}
+
+// ---- Fill > Series ------------------------------------------------------
+
+const SERIES_TYPES: [SeriesOptions["type"], string][] = [
+  ["linear", "Linear"],
+  ["growth", "Growth"],
+  ["date", "Date"],
+  ["auto", "AutoFill"],
+];
+const DATE_UNITS: [SeriesOptions["unit"], string][] = [
+  ["day", "Day"],
+  ["weekday", "Weekday"],
+  ["month", "Month"],
+  ["year", "Year"],
+];
+
+/** The number typed in a box: nothing is `blank`, anything else that is not a number is null. */
+function typedNumber(text: string, blank: number | undefined): number | undefined | null {
+  if (text.trim() === "") return blank;
+  const { value } = parseInput(text.trim());
+  return typeof value === "number" ? value : null;
+}
+
+export function SeriesDialog({ api }: { api: SheetApi }) {
+  const [rows, setRows] = useState(false);
+  const [type, setType] = useState<SeriesOptions["type"]>("linear");
+  const [unit, setUnit] = useState<SeriesOptions["unit"]>("day");
+  // The sample test's spreadsheet offers Trend, but the series it fills is the same either way.
+  const [trend, setTrend] = useState(false);
+  const [step, setStep] = useState("1");
+  const [stop, setStop] = useState("");
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    const by = typedNumber(step, 0);
+    const until = typedNumber(stop, undefined);
+    api.close();
+    if (by === null || by === undefined || until === null) return;
+    api.run(series(api.calc, { rows, type, unit, step: by, stop: until }));
+  };
+  return (
+    <Dialog title="Series" className="ss-dialog--series" onClose={api.close}>
+      <form className="ss-dialog__body ss-form" onSubmit={submit}>
+        <div className="ss-series__groups">
+          <fieldset>
+            <legend>Series in</legend>
+            <label className="ss-check">
+              <input type="radio" name="series-in" checked={rows} onChange={() => setRows(true)} />
+              Rows
+            </label>
+            <label className="ss-check">
+              <input type="radio" name="series-in" data-first checked={!rows} onChange={() => setRows(false)} />
+              Columns
+            </label>
+          </fieldset>
+          <fieldset>
+            <legend>Type</legend>
+            {SERIES_TYPES.map(([kind, label]) => (
+              <label key={kind} className="ss-check">
+                <input type="radio" name="series-type" checked={type === kind} onChange={() => setType(kind)} />
+                {label}
+              </label>
+            ))}
+          </fieldset>
+          <fieldset disabled={type !== "date"}>
+            <legend>Date unit</legend>
+            {DATE_UNITS.map(([kind, label]) => (
+              <label key={kind} className="ss-check">
+                <input type="radio" name="series-unit" checked={unit === kind} onChange={() => setUnit(kind)} />
+                {label}
+              </label>
+            ))}
+          </fieldset>
+        </div>
+        <label className="ss-check">
+          <input type="checkbox" checked={trend} onChange={(event) => setTrend(event.target.checked)} />
+          Trend
+        </label>
+        <div className="ss-series__values">
+          <label>
+            <span>Step Value</span>
+            <input value={step} onChange={(event) => setStep(event.target.value)} />
+          </label>
+          <label>
+            <span>Stop Value</span>
+            <input value={stop} onChange={(event) => setStop(event.target.value)} />
+          </label>
+        </div>
         <Buttons>
           <OkCancel onCancel={api.close} />
         </Buttons>

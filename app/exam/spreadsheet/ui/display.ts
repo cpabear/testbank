@@ -74,7 +74,9 @@ export function shownAt(
       const tooWide =
         formatted === null || (!isGeneral(style.format) && !fits(formatted.text) && !style.wrap);
       if (tooWide) {
-        const hashes = Math.max(1, Math.floor(room / textWidth("#", font)));
+        // The fill runs a little closer to the edges than text does: eight
+        // marks in a default 62-pixel column, as in the exam.
+        const hashes = Math.max(1, Math.floor((width - CELL_PADDING * zoom) / textWidth("#", font)));
         shown = { text: "#".repeat(hashes), align, kind: "number" };
       } else {
         shown = { ...formatted!, align, kind: "number" };

@@ -1,6 +1,10 @@
 /**
  * Reading what a person types into a cell: "50%" is a number shown as a
  * percentage, "1/2/2024" is a date, "(500)" is negative, and so on.
+ *
+ * The rules follow the exam's spreadsheet, which reads less than desktop
+ * spreadsheets do: "1/2" and "1 1/2" stay text, "Jan 2" is a date with no
+ * format of its own, and "12:30 PM" is shown on a 24-hour clock.
  */
 import { daysInMonth, monthNumber, serialOf } from "./dates";
 
@@ -13,51 +17,64 @@ export interface ParsedInput {
 const PLAIN = /^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/;
 const GROUPED = /^\d{1,3}(?:,\d{3})+(?:\.\d*)?$/;
 
-function parseNumber(text: string): ParsedInput | null {
-  let rest = text;
-  let negative = false;
-  let currency = false;
-  let percent = false;
+/** The exam's currency formats: red, bracketed negatives. */
+export const CURRENCY_WHOLE = "$#,##0;[Red]($#,##0)";
+export const CURRENCY_CENTS = "$#,##0.00;[Red]($#,##0.00)";
 
-  const bracketed = /^\((.+)\)$/.exec(rest);
-  if (bracketed) {
-    negative = true;
-    rest = bracketed[1].trim();
-  }
-  for (let turn = 0; turn < 2; turn += 1) {
-    if (rest.startsWith("-")) {
-      if (negative) return null;
-      negative = true;
-      rest = rest.slice(1).trim();
-    } else if (rest.startsWith("+") && turn === 0) {
-      rest = rest.slice(1).trim();
-    }
-    if (rest.startsWith("$") && !currency) {
-      currency = true;
-      rest = rest.slice(1).trim();
-    } else break;
-  }
-  if (rest.endsWith("%")) {
-    percent = true;
-    rest = rest.slice(0, -1).trim();
-  }
-  if (currency && percent) return null;
+interface Digits {
+  value: number;
+  decimals: number;
+  grouped: boolean;
+  scientific: boolean;
+}
 
-  const grouped = GROUPED.test(rest);
-  if (!grouped && !PLAIN.test(rest)) return null;
-  let value = Number(rest.replace(/,/g, ""));
+/** An unsigned number, with or without thousands separators. */
+function digits(text: string): Digits | null {
+  const grouped = GROUPED.test(text);
+  if (!grouped && !PLAIN.test(text)) return null;
+  const value = Number(text.replace(/,/g, ""));
   if (!Number.isFinite(value)) return null;
-  const scientific = /e/i.test(rest);
-  const decimals = scientific ? 0 : (rest.split(".")[1] ?? "").length;
-  if (percent) value /= 100;
-  if (negative) value = -value;
+  const scientific = /e/i.test(text);
+  const decimals = scientific ? 0 : (text.split(".")[1] ?? "").length;
+  return { value, decimals, grouped, scientific };
+}
 
+/** A number with an optional sign. */
+function signed(text: string): Digits | null {
+  const sign = text[0] === "-" ? -1 : 1;
+  const rest = text[0] === "-" || text[0] === "+" ? text.slice(1) : text;
+  const read = digits(rest);
+  return read && { ...read, value: sign * read.value };
+}
+
+function parseNumber(text: string): ParsedInput | null {
+  // A bracketed amount is negative and takes no format: "(500)", "($500)", "(5%)".
+  const bracketed = /^\((.+)\)$/.exec(text);
+  if (bracketed) {
+    const inner = parseNumber(bracketed[1].trim());
+    if (!inner || typeof inner.value !== "number" || /^\(/.test(bracketed[1].trim())) return null;
+    return { value: -Math.abs(inner.value) };
+  }
+
+  if (text.startsWith("$")) {
+    const read = signed(text.slice(1).trim());
+    if (!read) return null;
+    return { value: read.value, format: read.decimals > 0 ? CURRENCY_CENTS : CURRENCY_WHOLE };
+  }
+
+  if (text.endsWith("%")) {
+    const read = signed(text.slice(0, -1).trim());
+    if (!read) return null;
+    return { value: read.value / 100, format: read.decimals > 0 ? "0.00%" : "0%" };
+  }
+
+  // A sign is only taken before plain digits; "-1,000" is read as a formula.
+  const read = /^[+-]/.test(text) ? signed(text) : digits(text);
+  if (!read || (read.grouped && /^[+-]/.test(text))) return null;
   let format: string | undefined;
-  if (currency) format = decimals > 0 ? "$#,##0.00" : "$#,##0";
-  else if (percent) format = decimals > 0 ? "0.00%" : "0%";
-  else if (grouped) format = decimals > 0 ? "#,##0.00" : "#,##0";
-  else if (scientific) format = "0.00E+00";
-  return { value, format };
+  if (read.grouped) format = read.decimals > 0 ? "#,##0.00" : "#,##0";
+  else if (read.scientific) format = "0.00E+00";
+  return format ? { value: read.value, format } : { value: read.value };
 }
 
 function fullYear(text: string): number {
@@ -72,37 +89,43 @@ function dateSerial(year: number, month: number, day: number): number | null {
   return serialOf(year, month, day);
 }
 
+/** A three-letter month name: "Jan", "sep". */
+function shortMonth(text: string): number {
+  return text.length === 3 ? monthNumber(text) : 0;
+}
+
 function parseDate(text: string, thisYear: number): ParsedInput | null {
-  let match = /^(\d{1,2})[/-](\d{1,2})[/-](\d{2}|\d{4})$/.exec(text);
+  // Month, day and year: 3/15/2026, 1-2-26.
+  let match = /^(\d{1,2})([/-])(\d{1,2})\2(\d{2}|\d{4})$/.exec(text);
   if (match) {
-    const serial = dateSerial(fullYear(match[3]), Number(match[1]), Number(match[2]));
+    const serial = dateSerial(fullYear(match[4]), Number(match[1]), Number(match[3]));
     return serial === null ? null : { value: serial, format: "m/d/yyyy" };
   }
-  match = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(text);
+  // Year first: 2026/1/2, 2026-01-02.
+  match = /^(\d{4})([/-])(\d{1,2})\2(\d{1,2})$/.exec(text);
   if (match) {
-    const serial = dateSerial(Number(match[1]), Number(match[2]), Number(match[3]));
+    const serial = dateSerial(Number(match[1]), Number(match[3]), Number(match[4]));
     return serial === null ? null : { value: serial, format: "m/d/yyyy" };
   }
-  match = /^(\d{1,2})\/(\d{1,2})$/.exec(text);
-  if (match) {
-    const serial = dateSerial(thisYear, Number(match[1]), Number(match[2]));
-    return serial === null ? null : { value: serial, format: "d-mmm" };
-  }
-  match = /^([A-Za-z]{3,9})\.? (\d{1,2}),? (\d{4})$/.exec(text);
-  if (match && monthNumber(match[1])) {
-    const serial = dateSerial(Number(match[3]), monthNumber(match[1]), Number(match[2]));
-    return serial === null ? null : { value: serial, format: "d-mmm-yy" };
-  }
-  match = /^(\d{1,2})[- ]([A-Za-z]{3,9})[- ](\d{2}|\d{4})$/.exec(text);
-  if (match && monthNumber(match[2])) {
-    const serial = dateSerial(fullYear(match[3]), monthNumber(match[2]), Number(match[1]));
-    return serial === null ? null : { value: serial, format: "d-mmm-yy" };
+  // "Jan 2026" is the first of that month; "Jan 2" is a day this year, left
+  // unformatted; a number that cannot be a day is a year: "Feb 30" is 1930.
+  match = /^([A-Za-z]{3}) (\d{1,4})$/.exec(text);
+  if (match && shortMonth(match[1])) {
+    const month = shortMonth(match[1]);
+    const number = match[2];
+    if (number.length <= 2) {
+      const day = dateSerial(thisYear, month, Number(number));
+      if (day !== null) return { value: day };
+    }
+    if (number.length === 3) return null;
+    const first = dateSerial(fullYear(number), month, 1);
+    return first === null ? null : { value: first, format: "mmm yyyy" };
   }
   return null;
 }
 
 function parseTime(text: string): ParsedInput | null {
-  const match = /^(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\s*([AaPp])\.?[Mm]?\.?)?$/.exec(text);
+  const match = /^(\d{1,4}):(\d{1,2})(?::(\d{1,2}))?(?:\s*([AaPp])\.?[Mm]\.?)?$/.exec(text);
   if (!match) return null;
   let hour = Number(match[1]);
   const minute = Number(match[2]);
@@ -110,14 +133,13 @@ function parseTime(text: string): ParsedInput | null {
   const half = match[4]?.toLowerCase();
   if (minute > 59 || second > 59) return null;
   if (half) {
-    if (hour < 1 || hour > 12) return null;
+    if (hour > 12) return null;
     hour = (hour % 12) + (half === "p" ? 12 : 0);
-  } else if (hour > 23) return null;
-  const clock = match[3] === undefined ? "h:mm" : "h:mm:ss";
-  return {
-    value: (hour * 3600 + minute * 60 + second) / 86_400,
-    format: half ? `${clock} AM/PM` : clock,
-  };
+  }
+  // Hours past a day carry into days: "25:00" is a day and an hour.
+  const value = (hour * 3600 + minute * 60 + second) / 86_400;
+  if (match[3] === undefined) return { value, format: "h:mm" };
+  return { value, format: half ? "h:mm:ss AM/PM" : "h:mm:ss" };
 }
 
 /** What a typed entry means. Formulas are not handled here. */
@@ -131,22 +153,17 @@ export function parseInput(text: string, thisYear = new Date().getFullYear()): P
 
   const number = parseNumber(entry);
   if (number) return number;
-
-  const mixed = /^(\d+) (\d+)\/(\d+)$/.exec(entry);
-  if (mixed && Number(mixed[3]) !== 0) {
-    const value = Number(mixed[1]) + Number(mixed[2]) / Number(mixed[3]);
-    return { value, format: mixed[3].length > 1 ? "# ??/??" : "# ?/?" };
-  }
-
   const date = parseDate(entry, thisYear);
   if (date) return date;
   const time = parseTime(entry);
   if (time) return time;
 
+  // A date and a 24-hour time: "3/15/26 12:30".
   const space = entry.indexOf(" ");
   if (space > 0) {
     const day = parseDate(entry.slice(0, space), thisYear);
-    const clock = day && parseTime(entry.slice(space + 1).trim());
+    const rest = entry.slice(space + 1).trim();
+    const clock = day?.format === "m/d/yyyy" && !/[AaPp]/.test(rest) ? parseTime(rest) : null;
     if (day && clock) {
       return {
         value: (day.value as number) + (clock.value as number),
@@ -155,6 +172,15 @@ export function parseInput(text: string, thisYear = new Date().getFullYear()): P
     }
   }
   return { value: text };
+}
+
+/**
+ * Whether a typed entry is taken as a formula though it has no "=": the exam
+ * reads a leading sign that is not part of a plain number that way, so "-A1"
+ * is a reference and "-abc" a name.
+ */
+export function signedFormula(text: string): boolean {
+  return /^[+-]./.test(text) && typeof parseInput(text).value !== "number";
 }
 
 /** The number a piece of text stands for, or null when it is just text. */

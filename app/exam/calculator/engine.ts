@@ -24,9 +24,9 @@
  * - The tape is an adding-machine roll: the first number alone, then each
  *   later number followed by the operator that consumed it, a rule, and the
  *   result followed by "=".
- * - A number can be pasted in (Ctrl+V). Commas are ignored; anything else that
- *   is not a plain number is a "Paste Error", and one too long to show is an
- *   "Overflow Error".
+ * - A number can be pasted in (Ctrl+V). It shows as pasted, spaces and a "+"
+ *   included; text that is not a number is a "Paste Error", and a number too
+ *   long to show is an "Overflow Error".
  */
 
 export type Operator = "+" | "-" | "×" | "÷";
@@ -334,32 +334,24 @@ function changeMemory(s: CalcState, op: "+" | "-", label: "M+" | "M-"): CalcStat
   }
 }
 
-/** A pasted number: optional sign, digits with at most one point, and maybe an exponent. */
-const PASTED_NUMBER = /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i;
-
 /**
  * A pasted number replaces the display and changes nothing else: mid-number,
  * further digits go on the end of it; otherwise the next digit replaces it.
+ * As in the exam, the text is shown much as it was pasted (" 42 ", "+7",
+ * "007"), with its commas redone, and the number in it is what counts when it
+ * is used. Text that is not a number is a "Paste Error".
  */
 function pasteNumber(s: CalcState, text: string): CalcState {
   if (s.error) return s;
-  const raw = text.trim().replace(/,/g, "");
-  if (!PASTED_NUMBER.test(raw)) return fail(s, [...s.tape, PASTE_ERROR], PASTE_ERROR);
-
-  let entry = raw.replace(/^\+/, "").replace(/^(-?)\./, (_, sign: string) => `${sign}0.`);
-  // Too long to show as pasted: integers stay whole, fractions are rounded.
-  if (entry.replace("-", "").length > MAX_DIGITS && !entry.endsWith(".")) {
-    const n = Number(entry);
-    entry = Number.isInteger(n) ? String(n) : String(Number(n.toPrecision(MAX_DIGITS)));
+  // The display is a one-line box, which drops line breaks.
+  const entry = text.replace(/[\r\n]/g, "");
+  if (!isNumeric(withoutCommas(entry))) return fail(s, [...s.tape, PASTE_ERROR], PASTE_ERROR);
+  try {
+    return { ...s, display: formatResult(entry) };
+  } catch (error) {
+    const message = messageOf(error);
+    return fail(s, [...s.tape, message], message);
   }
-  // The display never shows an exponent: 1e5 pasted, or 1e-7 after rounding.
-  if (/e/i.test(entry)) return fail(s, [...s.tape, OVERFLOW], OVERFLOW);
-  const value = Number(entry);
-  // A leading "0." does not count against a number between -1 and 1.
-  const allowed = Math.abs(value) < 1 ? MAX_DIGITS + 1 : MAX_DIGITS;
-  if (entry.replace(/[.-]/g, "").length > allowed) return fail(s, [...s.tape, OVERFLOW], OVERFLOW);
-
-  return { ...s, display: groupThousands(entry) };
 }
 
 export function press(s: CalcState, action: CalcAction): CalcState {

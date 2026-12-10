@@ -14,8 +14,9 @@ interface NumericPopoverProps {
 }
 
 /**
- * The box a numeric cell opens beside itself: type a number, see how it will
- * be recorded, then Accept. It belongs to the cell, so it scrolls with it.
+ * The box a numeric cell opens beside itself (on its left, as in the exam):
+ * type a number, see how it will be recorded, then Accept. It belongs to the
+ * cell, so it scrolls with it.
  */
 export function NumericPopover({
   format,
@@ -25,21 +26,12 @@ export function NumericPopover({
   onCancel,
 }: NumericPopoverProps) {
   const [text, setText] = useState(saved ?? "");
-  const [side, setSide] = useState<"right" | "left">("right");
   const boxRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const value = parseEntry(text, format);
 
   useLayoutEffect(() => {
     const box = boxRef.current!;
-    const scroller = box.closest(".exam-sim__scroll");
-    // Beside a cell near the right edge there is no room: open on its left.
-    if (
-      scroller &&
-      box.getBoundingClientRect().right > scroller.getBoundingClientRect().right - 4
-    ) {
-      setSide("left");
-    }
     inputRef.current!.focus({ preventScroll: true });
     inputRef.current!.select();
     box.scrollIntoView({ block: "nearest", inline: "nearest" });
@@ -54,7 +46,7 @@ export function NumericPopover({
       ref={boxRef}
       role="dialog"
       aria-label="Enter a number"
-      className={`exam-numeric exam-numeric--${side}`}
+      className="exam-numeric exam-numeric--left"
       onKeyDown={(event) => {
         if (event.key === "Enter" && !(event.target as HTMLElement).closest("button")) {
           // Focus is about to return to the cell; without this the same key press would reopen it.
