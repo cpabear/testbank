@@ -60,7 +60,7 @@ export const simulations: TbsQuestion[] = [
 
 ## Responses
 
-Each scored response is one cell, one document review segment, or one journal entry. A task asks for at least four, and usually six to ten.
+Each scored response is one cell, one document review segment, or one journal entry. A task asks for at least four, and usually five to ten, as on the exam.
 
 - **Option lists** (`pick`, or `picker` for a list that a column shares). Three to twelve options. Wrong options come from real mistakes: the neighboring classification, the rule from a related topic, the wrong period. When a column shares a list, say "An option may be selected once, more than once, or not at all" (`ANY_TIMES`). Options are plain text, without markup.
 - **Numbers** (`num`). Keyed to an exact value. The column heading carries the unit, "Amount ($)", and the instructions say how to enter: "Enter whole numbers", "Round to the nearest dollar", and for a value that may be negative, "Enter a decrease (or an overstatement) as a negative number, using a leading minus sign", or "If the item has no effect, enter a zero". Use `decimals(2)` only when the task asks for cents or a rate.
@@ -77,7 +77,8 @@ Every response has a `why`: one to three sentences on the rule and the facts tha
 - **Accuracy first.** Base every answer on the authoritative guidance tested in 2027 (the research notes list it) and on the textbook's chapter. Work every amount with a calculation (use Python or the shell, not mental arithmetic), and check that the numbers in the exhibits agree with each other: totals add, schedules roll forward, a trial balance balances. Leave out any rule you cannot confirm.
 - **Years.** FAR, AUD, BAR and ISC use relative years, "Year 1" and "Year 2", written with a capital Y, and dates such as "December 31, Year 2". REG and TCP use the tax year 2026 and state in the task or an exhibit every inflation-indexed amount the task needs (standard deduction, bracket, exclusion, limit), so the answer does not depend on a table the candidate is not given. Where the One Big Beautiful Bill Act of 2025 changed a rule (100% bonus depreciation for property acquired after January 19, 2025; the higher SALT cap; the estate and gift exclusion of $15,000,000 in 2026; immediate expensing of domestic research costs; and others), follow the new law, or build the task on rules it did not change.
 - **Varied work.** Within a file, use at least three of the four kinds of response, and do not repeat the same task with new numbers. Match the section: FAR leans on numbers and journal entries, AUD on option lists and document review, REG and TCP on numbers and option lists, BAR on numbers and analysis, ISC on option lists and document review of policies, logs and reports.
-- **Exam-length.** About 15 to 20 minutes of work for a prepared candidate.
+- **Exam-length.** About 20 to 30 minutes of work for a prepared candidate, the time the AICPA's released simulations suggest.
+- **Where the interface differs from the exam.** It has no charts and no search of the authoritative literature: give a chart's data as a table, and put an excerpt of a standard or the Code in an exhibit when a task asks about it. Ask for a zero, not a blank, when an amount is nil, and show totals the candidate does not need to compute as text.
 
 ## Text
 
