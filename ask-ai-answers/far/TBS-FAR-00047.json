@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00047",
+  "hash": "08144a7df95b",
+  "answers": [
+    {
+      "id": "TBS-FAR-00047.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Part 1 draws on the **Valuation Summary**; Part 2 on the **Appraisal of Route 9 Property** and the **Crypto Asset Market Data**. For each measurement in Part 1, name the technique first, then classify the measurement by the lowest level of input that is significant to it as a whole.\n\n**Part 1**\n\n- **A. Bonds of Tarrant Mills Corp.: Market approach; Level 2.** Matrix pricing values the bonds from the quoted prices of comparable bonds, a market technique. Those prices are observable but are for similar bonds, and the bonds themselves trade only a few times a month, so the measurement is not Level 1.\n- **B. Note receivable from Galloway Foods Inc.: Income approach; Level 2.** Discounting contractual cash flows to one present value is the income approach. The significant inputs, the contractual payments and the yield on Galloway's actively traded bonds, are observable, so a present value model can still be Level 2. The inputs, not the technique, set the level.\n- **C. Preferred shares of Verity Labs Inc.: Income approach; Level 3.** Discounted cash flows again, but from management's own projections, which are unobservable and drive most of the value. The industry-data discount rate does not lift it out of Level 3.\n- **D. Custom bottling line: Cost approach; Level 3.** The current price of a new line, less physical deterioration and functional obsolescence, is the cost approach, which suits a specialized asset with no market. The 45% deduction is the engineers' own estimate, unobservable and significant, so the measurement is Level 3 even though the $1,200,000 price is observable.\n\n**Part 2**\n\n**Route 9 property: $3,300,000.** A nonfinancial asset is measured at its highest and best use by market participants: a use that is physically possible, legally permissible and financially feasible.\n\n| Use | Legally permissible? | Value |\n| --- | --- | --- |\n| Warehouse | Yes | $2,400,000 |\n| Retail site | Yes, zoning permits it | $3,600,000 - $300,000 demolition = $3,300,000 |\n| Residential site | No; zoning prohibits it, and rezoning was denied twice | Not considered |\n\nRetail gives the highest value, $3,300,000. Kingsbridge's intent to keep using the warehouse does not lower fair value.\n\n**400 Keystone tokens: $820,000.** Fair value is the price in the principal market, the market with the greatest volume and level of activity for the asset, if the entity can reach it. Exchange X has 72% of the volume, and Kingsbridge can sell there, so its $2,050 closing price is used: 400 × $2,050 = $820,000. Transaction fees are not deducted from fair value. Exchange Y would net more ($2,100 - $45 = $2,055 against $2,050 - $30 = $2,020), but the most advantageous market matters only when there is no principal market. The $1,800 cost plays no part.\n\nExam technique: for each hierarchy question, find the least observable input that matters to the result and classify by it; never classify by the technique.",
+      "followups": [
+        "What impairment loss results if the Route 9 property's carrying amount is $3,800,000?",
+        "How would the tokens be measured if neither exchange were the principal market?",
+        "Would the Tarrant bonds be Level 1 if they traded actively on an exchange?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00047.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Fair value.** ASC 820 defines fair value as the price that would be received to sell an asset, or paid to transfer a liability, in an orderly transaction between market participants at the measurement date. It is an exit price, seen from the market's side, not the holder's.\n\n**Three valuation approaches.** The **market approach** uses prices of identical or comparable items; matrix pricing belongs here. The **income approach** converts future amounts, such as cash flows, to a single present value. The **cost approach** uses the current cost to replace an asset's service capacity, adjusted for physical deterioration and functional and economic obsolescence. The approach describes the technique and says nothing about the level.\n\n**The hierarchy.** Level 1 inputs are quoted prices for identical items in active markets. Level 2 inputs are other observable inputs: quoted prices for similar items, prices in inactive markets, or market data such as yields used in a model. Level 3 inputs are unobservable, such as an entity's own projections or estimates. A measurement is classified **in its entirety** at the level of the lowest-level input that is significant to it. The common mistakes are to put every model in Level 3 or every measurement with a quoted input in Level 1; the Galloway note (a model with observable inputs, Level 2) and the bottling line (an observable price with a significant unobservable deduction, Level 3) test exactly that.\n\n**Highest and best use.** For a nonfinancial asset, fair value assumes the use by market participants that gives the highest value, provided it is physically possible, legally permissible and financially feasible, even if the owner uses the asset differently. A use that needs rezoning counts only if market participants would expect the rezoning, and repeated denials rule it out. The costs of converting the asset to that use, such as demolition, are deducted.\n\n**Principal market.** Fair value is measured in the principal market, the one with the greatest volume and level of activity for the asset that the entity can access. Only when there is none does the most advantageous market, the one that nets the most after transaction and transport costs, apply. Either way, the price is not reduced by transaction costs, which belong to the transaction, not to the asset.\n\n**Crypto assets.** Crypto assets within ASC 350-60 are measured at fair value under these rules, with changes in fair value in net income.",
+      "followups": [
+        "How does highest and best use apply to assets that are used together as a group?",
+        "What makes a market active enough for a Level 1 price?",
+        "Why are transaction costs left out of fair value but used to find the most advantageous market?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00047.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **\"trade only a few times a month\" and matrix pricing from \"similar coupons, maturities and credit ratings\"** (Valuation Summary, A): not Level 1, but observable prices of similar bonds, so market approach and Level 2.\n- **Contractual cash flows discounted at \"the yield on Galloway's own bonds, which trade actively\"** (B): an income technique with observable inputs, so Level 2.\n- **Cash flows Verity's management projected; \"The projections drive most of the value\"** (C): a significant unobservable input, so Level 3.\n- **\"No market exists,\" a new line's price less a 45% engineers' estimate that is \"significant to the result\"** (D): cost approach, Level 3.\n- **Zoning permits retail; demolition would cost $300,000** (appraisal): retail is a permissible use worth $3,300,000 net.\n- **Zoning prohibits residential use, and rezoning was denied twice** (appraisal): residential use is not legally permissible.\n- **Exchange X has 72% of trading volume** (crypto exhibit): it is the principal market.\n- **\"It can sell on either of two exchanges\"** (crypto exhibit): Kingsbridge has access to Exchange X.\n\n**Facts that change nothing**\n\n- **Management intends to keep the warehouse** (appraisal): fair value uses market participants' highest and best use, not the owner's plans.\n- **The $4,500,000 residential value**: not legally permissible, so never reached.\n- **Exchange Y's higher price, and the fees on both exchanges**: Y would matter only without a principal market, and fees never reduce fair value.\n- **The $1,800 cost per token**: cost is not fair value.\n- **The $1,200,000 price of a new line**: observable, but the significant unobservable deduction decides the level.\n- **The discount rate \"drawn from industry data\"** (C): observable, but the projections are what matter most.\n- **The carrying amount that is not recoverable** (task): it explains why fair value is needed, not what it is.",
+      "followups": [
+        "Would the residential value count if rezoning were likely to be approved?",
+        "Why doesn't Kingsbridge's plan to keep the warehouse lower its fair value?",
+        "Would the Galloway note be Level 3 if its yield needed a large unobservable adjustment?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00047.tbs-walkthrough": 1,
+    "TBS-FAR-00047.tbs-concepts": 1,
+    "TBS-FAR-00047.tbs-key-facts": 1
+  }
+}

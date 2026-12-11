@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00050",
+  "hash": "03fb39e1c674",
+  "answers": [
+    {
+      "id": "TBS-FAR-00050.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Part 1 fixes the cutoff that Part 2 depends on, so start there. The dates are in the **Reporting Calendar**, the events in **Events After Year-End**, and the Year 2 dividends in the **Dividend Record**.\n\n**Part 1: March 12, Year 3.** Quarry Hill is not an SEC filer, so it evaluates subsequent events through the date its statements are **available to be issued**: complete in a form that complies with GAAP, with every approval obtained. The calendar shows the audit committee approving complete statements on March 12, and no approvals are needed after that. February 24 was only a draft, and March 20, the delivery date, is the issue date an SEC filer would use. Quarry Hill also discloses March 12 and that it is the date the statements were available to be issued.\n\n**Part 2**\n\nFor each event, ask whether it happened by March 12, and whether the condition behind it existed at December 31, Year 2.\n\n- **Settlement of the patent suit against Hallett (January 10): Nonrecognized, disclosed.** Quarry Hill is the plaintiff, so the suit is a gain contingency. For a loss, a suit filed in Year 2 would make the settlement a recognized event, but a gain is not recognized until it is realized, and this one was realized in January, Year 3. It is disclosed, and the $120,000 gain belongs to Year 3.\n- **Bankruptcy of Benton Hardware (January 20): Recognized.** Benton's condition had been deteriorating throughout Year 2, so the bankruptcy is evidence about a receivable already impaired at year-end. The allowance is adjusted.\n- **Fire at the Dayton warehouse (February 3): Nonrecognized, disclosed.** A new event after year-end that says nothing about conditions at December 31. The uninsured $600,000 loss is disclosed with its nature and an estimate of its effect.\n- **Settlement of the injury suit (February 15): Recognized.** The injury happened in December, Year 2, so the obligation existed at year-end, and the settlement is the best evidence of its amount.\n- **Cash dividend declared March 2: Nonrecognized, disclosed.** A dividend becomes a liability when it is declared, and this one was declared after year-end.\n- **Agreement to acquire Lorimer (March 17): Neither adjusted for nor disclosed.** It came after March 12, the end of the evaluation period, although the statements were delivered on March 20.\n\n**Part 3**\n\n**Liability for the injury suit: $250,000.** The settlement fixes the year-end liability at $250,000, which is $75,000 more than the $175,000 accrued.\n\n**Dividends payable: $60,000.** From the Dividend Record, only the December 8, Year 2, dividend was unpaid at year-end: 120,000 shares × $0.50 = $60,000. The June dividend was paid, and the March 2 declaration created no Year 2 liability.\n\n**Net effect on Year 2 income before income taxes: -$171,000.** The trustee expects to pay 30% of claims, so 70% of Benton's $180,000 will not be collected.\n\n| Event | Effect |\n| --- | --- |\n| Benton: allowance needed $180,000 × 70% = $126,000, less $30,000 provided | -$96,000 |\n| Injury suit: $250,000 - $175,000 | -$75,000 |\n| Total | -$171,000 |\n\nThe $120,000 gain and the $600,000 fire loss belong to Year 3. Enter **-171000**.\n\nExam technique: fix the evaluation date first, then ask of each event whether its condition existed at the balance sheet date, and remember the one exception: a gain contingency waits until it is realized.",
+      "followups": [
+        "What changes if Quarry Hill were an SEC filer issuing its statements on March 20?",
+        "How should the fire be described in the subsequent events note?",
+        "What entry adjusts the allowance for Benton at December 31, Year 2?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00050.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**The evaluation period.** Subsequent events are events after the balance sheet date but before the statements are issued or available to be issued. An SEC filer evaluates them through the date the statements are **issued**. Every other entity, Quarry Hill included, evaluates them through the date the statements are **available to be issued**, complete in a form and format that complies with GAAP with all approvals obtained, and discloses that date. Events after it are outside the statements unless they are later reissued.\n\n**Recognized subsequent events.** Events that give more evidence about **conditions that existed at the balance sheet date** are recognized: the year-end amounts are adjusted. The standard examples are a lawsuit settled for an amount different from the accrual, when the event behind the suit happened before year-end, and a customer's bankruptcy caused by a decline that was under way during the year. Both appear here.\n\n**Nonrecognized subsequent events.** Events about **conditions that arose after the balance sheet date** are not recognized, but they are disclosed when needed to keep the statements from being misleading: the nature of the event and an estimate of its financial effect, or a statement that no estimate can be made. A fire or flood after year-end, a dividend declared after year-end, and an acquisition agreed after year-end are examples. The case to keep apart from Benton's is a customer bankruptcy caused by a sudden event after year-end, such as a fire at the customer's plant, which would be nonrecognized.\n\n**The gain contingency exception.** ASC 450 does not allow a gain to be recognized before it is realized. A suit in which the company is the plaintiff is a gain contingency, so a favorable settlement after year-end is not recognized at year-end, even though the suit existed then. It is disclosed and recognized in the period it is realized. The rule for losses runs the other way, which is why the two settlements in this task are treated differently: the injury suit adjusts Year 2, and the patent suit does not.\n\n**Dividends.** A cash dividend becomes a liability when it is declared. One declared before year-end and still unpaid is a year-end payable; one declared after year-end is only disclosed.",
+      "followups": [
+        "Would Benton's bankruptcy be nonrecognized if it followed a fire at Benton in January?",
+        "What happens to subsequent events if the statements are later reissued?",
+        "Why is a favorable settlement after year-end treated differently from an unfavorable one?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00050.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **\"a nonissuer that is not an SEC filer\"** (task): the evaluation runs to the date the statements are available to be issued.\n- **March 12, Year 3: audit committee approval of complete statements; \"No approvals are needed after the audit committee's\"** (Reporting Calendar): the available-to-be-issued date.\n- **Hallett's settlement of \"Quarry Hill's suit\"** (Events After Year-End): Quarry Hill is the plaintiff, so a gain contingency, realized in Year 3.\n- **Benton \"had been deteriorating throughout Year 2\"; $180,000 owed; 30% expected payout; $30,000 already in the allowance** (events log): a recognized event and a $96,000 increase in the allowance.\n- **Fire on February 3** (events log): a condition that arose after year-end.\n- **Injury \"in December, Year 2,\" accrued at $175,000, settled for $250,000** (events log): a recognized event that raises the liability by $75,000.\n- **Dividend declared March 2, Year 3** (events log): no Year 2 liability.\n- **December 8, Year 2, dividend payable January 15, Year 3** (Dividend Record): the $60,000 payable at year-end.\n- **Lorimer agreement signed March 17** (events log): after the evaluation date.\n\n**Facts that change nothing**\n\n- **The February 24 draft and the March 20 delivery** (calendar): neither is the evaluation date for an entity that is not an SEC filer.\n- **Hallett's payment on January 30**: the gain belongs to Year 3 whenever the cash arrives.\n- **The fire's $600,000 and that it was uninsured**: amounts to disclose, not to record in Year 2.\n- **The June dividend**: paid in Year 2, so it is not a liability.\n- **The April 1 payment date of the March dividend**: the dividend is not a Year 2 liability at any amount.\n- **The $8,000,000 Lorimer price**: the agreement is outside the evaluation period.",
+      "followups": [
+        "Would the Lorimer agreement be disclosed if it had been signed on March 10?",
+        "Does the date Hallett paid the $120,000 affect when the gain is recognized?",
+        "Why is the March 2 dividend disclosed but not recorded as a liability?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00050.tbs-walkthrough": 1,
+    "TBS-FAR-00050.tbs-concepts": 1,
+    "TBS-FAR-00050.tbs-key-facts": 1
+  }
+}

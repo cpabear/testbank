@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00048",
+  "hash": "0177c3ed481a",
+  "answers": [
+    {
+      "id": "TBS-FAR-00048.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Pinecrest is a nonissuer whose Year 3 statements are available to be issued on March 6, Year 4, and the exhibits cover everything known through that date. Work the eight rows in order.\n\n**Environmental remediation liability: $800,000.** From the **Environmental Matter Summary**: Pinecrest is a named PRP that sent waste to the site, so the loss is probable. The total cost is $2,000,000 to $3,200,000 with no best estimate, so the minimum, $2,000,000, is used. Pinecrest accrues its 30% share plus its part of bankrupt Aldine's 25%, which the three paying parties absorb in proportion to their 75%: 30% ÷ 75% = 40%, and $2,000,000 × 40% = $800,000. The timing of payments is not fixed, so nothing is discounted, and the insurance excludes pollution.\n\n**Reasonably possible loss in excess of the accrual: $480,000.** At the top of the range, Pinecrest's 40% is $3,200,000 × 40% = $1,280,000, and $1,280,000 - $800,000 = $480,000.\n\n**Litigation liability for the Haddon claim: $650,000.** From **Litigation and Insurance**: the roof collapsed in June, Year 3, so the condition existed at year-end. Counsel calls the loss probable and names $650,000 as the most likely amount, so that is accrued rather than the $400,000 minimum. The liability is reported in full, not net of insurance.\n\n**Insurance receivable for the Haddon claim: $500,000.** The insurer accepted coverage in December, so a recovery is probable. The receivable is a separate asset, limited to the loss recognized and reduced by the deductible: $650,000 - $150,000 = $500,000, well under the $2,000,000 limit.\n\n**Gain on the sale of the Cedar Mill division: $255,000.** From the **Division Sale Summary**: a guarantee given to close a sale is recognized at fair value, the $45,000 a bank would charge, and takes that much of the proceeds. $2,100,000 - $45,000 - $1,800,000 = $255,000, not $300,000.\n\n**Guarantee liability at December 31, Year 3: $42,750.** The loan runs October 1, Year 3, to September 30, Year 8, 60 months, and the policy is straight-line. Three months have passed: $45,000 × 3/60 = $2,250, leaving $45,000 - $2,250 = $42,750. A remote chance of default does not remove the obligation to stand ready.\n\n**Fixed and determinable portion of the Granite obligation: $11,000,000.** From **Purchase Agreements**: the agreement is noncancelable, supported Granite's financing of the kiln, and has more than a year to run, so it is an unconditional purchase obligation to disclose. Only the base price is fixed; the energy surcharge varies with gas prices and is described, not added.\n\n| Year | Tons | Base price | Amount |\n| --- | --- | --- | --- |\n| Year 4 | 50,000 | $40 | $2,000,000 |\n| Year 5 | 50,000 | $42 | $2,100,000 |\n| Year 6 | 50,000 | $44 | $2,200,000 |\n| Year 7 | 50,000 | $46 | $2,300,000 |\n| Year 8 | 50,000 | $48 | $2,400,000 |\n| Total | | | $11,000,000 |\n\n**Loss on the resin purchase contract: $52,500.** The market price is $15.00 - $11.50 = $3.50 a gallon below the contract price. Firm, noncancelable sales contracts priced to recover full cost protect 5,000 gallons, so only 15,000 gallons produce a loss: 15,000 × $3.50 = $52,500, recognized in Year 3 with a liability.\n\nExam technique: when a task combines a range, a sharing arrangement and a recovery, measure the liability first and the recovery as its own asset; never net the two.",
+      "followups": [
+        "What journal entry records the Cedar Mill sale together with the guarantee?",
+        "How would the environmental accrual change if the study named $2,600,000 as the best estimate?",
+        "What else does Pinecrest disclose about the Granite agreement besides the $11,000,000?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00048.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Accruing a loss contingency.** A loss that is probable and reasonably estimable is accrued at the best estimate within its range, or at the minimum when no amount is better, and the reasonably possible excess is disclosed. Pinecrest's remediation range has no best estimate; the Haddon claim has one.\n\n**Environmental remediation (ASC 410-30).** Being named a potentially responsible party for a site the company sent waste to makes an unfavorable outcome probable. PRPs are usually jointly and severally liable, so each accrues its allocable share **plus** its share of what other PRPs will not pay, such as a bankrupt party's share. The accrual is not discounted unless the amount and timing of the payments are fixed or reliably determinable. Candidates often accrue only the 30% stated share, or the whole cleanup.\n\n**Recoveries.** An insurance or other recovery is a separate asset, recognized only when it is probable and only up to the loss recognized; any more is a gain contingency. The liability and the receivable are reported gross, because they are owed to and by different parties. The deductible is the part the insurer will not pay.\n\n**Guarantees issued in a sale (ASC 460).** A guarantor recognizes its obligation to stand ready at fair value at inception, even when default is remote. With no fee, fair value is estimated, for example as the premium for a standalone guarantee. When the guarantee is part of a sale, its fair value comes out of the proceeds and so lowers the gain; the liability is then reduced as the guarantor is released from risk, and the maximum potential payment, the $3,000,000 loan, is disclosed.\n\n**Unconditional purchase obligations (ASC 440).** A take-or-pay contract that is noncancelable, was negotiated as part of financing the supplier's facilities, and has more than a year to run is disclosed, not recorded: its nature and term, the fixed and determinable portion in total and for each of the next five years, any variable components, and the purchases made in each year presented.\n\n**Losses on firm purchase commitments.** Commitments are normally not recorded, but when the market price of committed goods falls below the contract price, the expected loss is recognized now, with a liability, measured the way inventory losses are. Quantities protected by firm sales contracts that recover their cost are left out, and a commitment priced below market produces no gain.",
+      "followups": [
+        "How is a probable recovery from another PRP treated compared with an insurance recovery?",
+        "When would an environmental remediation liability be discounted?",
+        "Why doesn't a purchase commitment priced below market produce a gain?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00048.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Range of $2,000,000 to $3,200,000 with no best estimate** (Environmental Matter Summary): the accrual starts from the $2,000,000 minimum and the excess from $3,200,000.\n- **Shares of 30%, 25%, 25% and 20%; Aldine pays nothing; the others absorb its share in proportion to their own** (same exhibit): Pinecrest bears 30% ÷ 75% = 40%.\n- **\"The timing of the payments has not been fixed\"**: no discounting.\n- **Collapse in June, Year 3; probable; $650,000 most likely** (Litigation and Insurance): the year-end accrual is $650,000.\n- **Insurer accepts coverage, with a $150,000 deductible** (insurer's letter): a probable recovery of $500,000.\n- **Cash of $2,100,000, carrying amount of $1,800,000, no fee, a standalone guarantee worth $45,000** (Division Sale Summary): the gain is $255,000.\n- **Loan from October 1, Year 3, to September 30, Year 8, and a straight-line policy**: 3 of 60 months have passed.\n- **Noncancelable, financed Granite's kiln, 50,000 tons a year through Year 8, base prices for Years 4 to 8** (Purchase Agreements): the $11,000,000 fixed and determinable portion.\n- **Contract price $15.00, market $11.50, 20,000 gallons, 5,000 covered by firm sales contracts** (resin contract): the $52,500 loss.\n\n**Facts that change nothing**\n\n- **The $400,000 and $900,000 ends of the Haddon range**: a best estimate is given, so the minimum is not used.\n- **The $2,000,000 policy limit**: the claim never reaches it.\n- **The $3,000,000 loan principal**: it is the maximum potential payment to disclose, not the liability.\n- **\"Default is remote\"**: it does not remove the stand-ready liability.\n- **Year 3 purchases of 50,000 tons for $1,900,000 and the $38 Year 3 price**: already performed, so outside the remaining obligation.\n- **The energy surcharge**: variable, so it is described rather than added.\n- **The other PRPs' names and the pollution exclusion**: they explain who pays and why no recovery offsets the environmental accrual, but add no amount.",
+      "followups": [
+        "Would the insurance receivable change if the insurer were only reviewing the claim?",
+        "Why are 5,000 gallons of resin left out of the loss?",
+        "How would the guarantee be measured if Brightline had paid a $45,000 fee?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00048.tbs-walkthrough": 1,
+    "TBS-FAR-00048.tbs-concepts": 1,
+    "TBS-FAR-00048.tbs-key-facts": 1
+  }
+}
