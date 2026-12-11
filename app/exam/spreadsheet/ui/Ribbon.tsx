@@ -53,9 +53,8 @@ import { CONTROL_NAMES } from "./moredialogs";
 import { groupCommand, splitSource, wholeAxis } from "./datadialogs";
 import { autoOutline, clearOutline, setDetail } from "../engine/outline";
 import { zoomToSelection } from "./dialogs";
-import { borderIcon } from "./icons";
-import { useSkin } from "./skins/skin";
-import type { Shelf } from "./skins/skin";
+import { borderIcon, glyph, icon, library } from "./icons";
+import type { Shelf } from "./icons";
 import { TableDesign } from "./TableDesign";
 import { TableGallery } from "./TableGallery";
 import {
@@ -74,9 +73,9 @@ import { Palette } from "./Palette";
 import { ruleMenu } from "./rules";
 import { BigButton, BigDrop, Drop, Group, IconButton, caret } from "./ribbonparts";
 
-const TABS = ["HOME", "INSERT", "FORMULAS", "DATA", "VIEW"] as const;
+const TABS = ["Home", "Insert", "Formulas", "Data", "View"] as const;
 /** A tab that shows only while the selection is inside a table. */
-const TABLE_TAB = "TABLE DESIGN";
+const TABLE_TAB = "Table Design";
 type Tab = (typeof TABS)[number] | typeof TABLE_TAB;
 
 // ---- Named cell styles --------------------------------------------------
@@ -288,10 +287,9 @@ type Toggle = "rowHeaders" | "colHeaders" | "verticalLines" | "horizontalLines" 
 
 export function Ribbon({ api }: { api: SheetApi }) {
   const { session, calc, run } = api;
-  const { icon, glyph, library } = useSkin();
-  const [picked, setTab] = useState<Tab>("HOME");
+  const [picked, setTab] = useState<Tab>("Home");
   const table = activeTable(session);
-  const tab: Tab = picked === TABLE_TAB && !table ? "HOME" : picked;
+  const tab: Tab = picked === TABLE_TAB && !table ? "Home" : picked;
   // A table that has just been made brings its own tab forward.
   const knownTables = useRef(new Set<number>());
   useEffect(() => {
@@ -481,10 +479,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
               menuClass="ss-menu--plain"
               items={palette("Automatic", style.color, (color) => ({ color }))}
             >
-              <span
-                className={`ss-inked${typeof glyph.fontColor === "string" ? " ss-glyph ss-glyph--color" : ""}`}
-                style={{ borderColor: style.color ?? "#000000" }}
-              >
+              <span className="ss-inked" style={{ borderColor: style.color ?? "#000000" }}>
                 {glyph.fontColor}
               </span>
             </Drop>
@@ -1094,11 +1089,11 @@ export function Ribbon({ api }: { api: SheetApi }) {
   );
 
   const bodies: Record<Tab, ReactNode> = {
-    HOME: home,
-    INSERT: insert,
-    FORMULAS: formulas,
-    DATA: data,
-    VIEW: viewTab,
+    Home: home,
+    Insert: insert,
+    Formulas: formulas,
+    Data: data,
+    View: viewTab,
     [TABLE_TAB]: table ? <TableDesign api={api} table={table} /> : null,
   };
 

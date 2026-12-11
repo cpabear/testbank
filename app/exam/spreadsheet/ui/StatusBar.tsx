@@ -1,4 +1,4 @@
-import { useSkin } from "./skins/skin";
+import { chrome } from "./icons";
 
 interface StatusBarProps {
   mode: "Ready" | "Enter" | "Edit";
@@ -24,16 +24,12 @@ export function clampZoom(zoom: number): number {
   return Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Math.round(zoom * 100) / 100));
 }
 
-/** The green strip along the bottom: totals for the selection, and the zoom. */
+/** The strip along the bottom: totals for the selection, and the zoom. */
 export function StatusBar({ mode, totals, zoom, onZoom }: StatusBarProps) {
-  const { chrome } = useSkin();
   const step = (by: number) => onZoom(clampZoom(Math.round((zoom + by) * 10) / 10));
   return (
     <div className="ss-status">
-      <span className="ss-status__mode">
-        {chrome.mark}
-        {mode}
-      </span>
+      <span className="ss-status__mode">{mode}</span>
       <span className="ss-status__totals" aria-live="polite">
         {totals && (
           <>

@@ -95,9 +95,7 @@ import "@fontsource/carlito/400.css";
 import "@fontsource/carlito/400-italic.css";
 import "@fontsource/carlito/700.css";
 import "@fontsource/carlito/700-italic.css";
-import { useSkin } from "./skins/skin";
 import "./spreadsheet.css";
-import "./skins/skins.css";
 
 /** An entry being typed into a cell. */
 interface Edit {
@@ -131,7 +129,6 @@ function isTyping(target: EventTarget): boolean {
 }
 
 export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps) {
-  const skin = useSkin();
   const sheet = activeSheet(session);
   const zoom = session.view.zoom;
   const [fontEpoch, setFontEpoch] = useState(0);
@@ -904,7 +901,7 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
   ) : null;
 
   return (
-    <div className="ss" data-skin={skin.name} onContextMenu={(event) => event.preventDefault()}>
+    <div className="ss" onContextMenu={(event) => event.preventDefault()}>
       <Ribbon api={api} />
       <FormulaBar
         name={

@@ -23,7 +23,7 @@ import { ColorField } from "./Palette";
 function OkCancel({ onCancel }: { onCancel: () => void }) {
   return (
     <>
-      <button type="submit" className="ss-button">
+      <button type="submit" className="ss-button ss-button--primary">
         OK
       </button>
       <button type="button" className="ss-button" onClick={onCancel}>

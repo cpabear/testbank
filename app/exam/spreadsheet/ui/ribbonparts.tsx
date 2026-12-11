@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 import { Menu } from "./Menu";
 import type { MenuItem, MenuPlace } from "./Menu";
-import { useSkin } from "./skins/skin";
+import { chrome } from "./icons";
 
 // ---- Building blocks ----------------------------------------------------
 
@@ -125,7 +125,6 @@ export function BigDrop(props: BigProps & { items: () => MenuItem[]; menuClass?:
 
 /** A named cluster of commands; `onLaunch` adds the corner button that opens its dialog. */
 export function Group({ label, children, onLaunch }: { label: string; children: ReactNode; onLaunch?: () => void }) {
-  const { chrome } = useSkin();
   return (
     <div className="ss-group" role="group" aria-label={label}>
       <div className="ss-group__body">{children}</div>

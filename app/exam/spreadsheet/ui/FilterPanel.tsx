@@ -5,7 +5,7 @@ import type { FilterOwner } from "../engine/filters";
 import { activeSheet } from "../engine/session";
 import type { TestOp } from "../engine/workbook";
 import type { SheetApi } from "./api";
-import { useSkin } from "./skins/skin";
+import { icon } from "./icons";
 import { Menu } from "./Menu";
 import type { MenuItem, MenuPlace } from "./Menu";
 import { criterionCommand, filterColumnName, readerOf, sortFilterCommand } from "./tables";
@@ -34,7 +34,6 @@ export interface TopFilterArg {
 /** The panel under a filter's drop-down button: sorting, tests, and a list to tick. */
 export function FilterPanel({ api, target, onClose }: { api: SheetApi; target: FilterTarget; onClose: () => void }) {
   const { session, calc } = api;
-  const { icon } = useSkin();
   const { owner, col } = target;
   const sheet = activeSheet(session);
   const read = useMemo(() => readerOf(session.workbook, session.active, calc), [session.workbook, session.active, calc]);
@@ -205,7 +204,7 @@ export function FilterPanel({ api, target, onClose }: { api: SheetApi; target: F
           ))}
         </div>
         <div className="ss-filterpanel__buttons">
-          <button type="button" className="ss-button ss-button--small" disabled={kept.size === 0} onClick={accept}>
+          <button type="button" className="ss-button ss-button--small ss-button--primary" disabled={kept.size === 0} onClick={accept}>
             OK
           </button>
           <button type="button" className="ss-button ss-button--small" onClick={onClose}>

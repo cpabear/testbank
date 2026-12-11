@@ -4,7 +4,7 @@ import type { PointerEvent, ReactNode } from "react";
 import { parseRangeName } from "../engine/address";
 import type { Range } from "../engine/address";
 import type { Sheet } from "../engine/workbook";
-import { useSkin } from "./skins/skin";
+import { chrome } from "./icons";
 
 interface FormulaBarProps {
   /** The active cell's name, or the size of a selection being dragged out. */
@@ -21,7 +21,6 @@ interface FormulaBarProps {
 
 /** The strip above the cells: where you are, and what the cell really holds. */
 export function FormulaBar(props: FormulaBarProps) {
-  const { chrome } = useSkin();
   const [typed, setTyped] = useState<string | null>(null);
   const [nameWidth, setNameWidth] = useState(100);
   const grip = useRef<{ x: number; width: number } | null>(null);

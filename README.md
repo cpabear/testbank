@@ -7,8 +7,8 @@ exam's own. A companion to the open-source textbook at
 This is an independent study tool. It is not affiliated with or endorsed by the
 AICPA, NASBA or Prometric, and every question, stylesheet and line of help text
 in this repository is original. The icons are drawn for this project, except
-in the prototype spreadsheet skins, which use open-source icon sets (see
-[Spreadsheet skins](#spreadsheet-skins-prototype)).
+the spreadsheet's, which are from [Lucide](https://lucide.dev) (ISC; see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
 
 ## What is here
 
@@ -83,29 +83,15 @@ result is kept to 15 significant digits; and a typed mixed number such as
 
 The page never asks the browser for full screen.
 
-## Spreadsheet skins (prototype)
+## The spreadsheet's look
 
-The spreadsheet can be drawn in other looks, to move it further from the exam's
-own while keeping every command where it is. A skin changes the icons, the
-colors and a few shapes (ribbon tabs, headers, sheet tabs, status bar). It does
-not change the layout or what anything does.
-
-- **Classic**: the look above, and still the default.
-- **Slate**: [Lucide](https://lucide.dev) icons (ISC), slate ink, a teal accent.
-- **Ledger**: [Tabler](https://tabler.io/icons) icons (MIT), navy ink, an indigo
-  accent, a light status bar and pill sheet tabs.
-- **Honey**: [Phosphor](https://phosphoricons.com) duotone icons (MIT), warm
-  brown with honey fills, and a bear drawn for this project in the status bar.
-
-`/preview/spreadsheet` shows the four side by side, each a working spreadsheet.
-To try one on the exam screen, add `?skin=slate`, `ledger` or `honey` to an exam
-URL, for example `/exam/aud-sample?skin=honey`. Each skin is a separate chunk,
-loaded only when it is asked for.
-
-A skin is an icon map in `spreadsheet/ui/skins/<name>.tsx`, given to the
-spreadsheet through `SkinProvider`, and a block of `skins/skins.css` keyed on
-`.ss[data-skin="<name>"]`. The dialogs (Format Cells and the rest) keep the
-classic look in every skin for now.
+The spreadsheet keeps the exam's layout: every command is on the same tab, in
+the same group and in the same order, and does the same thing. Only its look is
+its own: [Lucide](https://lucide.dev) icons with a few drawn to match, slate
+text, a teal accent for the selection, headings and tabs, a deep teal status
+bar, and dialogs with a left-aligned title and a filled OK button. The colors are CSS
+variables at the top of `spreadsheet/ui/spreadsheet.css` (`--ss-accent`,
+`--ss-ink` and the rest), and every icon is chosen in `spreadsheet/ui/icons.tsx`.
 
 ## Running it
 
@@ -161,7 +147,6 @@ app/
     calculator/engine.ts the calculator as a pure function, with tests
     spreadsheet/engine/  formulas, functions, formats and the workbook, with tests
     spreadsheet/ui/      the window: ribbon, formula bar, grid, tabs, dialogs
-    spreadsheet/ui/skins/ the prototype looks, and the page that compares them
 workers/app.ts           the Worker entry
 docs/research/           what each section tests and how its questions read
 ```

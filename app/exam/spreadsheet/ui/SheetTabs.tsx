@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 
 import type { Sheet } from "../engine/workbook";
-import { useSkin } from "./skins/skin";
+import { chrome } from "./icons";
 
 interface SheetTabsProps {
   sheets: Sheet[];
@@ -30,7 +30,6 @@ function inkOn(color: string): string {
 
 /** The sheet tabs under the cells, with arrows for when they do not all fit. */
 export function SheetTabs(props: SheetTabsProps) {
-  const { chrome } = useSkin();
   const strip = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ left: false, right: false });
   const [name, setName] = useState("");

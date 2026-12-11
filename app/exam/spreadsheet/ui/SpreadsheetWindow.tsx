@@ -4,9 +4,6 @@ import type { PointerEvent } from "react";
 import { newSession } from "../engine/session";
 import type { Session } from "../engine/session";
 import { Spreadsheet } from "./Spreadsheet";
-import { classic } from "./skins/classic";
-import { SkinProvider, isSkinName, loadSkin } from "./skins/skin";
-import type { Skin } from "./skins/skin";
 
 interface SpreadsheetWindowProps {
   open: boolean;
@@ -43,12 +40,6 @@ export default function SpreadsheetWindow(props: SpreadsheetWindowProps) {
   const grip = useRef<Grip | null>(null);
   // Null until moved or resized: the stylesheet then decides where it opens.
   const [box, setBox] = useState<Box | null>(null);
-  // A prototype look can be tried in place with ?skin=slate, ledger or honey.
-  const [skin, setSkin] = useState<Skin>(classic);
-  useEffect(() => {
-    const wanted = new URLSearchParams(window.location.search).get("skin");
-    if (isSkinName(wanted) && wanted !== "classic") void loadSkin(wanted).then(setSkin);
-  }, []);
 
   // Keep the window on the screen when the browser window shrinks.
   useEffect(() => {
@@ -128,9 +119,7 @@ export default function SpreadsheetWindow(props: SpreadsheetWindowProps) {
           Save &amp; Close
         </button>
       </div>
-      <SkinProvider value={skin}>
-        <Spreadsheet session={session} update={update} active={open} />
-      </SkinProvider>
+      <Spreadsheet session={session} update={update} active={open} />
       <span
         className="exam-window__sizer"
         aria-hidden="true"

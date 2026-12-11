@@ -2,14 +2,13 @@ import { useEffect, useState } from "react";
 
 import type { Table } from "../engine/workbook";
 import type { SheetApi } from "./api";
-import { useSkin } from "./skins/skin";
+import { icon } from "./icons";
 import { BigDrop, Group } from "./ribbonparts";
 import { TableGallery } from "./TableGallery";
 import { attempt, renameTable, styleTable, tableHeader, tableOption, tableToRange, tableTotal } from "./tables";
 
 /** The ribbon tab that shows while the selection is inside a table. */
 export function TableDesign({ api, table }: { api: SheetApi; table: Table }) {
-  const { icon } = useSkin();
   const [name, setName] = useState(table.name);
   useEffect(() => setName(table.name), [table.id, table.name]);
   const rename = () => {
