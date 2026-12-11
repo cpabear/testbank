@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00035",
+  "hash": "174b4bab1972",
+  "answers": [
+    {
+      "id": "TBS-TCP-00035.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "For each row, find the book amount in Selected Financial Data and the tax facts in the Controller's Notes, compute the tax amount, then classify the gap: a difference that will reverse is temporary, one that never reverses is permanent.\n\n**Depreciation.** Tax depreciation has two parts. The notes give $160,000 of MACRS on the assets placed in service in 2025. The $360,000 assembly line was bought under a contract signed in February 2026, so it was acquired after January 19, 2025, and 100% bonus depreciation applies; Tamsin did not elect out.\n\n| Item | Amount |\n|---|---:|\n| MACRS on 2025 assets | $160,000 |\n| Bonus depreciation on the assembly line | 360,000 |\n| **Tax depreciation** | **$520,000** |\n| Book depreciation | 210,000 |\n| Excess of tax over book | 310,000 |\n\nTax deducts faster now, so book depreciation will exceed tax depreciation later, when taxable income is the higher one. Type: **Temporary difference that creates a deferred tax liability**. Amount: **$520,000**.\n\n**Warranty costs.** Books accrue the $45,000 estimate at the sale. For tax, a warranty cost is deducted only when economic performance occurs, as the repairs are made. The notes say $28,000 of claims were paid for repairs completed in 2026, so the tax deduction is **$28,000**. The other $17,000 will be deducted when repaired in a later year, so taxable income is higher now and lower later. Type: **Temporary difference that creates a deferred tax asset**.\n\n**Meals.** The notes split the $38,000. Customer meals at restaurants are 50% deductible: 50% × $30,000 = $15,000. The $8,000 of cafeteria lunches are meals provided on the premises for the employer's convenience, and starting in 2026 §274(o) disallows them entirely. Deduction: **$15,000**. The $23,000 disallowed never becomes deductible. Type: **Permanent difference**.\n\n**Interest on the Clarion County bonds.** Interest on state and local general obligation bonds is excluded by §103, so the return includes **$0** of the $18,000 of book income. It never becomes taxable. Type: **Permanent difference**.\n\n**Research and development.** The notes say the $300,000 is wages and supplies for research in an Ohio lab, so it is domestic research. For tax years beginning after 2024, §174A lets Tamsin deduct domestic research costs as incurred, the same as GAAP's expensing. Tamsin did not elect to capitalize them, claims no research credit (which would reduce the deduction under §280C(c)), and was formed in 2025, so it has no older capitalized costs still being amortized. Deduction: **$300,000**. Type: **No book-tax difference**.\n\nExam technique: for each Schedule M-3 item, ask two questions in order: how much does the return deduct or include this year, and will the gap ever reverse? Then the sign tells you whether a temporary difference is an asset or a liability.",
+      "followups": [
+        "What would Tamsin's 2026 research deduction be if it elected to capitalize under §174A?",
+        "How large is the deferred tax liability from depreciation at a 21% rate?",
+        "Would the warranty difference change if Tamsin paid claims for repairs scheduled in 2027?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00035.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Book-tax reconciliation.** Schedule M-1 or M-3 explains why a corporation's book income differs from its taxable income. Schedule M-3 is required once total assets reach $10 million, and it splits each difference into its temporary and permanent parts, so that the return and the tax provision agree.\n\n**Temporary differences.** A temporary difference arises when book and tax recognize the same amount in different years, so it reverses. If tax deducts sooner than book (or book recognizes income sooner), taxable income is lower now and higher later: a deferred tax liability. If book deducts sooner than tax (or tax recognizes income sooner), taxable income is higher now and lower later: a deferred tax asset. Accelerated tax depreciation is the classic liability; accrued expenses that tax deducts only when paid, such as warranties, are the classic asset.\n\n**Permanent differences.** A permanent difference is an item that is book income or expense but never taxable or deductible, or the reverse. It creates no deferred tax. Tax-exempt municipal interest and disallowed meals are examples. Students sometimes call disallowed meals temporary because they are \"50% now\", but the disallowed half is never deducted.\n\n**Bonus depreciation.** For property acquired after January 19, 2025, OBBBA made 100% bonus depreciation permanent unless the taxpayer elects out. A contract signed before that date would mean the property was acquired earlier; here the contract was signed in February 2026.\n\n**Economic performance for warranties.** Under §461(h), an accrual-method taxpayer deducts a liability to provide services only as the services are performed. Warranty repairs are deducted when made, not when the sale is booked.\n\n**Meals.** Business meals with customers are 50% deductible. Meals an employer provides on its premises for its own convenience, and the costs of an employer-operated eating facility, became nondeductible under §274(o) starting in 2026, even though employees still exclude them from income.\n\n**Research costs.** From 2022 through 2024, §174 required domestic research costs to be capitalized and amortized over five years from the middle of the year, which created a temporary difference. Section 174A, added by OBBBA, allows domestic research costs to be deducted when paid or incurred for tax years beginning after 2024, so book expensing and tax expensing match. Foreign research is still amortized over 15 years.",
+      "followups": [
+        "How would foreign research costs be treated on Tamsin's return?",
+        "Why does the disallowed half of the customer meals create no deferred tax?",
+        "Does Schedule M-3 ever require a corporation with less than $10 million of assets?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00035.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Total assets of $14,200,000** (Selected Financial Data). At $10 million or more, Tamsin files Schedule M-3.\n- **$160,000 of MACRS on 2025 assets, and the $360,000 assembly line bought and placed in service in March 2026 under a February 2026 contract** (Controller's Notes). The line was acquired after January 19, 2025, so 100% bonus depreciation gives $520,000 of tax depreciation against $210,000 for book.\n- **\"Not electing out\"** (Controller's Notes). Without an election out, all $360,000 is deducted.\n- **$45,000 accrued and $28,000 paid, all for repairs completed in 2026** (Controller's Notes). Economic performance allows $28,000 now and pushes $17,000 to later years.\n- **$30,000 of customer meals and $8,000 of cafeteria lunches for the employer's convenience** (Controller's Notes). The first is 50% deductible; the second is wholly disallowed in 2026.\n- **Clarion County general obligation bonds** (Selected Financial Data). The interest is tax-exempt, so $0 is taxable.\n- **Domestic research in an Ohio lab, no election to capitalize, no research credit, incorporated January 2025** (Controller's Notes). Under §174A the $300,000 is deducted in full, with no older amortization, so book and tax agree.\n\n**Facts that change nothing**\n\n- **Income before income taxes, $1,450,000.** It is the starting line of Schedule M-3, but no response needs it.\n- **Book depreciation is straight-line.** The method explains why tax runs ahead; only the $210,000 total matters.\n- **\"Wages and supplies.\"** These are typical research costs, but under §174A the kind of cost no longer changes the deduction.\n- **Robots and the industrial business.** Nothing about Tamsin's industry changes any rule in the task.\n- **The audit of the financial statements.** It matters for which book income Schedule M-3 starts from, not for any amount here.",
+      "followups": [
+        "What would the depreciation answer be if the assembly line contract had been signed in 2024?",
+        "Why does the date Tamsin was incorporated matter for the research row?",
+        "How would the meals row have differed for 2025, before §274(o) took effect?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00035.tbs-walkthrough": 1,
+    "TBS-TCP-00035.tbs-concepts": 1,
+    "TBS-TCP-00035.tbs-key-facts": 1
+  }
+}

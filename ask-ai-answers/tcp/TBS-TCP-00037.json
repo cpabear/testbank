@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00037",
+  "hash": "0426ee18fef6",
+  "answers": [
+    {
+      "id": "TBS-TCP-00037.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Part 1 is a loss-limitation question for each form, Part 2 a profit-year tax schedule, and Part 3 reads the results. Keep both owners combined in Part 2, as the task asks.\n\n**Part 1, partnership.** The Business Plan Summary projects a $260,000 loss in 2026; each owner's 50% is $130,000. A partner's outside basis includes a share of partnership debt. Each owner personally guarantees $200,000 of the bank loan with no right to be repaid by the other, so each bears the economic risk of loss on $200,000 and is allocated that much of the debt. Basis and amount at risk are $50,000 + $200,000 = $250,000, more than $130,000. The task rules out the passive and excess business loss limits, so each deducts **$130,000**.\n\n**S corporation.** Each shareholder's share is again $130,000, but losses are limited to stock basis plus debt basis. Stock basis is the $50,000 of cash. A guarantee of a bank loan to the corporation creates no debt basis until the shareholder actually pays on it, and the plan says no owner will lend to the business. Each deducts **$50,000**; $80,000 is suspended.\n\n**C corporation.** The loss stays in the corporation as a net operating loss: **$0** for each owner.\n\n**Part 2.** Projection for a Profitable Year gives $360,000 of profit, salaries of $80,000 each in the corporations, and the rates. The note says the employer's FICA does not reduce taxable income or dividends.\n\n**C corporation, income taxes.**\n\n| Item | Amount |\n|---|---:|\n| Corporate tax: 21% × ($360,000 - $160,000 salaries) | $42,000 |\n| Dividends: $200,000 - $42,000 = $158,000 × 18.8% | 29,704 |\n| Salaries: $160,000 × 32% | 51,200 |\n| **Total** | **$122,904** |\n\nNeither salaries nor C corporation dividends are qualified business income.\n\n**S corporation.** Ordinary business income is $360,000 - $160,000 = $200,000, which is QBI; salaries are not. The QBI deduction is 20% × $200,000 = $40,000. Taxable income from the business is $160,000 + $200,000 - $40,000 = $320,000, × 32% = **$102,400**. No entity-level tax.\n\n**Partnership, income tax.** With no guaranteed payments, all $360,000 is ordinary income and QBI. The deduction is 20% × $360,000 = $72,000, and $288,000 × 32% = **$92,160**.\n\n**Partnership, self-employment tax.** Both members work full time, so, like general partners, their distributive shares are net earnings from self-employment: $360,000 × 92.35% × 15.3% = $50,866.38, rounded to **$50,866** ($25,433 each).\n\n**Part 3, why S shareholders deduct less.** The difference in Part 1 is basis from debt: partners get it, S shareholders do not, even for a guaranteed loan. Answer: **A shareholder's guarantee of a corporate loan gives no basis; only loans the shareholder makes directly to the corporation do**. The losses are not passive, because both materially participate, and S corporations may take bonus depreciation.\n\n**Lowest total tax for 2028.** Add payroll taxes. FICA on the corporate salaries is 15.3% × $160,000 = $24,480.\n\n| Form | Income tax | FICA or SE tax | Total |\n|---|---:|---:|---:|\n| C corporation | $122,904 | $24,480 | $147,384 |\n| S corporation | $102,400 | $24,480 | $126,880 |\n| Partnership | $92,160 | $50,866 | $143,026 |\n\nAnswer: **S corporation**. The partnership's QBI edge is outweighed by self-employment tax on all of its income.\n\nExam technique: an entity comparison is only finished when every tax is in the total, so build one table with a row for each form and a column for each tax before you choose.",
+      "followups": [
+        "How would the S corporation's 2026 loss change if each owner lent $100,000 to the business?",
+        "When could the $80,000 suspended at the S corporation level be deducted?",
+        "Would the S corporation still be lowest if reasonable salaries were $150,000 each?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00037.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Losses and basis from debt.** Pass-through losses are deductible only to the extent of the owner's basis (and amount at risk). A partner's outside basis includes a share of partnership liabilities under §752. A liability is recourse to the partner who bears the economic risk of loss, such as a guarantor with no right of reimbursement, and is allocated to that partner. An S shareholder's basis is stock basis plus debt basis, and debt basis comes only from loans the shareholder makes directly to the corporation; a guarantee adds nothing until the shareholder pays. This is the main reason a partnership (or LLC taxed as one) is preferred when early losses will be financed with debt.\n\n**C corporation losses.** A C corporation's loss becomes its own net operating loss, carried forward to offset up to 80% of later taxable income. The owners deduct nothing.\n\n**Double tax versus single tax.** A C corporation pays 21% on its income, and its shareholders pay again on dividends. Pass-through income is taxed once, to the owners. Salaries are deductible by either kind of corporation and taxed to the owner once.\n\n**The QBI deduction.** Owners of a partnership or S corporation may deduct 20% of qualified business income (here, as the projection says, with no other limit). Reasonable compensation paid by an S corporation and guaranteed payments to partners are not QBI, and C corporation income and dividends never are. So the partnership with no guaranteed payments has the most QBI.\n\n**Payroll and self-employment tax.** Corporate salaries bear FICA, 7.65% from each side. An S corporation's remaining profit passes through free of payroll tax, which is why S status saves employment tax, provided salaries are reasonable. A partner who works in the business pays self-employment tax, 15.3% of 92.35% of the distributive share, below the wage base. LLC members who work full time are treated like general partners, not like limited partners whose shares escape the tax.\n\n**Putting it together.** The best form depends on the year. In a loss year the partnership lets the owners use the most loss. In a profit year the S corporation wins here, because self-employment tax on all of the partnership's income costs more than the QBI deduction saves, and the C corporation's second tax on dividends costs the most income tax of all.",
+      "followups": [
+        "Why are reasonable salaries from an S corporation excluded from qualified business income?",
+        "How would the comparison change if the C corporation kept its profits instead of paying dividends?",
+        "Could the LLC members avoid self-employment tax by being treated as limited partners?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00037.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Each owner contributes $50,000 and guarantees $200,000 of the bank loan, with no right to be repaid by the other, and no owner lends to the business** (Business Plan Summary). The guarantees give partners $250,000 of basis each but give S shareholders no debt basis.\n- **A $260,000 tax loss in 2026, split 50/50** (Business Plan Summary). Each owner's share is $130,000.\n- **Both owners materially participate, and the passive and excess business loss rules do not bind** (task). Basis and at-risk amounts are the only limits.\n- **$360,000 of profit before owner pay, and $80,000 salaries each in a corporation** (Projection). These give $200,000 of corporate income.\n- **All C corporation income after tax paid as dividends** (Projection). The $158,000 is taxed again at 18.8%.\n- **No guaranteed payments in the partnership** (Projection). All $360,000 is QBI and all of it bears self-employment tax.\n- **21%, 32%, 18.8%, the 20% QBI deduction with no other limit, 7.65% FICA, and 15.3% of 92.35% for SE tax** (Projection). Every rate in Part 2 comes from here.\n- **Both work full time in the business** (Business Plan Summary). That makes their LLC shares self-employment income.\n- **The note to ignore the employer's FICA in figuring income tax** (Projection). It keeps corporate income at $200,000.\n\n**Facts that change nothing**\n\n- **The equipment cost and the 100% bonus depreciation.** They explain the loss, but the $260,000 figure is given.\n- **Both are U.S. citizens.** It makes them eligible S shareholders, but every form was available anyway.\n- **\"Every amount is below the Social Security wage base.\"** It confirms the full 15.3% applies; no cap comes into play.\n- **The business borrows from Harbor State Bank.** Who the lender is does not matter; the guarantees do.",
+      "followups": [
+        "What if each owner were entitled to be repaid by the LLC after paying on the guarantee?",
+        "How would the S corporation's 2028 result change if the QBI deduction were limited by W-2 wages?",
+        "Why does the partnership's SE tax apply to the whole $180,000 share rather than a salary?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00037.tbs-walkthrough": 1,
+    "TBS-TCP-00037.tbs-concepts": 1,
+    "TBS-TCP-00037.tbs-key-facts": 1
+  }
+}
