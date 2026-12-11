@@ -77,6 +77,11 @@ export interface Scope {
   depth?: number;
   /** The names a LET formula has given values to, by upper-case name. */
   locals?: ReadonlyMap<string, Arg>;
+  /**
+   * Set inside SUMPRODUCT's arguments, where a range is worked out cell by
+   * cell rather than cut down to the cell on the formula's own row.
+   */
+  array?: boolean;
 }
 
 export function rangeMatrix(
@@ -107,6 +112,41 @@ export function eachCell(matrix: Matrix, visit: (value: Scalar, row: number, col
   for (let row = 0; row < matrix.rows; row += 1) {
     for (let col = 0; col < matrix.cols; col += 1) visit(matrix.get(row, col), row, col);
   }
+}
+
+/**
+ * The value of an array at a position of a larger one laid over it: a single
+ * row or column repeats to fill the other's size, and a position the array
+ * does not reach is #N/A.
+ */
+export function valueAt(matrix: Matrix, row: number, col: number): Scalar {
+  const down = matrix.rows === 1 ? 0 : row;
+  const across = matrix.cols === 1 ? 0 : col;
+  return down < matrix.rows && across < matrix.cols ? matrix.get(down, across) : ERR.NA;
+}
+
+/**
+ * Works out a value at each position of some arrays laid over each other, as
+ * SUMPRODUCT's arguments are: the result is as large as the largest of them.
+ * An error at one position is that position's value.
+ */
+export function cellwise(arrays: Matrix[], work: (values: Scalar[], row: number, col: number) => Scalar): Matrix {
+  const rows = Math.max(...arrays.map((matrix) => matrix.rows));
+  const cols = Math.max(...arrays.map((matrix) => matrix.cols));
+  const out: Scalar[][] = [];
+  for (let row = 0; row < rows; row += 1) {
+    const line: Scalar[] = [];
+    for (let col = 0; col < cols; col += 1) {
+      try {
+        line.push(work(arrays.map((matrix) => valueAt(matrix, row, col)), row, col));
+      } catch (error) {
+        if (!(error instanceof CellError)) throw error;
+        line.push(error);
+      }
+    }
+    out.push(line);
+  }
+  return matrixOf(out);
 }
 
 // ---- Reading one kind of value as another -------------------------------

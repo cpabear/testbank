@@ -4,15 +4,17 @@
  */
 import { parseFormula } from "./formula";
 import type { BinaryOperator, Corner, Node } from "./formula";
-import { FUNCTIONS } from "./functions";
+import { FUNCTIONS, plainly, runCellByCell } from "./functions";
 import { serialOfLocal } from "./dates";
 import { cellKey } from "./address";
 import {
   CellError,
   ERR,
+  cellwise,
   compareValues,
   fifteen,
   isMatrix,
+  matrixOf,
   rangeMatrix,
   settle,
   toNumber,
@@ -99,9 +101,29 @@ function span(from: Corner, to: Corner, axis: "row" | "col", limit: number): [nu
 }
 
 /** Every step of a calculation is kept to 15 significant digits, as the sample test's spreadsheet does. */
-function held(value: Arg): Arg {
-  return typeof value === "number" ? fifteen(value) : value;
+function held<T extends Arg>(value: T): T {
+  return (typeof value === "number" ? fifteen(value) : value) as T;
 }
+
+/**
+ * Applies an operator. Inside SUMPRODUCT a range is worked out cell by cell,
+ * so (A1:A5="East")*B1:B5 is a column of five values; anywhere else a range
+ * is cut down to one value first.
+ */
+function operation(parts: Arg[], scope: Scope, work: (values: Scalar[]) => Scalar): Arg {
+  if (scope.array && parts.some((part) => isMatrix(part) && part.rows * part.cols > 1)) {
+    return cellwise(
+      parts.map((part) => (isMatrix(part) ? part : matrixOf([[part]]))),
+      work,
+    );
+  }
+  return work(parts.map((part) => single(part, scope)));
+}
+
+const negated = (op: "+" | "-") => (values: Scalar[]) => {
+  const value = toNumber(values[0]);
+  return op === "-" ? -value : value;
+};
 
 /** Works out a formula. Errors come back as values; nothing is thrown. */
 export function evaluate(node: Node, scope: Scope): Arg {
@@ -153,29 +175,24 @@ function walk(node: Node, scope: Scope): Arg {
       const [left, right] = span(node.from, node.to, "col", size.cols);
       return rangeMatrix(scope.host, sheet, top, left, bottom, right);
     }
-    case "unary": {
-      const value = toNumber(single(walk(node.operand, scope), scope));
-      return node.op === "-" ? -value : value;
-    }
+    case "unary":
+      return operation([walk(node.operand, scope)], scope, negated(node.op));
     case "percent":
-      return toNumber(single(walk(node.operand, scope), scope)) / 100;
-    case "binary": {
-      const left = single(evaluate(node.left, scope), scope);
-      const right = single(evaluate(node.right, scope), scope);
-      return held(operate(node.op, left, right));
-    }
+      return operation([walk(node.operand, scope)], scope, ([value]) => toNumber(value) / 100);
+    case "binary":
+      return operation([evaluate(node.left, scope), evaluate(node.right, scope)], scope, ([left, right]) =>
+        held(operate(node.op, left, right)),
+      );
     case "call": {
       const spec = FUNCTIONS[node.name];
       if (!spec) throw ERR.NAME;
       if (node.args.length < spec.min || node.args.length > spec.max) throw ERR.VALUE;
       if (node.name === "LET") return bind(node.args, scope);
+      // SUMPRODUCT works its arguments out cell by cell, as the sample test's spreadsheet does.
+      const inner = node.name === "SUMPRODUCT" ? { ...scope, array: true } : scope;
       // An argument that fails is handed over as an error, for IFERROR to see.
-      return held(
-        spec.run(
-          node.args.map((arg) => evaluate(arg, scope)),
-          scope,
-        ),
-      );
+      const args = node.args.map((arg) => evaluate(arg, inner));
+      return held(scope.array ? runCellByCell(spec, args, scope) : spec.run(args, scope));
     }
   }
 }
@@ -199,6 +216,10 @@ function bind(args: Node[], scope: Scope): Arg {
 
 /** The value a formula leaves in its cell. */
 export function evaluateFormula(formula: string, scope: Scope): Scalar {
+  return plainly(() => settled(formula, scope));
+}
+
+function settled(formula: string, scope: Scope): Scalar {
   let tree: Node;
   try {
     tree = parseFormula(formula);

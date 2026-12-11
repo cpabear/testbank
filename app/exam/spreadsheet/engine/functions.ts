@@ -12,6 +12,7 @@ import { sheetPrefix } from "./formula";
 import {
   CellError,
   ERR,
+  cellwise,
   compareValues,
   eachCell,
   isMatrix,
@@ -21,6 +22,7 @@ import {
   toBoolean,
   toNumber,
   toText,
+  valueAt,
 } from "./values";
 import type { Arg, Matrix, Scalar, Scope } from "./values";
 
@@ -72,12 +74,76 @@ function define(syntax: string, about: string, run: Run, ...aliases: string[]) {
   }
 }
 
+// ---- Working a function out cell by cell, inside SUMPRODUCT ---------------
+
+/**
+ * Thrown, inside SUMPRODUCT, by a function that wants one value where it was
+ * given a range of several cells, so that it can be run once for each cell.
+ */
+class OneWanted {
+  constructor(readonly range: Matrix) {}
+}
+
+/** Whether a range of several cells, read as one value, is to be taken cell by cell. */
+let cellByCell = false;
+
+/** Called where a function wants one value and was given a range of several cells. */
+function several(range: Matrix) {
+  if (cellByCell) throw new OneWanted(range);
+}
+
+/**
+ * Runs a function inside SUMPRODUCT's arguments, as the sample test's
+ * spreadsheet does: an argument the function reads as one value (ABS's, the
+ * criteria of COUNTIF) is taken cell by cell and the function run for each,
+ * while an argument it reads as a range (SUM's, COUNTIF's first) goes whole.
+ */
+export function runCellByCell(spec: FunctionSpec, args: Arg[], scope: Scope): Arg {
+  const spread: number[] = [];
+  for (;;) {
+    const was = cellByCell;
+    cellByCell = true;
+    try {
+      if (spread.length === 0) return spec.run(args, scope);
+      return cellwise(
+        spread.map((index) => args[index] as Matrix),
+        (values, row, col) => {
+          const each = args.slice();
+          spread.forEach((index, at) => (each[index] = values[at]));
+          const result = spec.run(each, scope);
+          // IF(B1:B5>100, B1:B5) gives, for each cell, the matching cell of its value.
+          return isMatrix(result) ? valueAt(result, row, col) : result;
+        },
+      );
+    } catch (thrown) {
+      if (!(thrown instanceof OneWanted)) throw thrown;
+      const index = args.indexOf(thrown.range);
+      if (index < 0 || spread.includes(index)) throw ERR.VALUE;
+      spread.push(index);
+    } finally {
+      cellByCell = was;
+    }
+  }
+}
+
+/** Runs work with ranges read the ordinary way: another cell's formula, worked out while SUMPRODUCT reads it. */
+export function plainly<T>(work: () => T): T {
+  const was = cellByCell;
+  cellByCell = false;
+  try {
+    return work();
+  } finally {
+    cellByCell = was;
+  }
+}
+
 // ---- Reading arguments --------------------------------------------------
 
 /** One value from an argument. A range of more than one cell is not one value. */
 function one(arg: Arg): Scalar {
   if (!isMatrix(arg)) return arg;
   if (arg.rows === 1 && arg.cols === 1) return arg.get(0, 0);
+  several(arg);
   throw ERR.VALUE;
 }
 
@@ -2413,12 +2479,19 @@ define(
     throw ERR.NA;
   },
 );
-define("IFERROR(value, value_if_error)", "A fallback to use when a formula gives an error.", (args) => {
-  const value = isMatrix(args[0]) && args[0].rows * args[0].cols === 1 ? args[0].get(0, 0) : args[0];
-  return value instanceof CellError ? args[1] : args[0];
-});
+/** IFERROR's and IFNA's first argument, whose error is kept as a value. */
+function tried(arg: Arg): Arg {
+  if (!isMatrix(arg)) return arg;
+  if (arg.rows * arg.cols === 1) return arg.get(0, 0);
+  several(arg);
+  return arg;
+}
+
+define("IFERROR(value, value_if_error)", "A fallback to use when a formula gives an error.", (args) =>
+  tried(args[0]) instanceof CellError ? args[1] : args[0],
+);
 define("IFNA(value, value_if_na)", "A fallback to use when a formula gives #N/A.", (args) => {
-  const value = isMatrix(args[0]) && args[0].rows * args[0].cols === 1 ? args[0].get(0, 0) : args[0];
+  const value = tried(args[0]);
   return value instanceof CellError && value.code === "#N/A" ? args[1] : args[0];
 });
 define("AND(logical1, [logical2], ...)", "TRUE when every argument is true.", (args) =>
@@ -3045,12 +3118,21 @@ define("CHOOSE(index_num, value1, [value2], ...)", "Picks one of its values by n
   if (pick < 1 || pick >= args.length) throw ERR.VALUE;
   return args[pick];
 });
-define("ROW([reference])", "The row number of a cell.", (args, scope) =>
-  given(args[0]) ? origin(args[0]).row + 1 : scope.row + 1,
-);
-define("COLUMN([reference])", "The column number of a cell.", (args, scope) =>
-  given(args[0]) ? origin(args[0]).col + 1 : scope.col + 1,
-);
+/**
+ * ROW and COLUMN of a range give its first row or column, except inside
+ * SUMPRODUCT, where they give every one: SUMPRODUCT(ROW(A1:A5)) is 15.
+ */
+function numbering(args: Arg[], scope: Scope, axis: "row" | "col"): Arg {
+  if (!given(args[0])) return scope[axis] + 1;
+  const first = origin(args[0])[axis] + 1;
+  const count = axis === "row" ? (args[0] as Matrix).rows : (args[0] as Matrix).cols;
+  if (!scope.array || count === 1) return first;
+  const numbers = Array.from({ length: count }, (_, index) => first + index);
+  return matrixOf(axis === "row" ? numbers.map((number) => [number]) : [numbers]);
+}
+
+define("ROW([reference])", "The row number of a cell.", (args, scope) => numbering(args, scope, "row"));
+define("COLUMN([reference])", "The column number of a cell.", (args, scope) => numbering(args, scope, "col"));
 define("ROWS(array)", "How many rows a range has.", (args) => asMatrix(args[0]).rows);
 define("COLUMNS(array)", "How many columns a range has.", (args) => asMatrix(args[0]).cols);
 define(
@@ -4109,7 +4191,9 @@ category = "Information";
 /** The argument as one value, with any error kept as a value rather than thrown. */
 function peek(arg: Arg): Scalar {
   if (!isMatrix(arg)) return arg;
-  return arg.rows * arg.cols === 1 ? arg.get(0, 0) : ERR.VALUE;
+  if (arg.rows * arg.cols === 1) return arg.get(0, 0);
+  several(arg);
+  return ERR.VALUE;
 }
 
 define("ISBLANK(value)", "TRUE when a cell is empty.", (args) => peek(args[0]) === null);
