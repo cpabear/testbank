@@ -78,12 +78,7 @@ const CELLS: Record<string, string> = {
 
 const TEXT = new Set(["A1", "A2", "A3", "A4", "A5", "G2", "G5", "H1", "H2", "M1", "M2", "Q1", "Q2", "Q3", "Q4", "Q5", "R1", "R2", "R3", "R4", "R5"]);
 
-/**
- * A formula, its value below the data, and its value on row 2. Left out: the
- * sample's ISNUMBER counts text that reads as a number ("40"), inside
- * SUMPRODUCT or not, and the app's does not, so formulas that hang on that
- * are not here.
- */
+/** A formula, its value below the data, and its value on row 2. */
 const CASES: [string, number | string | boolean, number | string | boolean][] = [
   ["=SUMPRODUCT((A1:A5=\"East\")*B1:B5)", 550, 550],
   ["=SUMPRODUCT(--(A1:A5=\"East\"),B1:B5)", 550, 550],
@@ -133,6 +128,7 @@ const CASES: [string, number | string | boolean, number | string | boolean][] = 
   ["=SUMPRODUCT((MONTH(F1:F5)=1)*B1:B5)", 550, 550],
   ["=SUMPRODUCT((F1:F5>=DATE(2026,1,1))*(F1:F5<=DATE(2026,1,31))*B1:B5)", 450, 450],
   ["=SUMPRODUCT(LEN(A1:A5))", 20, 20],
+  ["=SUMPRODUCT(--ISNUMBER(G1:G5))", 3, 3],
   ["=SUMPRODUCT(--ISBLANK(G1:G5))", 1, 1],
   ["=SUMPRODUCT(--ISTEXT(G1:G5))", 2, 2],
   ["=SUMPRODUCT(G1:G5*1)", "#VALUE!", "#VALUE!"],
@@ -180,15 +176,28 @@ const CASES: [string, number | string | boolean, number | string | boolean][] = 
   ["=SUMPRODUCT(--(G1:G5=0))", 1, 1],
   ["=SUMPRODUCT(--ISNUMBER(S1:S5))", 0, 0],
   ["=SUMPRODUCT(--ISBLANK(S1:S5))", 5, 5],
+  ["=SUMPRODUCT(--ISNUMBER(G1:G5+0))", 4, 4],
   ["=SUMPRODUCT(--ISNUMBER(A1:A5))", 0, 0],
   ["=SUMPRODUCT(--ISNUMBER(SEARCH(\"q\",A1:A5)))", 0, 0],
+  ["=SUMPRODUCT(N(ISNUMBER(G1:G5)))", 3, 3],
   ["=SUMPRODUCT(--NOT(ISBLANK(G1:G5)))", 4, 4],
   ["=SUMPRODUCT(LEN(G1:G5))", 7, 7],
   ["=SUMPRODUCT(--(LEN(G1:G5)=0))", 1, 1],
+  ["=SUMPRODUCT(--ISNUMBER(IF(G1:G5=\"\",\"\",G1:G5)))", 3, 3],
+  ["=ISNUMBER(G5)", true, true],
   ["=ISTEXT(G5)", true, true],
+  ["=ISNUMBER(\"40\")", true, true],
+  ["=SUMPRODUCT(--ISNUMBER(G5))", 1, 1],
+  ["=SUMPRODUCT(--ISNUMBER(G5:G5))", 1, 1],
+  ["=SUMPRODUCT(--ISNUMBER(G4:G5))", 2, 2],
+  ["=SUMPRODUCT(--ISNUMBER(G5:H5))", 1, 1],
   ["=SUMPRODUCT(--ISTEXT(G4:G5))", 1, 1],
+  ["=SUMPRODUCT(--ISNUMBER(Q1:Q5))", 3, 3],
   ["=SUMPRODUCT(--ISNUMBER(R1:R5))", 0, 0],
   ["=SUMPRODUCT(--ISTEXT(Q1:Q5))", 5, 5],
+  ["=SUMPRODUCT(--ISNUMBER(Q1:R5))", 3, 3],
+  ["=SUMPRODUCT(--ISNUMBER(G1:G5&\"\"))", 3, 3],
+  ["=SUMPRODUCT(--ISNUMBER(B1:B5&\"\"))", 5, 5],
   ["=SUMPRODUCT(--ISNONTEXT(Q1:Q5))", 0, 0],
   ["=SUMPRODUCT(--ISEVEN(B1:B5))", 5, 5],
   ["=SUMPRODUCT(--ISODD(C1:C5))", 2, 2],

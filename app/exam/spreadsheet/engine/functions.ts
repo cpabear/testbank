@@ -4206,7 +4206,22 @@ define("ISNA(value)", "TRUE when a value is the #N/A error.", (args) => {
   const value = peek(args[0]);
   return value instanceof CellError && value.code === "#N/A";
 });
-define("ISNUMBER(value)", "TRUE when a value is a number.", (args) => typeof peek(args[0]) === "number");
+/**
+ * ISNUMBER as the sample test's spreadsheet has it, which is looser than
+ * Excel's: TRUE and FALSE count, and so does text that reads as a plain number
+ * ("40", " 8", "1e2", even "0x1A"), though not text that needs a format to be
+ * one ("$5", "1,000", "50%").
+ */
+function numberLike(value: Scalar): boolean {
+  if (typeof value === "number" || typeof value === "boolean") return true;
+  return typeof value === "string" && value.trim() !== "" && !Number.isNaN(Number(value));
+}
+
+define(
+  "ISNUMBER(value)",
+  "TRUE when a value is a number, TRUE or FALSE, or text that reads as a number.",
+  (args) => numberLike(peek(args[0])),
+);
 define("ISTEXT(value)", "TRUE when a value is text.", (args) => typeof peek(args[0]) === "string");
 define("ISNONTEXT(value)", "TRUE when a value is anything but text.", (args) => typeof peek(args[0]) !== "string");
 define("ISLOGICAL(value)", "TRUE when a value is TRUE or FALSE.", (args) => typeof peek(args[0]) === "boolean");
