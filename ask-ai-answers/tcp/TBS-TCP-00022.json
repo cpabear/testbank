@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00022",
+  "hash": "09c1a501cb88",
+  "answers": [
+    {
+      "id": "TBS-TCP-00022.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The **Schedule K Summary** is reviewed and correct, so build everything from it and treat both draft worksheets as things to check. The **Email from Tax Manager** adds two facts: the $40,000 of accumulated E&P is left over from C years, and no ordering election was made for 2026.\n\n**AAA available for the 2026 distributions.** When a year's adjustments net to an increase, AAA takes the income items and then the deductions and nondeductible expenses before any distribution is applied. Tax-exempt interest goes to OAA, and a capital contribution never touches AAA. So: $25,000 + $90,000 + $5,000 + $10,000 - $6,000 - $3,000 = $121,000. The draft added the $5,000 of tax-exempt interest and Owen's $20,000 contribution, and left the reductions until after the distribution. Answer: **$121,000**.\n\n**Distributions charged to AAA.** The $150,000 of distributions exceeds AAA, so only $121,000 comes from AAA. The next $29,000 comes from accumulated E&P. Answer: **$121,000**.\n\n**AAA at December 31, 2026.** Distributions cannot push AAA below zero: $121,000 - $121,000. Answer: **0**.\n\n**OAA at December 31, 2026.** OAA takes the tax-exempt interest: $3,000 + $5,000. AAA and E&P covered the whole distribution, so none came out of OAA. Answer: **$8,000**.\n\n**Accumulated E&P at December 31, 2026.** $40,000 - $29,000 = $11,000. Answer: **$11,000**.\n\n**Nadia's dividend income.** Her $90,000 is 60% of the $150,000, so she takes 60% of each layer:\n\n| Layer | Total | Nadia (60%) |\n|---|---:|---:|\n| AAA | $121,000 | $72,600 |\n| Accumulated E&P (dividend) | $29,000 | $17,400 |\n| Total | $150,000 | $90,000 |\n\nAnswer: **$17,400**.\n\n**Nadia's capital gain.** The AAA layer is tax-free to the extent of stock basis when it is applied. Basis is increased first for all income items, including tax-exempt interest: $42,000 + 60% × $110,000 = $108,000. That covers $72,600, so there is no gain. The draft is right. Answer: **0**.\n\n**Nadia's stock basis at December 31, 2026.** The order is increases, then distributions, then nondeductible expenses, then deductions:\n\n- $108,000 after income items\n- less the $72,600 from AAA = $35,400\n- less nondeductible expenses of $1,800 = $33,600\n- less charitable contributions of $3,600 = $30,000\n\nThe $17,400 dividend from E&P does not reduce basis; the draft subtracted the full $90,000. Answer: **$30,000**.\n\n**Nadia's dividend with the §1368(e)(3) election.** With the election, distributions come out of accumulated E&P first. The first $40,000 of the $150,000 clears E&P entirely and is a dividend; the other $110,000 comes from AAA. Nadia's 60% share of the dividend is $24,000, which is $6,600 more than without the election, in exchange for leaving no E&P behind. Answer: **$24,000**.\n\nExam technique: for an S corporation with E&P, fix AAA before the distribution, peel the distribution into AAA, E&P, and then OAA layers, and only then run each shareholder's basis.",
+      "followups": [
+        "How would the AAA ordering change if Copperline had a net loss for 2026 instead of income?",
+        "Why does a distribution out of accumulated E&P not reduce Nadia's stock basis?",
+        "What would Owen's dividend income be for 2026 without the election?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00022.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This simulation tests how an S corporation with C year earnings and profits tracks its accounts, how a distribution is sourced from them, and how a shareholder's basis absorbs it.\n\n**The accumulated adjustments account.** AAA is the running total of the S corporation's taxed but undistributed income. The rule: it rises for income items other than tax-exempt income and falls for losses, deductions, and nondeductible expenses unrelated to tax-exempt income. When the year's adjustments net to an increase, all of them are made before the distributions, and distributions cannot reduce AAA below zero. Here AAA is $121,000 before the distribution and $0 after. It is often confused with stock basis: AAA belongs to the corporation, ignores contributions and tax-exempt income, and does not depend on who owns the shares.\n\n**The other adjustments account.** OAA holds tax-exempt income and its related expenses, so Copperline's $5,000 of tax-exempt interest raises it to $8,000. It is a later layer, reached only after AAA and E&P.\n\n**Sourcing a distribution (§1368(c)).** For an S corporation with accumulated E&P, distributions come from AAA (tax-free to the extent of basis, then capital gain), then from accumulated E&P (a dividend), then from OAA and the rest of basis. Each shareholder's distribution carries a pro rata share of each layer. Here $121,000 comes from AAA and $29,000 from E&P, so Nadia has a $17,400 dividend. A common mistake is to treat an S corporation's distributions as tax-free whenever the shareholder has basis; that holds only for one without C year E&P.\n\n**Stock basis ordering (§1367).** Basis rises for all income items, including tax-exempt income, then falls for distributions that are not dividends, then for nondeductible expenses, then for losses and deductions. A dividend out of E&P does not reduce basis, so Nadia ends at $30,000.\n\n**The §1368(e)(3) election.** With the consent of every shareholder receiving a distribution, the corporation may distribute E&P first. It costs Nadia $6,600 more dividend income now and clears E&P, which removes the §1375 tax and the passive income termination risk. It is confused with simply distributing more: without the election, extra cash comes out of AAA first.",
+      "followups": [
+        "When do the shareholders choose to skip the AAA layer and take E&P first?",
+        "How does a capital contribution affect stock basis but not the accumulated adjustments account?",
+        "What does an S corporation report on Form 1099-DIV for a distribution out of E&P?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00022.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Schedule K items, reviewed and correct:** $90,000 ordinary income, $5,000 interest, $10,000 capital gain, $6,000 charitable contributions, and $3,000 of nondeductible expenses set AAA at $121,000.\n- **$5,000 of tax-exempt interest with no related expenses:** it goes to OAA (to $8,000) and raises Nadia's basis, but not AAA.\n- **$150,000 of distributions:** more than AAA, so $29,000 reaches accumulated E&P.\n- **Opening balances on the worksheet:** AAA $25,000, OAA $3,000, and E&P $40,000.\n- **The manager's email:** the E&P is from C years, and there was no election to change the order, so the normal AAA first ordering applies.\n- **60% and 40% ownership, unchanged, and distributions of $90,000 and $60,000:** proportionate, so each shareholder takes the same share of each layer.\n- **Nadia's opening basis of $42,000:** with $66,000 of income items, it covers the $72,600 from AAA, so there is no capital gain.\n- **The consent of both shareholders in Part 2:** it makes the election valid, so the first $40,000 is a dividend.\n\n**Facts there only to distract**\n\n- **Owen's $20,000 capital contribution:** it increases his own stock basis and nothing on Copperline's accounts.\n- **The staff note that no part is a dividend:** a conclusion to test, not a fact.\n- **The breakdown of nondeductible expenses into penalties and meals:** only the $3,000 total matters.\n- **The draft's reductions placed after the distribution:** the wrong order for a year of net income.\n- **Nadia has made no loans:** there is no debt basis to restore or to absorb anything.\n- **The 2019 S election date:** it tells you where the E&P came from, but no built-in gains tax issue arises here.",
+      "followups": [
+        "Would the answers change if Owen's $20,000 had been a loan to Copperline instead of a contribution?",
+        "How would the tax-exempt interest be treated if $1,000 of expenses related to it?",
+        "Would Nadia have capital gain if her opening stock basis had been only $2,000?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00022.tbs-walkthrough": 1,
+    "TBS-TCP-00022.tbs-concepts": 1,
+    "TBS-TCP-00022.tbs-key-facts": 1
+  }
+}

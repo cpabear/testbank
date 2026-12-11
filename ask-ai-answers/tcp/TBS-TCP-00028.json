@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00028",
+  "hash": "016f1b42eb01",
+  "answers": [
+    {
+      "id": "TBS-TCP-00028.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Settle nexus first, because it drives throwback, and throwback drives State M's numbers. The rules are in the **State Tax Summary**, the activities in the **Email from Chief Financial Officer**, and the figures in the **Apportionment Data** and **Income Summary**.\n\n**State N net income tax, now.** Ardent owns equipment, leases a warehouse, and has 12 employees in State N. That is far beyond soliciting orders, so P.L. 86-272 gives no protection. Answer: **Subject to the tax: physical presence beyond solicitation**.\n\n**State P net income tax, now.** Ardent's $6,000,000 of State P sales exceed the $500,000 threshold, but its only activity there is two salespeople soliciting orders that are approved at headquarters and shipped from State M. P.L. 86-272 is federal law and overrides a state's economic nexus standard for a net income tax. Answer: **Not subject to the tax: protected by P.L. 86-272**.\n\n**State P gross receipts tax, now.** P.L. 86-272 covers only taxes on net income. Since Wayfair, a state may use an economic nexus threshold, and $6,000,000 is above $500,000. Answer: **Subject to the tax: sales exceed the economic nexus threshold**.\n\n**State P net income tax, with the service team.** Installing and repairing valves is not solicitation or ancillary to it, so the protection ends. Answer: **Subject to the tax: physical presence beyond solicitation**.\n\n**State M taxable income, now.** State M throws back sales delivered into a state that does not subject Ardent to a net income tax, and State P does not. Its factor is ($6,000,000 + $6,000,000) ÷ $20,000,000 = 60%. Business income of 60% × $5,000,000 = $3,000,000, plus $200,000 of dividends allocated to the commercial domicile, State M. Answer: **$3,200,000**.\n\n**State N apportionment percentage.** Three equally weighted factors:\n\n| Factor | State N | Everywhere | Ratio |\n|---|---:|---:|---:|\n| Sales | $8,000,000 | $20,000,000 | 40% |\n| Payroll | 1,000,000 | 4,000,000 | 25% |\n| Property ($1,000,000 + 8 × $250,000 of rent) | 3,000,000 | 12,000,000 | 25% |\n\nProperty is at original cost, rented property at eight times rent, and the investment building is left out because it produces nonbusiness income. Average: 90% ÷ 3. Answer: **30.00**.\n\n**State N taxable income.** 30% × $5,000,000 = $1,500,000, plus the $300,000 of net rent allocated to State N, where the building is. Answer: **$1,800,000**. Current taxes: State M 7% × $3,200,000 = $224,000 and State N 6% × $1,800,000 = $108,000, for $332,000.\n\n**State M tax with the service team.** Once State P can tax Ardent, there is no throwback, and State M's factor falls to 30%: 30% × $5,000,000 + $200,000 = $1,700,000, at 7%. State M uses only sales, so moving payroll does not affect it directly. Answer: **$119,000**.\n\n**State P tax with the service team.** Single sales factor: $6,000,000 ÷ $20,000,000 = 30%. 30% × $5,000,000 = $1,500,000 at 9%. Nonbusiness income stays allocated to States M and N. Answer: **$135,000**.\n\n**Net change in total state income taxes.** State N's numbers are unchanged, so its tax stays $108,000. Proposed $119,000 + $108,000 + $135,000 = $362,000, against $332,000 now. Income taxed at 7% in State M through throwback moves to State P's 9%. Answer: **$30,000**.\n\nExam technique: decide nexus for every state before computing any factor, since one nexus answer can switch throwback on or off.",
+      "followups": [
+        "How would the 2026 totals change if State M had no throwback rule?",
+        "Would the service team create nexus if it only delivered valves and trained customers' staff?",
+        "How would State N's percentage change if it double-weighted the sales factor?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00028.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This simulation tests three state tax ideas that interact: nexus, apportionment of business income, and allocation of nonbusiness income, with throwback linking them.\n\n**Nexus and P.L. 86-272.** A state can tax a corporation only if it has enough connection with the state. States set their own standards, physical presence or, since Wayfair, economic thresholds based on sales. Over that sits P.L. 86-272, a federal law: a state may not impose a net income tax on a seller of tangible personal property whose only activity in the state is soliciting orders that are approved and filled from outside it. Ardent's two salespeople in State P are protected; technicians installing and repairing valves are not. The common error is applying the protection to every tax. It covers only net income taxes, so State P's gross receipts tax still applies.\n\n**Apportionment.** Business income is divided among states by a formula. UDITPA's classic formula averages three factors, sales, payroll, and property, as State N does; many states now use sales alone, as States M and P do. Property is valued at original cost, and rented property at eight times annual rent. Property that produces nonbusiness income stays out of the factor. Do not confuse original cost with net book value.\n\n**Allocation of nonbusiness income.** Income that is not from the regular business is assigned to a single state rather than apportioned: rent from real property to where the property is, and dividends to the state of commercial domicile. So State N gets the $300,000 of rent and State M the $200,000 of dividends.\n\n**Throwback.** Sales are normally assigned to the state of delivery. A throwback rule reassigns a sale to the state it was shipped from when the delivery state cannot tax the seller, here measured by whether that state subjects the seller to a net income tax. Being protected in State P pulls State P sales back into State M's factor. Gaining nexus in State P ends the throwback, which is why the service team lowers State M's tax but raises the total: the income moves from a 7% state to a 9% state.\n\n**Planning lesson.** Creating nexus is not always bad or good; compare rates and throwback before and after.",
+      "followups": [
+        "Which activities beyond pure solicitation still count as ancillary under P.L. 86-272?",
+        "How does a throwout rule differ from a throwback rule for unprotected sales?",
+        "Why do many states now use a single sales factor instead of three factors?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00028.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Ardent's equipment, leased warehouse, and 12 employees in State N (CFO email):** nexus in State N, well beyond solicitation.\n- **Two salespeople soliciting orders approved and shipped from State M (CFO email):** the facts that bring P.L. 86-272 protection in State P.\n- **State P's gross receipts tax and $500,000 threshold (state summary):** a tax P.L. 86-272 does not reach, and Ardent's $6,000,000 exceeds the threshold.\n- **Technicians who install and repair at customers' plants:** activity beyond solicitation, ending the protection under the proposal.\n- **State M's throwback rule (note 2):** it applies when the delivery state does not subject Ardent to a net income tax, so State P sales come back now and stay away under the proposal.\n- **UDITPA rules (note 1):** delivery-state sourcing, original cost, eight times rent, and allocation of rent and dividends.\n- **Business income of $5,000,000, dividends of $200,000, and State N rent of $300,000 (income summary).**\n- **State N's payroll, original cost, and $250,000 rent (apportionment data):** they give 25% for payroll and property.\n- **Incorporation and headquarters in State M:** the commercial domicile, so the dividends go there.\n- **Tax rates of 7%, 6%, and 9%:** they decide whether the move helps or hurts.\n\n**Facts there only to distract**\n\n- **Net book value of owned property:** UDITPA uses original cost.\n- **The investment building's $2,500,000 cost:** it produces nonbusiness income, so it stays out of the property factor.\n- **The $600,000 of payroll moving to State P:** States M and P use only sales, and State N's own figures do not change.\n- **The technicians using their own vehicles and no property in State P:** physical presence comes from the employees' work, not from property.\n- **The unchanged gross receipts tax:** the email confirms it is the same either way.",
+      "followups": [
+        "Would Ardent keep its P.L. 86-272 protection if it sold software instead of valves?",
+        "How would State N's percentage change if property were valued at net book value?",
+        "What if State P's rate were 6% instead of 9% under the proposal?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00028.tbs-walkthrough": 1,
+    "TBS-TCP-00028.tbs-concepts": 1,
+    "TBS-TCP-00028.tbs-key-facts": 1
+  }
+}

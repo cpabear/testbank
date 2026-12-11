@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00029",
+  "hash": "1baceb1f5eaa",
+  "answers": [
+    {
+      "id": "TBS-TCP-00029.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Part 1 settles who is in the group, which Part 2 needs for the dividends. Ownership is in the **Group Structure**, the starting figures in **Separate Taxable Income**, and the items to adjust in the **Intercompany Transactions Memo**.\n\n**Riverbend Logistics Inc.** A corporation joins the affiliated group when the parent owns at least 80% of its voting power and 80% of its value. Holdings owns 85% of Riverbend's only class of stock. A member's income comes in whole, not 85%. Answer: **Member: include all of its income**.\n\n**Tidewater Packaging Corp.** 70% is below 80%, so Tidewater files its own return, and its dividend is an outside dividend with a DRD. Answer: **Not a member: include dividends it pays, with a DRD**.\n\n**Inventory adjustment (memo item 1).** Foods' $100,000 profit is taken into account as Holdings sells the goods outside the group. Holdings sold 70%, so $70,000 stays in income and 30% × $100,000 is deferred. Answer: **-$30,000**.\n\n**Equipment adjustment (memo item 2).** Under the matching rule, Holdings' $40,000 gain comes into income as Riverbend depreciates the extra $40,000 of basis: $8,000 for 2026. The rest is deferred: $40,000 - $8,000. Answer: **-$32,000**.\n\n**Interest adjustment (memo item 3).** Holdings' $20,000 of income and Riverbend's $20,000 deduction are both in separate taxable income and cancel. Answer: **0**.\n\n**Dividend from Foods (memo item 4).** A distribution between members is excluded from the recipient's income, so it comes out of Holdings' figure, with no DRD. Answer: **-$150,000**.\n\n**Consolidated net capital gain.** Holdings' sale of the land outside the group in October 2026 triggers Riverbend's deferred $50,000 gain, which keeps its character as long-term capital gain. Holdings' own gain is $240,000 - $210,000 = $30,000, and it is long-term too, because the two members' holding periods are added together. Net those with Foods' $20,000 long-term loss: $50,000 + $30,000 - $20,000. Answer: **$60,000**.\n\n**Charitable contribution deduction.** Measure the limits on the group's adjusted CTI, before the charitable deduction and the DRD:\n\n| Item | Amount |\n|---|---:|\n| Separate taxable income ($902,000 + $420,000 + $160,000) | $1,482,000 |\n| Inventory, equipment, and dividend adjustments | (212,000) |\n| Consolidated net capital gain | 60,000 |\n| Adjusted CTI | $1,330,000 |\n\nContributions of $30,000 + $25,000 = $55,000 are deductible only above a 1% floor ($13,300) and up to a 10% cap ($133,000): $55,000 - $13,300. Answer: **$41,700**.\n\n**Dividends-received deduction.** Holdings owns 70% of Tidewater, at least 20% but under 80%, so 65% × $80,000. The 65%-of-taxable-income limit is far away. Answer: **$52,000**.\n\n**Consolidated taxable income.** $1,330,000 - $41,700 - $52,000. Answer: **$1,236,300**, and the tax at 21% is $259,623.\n\nExam technique: list each intercompany item with both sides, ask whether the outside event has happened yet, and defer only what has not.",
+      "followups": [
+        "When will the group take into account the $30,000 of deferred inventory profit?",
+        "How would the answers change if Holdings owned 80% of Tidewater Packaging Corp.?",
+        "What happens to the deferred equipment gain if Riverbend sells the equipment in 2027?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00029.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This simulation tests the consolidated return rules: who may join, how intercompany transactions are timed, and which items are figured on group totals.\n\n**Affiliated group membership (§1504).** A consolidated return covers the parent and every includible corporation it owns, directly or through other members, at 80% of both voting power and value. A member's income is included in full, whatever the minority interest. A corporation below 80% files its own return, and its dividends to the parent are outside dividends. Candidates often confuse 80% ownership with including 80% of the income.\n\n**The intercompany transaction rules (Reg. §1.1502-13).** In plain English, the group is taxed as if it were one company with several divisions. The seller's intercompany gain is not ignored but is timed: it is taken into account when the buyer's corresponding item occurs, under the matching rule, and in full when the property leaves the group, under the acceleration rule. Inventory profit comes in as the buyer sells to outsiders; gain on depreciable property comes in as the buyer depreciates the extra basis; gain on land comes in when the land is sold outside. Character and holding period follow the single entity view, so the members' holding periods are added together. The common mistake is to defer the whole gain until the property leaves the group, which ignores depreciation and partial sales.\n\n**Intercompany interest and distributions.** Interest paid between members is income to one and a deduction to the other in the same year, so both stay in and cancel. A dividend between members is excluded from the recipient's income, with no DRD.\n\n**Items figured on group totals.** Capital gains and losses, the charitable deduction, and the DRD are computed for the group, not member by member. For 2026, a corporation may deduct charitable contributions only above 1% of its taxable income, and no more than 10%, both measured before the charitable deduction and the DRD; for a group, that is adjusted CTI. This is often confused with the individual limits, which are a percentage of AGI.\n\n**The DRD.** Dividends from a domestic corporation owned at least 20% but less than 80% get a 65% deduction, 50% under 20%, and 100% within an affiliated group.",
+      "followups": [
+        "What happens to the deferred gain if Holdings sells its Riverbend stock to an outsider?",
+        "How do the 1% floor and the 10% cap work together when contributions are very large?",
+        "Why does the land gain keep Riverbend's character instead of becoming Holdings' gain?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00029.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **85% of Riverbend's only class of stock and 70% of Tidewater's (group structure):** Riverbend is a member, Tidewater is not.\n- **The consolidated return includes every eligible corporation:** Riverbend comes in, with all its income.\n- **30% of Foods' goods still in Holdings' inventory (memo item 1):** 30% of the $100,000 profit is deferred.\n- **Riverbend's $8,000 of extra depreciation (memo item 2):** it sets how much of Holdings' $40,000 gain comes in for 2026.\n- **Both interest items already in separate taxable income (memo item 3):** they cancel, so no adjustment.\n- **The $150,000 dividend from Foods is in Holdings' figure (memo item 4):** it must come out, and the $80,000 from Tidewater stays in with a DRD.\n- **The October 2026 sale of the land to an unrelated buyer (memo item 5):** it triggers Riverbend's deferred $50,000 and gives Holdings $30,000, both long-term.\n- **Foods' $20,000 long-term capital loss with no carryovers (memo item 6):** it nets against the land gains.\n- **$55,000 of cash contributions (memo item 7):** subject to the group's 1% floor and 10% cap.\n- **Separate taxable income leaves out capital items, charitable contributions, and the DRD:** you add those yourself.\n\n**Facts there only to distract**\n\n- **The equipment's $120,000 original cost and the §1245 label:** they set the character of Holdings' gain but not its timing.\n- **Unrelated owners of 15% and 30%:** they decide nothing except through the ownership percentages.\n- **Public shareholders of Holdings:** irrelevant to the group's own return.\n- **Holdings has owned its stakes since 2018:** ownership was the same all year, so there are no part-year members.\n- **The 65%-of-taxable-income limit on the DRD:** it is far from binding here.",
+      "followups": [
+        "Would the land gain be short-term if the members' holding periods were not added together?",
+        "How would the DRD change if Tidewater were only 15% owned by Holdings?",
+        "Would Riverbend be a member if Holdings owned 85% of its value but only 75% of its votes?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00029.tbs-walkthrough": 1,
+    "TBS-TCP-00029.tbs-concepts": 1,
+    "TBS-TCP-00029.tbs-key-facts": 1
+  }
+}

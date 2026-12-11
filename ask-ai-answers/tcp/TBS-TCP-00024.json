@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00024",
+  "hash": "1a744b8bcdda",
+  "answers": [
+    {
+      "id": "TBS-TCP-00024.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Work the rows in order: Teresa's basis, the money she receives, then the property in the order §732 allocates basis, and finally Halcyon's adjustment. The **Email from Tax Manager** has her basis facts, the **Redemption Agreement Excerpt** lists what she receives, and the **Balance Sheet** shows what Halcyon keeps.\n\n**Teresa's basis immediately before the distribution.** Bring basis up to the date of a liquidating distribution with her share of the year's items: $196,000 + $22,000 ordinary income + $2,000 tax-exempt interest. Answer: **$220,000**.\n\n**Money treated as distributed.** Section 2.2 releases her from the bank loan, so her $60,000 share of it goes away. Under §752(b) that is a distribution of money: $16,000 cash + $60,000. Answer: **$76,000**.\n\n**Gain recognized.** Gain arises only when money exceeds basis (§731(a)(1)): $76,000 is less than $220,000. Loss is possible only when a partner receives nothing but money, receivables, and inventory, and Teresa also received land. Answer: **0**.\n\n**Basis in the accounts receivable.** After money, $220,000 - $76,000 = $144,000 of basis remains. Receivables and inventory take the partnership's basis first, never more. Answer: **$24,000**.\n\n**Basis in the inventory.** Again the partnership's basis, not the $45,000 value. Answer: **$36,000**. That leaves $144,000 - $24,000 - $36,000 = $84,000 for the land.\n\n**Basis in Land A and Land B.** In a liquidation the other property absorbs all the remaining basis. Each parcel first takes the partnership's basis ($54,000 together), and the $30,000 increase goes first to parcels with unrealized appreciation, in proportion to it (§732(c)):\n\n| Parcel | Partnership basis | Appreciation | Share of $30,000 increase | Teresa's basis |\n|---|---:|---:|---:|---:|\n| Land A | $30,000 | $40,000 | $25,000 | $55,000 |\n| Land B | 24,000 | 8,000 | 5,000 | 29,000 |\n| Total | $54,000 | $48,000 | $30,000 | $84,000 |\n\nAnswers: **Land A $55,000** and **Land B $29,000**. Allocating the $84,000 by fair market value is not how §732(c) works.\n\n**Halcyon's §734(b) adjustment.** With a §754 election in effect, when a distributee's basis in distributed property exceeds the partnership's basis in it, the partnership reduces the basis of its remaining property by the excess. Teresa took the land at $84,000 against Halcyon's $54,000. Receivables and inventory carried over at Halcyon's basis, so they create nothing. Answer: **-$30,000**.\n\n**Where the adjustment goes.** Under §755, an adjustment caused by distributed capital gain property goes only to remaining property of the same class. The land is capital gain property, and the plant, a §1231 asset, is the only capital gain property Halcyon keeps, so its basis falls from $426,000 to $396,000. A §734(b) adjustment never changes the distributee's basis. Answer: **Plant (building)**.\n\n**Character of gain on the inventory sold in 2029.** Under §735(a)(2), gain on inventory items received in a distribution is ordinary if they are sold within five years. 2029 is within five years of June 30, 2026, so her plans to sell to a former customer do not matter. Answer: **Ordinary income**.\n\n**Holding period for Land A.** Under §735(b), a distributee's holding period includes the partnership's, so it runs from Halcyon's purchase in 2011. Answer: **It includes the partnership's holding period**.\n\nExam technique: in a liquidating distribution, subtract money (including liability relief) first, give hot assets carryover basis, and let the other property absorb whatever basis is left.",
+      "followups": [
+        "How would Teresa's results change if she had received only cash, receivables, and inventory?",
+        "What would the §734(b) adjustment be if Halcyon had no §754 election in effect?",
+        "When would Teresa's gain on the inventory become capital gain instead of ordinary income?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00024.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This simulation tests how a partner who leaves a partnership takes her basis into the property she receives, and how the partnership keeps its own books in balance.\n\n**Liquidating distributions (§731, §732(b)).** When a partner's whole interest is redeemed, she usually recognizes nothing: her old basis carries into what she receives. Gain arises only when money exceeds basis, and loss only when she receives nothing but money, receivables, and inventory. Money includes a decrease in her share of partnership liabilities (§752(b)). Here $76,000 of money against $220,000 of basis means no gain. A common mistake is to forget the liability relief, which is how many partners end up with gain.\n\n**Allocating basis among distributed property (§732(c)).** Money comes off first. Unrealized receivables and inventory then take the partnership's basis and no more. In a liquidation, the remaining basis goes to the other property: each item first takes the partnership's basis, then an increase goes to items with unrealized appreciation in proportion to it, and a decrease to items with unrealized depreciation. That gives Land A $55,000 and Land B $29,000. Do not confuse this with allocation by fair market value or by relative basis alone.\n\n**The partnership's adjustment (§734(b) and §755).** With a §754 election, a distribution that changes the basis of distributed property, or produces gain or loss to the partner, changes the basis of what the partnership keeps. Here the land stepped up by $30,000 in Teresa's hands, so Halcyon steps its remaining property down by $30,000. Section 755 sends an adjustment caused by capital gain property only to remaining capital gain property, here the plant. This is often confused with §743(b), which follows a transfer of an interest and belongs to one partner.\n\n**Character and holding period after the distribution (§735).** Distributed receivables stay ordinary forever, and distributed inventory is ordinary if sold within five years. The holding period of distributed property includes the partnership's, so Land A is long-term from the start.",
+      "followups": [
+        "How does §732(c) allocate a basis decrease when distributed property has declined in value?",
+        "Why does an adjustment caused by distributed land go to the plant instead of the inventory?",
+        "When does a liquidating distribution let a partner recognize a loss?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00024.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Teresa's January 1 basis of $196,000, including her $60,000 share of the loan (email):** the starting point, and the liability share that becomes money.\n- **$22,000 of ordinary income and $2,000 of tax-exempt interest through June 30 (email):** both raise basis to $220,000 before the distribution.\n- **The release from the bank loan (agreement section 2.2):** her share of the loan drops to zero, a $60,000 distribution of money.\n- **The partnership's bases in the distributed property (agreement):** receivables $24,000 and inventory $36,000 carry over, and the land's $54,000 is the floor for the allocation.\n- **The land's fair market values of $70,000 and $32,000:** they measure each parcel's unrealized appreciation ($40,000 and $8,000), which sets the split of the $30,000 increase.\n- **A §754 election in effect since 2015 (email):** without it, there would be no §734(b) adjustment.\n- **The plant is Halcyon's only depreciable property, and it leases its machinery (balance sheet):** the plant is the only remaining capital gain property for the adjustment.\n- **The planned inventory sale in 2029:** within five years, so the gain is ordinary.\n\n**Facts there only to distract**\n\n- **The inventory's $45,000 value:** inventory takes the partnership's basis, not its value.\n- **The plant's $450,000 value and the other partnership assets:** they are not distributed, and only the plant's basis matters, for where the adjustment lands.\n- **Teresa's plan to sell the inventory to a former customer:** the five-year rule turns on time, not on who buys.\n- **Land A held since 2011 and Land B since 2017:** both are long-term and tack to Teresa; the dates do not change any amount.\n- **Teresa a partner since 2014:** her holding period of the interest does not set her holding period in the land.\n- **The statement that §751(b) does not apply:** it confirms you can ignore a disproportionate distribution.",
+      "followups": [
+        "Would Teresa recognize gain if Halcyon had paid her $250,000 of cash instead of the property?",
+        "How would the land bases change if Teresa's basis before the distribution had been $160,000?",
+        "Does Halcyon's reduction of the plant's basis change its depreciation for the rest of 2026?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00024.tbs-walkthrough": 1,
+    "TBS-TCP-00024.tbs-concepts": 1,
+    "TBS-TCP-00024.tbs-key-facts": 1
+  }
+}
