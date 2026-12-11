@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00038",
+  "hash": "0c3203403e87",
+  "answers": [
+    {
+      "id": "TBS-REG-00038.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The facts are in **Income and Dividends Workpaper** and **Charitable Contributions Schedule**. Do the dividend percentages first, then the amounts in order, because each limit depends on the line above it.\n\n**Brightwater Mills, $200,000: 65%.** A domestic corporation in which Calloway owns 30% (at least 20%, less than 80%), held since 2017.\n\n**Summit Lodging Trust, $15,000: 0%.** A real estate investment trust deducts the dividends it pays, so its dividends never qualify.\n\n**Torvald Corp., $5,000: 0%.** The stock must be held more than 45 days during the 91-day period that begins 45 days before the ex-dividend date. Calloway held it 12 days before and 18 days after, about 30 days.\n\n**Taxable income before the charitable contributions deduction and the DRD: $190,000.** Gross profit of $1,240,000 less operating expenses of $1,270,000 is a $30,000 operating loss. Add all $220,000 of dividends received ($200,000 + $15,000 + $5,000): $190,000. The $60,000 Calloway paid to its own shareholders is not deductible.\n\n**Charitable contributions before the floor and the limit: $15,900.**\n\n| Item | Amount |\n|---|---:|\n| Cash paid to public charities in 2026 | $7,000 |\n| Hillcrest Youth League (authorized December 15, paid March 20, 2027) | 4,500 |\n| Jackets: $2,400 + ½ × ($6,400 - $2,400), under 2 × $2,400 = $4,800 | 4,400 |\n| Total | $15,900 |\n\nAn accrual-method corporation may deduct a gift its board authorized during the year if it pays by the 15th day of the 4th month after year-end, April 15, 2027. The library gift paid May 10 misses that date, so it is a 2027 contribution. The jackets are inventory given to a public charity that uses them for the needy, with the required written statement, so a C corporation counts basis plus half the appreciation, up to twice basis.\n\n**Charitable contributions deduction: $14,000.** From 2026, a corporation deducts contributions only above 1% and up to 10% of taxable income figured before the charitable deduction and the DRD. The floor is 1% × $190,000 = $1,900 and the cap is 10% × $190,000 = $19,000. Contributions of $15,900 are under the cap, so the deduction is $15,900 - $1,900 = $14,000.\n\n**Carried forward to 2027: $0.** Only contributions above the 10% cap carry forward, along with the amount below the floor in a year when the cap is also exceeded. Calloway is under the cap, so the $1,900 below the floor is simply lost.\n\n**Dividends-received deduction: $114,400.** The tentative deduction is 65% × $200,000 = $130,000. It is limited to 65% of taxable income figured without the DRD but after the charitable deduction: 65% × ($190,000 - $14,000) = 65% × $176,000 = $114,400. The limit falls away only if the full deduction would create or increase an NOL; $176,000 - $130,000 = $46,000 is still positive, so the limit applies.\n\n**Taxable income: $61,600.** $190,000 - $14,000 - $114,400.\n\nExam technique: compute the charitable deduction before the DRD limit; the charitable base ignores the DRD, while the DRD limit uses taxable income after the charitable deduction.",
+      "followups": [
+        "Would the DRD limit apply if taking the full $130,000 created an NOL?",
+        "Why does the $3,000 library gift count as a 2027 contribution?",
+        "How would the jackets be valued if Calloway gave them to a museum gift shop?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00038.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**The dividends-received deduction.** A corporation that receives dividends from a domestic corporation deducts 50% of them (ownership under 20%), 65% (20% to under 80%), or 100% (80% or more, an affiliated group), so that corporate profits are not taxed in full again at each corporate level. Two conditions matter here:\n\n- The payer must itself bear corporate tax. A REIT deducts the dividends it pays, and a tax-exempt corporation pays no tax, so their dividends do not qualify.\n- The stock must be held more than 45 days during the 91-day period that begins 45 days before the ex-dividend date. This stops a corporation from buying stock just to collect a dividend.\n\nThe 50% and 65% deductions are limited to that percentage of taxable income figured without the DRD, the NOL deduction and any capital loss carryback, unless the full deduction would create or increase an NOL.\n\n**Corporate charitable contributions.** From 2026, OBBBA added a 1% floor to the 10% cap. Both are measured on modified taxable income: taxable income before the charitable deduction, the DRD, and any NOL or capital loss carryback. Only contributions between 1% and 10% are deductible. Amounts above the cap carry forward 5 years; amounts below the floor carry forward only from a year in which the cap is also exceeded. Commentators read the interaction differently once contributions exceed the cap, which is why this task keeps them below it.\n\nTiming: an accrual-method corporation may deduct a contribution its board authorized during the year if it pays it by the 15th day of the 4th month after year-end.\n\nMeasuring property: inventory normally counts at basis, but a C corporation's inventory given to a public charity that uses it for the care of the ill, the needy or infants counts at basis plus half the appreciation, never more than twice basis.\n\n**The order of the two.** The charitable base ignores the DRD, and the DRD limit is computed after the charitable deduction, so there is no circularity: figure the charitable deduction first, then the DRD.\n\n**Dividends paid** are never deductible by a C corporation; they are the second level of the double tax. Do not confuse them with the DRD, which applies only to dividends received.",
+      "followups": [
+        "What DRD percentage applies to a dividend from a 90%-owned domestic subsidiary?",
+        "How are contributions above the 10% cap carried forward and used?",
+        "Why do REIT dividends not qualify for the dividends-received deduction?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00038.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "These facts decide the answers:\n\n- **30% ownership of Brightwater, held since 2017.** It sets the 65% rate.\n- **Summit Lodging Trust is a REIT.** No deduction for its dividend.\n- **Torvald was bought 12 days before and sold 18 days after the ex-dividend date.** About 30 days, so no deduction.\n- **Gross profit of $1,240,000 against operating expenses of $1,270,000.** The $30,000 operating loss keeps taxable income low, which is why the DRD limit binds.\n- **The payment dates of the two board-authorized gifts.** March 20, 2027 is before April 15 and counts for 2026; May 10, 2027 is after it and does not.\n- **The jackets' basis ($2,400), value ($6,400), the shelter's use for homeless people, and its written statement.** Together they give the enhanced amount of $4,400.\n- **The jackets' cost is not in cost of goods sold.** So the contribution is not deducted twice.\n- **No carryovers from earlier years.** Nothing else enters the contributions or the taxable income.\n\nFacts that change nothing:\n\n- **The $60,000 of dividends Calloway paid.** Not deductible, so they never enter taxable income.\n- **The jackets' $6,400 value on its own.** Only half of the appreciation counts, so the full value is never the answer.\n- **The less-than-1% stakes in Summit and Torvald.** They would point to a 50% rate, but neither dividend qualifies at all.\n- **The books recording every contribution as a 2026 expense.** Book treatment does not set the tax year of a contribution; the payment date does.\n- **No capital gains or losses.** It confirms that modified taxable income needs no other adjustment.",
+      "followups": [
+        "Would the Torvald dividend qualify if Calloway had held the shares for 50 days?",
+        "Why does the $30,000 operating loss make the DRD limit apply here?",
+        "What if the youth league gift had been paid on April 20, 2027?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00038.tbs-walkthrough": 1,
+    "TBS-REG-00038.tbs-concepts": 1,
+    "TBS-REG-00038.tbs-key-facts": 1
+  }
+}

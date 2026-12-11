@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00035",
+  "hash": "0cb7ee1c13d8",
+  "answers": [
+    {
+      "id": "TBS-REG-00035.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Use **Estate Information** for the accounting method and the date of death, **Receipts and Payments in 2026** for the amounts and dates, and **Divorce Decrees** for when each instrument was executed.\n\n**Harold's salary received before death, $96,000: Gross income on the 2026 joint return.** A cash-method decedent's final return covers January 1 through the date of death and includes what he actually received in that period. The joint return reports it with Lise's income for the whole year.\n\n**Final paycheck paid to the estate, $7,400: Income of Harold's estate, as income in respect of a decedent.** Harold earned it but did not receive it before he died. Income in respect of a decedent (IRD) is taxed to whoever receives it, here the estate, with the character it would have had to Harold.\n\n**Interest credited to the estate, $900: Income of Harold's estate, as IRD.** It all accrued before August 12 but was credited on October 31, so Harold, on the cash method, never received it.\n\n**Life insurance proceeds paid to Lise, $250,000: Not income or a deduction to anyone.** Proceeds paid because of the insured's death are excluded under §101.\n\n**Alimony Harold paid Joan, $20,000: Deduction for AGI on the 2026 joint return.** The decree was entered in 2015. Alimony under an instrument executed before 2019 is deductible by the payer, and a later modification keeps that treatment unless it expressly adopts the new rules; the 2022 modification only lowered the amount and is silent on tax treatment. The payments were in cash, the former spouses lived apart, and the obligation ends no later than Joan's death.\n\n**Child support Harold paid, $4,800: Not income or a deduction to anyone.** Child support is never deductible or taxable, whatever the date of the decree.\n\n**Alimony Lise received from Mark, $18,000: Not income or a deduction to anyone.** Lise's decree was entered in 2021, after 2018, so she excludes the payments and Mark cannot deduct them.\n\nNow the amounts:\n\n| Joint return | Amount |\n|---|---:|\n| Harold's salary, received before death | $96,000 |\n| Dividends received by Harold on June 30 | 3,100 |\n| Lise's wages for the year | 58,000 |\n| Gross income | $157,100 |\n| Less alimony paid by Harold | (20,000) |\n| Adjusted gross income | $137,100 |\n\n**Gross income on the 2026 joint return: $157,100.** The dividends belong here because Harold received them while alive. The paycheck and interest belong to the estate, and the life insurance and Lise's alimony are excluded.\n\n**Adjusted gross income: $137,100.** The alimony under the pre-2019 decree is the only adjustment; child support is not deductible.\n\n**IRD that Harold's estate reports: $8,300**, the $7,400 paycheck plus the $900 of interest. Both keep their character: the paycheck is compensation and the interest is interest income.\n\nExam technique: for each item ask who received it and when before you ask whether it is taxable; for a cash-method decedent, receipt before death decides which return reports it.",
+      "followups": [
+        "Who would report the paycheck if the employer had paid it straight to Lise?",
+        "Why does the 2022 modification of Harold's decree keep the old alimony rules?",
+        "Can the estate deduct anything against the $8,300 of income in respect of a decedent?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00035.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**The final return.** A person's tax year ends at death. For a cash-method taxpayer, the final Form 1040 includes only income actually or constructively received from January 1 through the date of death. A surviving spouse who has not remarried by the end of the year may file a joint return for the year of death, combining the decedent's short year with her own full year, as Lise does here.\n\n**Income in respect of a decedent.** Income the decedent had earned or accrued but not received does not escape tax. It is taxed to whoever receives it, the estate or a beneficiary, and keeps the character it would have had to the decedent: a final paycheck is still compensation, and interest is still interest. IRD items get no step-up in basis at death, unlike most inherited property. Typical IRD items are final wages, accrued interest, IRA and retirement balances, and installment sale collections. A recipient can deduct the estate tax attributable to IRD, a point that does not arise here.\n\nInterest that accrues after death is different: it is the estate's own income, not IRD. In this task all of the $900 accrued before August 12.\n\n**Life insurance.** Proceeds paid because of the insured's death are excluded from the beneficiary's gross income under §101, whatever the amount. Interest paid on proceeds left with the insurer would be taxable, but there is none here.\n\n**Alimony.** The date the divorce or separation instrument was executed decides everything:\n\n- Executed before 2019: alimony is deductible by the payer as an adjustment to income and taxable to the recipient, if it is paid in cash, is not designated as something else, is paid while the former spouses live apart, and ends at the recipient's death.\n- Executed after 2018: neither deductible nor taxable.\n- A pre-2019 instrument modified later keeps the old rule unless the modification expressly adopts the new one.\n\nHarold's 2015 decree, modified in 2022 only as to amount, stays under the old rule. Lise's 2021 decree falls under the new rule.\n\n**Child support** is never deductible by the payer or taxable to the recipient. It is often confused with alimony because both come from the same decree; here the decree designates the $600 a month as child support separately, so the split is clear.",
+      "followups": [
+        "How does income in respect of a decedent differ from inherited stock?",
+        "Can a surviving spouse file jointly for the year of death if she remarries that year?",
+        "What would make a payment under a pre-2019 decree fail to be alimony?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00035.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "These facts decide the answers:\n\n- **Harold used the cash method** (Estate Information). That is what makes the unpaid paycheck and the accrued interest IRD rather than income on the final return.\n- **The date of death, August 12, against the receipt dates.** The salary and the June 30 dividends were received before death; the paycheck (September 1) and the interest (October 31) after it.\n- **All of the interest accrued before death.** So all $900 is IRD.\n- **Lise files jointly and has not remarried.** Her $58,000 of wages for the full year goes on the same return as Harold's income through August 12.\n- **Harold's decree date, June 8, 2015, and the 2022 modification that says nothing about tax treatment.** Together they keep the $20,000 of alimony deductible.\n- **The separate designation of $600 a month as child support.** It makes the $4,800 neither deductible nor income.\n- **Lise's decree date, March 15, 2021.** After 2018, so her $18,000 is excluded.\n- **Lise is the policy's beneficiary.** The $250,000 is excluded under §101.\n\nFacts that change nothing:\n\n- **The original $3,000 monthly alimony** in Harold's decree. Only what he paid in 2026, eight payments of $2,500, matters.\n- **Lise as executor.** Her role in the estate does not move the IRD onto the joint return.\n- **The size of the life insurance payment.** Excluded at any amount.\n- **The terms of Lise's alimony**, ending at her death or remarriage. Under a post-2018 decree the payments are excluded whatever their terms.\n- **The estate filing Form 1041 for its first tax year.** It tells you where the IRD is reported, not how much it is.\n- **The employer's and the bank's names.** They identify the payers and change nothing.",
+      "followups": [
+        "Would the interest be IRD if Harold had used the accrual method?",
+        "What if the 2022 modification had expressly adopted the post-2018 alimony rules?",
+        "Is interest the estate earns after August 12 also income in respect of a decedent?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00035.tbs-walkthrough": 1,
+    "TBS-REG-00035.tbs-concepts": 1,
+    "TBS-REG-00035.tbs-key-facts": 1
+  }
+}

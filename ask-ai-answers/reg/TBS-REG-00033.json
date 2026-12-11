@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00033",
+  "hash": "02c1de2cb807",
+  "answers": [
+    {
+      "id": "TBS-REG-00033.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Work in two passes: classify each item, then total net investment income and MAGI. The facts are in **Summary of 2026 Tax Documents** and **Notes from Client Meeting**.\n\nNet investment income covers interest, dividends, rents, royalties, annuities, net gains on property held for investment or personal use, and income from businesses that are passive to the taxpayer. It leaves out wages, self-employment income, IRA and qualified plan distributions, tax-exempt interest, excluded gain, and income from a business in which the taxpayer materially participates. MAGI for this tax is AGI plus any excluded foreign earned income, so every item in AGI is in MAGI.\n\n**Tax-exempt interest, $5,200: Neither.** It is excluded from gross income, so it is not in AGI, and it is not net investment income.\n\n**Long-term gain on stock, $12,500: Net investment income and MAGI.** Gain on property held for investment.\n\n**IRA distribution, $20,000: MAGI only.** Retirement distributions are excluded from net investment income, but the taxable amount is in AGI.\n\n**S corporation income, $46,000: MAGI only.** The notes say Ines works in the business full time, about 1,900 hours, and it is not a trading business, so she materially participates.\n\n**Condominium rent, $9,500: Net investment income and MAGI.** Rent is investment income, and a management company runs the unit with neither spouse participating.\n\n**Taxable gain on the residence, $65,000: Net investment income and MAGI.** The notes give a $565,000 gain and the full $500,000 joint exclusion. The $65,000 above it is taxable capital gain, and gain on personal-use property is net investment income to the extent it is taxed.\n\n**Excluded gain, $500,000: Neither.** It never enters gross income.\n\n**Net investment income: $99,000.**\n\n| Item | Amount |\n|---|---:|\n| Taxable interest | $3,400 |\n| Dividends | 8,600 |\n| Gain on stock | 12,500 |\n| Net rental income | 9,500 |\n| Taxable gain on the home | 65,000 |\n| Net investment income | $99,000 |\n\n**Modified adjusted gross income: $329,000.** Add everything in AGI: wages $172,000 + interest $3,400 + dividends $8,600 + stock gain $12,500 + IRA $20,000 + S corporation income $46,000 + rent $9,500 + home gain $65,000 = $337,000. Subtract the $8,000 health savings account deduction, the only adjustment: AGI is $329,000. With no foreign income, MAGI equals AGI. The life insurance proceeds and tax-exempt interest stay out.\n\n**Net investment income tax: $3,002.** The tax is 3.8% of the lesser of net investment income ($99,000) and MAGI above the $250,000 joint threshold ($329,000 - $250,000 = $79,000). The lesser is $79,000, and 3.8% × $79,000 = $3,002. Applying the rate to the full $99,000 would give $3,762.\n\nNotice how the items that are not investment income still matter: the wages, the IRA distribution and the S corporation income push MAGI over the threshold, which is why the tax applies at all.\n\nExam technique: compute net investment income and the excess of MAGI over the threshold side by side before you apply the 3.8% rate; the tax is always on the smaller of the two.",
+      "followups": [
+        "What would the tax be if Ines did not materially participate in the S corporation?",
+        "Why is the IRA distribution in MAGI but not in net investment income?",
+        "How would $40,000 of excluded foreign earned income change the answers?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00033.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**What the tax is.** The net investment income tax is a 3.8% surtax on the investment income of higher-income individuals, figured on Form 8960 apart from the regular tax. Its base is the lesser of two amounts: net investment income, and modified AGI above a threshold set by statute ($250,000 for a joint return, $125,000 married filing separately, $200,000 for single and head of household filers). The thresholds are not indexed for inflation.\n\n**Net investment income** has three parts, less the deductions properly allocable to them:\n\n1. Interest, dividends, annuities, royalties and rents, unless earned in the ordinary course of a nonpassive trade or business.\n2. Income from a trade or business that is passive to the taxpayer, or that trades financial instruments or commodities.\n3. Net gain from disposing of property, other than property held in a nonpassive trade or business.\n\nIt excludes wages, self-employment income, distributions from IRAs and qualified plans, tax-exempt interest, and gain excluded from gross income. In this task the interest, dividends, stock gain, passive rent and taxable home gain are in. The S corporation income is out because Ines materially participates, and the IRA distribution is out by statute.\n\n**MAGI.** For this tax, MAGI is AGI plus the foreign earned income exclusion. It is not the broader MAGI some other provisions use, so tax-exempt interest is not added back. Because MAGI starts from AGI, income that is not investment income, such as wages, retirement distributions and active business income, still raises it and can expose investment income to the tax.\n\n**The residence sale.** The §121 exclusion (up to $500,000 on a joint return for owners who meet the ownership and use tests) keeps the excluded gain out of gross income, so it is in neither measure. Gain above the exclusion is taxable capital gain and counts in both. A large home sale can bring the tax on a couple whose other income is modest.\n\n**The rule it is confused with.** The 0.9% additional Medicare tax uses the same thresholds, except for a qualifying surviving spouse, but it applies to wages and self-employment income, the very items the 3.8% tax leaves out. Daniel's $172,000 of wages is under the $250,000 joint threshold, and Ines's S corporation income is neither wages nor self-employment income, so the couple owes no additional Medicare tax.",
+      "followups": [
+        "Which deductions can reduce net investment income on Form 8960?",
+        "Is gain on the sale of a vacation home net investment income?",
+        "Would S corporation income be net investment income if Ines worked only 300 hours?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00033.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "These facts decide the answers:\n\n- **Ines works full time in the S corporation**, about 1,900 hours, and it is not a trading business (meeting notes). Material participation keeps the $46,000 out of net investment income. As a silent owner, it would have been passive income and net investment income.\n- **Neither spouse participates in the condominium**, which a management company runs. The $9,500 of rent is net investment income.\n- **The $565,000 home gain and the full $500,000 exclusion.** Only $65,000 is taxable, and it is in both measures. Counting the whole gain would overstate both.\n- **The $20,000 IRA distribution.** In MAGI but not net investment income.\n- **Tax-exempt interest of $5,200 in box 8.** In neither measure.\n- **The $8,000 health savings account deduction.** The only adjustment. It lowers MAGI to $329,000, and so the excess over the threshold to $79,000.\n- **Joint filing.** It sets the threshold at $250,000.\n- **The size of the two measures.** Net investment income of $99,000 is more than the $79,000 excess, so the excess is the base.\n\nFacts that change nothing:\n\n- **The $100,000 of life insurance proceeds.** Excluded from gross income under §101, so they are in neither measure.\n- **The dividends being qualified.** That lowers the regular tax rate on them, but every dividend is net investment income.\n- **The 11 years of ownership and use of the home.** They confirm the full exclusion; they change no amount.\n- **The S corporation's line of business**, garden design. It matters only in confirming that it is not a trading business, whose income would be net investment income even with participation.\n- **No foreign income.** It confirms that MAGI equals AGI.",
+      "followups": [
+        "Would the tax change if the HSA contribution had been made through Daniel's employer?",
+        "Why do qualified dividends still count in full as net investment income?",
+        "What would the tax be if the home sold at a gain of only $480,000?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00033.tbs-walkthrough": 1,
+    "TBS-REG-00033.tbs-concepts": 1,
+    "TBS-REG-00033.tbs-key-facts": 1
+  }
+}

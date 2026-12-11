@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00039",
+  "hash": "158c627d06fa",
+  "answers": [
+    {
+      "id": "TBS-REG-00039.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The facts are in **Stock Records**, **Distributions and E&P** and the **Research Note**, which summarizes Reg. §1.316-2. Work out the E&P allocation first, because every shareholder passage depends on it.\n\n**Current E&P (\"Because the distributions exceed current E&P, current E&P is allocated to them in proportion to their amounts...\").** Distributions of $160,000 exceed current E&P of $80,000, so current E&P is spread pro rata: $80,000 × $60,000/$160,000 = $30,000 to March 31 and $80,000 × $100,000/$160,000 = $50,000 to October 31. Keep **[Original text]**.\n\n**Accumulated E&P (\"Accumulated E&P is also allocated in proportion to the distributions...\").** Accumulated E&P of $36,000 is applied in date order to the parts current E&P did not cover. March 31 has $60,000 - $30,000 = $30,000 uncovered and takes $30,000; October 31 gets the remaining $6,000. Choose **\"Accumulated E&P is then applied in date order: $30,000 to the March 31 distribution, which it covers in full, and the remaining $6,000 to the October 31 distribution.\"**\n\n| Distribution | Current E&P | Accumulated E&P | Dividend | Not a dividend |\n|---|---:|---:|---:|---:|\n| March 31, $60,000 | $30,000 | $30,000 | $60,000 | $0 |\n| October 31, $100,000 | 50,000 | 6,000 | 56,000 | 44,000 |\n\nEach shareholder takes his or her share of each distribution's dividend: 60% for Ana, 40% for Ben (March) or Cora (October).\n\n**Ben (\"$17,400 is a dividend, and $6,600 is a nondividend distribution...\").** He received 40% of a distribution that is entirely dividend: choose **\"The entire $24,000 is a dividend.\"** Selling his shares in July does not change a distribution he received in March. The draft's $17,400 comes from spreading accumulated E&P pro rata.\n\n**Ana's dividends (\"Her dividends total $69,600...\").** 60% × $60,000 = $36,000 plus 60% × $56,000 = $33,600: $69,600. Keep **[Original text]**.\n\n**Ana's remaining amount (\"The remaining $26,400 of her October 31 distribution is a nondividend distribution that reduces her stock basis\").** Her nondividend amount is $60,000 - $33,600 = $26,400. A nondividend distribution is a tax-free return of capital up to basis and capital gain beyond it. Her basis is $15,000 (dividends do not reduce basis), so $15,000 is a return of capital and $11,400 is gain, long-term because she has owned the stock since 2011. Choose **\"Of the remaining $26,400 of her October 31 distribution, $15,000 reduces her stock basis to zero, and $11,400 is a long-term capital gain.\"**\n\n**Cora (\"$22,400 is a dividend, and $17,600 is a nondividend distribution...\").** 40% × $56,000 = $22,400 is a dividend; the other $17,600 reduces her $210,000 basis to $192,400. A return of capital within basis is not gain, so her short holding period does not matter. Keep **[Original text]**.\n\n**The deduction (\"Halvorsen may deduct the $116,000 of dividends it paid...\").** A C corporation never deducts dividends it pays, and neither alternative is right. Choose **[Delete Text]**.\n\n**The roll-forward (\"...an accumulated E&P deficit of $44,000\").** Distributions reduce E&P only to the extent of E&P and cannot create a deficit: $36,000 + $80,000 - $116,000 = $0. Choose **\"Because distributions reduce E&P only to the extent of E&P, Halvorsen will begin 2027 with accumulated E&P of $0.\"**\n\nExam technique: build the table of current and accumulated E&P by distribution before you read the letter; each passage then becomes a lookup in that table.",
+      "followups": [
+        "How would the answers change if current E&P were a $20,000 deficit?",
+        "What gain does Ben recognize on selling his 400 shares to Cora for $210,000?",
+        "Why is current E&P spread pro rata while accumulated E&P goes in date order?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00039.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Three tiers.** A cash distribution to a shareholder on his or her stock is, in order: a dividend to the extent of the corporation's earnings and profits; then a tax-free return of capital that reduces the shareholder's stock basis; then capital gain once basis reaches zero (§301). E&P, not retained earnings or cash on hand, decides how much is a dividend.\n\n**Current and accumulated E&P.** Current E&P is the year's earnings and profits, measured at the end of the year. Accumulated E&P is what remains from earlier years at the start of the year. A distribution is a dividend first out of current E&P and then out of accumulated E&P (§316).\n\n**Allocating when distributions exceed current E&P (Reg. §1.316-2).**\n\n- Current E&P is spread over all of the year's distributions in proportion to their amounts, because it is earned through the whole year.\n- Accumulated E&P is applied in the order the distributions were made, so early distributions draw on it first.\n\nThat is why the March distribution is all dividend while only $56,000 of the October distribution is. The usual mistakes are applying current E&P in date order and spreading accumulated E&P pro rata, the errors behind the draft's wrong figures.\n\n**Each shareholder's share.** A distribution's dividend part is divided among the shareholders who received it, in proportion to what each received. A shareholder who sold before a later distribution is not affected by it, and a buyer is taxed on the distributions he or she actually receives.\n\n**Return of capital and gain.** The nondividend part reduces basis, and any excess is capital gain, long-term or short-term according to the shareholder's holding period. A return of capital within basis is not income, so the holding period does not matter until basis is gone. Ana's old, low basis is used up; Cora's recent, high basis absorbs her share easily.\n\n**The corporation's side.** Dividends paid are not deductible; that is the double tax on corporate income. Distributions reduce E&P, but never below zero: a distribution cannot create or increase an E&P deficit, which only losses can do.\n\nThe rule it is often confused with is the dividends-received deduction, which a corporate shareholder takes on dividends it receives; it has nothing to do with the paying corporation's deduction, which does not exist.",
+      "followups": [
+        "What if current E&P is negative but accumulated E&P is positive at year-end?",
+        "How do earnings and profits differ from retained earnings on the balance sheet?",
+        "How would a distribution of appreciated property affect Halvorsen's E&P?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00039.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "These facts decide the answers:\n\n- **Current E&P of $80,000 and accumulated E&P of $36,000** (Distributions and E&P). Together they make $116,000 of the $160,000 a dividend.\n- **The dates and amounts of the two distributions**, $60,000 on March 31 and $100,000 on October 31. The amounts set the pro rata split of current E&P ($30,000 and $50,000), and the order decides that March takes accumulated E&P first.\n- **Rules 2 and 3 of the Research Note.** Pro rata for current E&P, date order for accumulated E&P, and division among the recipients. Every number in the letter follows from them.\n- **Ben's sale to Cora on July 1.** Ben received only the March distribution, which is all dividend; Cora received only the October one.\n- **Ana's $15,000 basis and her shares held since 2011.** Her basis is used up, and the $11,400 beyond it is long-term capital gain.\n- **Cora's $210,000 basis.** Large enough to absorb her $17,600 return of capital, which leaves $192,400.\n- **Halvorsen is a C corporation.** No deduction for dividends paid.\n\nFacts that change nothing:\n\n- **Ben's $50,000 basis and his 2019 purchase.** His distribution is all dividend, so his basis is not touched. His gain on selling to Cora is a separate question the letter does not raise.\n- **Cora's holding period of only a few months.** A return of capital within basis is not gain, however long the shares were held.\n- **The $44,000 of nondividend distributions.** It is a return of capital or gain to the shareholders, and it creates no E&P deficit.\n- **The 1,000 shares outstanding and the per-share amounts.** They confirm the distribution totals; each shareholder's 60% or 40% share is what matters.\n- **The controller's use of the letter for Forms 1099-DIV.** Context only.",
+      "followups": [
+        "Would Cora have any gain if her basis had been only $10,000?",
+        "Why doesn't Ben's July sale change the character of his March distribution?",
+        "How would the letter change if accumulated E&P had been $70,000?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00039.tbs-walkthrough": 1,
+    "TBS-REG-00039.tbs-concepts": 1,
+    "TBS-REG-00039.tbs-key-facts": 1
+  }
+}
