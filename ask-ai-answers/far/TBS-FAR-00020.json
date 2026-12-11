@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00020",
+  "hash": "12d959c9dd7f",
+  "answers": [
+    {
+      "id": "TBS-FAR-00020.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Part 1 computes four ratios from the Comparative Balance Sheets and the Budget and Actual Results; Part 2 computes three variances; Part 3 interprets them. The Email from CFO sets two conventions: quick assets are cash and net receivables, and averages are used whenever an income statement amount is compared with a balance sheet amount.\n\n**Part 1**\n\n| Ratio | Computation | Result |\n|---|---|---:|\n| Current ratio | $680,000 ÷ $325,000 | 2.09 |\n| Quick ratio | ($64,000 + $186,000) ÷ $325,000 | 0.77 |\n| Inventory turnover | $1,104,000 ÷ [($412,000 + $298,000) ÷ 2] | 3.11 |\n| Times interest earned | $188,000 ÷ $40,000 | 4.70 |\n\n- **Current ratio: 2.09.** Total current assets over total current liabilities at December 31, Year 2: $680,000 ÷ $325,000 = 2.0923. The $45,000 current portion of long-term debt is a current liability.\n- **Quick ratio: 0.77.** Cash and net receivables only: $250,000 ÷ $325,000 = 0.7692. Inventory and prepaid expenses are left out.\n- **Inventory turnover: 3.11.** Cost of goods sold over average inventory, as the CFO asks: average inventory is $355,000, and $1,104,000 ÷ $355,000 = 3.1099. Ending inventory alone gives 2.68.\n- **Times interest earned: 4.70.** Earnings before interest and taxes over interest expense. With no other income or expense, operating income of $188,000 is EBIT; rebuilt from net income, $111,000 + $37,000 + $40,000 = $188,000. Using income before taxes, $148,000, gives 3.70.\n\n**Part 2.** Actual minus budget, with the sign set by the effect on income.\n\n- **Sales revenue: -160,000.** $1,840,000 - $2,000,000 = -$160,000. Revenue below budget lowers income, so it is unfavorable.\n- **Cost of goods sold: 96,000.** Actual $1,104,000 is $96,000 below the $1,200,000 budget. A cost below budget raises income, so it is favorable and positive.\n- **Operating income: -92,000.** $188,000 - $280,000 = -$92,000. It equals the sum of the line variances: -$160,000 + $96,000 - $28,000 of higher operating expenses ($548,000 - $520,000).\n\n**Part 3**\n\n- **What explains the favorable cost of goods sold variance: Fewer units were sold than budgeted.** Cost per unit was $1,200,000 ÷ 50,000 = $24 in the budget and $1,104,000 ÷ 46,000 = $24 in fact, and price per unit was $40 in both, so the gross profit percentage stayed at 40%. The whole $96,000 is 4,000 fewer units × $24: lower volume, not cheaper suppliers or better margins.\n- **How liquidity changed: Current ratio rose and quick ratio fell, as the growth was mostly inventory.** The current ratio rose from 2.00 to 2.09 while the quick ratio fell from 0.88 to 0.77. Current assets grew $120,000, but $114,000 of that was inventory built up for the new camping line, which the quick ratio leaves out, while cash fell $28,000 and current liabilities rose $45,000.\n\nExam technique: before you interpret a variance, compute per-unit amounts for budget and actual; a cost variance that matches the change in volume is not a cost saving.",
+      "followups": [
+        "How would a flexible budget for 46,000 units change the cost of goods sold variance?",
+        "What does an inventory turnover of 3.11 mean in days of inventory on hand?",
+        "Why does times interest earned add back taxes as well as interest?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00020.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests financial ratios and budget-to-actual variances, blueprint area I-F.\n\n**Liquidity ratios compare balances at one date.** The current ratio is current assets over current liabilities. The quick (acid-test) ratio keeps only cash, marketable securities and net receivables over the same current liabilities, so inventory and prepaid expenses drop out. Because the two share a denominator, they can move in opposite directions: when the growth in current assets is mostly inventory, the current ratio can rise while the quick ratio falls. That is what happened at Copperleaf, and it is why analysts read both.\n\n**Activity ratios compare a flow with a balance.** Inventory turnover is cost of goods sold over average inventory. An income statement amount covers a year, so it is matched with the average of the opening and closing balances. Using the ending balance alone is the common mistake, and it understates turnover when inventory is growing. Turnover is cost-based, so sales are not used.\n\n**Coverage ratios.** Times interest earned is earnings before interest and taxes over interest expense. It measures how many times operating earnings cover the interest bill, so both interest and taxes are added back to net income. Using income before taxes leaves the interest itself out of the numerator.\n\n**Budget variances.** A variance is actual minus budget, labeled favorable when it raises income and unfavorable when it lowers it. For a revenue line, actual above budget is favorable; for a cost line, actual below budget is favorable. The line variances add up to the variance in operating income.\n\n**Reading a variance.** A static budget compares actual results with the budget for the planned volume. When volume differs, every cost that varies with volume shows a variance even if its cost per unit did not change. Per-unit amounts separate the volume effect from the price or cost effect: at Copperleaf both selling price and cost per unit were unchanged, so the unfavorable revenue variance and the favorable cost variance both come from selling 4,000 fewer units. The idea most often confused with this is reading a favorable cost variance as good cost control.",
+      "followups": [
+        "How would the quick ratio change if Copperleaf held marketable securities?",
+        "What is the sales volume variance in gross profit for Copperleaf?",
+        "Why might a lender watch the quick ratio more closely than the current ratio?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00020.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **Total current assets and current liabilities in both years (Comparative Balance Sheets).** They give 2.09 this year and the 2.00 the CFO reports for Year 1.\n- **\"We hold no marketable securities, so quick assets are cash and net receivables\" (email).** It sets the quick ratio's numerator: $250,000 this year, $246,000 last year.\n- **\"Use average balances\" (email).** It makes inventory turnover 3.11 on average inventory of $355,000, not 2.68 on the ending balance.\n- **Operating income of $188,000, interest of $40,000, and \"no other income or expense\" (Budget and Actual Results).** Operating income is EBIT, so times interest earned is 4.70.\n- **Budget and actual units of 50,000 and 46,000, with revenue and cost of goods sold.** They give a $40 price and a $24 cost per unit in both, which puts the whole cost variance on volume.\n- **Inventory up from $298,000 to $412,000, and cash down from $92,000 to $64,000.** They explain why the current ratio rose while the quick ratio fell.\n- **The sign convention in Part 2's instructions.** Favorable is positive and unfavorable negative, whatever the line.\n\nFacts that change no answer:\n\n- **Dividends of $31,000 and the change in retained earnings.** They tie the balance sheets together but enter no ratio asked.\n- **The 25% tax rate and income tax expense.** Times interest earned is measured before taxes.\n- **The current portion of long-term debt, $45,000 in both years.** It belongs in current liabilities, but it is already in the totals.\n- **Property and equipment, long-term debt and stockholders' equity.** No ratio in the task uses them.\n- **The March launch of the camping line.** It explains why inventory grew, but the answers rest on the numbers.",
+      "followups": [
+        "What does a quick ratio below 1.0 tell a lender about Copperleaf?",
+        "Why is the 25% tax rate irrelevant to times interest earned?",
+        "How should the board read the $28,000 unfavorable operating expense variance?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00020.tbs-walkthrough": 1,
+    "TBS-FAR-00020.tbs-concepts": 1,
+    "TBS-FAR-00020.tbs-key-facts": 1
+  }
+}

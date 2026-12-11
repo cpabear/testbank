@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00017",
+  "hash": "1ac62565554c",
+  "answers": [
+    {
+      "id": "TBS-FAR-00017.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Part 1 classifies five items; Part 2 builds the table. The Statement of Financial Position gives the amounts, the Controller's Notes say what each asset is, and the Liquidity Policy says what to subtract.\n\n**Part 1**\n\n1. **The unused $250,000 line of credit: Left out of the table: described only in the qualitative information.** A line of credit is not an asset, only the bank's promise to lend, and drawing on it would bring an equal liability. It belongs in the narrative on how Fernhill manages its liquidity.\n2. **Inventory of medical supplies: Left out of the table: not a financial asset.** The table starts from financial assets. Supplies, like prepaid expenses and property, will be used, not converted to cash.\n3. **Pledges of $70,000 for general operations due by March 31, Year 4: Included as available for general expenditures.** They will be collected within one year of June 30, Year 3, and their only restriction is time, which ends when they are collected. The policy subtracts amounts not converted within a year, restricted to long-term purposes or held in perpetuity, or designated by the board; these pledges are none of those.\n4. **Beneficial interest in the Ravel trust: Included in financial assets, then subtracted as not available.** A right to cash flows is a financial asset, so it is counted, but the trust is perpetual and Fernhill will never receive its principal, so all $400,000 is subtracted.\n5. **Board-designated operating reserve: Included in financial assets, then subtracted as not available.** The $300,000 is invested in securities, so it is counted, but the policy subtracts board designations, and this one can be spent only in an emergency by a vote of the board.\n\n**Part 2**\n\n| Financial asset | Amount | Less: donors | Less: board |\n|---|---:|---:|---:|\n| Cash and cash equivalents | $640,000 | | |\n| Cash restricted for building project | 120,000 | $120,000 | |\n| Patient accounts receivable, net | 185,000 | | |\n| Grants receivable | 90,000 | | |\n| Pledges receivable, net | 310,000 | 240,000 | |\n| Investments, at fair value | 1,650,000 | 900,000 | $300,000 |\n| Beneficial interest in perpetual trust | 400,000 | 400,000 | |\n| **Total** | **$3,395,000** | **$1,660,000** | **$300,000** |\n\n**Total financial assets: $3,395,000.** Prepaid expenses of $22,000, supplies of $48,000 and land, buildings and equipment of $2,100,000 are left out.\n\n**Less amounts not available because of donor restrictions: $1,660,000.** The building cash, $120,000; the building pledges due in fiscal Years 5 through 7, $240,000; the perpetual endowment, $900,000 (the $750,000 of gifts plus $150,000 of return the board has not appropriated); and the beneficial interest, $400,000. Subtracting all $1,730,000 of net assets with donor restrictions would also take out the $70,000 of pledges that will be collected within the year, which is the trap in this row.\n\n**Less amounts designated by the board: $300,000.** The operating reserve.\n\n**Financial assets available for general expenditures within one year: $1,435,000.** $3,395,000 - $1,660,000 - $300,000 = $1,435,000. As a check, the items left are cash $640,000 + patient receivables $185,000 + grants receivable $90,000 + general-operations pledges $70,000 + other marketable securities $450,000 = $1,435,000. The line of credit is not added.\n\nExam technique: start from financial assets, not total assets, subtract by reason (timing, donors, board), and then list what is left to confirm the total.",
+      "followups": [
+        "Would any of the endowment be available if the board had appropriated next year's spending?",
+        "How should Fernhill describe the line of credit in the qualitative part of the note?",
+        "Are the $70,000 of pledges with or without donor restrictions in net assets?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00017.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests the liquidity disclosure every NFP gives in its notes (ASC 958-210-50).\n\n**Two parts.** Qualitative information explains how the NFP manages its liquid resources to meet cash needs for general expenditures within one year: its policies, its reserves, its lines of credit, and anything it could free up if needed. Quantitative information shows the financial assets available for general expenditures within one year of the balance sheet date, usually as a short table.\n\n**Start from financial assets.** Cash, receivables, pledges, investments and beneficial interests in trusts are financial assets. Prepaid expenses, inventory and property are not, because they will be used rather than turned into cash, so they never enter the table.\n\n**Subtract what is not available within a year.** An asset comes out if it will not convert to cash within a year (a pledge due in Year 5), if a donor has limited it to a long-term purpose or required it to be held in perpetuity (building cash and pledges, endowment gifts and unappropriated return, a perpetual trust), or if the board has set it aside (an operating reserve). A board designation stays in net assets without donor restrictions on the statement of financial position, but it is still subtracted here, because it is an internal limit on spending; the note may explain that the board could release it.\n\n**Net asset class is not the test.** Candidates often subtract all net assets with donor restrictions. But a pledge for general operations due within the year is restricted only by time, and that restriction ends when the pledge is collected, so it is available. The question is whether the asset can meet general expenditures within the year, not which class it sits in.\n\n**Lines of credit.** An unused line is not an asset. It is described in the qualitative part and never added to the total, because borrowing brings an equal liability with the cash.\n\n**Applied here.** Total financial assets of $3,395,000, less $1,660,000 limited by donors and $300,000 designated by the board, leaves $1,435,000 available, comfortably above the board's 90-day goal of about $1,080,000 ($4,380,000 × 90 ÷ 365), a comparison that belongs in the qualitative information.",
+      "followups": [
+        "How would a term endowment that ends in eight months be treated in the table?",
+        "Why does the beneficial interest count as a financial asset at all?",
+        "What do general expenditures include for this note?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00017.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **The asset list on the Statement of Financial Position.** It shows which items are financial assets ($3,395,000) and which are not (prepaid expenses, supplies, property).\n- **Pledges split into $70,000 for general operations due by March 31, Year 4, and $240,000 for the building due in fiscal Years 5 through 7 (Controller's Notes).** The first is available; the second is subtracted.\n- **Cash restricted to the new clinic, with construction starting in fiscal Year 5.** Restricted to a long-term purpose: subtracted.\n- **Investments split into a $900,000 perpetual endowment (including $150,000 of return the board has not appropriated), a $300,000 board reserve and $450,000 of other securities.** The first two are subtracted, for different reasons; the third is available. Nothing has been appropriated for next year, so none of the endowment comes back in.\n- **\"Fernhill will never receive the trust's principal.\"** The whole $400,000 beneficial interest is subtracted.\n- **The Liquidity Policy's three reasons for subtracting.** They make board designations an explicit subtraction and keep the $70,000 of short-term pledges in.\n- **Grants receivable collected within 60 days.** Available.\n\nFacts that change no answer:\n\n- **The unused $250,000 line of credit.** Not an asset, so it is described, not added.\n- **Net assets with donor restrictions of $1,730,000.** A trap if subtracted whole; the right subtraction is $1,660,000.\n- **The $600,000 note payable and $310,000 of payables.** The table shows financial assets available, not assets net of liabilities.\n- **Operating expenses of about $4,380,000 and the 90-day goal.** They belong in the qualitative information.\n- **Total net assets and the board-designated amount inside net assets without donor restrictions.** The table is built from assets, not from the net asset classes.",
+      "followups": [
+        "Should the 90-day expense goal appear in the note, and where?",
+        "How would a $40,000 appropriation of endowment return for next year change the table?",
+        "Why are accounts payable not subtracted from available financial assets?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00017.tbs-walkthrough": 1,
+    "TBS-FAR-00017.tbs-concepts": 1,
+    "TBS-FAR-00017.tbs-key-facts": 1
+  }
+}

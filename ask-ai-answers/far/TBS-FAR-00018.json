@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00018",
+  "hash": "0cea0eac2f9e",
+  "answers": [
+    {
+      "id": "TBS-FAR-00018.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Each row converts a cash amount from the Cash Receipts and Disbursements summary to the accrual basis, using the Year-End Balances and the Additional Information.\n\n**Design fee revenue: $1,322,000.**\n\n| Step | Amount |\n|---|---:|\n| Collections from clients | $1,284,000 |\n| Add ending receivables (gross) | 118,000 |\n| Less beginning receivables (gross) | (96,000) |\n| Add accounts written off | 9,000 |\n| Add beginning retainers, earned this year | 22,000 |\n| Less ending retainers, not yet earned | (15,000) |\n| **Design fee revenue** | **$1,322,000** |\n\nThe write-offs are added back because a written-off account was revenue when the work was billed, yet it never became cash and is gone from ending receivables. The receivables are gross, so the allowance plays no part here. The $150,000 of loan proceeds is a liability, not revenue.\n\n**Credit loss expense: $10,500.** The expense brings the allowance to its required balance. Beginning allowance $6,000 - write-offs $9,000 + expense = ending allowance $7,500, so the expense is $7,500 - $6,000 + $9,000 = $10,500.\n\n**Office and printing supplies expense: $101,500.** First find purchases: $96,000 paid + $11,500 ending payables - $8,000 beginning payables = $99,500. Then supplies used: $14,000 on hand at the start + $99,500 - $12,000 on hand at the end = $101,500.\n\n**Salaries and wages expense: $615,000.** $612,000 paid + $21,000 accrued at the end - $18,000 accrued at the start, which was Year 1 pay settled in Year 2 = $615,000.\n\n**Rent expense: $84,500.** $85,500 paid + $14,000 prepaid at the start and used in Year 2 - $15,000 prepaid at the end for Year 3 = $84,500.\n\n**Depreciation expense: $43,500.** The $90,000 paid for the plotter and workstations on April 1 is capitalized, not expensed. Straight-line over five years with no salvage value, for April through December: $90,000 ÷ 5 × 9/12 = $13,500. Add the $30,000 on equipment owned all year: $43,500.\n\n**Interest expense: $6,000.** The loan was received July 1 at 8%, and the first payment is not due until June 30, Year 3, but six months of interest accrued: $150,000 × 8% × 6/12 = $6,000.\n\n**Net income: $461,000.**\n\n| | Amount |\n|---|---:|\n| Design fee revenue | $1,322,000 |\n| Credit loss expense | (10,500) |\n| Office and printing supplies | (101,500) |\n| Salaries and wages | (615,000) |\n| Rent | (84,500) |\n| Depreciation | (43,500) |\n| Interest | (6,000) |\n| **Net income** | **$461,000** |\n\nThere is no income tax expense: the studio files as a partnership, so its members pay the tax on their shares. The $200,000 of distributions to members reduces members' equity, not income.\n\nExam technique: for each line, set up the account as beginning balance, cash, and ending balance, and solve for the missing accrual amount rather than memorizing which way each change goes.",
+      "followups": [
+        "How would revenue change if the receivables had been given net of the allowance?",
+        "Where would the $200,000 of distributions appear in accrual-basis statements?",
+        "What if the studio had recovered $2,000 of accounts written off in an earlier year?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00018.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests cash-to-accrual conversion, one of the special purpose framework skills in the blueprint, here to prepare a GAAP income statement from cash-basis books.\n\n**The idea.** Cash-basis books record revenue when collected and expenses when paid. The accrual basis records revenue when earned and expenses when incurred. The difference between them sits in the balance sheet accounts: receivables and unearned revenue for revenue; payables, accruals, prepaids and supplies on hand for expenses. Converting means adjusting each cash figure for the change in the related accounts.\n\n**Revenue.** Accrual revenue = cash collected + ending receivables - beginning receivables + beginning unearned revenue - ending unearned revenue. An increase in receivables means work was earned but not collected; a decrease in retainers means cash collected earlier was earned this year. When receivables are stated gross, add back accounts written off: they were earned, never collected, and are no longer in the ending balance.\n\n**Credit losses.** Under the expected credit loss model, the expense is whatever brings the allowance to its required ending balance: write-offs plus the increase in the allowance, or less a decrease. The common mistake is to take the write-offs as the expense, which is the direct write-off method that GAAP does not allow when credit losses are material.\n\n**Two-step expenses.** For supplies, first find purchases (cash paid adjusted for the change in payables), then run purchases through supplies on hand: beginning + purchases - ending. The same two steps give cost of goods sold for a merchandiser.\n\n**Accruals and prepaids.** An increase in accrued wages is added to cash paid; an increase in prepaid rent is subtracted.\n\n**Capital spending and interest.** Cash paid for equipment is not an expense on the accrual basis; it is capitalized and depreciated from the date acquired, here for nine months. Interest accrues with time, whether or not it has been paid.\n\n**What never enters income.** Loan proceeds are a liability, and distributions to owners reduce equity. An LLC taxed as a partnership reports no income tax expense, because its members, not the entity, pay the tax.",
+      "followups": [
+        "How would the conversion differ for the modified cash basis instead of full accrual?",
+        "Why is the direct write-off method not acceptable under GAAP?",
+        "How would an accrual-basis balance sheet show the client retainers?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00018.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **Gross receivables of $96,000 and $118,000, and $9,000 written off (Year-End Balances and Additional Information).** With the $1,284,000 collected, they give revenue; the write-offs are added back because the receivables are gross.\n- **Retainers of $22,000 and $15,000.** The $7,000 decrease is revenue earned from cash collected in Year 1.\n- **Allowances of $6,000 and $7,500, described as estimates of expected credit losses.** They make the expense $10,500, not the $9,000 written off.\n- **Supplies payables of $8,000 and $11,500, and supplies on hand of $14,000 and $12,000.** Both are needed for the two-step supplies expense.\n- **Accrued wages of $18,000 and $21,000, and prepaid rent of $14,000 and $15,000.**\n- **The April 1 purchase with a five-year life, no salvage value and straight-line depreciation, plus $30,000 on the older equipment.** They give $43,500 of depreciation and keep the $90,000 out of expenses.\n- **The $150,000 loan on July 1 at 8%, first interest payment June 30, Year 3.** Six months of interest accrues.\n- **\"Files its federal return as a partnership.\"** No income tax expense.\n\nFacts that change no answer:\n\n- **Distributions to members of $200,000.** Equity, not expense.\n- **Loan proceeds of $150,000 among the receipts.** A liability, not revenue.\n- **The excess of receipts over disbursements, $350,500.** A cash-basis total; accrual income is built from its parts.\n- **The loan's maturity on June 30, Year 6.** It affects the balance sheet, not Year 2 income.\n- **The cash method on the tax return and the 410 projects completed.** Neither changes a GAAP amount.",
+      "followups": [
+        "Would the studio's accrual-basis statements report deferred income taxes?",
+        "How would the bank loan be classified on an accrual-basis balance sheet?",
+        "What if prepaid rent had fallen instead of risen during Year 2?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00018.tbs-walkthrough": 1,
+    "TBS-FAR-00018.tbs-concepts": 1,
+    "TBS-FAR-00018.tbs-key-facts": 1
+  }
+}
