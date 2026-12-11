@@ -1,0 +1,47 @@
+{
+  "question": "TBS-AUD-00038",
+  "hash": "001164082d91",
+  "answers": [
+    {
+      "id": "TBS-AUD-00038.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Use the **Inventory Sampling Plan** for the population and the risks, the **Firm Sampling Policy Excerpt** for the formula, the factor table and the evaluation rules, and the **Results of Price Testing** for Part 2.\n\n**Part 1, sample size.** The sampled population excludes the 14 lines tested in full: $6,300,000 - $1,800,000 = $4,500,000. In the factor table, rows are the assessed risk of material misstatement (moderate) and columns are the risk that other substantive procedures fail (maximum), so the factor is 2.3. Sample size = $4,500,000 ÷ $150,000 × 2.3 = 30 × 2.3 = 69 lines. Enter **69**.\n\n**Tolerable misstatement of $100,000.** $4,500,000 ÷ $100,000 × 2.3 = 103.5, rounded up to 104 lines: **Increase**.\n\n**An analytical procedure on gross margin.** Other evidence about the same assertion lowers the risk that other procedures fail from maximum to moderate. The factor in the moderate row and moderate column is 1.6, so 30 × 1.6 = 48 lines: **Decrease**.\n\n**9,600 lines instead of 4,786.** The formula uses the dollar amount of the sampled population, tolerable misstatement and the factor, not the number of lines: **No effect**.\n\n**Part 2, projected misstatement.** Six sampled lines had errors. Five came from superseded price lists; line 2950 came from a count sheet keyed twice during a system outage. Project only the five:\n\n| Line | Overstatement |\n| --- | --- |\n| 2207 | $700 |\n| 0918 | $600 |\n| 3361 | $480 |\n| 1475 | $440 |\n| 4012 | $300 |\n| Total | $2,520 |\n\nRate: $2,520 ÷ $72,000 recorded amount sampled = 3.5%. Projection: 3.5% × $4,500,000 = $157,500. Enter **157500**.\n\n**Line 2950.** The team examined all 212 lines entered during the outage and found no other error. That is the high degree of certainty the policy requires before treating an error as an anomaly: **Exclude it from the projection and add the $4,200 to the projected misstatement as found**. Projected, it would have added $4,200 ÷ $72,000 × $4,500,000 = $262,500. Management's written word alone would not justify anomaly treatment, and an anomaly is still an actual misstatement, so it is not dropped.\n\n**Total projected misstatement.** $157,500 projected from the sample + $4,200 anomaly + $6,500 found in the items tested in full, which are added as found rather than projected = **168200**.\n\n**Conclusion.** $168,200 exceeds tolerable misstatement of $150,000, so choose **The sample does not support the recorded amount; ask Thistlewood to investigate and correct the pricing, or perform further procedures, and then reevaluate**. The $13,220 actually found ($2,520 + $4,200 + $6,500) ignores the part of the population that was not tested, and a 3.5% error rate is not a conclusion. A projection is an estimate, so it is not booked as an exact correction without more work.\n\n**Variables sampling method.** Each superseded-price error is one-sixth of its line ($4,200 ÷ 6 = $700, $3,600 ÷ 6 = $600, and so on). Misstatements proportional to item size suit **Ratio estimation**. Difference estimation suits misstatements of about the same dollar amount whatever the item's size, and mean-per-unit ignores recorded amounts and needs the largest sample.\n\nExam technique: before projecting, sort the errors into three groups (items tested in full, sample errors to project, and anomalies), because each is treated differently in the total.",
+      "followups": [
+        "How would the conclusion change if the team could not show line 2950 was unique?",
+        "Why are the $6,500 of errors in the items tested in full not projected?",
+        "What would the sample size be if both risks were assessed as low?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-AUD-00038.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests audit sampling for a test of details under AU-C 530 and the AICPA audit sampling guide: sizing a nonstatistical sample and evaluating its results.\n\n**Testing large items in full.** Items above a threshold are examined completely and removed from the population the sample represents. Their misstatements are known exactly, so they are added as found and never projected.\n\n**What drives sample size.** The formula here, recorded amount of the sampled population ÷ tolerable misstatement × an assurance factor, shows the relationships the exam tests. A larger sampled population or a smaller tolerable misstatement increases the sample. The assurance factor rises with the assessed risk of material misstatement and with the risk that other substantive procedures aimed at the same assertion fail, so adding an analytical procedure on the same assertion lowers the sample. The number of items in a large population has little or no effect. A common confusion is with tests of controls, where the tolerable and expected deviation rates, not dollars, drive the size.\n\n**Projecting misstatement.** Errors in a sample stand for errors in the items not examined, so they must be projected. The ratio approach used here divides the misstatement found by the recorded amount sampled and applies that rate to the sampled population; the difference approach multiplies the average misstatement per item by the number of items.\n\n**Anomalies.** An error may be treated as an anomaly, not representative of the population, only when the auditor obtains a high degree of certainty from additional procedures that it is unique. It is then left out of the projection but still counted as an actual misstatement. A statement from management is not enough.\n\n**Evaluating the result.** Compare the total projected misstatement, including items tested in full and any anomaly, with tolerable misstatement. If it exceeds tolerable misstatement, or comes close, the risk that the balance is materially misstated is too high to accept. The auditor asks management to investigate and correct, extends its testing, or performs other procedures, and then evaluates again.\n\n**Classical variables methods.** Mean-per-unit estimates the audited value from the average audited amount per item, and suits unreliable recorded amounts. Ratio estimation suits misstatements proportional to recorded amounts; difference estimation suits misstatements of roughly constant size. Both need recorded amounts for each item and a reasonable number of misstatements in the sample.",
+      "followups": [
+        "How does sample size for a test of controls differ from this test of details?",
+        "What could the team do if Thistlewood refuses to investigate the pricing?",
+        "When would difference estimation be a better choice than ratio estimation?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-AUD-00038.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The answers rest on a few numbers and one note.\n\n- **$6,300,000 in total, with 14 lines over $75,000 totaling $1,800,000 tested in full** (plan). Gives the $4,500,000 sampled population used in both the sample size and the projection.\n- **Tolerable misstatement of $150,000** (plan). The divisor in the formula and the benchmark in the conclusion.\n- **Moderate risk of material misstatement, maximum risk that other procedures fail** (plan), read against the table's rows and columns (policy). Gives the factor of 2.3, and 1.6 when the second risk becomes moderate.\n- **Recorded amount of the sampled lines, $72,000** (results). The denominator of the 3.5% rate.\n- **The five superseded-price errors, totaling $2,520, each one-sixth of its line** (results). They drive the projection and point to ratio estimation.\n- **\"The team examined all 212 lines entered during the outage and found no other error\"** (note on line 2950). The additional procedure that justifies treating the $4,200 as an anomaly.\n- **$6,500 of errors in the items tested in full** (results). Added as found.\n\nFacts that change nothing:\n\n- **The audited amount of $65,280.** It only confirms that the six errors total $6,720 ($72,000 - $65,280); you need the errors line by line.\n- **4,786 lines in the sampled population.** The formula does not use the count, which is also why the 9,600-line change has no effect.\n- **The 40-minute length of the outage.** What matters is that every line entered during it was examined, not how long it lasted.\n- **The 63 lines that agreed to vendor invoices.** They are part of the $72,000 sampled but add no misstatement.\n- **That the general ledger agrees with the perpetual records** (plan). It establishes the population but does not change any amount you compute.",
+      "followups": [
+        "Why is the error rate computed on the $72,000 sampled rather than on the 69 lines?",
+        "Would anomaly treatment hold if only 50 of the 212 outage lines had been checked?",
+        "Does the audited amount of $65,280 matter for any answer?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-AUD-00038.tbs-walkthrough": 1,
+    "TBS-AUD-00038.tbs-concepts": 1,
+    "TBS-AUD-00038.tbs-key-facts": 1
+  }
+}
