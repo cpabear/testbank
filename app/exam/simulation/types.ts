@@ -107,6 +107,18 @@ export type TbsBlock = DocBlock | GridBlock | ReviewDocument | JournalBlock;
 export interface TbsQuestion {
   kind: "tbs";
   id: string;
+  /**
+   * What the task is about, in a few words, such as "Statement of cash
+   * flows: operating activities". Not shown on the exam screen, which gives
+   * a simulation no title; it names the task in lists and for Ask AI.
+   */
+  title?: string;
+  /** Where the task sits in its section's blueprint, as for a multiple-choice question: "II-B". */
+  blueprint?: string;
+  /** Simulations test the higher skill levels: Application, Analysis or Evaluation. */
+  skill?: "Application" | "Analysis" | "Evaluation";
+  /** The page of the companion textbook that teaches the topic: a path on book.cpabear.com. */
+  reference?: string;
   exhibits: Exhibit[];
   /** Guidance set in bold above the task, such as that it runs past the screen. */
   directions?: string;

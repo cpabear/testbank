@@ -1,51 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { storeNumber } from "../exam/simulation/format";
-import {
-  gridResponseId,
-  journalLineIds,
-  journalNoneId,
-  reviewResponseId,
-  reviewSegments,
-  scoreSimulation,
-} from "../exam/simulation/responses";
+import { reviewSegments, scoreSimulation } from "../exam/simulation/responses";
 import { parseRichText } from "../exam/simulation/richtext";
-import type { Responses, TbsQuestion } from "../exam/simulation/types";
+import { perfectResponses } from "./tbs/check";
 import { audSimulationTestlets } from "./simulations";
 
 const simulations = audSimulationTestlets.flat();
-
-/** The responses of a candidate who gets everything right. */
-function perfectResponses(question: TbsQuestion): Responses {
-  const responses: Responses = {};
-  for (const block of question.body) {
-    if (block.kind === "grid") {
-      block.rows.forEach((cells, row) =>
-        cells.forEach((cell, column) => {
-          const id = gridResponseId(block, row, column);
-          if (cell.kind === "options") responses[id] = String(cell.answer);
-          if (cell.kind === "number") responses[id] = storeNumber(cell.answer);
-        }),
-      );
-    } else if (block.kind === "review") {
-      for (const segment of reviewSegments(block)) {
-        responses[reviewResponseId(block, segment)] = String(segment.answer);
-      }
-    } else if (block.kind === "journal") {
-      if (block.answer === "none") {
-        responses[journalNoneId(block)] = "1";
-        continue;
-      }
-      block.answer.forEach((line, i) => {
-        const ids = journalLineIds(block, i);
-        responses[ids.account] = String(block.accounts.indexOf(line.account));
-        if (line.debit !== undefined) responses[ids.debit] = storeNumber(line.debit);
-        if (line.credit !== undefined) responses[ids.credit] = storeNumber(line.credit);
-      });
-    }
-  }
-  return responses;
-}
 
 describe("the sample simulations", () => {
   it("come as three testlets of two", () => {

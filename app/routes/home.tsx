@@ -46,9 +46,14 @@ export default function Home({ loaderData }: Route.ComponentProps) {
                     )}
                   </span>
                   <span className="shrink-0 text-sm text-gray-600">
-                    {exam.testlets === 1 ? "1 testlet" : `${exam.testlets} testlets`},{" "}
-                    {exam.questions} questions
-                    {exam.simulations > 0 && `, ${exam.simulations} simulations`}
+                    {[
+                      exam.testlets === 1 ? "1 testlet" : `${exam.testlets} testlets`,
+                      exam.questions > 0 && `${exam.questions} questions`,
+                      exam.simulations === 1 && "1 simulation",
+                      exam.simulations > 1 && `${exam.simulations} simulations`,
+                    ]
+                      .filter(Boolean)
+                      .join(", ")}
                   </span>
                 </Link>
               </li>

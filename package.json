@@ -10,7 +10,9 @@
     "preview": "npm run build && vite preview",
     "cf-typegen": "wrangler types",
     "postinstall": "wrangler types",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check-tbs": "bash scripts/check-tbs.sh",
+    "check-tbs-answers": "bash scripts/check-tbs-answers.sh"
   },
   "dependencies": {
     "@fontsource/carlito": "^5.3.0",
