@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00006",
+  "hash": "19a98180791a",
+  "answers": [
+    {
+      "id": "TBS-TCP-00006.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Work down the **Draft Passive Loss Worksheet** line by line, using the **Client Organizer Summary**, the **Rental Records** and the firm guidance at the foot of the draft.\n\n**Line 1, modified AGI: $115,000 (draft $120,000).** The firm guidance figures modified AGI without the passive activity loss, so passive losses count only up to passive income. Granite Fork's $5,000 of passive income is offset by $5,000 of rental losses, leaving the nonpassive items: $109,000 wages + $2,400 interest + $3,600 dividends = $115,000. The draft added the $5,000 of passive income but none of the losses that absorb it.\n\n**Line 2, rental losses with active participation: $32,000 (draft right).** Active participation needs at least a 10% interest and a real role in management decisions. Corinne owns 100% of Larch Street and makes its decisions; she owns 40% of Birchwood Court and approves tenants, rent and repairs with her brother, and a management company handling rent does not change that. $24,000 + $8,000 = $32,000.\n\n**Line 3, income from other passive activities: $5,000 (draft $0).** Granite Fork is a trade or business, and a limited partner who spent no time in it does not materially participate, so its $5,000 of ordinary income is passive. The $3,000 distribution is not income.\n\n**Line 4, special allowance: $17,500 (draft $15,000).** $25,000 - 50% × ($115,000 - $100,000) = $17,500. The allowance applies to the net passive loss after passive income, $32,000 - $5,000 = $27,000, which is more than $17,500, so the whole allowance is used.\n\n**Line 5, rental losses deducted: $22,500 (draft $15,000).** $5,000 of rental loss is absorbed by the passive income, and the allowance lets $17,500 more offset nonpassive income.\n\n**Line 6, suspended loss: $9,500 (draft $17,000).** $32,000 - $22,500.\n\n**Line 7, part allocated to Larch Street: $7,125 (draft $12,750).** The suspended loss is spread over the loss activities in proportion to their losses: $9,500 × $24,000 ÷ $32,000 = $7,125. Birchwood Court carries $2,375.\n\n**Line 8, AGI: $97,500 (draft $105,000).** $109,000 + $2,400 + $3,600 + $5,000 - $22,500 = $97,500.\n\n| Line | Draft | Correct |\n|---|---|---|\n| 1 | $120,000 | $115,000 |\n| 2 | 32,000 | 32,000 |\n| 3 | 0 | 5,000 |\n| 4 | 15,000 | 17,500 |\n| 5 | 15,000 | 22,500 |\n| 6 | 17,000 | 9,500 |\n| 7 | 12,750 | 7,125 |\n| 8 | 105,000 | 97,500 |\n\n**The 2027 sale of Larch Street.** A fully taxable sale of the entire interest to an unrelated buyer frees the activity's suspended loss under §469(g). It is **deductible in full in 2027 against any kind of income**: first against any gain on the sale and other passive income, and the rest against wages and portfolio income. Adding suspended losses to basis is the rule for a gift, not a sale.\n\nExam technique: in a worksheet review, recompute each line from the exhibits rather than checking the draft's arithmetic; here the draft's arithmetic is fine, but its inputs on lines 1 and 3 are wrong and every later line inherits the errors.",
+      "followups": [
+        "What if Granite Fork had produced a $5,000 loss instead of $5,000 of income?",
+        "How much of the $7,125 would offset wages if Larch Street sold in 2027 at a $10,000 gain?",
+        "Why is the suspended loss allocated by the rental losses and not by the deducted amounts?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00006.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task applies §469, the passive activity loss rules, to a taxpayer with two rentals and a limited partnership.\n\n**What is passive.** A rental activity is passive by definition (unless the taxpayer is a real estate professional), and so is any trade or business in which the taxpayer does not materially participate. A limited partner is generally treated as not materially participating. Passive losses can offset only passive income; the excess is suspended and carried forward.\n\n**Netting comes first.** All passive income and losses are combined. Granite Fork's $5,000 of income absorbs $5,000 of the rental losses before the special allowance is considered.\n\n**The $25,000 allowance.** An individual who actively participates in rental real estate may deduct up to $25,000 of the remaining rental loss against nonpassive income such as wages and interest. Active participation is a lower bar than material participation: at least a 10% ownership interest and a bona fide role in management decisions, such as approving tenants, rents and repairs, even with a manager handling daily work. A limited partner's interest does not qualify.\n\n**The phase-out.** The allowance falls by 50% of modified AGI over $100,000 and is gone at $150,000. Modified AGI leaves out the passive activity loss (the excess of passive losses over passive income), the IRA deduction, taxable Social Security benefits and the student loan interest deduction. In effect, Corinne's MAGI is her nonpassive income, $115,000, so her allowance is $17,500.\n\n**Allocating what is suspended.** The disallowed loss is allocated among the activities that produced losses, in proportion to their losses, so each property carries its own suspended amount forward.\n\n**Disposition.** When the entire interest in an activity is sold in a fully taxable sale to an unrelated party, its suspended losses are released and become deductible against any income (§469(g)). A sale to a related party, or a gift, does not release them; a gift adds them to the property's basis.\n\nThe rule most often confused here is material participation, which governs businesses, with active participation, which governs only the rental allowance.",
+      "followups": [
+        "What are the material participation tests for a business like Granite Fork?",
+        "How does a real estate professional avoid the passive loss rules on rentals?",
+        "Would Corinne qualify for active participation in Birchwood Court with a 5% interest?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00006.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "These facts decide the corrected worksheet.\n\n- **Granite Fork: limited partner, no time spent, $5,000 of ordinary business income** (Rental Records and organizer). It is passive income, so line 3 is $5,000, the losses it absorbs come out of modified AGI, and it is part of AGI.\n- **Corinne's ownership and role in each rental** (Rental Records): 100% and her own decisions for Larch Street; 40% and joint approval of tenants, rent and repairs for Birchwood Court. Both meet the 10% and management tests, so all $32,000 qualifies for the allowance.\n- **Wages, interest and dividends: $109,000, $2,400 and $3,600** (organizer). They are the nonpassive income that makes modified AGI $115,000 and the allowance $17,500.\n- **The firm guidance on modified AGI** (foot of the draft). It tells you which items stay out, and why the draft's $120,000 is wrong.\n- **The two rental losses, $24,000 and $8,000.** Their 24/32 and 8/32 shares allocate the $9,500 suspended loss.\n- **\"Her 2025 return showed no suspended passive losses\"** (organizer). Nothing older enters the 2026 computation.\n\nFacts that change nothing:\n\n- **Granite Fork's $3,000 cash distribution.** A distribution is not income and is not part of the passive computation.\n- **The management company that collects Birchwood Court's rent.** Delegating daily work does not defeat active participation while Corinne still approves the key decisions.\n- **\"Personal use: None.\"** It only confirms the properties are rentals, not vacation homes.\n- **Rents and expense details behind each net loss.** The net losses are what the worksheet uses.\n- **No IRA contributions, Social Security or student loan interest; basis, at-risk and excess business loss limits cleared.** These remove other adjustments so that only the passive rules apply.",
+      "followups": [
+        "How would the allowance change if Corinne's wages rose to $140,000?",
+        "Why does the management company not stop Corinne from actively participating?",
+        "What if Corinne were a general partner who worked 600 hours at Granite Fork?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00006.tbs-walkthrough": 1,
+    "TBS-TCP-00006.tbs-concepts": 1,
+    "TBS-TCP-00006.tbs-key-facts": 1
+  }
+}

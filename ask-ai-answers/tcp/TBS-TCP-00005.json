@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00005",
+  "hash": "0e12eadd7d1c",
+  "answers": [
+    {
+      "id": "TBS-TCP-00005.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The answers come from the **2026 Tax Projection**, the **Payments Record** (including the 2025 return line at its foot), and Hadley's email.\n\n**The 2026 tax for the 90% test: $100,600.** For the estimated tax rules, \"tax\" is the income tax after credits plus the other taxes on the return: $80,575 + $16,249 self-employment tax + $1,496 Additional Medicare Tax + $2,280 NIIT = $100,600. The employee share of Social Security and Medicare withheld from wages is a separate payroll tax and is not part of it.\n\n**Required annual payment: $83,600.** It is the lesser of 90% of this year's tax, 90% × $100,600 = $90,540, or the prior-year amount. Because 2025 AGI of $402,000 exceeded $150,000, the prior-year amount is 110% × $76,000 = $83,600, not $76,000.\n\n**Each installment: $20,900.** $83,600 × 25%.\n\n**Extra December withholding: $21,600.** Withholding already projected is $46,010 of income tax plus the $990 of Additional Medicare Tax withheld, $47,000; estimates paid are $15,000. $83,600 - $47,000 - $15,000 = $21,600. Then check every installment, because withholding is treated as paid in four equal parts:\n\n| Installment | Withholding ($68,600 ÷ 4) | Estimate | Carried from earlier | Credited | Required |\n|---|---|---|---|---|---|\n| April 15 | $17,150 | $5,000 | $0 | $22,150 | $20,900 |\n| June 15 | $17,150 | $5,000 | $1,250 | $23,400 | $20,900 |\n| September 15 | $17,150 | $5,000 | $2,500 | $24,650 | $20,900 |\n| January 15 | $17,150 | $0 | $3,750 | $20,900 | $20,900 |\n\nNo installment is short.\n\n**Balance due with the return: $17,000.** $100,600 - $47,000 - $15,000 - $21,600. The safe harbor removes the penalty, not the balance, which Hadley says is acceptable.\n\n**Prior-year test for 2027: $110,660.** 2026 AGI of $476,875 exceeds $150,000, so it is 110% × $100,600.\n\n**The $990 of Additional Medicare Tax withheld.** Withheld Additional Medicare Tax is credited like income tax withholding, so it is **a payment treated as made in equal parts on the installment dates.** The full $1,496 is in the tax; the $990 is a payment.\n\n**Simone's June 15 estimate.** Estimated payments count when made: **a payment made on the date it is paid.**\n\n**The $11,439 of Social Security tax withheld.** **Neither part of the tax nor a payment**: it is fully paid payroll tax that never enters the return's total tax.\n\n**A January 15 estimate of $21,600 instead.** Without the extra withholding, each of the first three installments gets $47,000 ÷ 4 = $11,750 + $5,000 = $16,750 against $20,900. The January payment covers those shortfalls only from January 15, and by then the total paid, $47,000 + $15,000 + $21,600 = $83,600, fully meets the fourth installment. Result: **a penalty on the first three installments only.**\n\nExam technique: whenever withholding and estimates are mixed, lay out the four installments in a small table; the penalty is figured installment by installment, not on the annual total.",
+      "followups": [
+        "How would the annualized income installment method help if Simone's profit came in December?",
+        "What if the Fairbairns' 2025 AGI had been $140,000 instead of $402,000?",
+        "How is the underpayment penalty computed on the first three installments?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00005.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests the §6654 underpayment rules and the difference between withholding and estimated payments.\n\n**What \"tax\" means.** The estimated tax rules cover the taxes reported on the individual return: income tax after nonrefundable credits, self-employment tax, the Additional Medicare Tax and the net investment income tax, less refundable credits. They do not cover the employee's share of FICA, which the employer collects and which is fully paid through payroll.\n\n**The required annual payment** is the lesser of 90% of the current year's tax or 100% of the prior year's tax, raised to 110% when prior-year AGI exceeded $150,000 ($75,000 married filing separately). The prior-year test needs a 12-month prior year with a return filed. Each of the four installments (April 15, June 15, September 15, January 15) must be 25% of that amount.\n\n**Withholding versus estimates.** Withholding is treated as paid in equal parts on the four due dates, however late in the year it was withheld, unless the taxpayer elects to use actual dates. Estimated payments count on the date paid. So extra December withholding cures earlier shortfalls; a January estimate does not, and the penalty, which works like interest, runs on each short installment until it is paid. Overpayments of an installment carry forward to the next one.\n\n**Additional Medicare Tax withheld.** Employers withhold 0.9% on wages over $200,000 regardless of filing status. That withholding is credited against the tax like income tax withholding, so it counts as withholding for these rules, and the full Additional Medicare Tax on the return is part of the tax.\n\n**A safe harbor is not a zero balance.** Meeting the required annual payment avoids the penalty; any remaining tax is simply due by April 15.\n\n**Next year.** The 2027 prior-year test uses the 2026 tax, and the 110% rate applies because 2026 AGI is over $150,000.\n\nThe rule most often misapplied is the 100% prior-year test for a high-income taxpayer; the other common mistake is treating a fourth-quarter estimate as if it were withholding.",
+      "followups": [
+        "Can a taxpayer elect to treat withholding as paid on the actual dates withheld?",
+        "Why is the employee share of Social Security tax left out of the safe harbor tax?",
+        "Does the $1,000 de minimis rule apply to the Fairbairns for 2026?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00005.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The answers depend on these facts.\n\n- **The four tax lines and the $100,600 total** (2026 Tax Projection). Every component, including the Additional Medicare Tax and the NIIT, enters the 90% test.\n- **2025 AGI of $402,000 and total tax of $76,000** (foot of the Payments Record). AGI over $150,000 turns the prior-year test into 110%, giving $83,600, which is less than $90,540 and so becomes the required annual payment.\n- **Federal income tax withheld of $46,010 and the $990 of Additional Medicare Tax** (Payments Record). Together they are the $47,000 of withholding spread evenly over the year.\n- **Three $5,000 estimates on April 15, June 15 and September 15** (Payments Record). They count on their dates and leave nothing paid toward January.\n- **Hadley's choice between December withholding and a January estimate, and \"we do not mind owing a balance\"** (Email from Client). These frame the plan and the treatment question; the aim is no penalty, not no balance.\n- **2026 AGI of $476,875** (projection). It matters only for the 2027 prior-year test, which it puts at 110%.\n\nFacts that change nothing:\n\n- **$12,000 of state estimated tax.** State payments never count toward the federal safe harbors.\n- **$11,439 of Social Security tax withheld and the regular Medicare tax withheld.** These are payroll taxes outside the return's total tax; only the $990 of Additional Medicare Tax inside box 6 counts.\n- **The income lines** (wages, Schedule C profit, dividends and gains). They explain the tax but are not needed once the tax is given.\n- **\"Not subject to the alternative minimum tax\" and \"no refundable credits.\"** They confirm that nothing else adjusts the $100,600.",
+      "followups": [
+        "Why is the Additional Medicare Tax both in the tax and among the payments?",
+        "What would the required annual payment be if 2025 tax had been $90,000?",
+        "Why do the $12,000 of state estimates not help with the federal penalty?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00005.tbs-walkthrough": 1,
+    "TBS-TCP-00005.tbs-concepts": 1,
+    "TBS-TCP-00005.tbs-key-facts": 1
+  }
+}

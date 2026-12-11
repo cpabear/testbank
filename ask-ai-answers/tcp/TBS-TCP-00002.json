@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00002",
+  "hash": "1ad0885a0339",
+  "answers": [
+    {
+      "id": "TBS-TCP-00002.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Every amount comes from three steps: the person's contribution limit, whether a workplace plan triggers a phase-out, and how far modified AGI is into that range. The limits and ranges are in the **IRA Limits for 2026** note; coverage is box 13 of the **Form W-2 Summaries**; ages and MAGI are in the **Email from Client**.\n\n**Callum Lindgard.** Box 13 is checked, so he is an active participant, and on a joint return the range for a covered contributing spouse applies: $129,000 to $149,000. At 52 his limit is $7,500 + $1,100 catch-up = $8,600. MAGI of $137,000 is $8,000 into the $20,000 range, so the reduction is $8,600 × $8,000 ÷ $20,000 = $3,440, leaving **$5,160**, already a multiple of $10.\n\n**Marisa Lindgard.** Her box 13 is not checked, but Callum is covered, so her deduction phases out only between $242,000 and $252,000. At $137,000 she gets the full limit, and at 47 that is **$7,500**. Her own $2,800 of wages does not cap her: on a joint return a spouse may contribute based on the couple's combined compensation ($133,800), which easily covers both IRAs.\n\n**Jasper Lindgard.** A 403(b) is a workplace plan, and box 13 is checked, so the single covered range applies: $81,000 to $91,000. MAGI of $85,000 is $4,000 into the $10,000 range: $7,500 × $4,000 ÷ $10,000 = $3,000 of reduction, leaving **$4,500**.\n\n**Noor Lindgard.** She is single, self-employed, and has no plan of any kind, and she has no spouse whose coverage could matter. With no coverage there is no phase-out of the deduction at any income, so she deducts **$7,500**.\n\n**Callum's Roth IRA.** One $8,600 limit covers all of his traditional and Roth contributions. After $5,160 to the traditional IRA, $8,600 - $5,160 = $3,440 remains. The joint Roth range is $242,000 to $252,000, and $137,000 is below it, so all **$3,440** may go into a Roth IRA.\n\n**Noor's Roth IRA.** The single Roth range is $153,000 to $168,000. MAGI of $160,000 is $7,000 into the $15,000 range: $7,500 × $7,000 ÷ $15,000 = $3,500 of reduction, leaving **$4,000**. She could put the other $3,500 in a traditional IRA and deduct it, since her traditional deduction has no income limit.\n\n| Person | Limit | Range used | Reduction | Answer |\n|---|---|---|---|---|\n| Callum (traditional) | $8,600 | $129,000-$149,000 | $3,440 | $5,160 |\n| Marisa (traditional) | $7,500 | $242,000-$252,000 | $0 | $7,500 |\n| Jasper (traditional) | $7,500 | $81,000-$91,000 | $3,000 | $4,500 |\n| Noor (traditional) | $7,500 | None | $0 | $7,500 |\n| Callum (Roth) | $3,440 left | $242,000-$252,000 | $0 | $3,440 |\n| Noor (Roth) | $7,500 | $153,000-$168,000 | $3,500 | $4,000 |\n\n**Jasper's $3,000 he cannot deduct.** His $7,500 is within his contribution limit; only the deduction is limited. The $3,000 is a **nondeductible contribution that gives him basis in the IRA**, tracked on Form 8606 and recovered tax-free later. An excess contribution, which bears the 6% excise tax, is only an amount above the contribution limit.\n\n**Deadline.** IRA contributions for 2026 may be made until the return's due date without extensions: **April 15, 2027**. An extension extends the time to file, not to contribute.\n\nExam technique: before any arithmetic, sort each person into one of the four rows of the deduction table by box 13 and filing status; the right range does most of the work.",
+      "followups": [
+        "How would Callum's deduction change if his modified AGI were $150,000?",
+        "Can Noor contribute $4,000 to a Roth IRA and $3,500 to a traditional IRA for the same year?",
+        "What happens if Jasper later withdraws the $3,000 of basis from his IRA?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00002.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task separates three limits that candidates often merge: what a person may **contribute**, what a person may **deduct**, and what a person may put in a **Roth IRA**.\n\n**One contribution limit.** Each person may contribute up to $7,500 for 2026 to all traditional and Roth IRAs combined, plus $1,100 at age 50 or older, but not more than taxable compensation. A married couple filing jointly counts their combined compensation, so a spouse with little or no pay (Marisa) can still contribute the full amount. Callum's traditional and Roth contributions share his one $8,600 limit.\n\n**The deduction phase-out depends on workplace plan coverage.** If neither the person nor a spouse is an active participant in an employer plan, a traditional IRA contribution is fully deductible at any income (Noor). If the person is covered, the deduction phases out over a low range ($81,000 to $91,000 single; $129,000 to $149,000 joint). If only the other spouse is covered, a much higher range applies ($242,000 to $252,000). Coverage is shown by box 13 of Form W-2; a 401(k) or a 403(b) counts.\n\n**The Roth phase-out depends only on income and filing status.** Coverage does not matter for a Roth IRA. The ranges are $153,000 to $168,000 single and $242,000 to $252,000 joint. So Noor, with no plan, can deduct a full traditional contribution but is limited to $4,000 in a Roth.\n\n**Proportional reduction.** Inside a range the limit is reduced by the share of the range that MAGI has used: limit × (MAGI - start) ÷ width. A result that is not a multiple of $10 is rounded up to the next $10, and a result under $200 is raised to $200.\n\n**Nondeductible is not excess.** A contribution within the contribution limit that cannot be deducted is a nondeductible contribution: it creates basis (Form 8606) and is not penalized. Only an amount above the contribution limit is an excess contribution subject to the 6% excise tax each year it stays in the account.\n\n**Timing.** Contributions for a year can be made until the return's unextended due date, April 15 of the next year.",
+      "followups": [
+        "Why does a spouse's workplace plan coverage use a different phase-out range?",
+        "How does a backdoor Roth contribution work for someone above the Roth phase-out?",
+        "How is the 6% excise tax on an excess IRA contribution figured and avoided?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00002.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The answers turn on a few facts, each in a specific place.\n\n- **Box 13 of the Form W-2 Summaries.** Checked for Callum and Jasper, not checked for Marisa. This picks the phase-out range: Callum's covered-spouse range, Jasper's single covered range, and Marisa's much higher range because only her husband is covered.\n- **Noor has \"never set up a SEP or any other retirement plan\"** (Email from Client). With no coverage and no spouse, her traditional deduction has no income limit, so her $160,000 MAGI matters only for the Roth.\n- **Ages** (email): Callum is 52, so his limit is $8,600; Marisa (47), Jasper (27) and Noor (31) get $7,500.\n- **Modified AGI** (email): $137,000 joint, $85,000 for Jasper and $160,000 for Noor. Each sets how far into its range the person is.\n- **The phase-out ranges and the $10 rounding rule** (IRA Limits for 2026). The rounding rule never bites here, because each result is already a multiple of $10.\n- **\"None of us has made any IRA contribution for 2026 yet\"** (email). This leaves each full limit available.\n\nFacts that change nothing:\n\n- **Callum's $14,000 of 401(k) deferrals and Jasper's $6,000 of 403(b) deferrals.** What matters is that each is an active participant, not how much each deferred.\n- **Marisa's $2,800 of wages.** It looks like a cap on her contribution, but on a joint return the couple's combined compensation counts.\n- **Noor's earnings \"far above the contribution limit.\"** This only confirms she has enough compensation; the amount is irrelevant.\n- **Jasper's plan to put in $7,500.** It does not change his deductible amount; it sets up the question about the $3,000 he cannot deduct.\n- **\"They file their own returns.\"** This confirms single status for the children; their parents' income plays no part in their limits.",
+      "followups": [
+        "Would Marisa's deduction change if the bakery offered a plan she did not join?",
+        "Why do the 401(k) and 403(b) deferral amounts not affect the IRA deductions?",
+        "What if Callum were 49 instead of 52 at the end of 2026?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00002.tbs-walkthrough": 1,
+    "TBS-TCP-00002.tbs-concepts": 1,
+    "TBS-TCP-00002.tbs-key-facts": 1
+  }
+}

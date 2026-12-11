@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00004",
+  "hash": "107c61a77898",
+  "answers": [
+    {
+      "id": "TBS-TCP-00004.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "For each client, figure the realized gain from the **Closing Statements** and **Basis Records**, then apply §121 from the **Client Notes**: who meets the 2-of-5-year ownership and use tests, which limit applies, and which part of the gain the exclusion cannot cover.\n\n**Delphine and Abel Marchetti.** Amount realized: $1,240,000 - $62,000 = $1,178,000. Adjusted basis: $520,000 + $85,000 kitchen - $9,000 depreciation = $596,000; the $6,000 of repairs and painting were expensed personal costs, not improvements. Realized gain: $582,000. Gain equal to depreciation claimed after May 6, 1997 ($9,000) cannot be excluded, which leaves $573,000 eligible. Both spouses owned and lived in the home since 2019, so the joint limit is $500,000. **Excluded $500,000; recognized $82,000** ($9,000 of depreciation gain plus $73,000 above the limit). The office was a room inside the house, so the gain is not split between business and home; only the depreciation is carved out.\n\n**Jonah Pereira.** Gain: $640,000 - $20,000 - $410,000 = $210,000. He owned and used the condominium from March 1, 2025, to August 31, 2026: 18 months, short of 24. He sold because his place of employment changed, and the new office is 340 - 15 = 325 miles farther from the home than the old one, well past the 50-mile safe harbor. The task says to figure a reduced maximum in whole months: $250,000 × 18/24 = $187,500. **Excluded $187,500; recognized $22,500**, long-term because he owned the condominium more than a year.\n\n**Isadora Abernathy.** Amount realized $620,000; basis $300,000 - $18,000 = $282,000; gain $338,000. The $18,000 equal to depreciation is taxed first. The rest, $320,000, is split by time: 2019 and 2020, when the house was rented before she moved in, are nonqualified use, 2 of her 8 years of ownership. $320,000 × 2/8 = $80,000 cannot be excluded. She meets the use test with 6 years in the house. **Excluded $240,000** (within $250,000); **recognized $98,000** ($18,000 + $80,000).\n\n**Leopold and Bettina Okoro.** Gain: $735,000 - $35,000 - ($330,000 + $60,000) = $310,000. The $500,000 limit needs both spouses to meet the use test, and Bettina lived there only from June 1, 2025, to October 1, 2026, 16 months. Wanting a larger home closer to family is a preference, not a change in employment or health or an unforeseen circumstance, so she gets no reduced exclusion. On a joint return the limit is then the sum of what each spouse would get alone: Leopold's $250,000 plus Bettina's $0. **Excluded $250,000; recognized $60,000.**\n\n| Client | Gain | Excluded | Recognized |\n|---|---|---|---|\n| Marchetti | $582,000 | $500,000 | $82,000 |\n| Pereira | $210,000 | $187,500 | $22,500 |\n| Abernathy | $338,000 | $240,000 | $98,000 |\n| Okoro | $310,000 | $250,000 | $60,000 |\n\n**Character of the Marchettis' $9,000.** The office was depreciated straight-line as part of a building, which is section 1250 property, so there is no ordinary recapture. Gain equal to that depreciation is **unrecaptured section 1250 gain, taxed at a rate of up to 25%**; the other $73,000 is long-term capital gain at the 0%, 15% or 20% rates.\n\nExam technique: compute the realized gain first and set aside depreciation before applying any limit; most wrong answers apply the $250,000 or $500,000 cap to the wrong base.",
+      "followups": [
+        "How would Pereira's exclusion change if it were figured in days instead of months?",
+        "What if the Okoros had waited until June 2027 to sell the house?",
+        "Why is Abernathy's depreciation taken out before the nonqualified use fraction is applied?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00004.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "Section 121 lets an individual exclude up to $250,000 of gain on the sale of a principal residence, or $500,000 on a joint return, and the task tests each of its main limits.\n\n**Ownership and use.** The taxpayer must have owned the home and used it as a principal residence for at least 2 of the 5 years before the sale, and must not have excluded gain on another sale in the prior 2 years. The two periods need not overlap.\n\n**The joint $500,000 limit.** It requires that either spouse meets the ownership test and both meet the use test. If they do not, the limit on a joint return is the sum of what each spouse would get filing alone, treating each as owning the home for as long as either did. That is why the Okoros get $250,000: Leopold qualifies fully, Bettina not at all.\n\n**Reduced maximum exclusion.** A taxpayer who fails the 2-year tests gets a prorated limit if the main reason for the sale is a change in place of employment, health, or unforeseen circumstances: the full limit times the qualifying months (or days) over 24 months (or 730 days). A new workplace at least 50 miles farther from the home than the old one is a safe harbor. A preference for a bigger or better home is not an unforeseen circumstance. Note that the proration reduces the limit, not the gain.\n\n**Depreciation.** Gain equal to depreciation claimed after May 6, 1997, cannot be excluded. It is taxed as unrecaptured section 1250 gain at up to 25%.\n\n**Home office inside the home versus nonqualified use.** If business use was within the dwelling, no gain is allocated to it apart from the depreciation. Separately, gain allocated to periods of nonqualified use (time after 2008 when the home was not the principal residence, such as renting it before moving in) is not excludable. The share is nonqualified time divided by total ownership, applied to the gain after the depreciation gain is taken out. Time after the owner moves out, within the 5-year window, is not nonqualified use, which is the rule most often confused with this one.",
+      "followups": [
+        "What counts as an unforeseen circumstance for a reduced section 121 exclusion?",
+        "How would the Marchettis' answer change if the office had been a separate building?",
+        "Why does time after moving out not count as nonqualified use?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00004.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "These facts decide the four rows and the final question.\n\n- **Depreciation claimed** (Basis Records): $9,000 on the Marchettis' office and $18,000 on Abernathy's rental. Each is recognized whatever the limit, and each reduces basis.\n- **The office was a room inside the house** (Client Notes). This keeps the Marchettis' gain from being split; only the depreciation is carved out, and the rest is subject to the $500,000 limit.\n- **Pereira's dates and distances** (Client Notes): 18 months of ownership and use, and an office 340 miles away instead of 15. The 325-mile move qualifies him for the reduced exclusion, and the instruction to use whole months gives $187,500.\n- **Abernathy's rental from 2019 through 2020, then residence through 2026** (Client Notes). The rental years before she moved in are nonqualified use: 2 of 8 years.\n- **Bettina's move-in date, June 1, 2025, and the reason for the sale** (Client Notes). She fails the use test, and wanting a larger home is not a qualifying reason, so the joint limit falls to $250,000.\n- **Selling costs and capital improvements** (Closing Statements and Basis Records). They set each realized gain, including the Okoros' $60,000 roof and addition.\n\nFacts that change nothing:\n\n- **The Marchettis' $6,000 of repairs and painting.** Expensed personal repairs are not improvements, so basis stays at $596,000.\n- **\"To move into a smaller home\"** (Marchettis). The reason for a sale matters only to someone who fails the 2-year tests.\n- **\"Title has been in Leopold's name alone\" and \"she has never owned a home.\"** For the $500,000 limit only one spouse needs to own the home; the Okoros fall short because of Bettina's use, not ownership.\n- **\"Neither has excluded gain on another home sale.\"** It confirms that no one is barred by the once-every-2-years rule.",
+      "followups": [
+        "Would the Okoros get $500,000 if Bettina had lived in the house since 2023?",
+        "Why do the Marchettis' expensed repairs not increase their basis?",
+        "What if Pereira's new office had been only 40 miles from the condominium?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00004.tbs-walkthrough": 1,
+    "TBS-TCP-00004.tbs-concepts": 1,
+    "TBS-TCP-00004.tbs-key-facts": 1
+  }
+}

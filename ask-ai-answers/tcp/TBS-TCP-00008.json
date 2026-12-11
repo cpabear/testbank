@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00008",
+  "hash": "17efcffb0247",
+  "answers": [
+    {
+      "id": "TBS-TCP-00008.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Use the **Family Information** for the children, the **2026 Amounts** for the thresholds, and the **Form 1099-Q and College Statement** for the 529 plan.\n\n**Part 1, Thaddeus: subject to the kiddie tax.** A full-time student who is 19 through 23 at year end is covered if his earned income is not more than half of his own support. His $9,000 of wages is less than half of $31,000 ($15,500), a parent is living, and his $3,500 of interest exceeds $2,700, so $800 is taxed at his parents' rate. The 529 distribution is not his income; the plan paid his grandmother.\n\n**Part 1, Clio: not subject, because earned income is more than half of her support.** An 18-year-old is covered only if earned income is not more than half of her support. Her $26,000 of wages is more than half of $24,000 ($12,000), so her $4,000 of interest is taxed at her own rates.\n\n**Part 2, Mira (16).**\n\n- **Standard deduction: $3,450.** A dependent gets the greater of $1,350 or earned income plus $450: $3,000 + $450.\n- **Net unearned income: $4,500.** Unearned income is the $7,200 of taxable interest; the $1,000 of municipal bond interest is excluded from gross income. $7,200 - $2,700 = $4,500, which does not exceed her taxable income of $3,000 + $7,200 - $3,450 = $6,750.\n- **Total income tax: $1,665.** $4,500 × 32% (parents' rate) = $1,440, plus the rest of her taxable income, $6,750 - $4,500 = $2,250, at her own 10% = $225. The family facts say all the children's net unearned income stays in the parents' 32% bracket, so 32% applies to each child's share.\n\n**Part 3: No, because she has earned income.** The parents' election on Form 8814 is open only to a child whose income is solely interest and dividends (with other conditions). Mira's $3,000 of wages rules it out; she files with Form 8615.\n\n**Part 4, the 529 distribution.**\n\n| Expense | Qualifies? | Amount |\n|---|---|---|\n| Tuition and required fees | Yes | $15,000 |\n| Housing and meals within the allowance (full-time) | Yes | 8,000 |\n| Required textbooks | Yes | 900 |\n| Laptop used for coursework | Yes | 1,300 |\n| Student health insurance | No | 0 |\n| Flights home | No | 0 |\n| Qualified expenses | | $25,200 |\n| Less tax-free Dean's Scholarship | | (2,000) |\n| **Adjusted qualified expenses** | | **$23,200** |\n\nNo education credit is claimed, so nothing more is subtracted.\n\n- **Amount included in Lorraine's gross income: $2,720.** The distribution exceeds adjusted expenses by $30,000 - $23,200 = $6,800. Each dollar distributed is 40% earnings ($12,000 ÷ $30,000), so $6,800 × 40% = $2,720 is taxable; the rest is basis. Lorraine reports it because the plan paid her, the account owner.\n- **Additional 10% tax: $192.** The 10% tax does not apply to the part of a distribution that does not exceed the tax-free scholarship. That part is $2,000 of the distribution, carrying $800 of earnings. The tax applies to ($6,800 - $2,000) × 40% = $1,920, and 10% of that is $192.\n\nExam technique: for a 529 distribution, build adjusted expenses first, then apply the earnings ratio to the excess; apply the scholarship exception to distribution dollars, then convert them to earnings with the same ratio.",
+      "followups": [
+        "How would the 529 answers change if the plan had paid Wexford University directly?",
+        "What would Mira's tax be if her parents' marginal rate were 24% instead of 32%?",
+        "How is Thaddeus's tax on his $800 of net unearned income figured?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00008.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task combines two rules about income that a family moves to the next generation.\n\n**The kiddie tax (§1(g)).** A child's net unearned income is taxed at the parents' marginal rate when, at year end, the child is under 18; or is 18, or a full-time student aged 19 through 23, whose earned income is not more than half of the child's own support. At least one parent must be living, and the child must not file a joint return. Net unearned income is unearned income above $2,700 for 2026 (the first $1,350 is covered by the standard deduction and the next $1,350 is taxed at the child's rate), but never more than taxable income. Earned income is always taxed at the child's own rates. Tax-exempt interest is not unearned income because it is not in gross income.\n\n**A dependent's standard deduction** is the greater of $1,350 or earned income plus $450, not more than the regular standard deduction.\n\n**Form 8814 versus Form 8615.** Parents may report a child's income on their own return only if the child is under 19 (or a student under 24), has only interest and dividends, has gross income under a set ceiling, made no estimated payments and had no withholding. Otherwise the child files and attaches Form 8615.\n\n**Section 529 distributions.** A distribution is tax-free to the extent of the beneficiary's adjusted qualified higher education expenses: tuition, fees, required books and supplies, computers used primarily by the student, and, for a student enrolled at least half-time, room and board up to the school's allowance, less tax-free scholarships and expenses used for an education credit. Insurance and travel do not qualify. Each distribution is part basis and part earnings in the account's proportion, and only the earnings share of the excess is taxable, to the distributee: the beneficiary if paid to the beneficiary or the school, otherwise the account owner.\n\n**The 10% additional tax** applies to the taxable earnings, with exceptions for death, disability and tax-free scholarships. The scholarship exception covers the part of the distribution that does not exceed the scholarship, so only that part's earnings escape the 10%.\n\nA common confusion is to treat Clio like a student or to think the kiddie tax ends at 18; another is to subtract the scholarship from the taxable earnings instead of from the distribution.",
+      "followups": [
+        "Why is the scholarship exception applied to distribution dollars rather than to earnings?",
+        "Which conditions must a child meet for the parents to use Form 8814?",
+        "How does an American opportunity credit reduce the expenses a 529 plan can pay tax-free?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00008.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "These facts decide the answers.\n\n- **Ages, student status, wages and total support** (Family Information). Thaddeus, 19 and a full-time student, earns $9,000 against $31,000 of support, so he is covered; Clio, 18 and not a student, earns $26,000 against $24,000, so she is not.\n- **Mira's $3,000 of wages, $7,200 of taxable interest and $1,000 of municipal bond interest.** The wages set her $3,450 standard deduction and rule out Form 8814; the taxable interest sets her $4,500 of net unearned income; the municipal interest is excluded.\n- **The parents' 32% rate, with all the children's net unearned income inside that bracket** (Family Information). This lets 32% apply to Mira's $4,500 directly.\n- **The 2026 Amounts:** $1,350 and $450 for a dependent's deduction, $2,700 for the kiddie tax, and the 10% bracket up to $12,400, which holds Mira's $2,250.\n- **Form 1099-Q: recipient Lorraine, gross $30,000, earnings $12,000** (College Statement exhibit). The recipient reports the taxable part, and the 40% earnings ratio drives both amounts.\n- **The expense list and the $2,000 tax-free scholarship.** They give $23,200 of adjusted expenses and the scholarship exception to the 10% tax.\n- **\"No education credit will be claimed.\"** Nothing further reduces adjusted expenses.\n\nFacts that change nothing:\n\n- **The $20,000 K-12 limit.** Thaddeus is in college; the limit applies to elementary and secondary tuition.\n- **Clio's $4,000 of interest, above $2,700.** Once her earned income passes half of her support, the amount of interest does not matter.\n- **Mira's $21,000 of support.** The support test applies only to children who are 18 or students aged 19 through 23.\n- **\"Funded by their grandmother.\"** Who gave the child the money is irrelevant to the kiddie tax.\n- **Student health insurance and the flights.** They look like college costs but are not qualified expenses, so they only test whether you leave them out.",
+      "followups": [
+        "Would Clio be subject to the kiddie tax if she had started college full-time in September?",
+        "Why does the municipal bond interest not count as Mira's unearned income?",
+        "Why does the laptop count as a qualified expense but the health insurance does not?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00008.tbs-walkthrough": 1,
+    "TBS-TCP-00008.tbs-concepts": 1,
+    "TBS-TCP-00008.tbs-key-facts": 1
+  }
+}

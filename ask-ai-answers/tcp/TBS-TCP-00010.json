@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00010",
+  "hash": "154101b2ae6b",
+  "answers": [
+    {
+      "id": "TBS-TCP-00010.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Classify each item first, then build the return from the top: total income, adjustments to reach AGI, then deductions from AGI. The facts are in the **Client Organizer Summary**, the **Payments and Statements** and the **2026 Amounts**.\n\n**Part 1.**\n\n- **City of Harlow bond interest: exclude from gross income.** Interest on state and local obligations is excluded under §103; it is reported only for information.\n- **2025 state income tax refund: exclude from gross income.** A refund is income only to the extent the deduction gave a tax benefit, and the couple took the standard deduction for 2025.\n- **Alimony Malik received: include in gross income.** The 2017 decree was executed before 2019 and never modified to adopt the new rules, so the old treatment continues.\n- **Malik's $4,000 HSA contribution: deduct for AGI.** An eligible individual's own contribution made outside payroll is an adjustment. With the employer's $1,500, $5,500 is under the $8,750 family limit.\n- **The overtime deduction: deduct from AGI.** The premium stays in box 1 wages, and for 2025 through 2028 it is deducted below AGI whether or not the couple itemizes. Modified AGI is far below $300,000, so all $7,200 is deductible.\n\n**Part 2.**\n\n**Total income: $149,450.**\n\n| Item | Amount |\n|---|---|\n| Wages ($96,400 + $41,000) | $137,400 |\n| Unemployment compensation | 4,200 |\n| Taxable interest | 1,150 |\n| Qualified dividends | 3,400 |\n| Net capital loss ($5,000 gain - $8,000 carryover) | (3,000) |\n| Alimony | 6,000 |\n| Jury duty pay | 300 |\n| **Total income** | **$149,450** |\n\nThe net capital loss is exactly the $3,000 limit, so all of it is deductible and nothing carries to 2027. Child support, the $20,000 gift, the refund and the bond interest are excluded, and the loss on the family car is a nondeductible personal loss.\n\n**AGI: $143,350.** $149,450 - $4,000 HSA - $2,100 student loan interest. Modified AGI for the student loan deduction is $149,450 - $4,000 = $145,450, below the $175,000 start of the phase-out, so the whole $2,100 is deductible (under the $2,500 cap).\n\n**Total deductions from AGI: $41,400.** Compare the two choices:\n\n- Itemizing: $7,800 + $5,900 = $13,700 of state and local taxes (under the $40,400 cap) + $9,600 of mortgage interest + charitable gifts of $3,000 less 0.5% × $143,350 ($717), about $25,583.\n- Not itemizing: the $32,200 standard deduction plus up to $2,000 of cash gifts to public charities, $34,200.\n\nNot itemizing wins. The $7,200 overtime deduction is added either way: $32,200 + $2,000 + $7,200 = $41,400.\n\n**Taxable income: $101,950.** $143,350 - $41,400.\n\nExam technique: list every organizer line as included, excluded or deducted before adding anything; most errors come from an item counted in the wrong part of the return, not from arithmetic.",
+      "followups": [
+        "How would taxable income change if the couple's mortgage interest were $18,000?",
+        "What if the 2017 divorce decree had been modified in 2020 to adopt the new alimony rules?",
+        "How would the answer change if Malik's HSA contribution had gone through payroll?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00010.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests the structure of an individual return: gross income, deductions for AGI, and deductions from AGI.\n\n**Gross income and exclusions.** Gross income includes all income unless the Code excludes it. Wages, unemployment compensation, taxable interest, dividends, jury duty pay and alimony under a pre-2019 instrument are included. Excluded are interest on state and local bonds (§103), gifts (§102), child support, and a refund of state tax that gave no tax benefit when paid (the tax benefit rule, §111). For alimony, an instrument executed after 2018, or modified to adopt the new rules, makes alimony neither income nor deductible.\n\n**Capital losses.** Gains and losses are netted, including a carryover. A net capital loss offsets up to $3,000 of ordinary income a year, and the rest carries forward. A loss on personal-use property such as the family car is not deductible.\n\n**Deductions for AGI** (adjustments) reduce gross income to AGI and are available whether or not the taxpayer itemizes: an eligible individual's own HSA contributions (within the annual limit, counting employer contributions), and up to $2,500 of student loan interest, phased out at higher modified AGI.\n\n**Deductions from AGI.** The taxpayer takes the larger of the standard deduction or itemized deductions. For 2026, itemized charitable gifts count only above 0.5% of AGI, and state and local taxes are capped. A non-itemizer may also deduct up to $1,000 ($2,000 joint) of cash gifts to public charities, not to donor-advised funds. The One Big Beautiful Bill Act also added temporary deductions, 2025 through 2028, that are taken below AGI whether or not the taxpayer itemizes: qualified overtime compensation (the premium part of FLSA overtime, up to $25,000 on a joint return and reduced above $300,000 of modified AGI), qualified tips, car loan interest and the senior deduction. Because these come either way, they do not change the choice between itemizing and the standard deduction.\n\nThe common mistakes are to treat the overtime deduction as an exclusion or an adjustment, which would lower AGI, and to forget the non-itemizer charitable deduction once the standard deduction wins.",
+      "followups": [
+        "How is qualified overtime compensation measured when overtime is paid at double time?",
+        "When is a state income tax refund partly taxable under the tax benefit rule?",
+        "Why do the OBBBA deductions not affect the choice to itemize?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00010.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "These facts decide the answers.\n\n- **\"The couple took the standard deduction for 2025\"** (organizer, refund line). This excludes the $900 refund under the tax benefit rule.\n- **\"Under a 2017 divorce decree never modified\"** (organizer, alimony line). This keeps the $6,000 in gross income.\n- **The $8,000 capital loss carryover against the $5,000 gain.** It nets to a $3,000 loss, exactly the annual limit.\n- **The HSA contribution made from the couple's checking account, with family HDHP coverage all year** (Payments and Statements). It makes the $4,000 a deduction for AGI, and the employer's $1,500 counts toward the $8,750 limit.\n- **The $7,200 overtime premium, included in box 1 wages.** It stays in total income and comes back as a deduction from AGI.\n- **State tax $7,800, real estate tax $5,900, mortgage interest $9,600 and $3,000 of cash gifts to a public charity.** These total about $25,583 itemized, short of the $32,200 standard deduction, and the cash gifts earn the $2,000 non-itemizer deduction.\n- **The 2026 Amounts:** the standard deduction, the 0.5% floor, the $2,000 non-itemizer limit, and the overtime and student loan limits.\n\nFacts that change nothing:\n\n- **The $20,000 gift and the $3,000 of child support.** Both are excluded, whatever their size.\n- **The $15,000 loss on the personal car.** A loss on personal-use property is never deductible.\n- **The $2,300 of city bond interest.** It is excluded, so it adds nothing to total income.\n- **The $40,400 SALT cap.** The couple's $13,700 of state and local taxes is far under it.\n- **The phase-out thresholds for overtime ($300,000) and student loan interest ($175,000).** Their modified AGI is well below both.\n- **The children's ages.** They matter for credits, which the task does not ask about.\n- **Paloma's school-year wage pattern.** It only explains the unemployment compensation, which is taxable either way.",
+      "followups": [
+        "Would the $900 refund be taxable if the couple had itemized $40,000 in 2025?",
+        "Why does the net capital loss leave no carryover to 2027?",
+        "Does a gift to a donor-advised fund qualify for the $2,000 non-itemizer deduction?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00010.tbs-walkthrough": 1,
+    "TBS-TCP-00010.tbs-concepts": 1,
+    "TBS-TCP-00010.tbs-key-facts": 1
+  }
+}
