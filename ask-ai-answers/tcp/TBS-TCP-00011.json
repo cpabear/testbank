@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00011",
+  "hash": "07501c8e4167",
+  "answers": [
+    {
+      "id": "TBS-TCP-00011.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Work Part 1 donee by donee, applying the gift-splitting election before any exclusion, then answer the filing questions in Part 2.\n\n**Start with the election.** The task says both spouses consent to split their 2026 gifts to third parties. Splitting treats every gift either spouse made to a third party as made half by each, and each half gets its own $19,000 annual exclusion (Gift Tax Planning Notes). Gifts between the spouses are not split.\n\n**Graham's taxable gift to Nora (daughter).** The Email from Graham Whitcombe lists a $90,000 check from Graham and a $24,000 check from Elise, $114,000 in all. Graham's half is $57,000, and $57,000 - $19,000 = **$38,000**.\n\n**Graham's taxable gift to Owen (son).** Listed stock is valued at the mean of the highest and lowest selling prices on the date of the gift. The Stock Transfer Confirmation shows June 10 prices of $64.00 and $60.00, so ($64.00 + $60.00) ÷ 2 = $62 a share, or $62,000 for 1,000 shares. Graham's half is $31,000, and $31,000 - $19,000 = **$12,000**.\n\n**Graham's taxable gift to Felix (Elise's nephew).** Elise's $30,000 check is split, so Graham is treated as giving $15,000, inside the $19,000 exclusion: **$0**. The $7,500 Elise paid straight to Mercy Valley Hospital is a medical payment under §2503(e), not a gift.\n\n**Graham's taxable gift to Ivy (granddaughter).** The $48,000 went directly to Linwood College for tuition, so it is not a gift at all: **$0**.\n\n**Graham's taxable gift to Elise (spouse).** The $250,000 transfer is not split. Elise is a U.S. citizen, so the gift gets the $19,000 exclusion and an unlimited marital deduction for the other $231,000: **$0**.\n\n**Elise's total taxable gifts for 2026.** She reports the other half of each split gift, the same as Graham:\n\n| Donee | Elise's half | Exclusion | Taxable |\n|---|---:|---:|---:|\n| Nora | $57,000 | $19,000 | $38,000 |\n| Owen | $31,000 | $19,000 | $12,000 |\n| Felix | $15,000 | $15,000 | $0 |\n| Total | | | **$50,000** |\n\n**Graham's basic exclusion amount remaining after his 2026 gifts.** The gift tax is cumulative. The planning notes show $2,000,000 of taxable gifts in 2019, and his 2026 taxable gifts are $38,000 + $12,000 = $50,000. $15,000,000 - $2,050,000 = **$12,950,000**. The unified credit covers the 2026 gifts, so no tax is due.\n\n**Who must file Form 709 for 2026?** Each spouse has taxable gifts after splitting ($57,000 to Nora and $31,000 to Owen are each over $19,000), and the split is elected on the returns. The answer is **Both Graham and Elise**. A return is required even when no tax is due, so \"Neither\" is wrong.\n\n**When are the 2026 returns due, without an extension?** Form 709 is due April 15 of the year after the gifts: **April 15, 2027**.\n\n**What is the effect of extending the couple's 2026 Form 1040?** The email says they will extend the Form 1040. An extension of time to file a calendar-year income tax return also extends the time to file Form 709, so the answer is **It extends the time to file Forms 709 to October 15, 2027**. It does not extend the time to pay gift tax, which rules out the choice that adds payment; the Whitcombes owe none anyway.\n\nExam technique: on a gift-splitting task, first strike out what is not a gift (direct tuition and medical payments) and what is not split (gifts to the spouse), then halve the rest and take one exclusion per donee per spouse.",
+      "followups": [
+        "Would Elise need to file Form 709 if the couple had not elected to split their gifts?",
+        "Why is Graham's $250,000 transfer to Elise not split between the two spouses?",
+        "How would the Owen gift be valued if Kestrel stock had not traded on June 10?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00011.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Gift splitting (§2513).** A married couple can elect to treat every gift either of them makes to a third party during the year as made half by each. Both must consent, both must be U.S. citizens or residents, and the election covers all of their third-party gifts for the year. In effect it doubles the annual exclusion per donee. Here it turns Graham's $90,000 and Elise's $24,000 to Nora into $57,000 from each, and Elise's $30,000 to Felix into two gifts of $15,000, each under the exclusion.\n\n**The annual exclusion.** Each donor may exclude $19,000 of present-interest gifts to each donee in 2026. Because each spouse is a donor after splitting, each subtracts $19,000 for Nora, Owen and Felix.\n\n**Valuing listed stock.** A gift is valued at its fair market value on the date of the gift, and for listed stock that is the mean of the day's high and low selling prices, $62 here. The closing price and the donor's basis do not set the value; the basis matters only to Owen, who takes it over for a later sale.\n\n**Tuition and medical payments (§2503(e)).** Tuition paid directly to a school and medical costs paid directly to a provider are not gifts at all, in any amount, and use none of the donee's exclusion. People often confuse this with the annual exclusion: the $48,000 for Ivy is excluded entirely, not reduced by $19,000. A check to the student or patient would be an ordinary gift.\n\n**The marital deduction.** Gifts to a spouse who is a U.S. citizen get an unlimited deduction, so Graham's $250,000 to Elise is not taxable, and gift splitting does not apply to it. The larger $194,000 exclusion applies only to a spouse who is not a citizen.\n\n**The unified system.** Gift tax is figured on cumulative lifetime taxable gifts, and the unified credit shelters taxable gifts up to the basic exclusion amount, $15,000,000 for 2026. Graham's $2,000,000 from 2019 and $50,000 for 2026 leave $12,950,000.\n\n**Filing and due dates.** Form 709 is required for a year in which gifts to any donee exceed the exclusion, include a future interest, or are split, whether or not tax is due. It is due April 15 of the next year. An extension of the donor's income tax return extends the time to file Form 709 to October 15, but never the time to pay.",
+      "followups": [
+        "Can a couple split only some of their gifts for the year, such as only the gift to Nora?",
+        "Would paying Ivy's dormitory fees directly to Linwood College also be excluded?",
+        "How does the remaining basic exclusion amount affect Graham's estate tax at death?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00011.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **The gift-splitting election** (task). Without it, Graham would report $114,000 of taxable gifts and Elise $16,000. With it, each reports $50,000.\n- **Who paid each gift** (Email from Graham Whitcombe). Nora received checks from both spouses, so her gifts are added before splitting: $114,000, or $57,000 each.\n- **June 10 high and low, $64.00 and $60.00** (Stock Transfer Confirmation). They set Owen's gift at $62,000, and Graham's half at $31,000.\n- **Direct payments to Linwood College and Mercy Valley Hospital** (email). Paid straight to the school and provider, they are not gifts, so Ivy's row is $0 and the $7,500 adds nothing to Felix.\n- **Elise is a U.S. citizen** (email and planning notes). The marital deduction is unlimited, so the $250,000 transfer is not taxable.\n- **$2,000,000 of taxable gifts in 2019 and the $15,000,000 basic exclusion amount** (Gift Tax Planning Notes). Together with the $50,000 for 2026 they give the $12,950,000 that remains.\n- **The plan to extend the 2026 Form 1040** (email). That extension also extends the time to file each Form 709 to October 15, 2027.\n\n**Facts that change nothing**\n\n- **The $63.00 close and the June 9 prices.** Listed stock is valued at the mean of the high and low on the gift date, not the close or the day before.\n- **Graham's $22,000 basis and the 2011 purchase date.** Basis carries over to Owen for his own later sale; it plays no part in the value of the gift.\n- **The $194,000 exclusion for a spouse who is not a citizen.** Elise is a citizen, so the unlimited marital deduction applies instead.\n- **Relationships such as nephew and granddaughter.** The annual exclusion works the same for any donee; the generation-skipping tax is not part of this task.\n- **\"Gift tax paid in earlier years: None\" and Elise's lack of earlier gifts.** They confirm no tax history to account for, but no response asks about Elise's remaining exclusion.\n- **The size of the tuition payment.** $48,000 is far above $19,000, which tempts you to subtract an exclusion, but direct tuition is excluded in full.",
+      "followups": [
+        "What would Graham's taxable gift to Owen be if the stock were valued at the $63 close?",
+        "How would the answers change if Elise were not a U.S. citizen?",
+        "Does Owen's basis in the Kestrel shares include any of the gift tax?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00011.tbs-walkthrough": 1,
+    "TBS-TCP-00011.tbs-concepts": 1,
+    "TBS-TCP-00011.tbs-key-facts": 1
+  }
+}

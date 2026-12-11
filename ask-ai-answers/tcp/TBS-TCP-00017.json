@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00017",
+  "hash": "0445ffa3082a",
+  "answers": [
+    {
+      "id": "TBS-TCP-00017.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Compute current E&P first, because every other row depends on it. The data are in 2026 Tax and E&P Data; the distributions and bases are in Shareholders and 2026 Distributions.\n\n**Linden's current E&P for 2026.** Start with taxable income and adjust it toward the corporation's real ability to pay:\n\n| Item | Amount |\n|---|---:|\n| Taxable income (already includes the $120,000 gain on parcel B) | $280,000 |\n| Less federal income tax | ($58,800) |\n| Add back the DRD | $13,000 |\n| Add bonus depreciation over ADS ($116,000 - $23,200) | $92,800 |\n| Add municipal bond interest | $10,000 |\n| Less the fine | ($4,000) |\n| Less nondeductible meals | ($3,000) |\n| Current E&P | **$330,000** |\n\n**Allocating E&P.** The March distributions total $250,000 and the October ones $300,000 (counting parcel B at its $180,000 value), $550,000 in all. Current E&P is spread pro rata over every distribution of the year: $330,000 ÷ $550,000 = 60% of each. Accumulated E&P of $50,000 then goes to distributions in date order, so all of it goes to March, split 60% to Hollis and 40% to Grace, as their March amounts are.\n\n**Hollis's dividend income.** Current E&P: 60% × $150,000 + 60% × $180,000 = $198,000. Accumulated E&P: 60% × $50,000 = $30,000. Total **$228,000**.\n\n**Hollis's nontaxable return of capital.** He received $330,000, so $102,000 is not a dividend. It reduces his $80,000 basis to zero: **$80,000**.\n\n**Hollis's capital gain.** $102,000 - $80,000 = **$22,000**, long-term because he has held the stock since 2015.\n\n**Grace's dividend income.** Current E&P: 60% × $100,000 + 60% × $120,000 = $132,000. Accumulated E&P: 40% × $50,000 = $20,000. Total **$152,000**.\n\n**Grace's capital gain.** She received $220,000; $220,000 - $152,000 = $68,000 is not a dividend. $40,000 reduces her basis to zero, and the remaining **$28,000** is capital gain.\n\n**Hollis's basis in parcel B.** A shareholder takes property received in a distribution at its fair market value: **$180,000**. Linden's $60,000 basis does not carry over.\n\n**Linden's accumulated E&P at January 1, 2027.** $50,000 + $330,000 = $380,000 of E&P, and the dividends paid are $228,000 + $152,000 = $380,000. Distributions can reduce E&P to zero but not below it: **$0**.\n\n**Loss Linden would recognize if parcel B had been worth $40,000.** Under §311(a) a corporation recognizes no loss on distributing property worth less than its basis, only gain under §311(b): **$0**. Selling the parcel and distributing the cash would have let Linden deduct the $20,000 loss.\n\nExam technique: when there are several distributions, always set out current E&P pro rata first and only then apply accumulated E&P in date order.",
+      "followups": [
+        "How would the answers change if current E&P had been a deficit of $100,000?",
+        "Why does the March distribution get all of the accumulated E&P and October none?",
+        "How much would E&P be reduced if Linden distributed parcel B with a $50,000 mortgage?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00017.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Earnings and profits.** E&P measures a corporation's economic ability to pay dividends, and only a distribution out of E&P is a dividend. Current E&P starts with taxable income and adjusts it: add back income the tax return excludes (municipal interest) and deductions that are not real outlays (the DRD, and accelerated depreciation over straight-line ADS amounts), and subtract real outlays the return does not deduct (federal income tax, fines, the disallowed half of meals). Bonus depreciation is the big item here: E&P allows only $23,200 of ADS depreciation against the $116,000 deducted.\n\n**Ordering of a distribution.** Each distribution is a dividend to the extent of current E&P, then accumulated E&P; the rest is a tax-free return of the shareholder's basis; anything beyond basis is capital gain. Current E&P is allocated pro rata to all of the year's distributions, while accumulated E&P is applied in date order. That is why the March distribution, which comes first, gets all $50,000 of accumulated E&P. The usual mistake is to apply current E&P in date order too, or to reduce current E&P by the distributions before testing them.\n\n**Property distributions.** A corporation that distributes appreciated property recognizes gain as if it sold it (§311(b)), and that gain raises E&P; it is already in Linden's $280,000. It recognizes no loss on property worth less than basis (§311(a)), so loss property should be sold and the cash distributed. The shareholder counts the property at fair market value as the amount distributed and takes that value as basis.\n\n**Effect on E&P.** Distributions reduce E&P (by the value of appreciated property distributed), but never below zero, so a distribution can wipe out E&P but cannot create a deficit. Linden's $550,000 of distributions exceed its $380,000 of E&P, so it starts 2027 at $0.\n\n**Character for the shareholder.** Dividends are qualified dividends for most individuals; the return of capital lowers basis; gain beyond basis is capital gain, long-term here because both shareholders have held their stock since 2015.",
+      "followups": [
+        "How is §179 expense treated in computing E&P compared with bonus depreciation?",
+        "Can Linden ever have a negative accumulated E&P balance, and how would it arise?",
+        "Are Hollis's dividends qualified dividends taxed at capital gain rates?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00017.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Taxable income of $280,000, which already includes the $120,000 gain on parcel B** (2026 Tax and E&P Data). The gain is not added again.\n- **$58,800 of federal income tax, the $13,000 DRD, $116,000 of bonus depreciation against $23,200 under ADS, $10,000 of municipal interest, the $4,000 fine and $3,000 of nondeductible meals** (tax data). Each is an E&P adjustment, and together they give $330,000.\n- **Accumulated E&P of $50,000 at January 1, 2026** (tax data). It goes entirely to the March distribution.\n- **The dates and amounts of the distributions** (Shareholders and 2026 Distributions). March totals $250,000 and October $300,000, so current E&P covers 60% of each, and March comes first for accumulated E&P.\n- **Parcel B's $180,000 value and $60,000 basis, with no liability** (distributions exhibit). The value is the amount distributed and Hollis's basis; with no liability, nothing reduces it.\n- **Stock bases of $80,000 and $40,000, and stock held since 2015** (distributions exhibit). They split the rest into return of capital and long-term capital gain.\n\n**Facts that change nothing**\n\n- **Net income per books of $241,000.** E&P starts from taxable income, not book income.\n- **The $20,000 of dividends received from Ashcombe.** They are already in taxable income; only the $13,000 DRD is added back.\n- **The $3,000 of meals that were deducted.** They are real outlays already subtracted in taxable income; only the disallowed $3,000 comes off.\n- **Ownership of 60% and 40%.** Useful as a check that each distribution was pro rata, but the dividend split follows each shareholder's own share of each distribution.\n- **\"Hollis and Grace are not related.\"** No redemption or attribution issue arises.\n- **The 21% rate.** The tax is given, $58,800, so you need not compute it.",
+      "followups": [
+        "Why is the $120,000 gain on parcel B not added to taxable income again for E&P?",
+        "What would Hollis's dividend be if all distributions had been made on the same day?",
+        "Would book net income ever be the starting point for computing E&P?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00017.tbs-walkthrough": 1,
+    "TBS-TCP-00017.tbs-concepts": 1,
+    "TBS-TCP-00017.tbs-key-facts": 1
+  }
+}

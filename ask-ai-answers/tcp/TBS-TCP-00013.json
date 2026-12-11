@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00013",
+  "hash": "0d01eb78f471",
+  "answers": [
+    {
+      "id": "TBS-TCP-00013.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Read the memo passage by passage against the Email from Beatrice Lindqvist, the Trust Agreement Excerpts and the Gift Tax Amounts and History. Beatrice is a widow, so there is no gift splitting, and every donee gets one $19,000 exclusion for 2026.\n\n**1. 529 plan contributions are completed gifts.** Section 529 treats a contribution as a completed gift of a present interest to the beneficiary, even though the owner can change the beneficiary or take the money back. Keep the **original text**.\n\n**2. The five-year election for Mia.** The election covers only five times the annual exclusion, $95,000 (the amounts exhibit lists it). Of the $120,000 for Mia, $95,000 is spread as $19,000 in each of 2026 to 2030, and the other $25,000 is a 2026 gift. Her 2026 gift is $19,000 + $25,000 = $44,000, and $25,000 is taxable. Choose the revision that says so. The draft's $24,000 a year spreads too much, and the election is not lost just because the contribution is larger.\n\n**3. Theo's birthday check.** Theo's $95,000 contribution is exactly five exclusions, so $19,000 is treated as given in 2026, which uses his entire exclusion. The $10,000 check is fully taxable. Keep the **original text**.\n\n**4. Deducting the 529 contributions.** Contributions to a 529 plan are not deductible for federal income tax in any amount, and none of the alternatives is right, so choose **Delete Text**.\n\n**5. The trust for Leo.** The Trust Agreement Excerpts show the trustee may spend income and principal for Leo before 21, what is left goes to him at 21, and it goes to his estate if he dies sooner. Those are the three §2503(c) tests, so the gift is a present interest: $40,000 - $19,000 = $21,000 taxable. Choose that revision.\n\n**6. The trust for Petra.** Income accumulates until she is 40 and she cannot withdraw anything, so the $60,000 is a future interest with no exclusion. Her age does not matter, and the gift is complete because the trust is irrevocable and Beatrice kept no powers. Keep the **original text**.\n\n**7. The trust for Anders.** Anders could withdraw the lesser of the contribution or the annual exclusion, $19,000, and the trustee gave notice. A Crummey power makes the gift a present interest up to what he could withdraw, and letting it lapse changes nothing: $30,000 - $19,000 = $11,000 taxable. Choose that revision.\n\n**8. Total taxable gifts.**\n\n| Donee | Taxable gift |\n|---|---:|\n| Theo (birthday check) | $10,000 |\n| Mia (529 excess) | $25,000 |\n| Leo (§2503(c) trust) | $21,000 |\n| Petra (accumulation trust) | $60,000 |\n| Anders (Crummey trust) | $11,000 |\n| Total | **$127,000** |\n\nWith $600,000 of earlier taxable gifts, Beatrice is far below the $15,000,000 basic exclusion amount, so the credit shelters the tax. Choose the $127,000 revision that says no gift tax is due. The $107,000 choice spreads all of Mia's $120,000 over five years, and the $50,800 choice ignores the unified credit.\n\n**9. Filing.** A return is required for a year with gifts over the exclusion to any donee or any future interest, whether or not tax is due, and the five-year 529 election is made on Form 709. Choose the revision that says Beatrice must file for all of those reasons, not only because of Petra's trust.\n\nExam technique: in a gift memo, test each transfer in order (is it complete, is it a present interest, how much exclusion is left for that donee) before you check any total.",
+      "followups": [
+        "How does Beatrice report the $19,000 of each 529 contribution in 2027 through 2030?",
+        "What happens to the 529 election if Beatrice dies in 2028?",
+        "Would Leo's trust still qualify if it paid him at age 25 instead of 21?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00013.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Present and future interests.** The annual exclusion ($19,000 per donee in 2026) applies only to a present interest, an immediate right to use, possess or enjoy the property. A future interest, such as property a trust holds for later distribution, gets no exclusion at all, so every dollar is a taxable gift. Petra's trust, which pays out at 40 with no withdrawal right, is the plain case: $60,000 taxable.\n\n**Ways to make a trust gift a present interest.** A §2503(c) trust for a minor qualifies if the property and income may be spent for the child before 21, what is left passes to the child at 21, and it goes to the child's estate on earlier death; Leo's trust meets all three. A Crummey power, a beneficiary's temporary right to withdraw a contribution, makes the gift a present interest up to the amount he could withdraw, here $19,000 for Anders, whether or not he uses it. Confusing the two, or thinking the lapse of a Crummey power undoes the exclusion, are the usual mistakes.\n\n**Completed gifts.** A gift is complete when the donor gives up dominion and control. An irrevocable trust with no retained powers is a completed gift now, even if the beneficiary waits years. A 529 contribution is a special case: §529 treats it as a completed gift of a present interest even though the account owner keeps control.\n\n**The five-year 529 election.** A donor may treat a 529 contribution as made ratably over five years, but only up to five times the annual exclusion ($95,000 for 2026). Any excess is a gift in the year of the contribution. The election uses the beneficiary's exclusion for each of the five years, so other gifts to that beneficiary in those years are taxable, as Theo's $10,000 check is.\n\n**Income tax and gift tax are separate.** A 529 contribution is a gift for gift tax purposes but is not deductible for federal income tax.\n\n**Filing.** Form 709 is required for any year with gifts to a donee above the exclusion, any future interest, or a five-year 529 election, even when the unified credit leaves no tax to pay. Beatrice's $127,000 of taxable gifts, added to $600,000 from earlier years, is far below $15,000,000, so she owes nothing but must file.",
+      "followups": [
+        "Does the lapse of Anders's withdrawal right count as a gift by Anders to the other beneficiaries?",
+        "How does a UTMA custodial account compare with a §2503(c) trust for a gift to a minor?",
+        "Could Beatrice have avoided the taxable $25,000 for Mia by contributing some in 2027?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00013.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Beatrice is a widow** (email and task). There is no gift splitting, so each donee gets one $19,000 exclusion.\n- **Theo's contribution is exactly $95,000** (email). Spread over five years, it uses Theo's whole 2026 exclusion, which makes the $10,000 birthday check fully taxable.\n- **Mia's contribution is $120,000** (email), against a $95,000 limit on the five-year election (Gift Tax Amounts and History). The $25,000 excess is a 2026 gift, all of it taxable.\n- **Leo is 15 and his trust may spend for him before 21, pays him at 21, and goes to his estate if he dies sooner** (Trust Agreement Excerpts). Those terms make it a §2503(c) present interest, so $21,000 is taxable.\n- **Petra's trust accumulates income to 40 with no withdrawal right** (trust excerpts). Future interest, so all $60,000 is taxable.\n- **Anders's right to withdraw the lesser of the contribution or the annual exclusion, with notice sent** (trust excerpts). A present interest up to $19,000, so $11,000 is taxable.\n- **Each trust is irrevocable and Beatrice kept no powers** (email). Every trust gift is complete in 2026.\n- **$600,000 of earlier taxable gifts and the $15,000,000 basic exclusion amount** (amounts exhibit). They show the credit shelters the $127,000.\n\n**Facts that change nothing**\n\n- **Mia's parents' $200 a month.** Those are their gifts, not Beatrice's.\n- **Beatrice owns the 529 accounts.** It sounds like retained control, but §529 treats the contribution as a completed present-interest gift anyway.\n- **Petra is 30 and Anders 27.** Adulthood does not make a trust gift a present interest; the trust terms decide.\n- **Anders let his right lapse.** The exclusion depends on the right existing, not on its use.\n- **The dates of the transfers.** All fall in 2026, and none changes the exclusion available.\n- **Theo's and Mia's ages.** A 529 contribution is a present interest whatever the beneficiary's age.",
+      "followups": [
+        "Would giving Petra a Crummey withdrawal right have changed her taxable gift?",
+        "If Theo's 529 contribution had been $76,000, would the birthday check still be taxable?",
+        "Why does Beatrice owning the 529 accounts not make the gifts incomplete?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00013.tbs-walkthrough": 1,
+    "TBS-TCP-00013.tbs-concepts": 1,
+    "TBS-TCP-00013.tbs-key-facts": 1
+  }
+}

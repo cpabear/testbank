@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00014",
+  "hash": "1d87ed822708",
+  "answers": [
+    {
+      "id": "TBS-TCP-00014.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The task tells you to apply the Firm Planning Guidelines as written, so each amount comes from a guideline plus figures in the Client Data Summary and the Halvard Freight Benefits Summary.\n\n**Part 1, additional cash to meet the emergency fund guideline.** The guideline is six months of essential expenses, counting only checking, savings and money market balances.\n\n| Item | Amount |\n|---|---:|\n| Essential monthly spending: $2,400 + $450 + $1,100 + $500 + $550 + $1,000 | $6,000 |\n| Target: 6 × $6,000 | $36,000 |\n| Cash: checking $9,000 + savings $15,000 | $24,000 |\n| Shortfall | **$12,000** |\n\nDining ($900) and travel ($600) are discretionary; counting them would wrongly raise the target to $45,000. The brokerage and 401(k) balances are not cash reserves.\n\n**Part 1, additional life insurance coverage on Daniel's life.** Simon, the youngest, is 4, so the income years are 18 - 4 = 14.\n\n| Item | Amount |\n|---|---:|\n| Final expenses | $20,000 |\n| Mortgage balance | $310,000 |\n| Education fund goal | $150,000 |\n| 70% × $140,000 × 14 | $1,372,000 |\n| Need before offsets | $1,852,000 |\n| Less group term life (2 × salary) | ($280,000) |\n| Less brokerage account | ($40,000) |\n| Additional coverage | **$1,532,000** |\n\nThe 401(k) and the cash reserves are not counted, as the guideline says.\n\n**Part 1, taxable disability benefits under arrangement C.** The benefits summary says the policy pays 60% of base salary. Premiums paid with pretax salary through a cafeteria plan count as paid by the employer, so the benefits are taxable: 60% × $140,000 = **$84,000** a year.\n\n**Part 2, the kind of policy.** The need is large and shrinks as the children grow and the mortgage is paid down, so the answer is **20-year level term life insurance**. Term buys the most death benefit per premium dollar; whole and variable universal life add cash value Daniel does not need at a much higher premium, and an annuity pays during life, not at death.\n\n**Part 2, the arrangement that makes the benefits tax-free.** Benefits are excluded only to the extent they come from premiums the employee paid with after-tax dollars: **Arrangement B**. Under A the employer pays, and under C the pretax premiums count as the employer's.\n\n**Part 3, additional match.** Halvard matches 100% of deferrals up to 4% of salary, and Daniel defers 2%. Raising to 4% adds 2% × $140,000 = **$2,800** a year.\n\n**Part 3, traditional deferral.** The guideline says to assume the money triples and to use today's 24% rate and the 22% retirement rate (Client Data Summary). All $8,000 is invested: $8,000 × 3 = $24,000, and $24,000 × (1 - 22%) = **$18,720**.\n\n**Part 3, Roth deferral.** Roth deferrals come from taxed salary: $8,000 × (1 - 24%) = $6,080, tripled to **$18,240**, withdrawn tax-free.\n\n**Recommendation.** The traditional account leaves $480 more because the rate at withdrawal (22%) is lower than today's (24%). Choose **As traditional deferrals, because his marginal rate in retirement is expected to be lower than today**. The match does not decide it, because Halvard matches Roth deferrals too.\n\nExam technique: when a firm guideline is given, follow its definitions literally (what counts as cash, what is subtracted) rather than general rules of thumb.",
+      "followups": [
+        "How would the life insurance need change if Mireille were the insured parent?",
+        "Why does the Roth deferral start with only $6,080 invested instead of $8,000?",
+        "What would the after-tax amounts be if Daniel expected a 32% rate in retirement?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00014.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Emergency fund.** A household keeps liquid savings to cover several months of unavoidable spending if income stops. The firm's rule is six months of essential expenses, counting only cash-like balances. Investments and retirement accounts do not count, because they can fall in value or cost tax and penalties to reach. For the Ashworths: 6 × $6,000 = $36,000 against $24,000 of cash.\n\n**Needs-based life insurance.** Coverage should replace what the family would lose: final expenses, debts to clear, goals to fund, and a share of the insured's income until the children are grown, less what is already in place. The guideline adds $20,000, the $310,000 mortgage, the $150,000 education goal and 70% of salary for 14 years, then subtracts the $280,000 group policy and the $40,000 brokerage account: $1,532,000. The proceeds are free of income tax under §101(a), so no gross-up is needed.\n\n**Term versus permanent insurance.** Term insurance pays only on death within the term and has no cash value, so it is the cheapest way to cover a large, temporary need. Whole life and universal life cost more because they build cash value. An annuity is the opposite tool: it protects against outliving money, not dying early.\n\n**Taxing disability benefits.** Benefits are tax-free to the extent they come from premiums the employee paid with after-tax dollars, and taxable to the extent they come from premiums the employer paid. Premiums an employee pays with pretax salary through a cafeteria plan count as employer-paid. That is why arrangement C, which feels like the employee paying, still makes the $84,000 taxable. It is often confused with life insurance, whose death benefit is tax-free whoever paid.\n\n**The employer match.** A dollar-for-dollar match is an immediate 100% return, so planners fill it before any other saving. Daniel leaves $2,800 a year on the table at 2%.\n\n**Traditional versus Roth.** A pretax deferral avoids tax now and is taxed at withdrawal; a Roth deferral is taxed now and comes out tax-free. With the same growth, the one taxed at the lower rate wins: if the rate at withdrawal is lower than today, the traditional account wins ($18,720 against $18,240 here); if higher, the Roth; if the same, they tie.",
+      "followups": [
+        "When might a Roth deferral be better even if Daniel's rate is expected to fall?",
+        "Is the cost of Daniel's group term life coverage over $50,000 taxable to him?",
+        "What is the difference between own-occupation and any-occupation disability coverage?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00014.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Essential and discretionary labels on monthly spending** (Client Data Summary). Essentials total $6,000, which sets the $36,000 target.\n- **Checking $9,000 and savings $15,000** (Client Data Summary). Only these count as cash, leaving a $12,000 shortfall.\n- **Simon is 4** (Client Data Summary). The guideline counts the years until the youngest turns 18, so 14 years of income replacement.\n- **Daniel's $140,000 salary, the $310,000 mortgage, the $150,000 education goal** (Client Data Summary). They feed the $1,852,000 gross need.\n- **Group term life of $280,000 and the $40,000 brokerage account** (Client Data Summary). The guideline subtracts both, giving $1,532,000.\n- **Benefits of 60% of base salary and the three premium arrangements** (Halvard Freight Benefits Summary). They set the $84,000 under C and make B the only tax-free choice.\n- **The 100% match up to 4%, on traditional or Roth deferrals, with Daniel at 2%** (benefits summary). The match adds $2,800, and it does not favor either kind of deferral.\n- **24% now, 22% in retirement, money triples** (Client Data Summary and Firm Planning Guidelines). They produce $18,720 against $18,240.\n\n**Facts that change nothing**\n\n- **Daniel's 401(k) balance of $110,000 and the home's $480,000 value.** The guidelines exclude retirement accounts and do not count home equity.\n- **Mireille's salary and her lack of life insurance.** Every response is about Daniel.\n- **The $1,000,000 umbrella policy and the home and auto coverage.** Their premiums are essential spending, but the policies answer no question.\n- **The $14,000 car loan balance.** Only the $550 monthly payment matters, in essential expenses; the life insurance guideline adds the mortgage, not other debt.\n- **The $62 monthly premium.** It is the cost of tax-free benefits, not part of any amount asked.\n- **The 90-day waiting period and the benefit to age 65.** They describe the coverage but do not change a year's taxable benefits.\n- **Clara's age.** The guideline uses the youngest child.",
+      "followups": [
+        "Should the brokerage account count toward the emergency fund under the firm's guideline?",
+        "How would the disability answer change if Halvard reported its premiums as taxable wages?",
+        "Why is the car loan balance not added to the life insurance need?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00014.tbs-walkthrough": 1,
+    "TBS-TCP-00014.tbs-concepts": 1,
+    "TBS-TCP-00014.tbs-key-facts": 1
+  }
+}
