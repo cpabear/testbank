@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00010",
+  "hash": "0cff065c8ffb",
+  "answers": [
+    {
+      "id": "TBS-REG-00010.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The **Company Facts** give the date that drives everything: Saltmarsh began business on August 1, 2026. Sort each cost in the **Cost Ledger (Excerpt)** by what it was for and whether it came before or after that date.\n\n**Part 1: treatment**\n\n**Legal fees for the articles and bylaws, $4,500.** Drafting the charter and bylaws creates the corporation itself. Answer: **Organizational cost**.\n\n**Market study, $8,900.** Investigating whether to start a business, which Saltmarsh then started. Answer: **Start-up cost**.\n\n**Training wages, $18,800.** Wages an operating business would deduct, paid in July before the August 1 opening. Answer: **Start-up cost**.\n\n**Broker's commissions for selling stock, $12,000.** Costs of issuing or selling stock are neither organizational nor start-up costs; they reduce the proceeds of the stock. Answer: **Neither deductible nor amortizable**.\n\n**Cider press and tanks, $140,000.** Equipment is a capital asset recovered through depreciation. Start-up costs include only amounts an operating business could deduct, so buying equipment before opening does not make it one. Answer: **Capitalized as part of the basis of a depreciable asset**.\n\n**Loan fees, $9,000.** Fees to obtain a loan are capitalized and amortized over its term. Answer: **Loan cost, amortized over the term of the loan**.\n\n**Radio advertising in October, $7,200.** After August 1, it is an ordinary expense of an operating business. Answer: **Deductible as an ordinary business expense when incurred**.\n\n**Part 2: amounts**\n\nBoth categories follow the same rule, applied separately: deduct up to $5,000 in the year business begins, reduced dollar for dollar by the amount by which the category's total exceeds $50,000, and amortize the rest over 180 months starting with the month business begins. August through December 2026 is 5 months.\n\n**Organizational costs.**\n\n| Cost | Amount |\n|---|---:|\n| Legal fees for articles and bylaws | $4,500 |\n| State incorporation filing fee | 810 |\n| Accounting fees for organizing | 1,850 |\n| Total | $7,160 |\n\nThe total is under $50,000, so the full $5,000 is deducted. The remaining $2,160 ÷ 180 = $12 a month × 5 = $60. Total **5,060**.\n\n**Start-up costs.**\n\n| Cost | Amount |\n|---|---:|\n| Market study | $8,900 |\n| Rent and utilities before opening | 16,800 |\n| Training wages | 18,800 |\n| Grand opening advertising (July) | 6,400 |\n| Total | $50,900 |\n\nThe total is $900 over $50,000, so the immediate deduction is $5,000 - $900 = $4,100. The remaining $50,900 - $4,100 = $46,800 ÷ 180 = $260 a month × 5 = $1,300. Total $4,100 + $1,300 = **5,400**.\n\n**Loan costs.** $9,000 over the 60-month term is $150 a month. The loan was obtained September 1, so September through December is 4 months: **600**.\n\n**2027 start-up deduction.** The immediate deduction is taken only in the year business begins. In 2027, a full year of amortization: $260 × 12 = **3,120**.\n\nExam technique: put the date business began at the top of your scratch work, then sort every cost as before or after it; the month count for amortization comes from that same date.",
+      "followups": [
+        "What happens to the unamortized start-up costs if Saltmarsh closes the business in 2029?",
+        "How would the start-up deduction change if the market study had cost $14,000?",
+        "Could Saltmarsh deduct the $12,000 of stock commissions when it later liquidates?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00010.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests how a new business recovers the costs it incurs before it opens, and how those differ from capital costs, financing costs, and ordinary expenses.\n\n**Organizational costs (§248).** The idea: costs of creating the legal entity itself. Examples are legal fees for drafting the charter and bylaws, state filing fees, and accounting fees for setting up the corporation. They qualify even if incurred before incorporation, as the February legal fees were.\n\n**Start-up costs (§195).** The idea: costs of investigating or getting ready to operate a business before it opens, which would be deductible if the business were already running. Examples are market studies, training wages, rent before opening, and advertising the opening. A cost becomes a start-up cost because of when it is paid (before business begins) and what it is (an ordinary expense).\n\n**The shared rule.** Each category, separately, gets an immediate deduction of up to $5,000 in the year business begins, reduced dollar for dollar by the amount the category's costs exceed $50,000 (so it is gone at $55,000). The rest is amortized ratably over 180 months beginning with the month the business begins, not the month of incorporation. The immediate deduction is a one-time amount; later years get only amortization. A taxpayer may elect to capitalize instead, but Saltmarsh uses the default.\n\n**What is neither.** Costs of issuing or selling stock, such as broker's commissions, are never deductible or amortizable; they reduce the capital raised. Costs of acquiring property with a useful life, such as equipment, are capitalized and depreciated, even when paid before opening.\n\n**Loan costs.** Fees to obtain a loan are not start-up costs. They are capitalized and amortized over the term of the loan from the month it is obtained, with any unamortized balance deducted if the loan is paid off early.\n\n**After opening.** Once business begins, ordinary expenses such as advertising are deducted when incurred under §162.\n\n**Common confusion.** Candidates often combine the two categories into one $5,000 deduction and one $50,000 threshold, or start amortization at incorporation. Each category stands alone, and the clock starts when the business opens.",
+      "followups": [
+        "How does a partnership's treatment of organizational costs compare with a corporation's?",
+        "What makes a cost investigatory rather than part of acquiring a specific business?",
+        "Why are underwriting commissions on stock treated differently from loan fees?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00010.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Business began on August 1, 2026 (Company Facts).** It separates start-up costs (July and earlier) from ordinary expenses (October radio), and it starts amortization in August, giving 5 months for 2026.\n- **\"Under the default rules ... no election to capitalize\" (Company Facts).** The $5,000 deductions and 180-month amortization apply.\n- **The three organizational items: $4,500, $810, and $1,850.** Together $7,160, under $50,000, so the full $5,000 is deducted.\n- **The four start-up items: $8,900, $16,800, $18,800, and $6,400.** Together $50,900, which is $900 over $50,000 and cuts the immediate deduction to $4,100.\n- **Grand opening advertising in July.** Before opening, so it is a start-up cost, and it is what pushes the total over $50,000.\n- **The loan: 5-year term, fees paid September 1.** Sixty months, 4 of them in 2026.\n- **Broker's commissions for selling stock.** Their nature, not their amount, makes them neither deductible nor amortizable.\n\n**Facts there only to distract**\n\n- **Incorporation on March 9, 2026.** Amortization starts when business begins, not when the corporation is formed, and February legal fees still count as organizational costs.\n- **The $140,000 cider press and tanks.** Bought before opening, but capital assets, not start-up costs; their depreciation is not asked.\n- **The $12,000 commissions.** Including them would raise organizational costs to $19,160 and the 2026 deduction to $5,393, the classic wrong answer.\n- **October radio advertising, $7,200.** Adding it to start-up costs would push them to $58,100 and wipe out the immediate deduction.\n- **\"Makes and sells hard cider.\"** The kind of business changes nothing.",
+      "followups": [
+        "If the tasting room had opened on November 1, what would the 2026 start-up deduction be?",
+        "Would the answer change if the grand opening advertising had run on August 3?",
+        "How would the loan cost amortization change if the loan were repaid in full in 2028?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00010.tbs-walkthrough": 1,
+    "TBS-REG-00010.tbs-concepts": 1,
+    "TBS-REG-00010.tbs-key-facts": 1
+  }
+}

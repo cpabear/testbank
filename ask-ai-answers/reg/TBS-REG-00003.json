@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00003",
+  "hash": "056a3739e0a4",
+  "answers": [
+    {
+      "id": "TBS-REG-00003.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Holt and Ferro come from the **Filing and Payment Records**; Vance comes from the **Examination Report Summary**. Start each client by finding the tax unpaid at the April 15, 2027, due date, because both late penalties are built on it.\n\n**Brennan Holt: amount unpaid at the due date.** Tax shown $62,000, less withholding $24,000 and timely estimated payments $8,000, leaves **$30,000** unpaid on April 15.\n\n**Brennan Holt, failure-to-pay penalty.** The rate is 0.5% for each month or part of a month, on the tax shown and still unpaid at the start of the month. A payment lowers the base only from the next month. Holt paid $10,000 on August 3 (in month 4) and $20,000 on October 20 (in month 7).\n\n| Months | Period | Unpaid base | Penalty |\n|---|---|---:|---:|\n| 1 to 4 | April 16 to August 15 | $30,000 | 4 × $150 = $600 |\n| 5 to 7 | August 16 to October 20 | $20,000 | 3 × $100 = $300 |\n| Total | | | $900 |\n\nEnter **900**.\n\n**Brennan Holt, failure-to-file penalty.** He had no extension and filed on August 3: 3 months and 19 days late, which counts as 4 months. The rate is 5% a month on the net tax unpaid at the due date, $30,000, and later payments do not lower that base: 4 × 5% × $30,000 = $6,000. For each month both penalties run, the failure-to-file penalty is reduced by the failure-to-pay penalty, $600 for months 1 to 4. $6,000 - $600 = $5,400. It is well above the $535 minimum for a return more than 60 days late. Enter **5,400**.\n\n**Nadia Ferro, failure-to-file penalty.** Her Form 4868 extended the filing date to October 15, 2027, and she filed on September 2. Enter **0**.\n\n**Nadia Ferro, failure-to-pay penalty.** An extension to file does not extend the time to pay. Reasonable cause is presumed for the extension period only if at least 90% of the tax shown was paid by April 15. She paid $52,000 + $18,000 = $70,000 of $80,000, 87.5%, so the presumption fails and the penalty runs on the $10,000 balance from April 15 to September 2: 4 months and 18 days, or 5 months. 0.5% × 5 × $10,000 = $250. Enter **250**.\n\n**Orrin Vance, understatement taken into account.** The understatement is the correct tax less the tax shown: $104,000 - $93,000 = $11,000. Any part attributable to an item that had substantial authority, or that was adequately disclosed and had a reasonable basis, is left out. Adjustment 2 (the settlement deduction) was disclosed on Form 8275 with a reasonable basis, so $11,000 - $2,600 = $8,400. Enter **8,400**.\n\n**Orrin Vance, threshold.** For an individual, an understatement is substantial if it exceeds the greater of 10% of the correct tax or $5,000. A taxpayer who claims the qualified business income deduction uses 5% instead, and the summary says Vance did. 5% × $104,000 = $5,200, which is more than $5,000. Enter **5,200**.\n\n**Orrin Vance, accuracy-related penalty.** $8,400 exceeds $5,200, so the understatement is substantial, and the penalty is 20% of the whole underpayment attributable to it, not just the excess over the threshold: 20% × $8,400 = $1,680. The disclosed $2,600 bears no penalty, since the agent found no negligence. Enter **1,680**.\n\nExam technique: on late-penalty tasks, draw the month boundaries from the due date before computing anything, and mark which month each payment falls in.",
+      "followups": [
+        "How would Holt's penalties change if he had filed Form 4868 on April 10, 2027?",
+        "Would Ferro owe any failure-to-pay penalty if her withholding had been $54,000?",
+        "What would Vance's penalty be if he had not claimed the qualified business income deduction?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00003.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests the three penalties most often computed for individuals: failure to file, failure to pay, and the accuracy-related penalty for a substantial understatement.\n\n**Failure to file (§6651(a)(1)).** The idea: filing late costs more than paying late, to push people to file even when they cannot pay. The rule: 5% of the net tax due for each month or part of a month the return is late, up to 25%. Net tax due is the tax required to be shown less withholding, timely estimated payments, and other credits as of the due date; later payments do not reduce it. In any month in which both penalties apply, the failure-to-file penalty is reduced by the failure-to-pay penalty, so the combined rate is 5%. A return more than 60 days late owes at least the lesser of an indexed minimum ($535 for returns due in 2027) or 100% of the tax due.\n\n**Failure to pay (§6651(a)(2)).** The rule: 0.5% a month or part of a month on the tax shown and unpaid, up to 25%. Unlike the failure-to-file base, the base falls as payments come in, from the month after each payment. The rate rises to 1% after a notice of intent to levy and drops to 0.25% under an installment agreement on a timely return; neither applies here.\n\n**Extensions.** An automatic extension moves the filing date six months, so no failure-to-file penalty applies if the return is filed within it. It does not move the payment date. The regulations presume reasonable cause for the extension period if at least 90% of the tax shown was paid by the original due date and the balance is paid with the return. Missing 90% means the penalty runs from April 15. Candidates often confuse this 90% rule with the estimated tax safe harbors, which use 90% of the current year's tax for a different penalty.\n\n**Substantial understatement (§6662(d)).** The idea: a large gap between the tax shown and the correct tax draws a 20% penalty even without negligence. The rule: the understatement is reduced for items supported by substantial authority, or adequately disclosed with a reasonable basis. It is substantial for an individual if it exceeds the greater of 10% of the correct tax or $5,000, with 5% in place of 10% for anyone claiming the qualified business income deduction. Once the test is met, the penalty is 20% of the underpayment attributable to the understatement, all of it, not just the part above the threshold.",
+      "followups": [
+        "Why does the failure-to-file base ignore payments made after the due date?",
+        "What counts as adequate disclosure of a return position for a taxpayer?",
+        "How does reasonable cause work as a defense to the accuracy-related penalty?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00003.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Holt's tax, withholding, and estimated payments ($62,000, $24,000, $8,000).** They set the $30,000 unpaid at the due date, the base for both of his penalties. The note that the estimates were made on time is what lets them count.\n- **Holt: no extension, filed August 3.** Three months and 19 days late, counted as 4 months for the failure-to-file penalty.\n- **Holt's payment dates: $10,000 on August 3 and $20,000 on October 20.** They split the failure-to-pay penalty into 4 months on $30,000 and 3 months on $20,000.\n- **Ferro: extension filed April 12, return filed September 2.** Filing within the extended due date means no failure-to-file penalty.\n- **Ferro's payments by April 15: $52,000 + $18,000 = $70,000 of $80,000.** At 87.5%, she misses the 90% presumption, so the failure-to-pay penalty runs on $10,000 for 5 months.\n- **Vance's tax shown, $93,000, and correct tax, $104,000.** They give the $11,000 understatement and the $104,000 base for the threshold.\n- **Adjustment 2 disclosed on Form 8275 with a reasonable basis.** It comes out of the understatement, leaving $8,400.\n- **Vance claimed the qualified business income deduction.** This switches the threshold from 10% ($10,400, which $8,400 would not exceed) to 5% ($5,200). It is the fact that decides whether any penalty applies.\n- **No reasonable cause, no installment agreement, no levy notice.** These keep the standard rates and rule out defenses.\n\n**Facts there only to distract**\n\n- **Adjusted gross income of $214,000 and $305,000.** AGI matters for the estimated tax safe harbor, not for these penalties.\n- **The $535 minimum.** Holt's computed penalty is far larger, and Ferro filed on time.\n- **Vance's sole proprietorship.** It matters only through the QBI deduction; the type of business changes nothing else.\n- **\"No negligence\" and \"no tax shelter.\"** They confirm that the disclosed $2,600 carries no penalty and that no special rule applies, but they change no computation.",
+      "followups": [
+        "If Holt had paid the $20,000 on September 10 instead, what would his failure-to-pay penalty be?",
+        "Why does the $2,600 adjustment come out of the understatement but still count as tax owed?",
+        "Would Ferro's answer change if her extension request had been filed on April 20?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00003.tbs-walkthrough": 1,
+    "TBS-REG-00003.tbs-concepts": 1,
+    "TBS-REG-00003.tbs-key-facts": 1
+  }
+}

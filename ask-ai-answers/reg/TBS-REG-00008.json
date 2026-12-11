@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00008",
+  "hash": "1dd0975bf5f1",
+  "answers": [
+    {
+      "id": "TBS-REG-00008.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Each row draws on one exhibit: the office building on the **Settlement Statement (Buyer's Side)**, the gift and the inheritance on **Property Received from Family**, and the rental conversion on **Notes on Former Home**.\n\n**1. Basis of the office building, not counting the land.** Cost basis is the price plus the costs of acquiring title. Sort the settlement lines:\n\n| Line | Treatment | Amount in basis |\n|---|---|---:|\n| Contract price | Basis | $480,000 |\n| Owner's title insurance | Basis | 2,400 |\n| Attorney's fee for the purchase | Basis | 3,900 |\n| Recording fees for the deed | Basis | 2,700 |\n| Points on the new mortgage | Cost of the loan, amortized over its 20-year term | 0 |\n| Taxes for the period after settlement | Corinne's own deductible taxes | 0 |\n| Total cost of land and building | | $489,000 |\n\nThe loan does not reduce basis; borrowed money paid the price. Allocate by the appraisal: $489,000 × $390,000 ÷ $520,000 = $366,750. Enter **366,750**.\n\n**2. Basis of the land from Rosalind.** The value at the gift, $250,000, exceeds Rosalind's $90,000 basis, so Corinne takes the donor's basis plus the gift tax attributable to the net appreciation. Net appreciation is $250,000 - $90,000 = $160,000, and the amount of the gift is the taxable gift after the annual exclusion, $231,000. $92,400 × $160,000 ÷ $231,000 = $64,000. Basis is $90,000 + $64,000 = $154,000. Enter **154,000**.\n\n**3. Gain or loss on the Bitterroot shares sold for $26,500.** At the gift, the shares were worth $30,000, less than Wendell's $42,000 basis, so the dual basis rule applies: $42,000 for figuring a gain, $30,000 for figuring a loss. The sale price is below $30,000, so use the loss basis: $26,500 - $30,000 = -$3,500. Enter **-3,500**.\n\n**4. Character.** When the value at the gift is used as basis, the holding period starts on the date of the gift; Wendell's holding period since 2015 does not tack. January 20 to September 14, 2026, is not more than one year. The shares are a capital asset. Answer: **Short-term capital loss**.\n\n**5. Gain or loss had the shares sold for $36,000.** Using the gain basis, $36,000 - $42,000 is a loss, not a gain; using the loss basis, $36,000 - $30,000 is a gain, not a loss. A price between the two bases gives neither. Enter **0**.\n\n**6. Basis of the Ashgrove shares.** Property from a decedent takes its value at death, or, when the executor elects the alternate valuation date, its value six months after death (November 10, 2026), unless it is distributed or sold before then, when it is valued on that date. The executor distributed the shares on September 1, 2026, when they were worth $184,000. Enter **184,000**.\n\n**7. Depreciable basis of the former home, not counting the land.** When personal-use property becomes rental property, its basis for depreciation is the lower of its adjusted basis or its fair market value at conversion, building only.\n\n| Building | Amount |\n|---|---:|\n| 2018 cost of the home | $380,000 |\n| Less land | (80,000) |\n| Plus 2021 roof | 25,000 |\n| Adjusted basis of the house | $325,000 |\n| Value of the house on July 1, 2026 | $255,000 |\n| Lower of the two | $255,000 |\n\nEnter **255,000**.\n\nExam technique: before computing any basis, ask how the property was acquired (purchase, gift, inheritance, conversion), because that one question chooses the rule.",
+      "followups": [
+        "How does Corinne deduct the $4,500 of points over the loan's 20-year term?",
+        "What would the Ashgrove basis be if the estate had kept the shares until 2027?",
+        "If the former home later sells for $230,000, what basis does Corinne use for the loss?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00008.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests how the way property was acquired sets its basis, and for gifts, its holding period.\n\n**Purchased property.** Basis is cost: the price, whether paid with cash or borrowed money, plus costs of acquiring title, such as title insurance, legal fees for the purchase, and recording fees. Costs of the financing are not costs of the property: points on a loan for rental or business property are amortized over the loan's term. Real estate taxes are split at the sale date, and the buyer's share is a deduction, not basis. When one price buys land and a building, the cost is allocated by relative fair market value, because only the building is depreciable.\n\n**Gifts.** The donee generally takes the donor's adjusted basis (carryover basis), and the donor's holding period tacks on. If the donor paid gift tax, the basis rises by the part of the tax attributable to the net appreciation: gift tax × (value at the gift - donor's basis) ÷ amount of the gift, where the amount of the gift is after the annual exclusion. When the value at the gift is below the donor's basis, a dual basis applies: the donor's basis for a gain, the value at the gift for a loss, and neither gain nor loss for a sale in between. The rule keeps a donor from shifting a built-in loss to someone else. When the loss basis is used, the holding period starts at the gift.\n\n**Inherited property.** Basis is the fair market value at death, up or down, and the decedent's cost disappears. If the executor elects the alternate valuation date, which is allowed only if it lowers both the gross estate and the estate tax, each asset is valued six months after death, or on the date it is distributed or sold, if earlier. Inherited property is always long-term.\n\n**Converted property.** When a personal residence becomes a rental, depreciation is figured on the lower of adjusted basis or fair market value at conversion, so a decline in value during personal use is never deducted. The same lower figure is the basis for a later loss; the regular adjusted basis is used for a gain.\n\n**Common confusion.** The dual basis rule for gifts is often mixed up with the conversion rule. Both protect the Treasury from deducting a decline in value that happened before the taxpayer's own business or investment use, but only the gift rule can produce neither gain nor loss.",
+      "followups": [
+        "How would the gift tax adjustment change if Rosalind's gift were worth less than her basis?",
+        "Why does an inherited asset's holding period count as long-term even if sold the next week?",
+        "What is the basis of a gift when the donor's basis and the value at the gift are equal?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00008.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Settlement statement: price $480,000, title insurance $2,400, attorney's fee $3,900, recording fees $2,700.** These make up the $489,000 cost.\n- **Points $4,500 and the $1,800 tax reimbursement.** Both are on the statement but stay out of basis: points are a loan cost, and the taxes are Corinne's own deduction.\n- **Appraisal: land $130,000, building $390,000.** The allocation that gives $366,750.\n- **Rosalind's basis $90,000, value $250,000, taxable gift $231,000, gift tax $92,400.** The four inputs of the gift tax adjustment, giving $64,000.\n- **Wendell's basis $42,000 and the $30,000 value at the gift.** Value below basis triggers the dual basis rule, which decides both sale questions.\n- **Gift date January 20, 2026, sale September 14, 2026.** With the loss basis, the holding period starts at the gift, so the loss is short-term.\n- **Ashgrove: alternate valuation elected and distributed September 1 at $184,000.** Distribution before the six-month date fixes the value.\n- **Former home: cost $380,000, land $80,000, roof $25,000, house worth $255,000 at conversion.** The lower of $325,000 and $255,000.\n\n**Facts there only to distract**\n\n- **The $300,000 loan and $195,300 cash paid.** How the price was financed does not change cost basis.\n- **Wendell bought the shares in 2015.** His holding period tacks only when his basis is used, which it is not here.\n- **Desmond's $65,000 cost and the $210,000 value at death.** With the alternate date elected and an earlier distribution, neither is the basis.\n- **The $171,000 value on November 10.** That date applies only to property the estate still held.\n- **The land values of the former home ($80,000 and $95,000).** The question is about the house alone, so they only serve to strip the land out.\n- **The $19,000 annual exclusion.** It already sits inside the $231,000 taxable gift.",
+      "followups": [
+        "What would Corinne's gain be if she sold the Bitterroot shares for $45,000?",
+        "Why is the $1,800 tax reimbursement deductible by Corinne rather than added to basis?",
+        "Would the Rosalind gift's holding period include the time Rosalind owned the land?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00008.tbs-walkthrough": 1,
+    "TBS-REG-00008.tbs-concepts": 1,
+    "TBS-REG-00008.tbs-key-facts": 1
+  }
+}
