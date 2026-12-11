@@ -333,7 +333,7 @@ function bestFraction(value: number, maxDenominator: number): [number, number] {
   return best;
 }
 
-function formatFraction(parts: Part[], size: number): string {
+function formatFraction(parts: Part[], size: number, grouped: boolean): string {
   const slash = parts.findIndex((part) => part.kind === "slash");
   let bottomEnd = slash + 1;
   while (isDigit(parts[bottomEnd])) bottomEnd += 1;
@@ -358,9 +358,15 @@ function formatFraction(parts: Part[], size: number): string {
   const blank = top === 0 && mixed;
   const topText = blank ? "" : String(top);
   const bottomText = blank ? "" : String(bottom);
-  const headText = mixed
-    ? fillWhole(head, carried === 0 && !blank ? "" : String(carried), false)
-    : literals(head);
+  // With no whole part, the whole number and the space after it are left out:
+  // 0.5 in "# ?/?" is "1/2", not " 1/2".
+  let headText = literals(head);
+  if (mixed) {
+    headText =
+      carried === 0 && !blank
+        ? literals(head.slice(0, head.findIndex(isDigit)))
+        : fillWhole(head, String(carried), grouped);
+  }
   const tail = literals(parts.slice(bottomEnd));
   return (
     headText +
@@ -402,7 +408,7 @@ function formatNumberParts(section: Section, parts: Part[], value: number, signe
     .filter((part) => part.kind !== "comma")
     .map((part): Part => (part.kind === "percent" ? { kind: "literal", text: "%" } : part));
 
-  if (visible.some((part) => part.kind === "slash")) return sign + formatFraction(visible, size);
+  if (visible.some((part) => part.kind === "slash")) return sign + formatFraction(visible, size, grouped);
 
   const exponent = visible.findIndex((part) => part.kind === "exponent");
   if (exponent >= 0) {
@@ -614,7 +620,8 @@ export function editText(value: number | string | boolean | undefined, code?: st
     const clock = value - whole;
     if (whole === 0 && clock > 0) return formatAsText(value, "h:mm:ss AM/PM");
     const day = formatAsText(whole, "m/d/yyyy");
-    return clock > 1e-9 ? `${day} ${formatAsText(clock, "h:mm:ss AM/PM")}` : day;
+    // A date with a time is read back only on a 24-hour clock.
+    return clock > 1e-9 ? `${day} ${formatAsText(clock, "h:mm:ss")}` : day;
   }
   if (isPercentFormat(code)) return `${numberText(roundTo(value * 100, 12))}%`;
   return numberText(value);

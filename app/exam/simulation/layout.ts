@@ -80,23 +80,28 @@ export function cascadeRect(index: number, viewport: Viewport): Rect {
   };
 }
 
-/** Divides the workspace among `count` windows, in columns first. */
+/**
+ * Divides the workspace among `count` windows as the exam does: a grid of
+ * about as many columns as rows, filled row by row, where a window with no
+ * window under it stretches down to the bottom. Three windows are two side by
+ * side with the first of them over the third, and the second at full height.
+ */
 export function tileRects(count: number, viewport: Viewport): Box[] {
   if (count <= 0) return [];
   const area = workspace(viewport);
   const columns = Math.ceil(Math.sqrt(count));
   const rows = Math.ceil(count / columns);
-  const height = area.height / rows;
+  const width = area.width / columns;
+  const height = Math.round(area.height / rows);
   return Array.from({ length: count }, (_, i) => {
     const row = Math.floor(i / columns);
-    // A last row with fewer windows shares the whole width among them.
-    const inRow = row === rows - 1 ? count - row * columns : columns;
-    const width = area.width / inRow;
+    const top = area.top + row * height;
+    const below = i + columns < count;
     return {
       left: area.left + (i % columns) * width,
-      top: area.top + row * height,
+      top,
       width,
-      height,
+      height: below || row === rows - 1 ? height : area.top + area.height - top,
     };
   });
 }

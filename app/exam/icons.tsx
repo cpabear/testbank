@@ -101,10 +101,17 @@ export function LockIcon(props: IconProps) {
 }
 
 export function DoneIcon(props: IconProps) {
+  // A plain, heavy check mark, as on the exam's submitted testlet tabs.
   return (
-    <svg viewBox="0 0 20 20" width="18" height="18" {...base} {...props}>
-      <circle cx="10" cy="10" r="9" fill="currentColor" />
-      <path d="M5.500 10.300l3 3 6-6.500" fill="none" stroke="#043a4e" strokeWidth="2.200" />
+    <svg viewBox="0 0 25 25" width="25" height="25" {...base} {...props}>
+      <path
+        d="M4.200 13.300 10.300 19.200 20.300 4.200"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="4.200"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }

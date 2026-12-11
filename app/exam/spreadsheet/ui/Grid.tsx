@@ -88,7 +88,8 @@ interface GridProps {
   renderEditor: (place: EditorPlace) => ReactNode;
   /** A click picks a cell for the formula being typed instead of selecting it. */
   pointing: boolean;
-  onPoint: (range: Range) => void;
+  /** `extend` (Shift held) stretches the range already pointed at to `focus`. */
+  onPoint: (anchor: CellRef, focus: CellRef, extend: boolean) => void;
   /** Ends any edit in progress; false when it could not be ended. */
   onLeaveEdit: () => boolean;
   onStartEdit: () => void;
@@ -105,7 +106,8 @@ interface GridProps {
   /** Told when a selection starts and stops being dragged out. */
   onDragging: (dragging: boolean) => void;
   /** Ranges the formula being typed refers to, each in its own color. */
-  highlights: { range: Range; color: string }[];
+  /** Ranges a formula being typed refers to; `active` is the one being pointed at. */
+  highlights: { range: Range; color: string; active?: boolean }[];
   viewportProps: HTMLAttributes<HTMLDivElement>;
   tabs: ReactNode;
 }
@@ -658,7 +660,7 @@ function Pane(props: PaneProps) {
     }
     if (rule.showInput && (rule.inputTitle !== "" || rule.inputMessage !== "")) {
       notes.push(
-        <div key="hint" className="ss-hint" style={{ left: box.left + Math.round(box.width / 2), top: box.top + box.height + 5 }}>
+        <div key="hint" className="ss-prompt" style={{ left: box.left + Math.round(box.width / 2), top: box.top + box.height + 5 }}>
           {rule.inputTitle !== "" && <b>{rule.inputTitle}</b>}
           {rule.inputMessage}
         </div>,
@@ -765,9 +767,21 @@ function Pane(props: PaneProps) {
           return (
             <i
               key={index}
-              className="ss-highlight"
-              style={{ left: box.left, top: box.top, width: box.width + 1, height: box.height + 1, borderColor: highlight.color, background: `${highlight.color}1a` }}
-            />
+              className={`ss-highlight${highlight.active ? " ss-highlight--active" : ""}`}
+              style={{
+                left: box.left,
+                top: box.top,
+                width: box.width + 1,
+                height: box.height + 1,
+                color: highlight.color,
+                background: highlight.active ? `${highlight.color}1a` : undefined,
+              }}
+            >
+              <b />
+              <b />
+              <b />
+              <b />
+            </i>
           );
         })}
         {clip && <i className="ss-clip" style={{ left: clip.left - 1, top: clip.top - 1, width: clip.width + 3, height: clip.height + 3 }} />}
@@ -797,7 +811,7 @@ function Pane(props: PaneProps) {
 
 type Drag =
   | { kind: "select"; anchor: CellRef; also: boolean }
-  | { kind: "point"; anchor: CellRef }
+  | { kind: "point"; anchor: CellRef; extend: boolean }
   | { kind: "fill"; source: Range }
   | { kind: "table"; id: number; from: Range }
   | { kind: "lines"; axis: "row" | "col"; anchor: number }
@@ -995,8 +1009,8 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
       if (!props.onLeaveEdit()) return;
       drag.current = { kind: "fill", source: selectedRange(session) };
     } else if (props.pointing) {
-      drag.current = { kind: "point", anchor: cell };
-      props.onPoint(rangeOf(cell));
+      drag.current = { kind: "point", anchor: cell, extend: event.shiftKey };
+      props.onPoint(cell, cell, event.shiftKey);
     } else {
       if (!props.onLeaveEdit()) return;
       const anchor = event.shiftKey ? selectionOf(session).anchor : cell;
@@ -1031,7 +1045,7 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
         if (focus.row === cell.row && focus.col === cell.col) return s;
         return held.also ? extendTo(s, held.anchor, cell) : select(s, held.anchor, cell);
       });
-    } else if (held.kind === "point") props.onPoint(rangeOf(held.anchor, cell));
+    } else if (held.kind === "point") props.onPoint(held.anchor, cell, held.extend);
     else if (held.kind === "table") {
       const least = held.from.top + (sheet.tables.find((each) => each.id === held.id)?.header ? 1 : 0);
       setFillTo({ ...held.from, bottom: Math.max(cell.row, least), right: Math.max(cell.col, held.from.left) });

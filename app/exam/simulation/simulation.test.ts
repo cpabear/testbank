@@ -59,10 +59,15 @@ describe("rich text", () => {
 });
 
 describe("numeric entry", () => {
-  it("reads digits and ignores the rest", () => {
+  it("reads the number in what was typed, as the exam does", () => {
     expect(parseEntry("12a3456.789")).toBe(123457);
     expect(parseEntry("$1,250")).toBe(1250);
     expect(parseEntry(" 40 000 ")).toBe(40000);
+    expect(parseEntry("$100")).toBe(100);
+    expect(parseEntry("50%")).toBe(50);
+    expect(parseEntry("1e5")).toBe(15);
+    expect(parseEntry("5-")).toBe(5);
+    expect(parseEntry("12-5")).toBe(12);
   });
 
   it("reads a minus sign or parentheses as negative", () => {
@@ -71,26 +76,33 @@ describe("numeric entry", () => {
     expect(parseEntry("$-13,500")).toBe(-13500);
   });
 
-  it("does not read a hyphen inside a number as a sign", () => {
-    expect(parseEntry("12-5")).toBe(125);
+  it("keeps at most nine digits", () => {
+    expect(parseEntry("1234567890")).toBe(123456789);
+    expect(parseEntry("999999999.6")).toBe(999999999);
+    expect(parseEntry("-1234567890")).toBe(-123456789);
   });
 
-  it("has nothing to read without a digit", () => {
+  it("reads text with no number in it as 0, and only an empty entry as nothing", () => {
     expect(parseEntry("")).toBeNull();
-    expect(parseEntry("abc")).toBeNull();
-    expect(parseEntry("-")).toBeNull();
-    expect(parseEntry(".")).toBeNull();
+    expect(parseEntry("   ")).toBeNull();
+    expect(parseEntry("abc")).toBe(0);
+    expect(parseEntry("--5")).toBe(0);
+    expect(parseEntry("-")).toBe(0);
+    expect(parseEntry(".")).toBe(0);
   });
 
-  it("keeps only the first decimal point", () => {
-    expect(parseEntry("1.5.9", { style: "number", decimals: 2 })).toBe(1.59);
+  it("stops at a second decimal point", () => {
+    expect(parseEntry("1.5.9", { style: "number", decimals: 2 })).toBe(1.5);
   });
 
   it("rounds half away from zero, to the cell's decimals", () => {
     expect(parseEntry("2.5")).toBe(3);
+    expect(parseEntry(".5")).toBe(1);
+    expect(parseEntry("12.345")).toBe(12);
     expect(parseEntry("-2.5")).toBe(-3);
     expect(parseEntry("1.005", { style: "number", decimals: 2 })).toBe(1.01);
     expect(parseEntry("-0.2")).toBe(0);
+    expect(parseEntry("-0.4")).toBe(0);
   });
 
   it("formats with grouping, and negatives in parentheses", () => {
@@ -142,19 +154,26 @@ describe("exhibit window layout", () => {
     expect(tileRects(0, hd)).toEqual([]);
   });
 
-  it("tiles three as two over one, and four as a square", () => {
-    const three = tileRects(3, hd);
-    expect(three.map((r) => r.width)).toEqual([454, 454, 908]);
-    expect(three.map((r) => r.top)).toEqual([115, 115, 592.5]);
-    const four = tileRects(4, hd);
-    expect(new Set(four.map((r) => `${r.left},${r.top}`)).size).toBe(4);
-    expect(four.every((r) => r.width === 454 && r.height === 477.5)).toBe(true);
+  it("tiles three as the exam does, the second window at full height", () => {
+    expect(tileRects(3, hd)).toEqual([
+      { left: 1005, top: 115, width: 454, height: 478 },
+      { left: 1459, top: 115, width: 454, height: 955 },
+      { left: 1005, top: 593, width: 454, height: 478 },
+    ]);
   });
 
-  it("covers the workspace exactly when tiled", () => {
+  it("tiles four as a square, and stretches down a window with none under it", () => {
+    const four = tileRects(4, hd);
+    expect(new Set(four.map((r) => `${r.left},${r.top}`)).size).toBe(4);
+    expect(four.every((r) => r.width === 454 && r.height === 478)).toBe(true);
+    const five = tileRects(5, hd);
+    expect(five.map((r) => r.height)).toEqual([478, 478, 955, 478, 478]);
+  });
+
+  it("covers the workspace when tiled, to within a pixel row", () => {
     for (const count of [1, 2, 3, 4, 5, 7]) {
       const area = tileRects(count, hd).reduce((sum, r) => sum + r.width * r.height, 0);
-      expect(area).toBeCloseTo(908 * 955);
+      expect(Math.abs(area - 908 * 955)).toBeLessThanOrEqual(908);
     }
   });
 

@@ -11,6 +11,7 @@ import {
   CellError,
   ERR,
   compareValues,
+  fifteen,
   isMatrix,
   rangeMatrix,
   settle,
@@ -24,12 +25,15 @@ import type { Workbook } from "./workbook";
 /**
  * One value from a result. A range gives the cell on the formula's own row or
  * column, when it is a single column or row; any other range is not one value.
+ * A computed table, such as an array constant or what TRANSPOSE returns, gives
+ * its top-left value, as the sample test's spreadsheet shows it.
  */
 function single(arg: Arg, scope: Scope): Scalar {
   if (!isMatrix(arg)) return arg;
   if (arg.rows === 1 && arg.cols === 1) return arg.get(0, 0);
   const at = arg.origin;
-  if (at && at.sheet === scope.sheet) {
+  if (!at) return arg.rows > 0 && arg.cols > 0 ? arg.get(0, 0) : ERR.VALUE;
+  if (at.sheet === scope.sheet) {
     const row = scope.row - at.row;
     const col = scope.col - at.col;
     if (arg.cols === 1 && row >= 0 && row < arg.rows) return arg.get(row, 0);
@@ -94,6 +98,11 @@ function span(from: Corner, to: Corner, axis: "row" | "col", limit: number): [nu
   return [low, Math.min(high, limit - 1)];
 }
 
+/** Every step of a calculation is kept to 15 significant digits, as the sample test's spreadsheet does. */
+function held(value: Arg): Arg {
+  return typeof value === "number" ? fifteen(value) : value;
+}
+
 /** Works out a formula. Errors come back as values; nothing is thrown. */
 export function evaluate(node: Node, scope: Scope): Arg {
   try {
@@ -115,6 +124,8 @@ function walk(node: Node, scope: Scope): Arg {
     case "empty":
       return null;
     case "name": {
+      const bound = scope.locals?.get(node.name.toUpperCase());
+      if (bound !== undefined) return bound;
       const formula = scope.host.named?.(node.name, scope.sheet);
       if (formula === undefined || (scope.depth ?? 0) > 20) throw ERR.NAME;
       let tree: Node;
@@ -123,7 +134,7 @@ function walk(node: Node, scope: Scope): Arg {
       } catch {
         throw ERR.NAME;
       }
-      return walk(tree, { ...scope, depth: (scope.depth ?? 0) + 1 });
+      return walk(tree, { ...scope, locals: undefined, depth: (scope.depth ?? 0) + 1 });
     }
     case "group":
       return walk(node.inner, scope);
@@ -151,19 +162,39 @@ function walk(node: Node, scope: Scope): Arg {
     case "binary": {
       const left = single(evaluate(node.left, scope), scope);
       const right = single(evaluate(node.right, scope), scope);
-      return operate(node.op, left, right);
+      return held(operate(node.op, left, right));
     }
     case "call": {
       const spec = FUNCTIONS[node.name];
       if (!spec) throw ERR.NAME;
       if (node.args.length < spec.min || node.args.length > spec.max) throw ERR.VALUE;
+      if (node.name === "LET") return bind(node.args, scope);
       // An argument that fails is handed over as an error, for IFERROR to see.
-      return spec.run(
-        node.args.map((arg) => evaluate(arg, scope)),
-        scope,
+      return held(
+        spec.run(
+          node.args.map((arg) => evaluate(arg, scope)),
+          scope,
+        ),
       );
     }
   }
+}
+
+/**
+ * LET(name1, value1, ..., calculation): each name stands for its value in the
+ * arguments after it. A range is cut down to one value first, the way a cell
+ * reads it, as the sample test's spreadsheet does.
+ */
+function bind(args: Node[], scope: Scope): Arg {
+  if (args.length % 2 === 0) throw ERR.VALUE;
+  const locals = new Map(scope.locals);
+  const inner: Scope = { ...scope, locals };
+  for (let index = 0; index + 1 < args.length; index += 2) {
+    const name = args[index];
+    if (name.type !== "name") throw ERR.VALUE;
+    locals.set(name.name.toUpperCase(), single(evaluate(args[index + 1], inner), inner));
+  }
+  return walk(args[args.length - 1], inner);
 }
 
 /** The value a formula leaves in its cell. */
@@ -241,6 +272,14 @@ export class Calc implements Host {
     const found = this.workbook.names.filter((each) => each.name.toLowerCase() === wanted && (each.scope === undefined || each.scope === id));
     // A name kept to the sheet comes before one for the whole workbook.
     return (found.find((each) => each.scope !== undefined) ?? found[0])?.formula;
+  }
+
+  formula(sheet: number, row: number, col: number): string | undefined {
+    return this.workbook.sheets[sheet]?.cells[cellKey(row, col)]?.formula;
+  }
+
+  sheetCount(): number {
+    return this.workbook.sheets.length;
   }
 
   passedOver(sheet: number, row: number, col: number, hidden: boolean): boolean {

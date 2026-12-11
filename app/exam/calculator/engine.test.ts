@@ -166,13 +166,18 @@ describe("paste", () => {
 
   it.each([
     ["1,234.5", "1,234.5"],
-    ["  -42 ", "-42"],
-    ["+7", "7"],
+    ["1,2,3", "123"],
+    ["  -42 ", "  -42 "],
+    [" 42 ", " 42 "],
+    ["+7", "+7"],
+    ["007", "007"],
+    ["-.5", "-.5"],
+    ["\t9\n", "\t9"],
     [".25", "0.25"],
     ["12.50", "12.50"],
     ["0.1234567890123", "0.123456789012"],
     ["123456789012", "123,456,789,012"],
-  ])("%s shows %s", (text, display) => {
+  ])("%j shows %j", (text, display) => {
     const state = paste(text);
     expect(state.display).toBe(display);
     expect(state.error).toBeNull();
@@ -193,6 +198,13 @@ describe("paste", () => {
     expect(state.tape).toEqual(["5", message]);
     // The calculation in progress is gone, as after any error.
     expect(state.op).toBeNull();
+  });
+
+  it("counts as the number in it once it is used", () => {
+    expect(run(k("+1="), paste(" 42 ")).display).toBe("43");
+    expect(run(k("√"), paste("+7")).tape).toEqual(["+7√", R, "2.64575131107="]);
+    expect(press(paste(" 42 "), "±").display).toBe("- 42 ");
+    expect(press(paste(" 42 "), "⌫").display).toBe("4");
   });
 
   it("works as the right-hand side of a pending operation", () => {

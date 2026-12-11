@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { parseCellName, parseRangeName, rangeName, columnName, columnIndex } from "./address";
+import { parseCellName, parseRangeName, rangeName, rangeOf, columnName, columnIndex } from "./address";
 import { Calc } from "./evaluate";
 import { changeDecimals, editText, formatGeneral, formatValue, FORMATS } from "./format";
 import { isValidFormula, parseFormula, formulaText, shiftFormula, referencesIn } from "./formula";
 import { FUNCTIONS, FUNCTION_NAMES } from "./functions";
-import { parseInput } from "./input";
+import { parseInput, signedFormula } from "./input";
 import { CellError } from "./values";
 import type { Scalar } from "./values";
 import {
@@ -17,6 +17,7 @@ import {
   copyRange,
   currentRegion,
   fillRange,
+  fillSeries,
   fillWithin,
   findCells,
   getCell,
@@ -35,7 +36,7 @@ import {
   shiftCells,
   sortRange,
 } from "./workbook";
-import type { Workbook } from "./workbook";
+import type { SeriesOptions, Workbook } from "./workbook";
 import {
   activeCell,
   advance,
@@ -435,38 +436,106 @@ describe("typed entries", () => {
   it("reads numbers in their common spellings", () => {
     expect(parseInput("42")).toEqual({ value: 42 });
     expect(parseInput("-5")).toEqual({ value: -5 });
+    expect(parseInput("+5")).toEqual({ value: 5 });
+    expect(parseInput("007")).toEqual({ value: 7 });
     expect(parseInput(".5")).toEqual({ value: 0.5 });
     expect(parseInput("5.")).toEqual({ value: 5 });
-    expect(parseInput("(500)")).toEqual({ value: -500 });
     expect(parseInput("1,234")).toEqual({ value: 1234, format: "#,##0" });
     expect(parseInput("1,234.50")).toEqual({ value: 1234.5, format: "#,##0.00" });
-    expect(parseInput("50%")).toEqual({ value: 0.5, format: "0%" });
-    expect(parseInput("12.5%")).toEqual({ value: 0.125, format: "0.00%" });
-    expect(parseInput("$1,234.50")).toEqual({ value: 1234.5, format: "$#,##0.00" });
-    expect(parseInput("-$5")).toEqual({ value: -5, format: "$#,##0" });
-    expect(parseInput("1e3")).toEqual({ value: 1000, format: "0.00E+00" });
-    expect(parseInput("1 1/2")).toEqual({ value: 1.5, format: "# ?/?" });
+    expect(parseInput("1e5")).toEqual({ value: 100000, format: "0.00E+00" });
+    expect(parseInput("1.5E-3")).toEqual({ value: 0.0015, format: "0.00E+00" });
   });
 
-  it("reads dates, times and logical values", () => {
+  it("reads percentages", () => {
+    expect(parseInput("50%")).toEqual({ value: 0.5, format: "0%" });
+    expect(parseInput("12.5%")).toEqual({ value: 0.125, format: "0.00%" });
+    expect(parseInput("-5%")).toEqual({ value: -0.05, format: "0%" });
+    expect(parseInput("+5%")).toEqual({ value: 0.05, format: "0%" });
+    expect(parseInput("1,000%")).toEqual({ value: 10, format: "0%" });
+    expect(parseInput(".5%")).toEqual({ value: 0.005, format: "0.00%" });
+  });
+
+  it("reads currency with red, bracketed negatives", () => {
+    expect(parseInput("$1,234.50")).toEqual({ value: 1234.5, format: "$#,##0.00;[Red]($#,##0.00)" });
+    expect(parseInput("$.5")).toEqual({ value: 0.5, format: "$#,##0.00;[Red]($#,##0.00)" });
+    expect(parseInput("$5")).toEqual({ value: 5, format: "$#,##0;[Red]($#,##0)" });
+    expect(parseInput("$ 5")).toEqual({ value: 5, format: "$#,##0;[Red]($#,##0)" });
+    expect(parseInput("$1e3")).toEqual({ value: 1000, format: "$#,##0;[Red]($#,##0)" });
+    expect(parseInput("$-5")).toEqual({ value: -5, format: "$#,##0;[Red]($#,##0)" });
+    expect(parseInput("$(5)")).toEqual({ value: "$(5)" });
+    expect(parseInput("5$")).toEqual({ value: "5$" });
+  });
+
+  it("reads brackets as negative, with no format", () => {
+    expect(parseInput("(500)")).toEqual({ value: -500 });
+    expect(parseInput("(-5)")).toEqual({ value: -5 });
+    expect(parseInput("($500)")).toEqual({ value: -500 });
+    expect(parseInput("(5%)")).toEqual({ value: -0.05 });
+    expect(parseInput("((5))")).toEqual({ value: "((5))" });
+  });
+
+  it("reads dates", () => {
     expect(parseInput("1/2/2024")).toEqual({ value: 45293, format: "m/d/yyyy" });
     expect(parseInput("1/2/24")).toEqual({ value: 45293, format: "m/d/yyyy" });
+    expect(parseInput("1-2-2024")).toEqual({ value: 45293, format: "m/d/yyyy" });
     expect(parseInput("2024-01-02")).toEqual({ value: 45293, format: "m/d/yyyy" });
-    expect(parseInput("1/2", 2024)).toEqual({ value: 45293, format: "d-mmm" });
-    expect(parseInput("Jan 2, 2024")).toEqual({ value: 45293, format: "d-mmm-yy" });
+    expect(parseInput("2024/1/2")).toEqual({ value: 45293, format: "m/d/yyyy" });
+    expect(parseInput("1/2/29").value).toBe(parseInput("1/2/2029").value);
+    expect(parseInput("1/2/30").value).toBe(parseInput("1/2/1930").value);
+    expect(parseInput("Jan 2026")).toEqual({ value: parseInput("1/1/2026").value, format: "mmm yyyy" });
+  });
+
+  it("reads a short month and day as an unformatted day of this year", () => {
+    expect(parseInput("Jan 2", 2024)).toEqual({ value: 45293 });
+    expect(parseInput("jan 2", 2024)).toEqual({ value: 45293 });
+    // A number that cannot be a day is taken as the year.
+    expect(parseInput("Feb 30", 2024)).toEqual({ value: parseInput("2/1/1930").value, format: "mmm yyyy" });
+    expect(parseInput("Jan 45", 2024)).toEqual({ value: parseInput("1/1/1945").value, format: "mmm yyyy" });
+  });
+
+  it("reads times", () => {
     expect(parseInput("12:30").value).toBeCloseTo(0.5208333, 6);
     expect(parseInput("12:30").format).toBe("h:mm");
-    expect(parseInput("1:30 PM")).toEqual({ value: 0.5625, format: "h:mm AM/PM" });
+    expect(parseInput("1:5").value).toBeCloseTo(65 / 1440, 9);
+    expect(parseInput("1:30:45").format).toBe("h:mm:ss");
+    expect(parseInput("1:30 PM")).toEqual({ value: 0.5625, format: "h:mm" });
+    expect(parseInput("12:30 PM").value).toBeCloseTo(0.5208333, 6);
+    expect(parseInput("12:30:15 PM").format).toBe("h:mm:ss AM/PM");
+    expect(parseInput("25:00").value).toBeCloseTo(25 / 24, 9);
+    expect(parseInput("3/15/26 12:30").format).toBe("m/d/yyyy h:mm");
+    expect(parseInput("3/15/26 1:30 PM")).toEqual({ value: "3/15/26 1:30 PM" });
+  });
+
+  it("reads logical values", () => {
     expect(parseInput("true")).toEqual({ value: true });
-    expect(parseInput("2/30/2024")).toEqual({ value: "2/30/2024" });
+    expect(parseInput("FaLsE")).toEqual({ value: false });
   });
 
   it("leaves the rest as text", () => {
-    expect(parseInput("hello")).toEqual({ value: "hello" });
+    for (const text of [
+      "hello", "1-2", "12 apples", "1/2", "12/31", "1 1/2", "0 1/2", "1/2026", "2/30/2024", "31/12/2026",
+      "2026/13/1", "Sept 5", "January 2", "Jan. 2", "Jan-2026", "2 Jan", "Jan 2, 2026", "25-Dec-2026",
+      "1,2,3", "12,34", "1,00", "1 000", "yes", "#N/A",
+    ]) {
+      expect(parseInput(text)).toEqual({ value: text });
+    }
     expect(parseInput("'123")).toEqual({ value: "123" });
-    expect(parseInput("1-2")).toEqual({ value: "1-2" });
-    expect(parseInput("12 apples")).toEqual({ value: "12 apples" });
     expect(parseInput("")).toEqual({ value: null });
+  });
+
+  it("takes a leading sign before something other than a number as a formula", () => {
+    expect(signedFormula("-A1")).toBe(true);
+    expect(signedFormula("+abc")).toBe(true);
+    expect(signedFormula("-1/2")).toBe(true);
+    expect(signedFormula("-500")).toBe(false);
+    expect(signedFormula("-5%")).toBe(false);
+    expect(signedFormula("abc")).toBe(false);
+    const workbook = book({ A1: "4", B1: "-A1", C1: "-1/2", D1: "-hello world", E1: "-abc" });
+    expect(formula(workbook, "B1")).toBe("-A1");
+    expect(read(workbook, "B1")).toBe(-4);
+    expect(read(workbook, "C1")).toBe(-0.5);
+    expect(read(workbook, "D1")).toBe("-hello world");
+    expect(read(workbook, "E1")).toBe("#NAME?");
   });
 });
 
@@ -533,7 +602,20 @@ describe("number formats", () => {
 
   it("writes fractions", () => {
     expect(shown(1.5, "# ?/?")).toBe("1 1/2");
-    expect(shown(0.25, "# ?/?")).toBe(" 1/4");
+    expect(shown(0.25, "# ?/?")).toBe("1/4");
+    expect(shown(0.5, "# ?/?")).toBe("1/2");
+    expect(shown(-0.5, "# ?/?")).toBe("-1/2");
+    expect(shown(-1.5, "# ?/?")).toBe("-1 1/2");
+    expect(shown(0, "# ?/?")).toBe("0    ");
+    expect(shown(0.999, "# ?/?")).toBe("1    ");
+    expect(shown(0.25, "# ??/??")).toBe(" 1/4 ");
+    expect(shown(1.25, "# ??/??")).toBe("1  1/4 ");
+    expect(shown(1.5, "?/?")).toBe("3/2");
+    expect(shown(3, "?/?")).toBe("3/1");
+    expect(shown(2.5, "# ?/4")).toBe("2 2/4");
+    expect(shown(0.5, "# ?/8")).toBe("4/8");
+    expect(shown(0.75, "#,##0 ?/?")).toBe("3/4");
+    expect(shown(1234.5, "#,##0 ?/?")).toBe("1,234 1/2");
     expect(shown(2, "# ?/?")).toBe("2    ");
     expect(shown(1.3125, "# ??/??")).toBe("1  5/16");
   });
@@ -581,7 +663,8 @@ describe("the workbook", () => {
   it("works out what was typed", () => {
     const workbook = book({ A1: "50%", A2: "=sum(a1:a1", A3: "'007", A4: "1/2/2024", A5: "=TODAY()" });
     const sheet = workbook.sheets[0];
-    expect(getCell(sheet, 0, 0)).toEqual({ value: 0.5, style: { format: "0%" } });
+    // The format typing gave is marked as such: the ribbon still says General.
+    expect(getCell(sheet, 0, 0)).toEqual({ value: 0.5, style: { format: "0%", typedFormat: true } });
     expect(getCell(sheet, 1, 0)).toEqual({ formula: "SUM(A1:A1)" });
     expect(getCell(sheet, 2, 0)).toEqual({ value: "007" });
     expect(inputText(getCell(sheet, 2, 0))).toBe("'007");
@@ -593,9 +676,9 @@ describe("the workbook", () => {
   it("keeps a cell's format when its value changes", () => {
     let workbook = book({ A1: "50%" });
     workbook = book({ A1: "25" }, workbook);
-    expect(getCell(workbook.sheets[0], 0, 0)).toEqual({ value: 0.25, style: { format: "0%" } });
+    expect(getCell(workbook.sheets[0], 0, 0)).toEqual({ value: 0.25, style: { format: "0%", typedFormat: true } });
     workbook = book({ A1: "" }, workbook);
-    expect(getCell(workbook.sheets[0], 0, 0)).toEqual({ style: { format: "0%" } });
+    expect(getCell(workbook.sheets[0], 0, 0)).toEqual({ style: { format: "0%", typedFormat: true } });
     workbook = mapSheet(workbook, 0, (s) => clearRange(s, { top: 0, left: 0, bottom: 0, right: 0 }, "all"));
     expect(getCell(workbook.sheets[0], 0, 0)).toBeUndefined();
   });
@@ -686,6 +769,71 @@ describe("the workbook", () => {
     expect([1, 2].map((row) => getCell(sheet, row, 3)?.value)).toEqual([7, 7]);
     expect([1, 2].map((row) => getCell(sheet, row, 4)?.formula)).toEqual(["A2*2", "A3*2"]);
     expect([1, 2].map((row) => getCell(sheet, row, 5)?.value)).toEqual([45323, 45324]);
+  });
+
+  it("rolls DATE's days over into the right month in any year", () => {
+    const value = (formula: string) => new Calc(book({ A1: formula })).value(0, 0, 0);
+    expect(value("=DATE(2026,2,31)")).toBe(46084);
+    expect(value("=DATE(2026,3,0)")).toBe(46081);
+    expect(value("=DATE(2024,3,0)")).toBe(45351);
+    expect(value("=DATE(2026,2,29)")).toBe(46082);
+  });
+
+  it("fills a series from the Series dialog as the sample test does", () => {
+    const span = (name: string) => parseRangeName(name.includes(":") ? name : `${name}:${name}`)!;
+    const run = (entries: Record<string, string>, range: string, options: Partial<SeriesOptions>) => {
+      const workbook = book(entries);
+      const calc = new Calc(workbook);
+      const sheet = fillSeries(
+        workbook.sheets[0],
+        span(range),
+        { rows: false, type: "linear", unit: "day", step: 1, ...options },
+        (row, col) => calc.value(0, row, col),
+      );
+      const area = span(range);
+      const values: (string | number | boolean | undefined)[][] = [];
+      for (let row = area.top; row <= area.bottom; row += 1) {
+        const line: (string | number | boolean | undefined)[] = [];
+        for (let col = area.left; col <= area.right; col += 1) {
+          const cell = getCell(sheet, row, col);
+          line.push(cell?.formula !== undefined ? `=${cell.formula}` : (cell?.value as string | number | boolean | undefined));
+        }
+        values.push(line);
+      }
+      return values;
+    };
+    const down = (values: (string | number | boolean | undefined)[][]) => values.map((line) => line[0]);
+    // Each line counts on from its first cell; what was after it is replaced.
+    expect(down(run({ A1: "1", A2: "2", A3: "3", A4: "4" }, "A1:A8", { step: 2 }))).toEqual([1, 3, 5, 7, 9, 11, 13, 15]);
+    expect(down(run({ A1: "2" }, "A1:A5", { type: "growth", step: 3 }))).toEqual([2, 6, 18, 54, 162]);
+    expect(down(run({ A1: "1" }, "A1:A8", { step: 2, stop: 6 }))).toEqual([1, 3, 5, undefined, undefined, undefined, undefined, undefined]);
+    expect(run({ A1: "1", A2: "10" }, "A1:C2", { rows: true, step: 5 })).toEqual([
+      [1, 6, 11],
+      [10, 15, 20],
+    ]);
+    expect(run({ A1: "1", B1: "10" }, "A1:B4", { step: 5 })).toEqual([
+      [1, 10],
+      [6, 15],
+      [11, 20],
+      [16, 25],
+    ]);
+    expect(down(run({ A1: "=2+3" }, "A1:A4", {}))).toEqual(["=2+3", 6, 7, 8]);
+    expect(down(run({ A1: "3" }, "A1:A4", { step: 0 }))).toEqual([3, 3, 3, 3]);
+    // Months count on from the first date and run over the end of a short month.
+    expect(down(run({ A1: "1/31/2026" }, "A1:A4", { type: "date", unit: "month" }))).toEqual([46053, 46084, 46112, 46143]);
+    expect(down(run({ A1: "1/30/2026" }, "A1:A5", { type: "date", unit: "weekday" }))).toEqual([46052, 46055, 46056, 46057, 46058]);
+    expect(down(run({ A1: "1/31/2026" }, "A1:A3", { type: "date", unit: "year", step: 2 }))).toEqual([46053, 46783, 47514]);
+    expect(down(run({ A1: "Item 1" }, "A1:A4", { type: "auto" }))).toEqual(["Item 1", "Item 2", "Item 3", "Item 4"]);
+    expect(down(run({ A1: "1", A2: "3" }, "A1:A5", { type: "auto" }))).toEqual([1, 3, 5, 7, 9]);
+    // Left alone: one cell, even with a stop value, and lines that start with text or nothing.
+    expect(down(run({ A1: "1" }, "A1", { stop: 5 }))).toEqual([1]);
+    expect(down(run({ A1: "abc" }, "A1:A3", {}))).toEqual(["abc", undefined, undefined]);
+    expect(down(run({ A2: "5" }, "A1:A3", {}))).toEqual([undefined, 5, undefined]);
+    // The first cell's format comes along.
+    const workbook = book({ A1: "10%" });
+    const sheet = fillSeries(workbook.sheets[0], span("A1:A4"), { rows: false, type: "linear", unit: "day", step: 0.05 }, () => 0.1);
+    expect([1, 2, 3].map((row) => getCell(sheet, row, 0)?.value)).toEqual([0.15, 0.2, 0.25]);
+    expect(getCell(sheet, 3, 0)?.style?.format).toBe(getCell(workbook.sheets[0], 0, 0)?.style?.format);
   });
 
   it("fills up and to the left, and copies with Fill Down", () => {
@@ -906,5 +1054,16 @@ describe("the session", () => {
     expect(Object.keys(session.workbook.sheets[0].cells)).toHaveLength(4);
     session = change(session, (sheet) => setStyle(sheet, { top: 0, left: 0, bottom: 1, right: 1 }, { bold: false }));
     expect(Object.keys(session.workbook.sheets[0].cells)).toHaveLength(0);
+  });
+});
+
+describe("formats that typing gives", () => {
+  it("are marked until a format is set on purpose", () => {
+    let workbook = book({ A1: "1,000" });
+    expect(getCell(workbook.sheets[0], 0, 0)?.style).toEqual({ format: "#,##0", typedFormat: true });
+    workbook = mapSheet(workbook, 0, (s) => setStyle(s, rangeOf({ row: 0, col: 0 }), { format: "0.00" }));
+    expect(getCell(workbook.sheets[0], 0, 0)?.style).toEqual({ format: "0.00" });
+    workbook = mapSheet(workbook, 0, (s) => setStyle(s, rangeOf({ row: 0, col: 0 }), { bold: true }));
+    expect(getCell(workbook.sheets[0], 0, 0)?.style).toEqual({ format: "0.00", bold: true });
   });
 });

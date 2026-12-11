@@ -134,7 +134,7 @@ describe("subtotals", () => {
   it("puts the totals above the data when asked", () => {
     const { workbook } = addSubtotals(bookOf(sheetOf(list)), 0, { top: 0, left: 0, bottom: 5, right: 2 }, { ...options, below: false, code: 1 });
     expect(column(workbook, 0, 9)).toEqual(["Region", "Grand Average", "East Average", "East", "East", "West Average", "West", "West", "West"]);
-    expect(column(workbook, 2, 9)).toEqual(["Sales", 10, 15, 10, 20, 20 / 3, 5, 7, 8]);
+    expect(column(workbook, 2, 9)).toEqual(["Sales", 10, 15, 10, 20, 6.66666666666667, 5, 7, 8]);
     expect(workbook.sheets[0].outline.below).toBe(false);
   });
 

@@ -13,6 +13,7 @@ export type DialogName =
   | "defaultHeight"
   | "defaultWidth"
   | "insertCells"
+  | "series"
   | "deleteCells"
   | "sort"
   | "customFilter"

@@ -8,15 +8,15 @@ import { referencesIn, tokenizeLoosely } from "../engine/formula";
 import type { Corner, SheetSize, Token } from "../engine/formula";
 import { FUNCTIONS, FUNCTION_NAMES } from "../engine/functions";
 
-/** One color for each different reference in a formula, in turn. */
+/** One color for each different reference in a formula, in turn, as in the exam. */
 export const REFERENCE_COLORS = [
-  "#2f6fd0",
-  "#c8402f",
-  "#8a47b8",
-  "#1f8a4c",
-  "#d27a12",
-  "#11919a",
-  "#c2417f",
+  "#0000ff",
+  "#008000",
+  "#9900cc",
+  "#800000",
+  "#00cc33",
+  "#cc6600",
+  "#cc0099",
 ];
 
 export interface FormulaRef {

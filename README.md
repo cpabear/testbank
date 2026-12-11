@@ -26,9 +26,9 @@ The exam screen, for multiple-choice questions and task-based simulations:
 - **highlighting** in exhibits: select text and choose Highlight or Remove
   Highlight. Highlights stay while the exhibit is closed or another task is open
 - a four-function **calculator** with memory, a paper tape, keyboard input and
-  paste and copy (Ctrl+V, Ctrl+C), in a window you can drag
+  paste (Ctrl+V), in a window you can drag and that opens where it first did
 - a scratch **spreadsheet** in a window you can drag and resize, with a ribbon,
-  formula bar and menus laid out like the exam's: formulas with more than 180
+  formula bar and menus laid out like the exam's: formulas with more than 380
   functions and defined names, number formats, fonts, borders and merged cells,
   the Format Cells dialog, conditional formatting, filters and tables, sorting,
   data validation, Text to Columns, grouping and subtotals, comments, sheet
@@ -52,10 +52,16 @@ so far.
 Not here yet: saved progress, accounts, and simulations that are answered with
 research in the authoritative literature.
 
-The spreadsheet has every command the sample test's spreadsheet shows. A few
-do less than the sample's:
+The spreadsheet has nearly every command the sample test's spreadsheet shows.
+These are not here:
 
-- Cell Editors has no Range Template type.
+- Format Table's New Table Style, and Cell Styles' New Cell Style and Manage
+  Cell States.
+- The cell styles that set a cell type (Color, DateTime, Time, Calculator,
+  Month, Slider, OKCancel and Clear), and the Range Template cell type.
+
+A few do less than the sample's:
+
 - The Header Cells dialog sets six properties of a heading, not the full list.
 - The Padding tab of Format Cells has no label margins.
 - A conditional format on a cell's state knows hover, active, selected and
@@ -67,6 +73,11 @@ do less than the sample's:
 - Subtotal's "Page break between groups" has no effect: nothing prints.
 - The Selection pane is always empty. It lists shapes, pictures and charts,
   and no command adds one.
+
+Some things follow the sample even where Excel differs: Fill > Series fills
+the same series with Trend ticked or not, and leaves a single cell alone; each
+result is kept to 15 significant digits; and a typed mixed number such as
+"5 1/2" stays text.
 
 The page never asks the browser for full screen.
 

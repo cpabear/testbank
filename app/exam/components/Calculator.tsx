@@ -29,6 +29,8 @@ interface KeyDef {
   key: CalcKey;
   label?: ReactNode;
   name?: string;
+  /** The tooltip, on the keys the exam gives one. */
+  tip?: string;
   className?: string;
 }
 
@@ -41,26 +43,26 @@ const operator = (key: CalcKey, name: string): KeyDef => ({
 
 /** Five columns, read left to right and top to bottom. */
 const KEYS: KeyDef[] = [
-  { key: "MC", name: "Memory clear" },
-  { key: "MR", name: "Memory recall" },
-  { key: "MS", name: "Memory store" },
-  { key: "M+", name: "Memory add" },
-  { key: "M-", name: "Memory subtract" },
-  { key: "⌫", name: "Backspace", label: <BackspaceIcon /> },
-  { key: "CE", name: "Clear entry" },
-  { key: "C", name: "Clear" },
-  { key: "±", name: "Change sign", className: "exam-calc__key--sign" },
-  { key: "√", name: "Square root", className: "exam-calc__root" },
+  { key: "MC", tip: "Memory Clear" },
+  { key: "MR", tip: "Memory Recall" },
+  { key: "MS", tip: "Memory Store" },
+  { key: "M+", tip: "Add to memory" },
+  { key: "M-", tip: "Subtract from memory" },
+  { key: "⌫", tip: "Backspace", label: <BackspaceIcon /> },
+  { key: "CE", tip: "Clear Entry" },
+  { key: "C", tip: "Clear Calculator" },
+  { key: "±", tip: "Change sign", className: "exam-calc__key--sign" },
+  { key: "√", tip: "Square Root", className: "exam-calc__root" },
   digit("7"),
   digit("8"),
   digit("9"),
   operator("÷", "Divide"),
-  { key: "%", name: "Percent" },
+  { key: "%", tip: "Percent" },
   digit("4"),
   digit("5"),
   digit("6"),
   operator("×", "Multiply"),
-  { key: "1/x", name: "Reciprocal" },
+  { key: "1/x", tip: "Reciprocal" },
   digit("1"),
   digit("2"),
   digit("3"),
@@ -76,8 +78,6 @@ export function Calculator({ state, press }: CalculatorProps) {
   const tipId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const tapeRef = useRef<HTMLDivElement>(null);
-  const latest = useRef(state);
-  latest.current = state;
 
   // The calculator takes the keyboard whenever focus is anywhere in its window,
   // title bar included, from the moment it opens. Listening on the document is
@@ -90,16 +90,9 @@ export function Calculator({ state, press }: CalculatorProps) {
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (!focused() || event.altKey || event.defaultPrevented) return;
-      if (event.ctrlKey || event.metaKey) {
-        if (event.key.toLowerCase() !== "c") return;
-        // Text selected on the tape is copied as it is; otherwise, the display.
-        const selection = window.getSelection();
-        if (selection && !selection.isCollapsed && host.contains(selection.anchorNode)) return;
-        event.preventDefault();
-        const { display, error } = latest.current;
-        if (!error) navigator.clipboard?.writeText(display).catch(() => {});
-        return;
-      }
+      // Ctrl+C is left to the browser, as in the exam: it copies whatever text
+      // is selected, on the display or the tape, and nothing otherwise.
+      if (event.ctrlKey || event.metaKey) return;
       const key = keyFromKeyboard(event.key, event.code);
       if (!key) return;
       // Enter would otherwise also click whichever key has focus.
@@ -160,12 +153,13 @@ export function Calculator({ state, press }: CalculatorProps) {
           {state.display}
         </output>
         <div className="exam-calc__keys">
-          {KEYS.map(({ key, label, name, className }) => (
+          {KEYS.map(({ key, label, name, tip, className }) => (
             <button
               key={key}
               type="button"
               className={`exam-calc__key ${className ?? ""}`}
-              aria-label={name}
+              aria-label={name ?? tip}
+              title={tip}
               onClick={() => press(key)}
             >
               {label ?? key}
@@ -214,7 +208,9 @@ interface CalculatorWindowProps {
 export function CalculatorWindow(props: CalculatorWindowProps) {
   const [state, press] = useReducer(pressKey, initialCalcState);
   return (
-    <FloatingWindow title="Calculator" className="exam-window--calculator" {...props}>
+    // Like the exam's, it opens in its usual place each time and can be dragged
+    // anywhere, off the screen included.
+    <FloatingWindow title="Calculator" className="exam-window--calculator" freeDrag reopenInPlace {...props}>
       <Calculator state={state} press={press} />
     </FloatingWindow>
   );

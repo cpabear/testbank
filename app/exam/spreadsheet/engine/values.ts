@@ -61,6 +61,10 @@ export interface Host {
   named?(name: string, sheet: number): string | undefined;
   /** Whether SUBTOTAL passes over a cell: another subtotal, a filtered row, or (when asked) a hidden one. */
   passedOver?(sheet: number, row: number, col: number, hidden: boolean): boolean;
+  /** The formula in a cell (without its "="), when the cell holds one. */
+  formula?(sheet: number, row: number, col: number): string | undefined;
+  /** How many sheets the workbook has. */
+  sheetCount?(): number;
 }
 
 /** The cell a formula is being worked out for. */
@@ -71,6 +75,8 @@ export interface Scope {
   col: number;
   /** How many defined names deep the formula is, to stop one that leads back to itself. */
   depth?: number;
+  /** The names a LET formula has given values to, by upper-case name. */
+  locals?: ReadonlyMap<string, Arg>;
 }
 
 export function rangeMatrix(
@@ -186,9 +192,18 @@ export function roundTo(value: number, digits: number): number {
   return sign * Math.round((size / factor) * nudge) * factor;
 }
 
-/** Tidies a result for a cell: no negative zero, and no infinities. */
+/**
+ * A number held to 15 significant digits, as the sample test's spreadsheet
+ * keeps every result: 0.1+0.2-0.3 comes to 0, and 1E+15+1 to 1E+15.
+ */
+export function fifteen(value: number): number {
+  if (value === 0 || !Number.isFinite(value)) return value;
+  return Number(value.toPrecision(15));
+}
+
+/** Tidies a result for a cell: 15 significant digits, no negative zero, and no infinities. */
 export function settle(value: Scalar): Scalar {
   if (typeof value !== "number") return value;
   if (!Number.isFinite(value)) return ERR.NUM;
-  return value === 0 ? 0 : value;
+  return value === 0 ? 0 : fifteen(value);
 }

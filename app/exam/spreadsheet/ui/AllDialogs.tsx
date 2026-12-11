@@ -4,7 +4,7 @@ import type { CustomFilterArg, TopFilterArg } from "./FilterPanel";
 import { FormatCellsDialog } from "./FormatCells";
 import type { FormatTab } from "./FormatCells";
 import { CellTypeDialog, CommentDialog, GoToSpecialDialog, HeadersDialog, ProtectDialog } from "./moredialogs";
-import { GroupDialog, OutlineSettingsDialog, SubtotalDialog, TextToColumnsDialog, ValidationDialog } from "./datadialogs";
+import { GroupDialog, OutlineSettingsDialog, SeriesDialog, SubtotalDialog, TextToColumnsDialog, ValidationDialog } from "./datadialogs";
 import { MoveOrCopyDialog, NameManagerDialog, NewNameDialog, RichTextDialog, TagDialog, UnhideSheetDialog } from "./namedialogs";
 import { ColorsDialog } from "./Palette";
 import { NewRuleDialog, QuickRuleDialog, RulesManagerDialog } from "./rules";
@@ -50,6 +50,8 @@ export function AllDialogs({ name, arg, api }: { name: DialogName | null; arg?: 
       return <GroupDialog key={String(arg)} api={api} arg={arg} />;
     case "subtotal":
       return <SubtotalDialog api={api} />;
+    case "series":
+      return <SeriesDialog api={api} />;
     case "outlineSettings":
       return <OutlineSettingsDialog api={api} />;
     case "names":

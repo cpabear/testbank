@@ -6,13 +6,14 @@ import type { GridCell, NumberFormat, TbsQuestion } from "~/exam/simulation/type
  * a revision to a document, or a journal entry.
  */
 
-const USD: NumberFormat = { style: "currency" };
+/** Amounts show as plain numbers, as in the exam: the column heading carries the "($)". */
+const AMOUNT: NumberFormat = { style: "number" };
 
 const head = (text: string): GridCell => ({ kind: "head", text });
 const cell = (text: string): GridCell => ({ kind: "text", text });
 const amount = (answer: number, why: string): GridCell => ({
   kind: "number",
-  format: USD,
+  format: AMOUNT,
   answer,
   why,
 });

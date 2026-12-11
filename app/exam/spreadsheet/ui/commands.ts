@@ -24,6 +24,7 @@ import {
   clearRange,
   colWidth,
   currentRegion,
+  fillSeries,
   fillWithin,
   getCell,
   patchCell,
@@ -42,7 +43,7 @@ import {
   updateStyles,
   usedRange,
 } from "../engine/workbook";
-import type { BorderKind, Cell, CellStyle, Control, Note, Protection, Sheet, SortKey, Workbook } from "../engine/workbook";
+import type { BorderKind, Cell, CellStyle, Control, Note, Protection, SeriesOptions, Sheet, SortKey, Workbook } from "../engine/workbook";
 import { needing } from "../engine/protection";
 import { DEFAULT_FONT_SIZE, DEFAULT_ROW_HEIGHT } from "../engine/workbook";
 import { CELL_PADDING, shownWidth } from "./display";
@@ -386,6 +387,14 @@ export const fill =
     return change(session, (current) => fillWithin(current, from, direction));
   };
 
+/** Fill > Series, over the selection. */
+export const series =
+  (calc: Calc, options: SeriesOptions): Command =>
+  (session) => {
+    const valueAt = (row: number, col: number) => calc.value(session.active, row, col);
+    return change(session, (sheet) => fillSeries(sheet, selectedRange(session), options, valueAt));
+  };
+
 // ---- AutoSum ------------------------------------------------------------
 
 function isNumberAt(sheet: Sheet, calc: Calc, sheetIndex: number, row: number, col: number): boolean {
@@ -486,8 +495,21 @@ export const NUMBER_FORMATS: { label: string; code: string | undefined }[] = [
   { label: "Text", code: FORMATS.text },
 ];
 
-/** The name the ribbon shows for a format code. */
-export function formatLabel(code: string | undefined): string {
-  if (isGeneral(code)) return "General";
-  return NUMBER_FORMATS.find((each) => each.code === code)?.label ?? "Custom";
+const NUMBER_LIKE = /^((?:#,##)?0(?:\.0+)?)(?:_\);(?:\[Red\])?\(\1\)|;\[Red\]\1)?$/;
+
+/**
+ * The name the ribbon shows for a format code, sorted the way the exam's
+ * ribbon sorts them: any plain number format is "Number", and a format that
+ * came from typing ("1,000") still reads "General".
+ */
+export function formatLabel(code: string | undefined, typed = false): string {
+  if (typed || isGeneral(code)) return "General";
+  const named = NUMBER_FORMATS.find((each) => each.code === code)?.label;
+  if (named) return named;
+  if (code === FORMATS.comma) return "Accounting";
+  if (NUMBER_LIKE.test(code!)) return "Number";
+  if (/^0(\.0+)?%$/.test(code!)) return "Percentage";
+  if (/^# \?+\/\?+$/.test(code!)) return "Fraction";
+  if (/^0(\.0+)?E\+00$/.test(code!)) return "Scientific";
+  return "Custom";
 }
