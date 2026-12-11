@@ -4,7 +4,7 @@
  */
 import { parseFormula } from "./formula";
 import type { BinaryOperator, Corner, Node } from "./formula";
-import { FUNCTIONS, plainly, runCellByCell } from "./functions";
+import { FUNCTIONS, call, plainly } from "./functions";
 import { serialOfLocal } from "./dates";
 import { cellKey } from "./address";
 import {
@@ -17,32 +17,13 @@ import {
   matrixOf,
   rangeMatrix,
   settle,
+  single,
   toNumber,
   toText,
 } from "./values";
 import type { Arg, Host, Scalar, Scope } from "./values";
 import { rowHidden } from "./workbook";
 import type { Workbook } from "./workbook";
-
-/**
- * One value from a result. A range gives the cell on the formula's own row or
- * column, when it is a single column or row; any other range is not one value.
- * A computed table, such as an array constant or what TRANSPOSE returns, gives
- * its top-left value, as the sample test's spreadsheet shows it.
- */
-function single(arg: Arg, scope: Scope): Scalar {
-  if (!isMatrix(arg)) return arg;
-  if (arg.rows === 1 && arg.cols === 1) return arg.get(0, 0);
-  const at = arg.origin;
-  if (!at) return arg.rows > 0 && arg.cols > 0 ? arg.get(0, 0) : ERR.VALUE;
-  if (at.sheet === scope.sheet) {
-    const row = scope.row - at.row;
-    const col = scope.col - at.col;
-    if (arg.cols === 1 && row >= 0 && row < arg.rows) return arg.get(row, 0);
-    if (arg.rows === 1 && col >= 0 && col < arg.cols) return arg.get(0, col);
-  }
-  return ERR.VALUE;
-}
 
 function operate(op: BinaryOperator, left: Scalar, right: Scalar): Scalar {
   if (left instanceof CellError) return left;
@@ -192,7 +173,7 @@ function walk(node: Node, scope: Scope): Arg {
       const inner = node.name === "SUMPRODUCT" ? { ...scope, array: true } : scope;
       // An argument that fails is handed over as an error, for IFERROR to see.
       const args = node.args.map((arg) => evaluate(arg, inner));
-      return held(scope.array ? runCellByCell(spec, args, scope) : spec.run(args, scope));
+      return held(call(spec, args, scope));
     }
   }
 }

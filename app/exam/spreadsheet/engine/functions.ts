@@ -8,7 +8,7 @@ import { daysInMonth, isLeapYear, partsOf, serialOf } from "./dates";
 import { formatAsText } from "./format";
 import { parseInput } from "./input";
 import { columnName, parseRangeName } from "./address";
-import { sheetPrefix } from "./formula";
+import { ERROR_CODES, sheetPrefix } from "./formula";
 import {
   CellError,
   ERR,
@@ -19,6 +19,7 @@ import {
   matrixOf,
   rangeMatrix,
   roundTo,
+  single,
   toBoolean,
   toNumber,
   toText,
@@ -92,13 +93,31 @@ function several(range: Matrix) {
   if (cellByCell) throw new OneWanted(range);
 }
 
+/** The cell whose formula is being worked out, for a range read as one value. */
+let place: Scope | undefined;
+
+/**
+ * Runs a function for a formula's cell. A range it reads as one value gives
+ * the cell on the formula's own row or column, as the sample test's
+ * spreadsheet has it: ABS(B1:B5) in row 2 is ABS(B2).
+ */
+export function call(spec: FunctionSpec, args: Arg[], scope: Scope): Arg {
+  const was = place;
+  place = scope;
+  try {
+    return scope.array ? runCellByCell(spec, args, scope) : spec.run(args, scope);
+  } finally {
+    place = was;
+  }
+}
+
 /**
  * Runs a function inside SUMPRODUCT's arguments, as the sample test's
  * spreadsheet does: an argument the function reads as one value (ABS's, the
  * criteria of COUNTIF) is taken cell by cell and the function run for each,
  * while an argument it reads as a range (SUM's, COUNTIF's first) goes whole.
  */
-export function runCellByCell(spec: FunctionSpec, args: Arg[], scope: Scope): Arg {
+function runCellByCell(spec: FunctionSpec, args: Arg[], scope: Scope): Arg {
   const spread: number[] = [];
   for (;;) {
     const was = cellByCell;
@@ -139,12 +158,26 @@ export function plainly<T>(work: () => T): T {
 
 // ---- Reading arguments --------------------------------------------------
 
-/** One value from an argument. A range of more than one cell is not one value. */
+/**
+ * One value from an argument. A range of more than one cell gives the cell on
+ * the formula's own row or column, or #VALUE! when it has none there.
+ */
 function one(arg: Arg): Scalar {
   if (!isMatrix(arg)) return arg;
   if (arg.rows === 1 && arg.cols === 1) return arg.get(0, 0);
   several(arg);
-  throw ERR.VALUE;
+  return single(arg, place);
+}
+
+/**
+ * A range as a function such as IF or OFFSET hands it back: still a range,
+ * but read as one value from a row it does not reach it is #N/A rather than
+ * #VALUE!, as the sample test's spreadsheet has it.
+ */
+function handed(arg: Arg): Arg {
+  if (!isMatrix(arg) || !arg.origin) return arg;
+  const range = arg;
+  return { rows: range.rows, cols: range.cols, get: (row, col) => range.get(row, col), origin: range.origin, miss: ERR.NA };
 }
 
 function check(value: Scalar): Scalar {
@@ -258,13 +291,24 @@ function wildcard(pattern: string): RegExp {
   return new RegExp(`^${source}$`, "is");
 }
 
-function criterion(test: Scalar): (value: Scalar) => boolean {
-  if (test instanceof CellError) throw test;
+/**
+ * A test for the cells a criterion picks. With `errors`, as COUNTIF and
+ * AVERAGEIF have it, an error picks the cells holding that error, and so does
+ * its text, such as "#N/A" ("<>#N/A" picks every other cell); otherwise an
+ * error is thrown.
+ */
+function criterion(test: Scalar, errors = false): (value: Scalar) => boolean {
+  if (test instanceof CellError) {
+    if (!errors) throw test;
+    return (value) => value instanceof CellError && value.code === test.code;
+  }
   if (typeof test === "number") return (value) => value === test;
   if (typeof test === "boolean") return (value) => value === test;
   if (test === null) return (value) => value === null || value === "";
   const match = /^(<=|>=|<>|<|>|=)?(.*)$/s.exec(test)!;
   const op = match[1] ?? "=";
+  const code = errors && (op === "=" || op === "<>") ? ERROR_CODES.find((each) => each === match[2].toUpperCase()) : undefined;
+  if (code) return (value) => (value instanceof CellError && value.code === code) === (op === "=");
   const wanted = parseInput(match[2]).value;
   if (typeof wanted === "number" || typeof wanted === "boolean") {
     return (value) => {
@@ -292,12 +336,37 @@ function criterion(test: Scalar): (value: Scalar) => boolean {
   };
 }
 
+type Reading = (arg: Arg) => (value: Scalar) => boolean;
+
+/**
+ * How the functions ending in IFS read a criterion, as the sample test's
+ * spreadsheet has it: a range gives the cell on the formula's own row, and an
+ * error is the answer.
+ */
+const strictly: Reading = (arg) => criterion(one(arg));
+
+/** SUMIF's way: the cell on the formula's own row, and an error, or a row the range does not reach, picks nothing. */
+const leniently: Reading = (arg) => {
+  const test = one(arg);
+  return test instanceof CellError ? () => false : criterion(test);
+};
+
+/**
+ * COUNTIF's and AVERAGEIF's way: a range gives its top-left cell wherever the
+ * formula is, and an error picks the cells holding it.
+ */
+const byCorner: Reading = (arg) => {
+  if (!isMatrix(arg) || arg.rows * arg.cols === 1) return criterion(one(arg), true);
+  several(arg);
+  return criterion(arg.rows > 0 && arg.cols > 0 ? arg.get(0, 0) : ERR.VALUE, true);
+};
+
 /** For each cell position, whether every range/criterion pair accepts it. */
-function matching(pairsOf: Arg[]): { matrix: Matrix; keep: (row: number, col: number) => boolean } {
+function matching(pairsOf: Arg[], read: Reading = strictly): { matrix: Matrix; keep: (row: number, col: number) => boolean } {
   if (pairsOf.length === 0 || pairsOf.length % 2 !== 0) throw ERR.VALUE;
   const tests: { range: Matrix; accepts: (value: Scalar) => boolean }[] = [];
   for (let index = 0; index < pairsOf.length; index += 2) {
-    tests.push({ range: asMatrix(pairsOf[index]), accepts: criterion(one(pairsOf[index + 1])) });
+    tests.push({ range: asMatrix(pairsOf[index]), accepts: read(pairsOf[index + 1]) });
   }
   const first = tests[0].range;
   for (const test of tests) {
@@ -310,9 +379,9 @@ function matching(pairsOf: Arg[]): { matrix: Matrix; keep: (row: number, col: nu
 }
 
 /** The numbers of `values` at the positions that pass the criteria. */
-function selected(values: Arg, criteria: Arg[]): number[] {
+function selected(values: Arg, criteria: Arg[], read: Reading = strictly): number[] {
   const source = asMatrix(values);
-  const { matrix, keep } = matching(criteria);
+  const { matrix, keep } = matching(criteria, read);
   const out: number[] = [];
   eachCell(matrix, (_, row, col) => {
     if (!keep(row, col)) return;
@@ -331,7 +400,7 @@ define("SUM(number1, [number2], ...)", "Adds its arguments.", (args) => sum(numb
 define(
   "SUMIF(range, criteria, [sum_range])",
   "Adds the cells that meet a condition, such as \">100\".",
-  (args) => sum(selected(args[2] ?? args[0], [args[0], args[1]])),
+  (args) => sum(selected(args[2] ?? args[0], [args[0], args[1]], leniently)),
 );
 define(
   "SUMIFS(sum_range, criteria_range1, criteria1, ...)",
@@ -958,7 +1027,11 @@ define(
 define(
   "AVERAGEIF(range, criteria, [average_range])",
   "The mean of the cells that meet a condition.",
-  (args) => mean(selected(args[2] ?? args[0], [args[0], args[1]])),
+  (args) => {
+    // An error typed or worked out in place is the answer; one in a cell is a value to look for.
+    if (args[1] instanceof CellError) throw args[1];
+    return mean(selected(args[2] ?? args[0], [args[0], args[1]], byCorner));
+  },
 );
 define(
   "AVERAGEIFS(average_range, criteria_range1, criteria1, ...)",
@@ -987,7 +1060,7 @@ define("COUNTBLANK(range)", "How many cells in a range are empty.", (args) => {
   eachCell(asMatrix(args[0]), (value) => (count += value === null || value === "" ? 1 : 0));
   return count;
 });
-define("COUNTIF(range, criteria)", "How many cells meet a condition.", (args) => countMatching(args));
+define("COUNTIF(range, criteria)", "How many cells meet a condition.", (args) => countMatching(args, byCorner));
 define(
   "COUNTIFS(criteria_range1, criteria1, ...)",
   "How many cells meet every one of several conditions.",
@@ -1160,8 +1233,8 @@ define(
   "FORECAST.LINEAR",
 );
 
-function countMatching(args: Arg[]): number {
-  const { matrix, keep } = matching(args);
+function countMatching(args: Arg[], read: Reading = strictly): number {
+  const { matrix, keep } = matching(args, read);
   let count = 0;
   eachCell(matrix, (_, row, col) => (count += keep(row, col) ? 1 : 0));
   return count;
@@ -2465,8 +2538,8 @@ define(
   "IF(logical_test, [value_if_true], [value_if_false])",
   "One value when a test is true, another when it is false.",
   (args) => {
-    if (flag(args[0])) return args.length > 1 ? args[1] ?? 0 : true;
-    return args.length > 2 ? args[2] ?? 0 : false;
+    if (flag(args[0])) return args.length > 1 ? handed(args[1] ?? 0) : true;
+    return args.length > 2 ? handed(args[2] ?? 0) : false;
   },
 );
 define(
@@ -2479,20 +2552,26 @@ define(
     throw ERR.NA;
   },
 );
-/** IFERROR's and IFNA's first argument, whose error is kept as a value. */
+/**
+ * IFERROR's and IFNA's first argument, whose error is kept as a value. A range
+ * gives the cell on the formula's own row, as the sample test's spreadsheet
+ * has it, so that SUM(IFERROR(B1:B5,0)) in row 2 is B2; a computed table goes
+ * whole.
+ */
 function tried(arg: Arg): Arg {
   if (!isMatrix(arg)) return arg;
   if (arg.rows * arg.cols === 1) return arg.get(0, 0);
   several(arg);
-  return arg;
+  return arg.origin ? single(arg, place) : arg;
 }
 
-define("IFERROR(value, value_if_error)", "A fallback to use when a formula gives an error.", (args) =>
-  tried(args[0]) instanceof CellError ? args[1] : args[0],
-);
+define("IFERROR(value, value_if_error)", "A fallback to use when a formula gives an error.", (args) => {
+  const value = tried(args[0]);
+  return value instanceof CellError ? args[1] : value;
+});
 define("IFNA(value, value_if_na)", "A fallback to use when a formula gives #N/A.", (args) => {
   const value = tried(args[0]);
-  return value instanceof CellError && value.code === "#N/A" ? args[1] : args[0];
+  return value instanceof CellError && value.code === "#N/A" ? args[1] : value;
 });
 define("AND(logical1, [logical2], ...)", "TRUE when every argument is true.", (args) =>
   logicals(args).every(Boolean),
@@ -3083,7 +3162,8 @@ define(
       if (given(args[3])) return args[3];
       throw ERR.NA;
     }
-    return along === "row" ? result.get(0, at) : result.get(at, 0);
+    // The matching row or column of the return range, itself a range.
+    return handed(along === "row" ? slice(result, 0, at, result.rows, 1) : slice(result, at, 0, 1, result.cols));
   },
 );
 define(
@@ -3116,7 +3196,7 @@ define(
 define("CHOOSE(index_num, value1, [value2], ...)", "Picks one of its values by number.", (args) => {
   const pick = whole(args[0]);
   if (pick < 1 || pick >= args.length) throw ERR.VALUE;
-  return args[pick];
+  return handed(args[pick]);
 });
 /**
  * ROW and COLUMN of a range give its first row or column, except inside
@@ -3148,7 +3228,7 @@ define(
     const size = scope.host.size(start.sheet);
     if (height < 1 || width < 1) throw ERR.REF;
     if (top < 0 || left < 0 || top + height > size.rows || left + width > size.cols) throw ERR.REF;
-    return rangeMatrix(scope.host, start.sheet, top, left, top + height - 1, left + width - 1);
+    return handed(rangeMatrix(scope.host, start.sheet, top, left, top + height - 1, left + width - 1));
   },
 );
 define("INDIRECT(ref_text)", "The cell or range that a piece of text names, such as \"B2\".", (args, scope) => {
@@ -3160,7 +3240,7 @@ define("INDIRECT(ref_text)", "The cell or range that a piece of text names, such
   if (sheet < 0 || !range) throw ERR.REF;
   const size = scope.host.size(sheet);
   if (range.bottom >= size.rows || range.right >= size.cols) throw ERR.REF;
-  return rangeMatrix(scope.host, sheet, range.top, range.left, range.bottom, range.right);
+  return handed(rangeMatrix(scope.host, sheet, range.top, range.left, range.bottom, range.right));
 });
 
 define(
@@ -4193,7 +4273,7 @@ function peek(arg: Arg): Scalar {
   if (!isMatrix(arg)) return arg;
   if (arg.rows * arg.cols === 1) return arg.get(0, 0);
   several(arg);
-  return ERR.VALUE;
+  return single(arg, place);
 }
 
 define("ISBLANK(value)", "TRUE when a cell is empty.", (args) => peek(args[0]) === null);

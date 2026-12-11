@@ -37,6 +37,13 @@ export interface Matrix {
   get(row: number, col: number): Scalar;
   /** Where the top-left corner sits, when the matrix is a range of cells. */
   origin?: { sheet: number; row: number; col: number };
+  /**
+   * What a single row or column of cells comes to, read as one value from a
+   * row or column it does not reach: #VALUE! unless given here. A range that
+   * IF, CHOOSE, OFFSET, INDIRECT or XLOOKUP hands back gives #N/A, as the
+   * sample test's spreadsheet has it.
+   */
+  miss?: CellError;
 }
 
 export type Arg = Scalar | Matrix;
@@ -98,6 +105,30 @@ export function rangeMatrix(
     get: (row, col) => host.value(sheet, top + row, left + col),
     origin: { sheet, row: top, col: left },
   };
+}
+
+/**
+ * One value from an argument, where one value is wanted. A single column of
+ * cells gives its cell on the formula's own row, and a single row its cell in
+ * the formula's own column, on whichever sheet the range is; a range that does
+ * not reach that row or column, or that is more than one row and column, is
+ * not one value. A computed table, such as an array constant or what TRANSPOSE
+ * returns, gives its top-left value. This is how the sample test's
+ * spreadsheet reads them.
+ */
+export function single(arg: Arg, at: { row: number; col: number } | undefined): Scalar {
+  if (!isMatrix(arg)) return arg;
+  if (arg.rows === 1 && arg.cols === 1) return arg.get(0, 0);
+  const corner = arg.origin;
+  if (!corner) return arg.rows > 0 && arg.cols > 0 ? arg.get(0, 0) : ERR.VALUE;
+  if (arg.rows > 1 && arg.cols > 1) return ERR.VALUE;
+  if (at) {
+    const row = at.row - corner.row;
+    const col = at.col - corner.col;
+    if (arg.cols === 1 && row >= 0 && row < arg.rows) return arg.get(row, 0);
+    if (arg.rows === 1 && col >= 0 && col < arg.cols) return arg.get(0, col);
+  }
+  return arg.miss ?? ERR.VALUE;
 }
 
 export function matrixOf(rows: Scalar[][]): Matrix {
