@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00045",
+  "hash": "0756f70552a7",
+  "answers": [
+    {
+      "id": "TBS-TCP-00045.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Read the whole memo once, then take the passages in order, using the **Exchange Agreement Summary** (values, mortgages, cash), the **Settlement Statement** (expenses), and the **Depreciation Record** (basis). First total the exchange expenses: $9,500 + $1,800 + $700 = $12,000, which is why the $30,000 of cash nets to $18,000.\n\n**Passage 1, \"qualifies\".** **Original text.** Since 2018, §1031 covers only real property, and any real property held for business or investment is like kind to any other. A warehouse for an office building qualifies. The 2-year holding rule applies only to exchanges between related parties, and Juniper Row is unrelated.\n\n**Passage 2, \"realized\".** Choose the **$468,000** revision.\n\n| Item | Amount |\n|---|---:|\n| Office building received | $750,000 |\n| Cash received | 30,000 |\n| Mortgage relieved ($300,000) less mortgage assumed ($180,000) | 120,000 |\n| Less exchange expenses | (12,000) |\n| Amount realized | 888,000 |\n| Less adjusted basis of the warehouse | (420,000) |\n| Realized gain | 468,000 |\n\nThe draft's $480,000 ignores the expenses. $260,000 uses cost instead of adjusted basis, and $330,000 leaves out the cash and the debt relief.\n\n**Passage 3, \"boot\".** Choose the **$138,000** revision. Liabilities are netted: $300,000 relieved - $180,000 assumed = $120,000 of boot. A liability Harlan assumes never offsets cash he receives, so the $30,000 is boot too. Exchange expenses are not deductible on Schedule E; following the Form 8824 instructions, they reduce boot received, not below zero: $30,000 + $120,000 - $12,000 = $138,000. The $330,000 version fails to net the mortgages, and the $18,000 version wrongly says mortgages are never boot.\n\n**Passage 4, \"recognized\".** **Original text.** Recognized gain is the lesser of net boot, $138,000, or realized gain, $468,000. Receiving cash does not make the whole gain taxable.\n\n**Passage 5, \"deferred\".** **Original text.** $468,000 - $138,000 = $330,000. The $342,000 option starts from the wrong $480,000.\n\n**Passage 6, \"basis\".** Choose the **$420,000** revision. $750,000 value - $330,000 deferred gain = $420,000. The long way gives the same answer: $420,000 old basis - $150,000 boot received + $12,000 expenses + $138,000 gain recognized = $420,000. The $282,000 option leaves out the gain recognized, $558,000 leaves out the boot received, and recognizing some gain never gives a basis equal to value.\n\n**Passage 7, \"holding\".** Choose **the holding period includes the time Harlan held the warehouse, beginning in 2011.** Like-kind property takes the holding period of the property given up under §1223(1). A sale within a year would still be long-term.\n\n**Passage 8, \"reinvest\".** **Delete Text.** Nothing defers boot already received in a completed, simultaneous exchange. The 180-day period governs receiving replacement property in a deferred exchange through a qualified intermediary, and 2 years is the §1033 replacement period. The installment method needs an installment obligation, and Harlan received cash.\n\n**Passage 9, \"form\".** **Original text.** Every like-kind exchange goes on Form 8824 for the year of the transfer, whether or not gain is recognized. Form 6252 is for installment sales.\n\nExam technique: compute realized gain, boot, recognized gain, deferred gain and basis in that order before reading the options; each figure checks the next, and basis must equal value less deferred gain.",
+      "followups": [
+        "How would the boot change if Harlan had paid $20,000 of cash instead of receiving $30,000?",
+        "How much of the $138,000 recognized gain is unrecaptured §1250 gain?",
+        "What would Harlan's basis be if the exchange expenses had been $40,000?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00045.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**What §1031 covers.** Since 2018, a like-kind exchange is limited to real property held for productive use in a trade or business or for investment. Within real property, like kind is read broadly: a warehouse, an office building, raw land and a rental house are all like kind to one another. The exchange is mandatory when its terms are met, and gain is deferred, not forgiven.\n\n**Realized versus recognized.** Realized gain is the amount realized (everything received, including debt relief, less exchange expenses) minus adjusted basis. Only the boot is recognized: the lesser of net boot received or realized gain. The rest is deferred.\n\n**Boot and the netting of liabilities.** Boot is cash, non-like-kind property, and net relief from liabilities. Treas. Reg. §1.1031(d)-2 nets liabilities: those the taxpayer is relieved of are offset by those the taxpayer assumes and by cash the taxpayer pays. But a liability the taxpayer assumes never offsets cash the taxpayer receives. So Harlan's $120,000 of net debt relief and his $30,000 of cash are both boot.\n\n**Exchange expenses.** Commissions, title fees and legal fees for the exchange are not deducted. They reduce the amount realized, as selling expenses do. On Form 8824 they then reduce the boot received, though not below zero; any expenses left over are added to the new property's basis. Here they cut boot from $150,000 to $138,000.\n\n**Basis and holding period.** The replacement's basis is its value less the deferred gain, $420,000, which preserves the $330,000 of deferred gain inside the office building. Its holding period includes the warehouse's, back to 2011 (§1223(1)). Boot property received would start a new holding period.\n\n**Deferred exchanges.** When the replacement is received later through a qualified intermediary, the taxpayer has 45 days to identify it and 180 days (or the return due date, if earlier) to receive it. That timetable concerns receiving the replacement property; it cannot shelter cash already received.\n\n**The rule it is confused with.** Section 1033 lets an owner whose property was destroyed, stolen or condemned reinvest the proceeds within 2 or 3 years and defer the gain. That reinvestment idea has no counterpart in §1031, which is why the memo's reinvestment sentence should be deleted.",
+      "followups": [
+        "Why can a mortgage Harlan assumes offset debt relief but not cash he receives?",
+        "How are exchange expenses treated when no boot is received at all?",
+        "What changes when an exchange runs through a qualified intermediary?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00045.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the memo:\n\n- **Agreed values of $900,000 and $750,000** (Exchange Agreement Summary). With the mortgages and cash they make the deal balance: $900,000 - $300,000 = $600,000 of equity given, and $750,000 - $180,000 + $30,000 = $600,000 received.\n- **The $300,000 mortgage Juniper Row assumes and the $180,000 mortgage Harlan assumes** (agreement and settlement statement). They net to $120,000 of boot.\n- **The $30,000 of cash** (agreement). It is boot that the assumed mortgage cannot offset.\n- **Expenses of $9,500, $1,800 and $700** (Settlement Statement). Their $12,000 total reduces both the realized gain and the boot.\n- **The adjusted basis of $420,000** (Depreciation Record total). It is the starting point for realized gain and the basis computation.\n- **\"The parties are not related\"** (agreement). The 2-year related party holding rule does not apply, so the \"qualifies\" passage stands.\n- **Leased to tenants since 2011, and Harlan intends to lease the office building** (agreement). Both are held for business or investment, and the holding period tacks from 2011.\n- **Simultaneous closing on September 18, 2026** (agreement). It is not a deferred exchange, so the 180-day rule has nothing to do here.\n\nFacts that change nothing:\n\n- **The $640,000 original cost and the $220,000 of depreciation.** They matter only through the $420,000 adjusted basis. The depreciation would matter for how much of the recognized gain is unrecaptured §1250 gain, which the memo does not address.\n- **The split between building and land.** Both are real property received and given up together.\n- **\"Each party pays its own closing costs.\"** It only confirms the $12,000 is Harlan's.\n- **The net cash of $18,000.** It is just the $30,000 of cash less the $12,000 of expenses. Use the gross figures in the boot computation, or you will subtract the expenses twice.\n- **The memo's date.** It changes no rule.",
+      "followups": [
+        "Would the answers change if Juniper Row were owned by Harlan's brother?",
+        "Why is the $220,000 of depreciation not part of the boot computation?",
+        "Would selling the office building next year undo the deferral on this exchange?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00045.tbs-walkthrough": 1,
+    "TBS-TCP-00045.tbs-concepts": 1,
+    "TBS-TCP-00045.tbs-key-facts": 1
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "question": "TBS-AUD-00025",
+  "hash": "0f7305ff540d",
+  "answers": [
+    {
+      "id": "TBS-AUD-00025.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Part 1 uses the **Sampling Plan** and the formulas in the **Sampling Guide Excerpt**; Part 2 applies them to the **Sample Results**; Part 3 compares the upper limit with tolerable misstatement.\n\n**Part 1: sample size and interval.** The plan sets a 5% risk of incorrect acceptance, so use the 5% column: a reliability factor of 3.00 for zero overstatements and an expansion factor of 1.6.\n\nSample size = $4,200,000 × 3.00 ÷ ($150,000 - $15,000 × 1.6) = $12,600,000 ÷ ($150,000 - $24,000) = $12,600,000 ÷ $126,000 = **100**.\n\nSampling interval = $4,200,000 ÷ 100 = **42,000**. Every balance of $42,000 or more is certain to be selected. The $38,000 of credit balances is outside the population. Leaving out the expected misstatement gives $12,600,000 ÷ $150,000 = 84, the most common slip.\n\n**Part 2: projected misstatement for each overstated balance.**\n\n| Customer | Recorded | Audited | Misstatement | Treatment | Projected |\n|---|---|---|---|---|---|\n| Pellham | $60,000 | $54,000 | $6,000 | At or above the interval: as found | $6,000 |\n| Oakridge | $12,000 | $9,000 | $3,000 | Tainting 25% × $42,000 | $10,500 |\n| Marsh Valley | $8,400 | $7,560 | $840 | Tainting 10% × $42,000 | $4,200 |\n\nOakridge's tainting is $3,000 ÷ $12,000 = 25%; Marsh Valley's is $840 ÷ $8,400 = 10%. A balance smaller than the interval stands for its whole interval, so its tainting is applied to $42,000. Pellham's $60,000 balance is larger than the interval, so every dollar of it was in effect tested and its $6,000 is not projected.\n\n**Basic precision** = 3.00 × $42,000 = **126,000**, the allowance needed even with no misstatements.\n\n**Incremental allowance.** Rank the projections for balances below the interval, largest first, and multiply each by the step in the reliability factor less 1:\n\n- Oakridge: $10,500 × (4.75 - 3.00 - 1) = $10,500 × 0.75 = $7,875\n- Marsh Valley: $4,200 × (6.30 - 4.75 - 1) = $4,200 × 0.55 = $2,310\n\nTotal **10,185**. Pellham gets no allowance, because all of it was tested.\n\n**Upper misstatement limit** = projected misstatement ($6,000 + $10,500 + $4,200 = $20,700) + basic precision ($126,000) + incremental allowance ($10,185) = **156,885**.\n\n**Part 3: conclusion.** $156,885 exceeds the $150,000 tolerable misstatement, so choose **The upper misstatement limit exceeds tolerable misstatement, so the balance may be materially misstated**. The other conclusions compare the wrong figure with $150,000: the projected misstatement ($20,700) and the misstatements found ($6,000 + $3,000 + $840 = $9,840) both leave out sampling risk. The projection also exceeded the $15,000 of expected misstatement the plan allowed for, which is why the upper limit broke through. The team would ask Wrenfield to investigate and correct the balances, extend its testing, or propose an adjustment.\n\n**Exam technique:** before computing anything, sort each misstated item by whether its recorded amount is at least the interval, because that one test decides both its projection and whether it earns an incremental allowance.",
+      "followups": [
+        "Why did a projection above $15,000 push the upper limit over tolerable misstatement?",
+        "How would the 10% risk column change the sample size and the conclusion?",
+        "Why does monetary unit sampling suit overstatement of receivables but not understatement?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-AUD-00025.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests monetary unit sampling (MUS), also called probability-proportional-to-size sampling, a statistical method for tests of details.\n\n**The idea.** Each dollar in the population is a sampling unit, so an account's chance of selection is proportional to its size. Larger balances are more likely to be chosen, and any balance at or above the sampling interval is certain to be. That makes MUS efficient for testing an asset like receivables for overstatement. It is poor at finding understatement, because a balance recorded too low has less chance of selection and an omitted balance has none, and zero and credit balances need separate handling, which is why the $38,000 of credit balances is tested on its own.\n\n**Sample size.** It rises with the recorded amount and the reliability factor, which the risk of incorrect acceptance sets, and falls as tolerable misstatement grows. Expected misstatement, multiplied by the expansion factor, is subtracted from tolerable misstatement, so expecting more misstatement raises the sample. The interval is the recorded amount divided by the sample size.\n\n**Projection.** A misstated balance smaller than the interval represents the whole interval, so its tainting (misstatement ÷ recorded amount) is multiplied by the interval. A balance at or above the interval was tested in full, so its misstatement counts as found, with no projection.\n\n**Allowance for sampling risk.** Basic precision, the reliability factor for zero misstatements times the interval, is the allowance even when no misstatement is found. Each projected misstatement below the interval adds an incremental allowance, taken largest first, using the increase in the reliability factor less 1.\n\n**The decision.** The upper misstatement limit is the projected misstatement plus the allowance for sampling risk. If it does not exceed tolerable misstatement, the auditor can conclude, at the planned confidence, that the balance is not materially overstated. If it exceeds it, the auditor cannot reach that conclusion and asks management to investigate and correct, extends testing, or proposes an adjustment.\n\n**Compared with attribute sampling.** Attribute sampling estimates a rate of control deviations; MUS estimates a dollar amount of misstatement. Both compare an upper limit, not the sample's raw result, with what is tolerable, and both treat an item as an anomaly only with a high degree of certainty that it is not representative.",
+      "followups": [
+        "Why does a balance larger than the interval get no projection and no incremental allowance?",
+        "What does the expansion factor do in the sample size formula?",
+        "How should the team test the $38,000 of credit balances left out of the population?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-AUD-00025.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The plan's inputs and the size of each misstated balance against the interval decide the answers.\n\n- **Recorded amount $4,200,000, tolerable misstatement $150,000, expected misstatement $15,000** (Sampling Plan). The inputs to the sample size.\n- **5% risk of incorrect acceptance** (Sampling Plan). It selects the 5% column (3.00, 4.75 and 6.30) and the 1.6 expansion factor. The 10% column is a trap.\n- **Pellham's $60,000 balance against the $42,000 interval** (Sample Results). At or above the interval, so its $6,000 is used as found and gets no incremental allowance.\n- **Oakridge, $12,000 to $9,000, and Marsh Valley, $8,400 to $7,560.** Taintings of 25% and 10%, projected over $42,000 to $10,500 and $4,200; Oakridge ranks first for the allowance.\n- **\"None of the misstatements was treated as an anomaly\"** (Sample Results). All three count in full.\n- **The guide's formulas** (Sampling Guide Excerpt). They define basic precision, the incremental allowance and the upper limit, so follow them exactly.\n\nFacts that change nothing:\n\n- **1,860 accounts.** MUS samples dollars, so the number of accounts does not enter the size.\n- **The $38,000 of credit balances.** Excluded from the population and tested separately.\n- **The random start of $17,305.** It locates the selections but changes no computation.\n- **The causes of the misstatements** (an unrecorded return, a wrong quantity, a missing discount). They matter for follow-up and for asking whether other balances share the problem, not for the arithmetic.\n- **Confirmation with alternative procedures for nonreplies.** It describes how the audited amounts were obtained.",
+      "followups": [
+        "Why does Oakridge rank ahead of Marsh Valley in the incremental allowance?",
+        "What if Pellham's balance had been $30,000 with the same $6,000 misstatement?",
+        "Why is the 10% risk column the wrong one to use here?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-AUD-00025.tbs-walkthrough": 1,
+    "TBS-AUD-00025.tbs-concepts": 1,
+    "TBS-AUD-00025.tbs-key-facts": 1
+  }
+}

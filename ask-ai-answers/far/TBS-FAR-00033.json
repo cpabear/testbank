@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00033",
+  "hash": "1cac8f73bf05",
+  "answers": [
+    {
+      "id": "TBS-FAR-00033.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The task gives you the starting amortized cost and asks you to roll it forward four half-years, then deduct the allowance for credit losses.\n\n**Set up the rates.** From the **Trade Confirmation**: face $500,000 and a 7% coupon paid semiannually, so cash interest is $500,000 × 7% × 6/12 = $17,500 each June 30 and December 31. The yield is 6% a year, 3% a half-year. Brantley paid $517,549, more than face, so it bought the notes at a premium, and the premium shrinks each period.\n\n**The rule.** Under the effective interest method, interest income is the amortized cost at the start of the period times the 3% yield. Cash received minus income is premium amortization, which reduces amortized cost. The task tells you to round each amount and carry the rounded balance into the next period.\n\n| Interest date | Cash | Income (3%) | Amortization | Amortized cost |\n| --- | ---: | ---: | ---: | ---: |\n| Jan. 1, Year 1 | | | | $517,549 |\n| Jun. 30, Year 1 | $17,500 | $15,526 | $1,974 | 515,575 |\n| Dec. 31, Year 1 | 17,500 | 15,467 | 2,033 | 513,542 |\n| Jun. 30, Year 2 | 17,500 | 15,406 | 2,094 | 511,448 |\n| Dec. 31, Year 2 | 17,500 | 15,343 | 2,157 | 509,291 |\n\nRow by row:\n\n- **June 30, Year 1:** $517,549 × 3% = $15,526.47, so income is **$15,526**. $17,500 - $15,526 = $1,974, and $517,549 - $1,974 = **$515,575**.\n- **December 31, Year 1:** $515,575 × 3% = $15,467.25, so **$15,467**. $515,575 - $2,033 = **$513,542**.\n- **June 30, Year 2:** $513,542 × 3% = $15,406.26, so **$15,406**. $513,542 - $2,094 = **$511,448**.\n- **December 31, Year 2:** $511,448 × 3% = $15,343.44, so **$15,343**. $511,448 - $2,157 = **$509,291**.\n\nIncome falls and amortization grows each period, the pattern for a premium. If your balance rises, you have treated the premium as a discount.\n\n**Credit loss expense on the notes, Year 2.** From the **Investment Committee Minutes**: the allowance was $3,000 at December 31, Year 1, and lifetime expected credit losses are $4,800 at December 31, Year 2. Held-to-maturity securities follow the current expected credit loss model, so the allowance is adjusted to the current estimate through net income: $4,800 - $3,000 = **$1,800**.\n\n**Amount reported for the notes in the December 31, Year 2, balance sheet.** Amortized cost less the allowance: $509,291 - $4,800 = **$504,491**.\n\nThe fair values in the minutes, $514,000 and $512,000, are not used anywhere. Held-to-maturity securities stay at amortized cost.\n\nExam technique: before you start a bond schedule, decide whether it is a premium or a discount, so you know which way the balance must move and can catch a sign error at once.",
+      "followups": [
+        "What journal entry records the June 30, Year 1, interest received?",
+        "What would Year 1 interest income be under straight-line amortization?",
+        "How would the schedule look if the notes had been bought at a discount?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00033.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "Three ideas carry this task: the held-to-maturity category, the effective interest method, and expected credit losses.\n\n**Held-to-maturity.** A debt security that the investor has the positive intent and ability to hold until it matures is classified as held-to-maturity and carried at amortized cost. Because the investor will not sell, interim changes in fair value are not recognized, which is why the $514,000 and $512,000 fair values never enter the schedule. Compare available-for-sale securities, carried at fair value with unrealized changes in OCI, and trading securities, with changes in net income.\n\n**The effective interest method.** In plain English, the yield at purchase is the investor's true return, and the coupon is just the cash. Each period, interest income equals amortized cost at the start of the period times the yield, 3% a half-year here. The gap between income and the cash coupon amortizes the premium or discount. Brantley paid $517,549 for $500,000 of notes because the 7% coupon beats the 6% market yield, but it will collect only $500,000 at maturity. Amortizing the premium spreads that $17,549 over the eight half-years as a reduction of interest income, so amortized cost reaches $500,000 on December 31, Year 4. Straight-line amortization is allowed only when its results are not materially different.\n\n**Expected credit losses.** Held-to-maturity securities are financial assets measured at amortized cost, so ASC 326-20 applies: the investor records an allowance for lifetime expected credit losses from the start and adjusts it to the current estimate at each reporting date, with the change in net income. Year 2 expense is the change in the allowance, $1,800, not the whole $4,800. The allowance is a contra account. Interest income is still computed on amortized cost before the allowance, and the balance sheet shows amortized cost less the allowance, $504,491.\n\nThe usual confusion is with available-for-sale debt securities, whose credit losses are recorded through an allowance limited to the amount by which fair value is below amortized cost. For held-to-maturity securities, fair value plays no part at all.",
+      "followups": [
+        "How would the notes be reported if Brantley classified them as available-for-sale?",
+        "Can Brantley sell held-to-maturity notes early without tainting the portfolio?",
+        "Why isn't interest income computed on amortized cost net of the allowance?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00033.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Price of $517,549 for $500,000 face** (Trade Confirmation). It is the starting amortized cost and tells you the notes were bought at a premium.\n- **A 7% coupon paid semiannually.** Cash interest of $17,500 each half-year.\n- **Yield to maturity of 6% a year, 3% a half-year.** The rate that multiplies amortized cost each period.\n- **The rounding instruction** in the task. Each period's income is rounded to the dollar and the rounded balance carries forward, which is how the keyed amounts were built.\n- **Held-to-maturity classification** (minutes of January 4, Year 1). It means amortized cost, not fair value.\n- **Lifetime expected credit losses of $3,000 and $4,800**, and the note that the $3,000 allowance was already recorded. Their difference is Year 2 expense, and $4,800 is deducted in the balance sheet.\n\n**Facts that change nothing**\n\n- **Fair values of $514,000 and $512,000.** Held-to-maturity securities are not remeasured to fair value, and fair value does not cap their credit losses.\n- **The one-notch downgrade and the record of timely payments.** They explain why the estimate of expected losses rose, but the estimate is given, so they change no computation.\n- **No accrued interest and no commission.** The trade settled on an interest date with no costs, so $517,549 is the whole cost.\n- **Maturity on December 31, Year 4.** It tells you amortized cost reaches $500,000 then, but only the first four of the eight half-years are scheduled here.",
+      "followups": [
+        "Why don't the fair values in the minutes matter for held-to-maturity notes?",
+        "What journal entry records the $1,800 increase in the allowance?",
+        "How would accrued interest at purchase change the starting amortized cost?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00033.tbs-walkthrough": 1,
+    "TBS-FAR-00033.tbs-concepts": 1,
+    "TBS-FAR-00033.tbs-key-facts": 1
+  }
+}

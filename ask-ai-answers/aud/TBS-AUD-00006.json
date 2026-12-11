@@ -1,0 +1,47 @@
+{
+  "question": "TBS-AUD-00006",
+  "hash": "162f8f0fc775",
+  "answers": [
+    {
+      "id": "TBS-AUD-00006.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Read the memo passage by passage and test each against AU-C 230 (Ellery, a nonissuer) and AS 1215 as amended by AS 1000 (Corliss, an issuer). The **Engagement Summary** gives the dates, and the **Email from Engagement Manager** gives the facts behind the later passages. Start by writing out each client's deadlines:\n\n| Client | Report date | Report release date | Completion date | Retention |\n|---|---|---|---|---|\n| Ellery (GAAS) | March 2, Year 3 | March 9, Year 3 | 60 days after release: May 8, Year 3 | 5 years from release |\n| Corliss (PCAOB) | March 3, Year 3 | March 4, Year 3 | 14 days after release: March 18, Year 3 | 7 years from release |\n\n1. **Ellery's completion date.** AU-C 230 allows up to 60 days after the report release date, the day the firm let Ellery use its report: March 9 + 60 days = May 8, Year 3 (22 days left in March, 30 in April, 8 in May). Choose the May 8 revision. Counting from the March 2 report date gives May 1, and 45 days was the PCAOB's former period.\n2. **Corliss's completion date.** AS 1215, as amended by AS 1000, allows 14 days after the report release date: March 4 + 14 days = March 18, Year 3. Keep **[Original text]**.\n3. **Superseded drafts.** The final file need not include superseded drafts of working papers or financial statements, or duplicates, so discarding them is proper assembly work. Keep **[Original text]**. The second alternative would discard an analysis inconsistent with a final conclusion, which must stay in the file.\n4. **Ellery's sales cutoff test.** During assembly the team may document evidence it obtained, discussed, and agreed with the relevant team members before the report date. The test was done and agreed with the manager on February 24, before the March 2 report date. Keep **[Original text]**.\n5. **The 40 purchase invoices.** Documentation records the identifying characteristics of the items tested, who performed and reviewed the work, the results, and the conclusion, so an experienced auditor could find the same items. Choose the revision that identifies each invoice by number and date.\n6. **Oral explanation for Corliss.** AS 1215 presumes that work not documented was not performed; the auditor must show with persuasive other evidence that it was, and oral explanation alone is not enough. Choose that revision. Writing a working paper now and dating it March 3, the report date, would misrepresent when it was prepared.\n7. **Retention.** Ellery's file is kept at least 5 years and Corliss's 7 years, both from the report release date. Choose that revision.\n8. **The PCAOB inspection.** After the completion date nothing may be deleted, but additions are allowed if they show the date they were added, who prepared and reviewed them, and the specific reasons. Choose the revision that adds a memo and leaves the original working paper in place.\n9. **Keeping Ellery's ledger and journals.** Audit documentation is not a substitute for the client's accounting records. Choose **[Delete Text]**.\n\n| Passage | Answer |\n|---|---|\n| Ellery completion date | Revise: May 8, Year 3 |\n| Corliss completion date | Original |\n| Superseded drafts | Original |\n| Sales cutoff test | Original |\n| Purchase invoices | Revise: identify each invoice |\n| Oral explanation | Revise: persuasive other evidence |\n| Retention | Revise: 5 and 7 years from release |\n| Inspection | Revise: add a dated memo |\n| General ledger copies | Delete |\n\n**Exam technique:** before reading the passages, write each client's completion and retention dates from the exhibit, labeled by entity type, so the date passages become a quick comparison.",
+      "followups": [
+        "What if Ellery's cutoff test had been performed on March 5, after the report date?",
+        "What would Corliss's completion date have been under the old 45-day rule?",
+        "What should the memo added for the PCAOB inspection contain?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-AUD-00006.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests the documentation rules for nonissuer audits (AU-C 230) and issuer audits (AS 1215, as amended by AS 1000), and where they differ.\n\n**The experienced auditor test.** Documentation must let an experienced auditor with no previous connection to the engagement understand the nature, timing, and extent of the procedures, their results and the evidence obtained, and the significant findings, conclusions, and judgments. In practice that means recording the identifying characteristics of the items tested (invoice numbers and dates, for example), who did and reviewed the work and when, and the conclusion. A note that says only \"tested 40 invoices, no exceptions\" fails, because no one could find the items again.\n\n**Undocumented work.** AS 1215 adds a presumption: if the file does not show that a procedure was performed, it was not, unless the auditor demonstrates otherwise with persuasive other evidence. Oral explanation alone is not persuasive other evidence. Under AU-C 230, oral explanations can clarify what the file shows but cannot replace it.\n\n**Assembly.** The final file is assembled after the report release date, the date the auditor lets the client use the report. The deadline is the documentation completion date: 60 days after release for a nonissuer, and 14 days for an issuer under AS 1000, which replaced the old 45-day period. Assembly is administrative work: deleting superseded drafts and duplicates, sorting and cross-referencing, signing completion checklists, and documenting evidence that was obtained, discussed, and agreed before the report date. It is not a time for new procedures or new conclusions.\n\n**After the completion date.** Nothing may be deleted or discarded before the retention period ends. Additions are allowed, and each must show when it was added, who made and reviewed it, and the specific reasons. The original documentation stays.\n\n**Retention.** At least 5 years from the report release date for a nonissuer, and 7 years for an issuer.\n\n**The client's records are the client's.** The file may hold copies or abstracts that support the work, but it is not a substitute for the entity's own accounting records.\n\nThe usual confusions are the starting point, which is the report release date rather than the report date or the year-end, and the entity type: nonissuer, 60 days and 5 years; issuer, 14 days and 7 years.",
+      "followups": [
+        "Why does the completion date run from the report release date and not the report date?",
+        "What may the team do during assembly besides deleting superseded drafts?",
+        "How does AU-C 230 treat oral explanations compared with AS 1215?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-AUD-00006.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The dates and entity types in the **Engagement Summary** decide four passages, and each bullet of the **Email from Engagement Manager** decides one more.\n\n- **Ellery \"Nonissuer, audited under GAAS\" and Corliss \"Issuer, audited under PCAOB standards\"** (summary). They choose the rule for every date and retention passage.\n- **Report release dates of March 9 (Ellery) and March 4 (Corliss)**, and the note that the release date is when the firm granted permission to use the report (summary). The completion and retention clocks start here.\n- **Report dates of March 2 (Ellery) and March 3 (Corliss)** (summary). They start no clock, but they mark what assembly may document, and March 3 is the date the backdating alternatives use.\n- **\"I discussed and agreed the results with the staff accountant, on February 24, before we dated the report\"** (email, first bullet). Evidence agreed before the report date may be written up during assembly.\n- **\"lists each invoice number and date\"** (second bullet). The identifying characteristics exist, so the working paper should record them.\n- **The PCAOB inspection \"this summer\"** (third bullet). That is after March 18, so any clarification is an addition after the completion date.\n- **\"not documented anywhere\"** and **\"The senior says she remembers the call\"** (fourth bullet). A memory is oral explanation, which cannot overcome the presumption.\n- **\"so that Ellery could discard its own\"** records (fifth bullet). The file cannot replace the client's books.\n\nFacts that change nothing:\n\n- **The fiscal year end, December 31, Year 2.** Neither the completion date nor retention runs from year-end.\n- **\"There were no exceptions\"** (invoices). Clean results still need full documentation.\n- **\"Expect questions\"** (third bullet). Whatever the inspectors ask, the rule on additions is the same.",
+      "followups": [
+        "Which fact shows the cutoff test may be written up during assembly?",
+        "Why does the senior's memory of the call not satisfy AS 1215?",
+        "Why is December 31, Year 2, not the start of the retention period?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-AUD-00006.tbs-walkthrough": 1,
+    "TBS-AUD-00006.tbs-concepts": 1,
+    "TBS-AUD-00006.tbs-key-facts": 1
+  }
+}

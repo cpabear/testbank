@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00009",
+  "hash": "172c3feafcf8",
+  "answers": [
+    {
+      "id": "TBS-FAR-00009.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Start by tracking shares, because the stock dividend and the cash dividend both depend on the count outstanding. The Stockholders' Equity at January 1 exhibit shows 200,000 shares issued and 10,000 in treasury, so 190,000 are outstanding.\n\n| Date | Shares issued | In treasury | Outstanding |\n|---|---:|---:|---:|\n| January 1 | 200,000 | 10,000 | 190,000 |\n| February 15, reissued 4,000 | 200,000 | 6,000 | 194,000 |\n| April 1, issued 20,000 | 220,000 | 6,000 | 214,000 |\n| June 30, 10% stock dividend | 241,400 | 6,000 | 235,400 |\n| September 1, bought 6,000 | 241,400 | 12,000 | 229,400 |\n| November 15, reissued 3,000 | 241,400 | 9,000 | 232,400 |\n\nEnter each cell by its effect on equity: increases positive, decreases negative, and for treasury stock a purchase negative and a reissuance positive, as in the completed rows.\n\n**10% stock dividend, June 30.** The dividend is on the 214,000 shares outstanding; treasury shares receive none. 214,000 × 10% = 21,400 new shares. A 10% dividend is small (under 20-25%), so it is recorded at the $40 market price on June 30 (Equity Activity for Year 2):\n\n- **Common stock: 42,800** (21,400 × $2 par).\n- **Additional paid-in capital: 813,200** (21,400 × ($40 - $2)).\n- **Retained earnings: -856,000** (21,400 × $40).\n- **Treasury stock: 0.** Total equity does not change; amounts only move from retained earnings to contributed capital.\n\n**Reissued 3,000 treasury shares, November 15.** Tamsin uses the cost method and identifies the shares specifically, so these cost $42 each (the September 1 purchase). Proceeds are 3,000 × $32 = $96,000 against a cost of $126,000, a $30,000 shortfall.\n\n- **Common stock: 0.** Shares issued do not change.\n- **Additional paid-in capital: -24,000.** The shortfall is charged first to paid-in capital from treasury stock transactions. The exhibit says there was none at January 1, so the only balance is the $24,000 credited on February 15: 4,000 × ($34 - $28).\n- **Retained earnings: -6,000.** The rest of the shortfall, $30,000 - $24,000. No loss goes to income.\n- **Treasury stock: 126,000.** The cost of the shares reissued leaves the treasury, which reduces the deduction from equity.\n\nThe row nets to $126,000 - $24,000 - $6,000 = $96,000, the cash received.\n\n**Cash dividends declared, December 15: -146,200 in retained earnings.** Preferred: $500,000 × 6% = $30,000 (no arrears). Common: $0.50 × 232,400 shares outstanding on December 15 = $116,200. Retained earnings falls by $146,200 at declaration, though payment is in Year 3.\n\n**Common shares outstanding at December 31, Year 2: 232,400.** The last line of the share table: 241,400 issued less 9,000 in treasury.\n\nAs a check, the columns end at common stock $482,800 (241,400 × $2), additional paid-in capital $5,093,200, retained earnings $2,681,800 and treasury stock -$294,000 (6,000 shares at $28 and 3,000 at $42).\n\nExam technique: build the share table first, by date, and use it for every per-share amount; most errors in this kind of task are share counts, not dollars.",
+      "followups": [
+        "How would the stock dividend row change if the dividend had been 30% instead of 10%?",
+        "What journal entry records the November 15 reissuance of the 3,000 treasury shares?",
+        "How would the answers change if Tamsin used the first-in, first-out method for treasury shares?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00009.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests the statement of changes in stockholders' equity and the transactions behind it.\n\n**The statement.** When a balance sheet and an income statement are both presented, GAAP requires the changes in each component of equity, and in the number of shares, to be disclosed, usually in a columnar statement: one column per component, one row per type of transaction. Each column reconciles its opening balance to its closing balance.\n\n**Stock dividends.** A stock dividend distributes no assets; it moves an amount from retained earnings to contributed capital, and total equity is unchanged. A small stock dividend, less than about 20-25% of the shares outstanding, is recorded at the fair value of the shares distributed: par to common stock, the excess to additional paid-in capital. A large one is recorded at par only, and that difference is the one most often confused. Treasury shares receive no dividend, so the new shares are computed on shares outstanding.\n\n**Treasury stock, cost method.** A purchase is debited to treasury stock at cost, a deduction from equity. On reissuance, treasury stock is credited for the cost of the shares reissued. Proceeds above cost are credited to paid-in capital from treasury stock. A shortfall is debited first to paid-in capital from earlier treasury stock transactions of the same class, as far as it goes, and then to retained earnings. A company never recognizes a gain or loss in income on its own shares. When shares were bought at different prices, the method for identifying their cost (here, specific identification) decides the cost removed.\n\n**Cash dividends.** Retained earnings is reduced on the declaration date, when the obligation arises, not when the dividend is paid. On cumulative preferred stock with no arrears, the year's dividend is par × rate. Common dividends are paid per share outstanding, which excludes treasury shares.\n\n**Signs.** Because treasury stock is a deduction, buying it reduces equity (negative) and reissuing it increases equity (positive), even though the treasury stock account itself grows on a purchase.",
+      "followups": [
+        "How does the par value method for treasury stock differ from the cost method?",
+        "Why is a small stock dividend recorded at fair value but a large one at par?",
+        "How would retiring the treasury shares instead of reissuing them be recorded?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00009.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **200,000 shares issued and 10,000 in treasury at January 1** (Stockholders' Equity at January 1), which gives 190,000 outstanding.\n- **The cost method, specific identification and no paid-in capital from treasury stock at January 1** (note under the opening balances). Together they mean the November 15 shares cost $42 and that only $24,000 of paid-in capital from treasury stock is available to absorb the shortfall.\n- **The $28 cost of the January 1 treasury shares,** which with the $34 reissue price on February 15 creates that $24,000.\n- **The February 15 and April 1 share counts** (Equity Activity for Year 2), which bring outstanding shares to 214,000 before the stock dividend.\n- **The 10% rate and the $40 market price on June 30.** Small, so recorded at fair value.\n- **The September 1 purchase at $42 and the November 15 reissue of those shares at $32.**\n- **6% cumulative preferred, $500,000 par, no arrears, and $0.50 per common share outstanding on December 15.**\n\nFacts that change no answer:\n\n- **The $45 market price at December 31, Year 2.** Stock dividends use the price on the declaration date; year-end prices are not recorded for equity.\n- **Accumulated other comprehensive income of $85,000 and the $23,000 OCI loss.** They belong to the AOCI column, which is complete and not shown.\n- **Net income of $1,240,000.** Already entered in the draft.\n- **The January 10, Year 3, payment date.** Dividends reduce retained earnings when declared.\n- **The cash received from the April 1 issuance.** That row is complete; only its 20,000 shares matter for later rows.\n- **The preferred stock column itself,** which no transaction in the year changed.",
+      "followups": [
+        "Why do treasury shares not receive the stock dividend?",
+        "What if Tamsin had paid-in capital from earlier treasury transactions at January 1?",
+        "Would preferred dividends in arrears change the December 15 dividend amount?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00009.tbs-walkthrough": 1,
+    "TBS-FAR-00009.tbs-concepts": 1,
+    "TBS-FAR-00009.tbs-key-facts": 1
+  }
+}

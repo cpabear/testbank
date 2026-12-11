@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00036",
+  "hash": "1e7f9cd39770",
+  "answers": [
+    {
+      "id": "TBS-TCP-00036.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Part 1 is Walter's RMD in three steps: the amount, the deadline, and the excise tax on the shortfall. Part 2 takes each of June's distributions twice: once for income, once for the 10% additional tax.\n\n**Walter's required minimum distribution for 2026.** Walter: IRA Statement Summary shows he was born March 3, 1952. Anyone born from 1951 through 1959 has an applicable age of 73, which Walter reached in 2025. Each year's RMD is the prior December 31 balance divided by the Uniform Lifetime Table factor for the owner's age at the end of the year. At the end of 2026 Walter is 74, and the table's factor is 25.5: $612,000 ÷ 25.5 = **$24,000**. June is more than 10 years younger, but the joint life table applies only when the spouse is the sole beneficiary, and Walter's children are.\n\n**The deadline.** Only the first RMD, for the year the owner reaches the applicable age, may wait until April 1 of the next year. Walter's first RMD was for 2025, and the statement shows he took it on December 10, 2025. His 2026 RMD was due by **December 31, 2026**. April 15, 2027, is the return's due date, not a distribution deadline.\n\n**Excise tax on the missed distribution.** Walter took only $15,000 on July 15, 2026, so the shortfall is $24,000 - $15,000 = $9,000. The excise tax is 25% of the shortfall, reduced to 10% if the owner takes the missed amount and files Form 5329 within the correction window. The statement says he took $9,000 on February 12, 2027, to make up the shortfall, will file Form 5329 in April 2027, and has heard nothing from the IRS; it also says he will not ask for a waiver. So the tax is 10% × $9,000 = **$900**.\n\n**June's distributions.** June Brennan: 2026 Distributions says she was born August 21, 1969, so she is under 59½ for all of 2026, and she has no basis in any account.\n\n| Distribution | Included in income | Additional tax |\n|---|---:|---:|\n| 401(k), $40,000 | $40,000 | $0 |\n| Rollover IRA, $25,000 | $25,000 | $700 |\n| Roth IRA, $12,000 | $3,000 | $300 |\n\n**The $40,000 from the Halden 401(k).** No after-tax contributions, so all of it is ordinary income: **$40,000**. The $8,000 withheld is a payment toward the tax, not a reduction of income. She left Halden on September 30, 2025, the year she turned 56. The exception for an employee who separates from service in or after the year she reaches 55 covers distributions from that employer's plan, so the additional tax is **$0**.\n\n**The $25,000 from the rollover IRA.** No basis, so **$25,000** is ordinary income whatever she spent it on. The age-55 exception never applies to an IRA. The education exception covers IRA distributions up to qualified higher education expenses paid that year for the owner, a spouse, a child, or a grandchild: $18,000 for her son's tuition and fees. The other $7,000 went to the roof, so 10% × $7,000 = **$700**.\n\n**The $12,000 from the Roth IRA.** The five-year period, which started with her 2019 contribution, has run, but she is under 59½ and not disabled, so the withdrawal is not qualified. Roth withdrawals come out contributions first, then conversions, then earnings. Her $9,000 of contributions comes out tax-free, and the other $3,000 is earnings: **$3,000** of income. A car purchase meets no exception, so 10% × $3,000 = **$300**. The contributions bear no additional tax.\n\nExam technique: for any early distribution, settle the taxable amount first and then apply the 10% only to the taxable part not covered by an exception, account by account.",
+      "followups": [
+        "What is Walter's 2027 RMD, and does the $9,000 taken in February 2027 count toward it?",
+        "Would the age-55 exception apply if June had rolled the 401(k) into an IRA before withdrawing?",
+        "How would the Roth answer change if June were 60 when she withdrew the $12,000?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00036.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Required minimum distributions.** A traditional IRA owner must start annual distributions at the applicable age: 73 for people born from 1951 through 1959, and 75 for people born in 1960 or later. Each RMD is the prior year-end balance divided by a life expectancy factor. The Uniform Lifetime Table applies unless the sole beneficiary is a spouse more than 10 years younger, who brings in the joint table. The first RMD may wait until April 1 of the following year; every later one is due by December 31. Students often apply the April 1 date to every year, which is the trap in Walter's deadline row.\n\n**The excise tax on a shortfall.** Under §4974, the tax is 25% of the amount that should have been distributed but was not. It drops to 10% if the owner takes the missed amount and reports the tax on Form 5329 within the correction window, which ends with the second year after the shortfall unless the IRS assesses the tax or mails a deficiency notice first. The IRS can also waive the tax for a reasonable error, but only on request.\n\n**Taxing traditional distributions.** A distribution from a traditional IRA or 401(k) is ordinary income except to the extent of basis from after-tax or nondeductible contributions. How the money is spent does not change the income.\n\n**The 10% additional tax.** A distribution before 59½ bears a 10% additional tax on its taxable part, unless an exception applies. Exceptions are specific to the type of account and cover only the qualifying amount:\n\n- **Separation from service at 55 or later** covers distributions from the plan of the employer the employee left in or after the year she reached 55. It never covers an IRA.\n- **Qualified higher education expenses** covers IRA distributions, up to the expenses paid in the year for the owner, a spouse, a child, or a grandchild.\n\n**Roth IRAs.** A qualified distribution, made after a five-year period and on or after 59½, death, disability, or a first-home purchase, is tax-free. A nonqualified one follows ordering rules: regular contributions first, tax-free and penalty-free; then conversions; then earnings, which are taxable and, before 59½ without an exception, subject to the 10% tax. The five-year period alone is not enough, which is the common error with June's Roth withdrawal.",
+      "followups": [
+        "Why would the joint table give Walter a smaller RMD if June were his sole beneficiary?",
+        "Does the education exception apply to distributions from a 401(k) plan?",
+        "How would a Roth conversion in 2024 change the ordering of June's withdrawal?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00036.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Walter born March 3, 1952** (IRA Statement Summary). His applicable age is 73, reached in 2025, and he is 74 at the end of 2026, which picks the 25.5 factor.\n- **$612,000 balance at December 31, 2025** (IRA Statement Summary). It is the numerator for the 2026 RMD.\n- **His 2025 RMD was taken December 10, 2025** (statement). The April 1 delay was for 2025 only, so 2026's RMD was due December 31, 2026.\n- **$15,000 taken July 15, 2026; $9,000 taken February 12, 2027, to make up the shortfall; Form 5329 to be filed; no waiver request; no IRS contact** (statement). Together these give a $9,000 shortfall corrected in time, taxed at 10%.\n- **The beneficiaries are his children** (statement). June is not the sole beneficiary, so the joint table does not apply.\n- **June born August 21, 1969, retired September 30, 2025** (June Brennan: 2026 Distributions). She is under 59½ but separated from Halden in the year she turned 56.\n- **No basis in any account** (June's exhibit). Every traditional dollar is taxable.\n- **$18,000 of the IRA money for her son's tuition and fees** (June's exhibit). The education exception covers that much.\n- **Roth contributions of $9,000** (June's exhibit). They come out first, leaving $3,000 of taxable earnings.\n\n**Facts that change nothing**\n\n- **Walter's December 31, 2026, balance of $598,000.** It sets the 2027 RMD, not the 2026 one.\n- **The factors for ages 72, 73, 75, 76, and 77.** Only age 74 is used.\n- **The $8,000 withheld from the 401(k).** It is a credit against tax, not a reduction of income.\n- **The Roth IRA's $16,500 value.** Ordering rules use contributions, not the account's value, to find the earnings withdrawn.\n- **Her first Roth contribution in 2019.** It satisfies the five-year period, but she is under 59½, so the withdrawal is still not qualified.\n- **The rollover IRA was funded in 2018 from an earlier employer's plan.** Once in an IRA, the money gets no age-55 exception.",
+      "followups": [
+        "Would the excise tax be $2,250 if Walter waited until 2030 to take the missed $9,000?",
+        "Why is Walter's 2026 RMD based on the 2025 balance rather than the 2026 balance?",
+        "Would the roof repair qualify for any exception to the 10% additional tax?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00036.tbs-walkthrough": 1,
+    "TBS-TCP-00036.tbs-concepts": 1,
+    "TBS-TCP-00036.tbs-key-facts": 1
+  }
+}

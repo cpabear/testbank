@@ -1,0 +1,47 @@
+{
+  "question": "TBS-ISC-00004",
+  "hash": "017458fafe2e",
+  "answers": [
+    {
+      "id": "TBS-ISC-00004.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "**Part 1** uses only the **Hosting Report**. The service level agreement counts only the agreed service time, 6:00 a.m. to 10:00 p.m., so clip each outage to that window before adding.\n\n| Date | Outage | Minutes inside the window |\n|---|---|---:|\n| June 4 | 1:30 to 4:00 a.m. | 0 |\n| June 11 | 8:15 to 9:45 a.m. | 90 |\n| June 19 | 9:00 to 11:30 p.m. | 60 |\n| June 26 | 5:30 to 6:15 a.m. | 15 |\n\n1. **Downtime counted under the SLA.** 90 + 60 + 15 = **165** minutes. Counting every outage in full would give 435.\n2. **Availability under the SLA.** Agreed service time is 16 hours × 30 days = 480 hours, or 28,800 minutes. (28,800 - 165) ÷ 28,800 = 28,635 ÷ 28,800 = 0.99427, entered as **99.43**. Using all 720 hours of the month as the base is the usual error.\n3. **Most downtime the commitment allowed.** 28,800 × (100% - 99.5%) = 28,800 × 0.5% = **144** minutes. Harlan's 165 minutes exceed it, so Harlan missed its June commitment.\n4. **Availability from MTBF and MTTR.** MTBF ÷ (MTBF + MTTR) = 594 ÷ (594 + 6) = 594 ÷ 600 = **99.00**. This is long-run reliability over 36 months, not June's SLA result.\n\n**Part 2** sets the **Disaster Recovery Plan** against the **Business Impact Analysis**. The RPO limits data loss, so compare it with the longest gap between protected copies; the RTO limits time to recover, so compare it with the latest test or estimate.\n\n| System | Worst data loss | RPO | Recovery time | RTO |\n|---|---|---|---|---|\n| Online order entry | None | 15 minutes | 3 hours | 2 hours |\n| Warehouse management | 6 hours | 4 hours | 5 hours | 8 hours |\n| General ledger | 24 hours | 24 hours | 20 hours | 24 hours |\n| Fixed assets | 336 hours | 168 hours | 168 hours | 120 hours |\n\n5. **Online order entry.** Synchronous replication confirms each transaction at both sites, so no data is lost, but the failover test took 3 hours against a 2-hour RTO. Staying inside the 12-hour maximum tolerable downtime does not meet the RTO: **Meets the RPO but not the RTO**.\n6. **Warehouse management.** Backups at 10:00 p.m., 4:00 a.m., 10:00 a.m., and 4:00 p.m. are 6 hours apart, more than the 4-hour RPO; the 5-hour restore beats the 8-hour RTO: **Meets the RTO but not the RPO**.\n7. **General ledger.** One backup a night, written straight to the recovery site, loses at most 24 hours, which the 24-hour RPO accepts, and the 20-hour restore is within the 24-hour RTO: **Meets both objectives**.\n8. **Fixed assets.** A full backup every other Sunday leaves up to 14 days, or 336 hours, unprotected against a 168-hour RPO, and a cold site estimated at 7 days, or 168 hours, exceeds the 120-hour RTO: **Meets neither objective**.\n\n**Part 3**\n\n9. The RTO can be no longer than the maximum tolerable downtime, or recovery could meet its own target and still arrive after the harm is severe. Payroll's RTO is 72 hours against a 48-hour maximum tolerable downtime, so the answer is **Payroll**. Fixed assets' RPO being longer than its RTO is not an inconsistency: one measures data lost, the other time to recover, and neither limits the other.\n\nOn availability arithmetic, write down the base the agreement uses before you subtract anything, and clip every outage to it.",
+      "followups": [
+        "How much downtime would Harlan have been allowed if the SLA covered all 24 hours?",
+        "What backup schedule would let the warehouse system meet its 4-hour RPO?",
+        "Why is staying within the maximum tolerable downtime not enough for order entry?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-ISC-00004.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests three groups of availability measures and how they fit together.\n\n**Availability under a service level agreement.** Availability is uptime divided by the agreed service time. The base is whatever the SLA says, here 16 hours a day, not the whole month, and only downtime inside that window counts, whatever its cause. A percentage commitment converts to allowed downtime: 0.5% of 28,800 minutes is 144 minutes, a figure that is easier to check against the provider's log than a percentage.\n\n**MTBF and MTTR.** Mean time between failures is how long a component runs, on average, before it fails; mean time to repair is how long a failure takes to fix. MTBF ÷ (MTBF + MTTR) is the share of time the component is up over the long run. It is a reliability measure for design and capacity planning, and it is not the same as whether a provider met its SLA in a given month.\n\n**Recovery objectives.** A business impact analysis sets three limits for each system:\n\n- The **recovery point objective (RPO)** is the most data, measured in time, the business can afford to lose. A design meets it when the longest gap between protected copies is no longer than the RPO. Synchronous replication gives a gap of zero; a nightly backup, 24 hours.\n- The **recovery time objective (RTO)** is how quickly the system must be running again. A design meets it when the tested or estimated recovery time is no longer than the RTO.\n- The **maximum tolerable downtime (MTD)** is the outage beyond which the harm becomes severe. The RTO must be no longer than the MTD.\n\nRPO and RTO are the pair most often confused. The RPO looks back to the last good copy; the RTO looks forward to restored service. They are independent, so a system can meet one and miss the other, as order entry and warehouse management do. Comparing an RPO with an RTO tells you nothing, while an RTO longer than the MTD is an error in the analysis itself.\n\n**Recovery strategies.** A hot site with synchronous replication is the fastest and the most expensive; a warm site needs the data restored; a cold site needs equipment delivered and set up first. Each system's strategy should match its objectives, and a test, not a plan, is the evidence that it does. Order entry shows why: the design looks right on paper, but the failover test took an hour longer than the objective allows.",
+      "followups": [
+        "How does a hot site differ from a warm site and a cold site?",
+        "Why must the RTO be no longer than the maximum tolerable downtime?",
+        "When are MTBF and MTTR more useful than SLA availability?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-ISC-00004.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "In Part 1 the decisive fact is the SLA paragraph in the **Hosting Report**: agreed service time from 6:00 a.m. to 10:00 p.m., June's 30 days, and the 99.5% commitment. It turns 435 minutes of outages into 165 counted minutes and sets the 28,800-minute base. Then:\n\n- **The outage times.** June 4 falls entirely outside the window, and June 19 and June 26 fall partly outside, so only 60 and 15 of their minutes count.\n- **594 hours MTBF and 6 hours MTTR.** They give the 99.00% figure and nothing else.\n\nIn Part 2, read each system on both sides:\n\n- **Order entry's synchronous replication and its 3-hour failover test.** The first meets the 15-minute RPO; the second misses the 2-hour RTO.\n- **Warehouse management's backup times.** The 6-hour spacing, not the number of backups, misses the 4-hour RPO.\n- **The general ledger's nightly backup written to the recovery site, and its 20-hour restore.** Both fit the 24-hour objectives.\n- **Fixed assets' backup every other Sunday and the 7-day cold site estimate.** Both exceed their objectives.\n- **Payroll's 72-hour RTO beside its 48-hour maximum tolerable downtime** in the Business Impact Analysis. This decides Part 3.\n\nFacts that change nothing:\n\n- **The cause of each outage.** A planned upgrade, a storage failure, and a power failure count the same inside the window, and none counts outside it.\n- **The maximum tolerable downtime of the four systems in Part 2.** Each is evaluated against its RTO, not its MTD.\n- **Fennimore's 24-hour restoration commitment for payroll.** Part 2 does not ask about payroll, and Part 3 turns on the business impact analysis's own figures, which conflict whatever Fennimore promises.\n- **Copies to cloud storage in another region, and the dates of the tests.** They describe the arrangements but change no comparison.",
+      "followups": [
+        "Would the SLA downtime change if the agreement excluded planned maintenance?",
+        "Why does the June 4 upgrade count for nothing in the availability figure?",
+        "How should Ashgrove fix the payroll objectives in its business impact analysis?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-ISC-00004.tbs-walkthrough": 1,
+    "TBS-ISC-00004.tbs-concepts": 1,
+    "TBS-ISC-00004.tbs-key-facts": 1
+  }
+}

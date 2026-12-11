@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00027",
+  "hash": "0da91583fad8",
+  "answers": [
+    {
+      "id": "TBS-FAR-00027.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "**Part 1.** For each cost, ask whether it was necessary to acquire the asset and get it ready for its intended use. The facts are in the Property Additions exhibit.\n\n**Back property taxes.** Obligations of the seller that the buyer assumes are part of what it paid for the parcel, so they go to **Land**.\n\n**Paving, fencing and lighting.** These wear out, so they go to **Land improvements**, which are depreciated; land is not.\n\n**Repair of forklift damage.** Fixing damage Quarry Ridge caused was not necessary to get the machine ready, so **Expense as incurred**.\n\n**Two-year service contract.** It pays for service after the machine is in use, so it is **Prepaid expenses**, expensed over the two years.\n\n**Training staff.** Training builds employees' skills; it does not prepare the machine, so **Expense as incurred**.\n\n**Cost of the canning machine.** The invoice was paid within the 2/10 discount period, so it is recorded net of the discount.\n\n| Item | Amount |\n| --- | ---: |\n| Invoice, $240,000 × 98% | $235,200 |\n| Freight from the supplier | $5,600 |\n| Installation | $12,000 |\n| Total | $252,800 |\n\nAnswer: **$252,800**.\n\n**Part 2.** The Bottling Line Project Report says work began January 1, Year 2, and the line was ready for use on December 31, Year 2, so interest is capitalized for the whole year.\n\n**Weighted-average accumulated expenditures.** Weight each payment by the months it was outstanding before December 31.\n\n| Date | Payment | Weight | Weighted |\n| --- | ---: | ---: | ---: |\n| Jan. 1 | $600,000 | 12/12 | $600,000 |\n| Jun. 1 | $900,000 | 7/12 | $525,000 |\n| Sep. 1 | $450,000 | 4/12 | $150,000 |\n| Nov. 1 | $300,000 | 2/12 | $50,000 |\n| Total | $2,250,000 | | $1,325,000 |\n\nAnswer: **$1,325,000**. The $40,000 of the CFO's salary is not an expenditure on the line.\n\n**Interest capitalized.** From the Debt Outstanding exhibit, apply the construction loan's 8% to the first $1,000,000: $80,000. The other debt's weighted-average rate is ($2,000,000 × 6% + $500,000 × 9%) ÷ $2,500,000 = $165,000 ÷ $2,500,000 = 6.6%, applied to the $325,000 excess: $21,450. Avoidable interest is $80,000 + $21,450 = **$101,450**. Interest incurred is $80,000 + $120,000 + $45,000 = $245,000, so the cap does not bind. The $14,000 earned on unspent loan proceeds is investment income and is not subtracted.\n\n**Interest expense.** $245,000 - $101,450 = **$143,550**.\n\n**Cost of the bottling line.** $2,250,000 of expenditures + $101,450 of capitalized interest = **$2,351,450**. The project report says the CFO's salary would have been the same without the line, so the $40,000 is a general and administrative cost, expensed rather than added to the line.\n\nExam technique: compute avoidable interest in layers (specific loan first, then the other debt's rate), compare it with interest incurred, and keep investment income on unspent proceeds out of the calculation.",
+      "followups": [
+        "Why is the cash discount deducted from the machine's cost?",
+        "What if the line had been ready on September 30 but started production later?",
+        "How would capitalized interest change if the construction loan were $1,500,000?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00027.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "Property, plant and equipment is recorded at historical cost: everything necessary to acquire an asset and make it ready for its intended use. Costs that fail that test are expensed or recorded elsewhere.\n\n**Land and land improvements.** Land's cost includes the price, closing costs such as title insurance and recording fees, and seller obligations the buyer assumes, such as back taxes. Land is not depreciated. Improvements with limited lives, such as paving, fences and lighting, go to a separate account and are depreciated.\n\n**Equipment.** Cost is the purchase price less trade and cash discounts, plus freight, installation and testing. Repairs of damage the buyer caused, service contracts for periods after the asset is in use, and training are not costs of getting the asset ready. A service contract is a prepaid expense; repairs and training are expensed.\n\n**Capitalized interest.** When a company builds an asset for its own use, the interest it could have avoided by not building it is part of the asset's cost. The steps:\n\n1. Compute weighted-average accumulated expenditures, weighting each payment by the part of the year it was outstanding during the capitalization period.\n2. Apply the rate on any specific construction borrowing to expenditures up to the amount of that borrowing, and the weighted-average rate on other debt to the excess.\n3. Capitalize the lower of that avoidable interest and the interest actually incurred.\n\nThe capitalization period runs from when expenditures, construction activity and interest cost are all present until the asset is substantially complete and ready for use, even if production starts later. Here that is all of Year 2.\n\nTwo traps: under U.S. GAAP, interest earned by investing unspent loan proceeds is generally not netted against capitalized interest; and the rate on other debt is weighted by principal, not a simple average of the rates.\n\n**Directly attributable costs.** Only costs that building the asset causes are capitalized. An allocation of an executive's salary that would have been paid anyway is a general and administrative cost and is expensed.\n\nThe figure most often confused with avoidable interest is interest incurred. Interest incurred is only the ceiling; what is capitalized is the avoidable interest, unless it exceeds that ceiling.",
+      "followups": [
+        "Why is interest earned on the unspent loan proceeds not netted?",
+        "When does interest capitalization begin and end for a constructed asset?",
+        "Is land being developed for a building a qualifying asset for interest?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00027.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **\"Paid within the discount period\"** on the machine's invoice. The machine is recorded net of the 2% discount, $235,200.\n- **\"A Quarry Ridge forklift struck the machine.\"** The damage was Quarry Ridge's doing, so the repair is expensed.\n- **\"Two-year service contract beginning April 20,\"** the day the machine went into service. It covers future periods, so it is a prepaid expense.\n- **Back taxes \"owed by the seller, assumed and paid.\"** Assumed seller obligations are part of the land's cost.\n- **Work began January 1 and the line was ready December 31, Year 2.** The capitalization period is the whole year, which sets the weights of 12/12, 7/12, 4/12 and 2/12.\n- **The four payment dates and amounts** in the project report, which give $1,325,000 of weighted-average accumulated expenditures.\n- **The $1,000,000 construction loan at 8%,** borrowed to finance the line, which sets the specific rate and how much of the expenditures it covers.\n- **The bonds and the Summit note,** which give the 6.6% rate on other debt and, with the loan, the $245,000 cap.\n- **\"The line was Quarry Ridge's only qualifying asset.\"** All the avoidable interest belongs to it.\n- **\"Her salary would have been the same had the line not been built.\"** The $40,000 is not a cost of the line.\n\nThe facts that change nothing:\n\n- **The $14,000 earned on unspent loan proceeds.** It is investment income and does not reduce capitalized interest.\n- **Production starting January 4, Year 3.** Capitalization ends when the line is ready for use, not when it starts producing.\n- **The parcel's purchase price, title insurance and recording fees.** They are land costs, but no row asks for them.\n- **\"No interest was paid in advance or accrued for other periods.\"** It confirms that Year 2's incurred interest is simply principal × rate.",
+      "followups": [
+        "Why is the training cost expensed rather than added to the machine?",
+        "What if the $40,000 were wages of staff hired only to build the line?",
+        "What happens when avoidable interest is more than interest incurred?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00027.tbs-walkthrough": 1,
+    "TBS-FAR-00027.tbs-concepts": 1,
+    "TBS-FAR-00027.tbs-key-facts": 1
+  }
+}

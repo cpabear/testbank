@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00045",
+  "hash": "0adc02b95e74",
+  "answers": [
+    {
+      "id": "TBS-REG-00045.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The **Schedule K Summary** gives each shareholder's share of every item, the **Shareholder Basis Records** give the January 1 balances, and the **Loan File Notes** decide debt basis. Work the four rows in order, because stock basis must be built before losses are applied.\n\n**Row 1: stock basis before losses and deductions.** Stock basis is adjusted in a fixed order (§1367, Reg. 1.1367-1(f)): increases, then distributions, then nondeductible expenses, then losses and deductions. The basis records say neither shareholder elected to take losses before nondeductible expenses, so the usual order applies.\n\n- **Nadia:** $33,500 + $3,000 tax-exempt interest - $6,000 distribution - $1,500 nondeductible expenses = **29,000**.\n- **Owen:** $17,000 + $2,000 - $4,000 - $1,000 = **14,000**.\n\nBoth distributions are within basis, so neither has gain on them.\n\n**Row 2: debt basis.** Only debt the S corporation owes directly to the shareholder counts.\n\n- **Nadia: 25,000.** She lent Halberd $25,000 under a written note; no principal has been repaid and no loss has reduced it.\n- **Owen: 10,000.** His guarantee of the Granite Mutual loan created nothing. When he paid the bank $10,000 of his own money in November and Halberd signed a note to repay him, Halberd became his debtor for $10,000. The $90,000 still owed to the bank and his brother Ken's $15,000 loan add nothing; Ken is not a shareholder.\n\n**Row 3: ordinary business loss deductible.** Losses are limited to stock basis plus debt basis (§1366(d)(1)). When the year's loss items exceed that, the limit is spread over all of them in proportion, so the §1231 loss takes its share too (Reg. 1.1366-2(a)(4)).\n\n| | Nadia | Owen |\n|---|---:|---:|\n| Stock basis before losses | $29,000 | $14,000 |\n| Debt basis | 25,000 | 10,000 |\n| Total basis | 54,000 | 24,000 |\n| Share of ordinary loss | 54,000 | 36,000 |\n| Share of §1231 loss | 18,000 | 12,000 |\n| Total loss items | 72,000 | 48,000 |\n| Fraction allowed | 75% | 50% |\n| Ordinary loss allowed | 40,500 | 18,000 |\n| §1231 loss allowed | 13,500 | 6,000 |\n\nNadia deducts $54,000 × 75% = **40,500**; Owen deducts $36,000 × 50% = **18,000**. Applying all of the basis to the ordinary loss would give $54,000 and $24,000, which ignores the proration.\n\n**Row 4: losses suspended.** Losses beyond basis carry forward indefinitely, each keeping its character, while the shareholder owns stock.\n\n- **Nadia:** $72,000 - $54,000 = **18,000** ($13,500 ordinary and $4,500 §1231). Losses reduce stock basis to zero first and then the note's basis, so both end at zero, and later net income restores the note's basis first.\n- **Owen:** $48,000 - $24,000 = **24,000** ($18,000 ordinary and $6,000 §1231).\n\nThe task stops before the at-risk, passive activity and excess business loss limits, which would be applied next, in that order.\n\n**Exam technique:** write out the four-step stock basis order before you touch the loss, add only debt owed directly to the shareholder, and prorate the basis over every loss item, not just the ordinary loss.",
+      "followups": [
+        "If Nadia's share of Halberd's 2027 income is $10,000, how much of her suspended loss can she deduct?",
+        "What happens to Owen's suspended losses if he sells all of his stock in 2027?",
+        "If Halberd repays Nadia's $25,000 note in 2027, does she recognize any gain?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00045.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests the basis limit on an S corporation shareholder's losses and the two kinds of basis that make it up.\n\n**The limit (§1366(d)).** Losses and deductions pass through to shareholders, but each shareholder deducts them only up to his or her stock basis plus debt basis. The excess is suspended and carried forward indefinitely, to be deducted when basis returns. Suspended losses belong to the shareholder and are lost if the stock is sold before basis returns.\n\n**Stock basis and its order.** Stock basis rises with all income, tax-exempt income included, and falls with distributions, nondeductible expenses and losses. The order matters: increases, then distributions, then nondeductible expenses, then losses and deductions (Reg. 1.1367-1(f)). Because distributions and nondeductible expenses come first, they use up basis that the losses would otherwise use. A shareholder may elect to take losses before nondeductible expenses; neither did here.\n\n**Debt basis.** A shareholder gets debt basis only for bona fide debt the corporation owes directly to him or her (Reg. 1.1366-2(a)(2)). A guarantee of a bank loan adds nothing until the shareholder actually pays the lender with his or her own money; then the corporation owes the shareholder, and the payment creates debt basis. A loan from a relative adds nothing. Distributions never reduce debt basis; losses reduce it only after stock basis is gone, and later net income restores it before stock basis.\n\n**Proration.** When the year's loss and deduction items exceed basis, the basis is allocated among them in proportion to their size, so a §1231 loss, a capital loss or a §179 deduction shares the limit with the ordinary loss. Each suspended part keeps its character.\n\n**How it applies.** Nadia has $29,000 of stock basis and $25,000 of debt basis against $72,000 of losses, so 75% is allowed. Owen has $14,000 and $10,000 against $48,000, so 50%.\n\n**The rule it is confused with.** A partner's outside basis includes a share of all partnership liabilities, guaranteed or not. Had Halberd been a partnership, part of the $100,000 bank loan would have added to Owen's basis; as an S corporation shareholder he gets only the $10,000 he actually paid.",
+      "followups": [
+        "Why does a guarantee create basis for a partner but not for an S corporation shareholder?",
+        "How would electing to deduct losses before nondeductible expenses change Nadia's results?",
+        "What order do the at-risk, passive activity and excess business loss limits follow after basis?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00045.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Schedule K Summary, each shareholder's column:** the ordinary loss and §1231 loss (both enter the proration), the tax-exempt interest (an increase), the nondeductible expenses and the distributions (decreases before the loss).\n- **Shareholder Basis Records:** January 1 stock basis of $33,500 and $17,000, Nadia's $25,000 of debt basis, and no suspended losses from earlier years.\n- **Note under the basis records:** Nadia's loan is a written note on which no principal has been repaid and no loss has ever reduced basis, so all $25,000 is available. Neither shareholder elected to reorder losses and nondeductible expenses, so the standard order applies.\n- **Loan File Notes, item 1:** Owen paid the bank $10,000 from his own savings, and Halberd signed a note to repay him. That payment, not the guarantee, is his $10,000 of debt basis.\n- **Loan File Notes, item 1, the remaining $90,000:** still owed to the bank, so it adds nothing however much Owen has guaranteed.\n\n**Facts there only to distract**\n\n- **Ken Takahashi's $15,000 loan (item 2).** It is owed to Ken, who owns no stock. A loan from a shareholder's relative creates no basis for the shareholder.\n- **Interest of $1,500 paid on Nadia's note (item 3).** It is already deducted in the ordinary loss and is interest income to her. It changes neither her stock basis nor her debt basis.\n- **Both shareholders work full time.** That would matter for the passive activity limit, which the task tells you not to apply.\n- **The 6% rate and the March 1, 2024, date of Nadia's note.** They do not change the note's $25,000 basis.\n- **S corporation since 2019 with no accumulated E&P.** It confirms the distributions are tax free up to basis, which they are here.",
+      "followups": [
+        "Would Owen have debt basis if his wife, not his brother, had lent Halberd the $15,000?",
+        "Does the $1,500 of interest Halberd paid Nadia change her stock or debt basis?",
+        "Why is the §1231 loss included when Nadia's basis is allocated among her losses?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00045.tbs-walkthrough": 1,
+    "TBS-REG-00045.tbs-concepts": 1,
+    "TBS-REG-00045.tbs-key-facts": 1
+  }
+}

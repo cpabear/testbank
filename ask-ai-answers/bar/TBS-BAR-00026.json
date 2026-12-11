@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00026",
+  "hash": "0b4453673867",
+  "answers": [
+    {
+      "id": "TBS-BAR-00026.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Set up the award first. The Stock Option Award Terms exhibit gives each engineer 1,200 options in three tranches of 400, vesting on December 31 of Years 1, 2 and 3. The Valuation and Policy Memo gives a $6.00 fair value for every option, graded attribution (each tranche expensed over its own service period), forfeitures recognized when they occur, and equity classification. Each engineer's tranche is worth 400 × $6 = $2,400.\n\n| Tranche | Service period | Year 1 | Year 2 | Year 3 |\n| --- | --- | --- | --- | --- |\n| 1 | 1 year | $2,400 | | |\n| 2 | 2 years | $1,200 | $1,200 | |\n| 3 | 3 years | $800 | $800 | $800 |\n| Per engineer | | $4,400 | $2,000 | $800 |\n\n**Entry 1, Year 1 cost.** Two engineers left in Year 1 and forfeited everything, so cost is recognized only for the 23 who remain (Option Activity Log): 23 × $4,400 = $101,200. Debit Compensation expense **$101,200**; credit Additional paid-in capital, stock options **$101,200**.\n\n**Entry 2, expiration on September 28, Year 2.** The three engineers who left on June 30 held 400 vested options each, 1,200 in all, and those expired unexercised after 90 days. They had vested, so the service was received and nothing is reversed. The $6 recognized for each is moved to ordinary paid-in capital: debit Additional paid-in capital, stock options **$7,200**; credit Additional paid-in capital **$7,200**.\n\n**Entry 3, exercise on November 12, Year 2.** Ten engineers exercise 4,000 options at $20.\n\n| Account | Debit | Credit |\n| --- | --- | --- |\n| Cash, 4,000 × $20 | $80,000 | |\n| Additional paid-in capital, stock options, 4,000 × $6 | $24,000 | |\n| Common stock, 4,000 × $1 par | | $4,000 |\n| Additional paid-in capital, $80,000 + $24,000 - $4,000 | | $100,000 |\n\nThe $31 market price on the exercise date is not used.\n\n**Entry 4, Year 2 cost.** For the 20 engineers still employed, Year 2 bears the second half of tranche 2 and the second third of tranche 3: $1,200 + $800 = $2,000 each, or $40,000. The three who left on June 30 forfeited tranches 2 and 3, so the $2,000 each recognized for those tranches in Year 1 is reversed: 3 × $2,000 = $6,000. Net: debit Compensation expense **$34,000**; credit Additional paid-in capital, stock options **$34,000**.\n\n**Balance of additional paid-in capital, stock options, at December 31, Year 2.** $101,200 - $7,200 - $24,000 + $34,000 = **$104,000**. Check it from what remains: 4,000 vested tranche 1 options still outstanding × $6 = $24,000, plus tranche 2 vested for 20 engineers, 8,000 × $6 = $48,000, plus two-thirds of tranche 3 for 20 engineers, 20 × $2,400 × 2/3 = $32,000, a total of $104,000.\n\n**Compensation cost not yet recognized.** Only the last third of tranche 3 remains: 20 × $800 = **$16,000**, to be recognized in Year 3.\n\n**Year 1 expense under straight-line attribution.** Straight-line spreads all three tranches over three years: 23 × $7,200 ÷ 3 = $55,200. Cumulative cost must be at least the value of the tranches already vested, 23 × $2,400 = $55,200, so the floor does not change it: **$55,200**.\n\n**Exam technique:** for graded vesting, build the per-employee table of tranches by year first; each entry is then a headcount times a row of that table.",
+      "followups": [
+        "Why is no compensation cost reversed when the vested options expire unexercised?",
+        "How would Entry 4 change if Cobalt Ridge estimated forfeitures instead?",
+        "What would Year 2 expense be under straight-line attribution?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00026.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task follows an equity-classified stock option award through its life: measuring its cost, attributing the cost to the years of service, and recording forfeiture, expiration and exercise.\n\n**Measurement.** An equity-classified award is measured once, at its grant-date fair value, here $6.00 from the Black-Scholes-Merton model. Later share prices, such as the $31 on the exercise date, never change the cost.\n\n**Graded vesting and attribution.** When an award vests in tranches and has only service conditions, the company elects how to attribute the cost. Under **graded (accelerated) attribution**, each tranche is a separate award expensed over its own service period, so the first year carries all of tranche 1, half of tranche 2 and a third of tranche 3. Under **straight-line attribution**, the whole award is spread evenly over the longest service period, but cumulative cost at any date must be at least the grant-date value of the tranches already vested. Both recognize the same total; graded attribution front-loads it. Here graded gives $101,200 for Year 1 against $55,200 straight-line. A graded-vesting award with a performance or market condition must use graded attribution.\n\n**Forfeitures when they occur.** A company may estimate forfeitures or recognize them as they happen; Cobalt Ridge does the latter. When an employee leaves before a tranche vests, the cost already recognized for that tranche is reversed in the period of the forfeiture. That is why Year 2 expense is $6,000 lower for the three engineers who left on June 30.\n\n**Expiration is not forfeiture.** Once a tranche vests, the service has been received. If vested options later expire unexercised, the cost stays: it moves from the stock option account to ordinary paid-in capital, with no credit to expense and no gain. Reversing cost for vested options that expire, as if they had been forfeited, is the most common mistake in this area.\n\n**Exercise.** The company receives the exercise price and closes the stock option account for the options exercised. Common stock is credited at par, and the rest goes to additional paid-in capital. Total equity rises only by the cash received.\n\n**Equity versus liability.** Options settled in shares are equity, so each credit is to paid-in capital. A cash-settled award, such as a cash stock appreciation right, would be a liability remeasured at fair value at each reporting date.",
+      "followups": [
+        "How would these entries differ if the awards were cash-settled stock appreciation rights?",
+        "Why must graded-vesting awards with performance conditions use graded attribution?",
+        "How does the exercise of the options affect total stockholders' equity?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00026.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **1,200 options per engineer in three tranches of 400, vesting on December 31 of Years 1, 2 and 3** (Stock Option Award Terms). Each tranche is $2,400 per engineer, with service periods of one, two and three years.\n- **A grant-date fair value of $6.00** (Valuation and Policy Memo). Every amount is a number of options times $6.\n- **Policy (1), graded attribution.** It sets the $4,400 and $2,000 per engineer for Years 1 and 2.\n- **Policy (2), forfeitures when they occur.** The two engineers who left in Year 1 carry no cost at December 31, Year 1, and the unvested cost of the three who left on June 30 is reversed in Year 2.\n- **Policy (3), equity classification,** and **settlement by issuing one $1 par share per option.** Credits go to paid-in capital, and common stock is credited at par.\n- **The Option Activity Log.** 23 engineers at the end of Year 1; three leave on June 30, Year 2, each with 400 vested options; those 1,200 expire on September 28; ten exercise 4,000 at $20; 20 remain at the end of Year 2.\n- **The 90-day rule for vested options of engineers who leave** (award term 4). It explains why those options lapse in September rather than staying outstanding.\n- **Straight-line as the alternative election.** It gives the $55,200 in the last row, after the vested-amount floor.\n\n**Facts that change nothing**\n\n- **The $31 market price on November 12.** Equity awards are not remeasured, and the exercise entry uses the cash, the option account and par.\n- **Expected volatility, the risk-free rate, the expected term and no dividends.** They produced the $6.00 already given.\n- **The 10-year contractual term and the $20 market price on the grant date.** They do not enter any entry.\n- **\"Ignore income taxes.\"** It keeps Deferred tax asset out of the entries, though the account appears in the list.",
+      "followups": [
+        "Why doesn't the $31 market price on the exercise date affect any entry?",
+        "What if the three engineers who left on June 30 had exercised within the 90 days?",
+        "How would income taxes change these entries for nonqualified options?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00026.tbs-walkthrough": 1,
+    "TBS-BAR-00026.tbs-concepts": 1,
+    "TBS-BAR-00026.tbs-key-facts": 1
+  }
+}

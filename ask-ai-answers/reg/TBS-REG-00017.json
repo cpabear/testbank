@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00017",
+  "hash": "057f7fdda91c",
+  "answers": [
+    {
+      "id": "TBS-REG-00017.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Part 1 asks for three amounts and Part 2 for the effect of six facts on a surety. The **Suretyship Agreement** gives the co-sureties' limits, and the **Loan Officer's Memo** gives the Halberd release and the Jett collateral.\n\n**Part 1**\n\n**The most the bank can collect from Ames and Baird on Halberd.** Co-sureties share a loss in proportion to the maximum each guaranteed:\n\n| Surety | Maximum ($) | Share | Share of $300,000 ($) |\n|---|---:|---:|---:|\n| Ames | 360,000 | 1/2 | 150,000 |\n| Baird | 240,000 | 1/3 | 100,000 |\n| Corwin | 120,000 | 1/6 | 50,000 |\n| Total | 720,000 | | 300,000 |\n\nThe bank released Corwin on February 10 without asking Ames or Baird. Releasing a co-surety without the others' consent takes away their right of contribution from her, so they are released to the extent of her share: $300,000 - $50,000 = **$250,000**. Use the $300,000 owed at default, not the original $360,000 loan, and ignore interest, as the memo says.\n\n**The amount Ames may recover from Baird.** The bank may take the whole $250,000 from Ames, whose limit is $360,000. By contribution she then recovers what she paid beyond her own share. Her share is $150,000 and Baird's is $100,000; dividing $250,000 between the two in the ratio of their limits gives the same result, $250,000 × $240,000 / $600,000 = $100,000. She recovers **$100,000**.\n\n**The most the bank can collect from Sloane on Jett.** Without Sloane's consent, the bank released its security interest in the $20,000 bucket truck. A surety who pays is subrogated to the creditor's rights in the collateral, so impairing it releases the surety to the extent of its value: $60,000 - $20,000 = **$40,000**.\n\n**Part 2.** The memo says each surety in these files signed a written suretyship agreement for the full loan and none was paid for signing. So each is primarily liable and uncompensated.\n\n- **Kemp (Lyle Paving's Chapter 7).** The debtor's bankruptcy or insolvency is exactly the risk a surety assumes, and it is a defense personal to the debtor: **Remains liable for the full debt**.\n- **Ortega (no notice, no suit against Fenn).** A surety is primarily liable, so the creditor may demand payment as soon as the debtor defaults, without notice and without suing the debtor first: **Remains liable for the full debt**.\n- **Pryor (rate from 7% to 11%, two more years).** A material modification of the debtor's obligation without the surety's consent releases an uncompensated surety entirely: **Released from the obligation**.\n- **Quinn (the loan officer lied about Hale's other debts).** Fraud by the creditor that induced the surety to sign is the surety's own defense: **Released from the obligation**.\n- **Reyes (Ibsen's owner lied; the bank knew nothing).** Fraud by the debtor is a defense against the creditor only if the creditor knew of it: **Remains liable for the full debt**. Reyes must look to Ibsen.\n- **Sloane (collateral released).** The release cuts his liability by the $20,000 value of the truck, and no more: **Obligation reduced, but not ended**.\n\nExam technique: for every surety defense, ask whether it belongs to the debtor alone (bankruptcy, insolvency, incapacity) or arises from something the creditor did to the surety (a modification, a release, its own fraud); only the second kind helps the surety.",
+      "followups": [
+        "How much could the bank collect from Baird alone on the Halberd loan?",
+        "What would Ames recover from Baird if the bank had never released Corwin?",
+        "Would Sloane be released entirely if the bucket truck had been worth $60,000?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00017.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "A surety promises the creditor to pay the debtor's obligation and is **primarily liable**: the creditor may demand payment as soon as the debtor defaults, with no need to notify the surety or to sue the debtor first. A guarantor of collection, by contrast, is liable only after the creditor fails to collect from the debtor.\n\n**Co-sureties and contribution.** When several sureties back the same debt, each is liable to the creditor up to its own limit, but among themselves they share the loss in proportion to the maximum each agreed to guarantee. A co-surety who pays more than its share recovers the excess from the others by **contribution**. Limits of $360,000, $240,000 and $120,000 make the shares one-half, one-third and one-sixth.\n\n**Release of a co-surety.** The creditor may not take away the other sureties' right of contribution. If it releases one co-surety without their consent, they are released to the extent of the released surety's share, which is what they could have recovered from her. They remain liable for the rest. That is why Ames and Baird together owe $250,000, not $300,000. Do not confuse this with a release of the **debtor**, which releases the surety completely unless the creditor reserves its rights against the surety.\n\n**Release or impairment of collateral.** A surety who pays is **subrogated** to the creditor's rights, including its collateral. If the creditor releases collateral without the surety's consent, the surety is released to the extent of the collateral's value, which is what it lost.\n\n**The surety's defenses.** A surety may raise most defenses on the underlying contract, plus defenses of its own:\n\n- A **material modification** without the surety's consent releases an uncompensated surety entirely; a compensated surety is released only if the change materially increases its risk.\n- **Fraud or duress by the creditor** on the surety lets the surety avoid the obligation.\n- **Fraud by the debtor** on the surety is a defense against the creditor only if the creditor knew of it.\n\nA surety may **not** use defenses personal to the debtor, such as the debtor's bankruptcy, insolvency or incapacity, because covering those risks is the point of a suretyship. Nor does the creditor's failure to give notice of default, or to sue the debtor first, help a surety.",
+      "followups": [
+        "How does a guarantor of collection's liability differ from a surety's?",
+        "Would Pryor be released if he had been paid a fee to sign as surety?",
+        "What rights does a surety gain through subrogation after paying the debt?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00017.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "Facts that decide the Halberd amounts:\n\n- **The maximums of $360,000, $240,000 and $120,000** (**Suretyship Agreement**). They set the shares at 1/2, 1/3 and 1/6.\n- **\"Owing $300,000 of principal; ignore interest\"** (**Loan Officer's Memo**). The shares apply to this amount, not to the original $360,000 loan.\n- **Corwin was released \"at Ruth Corwin's request,\" and \"we did not ask Lena Ames or Victor Baird.\"** Without their consent, they are released to the extent of her $50,000 share.\n- **\"The bank may demand payment from any one or more of the sureties, each up to that amount.\"** It lets the bank collect all $250,000 from Ames, which is why the contribution question arises.\n\nFacts that decide Jett:\n\n- **The bucket truck \"worth $20,000,\"** released **\"without Sloane's consent.\"** Sloane is released to that extent and owes $40,000.\n\nFacts that decide Part 2:\n\n- **\"No surety was paid for signing\"** (memo). Each is uncompensated, so Pryor's modification releases him completely.\n- **\"A written suretyship agreement for the full loan.\"** Each is a surety, primarily liable, so Ortega cannot insist on notice or a suit against Fenn first.\n- **Who lied, and who knew.** The bank's own loan officer lied to Quinn; Ibsen's owner lied to Reyes, and \"the bank knew nothing of the lie.\"\n- **7% to 11%, and two more years** for Pryor. A material change that increases the surety's risk.\n\nFacts that change nothing:\n\n- **Halberd \"has stopped operating and has no assets,\"** and **Lyle Paving's Chapter 7 petition.** The debtor's insolvency is the surety's risk and gives no defense.\n- **Jett's sale of the truck.** The bank's release of its security interest, not the sale, impaired the collateral.\n- **The loan amounts in Part 2** ($50,000, $30,000, $80,000, $45,000 and $25,000). No row asks for an amount.\n- **The June 30 audit of the allowance for loan losses.** It is the reason for the task, not a fact in any answer.\n- **The date of Halberd's default, June 1.** The released share is measured on the debt owed at default, whenever the release came.",
+      "followups": [
+        "Would Ames and Baird have been released if they had consented to Corwin's release?",
+        "Would Quinn still be released if the loan officer had honestly believed Hale had no other debts?",
+        "Why does Halberd having no assets not reduce what the sureties owe the bank?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00017.tbs-walkthrough": 1,
+    "TBS-REG-00017.tbs-concepts": 1,
+    "TBS-REG-00017.tbs-key-facts": 1
+  }
+}

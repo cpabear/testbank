@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00019",
+  "hash": "1c80583a9729",
+  "answers": [
+    {
+      "id": "TBS-BAR-00019.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "**Part 1.**\n\n- **Price elasticity of demand, midpoint method.** From the Pricing Test Results, monthly sales fell from 22,000 to 17,000 when the price rose from $45 to $55, with nothing else changing. The midpoint method divides each change by the average of the two values.\n\n| | Change | Average | Percentage change |\n|---|---:|---:|---:|\n| Quantity | -5,000 | 19,500 | -25.64% |\n| Price | $10 | $50 | 20.00% |\n\n  PED = -25.64% ÷ 20.00% = -1.28, or **1.28** in absolute value.\n- **Change in monthly total revenue.** Before: 22,000 × $45 = $990,000. After: 17,000 × $55 = $935,000. Change: **-55,000**.\n- **Change in monthly contribution margin.** Variable cost is $25 in both periods. Before: 22,000 × ($45 - $25) = $440,000. After: 17,000 × ($55 - $25) = $510,000. Change: **70,000**. Revenue fell, but each kettle no longer sold also saved $25 of variable cost.\n- **Cross-price elasticity.** From the Market Notes, measuring each change from its starting value as the row says: Marlow's quantity changed (18,800 - 20,000) ÷ 20,000 = -6%, and the rival's price ($40 - $50) ÷ $50 = -20%. Cross-price elasticity = -6% ÷ -20% = **0.30**.\n- **Net advantage of the travel kettle line.** From the Assembly Bay Options, the line adds $150,000 - $50,000 = $100,000 a year. The bay can have only one use, so compare it with the best alternative, leasing at $84,000: $100,000 - $84,000 = **16,000**. The $600,000 carrying amount is sunk.\n\n**Part 2.**\n\n- **Demand is:** the absolute value of PED, 1.28, exceeds 1, so demand is **Elastic** over the range tested, which is why the price increase lowered total revenue.\n- **The two kettles are:** cross-price elasticity is positive, because a lower rival price drew buyers away from Marlow. They are **Substitutes**.\n- **Tariffs and the cooking program.** The tariffs raise every maker's costs, a decrease in supply, which raises price and lowers quantity. More interest in loose-leaf tea is a change in tastes, an increase in demand, which raises both price and quantity. Both push price up, but they push quantity in opposite directions, so without their sizes the change in quantity is unknown. Answer: **Rises; cannot be determined**.\n- **Opportunity cost of the travel kettle line.** It is the benefit of the best alternative given up: **$84,000 of rent from leasing the bay**. It is not the total of both alternatives, because only one could be chosen, and not the $600,000 carrying amount, which is sunk.\n\nExam technique: when two curves shift at once, write each shift's effect on price and on quantity in two columns; the variable where they agree is determined and the one where they conflict is not.",
+      "followups": [
+        "What is the price elasticity if each change is measured from the starting values instead?",
+        "Should Marlow keep the $55 price even though total revenue fell?",
+        "How would the forecast rise in household incomes change the equilibrium answer?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00019.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Price elasticity of demand** measures how strongly quantity responds to price: the percentage change in quantity demanded ÷ the percentage change in price. It is negative for ordinary goods, so it is usually quoted in absolute value. Above 1 is elastic: quantity moves proportionally more than price, so a price increase lowers total revenue. Below 1 is inelastic, and a price increase raises revenue; exactly 1 is unit elastic. The midpoint (arc) method divides each change by the average of the two values, so the answer is the same whether price rises or falls. Marlow's 1.28 is elastic, and its revenue fell $55,000.\n\n**Elasticity describes revenue, not profit.** Selling fewer units also saves their variable cost. Marlow's revenue fell, but its contribution margin rose $70,000, because each lost sale saved $25. Reading \"elastic, so the price increase was a mistake\" confuses the two.\n\n**Cross-price elasticity** measures how demand for one good responds to the price of another: the percentage change in quantity of good A ÷ the percentage change in price of good B. A positive value means substitutes, since a cheaper rival draws buyers away; a negative value means complements, since a cheaper camping stove sells more fuel; a value near zero means unrelated goods.\n\n**Shifts in supply and demand.** A change in input costs shifts supply; a change in tastes, incomes, the prices of related goods or expectations shifts demand. Less supply raises price and lowers quantity; more demand raises both. When both happen at once, the variable they move the same way (here price) is determined, and the other (quantity) depends on which shift is larger. Do not confuse a shift of a curve with a movement along it: Marlow's own price change moved it along its demand curve.\n\n**Opportunity cost** is the benefit of the best alternative given up. It is not the sum of all the alternatives, since a resource that serves one use gives up only the best of the others, and it is not historical cost. Sunk costs, such as the bay's $600,000 carrying amount, are irrelevant to any choice about the future.",
+      "followups": [
+        "Why does the midpoint method give the same answer whether price rises or falls?",
+        "How does income elasticity tell normal goods from inferior goods?",
+        "What is the difference between a change in demand and a change in quantity demanded?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00019.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "Facts that decide the answers:\n\n- **Prices of $45 and $55 and monthly sales of 22,000 and 17,000** (Pricing Test Results): the elasticity, the revenue change and the margin change.\n- **Variable cost of $25 a kettle in both periods** (Pricing Test Results): it turns the $55,000 revenue decline into a $70,000 rise in contribution margin.\n- **\"Nothing else affecting demand for the kettle changed between the two periods\"** (Pricing Test Results): it lets you attribute the change in quantity to price alone.\n- **The rival's cut from $50 to $40, and Marlow's fall from 20,000 to 18,800 with its own price unchanged** (Market Notes): the cross-price elasticity of 0.30 and the substitutes answer.\n- **Tariffs that raise costs for every kettle maker, and a program that raises interest in kettles** (Market Notes): a decrease in supply and an increase in demand.\n- **The bay's three uses and \"the bay can be put to only one of these uses\"** (Assembly Bay Options): the $84,000 opportunity cost and the $16,000 advantage.\n- **The travel line's $150,000 of contribution margin less $50,000 of added fixed costs** (Assembly Bay Options): its $100,000 benefit.\n\nFacts that change nothing:\n\n- **The $600,000 carrying amount**: sunk, so it is neither an opportunity cost nor part of the advantage.\n- **The $40,000 of storage fees saved**: a real alternative, but not the best one, so it does not enter.\n- **Household incomes forecast to rise about 3%**: the equilibrium question asks only about the tariffs and the cooking program.\n- **The dates**: February through July of Years 2 and 3, and March, Year 1, for the rival's cut. They show each comparison is like for like but enter no computation.\n- **The 1.7-liter size**: it only identifies the product.",
+      "followups": [
+        "Why is the storage option's $40,000 not part of the opportunity cost?",
+        "How would the opportunity cost change if leasing paid only $30,000 a year?",
+        "Why does the 3% rise in incomes not affect the equilibrium question?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00019.tbs-walkthrough": 1,
+    "TBS-BAR-00019.tbs-concepts": 1,
+    "TBS-BAR-00019.tbs-key-facts": 1
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00026",
+  "hash": "1e9c695d63d3",
+  "answers": [
+    {
+      "id": "TBS-FAR-00026.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Read the draft memo one passage at a time against the Wexford Contract Summary, the Wexford Contract Costs ledger and the Email from Controller.\n\n**1. The practical expedient.** ASC 340-40 lets an entity expense incremental costs of obtaining a contract when incurred if the asset's amortization period would be one year or less. The passage says exactly that, so choose **[Original text]**. The $1,500 commission on the six-month landscaping contract was properly expensed under it.\n\n**2. The criteria for costs to fulfill.** A cost to fulfill that no other guidance covers is capitalized only if it relates directly to a contract, generates or enhances resources used to satisfy performance obligations in the future, and is expected to be recovered. The passage states all three, so choose **[Original text]**.\n\n**3. Impairment.** The draft says an impairment loss is reversed when the customer's circumstances improve, which U.S. GAAP does not allow. Choose the revision that compares the carrying amount with the remaining consideration expected less the costs not yet expensed, and says **the loss is not reversed**. Fair value is not the test, and capitalized costs are tested even though they are amortized.\n\n**4. Costs of obtaining the contract.** Go through the cost ledger. The $36,000 commission was payable only because the contract was signed, so it is incremental. The $5,000 of legal fees was payable whether or not Larchmont won, and the $8,000 bonus share depends on the region's total sales and a performance rating, so neither is incremental. Choose **\"the $36,000 commission paid to the account executive,\"**.\n\n**5. Amortization.** The contract summary says management expects Wexford to renew for a further three years, and Larchmont pays no commission on renewals. The commission therefore relates to the renewal too, so choose the revision that amortizes it **over six years, the initial term and the expected renewal**: $36,000 ÷ 6 = $6,000 a year, leaving $30,000 at December 31, Year 2.\n\n**6. The setup costs.** The $54,000 of loading and testing in December, Year 1, relates directly to the Wexford contract, creates a resource Larchmont uses to provide the services, and is expected to be recovered, as the ledger says. It meets all three criteria, so choose the revision that **capitalizes it as a cost to fulfill the contract**. It transfers nothing to Wexford, so it is not a performance obligation, and it came after the contract was signed, so it is not a cost of obtaining it.\n\n**7. The floor-cleaning machines.** ASC 340-40 covers only fulfillment costs that no other guidance covers. Larchmont owns the machines, which last six years and can serve other contracts, so choose **property and equipment, depreciated**.\n\n**8. The rework overtime.** The $9,000 redid work Larchmont's own crew damaged and cannot be billed. Wasted labor not reflected in the contract price is **expensed as incurred**, and it does not change the transaction price.\n\n**9. Deferring revenue.** Capitalizing a cost has no effect on revenue, which is recognized as the services are provided, evenly over the term. Both alternatives are wrong too (one recognizes revenue as cash comes in, the other all at once), so choose **[Delete Text]**.\n\nExam technique: for each cost, ask first whether another standard covers it, then whether it is a cost of obtaining or of fulfilling the contract, and only then apply that category's test.",
+      "followups": [
+        "How much amortization of the commission is expensed in Year 2?",
+        "Over what period should the $54,000 of setup costs be amortized?",
+        "Why is the sales manager's bonus share not an incremental cost?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00026.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "ASC 340-40 sets the rules for two kinds of contract costs. Neither changes revenue; together they decide which costs become assets and when those assets are expensed.\n\n**Costs of obtaining a contract.** Only incremental costs are capitalized: costs the entity would not have incurred had it not obtained the contract, such as a commission payable only on signing. Costs incurred whether or not the contract is won, such as legal fees for a bid, are expensed. A bonus based on broader measures, such as total sales and a performance rating, is not tied to obtaining one contract, so it is expensed too. A practical expedient lets an entity expense incremental costs when the amortization period would be one year or less.\n\n**Costs to fulfill a contract.** First ask whether another standard covers the cost, such as inventory or property and equipment. If one does, follow it. If none does, capitalize the cost only when it relates directly to a contract, generates or enhances resources used to satisfy performance obligations in the future, and is expected to be recovered. Setup work that prepares the entity to serve the customer, without transferring anything to the customer, is the classic example. Wasted labor and materials not reflected in the price, and costs of performance already satisfied, are expensed.\n\n**Amortization.** The asset is amortized on a systematic basis consistent with the transfer of the goods or services it relates to, which can include specific anticipated contracts such as an expected renewal. When no commission is paid on the renewal, the original commission relates to the renewal as well, so the period includes it.\n\n**Impairment.** A loss is recognized when the carrying amount exceeds the consideration still expected for the related goods or services, less the costs of providing them that have not been expensed. Under U.S. GAAP the loss is never reversed.\n\n**Revenue stays separate.** Capitalizing costs does not defer or speed up revenue. Revenue still follows the transfer of services under the five-step model.\n\nThe line most often blurred is between obtaining and fulfilling. A cost incurred after the contract is signed, to get ready to serve it, is a fulfillment cost, even though it feels like part of winning the deal; and a cost of obtaining a contract is never tested against the three fulfillment criteria.",
+      "followups": [
+        "When does a commission paid on renewals shorten the amortization period?",
+        "Why are the floor-cleaning machines outside the scope of ASC 340-40?",
+        "How would an impairment of capitalized contract costs be measured here?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00026.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **\"Payable only because the contract was signed\"** for the $36,000 commission, against **\"payable whether or not Larchmont won the bid\"** for the $5,000 of legal fees. These decide what is incremental.\n- **The bonus basis:** the region's total sales and the manager's performance rating. It is not tied to this contract, so the $8,000 is expensed.\n- **The expected renewal and \"never on renewals\"** in the contract summary. Together they extend the amortization period to six years.\n- **The setup description:** it transfers nothing to Wexford, is used to provide the services, is expected to be recovered, and was done after the December 1 signing. It meets the three fulfillment criteria and is not a cost of obtaining.\n- **The machines:** owned by Larchmont, a six-year life, usable on other contracts. Property and equipment guidance covers them.\n- **\"Not billable to Wexford\"** for the rework overtime. Wasted labor outside the price is expensed.\n- **The six-month landscaping contract and its $1,500 commission.** They show the one-year practical expedient at work, supporting the original text in the first passage.\n\nThe facts that change nothing:\n\n- **The $318,000 of crew wages and supplies.** They are expensed as incurred and the memo does not mention them.\n- **\"Wexford pays on time\" and the expected consideration far above remaining costs.** They tell you no impairment is needed now, but the impairment passage is about the rule, not this year's result.\n- **The $40,000 monthly price and monthly billing.** Revenue follows the services, whatever is done with the costs.\n- **The renewal \"at the rates then in effect.\"** It means the renewal option is not a material right; it does not change the amortization period.\n- **How long the setup cost is amortized.** The memo does not say, and no passage depends on it.",
+      "followups": [
+        "Would the legal fees be capitalized if they were payable only on winning the bid?",
+        "What if Larchmont paid the same commission again on the renewal?",
+        "Why was the landscaping commission properly expensed when paid?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00026.tbs-walkthrough": 1,
+    "TBS-FAR-00026.tbs-concepts": 1,
+    "TBS-FAR-00026.tbs-key-facts": 1
+  }
+}

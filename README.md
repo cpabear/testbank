@@ -13,7 +13,13 @@ text in this repository is original.
 A question bank for each section, written for the 2027 blueprints and tagged by
 blueprint area, skill level and textbook chapter. Each area of a section is a
 practice test on the home page. Each section has 100 multiple-choice questions
-so far.
+and 50 task-based simulations so far, 300 simulations in all. The simulations of
+an area are grouped into practice tests of up to six, two to a testlet.
+
+Each simulation comes with Ask AI's saved answers to its three suggested
+questions (walk through the solution, explain the concepts, and which facts in
+the exhibits matter most), in `ask-ai-answers/`. Its
+[README](ask-ai-answers/README.md) describes the files.
 
 The exam screen, for multiple-choice questions and task-based simulations:
 
@@ -46,8 +52,7 @@ The exam screen, for multiple-choice questions and task-based simulations:
   with Escape), and Close Practice Test leaves at once
 
 The AUD sample test has two testlets of multiple-choice questions and three of
-simulations, two in each. The question banks hold multiple-choice questions only
-so far.
+simulations, two in each.
 
 Not here yet: saved progress, accounts, and simulations that are answered with
 research in the authoritative literature.
@@ -124,6 +129,8 @@ app/
   data/build.ts          helpers for writing questions (p, ul, table, choices)
   data/banks.test.ts     checks every bank against its blueprint
   data/<section>/        one bank per section, e.g. data/aud/index.ts
+  data/tbs/              the practice simulations: helpers (build.ts), the bank
+                         (bank.ts), checks, and data/tbs/<section>/*.ts
   exam/
     ExamShell.tsx        the question page; owns timer, session and windows
     session.ts           answers, responses, reminders, testlet progress (a reducer)
@@ -137,6 +144,8 @@ app/
     spreadsheet/ui/      the window: ribbon, formula bar, grid, tabs, dialogs
 workers/app.ts           the Worker entry
 docs/research/           what each section tests and how its questions read
+docs/writing-simulations.md  how to write a practice simulation
+ask-ai-answers/          Ask AI's saved answers, one file per simulation
 ```
 
 The spreadsheet is written for this project and depends on no spreadsheet
@@ -178,4 +187,30 @@ bank only:
 
 ```bash
 BANK=aud npx vitest run app/data
+```
+
+## Practice simulations
+
+The practice simulations live in `app/data/tbs/<section>/`, ten to a file, each
+with an id such as `TBS-FAR-00001`. `app/data/tbs/bank.ts` finds every file on
+its own, and `exams.ts` groups each area's simulations into practice tests.
+Before writing one, read [docs/writing-simulations.md](docs/writing-simulations.md)
+and [docs/research/tbs-research.md](docs/research/tbs-research.md), which
+describes the AICPA's released simulations.
+
+`npm test` checks each simulation: its id, blueprint area, skill and textbook
+path; its exhibits and responses; that a perfect set of responses scores in
+full; that journal entries balance; and that every response has a rationale. It
+also checks that each simulation has its three saved Ask AI answers and that
+they were written for its current text. To check one file:
+
+```bash
+npm run check-tbs -- app/data/tbs/aud/aud-01.ts
+```
+
+After editing a simulation, record its new hash in its answers once they are
+checked again:
+
+```bash
+npm run check-tbs-answers -- app/data/tbs/aud/aud-01.ts
 ```

@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00025",
+  "hash": "19e2d01fb99d",
+  "answers": [
+    {
+      "id": "TBS-TCP-00025.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Part 1 runs the sale from Graham's side, then from Priya's, then follows Priya's adjustment through to the 2027 land sale. The **Balance Sheet** gives inside basis and value, the **Purchase Agreement Excerpt** gives the price, and the **Email from Tax Manager** gives Graham's basis, the §1245 character, and the §754 election.\n\n**Graham's amount realized.** Cash of $150,000 plus relief from his $25,000 share of the note (agreement item 3). Answer: **$175,000**. His total gain is $175,000 - $100,000 = $75,000.\n\n**Ordinary income under §751(a).** Gain attributable to hot assets is ordinary. Find his share of what each would produce on a sale at fair market value:\n\n| Asset | Basis | FMV | Gain | Graham's 25% | Character |\n|---|---:|---:|---:|---:|---|\n| Receivables | $0 | $140,000 | $140,000 | $35,000 | Ordinary |\n| Equipment (§1245) | 80,000 | 120,000 | 40,000 | 10,000 | Ordinary |\n| Land | 220,000 | 340,000 | 120,000 | 30,000 | Capital |\n| Total | $300,000 | $600,000 | $300,000 | $75,000 | |\n\nA cash-method partnership's receivables have zero basis, and §1245 recapture counts as an unrealized receivable. Answer: **$45,000**.\n\n**Graham's capital gain.** The rest of the $75,000 gain, long-term because he has held the interest since 2015: $75,000 - $45,000. It equals his share of the land's appreciation. Answer: **$30,000**.\n\n**Priya's basis in her interest.** Her cost: $150,000 of cash plus the $25,000 share of the note she takes on, which §752(a) treats as a contribution of money. Answer: **$175,000**.\n\n**Total §743(b) adjustment.** With a §754 election, Priya's adjustment is her outside basis less her share of inside basis: $175,000 - 25% × $400,000. Answer: **$75,000**.\n\n**Adjustment to the receivables, equipment, and land.** Section 755 allocates the adjustment by the gain Priya would be allocated if the partnership sold each asset for fair market value right after she bought. That is the same 25% column as Graham's: receivables **$35,000**, equipment **$10,000**, and land **$30,000**, which total the $75,000.\n\n**Priya's net gain on the 2027 land sale.** The partnership's gain is $360,000 - $220,000 = $140,000, and Priya's 25% share is $35,000. Her $30,000 land adjustment offsets most of it, leaving only the appreciation since she bought in: $35,000 - $30,000. Answer: **$5,000**.\n\n**Part 2: no §754 election.** Without the election, §743(b) applies only if the partnership has a substantial built-in loss, as when the adjusted basis of its property exceeds its value by more than $250,000. Westbrook's property is worth $300,000 more than its basis, a built-in gain, so no adjustment is made. Priya would then be taxed on $35,000 of land gain, most of which she paid Graham for. Answer: **None, because the partnership has no substantial built-in loss**. Hot assets do not trigger an adjustment by themselves, and every transfer does not require one.\n\nExam technique: build one table of each asset's basis, value, and gain, take the transferring partner's share, and use the same column for both §751(a) and the §755 allocation.",
+      "followups": [
+        "How would Graham's ordinary income change if Westbrook used the accrual method?",
+        "How much depreciation can Priya claim on her $10,000 adjustment to the survey equipment?",
+        "What would Priya's gain on the land sale be if Westbrook had no §754 election?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00025.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This simulation tests what happens on both sides when a partner sells an interest: the seller's gain and its character, and the buyer's basis and the adjustment that puts her on the same footing as someone who bought the assets.\n\n**Amount realized and the buyer's basis (§752(d)).** A partner who sells an interest is relieved of his share of partnership liabilities, and that relief is part of the amount realized. The buyer takes the share on, so it is part of her cost. Graham realizes $175,000 and Priya's basis is $175,000. The common mistake is to use the cash alone.\n\n**Hot assets (§751(a)).** The sale of a partnership interest is a capital transaction, except that the part of the gain attributable to unrealized receivables and inventory items is ordinary. Unrealized receivables include a cash-method firm's uncollected fees and the depreciation recapture that would arise on a sale of its equipment. Graham's $75,000 gain splits into $45,000 ordinary and $30,000 capital. It is often confused with §751(b), which deals with distributions that shift hot assets among partners, not sales.\n\n**The §743(b) adjustment.** A buyer of an interest takes an outside basis equal to her price, but the partnership's inside basis does not change. With a §754 election, the partnership adjusts the basis of its property for the buyer alone by the difference between her outside basis and her share of inside basis: $175,000 - $100,000 = $75,000. Without the election, the adjustment is required only when the partnership has a substantial built-in loss. This is confused with §734(b), which follows a distribution and changes the basis of property for all partners.\n\n**Allocating the adjustment (§755).** The adjustment is spread among the assets by the gain or loss the buyer would be allocated if the partnership sold each for fair market value right after the purchase. Priya gets $35,000 on the receivables, $10,000 on the equipment, and $30,000 on the land. An increase to depreciable property is recovered as newly purchased property, and an increase to land reduces her share of gain when the land is sold, so the $35,000 share becomes $5,000.\n\nThe result is that Graham pays tax on the built-in gain once, and Priya is taxed only on appreciation after she bought.",
+      "followups": [
+        "How do the §751(a) rules treat inventory that has not appreciated much in value?",
+        "Why does a §743(b) adjustment belong to Priya alone and not to the other partners?",
+        "What makes a partnership's built-in loss substantial enough to require an adjustment?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00025.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **The $150,000 cash price and Priya taking over the 25% share of the note (agreement item 3):** together they give Graham's $175,000 amount realized and Priya's $175,000 basis.\n- **Graham's $100,000 basis on September 30, including his $25,000 share of the note (email):** it sets his total gain at $75,000.\n- **The cash method:** the receivables have zero basis, so their whole $140,000 value is hot.\n- **The equipment's $80,000 basis and $120,000 value, with §1245 recapture (email and balance sheet):** $40,000 of gain is ordinary, and Graham's 25% is $10,000.\n- **The land's $220,000 basis and $340,000 value:** the capital part of the gain, and the land part of the §743(b) adjustment.\n- **Total inside basis of $400,000:** Priya's 25% share is $100,000, against her $175,000 outside basis.\n- **The §754 election in effect since 2019 (email):** it is the reason Priya gets an adjustment at all.\n- **The expected March 2027 sale for $360,000 (email):** it gives the partnership's $140,000 gain, of which Priya's share is $35,000.\n- **Graham a partner since 2015:** his capital gain is long-term.\n\n**Facts there only to distract**\n\n- **The equipment's $260,000 cost and $180,000 of accumulated depreciation:** only its $80,000 basis and $120,000 value matter, since the recapture is limited to the gain.\n- **The land bought in 2018:** the partnership's holding period does not change the character of Graham's gain on the interest.\n- **The cash of $100,000:** it has no gain or loss, so it carries no adjustment and no hot asset share.\n- **The other partners' consent to the sale:** it makes Priya a partner but changes no amount.\n- **Priya being unrelated:** no related-party rule applies.\n- **The note being recourse:** the balance sheet already says each partner bears 25% of it, so there is no sharing rule to work through.",
+      "followups": [
+        "Would any of Graham's gain be ordinary if the equipment's value had been below its basis?",
+        "How would Priya's §743(b) adjustment change if she had paid $130,000 of cash?",
+        "Would the answers change if Graham had held his interest for only six months?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00025.tbs-walkthrough": 1,
+    "TBS-TCP-00025.tbs-concepts": 1,
+    "TBS-TCP-00025.tbs-key-facts": 1
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00030",
+  "hash": "1ee39cd8755a",
+  "answers": [
+    {
+      "id": "TBS-TCP-00030.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Source and category come first, because the limitation is built from them. The income is in the **Gross Income Schedule**, the costs in the **Deductions Schedule**, and the taxes and their status in **Foreign Taxes and Tax Department Notes**.\n\n**Sales of Ohio-made instruments to German customers.** Income from selling inventory you produced is sourced by where it was produced (§863(b)), not where title passes. Answer: **U.S. source**.\n\n**Resales of purchased components to Canadian distributors.** Purchased inventory is sourced where title passes, Canada. It is active income, and with no foreign office there is no foreign branch. Answer: **Foreign source, general category**.\n\n**Interest on U.S. Treasury notes held in London.** Interest is sourced by the payer's residence. The custodian's location does not matter. Answer: **U.S. source**.\n\n**Interest on the French corporate bonds.** A foreign payer makes it foreign source, and interest is passive. The high-taxed exception would move it to general only if the foreign tax exceeded 21% of the income; $20,000 on $180,000 (after its overhead) is 11.1%. Answer: **Foreign source, passive category**.\n\n**Mexican value added tax.** Only income taxes are creditable, and the notes say VAT is not one. It is still a business expense, even in a year Kestrel credits its income taxes. Answer: **Deduct as a business expense**.\n\n**French withholding tax.** A creditable income tax, and Kestrel elects to credit. Answer: **Credit, subject to the limitation**.\n\n**Swedish withholding tax.** Kestrel owns 30% of Lindqvist AB and deducts the whole dividend under §245A, and §245A(d) denies both a credit and a deduction for foreign taxes on that dividend. Answer: **Neither credit nor deduct**.\n\n**General category foreign-source taxable income.** Overhead of $510,000 is apportioned by gross income other than the dividend ($5,100,000):\n\n| Item | General | Passive |\n|---|---:|---:|\n| Gross income | $1,000,000 | $200,000 |\n| Mexican travel and staff costs | (250,000) | |\n| Mexican VAT | (20,000) | |\n| Canadian selling expenses | (60,000) | |\n| Overhead ($510,000 × share of $5,100,000) | (100,000) | (20,000) |\n| Foreign-source taxable income | $570,000 | $180,000 |\n\nGeneral gross income is $400,000 from Canada plus $600,000 from the Mexican services, sourced where performed. Answer: **$570,000**.\n\n**U.S. income tax before credits.** Gross income $5,400,000 less $2,640,000 of expenses and the $300,000 §245A deduction leaves $2,460,000. At 21%: **$516,600**.\n\n**General category limitation.** U.S. tax × category foreign-source taxable income ÷ worldwide taxable income: $516,600 × $570,000 ÷ $2,460,000. The §245A dividend and its deduction stay out of both, so the fraction is unaffected. Answer: **$119,700**.\n\n**Total foreign tax credit.** General: $150,000 of Mexican tax, limited to $119,700. Passive: the limit is $516,600 × $180,000 ÷ $2,460,000 = $37,800, so all $20,000 of French tax is credited. Each category stands alone, so passive room cannot absorb the Mexican excess: $119,700 + $20,000. Answer: **$139,700**.\n\n**Excess general category taxes.** $150,000 - $119,700. They carry back one year and forward ten, usable only within the general category. Answer: **$30,300**.\n\nExam technique: build a separate column for each category, and because the tax rate is a flat 21%, check each limitation as 21% of that category's foreign-source taxable income.",
+      "followups": [
+        "How would the limitation change if Kestrel had $100,000 of interest expense to apportion?",
+        "What would happen to the French interest if France's tax had been $45,000?",
+        "Could Kestrel deduct its foreign income taxes instead of crediting them, and when would that help?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00030.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This simulation tests the foreign tax credit from the ground up: sourcing income, sorting it into categories, deciding which taxes are creditable, and computing each category's limitation.\n\n**Sourcing.** In plain English, the limitation lets a credit offset only the U.S. tax on foreign income, so you first need to know which income is foreign. Interest is sourced by the payer's residence. Services are sourced where performed. Purchased inventory is sourced where title passes. Inventory the taxpayer produces is sourced entirely where it is produced (§863(b)). That last rule is often confused with the title passage rule: Ohio-made instruments are U.S. source even when title passes in Germany.\n\n**Categories (§904(d)).** The limitation is computed separately for each category so that low-taxed passive income cannot soak up excess credits from high-taxed business income. The main ones for a U.S. company are passive (interest, dividends, rents, royalties) and general (active business income). A foreign branch category applies only to income of a qualified business unit with a fixed place of business abroad, which Kestrel lacks. Passive income that is high taxed, above the highest U.S. rate of 21%, moves to general. This is often confused with the 90% of 21% test of §954(b)(4), which belongs to Subpart F.\n\n**Creditable taxes.** Only foreign income taxes, including withholding taxes on gross income, are creditable. Other taxes such as VAT are deductible business expenses. Under §245A(d), no credit or deduction is allowed for foreign taxes on a dividend that qualifies for the §245A deduction, which requires at least 10% ownership of a foreign corporation and a holding period.\n\n**The limitation (§904).** For each category, the credit cannot exceed U.S. tax × foreign-source taxable income in the category ÷ worldwide taxable income. Expenses are allocated to income they directly relate to and apportioned when they do not. Here the general limit is $119,700 and the passive limit $37,800.\n\n**Carryovers.** Excess credits carry back one year and forward ten, staying in their category, so Kestrel's $30,300 can be used only against future general category room.",
+      "followups": [
+        "How is income from a sale of inventory produced partly abroad sourced under §863(b)?",
+        "Why does an excess credit in one category not offset U.S. tax on another category?",
+        "When does income count in the foreign branch category instead of the general category?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00030.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Instruments made at the Ohio plant (gross income schedule):** produced inventory is sourced where produced, so the German sales are U.S. source.\n- **Components bought from U.S. suppliers, with title passing in Canada:** purchased inventory is sourced in Canada.\n- **Engineering services performed in Mexico:** foreign source, general category, with $250,000 of direct costs and the VAT allocated to them.\n- **Interest paid by the U.S. Treasury versus a French corporation:** the payer decides the source.\n- **No office or fixed place of business abroad, and no CFCs (notes):** no foreign branch category and no inclusions from CFCs to sort.\n- **Overhead apportioned by gross income other than the dividend:** $100,000 to general and $20,000 to passive.\n- **The notes on creditability:** Mexican income tax and both withholding taxes are income taxes; VAT is not.\n- **30% ownership of Lindqvist AB since 2020 and the §245A deduction:** the Swedish tax is barred by §245A(d).\n- **The election to credit and no carryovers:** the credit is limited only by 2026 figures.\n- **Ignore the §250 deduction:** taxable income stays at $2,460,000.\n\n**Facts there only to distract**\n\n- **The notes held by a custodian bank in London:** where securities are held does not change the source of interest.\n- **Title passing in Germany for the instruments:** the title passage rule does not apply to produced inventory.\n- **U.S. suppliers of the Canadian components:** where you bought the goods does not change where you sold them.\n- **U.S.-based engineers:** services are sourced where performed, not by where the workers live.\n- **The $1,800,000 of selling expenses for Ohio-made sales:** U.S. source expenses, so they reduce worldwide income but not foreign-source income.\n- **The $300,000 dividend's size:** it is excluded from the limitation fraction along with its deduction.",
+      "followups": [
+        "Would the German sales become foreign source if the instruments were made in a German plant?",
+        "How would the answers change if Kestrel owned only 8% of Lindqvist AB?",
+        "Does the Mexican VAT reduce foreign-source income even though it is not credited?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00030.tbs-walkthrough": 1,
+    "TBS-TCP-00030.tbs-concepts": 1,
+    "TBS-TCP-00030.tbs-key-facts": 1
+  }
+}

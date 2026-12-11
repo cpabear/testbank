@@ -1,0 +1,47 @@
+{
+  "question": "TBS-ISC-00003",
+  "hash": "049bef225926",
+  "answers": [
+    {
+      "id": "TBS-ISC-00003.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Part 1 takes its facts from the **Settlement Process Summary** and the **Proposals**. The instructions define each measure: annual cost is staff time at $45 an hour plus annual fees, with one-time costs left out, and the 3-year net benefit is three years of savings less the one-time cost.\n\n**Volume first.** 9 sources × 260 business days = 2,340 settlements a year. Every staff-time and fee figure starts here.\n\n1. **Annual cost of the current process.** 2,340 × 30 minutes = 70,200 minutes, or 1,170 hours. 1,170 × $45 = **$52,650**.\n2. **Option A: annual cost.** Exceptions: 2,340 × 10% = 234 settlements × 40 minutes = 9,360 minutes, or 156 hours. Daily review: 260 × 15 minutes = 3,900 minutes, or 65 hours. Staff time: (156 + 65) × $45 = 221 × $45 = $9,945. Add $14,000 of license and support: **$23,945**. The $26,000 build cost is one-time.\n3. **Option A: 3-year net benefit.** Annual saving: $52,650 - $23,945 = $28,705. 3 × $28,705 = $86,115, less the $26,000 build cost = **$60,115**.\n4. **Option B: annual cost.** Fees: 2,340 × $17 = $39,780. Oversight: 120 hours × $45 = $5,400. Total **$45,180**. The $12,000 transition cost is one-time.\n5. **Option B: 3-year net benefit.** Annual saving: $52,650 - $45,180 = $7,470. 3 × $7,470 = $22,410, less $12,000 = **$10,410**.\n\n| Option | Annual cost | Annual saving | One-time cost | 3-year net benefit |\n|---|---:|---:|---:|---:|\n| Current process | $52,650 | | | |\n| A. RPA | $23,945 | $28,705 | $26,000 | $60,115 |\n| B. Keystone | $45,180 | $7,470 | $12,000 | $10,410 |\n\n**Part 2** matches each risk to the control aimed at it. The **Email from Assistant Controller** supplies the facts behind the three RPA risks.\n\n6. **The bot runs under the assistant controller's user ID.** Her ID can post manual journal entries and approve vendor payments, and the logs could not tell the bot's actions from hers. The fix is least privilege: **\"Give the bot its own account with only the access its task needs.\"**\n7. **Ardent's developer raises the matching tolerance.** The tolerance decides which differences post with no one looking, so it is program logic: **\"Route every change to the bot's rules through change management.\"** A daily review of the exception queue would miss a wider tolerance, because those items would no longer reach the queue.\n8. **A portal redesign breaks the download.** The marketplace makes the change, so Pell & Rowan's change management cannot stop it. What catches a failed download within a day is **\"Review the bot's run log and exception queue each business day.\"**\n9. **Pell & Rowan relies on Keystone's controls all year.** Posting and matching affect the financial statements, so the report is a SOC 1 report, and a Type 2 report tests operation over a period: **\"Obtain Keystone's SOC 1 Type 2 report each year.\"** A SOC 2 report addresses the trust services categories, not financial reporting.\n10. **Keystone's controls depend on Pell & Rowan's notices and reviews.** These are complementary user entity controls, and obtaining the report does not perform them: **\"Perform the user entity controls listed in Keystone's report.\"**\n\nOn a cost comparison, write each measure's definition beside the grid before you compute, and keep one-time costs out of every annual figure.",
+      "followups": [
+        "How would Option A's 3-year net benefit change if only 80% of settlements went straight through?",
+        "Why does a daily exception review not catch a wider matching tolerance?",
+        "What is the payback period of each option?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-ISC-00003.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task combines the two process improvements named in I-A-2, robotic process automation and outsourcing, with the controls each one needs.\n\n**Comparing options.** Annual cost is the staff hours an option still needs, at the loaded rate, plus its recurring fees. Annual saving is the current cost less the option's cost, and a 3-year net benefit is three years of savings less the one-time cost of making the change. One-time costs never belong in an annual figure, and the instructions set aside taxes and discounting, so this is a simple undiscounted comparison. RPA comes out far ahead ($60,115 against $10,410) because the bot removes most of the staff time, while Keystone's fee of $17 a settlement keeps most of the cost.\n\n**Robotic process automation.** A software bot performs repetitive, rule-based work through screens and files the way a person would. It suits stable, high-volume work between systems that cannot be connected directly, which is why it matters that none of the portals offers a file transfer or an interface. Its risks are specific, and so are its controls:\n\n- **Its own credentials, with least privilege.** Under a person's ID, the bot can do everything she can, and its actions are indistinguishable from hers in the logs.\n- **Change management over its rules.** A matching tolerance is program logic; changing it changes which items anyone sees.\n- **Monitoring of its output and exceptions.** A bot breaks quietly when a screen it reads changes, so someone must check every day that it ran and what it could not do.\n\n**Outsourcing.** A service organization can do the work at scale, but the company keeps responsibility for the process. Assurance comes from the provider's SOC report. Because posting and matching settlements affect the financial statements, the right report is a **SOC 1** report, and a **Type 2** report, which tests operating effectiveness over a period, rather than a Type 1 report on design at a date. A SOC 2 report covers security, availability, processing integrity, confidentiality, and privacy, not internal control over financial reporting.\n\n**Complementary user entity controls.** A provider's report lists the controls it assumes each user performs, here telling Keystone about new settlement sources and bank accounts and reviewing its monthly summary. The provider's controls achieve their objectives only if the user does its part, so Pell & Rowan must perform them and keep evidence.\n\nThe usual mix-ups are SOC 1 against SOC 2, and preventive against detective: change management cannot prevent an outside party's portal change, so detection is the answer there.",
+      "followups": [
+        "Why would a SOC 1 Type 1 report not be enough for Pell & Rowan?",
+        "What access should the bot's own account have?",
+        "What benefits besides staff time might belong in the comparison?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-ISC-00003.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "For Part 1, the numbers that matter are the volume drivers and the instructions' definitions.\n\n- **9 sources, each settling once every business day, and 260 business days** (Settlement Process Summary). Together they give 2,340 settlements, the base for every staff-time and fee figure.\n- **30 minutes per settlement at $45 an hour.** The current cost of $52,650.\n- **Ardent's 90% straight-through rate, 40 minutes per exception, and 15 minutes of daily review** (Proposals). They give 156 + 65 = 221 hours for Option A.\n- **$14,000 a year against $26,000 one-time** for Option A, and **$17 a settlement plus 120 hours of oversight against $12,000 one-time** for Option B. The instructions put the recurring amounts in annual cost and the one-time amounts only in the 3-year benefit.\n\nFor Part 2:\n\n- **The pilot ran under the assistant controller's ID, which can post manual journal entries and approve vendor payments** (Email). The least-privilege risk.\n- **Ardent's developer can change the $5 tolerance.** A change management risk.\n- **A marketplace redesigned its portal twice last year without notice.** It makes the failure an outside event to detect, not a change Pell & Rowan can control.\n- **Keystone's SOC 1 Type 2 report and the user entity responsibilities it lists** (Proposals). They point to the last two controls.\n\nFacts that change nothing:\n\n- **About $84 million of net deposits.** It shows what is at stake, but no measure uses it.\n- **The staff accountant who left in August.** It may be why the committee wants a change, but the comparison counts the hours the work needs, not the staff on hand.\n- **The two-week length of the pilot.** Only the user ID it ran under matters.\n- **The split between six card processors and three marketplaces.** Only the total of 9 sources enters the arithmetic.",
+      "followups": [
+        "Why is the $84 million of deposits left out of every cost measure?",
+        "Would losing a staff accountant change the annual cost of the current process?",
+        "Which fact shows that the portals cannot be connected to the ERP system directly?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-ISC-00003.tbs-walkthrough": 1,
+    "TBS-ISC-00003.tbs-concepts": 1,
+    "TBS-ISC-00003.tbs-key-facts": 1
+  }
+}

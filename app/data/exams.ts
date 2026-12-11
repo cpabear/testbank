@@ -1,6 +1,8 @@
 import type { Exam } from "~/exam/types";
 import type { Bank, BankArea, SectionCode } from "./bank";
+import type { TbsQuestion } from "~/exam/simulation/types";
 import { audSimulationTestlets } from "./simulations";
+import { sectionSimulations } from "./tbs/bank";
 
 /**
  * Sample content, written for this project. It stands in for the D1 question
@@ -260,11 +262,45 @@ function areaExam(bank: Bank, area: BankArea, index: number): Exam {
   };
 }
 
+/** Time allowed per simulation, about what the exam's own timing leaves for one. */
+const SECONDS_PER_SIMULATION = 18 * 60;
+/** Simulations in a practice set, two to a testlet as in the sample test. */
+const SET_SIZE = 6;
+const PER_TESTLET = 2;
+
+/**
+ * Practice sets of the bank's simulations for one blueprint area: up to six
+ * simulations each, two to a testlet.
+ */
+function simulationExams(bank: Bank, area: BankArea, index: number): Exam[] {
+  const section = bank.section.toLowerCase();
+  const pool = sectionSimulations(bank.section).filter(
+    (s) => s.blueprint?.split("-")[0] === area.code,
+  );
+  const sets: TbsQuestion[][] = [];
+  for (let i = 0; i < pool.length; i += SET_SIZE) sets.push(pool.slice(i, i + SET_SIZE));
+  return sets.map((set, n) => {
+    const id = `${section}-area-${index + 1}-tbs-${n + 1}`;
+    const testlets: TbsQuestion[][] = [];
+    for (let i = 0; i < set.length; i += PER_TESTLET) testlets.push(set.slice(i, i + PER_TESTLET));
+    return {
+      id,
+      title: `${bank.section} Area ${area.code} Simulations ${n + 1}`,
+      subtitle: area.title,
+      durationSeconds: set.length * SECONDS_PER_SIMULATION,
+      testlets: testlets.map((questions, t) => ({ id: `${id}-${t + 1}`, questions })),
+    };
+  });
+}
+
 const groups = [
   { heading: "Sample test", exams: [audSample] },
   ...banks.map((bank) => ({
     heading: `${bank.title} (${bank.section})`,
-    exams: bank.areas.map((area, i) => areaExam(bank, area, i)),
+    exams: [
+      ...bank.areas.map((area, i) => areaExam(bank, area, i)),
+      ...bank.areas.flatMap((area, i) => simulationExams(bank, area, i)),
+    ],
   })),
 ];
 

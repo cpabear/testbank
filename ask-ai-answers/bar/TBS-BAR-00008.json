@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00008",
+  "hash": "006106b45261",
+  "answers": [
+    {
+      "id": "TBS-BAR-00008.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Ashgrove uses normal costing: jobs get actual direct materials, actual direct labor, and overhead at a predetermined rate. Work the items in order; each one feeds the next.\n\n**Part 1**\n\n**Predetermined overhead rate.** From the **Overhead Rate Worksheet**, overhead is applied on direct labor hours: $1,080,000 ÷ 36,000 = **30**. The rate comes from the estimates made before the year, not actual results.\n\n**Actual manufacturing overhead.** Sort the **Year 2 Cost Records** line by line:\n\n| Cost | Classification | Overhead |\n|---|---|---:|\n| Pay for 37,500 hours on jobs at $28 | Direct labor | |\n| Overtime premium (no rush orders) | Overhead | $26,000 |\n| Supervisors, maintenance, material handlers | Indirect labor | 336,000 |\n| Glue, hardware, sandpaper, finishes | Indirect materials | 104,000 |\n| Depreciation of shop equipment | Overhead | 310,000 |\n| Shop utilities | Overhead | 214,000 |\n| Shop rent and insurance | Overhead | 156,000 |\n| Sales commissions, office depreciation, delivery freight | Selling and administrative | |\n| **Total** | | **$1,146,000** |\n\nEnter **1,146,000**. The overtime premium is overhead because the peak season, not any one job, caused it.\n\n**Overhead applied.** Actual hours × rate: 37,500 × $30 = **1,125,000**.\n\n**Underapplied (overapplied) overhead.** $1,146,000 - $1,125,000 = **21,000**, underapplied (a debit balance). Leaving out the overtime premium would show $5,000 overapplied.\n\n**Job costs.** The note under the **Job Cost Summary** says labor is charged to jobs at $28 an hour, so each hour adds $28 + $30 = $58.\n\n| Job | Computation | Cost | Status |\n|---|---|---:|---|\n| 711 | $46,000 + $18,000 + 900 × $58 | $116,200 | Delivered |\n| 802 | $64,000 + 2,200 × $58 | 191,600 | In process |\n| 805 | $52,000 + 1,600 × $58 | 144,800 | Awaiting delivery |\n| 806 | $31,000 + 1,000 × $58 | 89,000 | In process |\n| All other | $1,215,000 + 31,800 × $58 | 3,059,400 | Delivered |\n\n- **Work in process:** Jobs 802 and 806, $191,600 + $89,000 = **280,600**.\n- **Finished goods:** Job 805, **144,800** (completed but not delivered).\n- **Cost of goods sold after closing:** delivered jobs, $116,200 + $3,059,400 = $3,175,600, plus the $21,000 underapplied overhead = **3,196,600**.\n\n**Part 2**\n\n**1. Jobs completed.** Cost of goods manufactured = beginning work in process $46,000 + materials $1,380,000 + direct labor $1,050,000 + overhead applied $1,125,000 - ending work in process $280,600 = $3,320,400. Check: the completed jobs are $3,175,600 delivered + $144,800 for Job 805 = $3,320,400. Debit **Finished Goods $3,320,400**, credit **Work in Process $3,320,400**.\n\n**2. Disposition of the underapplied overhead.** Manufacturing Overhead has a $21,000 debit balance. The worksheet says the balance is closed to cost of goods sold because it is immaterial (here about 1.9% of applied overhead). Debit **Cost of Goods Sold $21,000**, credit **Manufacturing Overhead $21,000**.\n\nIn job order tasks, build each job's cost from materials plus hours × (labor rate + overhead rate), then sort the jobs by status into work in process, finished goods and cost of goods sold.",
+      "followups": [
+        "How would the entry change if the $21,000 were prorated instead of closed to cost of goods sold?",
+        "Why is Job 805 in finished goods rather than cost of goods sold?",
+        "What would the overhead rate be on direct labor cost instead of hours?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00008.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests job order costing under normal costing: classifying manufacturing costs, applying overhead with a predetermined rate, tracking jobs to the right inventory account, and disposing of over- or underapplied overhead.\n\n**Product and period costs.** Product costs are direct materials, direct labor and manufacturing overhead, everything else it takes to run the factory: indirect materials, indirect labor, shop depreciation, utilities, rent and insurance. They go to inventory and reach expense only as cost of goods sold. Selling and administrative costs, such as commissions, office depreciation and freight on deliveries to customers, are period costs and never enter overhead.\n\n**Overtime premium.** Regular pay for hours worked on jobs is direct labor. The overtime premium, the extra paid for overtime hours, is usually overhead, because the general workload caused it and the job that happened to be worked after hours should not bear it. The exception is a rush order: when one customer's demand causes the overtime, the premium is charged to that job. Ashgrove had no rush orders, so the $26,000 is overhead. Treating it as direct labor, or ignoring it, is the classic error.\n\n**Normal costing and the predetermined rate.** Actual overhead is not known until year-end and does not track individual jobs, so overhead is applied as work is done using a rate set in advance: estimated overhead ÷ estimated activity. Jobs get actual hours × that rate. Because the rate rests on estimates, applied overhead rarely equals actual overhead. A debit balance left in Manufacturing Overhead means overhead was underapplied; a credit balance means overapplied.\n\n**Tracking jobs.** Each job's cost accumulates in Work in Process. When finished, it moves to Finished Goods (the cost of goods manufactured), and when delivered, to Cost of Goods Sold. A job's status at year-end tells you which balance it is in. Beginning work in process carries the prior-year costs of the job brought forward.\n\n**Disposition.** At year-end the over- or underapplied balance is closed out. If immaterial, it goes entirely to cost of goods sold: underapplied overhead increases it. If material, it is prorated among work in process, finished goods and cost of goods sold, usually in proportion to the applied overhead in each, so that inventories approximate actual cost.",
+      "followups": [
+        "When is idle time charged to manufacturing overhead rather than direct labor?",
+        "Why use a predetermined rate instead of actual overhead each month?",
+        "How would a rush order change the treatment of the overtime premium?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00008.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **Estimated overhead of $1,080,000 and 36,000 direct labor hours** (**Overhead Rate Worksheet**), with overhead applied on labor hours. They set the $30 rate.\n- **\"No job was a rush order\"** (**Year 2 Cost Records**). This puts the $26,000 overtime premium in overhead, which turns a $5,000 overapplied balance into $21,000 underapplied.\n- **The shop costs** (indirect labor, supplies used, depreciation, utilities, rent and insurance). They make up actual overhead.\n- **37,500 actual hours on jobs at the regular $28 rate.** They give applied overhead ($1,125,000) and direct labor ($1,050,000), and the $58 per hour charged to jobs.\n- **Each job's status** (**Job Cost Summary**). In process (802, 806) is work in process; completed but awaiting delivery (805) is finished goods; delivered (711 and the rest) is cost of goods sold.\n- **Job 711's $46,000 brought forward.** It is the only beginning work in process, and no finished goods were on hand on January 1.\n- **The policy of closing the balance to cost of goods sold** because it has always been immaterial. It decides the second entry.\n\nFacts that change nothing:\n\n- **Estimated direct labor cost of $1,008,000.** Overhead is applied on hours, not labor cost, so this figure is there to tempt a rate of about 107% of labor cost.\n- **Sales commissions, office depreciation and delivery freight.** Selling and administrative costs; including them would overstate overhead by $260,000.\n- **\"Prepared December, Year 1.\"** It confirms the rate comes from estimates, which you would assume anyway.\n- **The total direct materials of $1,380,000.** You need it only for the cost of goods manufactured check, since each job's materials are given.",
+      "followups": [
+        "What would underapplied overhead be if the overtime premium were treated as direct labor?",
+        "Why is delivery freight a selling cost rather than overhead?",
+        "Which job's cost includes overhead applied at the Year 1 rate?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00008.tbs-walkthrough": 1,
+    "TBS-BAR-00008.tbs-concepts": 1,
+    "TBS-BAR-00008.tbs-key-facts": 1
+  }
+}

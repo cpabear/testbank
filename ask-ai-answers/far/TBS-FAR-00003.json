@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00003",
+  "hash": "0909aded40f5",
+  "answers": [
+    {
+      "id": "TBS-FAR-00003.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Take the six items in order. For each, decide the section first, then the amount, remembering the task's rule: amounts in continuing operations go in before tax, amounts in discontinued operations or OCI net of the 25% tax rate in the Memo from Chief Financial Officer.\n\n1. **Earthquake damage: Income from continuing operations, -150,000.** The memo calls the loss unusual in nature and infrequent in occurrence. Since ASU 2015-01, GAAP has no extraordinary items category, so such a loss stays in continuing operations, as its own line or in the notes, before tax. Its tax benefit is part of income tax expense on continuing operations.\n\n2. **Results of operations of the Marine Products division: Discontinued operations, -18,000.** The memo says the division is a component, was sold, and its exit is a strategic shift with a major effect, so its results go to discontinued operations. Build its results from the Marine Products Division Results exhibit, line by line:\n\n| Line | Amount ($) |\n|---|---:|\n| Sales | 1,100,000 |\n| Cost of sales | (820,000) |\n| Selling and administrative expenses of the division | (246,000) |\n| Depreciation, January through August | (40,000) |\n| Interest on the term loan repaid at closing | (18,000) |\n| Pretax loss of the component | (24,000) |\n| Tax benefit, 25% | 6,000 |\n| **Net of tax** | **(18,000)** |\n\nThe interest belongs here because the sale agreement required the loan to be repaid. The $30,000 of corporate head office costs does not: the exhibit's note says those costs continue after the sale, and general corporate overhead is never allocated to discontinued operations. That is why the exhibit's pretax loss of $54,000 is not the answer. Depreciation correctly stops at August 31, when the division was classified as held for sale.\n\n3. **Loss on the sale of the division: Discontinued operations, -67,500.** The memo gives a pretax loss of $90,000; net of tax it is -$90,000 × (1 - 25%) = -$67,500. Discontinued operations for the year total -$18,000 - $67,500 = -$85,500.\n\n4. **Exchange rate change on the Rheinwerk payable: Income from continuing operations, -8,000.** The Foreign Currency Transactions exhibit says the payable is in euros, a foreign currency for a company whose functional currency is the dollar. It was recorded at €200,000 × $1.08 = $216,000 on November 15 and is remeasured at €200,000 × $1.12 = $224,000 at December 31. Brennick owes $8,000 more, a transaction loss in net income. The January 15, Year 3, rate belongs to Year 3.\n\n5. **Exchange rate change on the Lakeshore receivable: No gain or loss is recognized, 0.** The invoice is payable in U.S. dollars, so Brennick collects $150,000 whatever the Canadian dollar does. A foreign customer alone does not create a transaction gain or loss.\n\n6. **Translation adjustment for Brennick de Mexico: Other comprehensive income, -22,000.** Translating a subsidiary's statements from its functional currency, the peso, into the reporting currency produces a translation adjustment, which goes to OCI. The memo says no deferred tax is recorded because the earnings are indefinitely reinvested, so the full $22,000 loss is reported.\n\nExam technique: for each foreign currency item, first find the currency it is denominated in; for discontinued operations, ask of each cost whether it will disappear with the component.",
+      "followups": [
+        "How would Brennick record the Rheinwerk payment on January 15, Year 3?",
+        "What if the buyer had assumed the term loan instead of Brennick repaying it?",
+        "How would the answer change if the division were still held for sale at December 31, Year 2?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00003.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests where items land in the statements of income and comprehensive income, and why.\n\n**Discontinued operations (ASC 205-20).** A disposal is reported in discontinued operations when it is of a component (operations and cash flows clearly distinguished from the rest of the entity), the component is sold or held for sale, and the disposal is a strategic shift that has, or will have, a major effect on operations and financial results. The component's results for the year and the gain or loss on disposal are reported net of tax, below income from continuing operations. Only costs that belong to the component go there: interest on debt the buyer assumes or that must be repaid because of the sale is allocated to it, but general corporate overhead is not, because it does not go away. Once a component is held for sale, it is no longer depreciated.\n\n**Unusual or infrequent items.** An item that is unusual in nature, infrequent in occurrence, or both, stays in income from continuing operations, before tax, shown on its own line or described in a note. The extraordinary items category, which once put such items below continuing operations net of tax, was removed by ASU 2015-01, so a choice that says \"extraordinary\" is never right under current GAAP.\n\n**Intraperiod tax allocation.** Income tax is allocated among continuing operations, discontinued operations and OCI, which is why discontinued items are shown net of their own tax.\n\n**Foreign currency transactions (ASC 830-20).** A receivable or payable denominated in a currency other than the entity's functional currency is remeasured at the spot rate at each balance sheet date, and the change is a transaction gain or loss in net income. A receivable denominated in the functional currency has no exchange risk, even if the customer is foreign.\n\n**Translation (ASC 830-30).** Translating a foreign entity's statements from its functional currency into the reporting currency produces a translation adjustment, reported in OCI and accumulated in equity until the entity is sold or liquidated. The usual confusion is between the two: transaction gains and losses go to net income, translation adjustments to OCI. Whether a deferred tax is recorded on translation depends on whether the subsidiary's earnings are indefinitely reinvested.",
+      "followups": [
+        "What disclosures are required when a component is classified as held for sale?",
+        "When is the translation adjustment reclassified out of AOCI into net income?",
+        "How is a foreign currency receivable remeasured if it is still open at the next year end?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00003.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **The Marine Products division's status** (Memo from Chief Financial Officer): a component, held for sale on August 31, sold on November 30, and a strategic shift with a major effect. All three are needed for discontinued operations.\n- **The $90,000 pretax loss on the sale** (memo), reported net of tax at $67,500.\n- **The interest line** in the Marine Products Division Results exhibit: the sale agreement required the loan to be repaid at closing, which brings the $18,000 into discontinued operations.\n- **The head office costs** in the same exhibit, with the note that they continue after the sale. They come out of the division's results, so the answer is built from a $24,000 pretax loss, not the $54,000 the exhibit totals.\n- **The 25% tax rate** on all taxed items (memo), and **no deferred tax on the translation adjustment** because the Mexican subsidiary's earnings are indefinitely reinvested.\n- **The earthquake loss of $150,000**, unusual and infrequent (memo). The description tempts you toward extraordinary items, but the loss stays in continuing operations before tax.\n- **The currencies of the two open balances** (Foreign Currency Transactions exhibit): Lakeshore pays in U.S. dollars, Rheinwerk is owed in euros. This one fact decides whether there is any gain or loss at all.\n- **The euro rates on November 15 ($1.08) and December 31 ($1.12),** which give the $8,000 loss.\n\nFacts that change no answer:\n\n- **The Canadian dollar rates.** The Lakeshore receivable is in U.S. dollars, so the falling Canadian dollar has no effect on Brennick.\n- **The January 15, Year 3, euro rate of $1.10.** The settlement happens in Year 3 and affects Year 3's income.\n- **The October 1 euro rate of $1.06,** a date before the Rheinwerk purchase.\n- **The buyer's name and the fact that the earthquake was the first in the company's history.** The second only confirms the item is infrequent, which does not move it out of continuing operations.",
+      "followups": [
+        "Why do the Canadian dollar rates not matter if the customer is in Canada?",
+        "What would happen to the head office costs if they ended with the sale?",
+        "Would the earthquake loss be reported net of tax anywhere in the income statement?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00003.tbs-walkthrough": 1,
+    "TBS-FAR-00003.tbs-concepts": 1,
+    "TBS-FAR-00003.tbs-key-facts": 1
+  }
+}

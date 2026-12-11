@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00046",
+  "hash": "1082e23792f0",
+  "answers": [
+    {
+      "id": "TBS-REG-00046.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Thistledown was a C corporation until 2023 and still has accumulated earnings and profits, so its distribution comes out in layers: AAA first, then accumulated E&P, then whatever basis remains, then capital gain (§1368(c)). The **Board Resolution** confirms no election to take E&P first, and the payments are pro rata, 75% to Gwen and 25% to Rafael.\n\n**Part 1: Thistledown's accounts**\n\n**AAA before the distribution: 82,000.** Start from the $20,000 in the **Equity Accounts Workpaper**. AAA increases by income other than tax-exempt income and decreases by deductions and by nondeductible expenses not related to tax-exempt income:\n\n| Item (Schedule K Summary) | Amount |\n|---|---:|\n| AAA, January 1, 2026 | $20,000 |\n| Ordinary business income | 70,000 |\n| Interest income | 3,000 |\n| Section 179 deduction | (10,000) |\n| Nondeductible penalties | (1,000) |\n| AAA before the distribution | $82,000 |\n\nThe $6,000 of tax-exempt interest goes to the other adjustments account instead. The note under the Schedule K Summary says the penalties are unrelated to the tax-exempt income, which is why they reduce AAA.\n\n**AAA at December 31, 2026: 0.** The first $82,000 of the $120,000 distribution comes from AAA, and a distribution cannot take AAA below zero.\n\n**Accumulated E&P at December 31, 2026: 0.** The next $30,000 comes from accumulated E&P and uses it up. The last $120,000 - $82,000 - $30,000 = $8,000 is applied against stock basis.\n\n**Part 2: the shareholders**\n\nEach layer is split by shares:\n\n| Layer | Total | Gwen (75%) | Rafael (25%) |\n|---|---:|---:|---:|\n| AAA: tax free to the extent of basis | $82,000 | $61,500 | $20,500 |\n| Accumulated E&P: dividend | 30,000 | 22,500 | 7,500 |\n| Remainder: basis, then capital gain | 8,000 | 6,000 | 2,000 |\n| Total | $120,000 | $90,000 | $30,000 |\n\nStock basis is increased by all income, tax-exempt income included, before the distribution: $70,000 + $3,000 + $6,000 = $79,000 in total.\n\n- **Gwen Ashby.** Basis before the distribution is $40,000 + 75% × $79,000 = $99,250. Dividend: **22,500**. The AAA layer ($61,500) and the remainder ($6,000) are both within basis, so capital gain is **0**. Year-end basis: $99,250 - $61,500 - $6,000 = $31,750 (the dividend does not reduce basis), then her $750 share of nondeductible expenses and $7,500 share of the §179 deduction: **23,500**.\n- **Rafael Moreau.** Basis before the distribution is $1,000 + 25% × $79,000 = $20,750. Dividend: **7,500**, taxable whatever his basis. The $20,500 AAA layer is tax free and leaves $250 of basis. The $2,000 remainder recovers that $250 and the other **1,750** is capital gain (§1368(b)(2)), long-term because he has held the shares since 2015. Year-end basis: **0**. His $250 share of nondeductible expenses and $2,500 share of the §179 deduction come after distributions and cannot take basis below zero, so the §179 deduction is suspended.\n\n**Exam technique:** compute AAA first, slice the whole distribution into layers, and only then split each layer by ownership and test it against each shareholder's own basis.",
+      "followups": [
+        "How would Rafael's results change if the board had elected to distribute E&P first?",
+        "What is the other adjustments account at December 31, 2026?",
+        "Why does Rafael's $7,500 dividend not reduce his stock basis?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00046.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests how an S corporation that was once a C corporation taxes its distributions, and the two accounts that decide it.\n\n**Why there are layers.** An S corporation's income is taxed to shareholders when earned, so distributing it later should be tax free. Earnings from C corporation years were never taxed to shareholders, so distributing them is a dividend. The accumulated adjustments account (AAA) tracks the first kind of money and accumulated E&P the second.\n\n**AAA.** It starts at zero when the S election takes effect. It increases by income other than tax-exempt income and decreases by losses, deductions (§179 included) and nondeductible expenses not related to tax-exempt income. Distributions reduce it, but not below zero. Tax-exempt income and the expenses related to it go to the other adjustments account, which has no tax effect of its own.\n\n**Ordering (§1368(c)).** For a corporation with accumulated E&P, a distribution comes:\n\n1. From AAA, tax free to the extent of stock basis, reducing basis.\n2. From accumulated E&P, as a dividend that does not reduce basis.\n3. From remaining stock basis, as a tax-free return of capital.\n4. Any excess is capital gain.\n\nWith the consent of every shareholder who receives a distribution, the corporation can elect to take E&P first (§1368(e)(3)); Thistledown's board did not.\n\n**Stock basis.** Basis rises by all income, including tax-exempt income, before distributions; then come distributions, nondeductible expenses, and losses and deductions. That order lets Gwen's basis absorb her layers and leaves Rafael's $2,500 §179 deduction suspended.\n\n**How it applies.** AAA reaches $82,000, the next $30,000 is a dividend, and $8,000 is left for basis. Gwen's large basis absorbs everything that is not a dividend; Rafael's small basis leaves $1,750 of capital gain.\n\n**What it is confused with.** An S corporation with no accumulated E&P skips the AAA and E&P layers: distributions are tax free up to basis, then capital gain. A C corporation's distribution is a dividend first, to the extent of E&P. And AAA and stock basis are not the same number: tax-exempt interest raises basis but not AAA, and AAA is a corporate account while basis is each shareholder's own.",
+      "followups": [
+        "When would an S corporation want to elect to distribute accumulated E&P first?",
+        "How does a year with a net loss change the AAA available for that year's distributions?",
+        "Why does tax-exempt interest increase stock basis but not AAA?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00046.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Equity Accounts Workpaper:** AAA of $20,000 and accumulated E&P of $30,000 from C corporation years. The E&P is why there is a dividend layer at all, and the note that no distribution has come out of it confirms all $30,000 is still there.\n- **Schedule K Summary:** $70,000 of ordinary income and $3,000 of interest (increase AAA), the $10,000 §179 deduction and $1,000 of penalties (decrease AAA), $6,000 of tax-exempt interest (stock basis only) and the $120,000 distribution.\n- **Note under the Schedule K Summary:** the penalties are unrelated to the tax-exempt income, so they reduce AAA rather than the other adjustments account.\n- **Board Resolution:** no election to distribute E&P first, and a pro rata split of $90,000 and $30,000, which is 75% and 25%.\n- **Shares and basis table:** 750 and 250 shares, and January 1 bases of $40,000 and $1,000. Rafael's tiny basis is what produces his $1,750 of capital gain.\n- **\"Held since 2015\":** Rafael's gain is long-term.\n\n**Facts there only to distract**\n\n- **Gwen's $64,000 salary.** It is already deducted in ordinary business income and is wage income to her. It affects neither AAA nor her stock basis beyond that, and the note that it is reasonable only removes any question of recharacterizing it.\n- **Gross receipts of $1,420,000.** Passive investment income is a tiny fraction of that, so there is no passive investment income tax and no threat to the election.\n- **Other adjustments account of $4,000.** It records tax-exempt items and does not decide how the distribution is taxed.\n- **No shareholder loans.** There is no debt basis, and distributions never reduce debt basis anyway.\n- **The S election took effect in 2023.** It explains the E&P. The Schedule K shows no gain on any asset sale, so the built-in gains tax does not come into it.",
+      "followups": [
+        "How would AAA change if the $1,000 of penalties had related to the tax-exempt interest?",
+        "Does Gwen's $64,000 salary affect her stock basis or the AAA?",
+        "Could Thistledown owe tax on its passive investment income for 2026?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00046.tbs-walkthrough": 1,
+    "TBS-REG-00046.tbs-concepts": 1,
+    "TBS-REG-00046.tbs-key-facts": 1
+  }
+}

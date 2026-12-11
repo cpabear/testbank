@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00004",
+  "hash": "04c84cd99e87",
+  "answers": [
+    {
+      "id": "TBS-FAR-00004.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Work the statement of comprehensive income first, then roll each AOCI component forward. Every amount goes in net of the 25% tax rate in the AOCI Workpaper, except the translation adjustment, which has no tax.\n\n1. **Unrealized holding gains on available-for-sale debt securities: 11,250.** Use the Investment Schedule and measure each bond's change in fair value during Year 2, up to the sale for the one sold:\n\n| Bond | From | To | Change ($) |\n|---|---:|---:|---:|\n| Arden (sold September 30) | 212,000 | 218,000 | 6,000 |\n| Bexley | 418,000 | 431,000 | 13,000 |\n| Calder (bought at $150,000 on March 1) | 150,000 | 146,000 | (4,000) |\n| Total before tax | | | 15,000 |\n\n$15,000 × 75% = $11,250. The Calder decline is caused by interest rates, Wexford will not have to sell, and no credit loss is expected, so it stays in OCI.\n\n2. **Reclassification adjustment: -13,500.** The Arden bonds cost $200,000 and sold for $218,000, the $18,000 gain on the Income Statement. Of that gain, $12,000 was in AOCI at January 1 and $6,000 arose in Year 2 (row 1). All of it is now in net income, so it comes out of OCI: -$18,000 × 75% = -$13,500.\n\n3. **Net actuarial loss arising during the year: -21,000.** The Pension Report shows a $28,000 asset loss arising in Year 2. Gains and losses go to OCI when they arise: -$28,000 × 75% = -$21,000.\n\n4. **Amortization of prior service cost: 12,000.** The $16,000 amortized into net periodic pension cost is reclassified out of AOCI, which increases OCI: $16,000 × 75% = $12,000. No net actuarial loss is amortized, because the January 1 loss was inside the corridor.\n\n5. **Foreign currency translation adjustment: -22,000.** The workpaper gives a $22,000 loss with no tax effect.\n\n6. **Comprehensive income: 446,750.** OCI is $11,250 - $13,500 - $21,000 + $12,000 - $22,000 = -$33,250, and $480,000 - $33,250 = $446,750.\n\nNow the AOCI balances at December 31, Year 2, starting from the January 1 balances in the workpaper:\n\n7. **Available-for-sale debt securities: 20,250.** $22,500 + $11,250 - $13,500 = $20,250. Check it directly: the bonds still held cost $550,000 and are worth $577,000, a $27,000 unrealized gain, and $27,000 × 75% = $20,250.\n\n8. **Pension adjustments: -99,000.** -$90,000 - $21,000 + $12,000 = -$99,000. Check: prior service cost is now $80,000 - $16,000 = $64,000 and the net actuarial loss $40,000 + $28,000 = $68,000, so $132,000 × 75% = $99,000 of debit balance.\n\n9. **Total AOCI: -86,750.** -$53,500 + (-$33,250) = -$86,750. By component, $20,250 - $99,000 and translation of $14,000 - $22,000 = -$8,000 give the same total.\n\nExam technique: roll every AOCI component forward on its own and prove each ending balance from the underlying data (fair value less cost, or the pension amounts before tax).",
+      "followups": [
+        "How would the statement look if Wexford showed OCI items before tax with one tax line?",
+        "What entry records the reclassification of the Arden gain when the bonds are sold?",
+        "How would a credit loss on the Calder bonds change OCI and net income?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00004.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests what other comprehensive income is, how items move into and out of it, and how AOCI accumulates in equity.\n\n**Comprehensive income.** It is net income plus OCI: changes in equity from nonowner sources that GAAP keeps out of net income for now. Wexford presents it in a separate statement that starts with net income, one of the two permitted formats (the other is a single continuous statement). Each OCI item is shown net of tax, or before tax with one tax line, and AOCI is shown by component.\n\n**Available-for-sale debt securities (ASC 320).** They are carried at fair value, and unrealized holding gains and losses go to OCI. A decline caused by a credit loss goes to net income through an allowance, but a decline caused by interest rates, with no intent or requirement to sell, stays in OCI, as Calder's does. When a security is sold, its cumulative gain moves into net income, and a reclassification adjustment takes it out of OCI so it is not counted twice. The usual confusion is with equity securities: under ASC 321 those are measured at fair value through net income, so their $9,000 gain is never in OCI.\n\n**Pensions (ASC 715).** Net actuarial gains and losses (including the difference between actual and expected return on plan assets) and prior service cost are recognized in OCI when they arise. As they are amortized into net periodic pension cost, the amortization is reclassified out of AOCI, increasing OCI. A net gain or loss is amortized only to the extent it exceeds the corridor, 10% of the greater of the benefit obligation and plan assets, which is why none was amortized here.\n\n**Translation adjustments (ASC 830).** Translating a foreign subsidiary's statements produces an adjustment in OCI. No deferred tax is recorded when the subsidiary's earnings are indefinitely reinvested.\n\n**AOCI rollforward.** Each component's ending balance is its opening balance plus the year's OCI for that component. Because each balance can also be computed from the underlying data, the rollforward gives a built-in check.",
+      "followups": [
+        "How is the corridor computed, and how much of a net loss above it is amortized?",
+        "Why are changes in equity securities' fair value kept out of OCI under ASC 321?",
+        "What other items besides these three can appear in other comprehensive income?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00004.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **The fair value columns and the Arden sale price** (Investment Schedule). Arden's $212,000 at January 1 and $218,000 at sale, Bexley's $418,000 and $431,000, and Calder's $150,000 cost and $146,000 value produce the $15,000 holding gain.\n- **Amortized cost equal to face** (note under the schedule). It gives Arden's $18,000 realized gain and the $27,000 unrealized gain on the bonds still held.\n- **The Calder note:** the decline is from interest rates, no sale is needed and no credit loss is expected. Without it, part of the decline might belong in net income.\n- **The $28,000 net actuarial loss arising in Year 2 and the $16,000 of prior service cost amortized** (Pension Report).\n- **No amortization of the net actuarial loss**, because the January 1 loss was within the corridor (Pension Report).\n- **The January 1 AOCI balances net of tax, the 25% rate, and the -$22,000 translation adjustment with no tax** (AOCI Workpaper).\n- **Net income of $480,000** (Income Statement), the start of comprehensive income.\n\nFacts that change no answer:\n\n- **Net periodic pension cost of $142,000.** It is already in net income through operating expenses; only its prior service cost component matters, as a reclassification.\n- **Employer contributions of $150,000.** They change plan assets and the funded status, not OCI.\n- **The $9,000 unrealized gain on equity securities.** It is in net income under ASC 321, so it is not an OCI item.\n- **The coupon rates of 5%, 4% and 6%, and the interest and dividend income of $33,000.** Interest is in net income.\n- **The January 1 pension amounts before tax ($80,000 and $40,000).** You can use the net-of-tax balances directly; the gross amounts only let you check the ending -$99,000.\n- **Net sales, cost of goods sold and income tax expense.** They lead to net income, which is given.",
+      "followups": [
+        "Why don't the employer contributions affect other comprehensive income?",
+        "How would the answer change if Wexford intended to sell the Calder bonds before recovery?",
+        "Where does the actual return on plan assets below the expected return show up?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00004.tbs-walkthrough": 1,
+    "TBS-FAR-00004.tbs-concepts": 1,
+    "TBS-FAR-00004.tbs-key-facts": 1
+  }
+}

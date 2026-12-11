@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00046",
+  "hash": "0e6a67de31ac",
+  "answers": [
+    {
+      "id": "TBS-FAR-00046.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "All the numbers are in three exhibits: the **Tax Provision Workpaper** for Year 2, **Deferred Tax Balances** at December 31, Year 1, and the **Email from Tax Director** for the rates. The email sets the rates: Year 2 is taxed at 21%, the 25% rate enacted on November 18, Year 2, applies from Year 3, and every temporary difference reverses in Year 3 or later.\n\n**Taxable income for Year 2: $1,135,000.**\n\n| Item | Amount |\n| --- | --- |\n| Income before income taxes | $1,200,000 |\n| Municipal bond interest (permanent, not taxable) | -$40,000 |\n| Fines (permanent, not deductible) | +$15,000 |\n| Tax depreciation over book ($380,000 - $260,000) | -$120,000 |\n| Warranty expense over claims paid ($90,000 - $60,000) | +$30,000 |\n| Rent taxed when received | +$50,000 |\n| Taxable income | $1,135,000 |\n\n**Current income tax expense: $238,350.** $1,135,000 × 21%, the Year 2 rate.\n\n**Income taxes payable at December 31, Year 2: $18,350.** The estimated payments were debited to the payable, so $238,350 - $220,000 = $18,350.\n\n**Deferred tax liability: $105,000.** The cumulative depreciation difference is $300,000 + $120,000 = $420,000, reversing at 25%: $420,000 × 25% = $105,000.\n\n**Deferred tax asset: $40,000.** The warranty liability is $80,000 + $90,000 - $60,000 = $110,000, and $50,000 of rent has been taxed but not yet earned. ($110,000 + $50,000) × 25% = $40,000. No valuation allowance is needed.\n\n**Deferred income tax expense (benefit): $18,800.** The liability rose $105,000 - $63,000 = $42,000 and the asset rose $40,000 - $16,800 = $23,200, so deferred expense is $42,000 - $23,200 = $18,800.\n\n**Part caused by the change in the tax rate: $8,800.** The opening net taxable difference, $300,000 - $80,000 = $220,000, was measured at 21% and is remeasured at 25%: $220,000 × 4% = $8,800. The other $10,000 is the year's net new differences at 25%: ($120,000 - $30,000 - $50,000) × 25%.\n\n**Part 2: the journal entry**\n\n- Dr Income tax expense $257,150 ($238,350 + $18,800)\n- Dr Deferred tax asset $23,200\n- Cr Deferred tax liability $42,000\n- Cr Income taxes payable $238,350\n\nIncome taxes payable is credited for the whole current tax because the estimated payments were already debited to it; its balance is then the $18,350 still owed. Debits and credits each total $280,350. A check on total expense: ($1,200,000 - $40,000 + $15,000) × 21% = $246,750, plus $8,800 to remeasure the opening balances, plus $40,000 × 4% = $1,600 because the year's net new differences reverse at 25%: $257,150.\n\nExam technique: compute each deferred balance as the cumulative year-end difference times the enacted rate for the years it reverses, then take the change; it is quicker and safer than taxing each year's movements.",
+      "followups": [
+        "How would the answers change if the 25% rate had been enacted in January, Year 3?",
+        "What is Calloway's effective tax rate for Year 2?",
+        "How do the deferred tax balances appear on the December 31, Year 2, balance sheet?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00046.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Two kinds of difference.** A **permanent difference** is income or expense that never enters taxable income, such as tax-exempt municipal interest or a nondeductible fine. It changes current tax but creates no deferred tax. A **temporary difference** is a gap between the book basis and the tax basis of an asset or liability that will reverse. Accelerated tax depreciation leaves the equipment's book basis above its tax basis, a **taxable** difference that produces a deferred tax liability. A warranty liability with a tax basis of zero, and rent taxed before it is earned, are **deductible** differences that produce deferred tax assets.\n\n**Current tax.** Taxable income times the rate for the current year: 21% for Year 2, even though a higher rate has been enacted for later years.\n\n**Deferred tax: the balance sheet approach.** Each deferred balance is the cumulative temporary difference at year-end times the **enacted** rate for the years in which it will reverse. Deferred tax expense is the change in the balances during the year. A rate that is only proposed, like the 18% bill, is ignored until it is enacted.\n\n**Enacted rate changes.** When a new rate is enacted, existing deferred balances are remeasured, and the whole effect goes to income tax expense from continuing operations in the period of enactment, not back to the years the differences arose. Calloway's opening net taxable difference of $220,000 costs $8,800 more at 25% than at 21%. A common mistake is to apply the new rate only to the year's new differences and leave the opening balances at the old rate.\n\n**Valuation allowance.** A deferred tax asset is reduced by an allowance when it is more likely than not that some of it will not be realized. Ample projected taxable income means none is needed here.\n\n**Total expense and the entry.** Total income tax expense is current plus deferred. The entry credits income taxes payable for the current tax, because the estimated payments were debited to it during the year, and records the changes in the deferred accounts. Calloway keeps the asset and the liability in separate ledger accounts; on the balance sheet, deferred taxes of one jurisdiction are netted and shown as noncurrent.",
+      "followups": [
+        "Why are the fines a permanent difference rather than a temporary one?",
+        "When would Calloway need a valuation allowance against its deferred tax asset?",
+        "Why does the rate change go to Year 2 expense instead of the years the differences arose?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00046.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Municipal interest of $40,000 and fines of $15,000** (workpaper): permanent differences that change taxable income but no deferred balance.\n- **Depreciation of $260,000 on the books and $380,000 on the return** (workpaper): $120,000 more taxable difference, raising the deferred tax liability.\n- **Warranty expense of $90,000 against claims paid of $60,000** (workpaper): the warranty liability grows by $30,000, a deductible difference.\n- **$50,000 of rent received December 20 for Year 3, taxable when received** (workpaper): taxed now, a new deductible difference.\n- **Estimated payments of $220,000 debited to income taxes payable** (workpaper): the payable is $18,350, and the entry credits the full $238,350.\n- **Opening differences of $300,000 and $80,000 at 21%** (Deferred Tax Balances): the starting balances of $63,000 and $16,800, and the base for the $8,800 remeasurement.\n- **25% enacted November 18, Year 2, for Year 3 and later; Year 2 at 21%; every difference reverses in Year 3 or later** (email): current tax at 21%, deferred balances at 25%.\n- **Separate ledger accounts for deferred tax assets and liabilities** (task): the entry shows the two changes on separate lines.\n\n**Facts that change nothing**\n\n- **The 18% bill** (email): it passed one house only, so it is not enacted and is ignored.\n- **No valuation allowance needed** (email and Deferred Tax Balances): the $40,000 asset stands in full.\n- **\"Straight-line\" and \"Accelerated\"** (workpaper notes): only the two depreciation amounts matter.\n- **The rent covering January to June, Year 3**: when in Year 3 it is earned does not matter, because every difference reverses at 25%.\n- **One taxing jurisdiction and no uncertain tax positions** (task): they rule out complications rather than add amounts.",
+      "followups": [
+        "What happens to the deferred balances if the 18% bill is enacted in Year 3?",
+        "Why does the rent received in advance create a deferred tax asset?",
+        "Would the entry change if the estimated payments had been debited to prepaid taxes?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00046.tbs-walkthrough": 1,
+    "TBS-FAR-00046.tbs-concepts": 1,
+    "TBS-FAR-00046.tbs-key-facts": 1
+  }
+}

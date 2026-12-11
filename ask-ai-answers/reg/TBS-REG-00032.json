@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00032",
+  "hash": "077f6a007bf0",
+  "answers": [
+    {
+      "id": "TBS-REG-00032.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Start with the rules the task sets: the regular method of Form 2210, payments applied first to any earlier underpayment, a 7% rate, a 365-day year, and the day counts it gives.\n\n**Basis of the required annual payment: 110% of the 2025 tax.** The required annual payment is the lesser of 90% of this year's tax and 100% of last year's tax, raised to 110% when last year's AGI exceeded $150,000. The **2025 Return Summary** shows AGI of $172,000 for a full 12-month year, so the prior-year figure is 110%. Compare:\n\n- 90% × $38,400 (total tax on the **2026 Draft Return Summary**) = $34,560\n- 110% × $30,000 (the 2025 tax) = $33,000\n\nThe lesser is 110% of the 2025 tax.\n\n**Required annual payment: $33,000.**\n\n**Required installment for each due date: $8,250**, which is $33,000 ÷ 4.\n\n**Underpayments.** Withholding of $12,000 is treated as paid in four equal parts, $3,000 on each due date, whenever Mia's employer actually withheld it. The **Record of 2026 Payments** says the couple made no election to use the actual dates, so the $5,000 withheld in December changes nothing. Estimated payments count on their own dates. Apply each date's payments to the oldest shortfall first:\n\n| Due date | Paid (withholding + estimate) | To earlier shortfall | Left for this installment | Underpayment |\n|---|---:|---:|---:|---:|\n| April 15, 2026 | $3,000 + $4,000 = $7,000 | $0 | $7,000 | $1,250 |\n| June 15, 2026 | $3,000 + $4,000 = $7,000 | 1,250 | 5,750 | 2,500 |\n| September 15, 2026 | $3,000 + $6,000 = $9,000 | 2,500 | 6,500 | 1,750 |\n| January 15, 2027 | $3,000 + $9,000 = $12,000 | 1,750 | 10,250 | 0 |\n\nSo the answers are **$1,250**, **$2,500**, **$1,750** and **$0**. A cumulative check gives the same result: paid $7,000, $14,000, $23,000 and $35,000 against required $8,250, $16,500, $24,750 and $33,000. The January payment leaves $2,000 to spare, but an overpayment does not reach back to earlier periods.\n\n**Total underpayment penalty: $100.** Each shortfall bears the penalty from its due date until the payment that cures it, which here is always the next due date:\n\n- $1,250 × 7% × 61/365 = $14.62\n- $2,500 × 7% × 92/365 = $44.11\n- $1,750 × 7% × 122/365 = $40.95\n\nThe total is $99.68, rounded to $100. Theo's email assumes no penalty because total payments of $35,000 exceed last year's tax, but the test is per installment and the prior-year figure for this couple is 110%.\n\n**Alternative facts: No penalty, because withholding is treated as paid in equal parts on the four due dates.** With no January estimate and withholding of $21,000, withholding still counts as $21,000 ÷ 4 = $5,250 on each date, although $14,000 of it came out in December. Cumulative payments are $9,250, $18,500, $29,750 and $35,000, against required amounts of $8,250, $16,500, $24,750 and $33,000, so every installment is covered. Extra withholding late in the year cures earlier quarters; a late estimated payment does not.\n\nExam technique: set out the installments as cumulative paid against cumulative required; the gaps are the underpayments, and the table catches errors in carrying a shortfall forward.",
+      "followups": [
+        "Why doesn't the $2,000 overpayment in January reduce the earlier underpayments?",
+        "How would electing to use the actual withholding dates change the penalty here?",
+        "What would the penalty be if the Laurents' 2025 AGI had been $150,000 or less?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00032.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Why estimated tax exists.** Tax is meant to be paid as income is earned. Wages carry withholding; self-employment income does not, so a self-employed person pays quarterly estimates on April 15, June 15, September 15 and January 15. Paying too little too late brings a penalty that works like interest on each shortfall for the time it is outstanding.\n\n**The required annual payment.** A taxpayer avoids the penalty by paying, on time, at least the lesser of 90% of the current year's tax or 100% of the prior year's tax. If the prior year's AGI exceeded $150,000 ($75,000 married filing separately), the prior-year figure becomes 110%. The prior-year test needs a prior return covering a full 12 months. These thresholds are in the statute, not indexed, which is why the task does not state them. Separately, no penalty applies if the tax after withholding and refundable credits is under $1,000; for the Laurents it is $38,400 - $12,000 = $26,400. Here the lesser amount is $33,000, or $8,250 a quarter.\n\n**Installment by installment.** The test is not whether the year's total payments reached the required amount. Each due date needs its 25% share. A payment goes first to the oldest unpaid shortfall, and the penalty on each shortfall runs from its due date until a payment cures it. That is why the Laurents owe $100 although they paid $35,000 against a $33,000 requirement: their payments were back-loaded.\n\n**Withholding is spread evenly.** Unless the taxpayer elects to use the actual dates, all of the year's withholding is treated as paid in four equal parts on the due dates. Estimated payments count when made. This makes withholding the better way to catch up late in the year: $9,000 more withheld in December counts as $2,250 paid on each due date, curing the early quarters, while a $9,000 January estimate helps only from January.\n\n**The penalty computation.** Underpayment × annual rate × days outstanding ÷ 365. The real rate is the federal short-term rate plus 3 percentage points, set each quarter; the task fixes it at 7% for simplicity. The penalty is not deductible.\n\n**The rule it is confused with.** The annualized income installment method lets a taxpayer whose income came late in the year reduce the early required installments to match income actually earned. It might have helped Theo, whose business did better than expected, but the task rules it out, so every installment is 25% of the required annual payment.",
+      "followups": [
+        "When does the annualized income installment method lower the early installments?",
+        "Does a taxpayer who had no tax liability in 2025 owe any penalty for 2026?",
+        "Why is extra withholding better than a late estimated payment for catching up?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00032.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "These facts decide the answers:\n\n- **2025 AGI of $172,000** on the **2025 Return Summary**. It is above $150,000, so the prior-year safe harbor is 110% of last year's tax, $33,000, not 100% ($30,000).\n- **2025 total tax of $30,000 for a full 12-month year.** The base of the prior-year test and the condition for using it.\n- **2026 total tax of $38,400**, including self-employment tax, on the **2026 Draft Return Summary**. Ninety percent of it is $34,560, higher than $33,000, so the prior-year figure wins.\n- **Withholding of $12,000 and no election** (Record of 2026 Payments). With no election, the timing ($7,000 through November and $5,000 in December) is irrelevant: $3,000 counts on each due date.\n- **The four estimated payments and their dates**: $4,000, $4,000, $6,000 and $9,000. The back-loaded pattern creates the three underpayments.\n- **The task's method**: regular method, oldest shortfall first, 7%, 365 days, and the day counts of 61, 92 and 122. Together they fix the penalty at $100.\n- **The alternative's $21,000 of withholding** with no January estimate. Spread evenly, $5,250 a date covers every installment.\n\nFacts that change nothing:\n\n- **Theo's email.** His belief that beating last year's tax in total avoids a penalty is the trap: the test is per installment, and his prior-year figure is 110%, not 100%.\n- **The 2027 forecast.** It matters for planning next year's payments, not for the 2026 penalty.\n- **2025 taxable income, withholding and estimated payments** ($139,800, $10,800 and $19,000). Only 2025 AGI and total tax matter.\n- **2026 AGI of $214,500.** The 110% rule looks at the prior year's AGI, not the current year's.\n- **The $3,400 balance due with the return.** The penalty depends on when tax was paid, not on what is left to pay. The $1,000 exception looks at tax less withholding, $26,400, so it does not apply either.\n- **The April 10, 2026 filing date of the 2025 return.** It confirms a prior-year return exists but changes no amount.",
+      "followups": [
+        "Would the answers change if the Laurents had elected to use actual withholding dates?",
+        "Why does 2026 AGI not decide whether the 110% rule applies?",
+        "How should the Laurents figure their 2027 estimated payments if income drops?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00032.tbs-walkthrough": 1,
+    "TBS-REG-00032.tbs-concepts": 1,
+    "TBS-REG-00032.tbs-key-facts": 1
+  }
+}

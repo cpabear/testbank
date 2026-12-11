@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00029",
+  "hash": "1d39bc4e392b",
+  "answers": [
+    {
+      "id": "TBS-BAR-00029.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Start from the Separate Financial Statements, then apply each item in the Intercompany Schedule. Intercompany transactions are eliminated in full, whatever the ownership percentage; only the attribution of income to the noncontrolling interest depends on the 80%.\n\n**Sales.** Item 3: Tolland sold $800,000 to Mercer Valley (upstream). Item 4: Mercer Valley sold $500,000 to Tolland (downstream). $9,000,000 + $4,000,000 - $800,000 - $500,000 = **$11,700,000**.\n\n**Cost of goods sold.** Combine, remove the intercompany purchases, then adjust for intercompany profit in inventory.\n\n| Step | Amount |\n| --- | --- |\n| Combined, $5,400,000 + $2,600,000 | $8,000,000 |\n| Less intercompany sales | ($1,300,000) |\n| Add upstream profit in ending inventory, $200,000 × 30% | $60,000 |\n| Add downstream profit in ending inventory, $100,000 × 20% | $20,000 |\n| Less upstream profit in beginning inventory, $150,000 × 30% | ($45,000) |\n| Consolidated cost of goods sold | $6,735,000 |\n\nProfit in ending inventory has not yet been earned by the group, so it raises cost of goods sold; profit in beginning inventory is realized this year as those goods are sold outside, so it lowers it. The downstream sales began in Year 3, so there is no downstream beginning inventory.\n\n**Inventory at December 31, Year 3.** $1,300,000 + $700,000 - $60,000 - $20,000 = **$1,920,000**, the group's cost.\n\n**Consolidated net income.** Item 1: the equipment was worth $400,000 more than its carrying amount, with 8 years left, so consolidated depreciation rises by $400,000 ÷ 8 = $50,000 a year. The dividend income ($160,000) and the intercompany interest ($30,000 each way, item 5) are eliminated. $11,700,000 - $6,735,000 - ($2,100,000 + $700,000 + $50,000) = **$2,115,000**.\n\n**Net income attributable to the noncontrolling interest.** Start from Tolland's $670,000 and adjust for what is Tolland's: the step-up depreciation and Tolland's own upstream profits. $670,000 - $50,000 - $60,000 + $45,000 = $605,000, and 20% × $605,000 = **$121,000**. The downstream profit was earned by Mercer Valley, so it does not touch the noncontrolling interest.\n\n**Net income attributable to Mercer Valley.** $2,115,000 - $121,000 = **$1,994,000**. As a check: Mercer Valley's income without the dividend, $1,690,000 - $160,000 = $1,530,000, plus 80% × $605,000 = $484,000, less the $20,000 downstream profit, is $1,994,000.\n\n**Noncontrolling interest at December 31, Year 3.** Item 2 gives the opening balance of $1,640,000. Add the share of income and subtract the dividends paid to the outside shareholders, 20% × $200,000 = $40,000: $1,640,000 + $121,000 - $40,000 = **$1,721,000**.\n\n**Dividends paid to the noncontrolling shareholders.** Select **Financing activities outflow**. The noncontrolling interest is part of consolidated equity, so a dividend to its holders is a distribution to owners of the group. Only the $160,000 paid to Mercer Valley stays inside the group and is eliminated.\n\n**Exam technique:** label each intercompany item upstream or downstream before you compute anything, because only upstream items reach the noncontrolling interest.",
+      "followups": [
+        "Why does profit in beginning inventory reduce consolidated cost of goods sold?",
+        "How would the noncontrolling interest's income change if the $60,000 profit were downstream?",
+        "What elimination entry removes the $160,000 of dividend income?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00029.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests how consolidated statements present a parent and its 80%-owned subsidiary as one economic entity.\n\n**Full elimination.** The group cannot sell to itself, lend to itself, or pay itself dividends. Intercompany sales and purchases, interest, loans and dividends are removed in full, in both directions, even though the parent owns only 80%. The noncontrolling interest changes to whom income is attributed, not the line items.\n\n**Unrealized intercompany profit.** When one company sells inventory to the other at a markup and the goods are still on hand at year-end, the group has not earned that profit. It is removed from inventory and added to cost of goods sold, so ending inventory is stated at the group's cost. Profit left in beginning inventory, deferred last year, is realized this year as the goods are sold outside the group, so it reduces cost of goods sold.\n\n**Upstream and downstream.** A downstream sale (parent to subsidiary) produces profit in the parent's books, so its elimination falls entirely on the parent's shareholders. An upstream sale (subsidiary to parent) produces profit in the subsidiary's books, so its elimination is shared with the noncontrolling interest in proportion to ownership. This is the point most often missed: candidates eliminate the profit correctly but charge downstream profit to the noncontrolling interest, or forget the upstream adjustments, including the profit realized from beginning inventory.\n\n**Acquisition-date fair value adjustments.** Under U.S. GAAP the noncontrolling interest is measured at fair value at acquisition, and the step-up of the subsidiary's assets belongs to all its owners. Extra depreciation on the step-up therefore reduces the income shared with the noncontrolling interest.\n\n**The noncontrolling interest in income and equity.** Its share of net income is its percentage of the subsidiary's income, adjusted for the step-up and for upstream profits. Its equity balance rolls forward: the beginning balance, plus its share of income, less dividends paid to its holders.\n\n**Cash flows.** The consolidated statement of cash flows reports dividends paid to noncontrolling shareholders as a financing outflow, because they are payments to owners of the consolidated entity. Dividends paid within the group never leave it and are eliminated.",
+      "followups": [
+        "Why is upstream intercompany profit shared with the noncontrolling interest?",
+        "Where is the noncontrolling interest presented in the consolidated balance sheet?",
+        "Would the eliminations change if Mercer Valley used the equity method in its own books?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00029.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **80% ownership** (task and item 1). It sets the noncontrolling interest's 20% share.\n- **The equipment step-up of $400,000 with 8 years left** (item 1). It adds $50,000 of depreciation, shared with the noncontrolling interest.\n- **The noncontrolling interest of $1,640,000 at January 1, Year 3** (item 2). The start of its roll-forward.\n- **Upstream sales of $800,000 at a 30% margin, with $150,000 in beginning and $200,000 in ending inventory** (item 3). They give $60,000 of profit deferred and $45,000 realized, both shared with the noncontrolling interest.\n- **Downstream sales of $500,000 at a 20% margin, beginning in Year 3, with $100,000 in ending inventory** (item 4). $20,000 deferred, charged to Mercer Valley only, with no beginning balance.\n- **The $500,000 loan at 6%** (item 5). Its $30,000 of interest income and expense cancel in consolidation.\n- **Tolland's $200,000 of dividends** (item 6). $160,000 is eliminated against Mercer Valley's dividend income; $40,000 reduces the noncontrolling interest and is a financing outflow.\n- **The separate income statements and inventories.** The starting point for every consolidated amount.\n\n**Facts that change nothing**\n\n- **Mercer Valley's stock price of $42.** Nothing in consolidation is measured at the parent's share price.\n- **The investment carried at cost, and no pushdown accounting by Tolland.** The investment is eliminated either way, and the step-up is added in consolidation.\n- **Goodwill has not been impaired.** It confirms there is no impairment charge to add.\n- **The $1,500,000 fair value of the noncontrolling interest at acquisition.** Its effect is already in the $1,640,000 opening balance.\n- **The loan's principal.** It cancels against the receivable on the balance sheet but affects no amount asked.",
+      "followups": [
+        "Why doesn't the intercompany loan change consolidated net income?",
+        "Where does the $45,000 of profit in beginning inventory come from?",
+        "How would a goodwill impairment be split between Mercer Valley and the noncontrolling interest?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00029.tbs-walkthrough": 1,
+    "TBS-BAR-00029.tbs-concepts": 1,
+    "TBS-BAR-00029.tbs-key-facts": 1
+  }
+}

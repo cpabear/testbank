@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00006",
+  "hash": "0f7768201b2c",
+  "answers": [
+    {
+      "id": "TBS-FAR-00006.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Prepare the seven worksheet entries in order. Each one starts from the pre-closing trial balances, so revenues, expenses and dividends are still open accounts, and Selby's retained earnings is still its January 1 balance.\n\n**1. Investment elimination.** The Acquisition Memo gives the price, $1,150,000, and Selby's equity at January 1, Year 2: common stock $300,000, additional paid-in capital $200,000 and retained earnings $450,000, a total of $950,000. The equipment was worth $120,000 more than its carrying amount, and goodwill is the rest: $1,150,000 - $950,000 - $120,000 = $80,000.\n\n| Account | Debit ($) | Credit ($) |\n|---|---:|---:|\n| Common stock, Selby | 300,000 | |\n| Additional paid-in capital, Selby | 200,000 | |\n| Retained earnings, Selby | 450,000 | |\n| Equipment | 120,000 | |\n| Goodwill | 80,000 | |\n| Investment in Selby | | 1,150,000 |\n\nHarrow uses the cost method, so its investment account is still $1,150,000, and Harrow owns 100%, so there is no noncontrolling interest.\n\n**2. Dividends.** Debit Dividend income $60,000; credit Dividends declared, Selby $60,000. The Intercompany Activity exhibit says Harrow recorded the $60,000 as dividend income, and the trial balances show both amounts. Within the group the dividend only moves cash, so both sides come out.\n\n**3. Depreciation of the step-up.** Debit Depreciation expense $15,000; credit Accumulated depreciation $15,000. Selby depreciates the equipment on its old carrying amount, so the group needs $120,000 ÷ 8 = $15,000 more each year.\n\n**4. Intercompany sales.** Debit Sales $240,000; credit Cost of goods sold $240,000. Harrow's $240,000 of sales to Selby are not sales to outsiders. The entry removes them from sales and removes the same amount from cost of goods sold, where Selby's purchase cost flowed.\n\n**5. Unrealized profit in ending inventory.** Debit Cost of goods sold $18,000; credit Inventory $18,000. Harrow's gross profit was $240,000 - $180,000 = $60,000, which is 25% of the selling price. Selby still holds $72,000 of that fabric, so $72,000 × 25% = $18,000 of profit is unearned. The entry brings the inventory down to Harrow's cost, $54,000.\n\n**6. Intercompany balance.** Debit Accounts payable $45,000; credit Accounts receivable $45,000. Selby owes Harrow $45,000, and a group cannot owe itself.\n\n**7. Land appraisal.** Check the No Entry Required box. Selby's assets were remeasured to fair value once, at the acquisition date. A later appraisal does not write land up under GAAP, and the land had no acquisition-date adjustment, so there is nothing to record.\n\nCompared with the two companies' incomes added together, the entries reduce consolidated income by the $60,000 of dividend income, the $15,000 of extra depreciation and the $18,000 of deferred profit; entries 4 and 6 change no income at all. Consolidated sales are $5,600,000 + $1,900,000 - $240,000 = $7,260,000, and consolidated inventory is $845,000 + $396,000 - $18,000 = $1,223,000.\n\nExam technique: after each entry, check that debits equal credits and say in a few words what the group would report without it; if the answer is \"nothing different,\" no entry is needed.",
+      "followups": [
+        "What would the Year 3 worksheet entry for the $18,000 of profit in beginning inventory be?",
+        "How would entry 1 change in Year 3, when Selby's retained earnings is no longer $450,000?",
+        "How would the entries differ if Harrow had used the equity method in its own books?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00006.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests the mechanics of the consolidation worksheet for a wholly owned subsidiary in the first year after its acquisition.\n\n**The worksheet.** Consolidation is done on a worksheet that adds the parent's and subsidiary's trial balances line by line and posts elimination entries, so the totals show what the group would report as one company. The entries are never posted to either company's books, so the investment elimination, and the depreciation of fair value adjustments, are made again every year.\n\n**The investment elimination.** Under the acquisition method, the group records the subsidiary's identifiable assets and liabilities at acquisition-date fair value, and any excess of the price over their fair value is goodwill. On the worksheet, the parent's investment account is replaced by the subsidiary's equity, the fair value step-ups and goodwill. With 100% ownership there is no noncontrolling interest. (The acquisition method itself is a BAR topic; FAR tests the worksheet entries.)\n\n**Cost method in the parent's books.** Under the cost method, the parent records dividends from the subsidiary as dividend income, and the investment account stays at cost. The worksheet eliminates the dividend income against the subsidiary's dividends declared. Under the equity method, the parent would instead have equity in earnings and a changing investment account, which the worksheet eliminates; the consolidated result is the same either way.\n\n**Depreciation of step-ups.** The subsidiary depreciates its old carrying amounts, so the worksheet adds depreciation on the step-up over the asset's remaining life.\n\n**Intercompany sales and unrealized profit.** Sales within the group are eliminated in full, with the same amount out of cost of goods sold. Profit on goods still held inside the group at year end is unrealized: it is removed from inventory and added to cost of goods sold until the goods are sold to outsiders. Compute it with the seller's gross profit percentage of the selling price; confusing it with a markup on cost is the most common error.\n\n**Intercompany balances.** Receivables and payables between the companies are eliminated, with no effect on income.\n\n**No later revaluation.** After the acquisition date, the subsidiary's assets are carried at their acquisition-date amounts less depreciation. A rise in fair value is not recorded.",
+      "followups": [
+        "How would the investment elimination change if Harrow had bought only 80% of Selby?",
+        "Why is a markup on cost different from a gross profit percentage of the selling price?",
+        "When would a bargain purchase gain appear instead of goodwill?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00006.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the entries:\n\n- **The price of $1,150,000, Selby's equity of $950,000 by account, the $120,000 equipment step-up and the 8-year remaining life** (Acquisition Memo). They give entry 1, the $80,000 of goodwill and entry 3's $15,000.\n- **The cost method** (Acquisition Memo). It means dividends are in Harrow's income and the investment is still at cost, so entry 2 debits dividend income.\n- **100% ownership** (all 30,000 shares). No noncontrolling interest appears in any entry.\n- **Harrow's sales to Selby of $240,000 at a cost of $180,000** (Intercompany Activity). They give entry 4 and the 25% gross profit rate.\n- **$72,000 of that fabric still in Selby's inventory** (Intercompany Activity). It gives entry 5's $18,000.\n- **Selby's $45,000 owed to Harrow** (Intercompany Activity), entry 6.\n- **Selby's pre-closing retained earnings of $450,000 and the $60,000 of dividends and dividend income** (Selected Trial Balance Accounts), which confirm entries 1 and 2.\n\nFacts that change no entry:\n\n- **Selby's Year 2 net income of $210,000.** Under the cost method, with no noncontrolling interest, no entry depends on it; Selby's revenues and expenses simply carry into the consolidated totals.\n- **The December 31, Year 2, land appraisal.** GAAP does not revalue land after the acquisition date, so entry 7 is No Entry Required.\n- **The goodwill impairment test.** It found no impairment, so there is no impairment entry.\n- **Harrow's own balances**, such as its $250,000 of dividends, $3,240,000 of retained earnings and its own land and equipment. They are not eliminated.\n- **The other trial balance amounts,** such as accounts receivable and inventory totals, matter only for the consolidated balances, not for the entries.",
+      "followups": [
+        "Why doesn't Selby's $210,000 of net income need its own worksheet entry?",
+        "How would the unrealized profit entry change if Selby had sold the fabric to Harrow instead?",
+        "What if the land, rather than the equipment, had been stepped up at the acquisition date?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00006.tbs-walkthrough": 1,
+    "TBS-FAR-00006.tbs-concepts": 1,
+    "TBS-FAR-00006.tbs-key-facts": 1
+  }
+}

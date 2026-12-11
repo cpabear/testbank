@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00040",
+  "hash": "09d1f56041ea",
+  "answers": [
+    {
+      "id": "TBS-TCP-00040.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Part 1 is a subsidiary liquidation under §332, Part 2 runs the same contribution through §351 and §721, and Part 3 tests the §351 control rule.\n\n**Part 1, gain Tidewater recognizes.** Tidewater Supply Inc.: Liquidation shows Larkin owned 90% since 2015, so §332 applies to Larkin, and under §337 Tidewater recognizes no gain or loss on what it distributes to its 80% parent: the warehouse and equipment. Property distributed to a minority shareholder is treated as sold. Eva Strand received the vacant land: $100,000 - $40,000 = **$60,000** of gain. A loss on such property would not have been allowed.\n\n**How Larkin is taxed.** Under §332 Larkin recognizes no gain or loss, even though it receives $1,500,000 - $600,000 = $900,000 of net assets for stock with a $350,000 basis, and under §334(b) it takes Tidewater's basis in each asset: **No gain or loss, and a carryover of Tidewater's basis in each asset received**. Its stock basis simply disappears.\n\n**Larkin's basis in the warehouse.** Carryover basis: **$480,000**.\n\n**Part 2, gain Larkin recognizes on contributing the warehouse.** Proposal for Harborline Logistics says the warehouse (basis $480,000, FMV $1,200,000) comes with a $600,000 mortgage.\n\n- **Corporation.** Larkin and Odell transfer property and will own 90%, so §351 applies. Gain is recognized for boot or for liabilities in excess of basis. The mortgage, taken out in 2019 for an addition, had a business purpose, so §357(b) does not apply, but §357(c) does: $600,000 - $480,000 = **$120,000**.\n- **LLC.** Section 721 has no control test. Larkin is relieved of the $600,000 mortgage but is allocated a $408,000 share of it, which the exhibit gives, so its net relief is $192,000, treated as a distribution of money. That is less than its $480,000 basis: **$0**.\n\n**Larkin's basis in its stock or LLC interest.**\n\n| Item | Corporation | LLC |\n|---|---:|---:|\n| Basis of the warehouse | $480,000 | $480,000 |\n| Liabilities taken over | (600,000) | (600,000) |\n| Gain recognized | 120,000 | 0 |\n| Share of the entity's mortgage | 0 | 408,000 |\n| **Basis** | **$0** | **$288,000** |\n\nA partner keeps a share of the entity's debt in basis; a shareholder never does.\n\n**Ordinary income Pruitt recognizes.**\n\n- **Corporation.** Stock received for services is ordinary income at FMV. The corporation's net assets would be $1,200,000 + $300,000 - $600,000 = $900,000, so his 10% is worth **$90,000**.\n- **LLC.** A profits interest that meets the IRS safe harbor is not taxed on receipt; Pruitt would get nothing if the LLC liquidated at once: **$0**.\n\n**Part 3, does §351 apply?** Control means the transferors of property own at least 80% of the voting stock and of each other class right after the exchange. Larkin and Odell transfer property and own 60% + 30% = 90%. Pruitt transfers only services, which are not property, so his 10% does not count toward control, but it does not spoil the exchange: **Yes, because Larkin and Odell, who transfer property, together own 90% of the stock, at least the 80% needed for control**.\n\nExam technique: whenever mortgaged property goes into a new entity, compare the liability with the property's basis first; that one comparison decides the §357(c) gain in a corporation and usually explains why the partnership form is tax-free.",
+      "followups": [
+        "What is Harborline Logistics Inc.'s basis in the warehouse under Option 1?",
+        "How is the $408,000 share of the nonrecourse mortgage worked out under the §752 regulations?",
+        "What are Eva Strand's gain and her basis in the vacant land?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00040.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Liquidating a subsidiary (§§332, 337, 334(b)).** When a parent owns at least 80% of a subsidiary's voting power and value and the subsidiary distributes all its property in complete liquidation, the parent recognizes no gain or loss on its stock, and the subsidiary recognizes none on property it distributes to the parent. The parent takes the subsidiary's basis in each asset and its tax attributes. Minority shareholders get no such shelter: the subsidiary recognizes gain (but not loss) on property it distributes to them, and they have capital gain or loss under §331, with an FMV basis. Students often give the parent an FMV basis, as in an ordinary liquidation.\n\n**Forming a corporation (§351).** Transfers of property for stock are tax-free if the transferors of property own at least 80% of the voting stock and of each other class immediately afterward. A person who contributes only services is not a transferor: the shares count in the total but not toward control. Liabilities the corporation assumes are not boot unless they lack a business purpose (§357(b)), but liabilities in excess of the property's basis are gain (§357(c)). The shareholder's stock basis is the property's basis, less liabilities assumed, plus gain recognized.\n\n**Forming a partnership (§721).** Contributions of property for a partnership interest are tax-free with no control test. Liabilities work differently: the contributing partner is treated as receiving money for the liabilities the partnership takes over and as contributing money for the share of the partnership's liabilities allocated back to him. Only net relief above basis is gain. For a nonrecourse mortgage on contributed property, the §752 regulations allocate first each partner's share of partnership minimum gain (none at formation), then any gain the contributor would recognize under §704(c) if the property were sold for the debt, then the rest by profit shares, which is why Larkin keeps a large share.\n\n**Equity for services.** Stock issued for services is ordinary income at its FMV. A partnership capital interest for services is too, but a profits interest that meets the IRS safe harbor is not taxed when received, because it would receive nothing in an immediate liquidation.\n\n**Choosing the entity.** For property carrying debt above its basis, the partnership form usually avoids the §357(c) gain and leaves the contributor with basis, while the corporation taxes the excess and leaves zero basis.",
+      "followups": [
+        "Would a profits interest still escape tax if Pruitt sold it within two years?",
+        "Why does stock issued only for services not count toward the 80% control test?",
+        "What tax attributes does Larkin inherit from Tidewater in the §332 liquidation?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00040.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Larkin, a C corporation, owned 90% of Tidewater since 2015** (Tidewater Supply Inc.: Liquidation). That meets the 80% test, so §332 and §337 apply to Larkin's share.\n- **The vacant land (basis $40,000, FMV $100,000) went to Eva Strand** (liquidation exhibit). It is the only distribution on which Tidewater recognizes gain: $60,000.\n- **The warehouse's $480,000 adjusted basis** (liquidation exhibit). It carries over to Larkin, and it is the basis compared with the mortgage in Part 2.\n- **The $600,000 mortgage, taken out in 2019 to pay for an addition** (liquidation exhibit). It has a business purpose, so only §357(c) applies, giving $120,000 of gain in a corporation.\n- **Odell contributes $300,000 of cash; Pruitt contributes only services** (Proposal for Harborline Logistics). Larkin and Odell are the transferors, with 90%.\n- **Pruitt's fully vested 10% stock versus a safe-harbor profits interest** (Proposal). The stock is $90,000 of income; the profits interest is none.\n- **Larkin's $408,000 share of the mortgage under §752** (Proposal). It cuts Larkin's net relief to $192,000 and sets its LLC basis at $288,000.\n- **\"Ignore depreciation since March 31, 2026\"** (Proposal). It keeps the warehouse's basis at $480,000 for Part 2.\n\n**Facts that change nothing**\n\n- **Larkin's $350,000 basis in its Tidewater stock.** Under §332 it simply disappears; it is not Larkin's basis in anything it received.\n- **The $1,200,000 FMV of the warehouse.** It sets the value of Pruitt's shares but not Larkin's basis or gain.\n- **The equipment (basis $120,000, FMV $300,000).** It goes to Larkin tax-free and is not part of the new business.\n- **Eva Strand's $25,000 stock basis.** It decides her own §331 gain, which no response asks for.\n- **The profit and capital splits in Option 2 (two-thirds and one-third of capital).** They matter only through the $408,000 share the exhibit already gives.",
+      "followups": [
+        "Would Tidewater recognize a loss if the land given to Eva had been worth less than its basis?",
+        "How would Larkin's result change if the mortgage had no business purpose?",
+        "Would §351 still apply if Pruitt received 25% of the stock for services?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00040.tbs-walkthrough": 1,
+    "TBS-TCP-00040.tbs-concepts": 1,
+    "TBS-TCP-00040.tbs-key-facts": 1
+  }
+}

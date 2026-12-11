@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00025",
+  "hash": "15fde1ac7539",
+  "answers": [
+    {
+      "id": "TBS-FAR-00025.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Start by finding the test for each line in the Email from Controller: kitchenware is costed by FIFO, so it uses the lower of cost and net realizable value (NRV); furniture is costed by LIFO, so it uses the lower of cost or market. Each item is tested separately.\n\n**Part 1, kitchenware.** NRV is the estimated selling price less the costs to complete and sell.\n\n| Item | Cost | NRV | Reported |\n| --- | ---: | ---: | ---: |\n| K1 | $48,000 | $62,000 - $5,000 = $57,000 | $48,000 |\n| K2 | $90,000 | $88,000 - $6,500 = $81,500 | $81,500 |\n| K3 | $30,000 | $37,500 - $3,500 = $34,000 | $30,000 |\n\n**K1** stays at cost, **$48,000**. **K2** is written down by $8,500 to **$81,500**. **K3:** the note says the knife sets were written down to $30,000 at December 31, Year 1. That became their cost, and a write-down is not reversed, so they stay at **$30,000** although NRV has recovered to $34,000.\n\n**Part 2, furniture.** Market is replacement cost, but no higher than the ceiling (NRV) and no lower than the floor (NRV less the normal profit margin). Take the middle of the three, then report the lower of cost and market.\n\n| Item | Ceiling | Floor | Replacement | Market | Cost | Reported |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: |\n| F1 | $112,000 | $97,000 | $104,000 | $104,000 | $120,000 | $104,000 |\n| F2 | $70,000 | $61,000 | $80,000 | $70,000 | $68,000 | $68,000 |\n| F3 | $52,000 | $42,000 | $38,000 | $42,000 | $54,000 | $42,000 |\n\n**F1:** ceiling $130,000 - $18,000 = $112,000; floor $112,000 - $15,000 = $97,000. Replacement cost of $104,000 lies between, so market is **$104,000**. It is below the $120,000 cost, so the tables are reported at **$104,000**, a $16,000 write-down. The $11,000 of finishing work is already inside the $18,000.\n\n**F2:** ceiling $82,000 - $12,000 = $70,000; floor $70,000 - $9,000 = $61,000. Replacement cost of $80,000 is above the ceiling, so market is **$70,000**. Cost of $68,000 is lower, so the chairs stay at **$68,000**.\n\n**F3:** ceiling $60,000 - $8,000 = $52,000; floor $52,000 - $10,000 = $42,000. Replacement cost of $38,000 is below the floor, so market is **$42,000**. It is below the $54,000 cost, so the bookcases are reported at **$42,000**, a $12,000 write-down.\n\n**Part 3, the entry.** The write-downs total $8,500 + $16,000 + $12,000 = $36,500. Harrowgate's policy is to debit a loss and credit inventory directly, so debit **Loss on inventory write-down $36,500** and credit **Inventory $36,500**. Nothing is recorded for the knife sets' recovery.\n\nExam technique: for lower of cost or market, set the ceiling, floor and replacement cost side by side and pick the middle value before you compare with cost.",
+      "followups": [
+        "Why is market for the chairs the ceiling rather than replacement cost?",
+        "Could the write-down have been charged to cost of goods sold instead?",
+        "At what amount would the bookcases be reported if they were costed by FIFO?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00025.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "Inventory is carried at cost unless its value falls below cost; then it is written down and the loss is recognized in the period of the decline. Which test measures that value depends on the cost method.\n\n**Lower of cost and net realizable value (LCNRV).** Inventory measured by FIFO, average cost or any method other than LIFO and the retail inventory method is compared with NRV: the estimated selling price less reasonably predictable costs of completion, disposal and transportation. Replacement cost and normal profit play no part. Harrowgate's kitchenware uses this test.\n\n**Lower of cost or market (LCM).** LIFO and retail inventory keep the older test. Market is replacement cost, limited by a ceiling of NRV and a floor of NRV less a normal profit margin, so in practice it is the middle of the three values. The reported amount is the lower of cost and market. The ceiling keeps inventory from being carried above what it will bring in; the floor keeps a write-down from being so deep that a later sale shows an abnormal profit. The furniture, on LIFO, uses this test.\n\nThe usual mistake is to use the wrong test: replacement cost for FIFO inventory would drop the mixers to $76,000, and NRV alone for LIFO inventory would leave the bookcases at $52,000.\n\n**Item by item.** The test may be applied to items, categories or the whole inventory, consistently. Harrowgate applies it to each item, so the chairs' cushion below market does not offset the losses on other items.\n\n**No reversal.** A year-end write-down creates a new cost basis. If the value later recovers, the write-down is not reversed and no gain is recognized, so the knife sets stay at $30,000 though their NRV is back to $34,000.\n\n**Recording.** A write-down can be credited directly to inventory or to a valuation allowance, and charged to cost of goods sold or to a separate loss. Harrowgate's policy settles it: a loss account and a direct credit to inventory.\n\nRemember which items the two tests share: NRV is the whole test for FIFO inventory but only the ceiling for LIFO inventory.",
+      "followups": [
+        "Why does LIFO inventory still use the lower of cost or market test?",
+        "Can an inventory write-down be reversed within the same fiscal year?",
+        "What changes if the test were applied to the furniture line as a whole?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00025.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **The cost method of each line** in the Email from Controller: FIFO for kitchenware, LIFO for furniture. This alone decides which test applies.\n- **Estimated selling price and costs to complete and sell.** They give NRV, the whole test for kitchenware and the ceiling for furniture.\n- **Normal profit margin,** used only for the furniture floor.\n- **Replacement cost,** used only for furniture market. It makes F2's market the ceiling and F3's market the floor.\n- **The note on the knife sets.** The Year 1 write-down to $30,000 is the new cost basis, and the recovered selling price does not restore the original $36,000.\n- **\"We apply the measurement test to each item separately.\"** No item offsets another.\n- **The write-down policy:** debit loss on inventory write-down and credit inventory, with no valuation allowance.\n\nThe facts that change nothing:\n\n- **Replacement cost and normal profit for the kitchenware.** They are given for every item, but the FIFO test ignores them. K1's replacement cost of $44,000 is below its cost, yet no write-down follows.\n- **The $11,000 of finishing work on the dining tables.** It is already inside the $18,000 of costs to complete and sell; deducting it again would understate NRV.\n- **The $41,000 LIFO reserve.** It measures the gap between LIFO and FIFO cost, not market.\n- **The supplier's 6% price increase effective February 1, Year 3.** It comes after year-end and does not change the December 31 replacement cost.\n- **The knife sets' original cost of $36,000.** It is history; the basis is now $30,000.",
+      "followups": [
+        "Why is the $11,000 of finishing work not deducted a second time?",
+        "How would a valuation allowance change the Part 3 journal entry?",
+        "Does the LIFO reserve ever enter the lower of cost or market test?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00025.tbs-walkthrough": 1,
+    "TBS-FAR-00025.tbs-concepts": 1,
+    "TBS-FAR-00025.tbs-key-facts": 1
+  }
+}

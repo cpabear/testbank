@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00015",
+  "hash": "01cbb4e4c401",
+  "answers": [
+    {
+      "id": "TBS-BAR-00015.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The three decisions are independent. In each, keep only the costs and revenues that differ between the alternatives.\n\n**Make or buy the seal housing** (Component Cost Report).\n\n- **Relevant cost per unit of making.** Materials ($9.00), labor ($7.00) and variable overhead ($3.00) stop if Halvard buys. Of the $320,000 of fixed overhead, only the supervisor's $80,000 salary goes away: $80,000 ÷ 40,000 = $2.00 a unit. Relevant cost: $9.00 + $7.00 + $3.00 + $2.00 = **$21.00**. The other $6.00 a unit of depreciation and general plant costs continues either way.\n- **Change in operating income if Halvard buys and leases out the space.**\n\n| Item | Annual amount |\n|---|---:|\n| Costs avoided: $21.00 × 40,000 | $840,000 |\n| Rent from the floor space | $60,000 |\n| Benefit of buying | $900,000 |\n| Purchase cost: $21.50 × 40,000 | ($860,000) |\n| Increase in operating income | $40,000 |\n\n  The answer is **$40,000**. Comparing the $27.00 full cost with $21.50 would overstate the saving at $220,000.\n- **Highest price.** Buying breaks even when the price equals the avoidable cost plus the rent forgone, per unit: $900,000 ÷ 40,000 = **$22.50**.\n\n**Special order for Model 40 pumps** (Email from VP of Sales).\n\n- **Contribution margin lost.** Capacity is 50,000 and regular sales are 44,000, so 6,000 pumps are idle. The distributor wants all 10,000 or none, so 4,000 regular pumps are displaced, each with a margin of $180 - $110 = $70: 4,000 × $70 = **$280,000**.\n- **Change in operating income.** The order's variable cost is $110 - $10 commission + $4 fittings = $104, so it earns 10,000 × ($140 - $104) = $360,000. Less the $280,000 lost: **$80,000**. Total fixed overhead of $1,500,000 does not change.\n- **Lowest price.** Incremental cost plus the displaced margin per order unit: $104 + $280,000 ÷ 10,000 = $104 + $28 = **$132.00**.\n\n**Lease or buy the test benches** (Lease Quote).\n\nLeasing is an alternative to borrowing, so discount the after-tax cash flows at the after-tax cost of debt: 8% × (1 - 25%) = 6%, where the four-period annuity factor is 3.465.\n\n- **Leasing.** $124,000 × (1 - 25%) = $93,000 a year, × 3.465 = **$322,245**.\n- **Buying.** Depreciation of $400,000 ÷ 4 = $100,000 a year saves $25,000 of tax a year, worth $25,000 × 3.465 = $86,625. At 6%, the after-tax payments on the loan are worth exactly the $400,000 borrowed, so buying costs $400,000 - $86,625 = **$313,375**.\n- **Decision.** Buying costs $8,870 less in present value. Choose **Buy: its after-tax cost has the lower present value**. Avoiding the initial outlay is no advantage, because the loan finances the purchase, and undiscounted totals ignore timing and taxes. Maintenance is the same under both, so it drops out.\n\nExam technique: for each decision, write the two alternatives side by side and strike out every line that is the same in both; what is left decides.",
+      "followups": [
+        "How would the special order change if Halvard had 10,000 pumps of idle capacity?",
+        "Why do the after-tax loan payments have a present value of exactly $400,000?",
+        "What would the make-or-buy answer be if the floor space had no other use?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00015.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "All three decisions use relevant costing: compare only future amounts that differ between the alternatives.\n\n**Avoidable and unavoidable costs.** In a make-or-buy decision, the variable production costs and any fixed costs that stop (here the supervisor who would be laid off) are relevant. Fixed costs that continue, such as depreciation and general plant costs, are not, even though they appear in the cost per unit. Comparing the $27.00 full cost with a $21.50 quote is the classic error.\n\n**Opportunity cost.** When buying frees a resource that has another use, the benefit given up by making is a cost of making. The $60,000 of rent raises the effective cost of making to $22.50 a unit, which is the most Halvard could pay.\n\n**Special orders and capacity.** With enough idle capacity, an order is worth taking when its price exceeds its incremental cost. When it needs more than the idle capacity, the margin on the regular sales it displaces becomes an opportunity cost. The minimum price is the incremental cost per unit plus the lost margin ÷ the order's units. Costs the order avoids (the commission) come out, new costs (the fittings) go in, and fixed overhead per unit is irrelevant when total fixed overhead does not change. Because the distributor sells where Halvard does not, regular prices are not at risk.\n\n**Lease or buy.** A lease commits the company to fixed payments, much like a loan, so leasing is compared with borrowing to buy, and both alternatives' after-tax cash flows are discounted at the after-tax cost of debt. Lease payments are deductible. For buying, the depreciation tax shield reduces the cost, and the after-tax loan payments discounted at the after-tax borrowing rate equal the amount borrowed, so the cost of buying is the price less the present value of the tax shield. Choose the lower present value of cost. Discounting at the pretax 8% or at a cost of capital, or comparing undiscounted totals, misstates the comparison.\n\n**Qualitative factors.** Quality and reliability of supply in a make-or-buy decision, and the risk of obsolescence in lease or buy, can tip a close call, but the task asks for the quantitative answer.",
+      "followups": [
+        "Why is the after-tax cost of debt the discount rate in a lease-or-buy decision?",
+        "Which qualitative factors matter most in a make-or-buy decision?",
+        "When does fixed overhead become relevant to a special order?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00015.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "Facts that decide the answers:\n\n- **The supervisor's $80,000 salary would end if Halvard stopped making the housing** (Component Cost Report): the only avoidable fixed cost, $2.00 a unit.\n- **The rest of the fixed overhead \"would continue\"** (Component Cost Report): $6.00 a unit that is not relevant.\n- **Brisk's $21.50 price and the $60,000 of rent for the floor space** (Component Cost Report): the purchase cost and the opportunity cost of making.\n- **Capacity of 50,000, regular sales of 44,000, and \"all 10,000 or none\"** (Email from VP of Sales): together they displace 4,000 regular pumps.\n- **\"Any regular orders the plant could not fill would be lost for good\"**: the displaced sales are lost, not delayed, so their $70 margin is a real cost.\n- **Variable cost of $110 including a $10 commission not paid on the order, plus $4 of fittings**: the order's $104 variable cost.\n- **The distributor sells only where Halvard does not**: no effect on regular prices.\n- **The 8% borrowing rate and 25% tax rate** (Lease Quote): the 6% discount rate, whose factor is 3.465.\n- **Deductible lease payments and straight-line depreciation over four years** (Lease Quote): the $93,000 after-tax payment and the $25,000 tax shield.\n\nFacts that change nothing:\n\n- **Total cost to make of $27.00 and the $8.00 fixed overhead line**: full cost, not avoidable cost.\n- **Fixed manufacturing overhead of $30 a pump at capacity**: total fixed overhead does not change with the order.\n- **The 8% and 10% factors**: wrong rates for a lease-or-buy comparison.\n- **Halvard maintains the benches under either alternative**: the same in both, so it cancels.\n- **The three-year term of Brisk's offer**: each answer is annual, so the term does not enter.",
+      "followups": [
+        "Why is only the supervisor's salary an avoidable fixed cost?",
+        "Would the special order answer change if lost regular sales could be made up later?",
+        "Why does maintenance not enter the lease-or-buy comparison?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00015.tbs-walkthrough": 1,
+    "TBS-BAR-00015.tbs-concepts": 1,
+    "TBS-BAR-00015.tbs-key-facts": 1
+  }
+}

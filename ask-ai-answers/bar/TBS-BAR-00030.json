@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00030",
+  "hash": "0032ee5b5ccf",
+  "answers": [
+    {
+      "id": "TBS-BAR-00030.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Read the Hedge Designation Memo first. It designates the swap as a fair value hedge of the note's benchmark rate risk, qualifies the hedge for the shortcut method, and sets the policies: net settlements adjust interest income, gains and losses go to their own accounts and are presented in interest income, and hedge adjustments to the note are not amortized while the hedge is in place. Then take the entries in order.\n\n**Entry 1, January 1, Year 1.** Both legs of the swap are at 5% (Note and Swap Terms, with SOFR set at 5.0% for Year 1), so its fair value is $0 and nothing is exchanged. Check **No Entry Required**; the designation is documented, not recorded.\n\n**Entry 2, the swap at December 31, Year 1.** The Valuation Report shows SOFR reset to 6.0% and a swap fair value of $73,336, an asset: Crestmoor will receive 1% more than it pays on $4,000,000, $40,000 a year, in each of the two remaining years, and $73,336 is the present value of those receipts at 6%. The Year 1 settlement was zero, because SOFR was 5%. In a fair value hedge the change goes to earnings: debit Interest rate swap **$73,336**; credit Gain on interest rate swap **$73,336**.\n\n**Entry 3, the note at December 31, Year 1.** The note's carrying amount is adjusted for the change in its fair value caused by the hedged risk, and under the shortcut method that change equals the swap's: debit Loss on hedged note receivable **$73,336**; credit Note receivable **$73,336**. Of the $118,000 total decline, $44,664 came from Saltmarsh's credit spread. That is not the hedged risk, the note is carried at amortized cost, and the allowance did not change, so it is not recorded.\n\n**Entry 4, net settlement at December 31, Year 2.** SOFR was 6% for Year 2. Crestmoor receives $4,000,000 × 6% = $240,000 and pays $4,000,000 × 5% = $200,000, a net $40,000 received. The policy records it in interest income: debit Cash **$40,000**; credit Interest income **$40,000**.\n\n**Entry 5, the swap at December 31, Year 2.** After the settlement, SOFR resets to 4.5%, and the swap is a $19,139 liability: Crestmoor will pay 0.5% more than it receives in Year 3, $20,000, worth $19,139 today. Because the settlement went to interest income, the swap still carries $73,336, so it moves from a $73,336 asset to a $19,139 liability, a decrease of $73,336 + $19,139 = $92,475: debit Loss on interest rate swap **$92,475**; credit Interest rate swap **$92,475**.\n\n**Entry 6, the note at December 31, Year 2.** The fall in rates raised the note's fair value, and under the shortcut method by the same amount: debit Note receivable **$92,475**; credit Gain on hedged note receivable **$92,475**.\n\n**Carrying amount of the note at December 31, Year 1.** $4,000,000 - $73,336 = **$3,926,664**. It is not $4,000,000 - $118,000, because the credit-related decline is not recognized.\n\n**Interest income for Year 2, including hedge gains and losses.**\n\n| Component | Amount |\n| --- | --- |\n| Interest on the note, $4,000,000 × 5% | $200,000 |\n| Net swap settlement | $40,000 |\n| Gain on hedged note receivable | $92,475 |\n| Loss on interest rate swap | ($92,475) |\n| Interest income | $240,000 |\n\n**$240,000** is 6% of $4,000,000, the SOFR rate for Year 2: the hedge has turned the fixed-rate note into a SOFR-based asset.\n\n**Exam technique:** in a fair value hedge, record the derivative and the hedged item as a mirrored pair of entries; under the shortcut method, the two amounts are always equal.",
+      "followups": [
+        "How would the Year 1 entries differ if this were a cash flow hedge?",
+        "Why does the Year 2 swap adjustment absorb the $40,000 settlement?",
+        "What is the note's carrying amount at December 31, Year 2?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00030.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests a fair value hedge of a fixed-rate asset with an interest rate swap.\n\n**The exposure and the hedge.** A fixed-rate note receivable loses value when market rates rise, because its 5% coupon is worth less than new loans pay. Crestmoor swaps its fixed rate for a floating one: it pays 5% fixed and receives SOFR. When rates rise, the swap gains what the note loses, and the pair behaves like a SOFR-based asset. Hedging the fair value of a recognized asset or liability with a fixed rate makes this a **fair value hedge**.\n\n**Fair value hedge accounting.** Two things happen each period, both in earnings. The swap is carried at fair value, with its change in earnings, and the hedged item's carrying amount is adjusted for the change in its fair value caused by the hedged risk. The two changes offset, and both are presented in the same line as the hedged item's earnings, here interest income. The hedged item is adjusted only for the designated risk, the benchmark rate. Other changes, such as a wider credit spread, follow the item's usual accounting, which for a note at amortized cost means nothing unless the credit loss allowance changes. Confusing this with a cash flow hedge, where the swap's change goes to other comprehensive income and the hedged item is not adjusted, is the classic error.\n\n**The shortcut method.** When the swap's terms mirror the hedged item (notional equal to principal, zero fair value at inception, the same settlement formula each period, matching maturity, no prepayment option), the entity may assume the hedge is perfectly effective. The change in the hedged item's fair value for the hedged risk is then taken to equal the swap's change, so the entries are mirror images.\n\n**Net settlements and basis adjustments.** Crestmoor's policies settle two choices. Each net settlement adjusts interest income, so the swap's fair value adjustment afterward includes the settlement's effect. The note's hedge adjustments are not amortized while the hedge lasts, so the note's adjustments simply mirror the swap's changes. With those policies, Year 2 interest income is $240,000, the 6% SOFR rate the hedge was meant to deliver.\n\n**No entry at inception.** A swap at market rates has no fair value when it is entered into, so on day one there is only the designation and its documentation, which must be in place at that date for hedge accounting to apply.",
+      "followups": [
+        "What happens to the note's hedge adjustments if the hedge is discontinued?",
+        "Why is the credit spread change left out of the note's hedge adjustment?",
+        "Which terms of the swap and the note qualify the hedge for the shortcut method?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00030.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Designation as a fair value hedge of benchmark (SOFR) rate risk** (Hedge Designation Memo). The swap's changes go to earnings, and the note's carrying amount is adjusted.\n- **The shortcut method.** The note's adjustment for the hedged risk equals the swap's change in fair value each year: $73,336 and $92,475.\n- **The policy on net settlements.** The $40,000 received for Year 2 is credited to interest income, and the swap is then adjusted from its $73,336 carrying amount to its fair value.\n- **Gains and losses in their own accounts, presented in interest income, and no amortization of hedge adjustments while the hedge is in place.** They decide the accounts used and keep the note's Year 2 adjustment equal to the swap's.\n- **Both swap legs at 5% on January 1, Year 1, and a $0 fair value** (Note and Swap Terms). No entry at inception.\n- **SOFR of 6.0% for Year 2 and 4.5% for Year 3, and swap values of $73,336 (asset) and $19,139 (liability)** (Valuation Report). They give the swap entries and the $40,000 Year 2 settlement.\n- **$4,000,000 at 5% on the note.** Interest of $200,000, the base of Year 2 interest income.\n\n**Facts that change nothing, or only lead to wrong answers**\n\n- **The $118,000 total decline in the note's fair value, $44,664 of it from Saltmarsh's credit spread.** Only the benchmark part, $73,336, is the hedged risk; the note is at amortized cost, so the credit part is not recorded and the carrying amount is not $3,882,000.\n- **The unchanged allowance for credit losses.** It confirms there is no credit loss entry, so Allowance for credit losses and Credit loss expense stay out of the entries.\n- **Saltmarsh being one of Crestmoor's dealers, and the aim of protecting the note's value.** Background only.\n- **\"Interest received on the note has been recorded correctly.\"** It keeps the $200,000 coupon out of the entries, though it still counts in Year 2 interest income.",
+      "followups": [
+        "Why is no entry recorded on January 1, Year 1, when the swap is designated?",
+        "How would Year 2 interest income change if SOFR had stayed at 5% all along?",
+        "What if the swap's notional amount had been $3,000,000 instead of $4,000,000?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00030.tbs-walkthrough": 1,
+    "TBS-BAR-00030.tbs-concepts": 1,
+    "TBS-BAR-00030.tbs-key-facts": 1
+  }
+}

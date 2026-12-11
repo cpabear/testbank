@@ -1,0 +1,47 @@
+{
+  "question": "TBS-ISC-00012",
+  "hash": "037bf7a6b744",
+  "answers": [
+    {
+      "id": "TBS-ISC-00012.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Read the three exhibits together: the **Draft Table Design** tells you what each table holds and which fields are keys, the **Sample Rows** show how the data repeats, and the **Email from Managing Partner** gives the business rules that decide cardinality and dependencies.\n\n**Part 1: kinds of key**\n\n- **ProjectID and EmployeeID in Assignments, together: Composite primary key.** The design names the pair as the primary key. The sample rows show why neither field works alone: E-112 (Dana Whitlock) is on P-410 and P-415, and P-410 has both E-112 and E-127. Each pairing appears once, so the two fields together identify a row. Each is also a foreign key on its own, but the question asks about the pair.\n- **TaxID in Employees: Alternate key.** The design declares it NOT NULL and UNIQUE, so it could identify every employee: it is a candidate key. The email says tax IDs are confidential and EmployeeID should identify employees, so EmployeeID was chosen as the primary key and TaxID is the candidate not chosen, an alternate key.\n- **ManagerID in Employees: Foreign key.** It holds the EmployeeID of another row in the same table, a self-referencing foreign key. It is not unique (a manager has many reports) and must allow NULL, because the email says the managing partner has no manager.\n\n**Part 2: relationships**\n\n- **Clients and Projects: One-to-many.** Email rule 1: each project has exactly one client, and a client can have many projects. The sample rows show C-31, the Town of Esterly, on P-410 and P-422. The foreign key, ClientID, sits on the many side, in Projects.\n- **Projects and Employees, through staff assignments: Many-to-many.** Rule 2: engineers work on several projects and every project has several engineers. The Assignments table is the junction table that resolves it, and it carries the facts about each pairing.\n- **Employees and EmployeeClearances: One-to-one.** Rule 4 allows at most one clearance record per employee, and the design enforces it: the table's primary key, EmployeeID, is also its foreign key to Employees, so an employee can have only one row there. The separate table exists so that only the security officer can be given access to it.\n\n**Part 3: normal forms**\n\nTest each field in order: one value per field (first normal form), dependence on the whole key (second, which matters only for composite keys), and no dependence on another non-key field (third).\n\n- **TasksAssigned: Breaks first normal form.** Lena Marsh's row holds \"Drafting; Site visits; Permit filings\", several values in one field. The tasks belong in their own table, one row per project, employee and task.\n- **EmployeeName in Assignments: Breaks second normal form.** The name depends on EmployeeID alone, which is only part of the composite key, so Dana Whitlock's name is repeated on each of her assignments. It belongs only in Employees.\n- **ClientName in Projects: Breaks third normal form.** Projects has a single-field key, so it cannot have a partial dependency. ClientName depends on ClientID, a non-key field: a transitive dependency. \"Town of Esterly\" is stored on P-410 and P-422 as well as in Clients.\n- **BillingRate in Assignments: No problem.** Rule 2 says rates are set for each employee on each project, and the rows confirm it: E-112 bills $185 on P-410 and $210 on P-415. The rate needs both parts of the key, so it is exactly where it belongs.\n\nFor normalization rows, name the field's determinant first (what value would tell you this one?), then compare it with the table's key; the answer follows directly.",
+      "followups": [
+        "How should the TasksAssigned field be split into its own table?",
+        "Why is ManagerID allowed to be NULL when it is a foreign key?",
+        "Would BudgetHours in Assignments break any normal form?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-ISC-00012.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests the three building blocks of relational design: keys, relationships and normalization.\n\n**Keys.** A primary key identifies exactly one row, so it must be unique and never NULL. When several fields could do that job, each is a candidate key; the designer picks one as the primary key, and the others become alternate keys, declared UNIQUE (and NOT NULL where every row must have one) so the database keeps them unique. Here TaxID qualifies but is confidential, so EmployeeID is the primary key and TaxID the alternate key. A composite key uses two or more fields because no single field is unique, as in Assignments. A foreign key holds the primary key of another row to link the two, and it can point back to its own table, as ManagerID does. Do not confuse an alternate key with a foreign key: an alternate key identifies the row it sits in, while a foreign key points somewhere else.\n\n**Relationships.** Cardinality comes from the business rules. In a one-to-many relationship the foreign key sits on the many side (ClientID in Projects). A many-to-many relationship cannot be stored directly, so a junction table, keyed by both foreign keys, holds one row per pairing and the facts that belong to the pairing, such as hours and rates. A one-to-one relationship is built by making the foreign key the whole primary key of the second table, usually to give sensitive data its own access rights, as with security clearances.\n\n**Normalization.** Normalization stores each fact once, so updates cannot leave two versions of it.\n\n- First normal form: one value per field. A list in a field cannot be searched, counted or constrained reliably.\n- Second normal form: in a table with a composite key, every non-key field depends on the whole key. A field that depends on part of it, like EmployeeName, repeats on every row with that part.\n- Third normal form: no non-key field depends on another non-key field. ClientName depends on ClientID, so renaming a client means changing every project row.\n\nThe pair most often confused is second against third normal form. A partial dependency needs a composite key, so a table with a single-field key, like Projects, can only break the third.",
+      "followups": [
+        "What update anomaly would ClientName in Projects cause if a client changed its name?",
+        "Why can a table with a single-field primary key never break second normal form?",
+        "How does a one-to-one table help restrict access to sensitive data?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-ISC-00012.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "Most answers are decided by one design note and one business rule each.\n\n- **\"ProjectID and EmployeeID, together\"** in the Primary key column for Assignments, with sample rows in which E-112 and P-410 each appear twice. Neither field is unique alone, so the key is composite.\n- **\"TaxID is declared NOT NULL and UNIQUE\"** (design notes) and **email rule 5**, that tax IDs are confidential and EmployeeID should identify employees. Together they make TaxID a candidate key that was not chosen: an alternate key.\n- **\"ManagerID holds the EmployeeID of the employee's manager\"** and **rule 3**, that the managing partner has no manager. A self-referencing foreign key that must allow NULL.\n- **Rule 1** (one client per project, many projects per client) and C-31 on two projects: one-to-many.\n- **Rule 2**, several engineers per project and several projects per engineer, with a rate for each employee on each project. It decides both the many-to-many relationship and BillingRate's place in Assignments; the rows show E-112 at $185 and $210.\n- **Rule 4** (at most one clearance per employee, seen only by the security officer) and the EmployeeClearances key, EmployeeID, which is also a foreign key: one-to-one.\n- **The semicolon lists in TasksAssigned**, Dana Whitlock's name on two Assignments rows, and \"Town of Esterly\" on two Projects rows. Each repetition points to its normal form.\n\nFacts that change nothing:\n\n- **About 140 employees and 60 projects.** Volume does not change a key or a dependency.\n- **Vendor hosting, the mid-December migration and the January 1, Year 3, go-live.** They are project logistics.\n- **FeeCap, BudgetHours, HomeOffice and BillingAddress.** Each depends on its own table's whole key, so none raises a problem.\n- **PartnerID in Projects.** It is another foreign key to Employees, but no row asks about it.",
+      "followups": [
+        "What constraint should PartnerID in Projects have, and what would it refer to?",
+        "If each employee had one billing rate for all projects, where should BillingRate go?",
+        "Would TaxID still be an alternate key if the design allowed it to be NULL?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-ISC-00012.tbs-walkthrough": 1,
+    "TBS-ISC-00012.tbs-concepts": 1,
+    "TBS-ISC-00012.tbs-key-facts": 1
+  }
+}

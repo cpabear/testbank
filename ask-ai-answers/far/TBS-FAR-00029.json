@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00029",
+  "hash": "1cc68312644a",
+  "answers": [
+    {
+      "id": "TBS-FAR-00029.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "**Entry 1, sale of Truck 114.** From the Fixed Asset Record, annual depreciation is ($180,000 - $30,000) ÷ 5 = $30,000. Depreciation through June 30, Year 2, is recorded: $30,000 for Year 1 + $15,000 for six months of Year 2 = $45,000. Book value is $180,000 - $45,000 = $135,000, and the $128,000 price gives a loss of $7,000. Debit **Cash $128,000**, **Accumulated depreciation $45,000** and **Loss on sale of equipment $7,000**; credit **Trucks $180,000**.\n\n**Entry 2, the Riverton terminal.** Use the Impairment Review Memo. Step 1, recoverability: the carrying amount is $2,400,000 - $900,000 = $1,500,000, and undiscounted cash flows are $1,320,000. The cash flows are lower, so the building is impaired. Step 2, measurement: carrying amount less fair value, $1,500,000 - $1,050,000 = $450,000. Costs to sell are not deducted for an asset held and used. The memo's policy credits accumulated depreciation, so debit **Impairment loss $450,000** and credit **Accumulated depreciation $450,000**.\n\n**Entry 3, the trailer fleet.** The carrying amount is $1,100,000 - $460,000 = $640,000, and undiscounted cash flows are $700,000. The fleet passes step 1, so there is no loss, even though its fair value of $560,000 is lower. Check **No Entry Required**.\n\n**Part 2.** The warehouse facts are in the Dalton Warehouse exhibit.\n\n**Depreciation on the warehouse for Year 2.** Depreciation stops when an asset is classified as held for sale, here October 1. January through September: $48,000 × 9/12 = **$36,000**.\n\n**Loss on October 1.** An asset held for sale is measured at the lower of its carrying amount and fair value less costs to sell.\n\n| Item | Amount |\n| --- | ---: |\n| Cost | $1,800,000 |\n| Accumulated depreciation, Jan. 1 | (760,000) |\n| Depreciation, Jan. to Sep. | (36,000) |\n| Carrying amount, Oct. 1 | $1,004,000 |\n| Fair value less costs to sell, $960,000 - $38,000 | $922,000 |\n| Loss | $82,000 |\n\nAnswer: **$82,000**.\n\n**Gain on December 31.** Fair value less costs to sell rose to $1,060,000 - $41,000 = $1,019,000, an increase of $97,000. A gain is recognized only up to the losses already recognized, $82,000, so the gain is **$82,000**.\n\n**Carrying amount at December 31.** $922,000 + $82,000 = **$1,004,000**, the carrying amount at classification. It is presented separately as held for sale and not depreciated.\n\n**Depreciation on the terminal for Year 3.** After the impairment, the $1,050,000 fair value is the new cost basis, depreciated straight-line over the remaining 15 years with no salvage value: $1,050,000 ÷ 15 = **$70,000**.\n\nExam technique: first decide whether an asset is held and used (a two-step test, measured at fair value) or held for sale (fair value less costs to sell, no depreciation), because the two models differ at every step.",
+      "followups": [
+        "Why are costs to sell ignored for the Riverton terminal building?",
+        "What journal entry records the warehouse's loss on October 1?",
+        "How would the December 31 answers change if fair value had fallen further?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00029.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests three models for long-lived assets: disposal, impairment of assets held and used, and assets held for sale.\n\n**Disposal.** When an asset is sold, depreciation is brought up to the date of sale, then the cost and accumulated depreciation are removed. The difference between the proceeds and book value is a gain or loss.\n\n**Impairment of assets held and used (ASC 360).** When events suggest the carrying amount may not be recoverable, such as losing a major customer, the asset or asset group is tested at the lowest level of largely independent cash flows, in two steps:\n\n1. **Recoverability:** compare the carrying amount with the undiscounted future cash flows. If the cash flows are higher, there is no impairment, whatever fair value is.\n2. **Measurement:** if the carrying amount is higher, the loss is the carrying amount minus fair value.\n\nCosts to sell are ignored because the asset is being kept. The written-down amount becomes the new cost basis, depreciated over the remaining life, and the loss is never reversed. The trailer fleet shows why step 1 matters: its fair value is below its carrying amount, but it is recoverable, so no loss is recorded.\n\n**Assets held for sale.** Once the criteria are met (management with authority commits to a plan, the asset is available for immediate sale, it is actively marketed at a reasonable price, and a sale within a year is probable, among others), the asset is measured at the lower of its carrying amount and fair value less costs to sell. Depreciation stops, because the asset's value will be recovered by selling it, not using it. A later increase in fair value less costs to sell is a gain, but only up to the losses already recognized, so the asset never rises above its carrying amount at classification. It is presented separately in the balance sheet.\n\nThe contrast to remember: held and used means undiscounted cash flows to test, fair value to measure, no costs to sell, continued depreciation and no reversal; held for sale means fair value less costs to sell, no depreciation, and recovery allowed up to the earlier losses.",
+      "followups": [
+        "What are the criteria for classifying an asset as held for sale?",
+        "Why does depreciation stop once an asset is classified as held for sale?",
+        "Can an impairment loss on an asset held and used ever be reversed?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00029.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **Truck 114's terms:** $180,000 cost, $30,000 salvage, five years, and depreciation through June 30 already recorded. They give $45,000 of accumulated depreciation and the $7,000 loss.\n- **Undiscounted cash flows against carrying amount.** $1,320,000 is below the terminal's $1,500,000, so it fails; $700,000 is above the fleet's $640,000, so it passes.\n- **The terminal's fair value of $1,050,000,** which measures the loss and becomes the new basis.\n- **\"Lindqvist plans to keep using both.\"** They are held and used, so costs to sell are ignored.\n- **The impairment policy,** which puts the credit in accumulated depreciation.\n- **The terminal's remaining life of 15 years with no salvage value,** for Year 3 depreciation.\n- **October 1, Year 2,** when every held-for-sale criterion was met. Depreciation stops and the warehouse is remeasured then.\n- **The warehouse's $760,000 opening accumulated depreciation and $48,000 a year,** which give the $1,004,000 carrying amount.\n- **Fair value and costs to sell at both dates,** which give the $82,000 loss and the $97,000 increase, limited to $82,000.\n\nThe facts that change nothing:\n\n- **The terminal's $40,000 and the fleet's $25,000 costs to sell.** They matter only for assets held for sale.\n- **The fleet's fair value of $560,000.** It would measure a loss only if the fleet failed the recoverability test.\n- **The fleet's six-year remaining life.** No response asks for its depreciation.\n- **The broker's expected sale in March, Year 3.** It supports the classification but changes no amount.\n- **The impairment indicators.** They start the review; the numbers decide it.",
+      "followups": [
+        "What would the fleet's loss be if it had failed the recoverability test?",
+        "Why is the gain on the Dalton warehouse limited to $82,000?",
+        "Where is the Dalton warehouse presented in the December 31 balance sheet?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00029.tbs-walkthrough": 1,
+    "TBS-FAR-00029.tbs-concepts": 1,
+    "TBS-FAR-00029.tbs-key-facts": 1
+  }
+}

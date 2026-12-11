@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00018",
+  "hash": "1ad0426d55e3",
+  "answers": [
+    {
+      "id": "TBS-BAR-00018.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "**Part 1: the cash conversion cycle.** The note under the Financial Data exhibit fixes the method: year-end balances, a 365-day year, DSO on sales, and DIO and DPO on cost of goods sold.\n\n| Measure | Computation | Result |\n|---|---|---:|\n| Sales per day | $43,800,000 ÷ 365 | $120,000 |\n| Cost of goods sold per day | $29,200,000 ÷ 365 | $80,000 |\n| DSO | $6,000,000 ÷ $120,000 | 50 days |\n| DIO | $6,400,000 ÷ $80,000 | 80 days |\n| DPO | $2,800,000 ÷ $80,000 | 35 days |\n| Cash conversion cycle | 80 + 50 - 35 | 95 days |\n\nThe Year 2 cycle is **95** days. With all three proposals in the Memo from Treasurer, DIO is 65, DSO 38 and DPO 45: 65 + 38 - 45 = **58** days. Paying suppliers later shortens the cycle, because supplier credit finances more of it.\n\n**Part 2: each proposal.** Convert the change in days to dollars with the daily amount the balance is carried at, then value the cash at the bank line's 7%.\n\n- **1. Early-payment discount.** Receivables are carried at selling price, so use sales per day: (50 - 38) × $120,000 = **$1,440,000** released. Interest saved: $1,440,000 × 7% = $100,800. Discounts cost 1% × 40% × $43,800,000 = $175,200. Net effect: $100,800 - $175,200 = **-$74,400**. Using cost of goods sold per day would understate the cash at $960,000.\n- **2. Vendor-managed inventory.** Inventory is carried at cost: (80 - 65) × $80,000 = **$1,200,000**. Interest saved of $84,000 less the $60,000 fee = **$24,000**.\n- **3. Longer supplier terms.** Payables are carried at cost: (45 - 35) × $80,000 = **$800,000**. Interest saved of $56,000 less the price increase of 0.1% × $29,200,000 = $29,200 leaves **$26,800**.\n\nThe discount releases the most cash but lowers pretax income; the longer supplier terms add the most income.\n\n**Part 3: paying $1,000,000 of accrued bonuses in cash.**\n\n| | Before | After |\n|---|---:|---:|\n| Current assets | $14,000,000 | $13,000,000 |\n| Quick assets (cash + receivables) | $7,200,000 | $6,200,000 |\n| Current liabilities | $8,000,000 | $7,000,000 |\n| Current ratio | 1.75 | 1.86 |\n| Quick ratio | 0.90 | 0.89 |\n\nThe current ratio shows an **Increase** and the quick ratio a **Decrease**. Taking the same amount from the top and bottom of a ratio raises it when it is above 1.0 and lowers it when it is below 1.0. Working capital stays at $6,000,000.\n\nExam technique: write the three day measures with their bases (sales or cost of goods sold) before converting any change in days to dollars; mixing the bases is the most common error in these tasks.",
+      "followups": [
+        "Why is cash released by a shorter DSO valued at sales rather than at cost?",
+        "What would the cycle be if only proposals 2 and 3 were adopted?",
+        "How does the bonus payment affect Fairhaven's working capital?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00018.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**The cash conversion cycle** is the number of days a company's own cash is tied up in operations, from paying suppliers to collecting from customers: days inventory outstanding + days sales outstanding - days payables outstanding. DIO plus DSO is the operating cycle; supplier credit (DPO) finances part of it.\n\n**Measuring each part.** Divide each balance by the daily flow it is carried at: receivables by sales per day, because receivables are at selling price, and inventory and payables by cost of goods sold per day, because both are at cost. The same bases turn a change in days into dollars, so mixing them misstates both the days and the cash.\n\n**From days to dollars to income.** A change in days × the daily amount is the change in the balance, the cash released or absorbed. Cash released can repay debt, so its yearly value is the change × the borrowing rate. Each proposal is worth adopting only if that saving exceeds what the change costs:\n\n- A cash discount speeds collections, but its cost is the discount on every sale that takes it. Giving up 1% to be paid 20 days sooner is like borrowing at about 18% a year, far above Fairhaven's 7% bank line, so here the discounts cost more than the interest saved.\n- Letting suppliers manage inventory cuts the stock held, for a fee.\n- Paying suppliers later uses their credit, which helps only if the price increase costs less than the interest saved.\n\n**A transaction's effect on liquidity ratios.** The current ratio is current assets ÷ current liabilities; the quick ratio uses only cash, short-term investments and receivables. Paying a current liability with cash reduces the numerator and the denominator by the same amount. Working capital does not change, but a ratio above 1.0 rises and a ratio below 1.0 falls. Fairhaven's current ratio of 1.75 rises and its quick ratio of 0.90 falls. The usual mistake is to assume both ratios move the same way, or that paying a liability always improves liquidity.",
+      "followups": [
+        "How is the 18% annual rate implied by 1/10, net 30 terms computed?",
+        "Why might a company offer a cash discount that lowers its pretax income?",
+        "Why does paying a liability raise a ratio above 1.0 but lower one below 1.0?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00018.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "Facts that decide the answers:\n\n- **Sales of $43,800,000 and cost of goods sold of $29,200,000** (Financial Data): $120,000 and $80,000 a day, the bases for every conversion between days and dollars.\n- **Receivables of $6,000,000, inventory of $6,400,000 and payables of $2,800,000** (Financial Data): DSO of 50, DIO of 80 and DPO of 35.\n- **The note on method** (Financial Data): year-end balances, 365 days, DSO on sales, and DIO and DPO on cost of goods sold. With \"balances were about the same throughout Year 2\", it makes year-end balances a fair measure.\n- **The new days: DSO 38, DIO 65 and DPO 45** (Memo from Treasurer): the 58-day cycle and each proposal's cash released.\n- **A 1% discount taken on 40% of sales** (memo): $175,200 a year.\n- **The $60,000 fee and the 0.1% price increase on purchases that equal cost of goods sold** (memo): the costs set against the interest saved.\n- **The bank line's 7% rate** (memo): the yearly value of each dollar released.\n- **Cash of $1,200,000, receivables of $6,000,000, total current assets of $14,000,000 and total current liabilities of $8,000,000** (Financial Data): the ratios before the bonus payment.\n\nFacts that only simplify or distract:\n\n- **Inventory of $6,400,000 and prepaid expenses of $400,000** in the ratio part: they are current assets but not quick assets, so they enter the current ratio only.\n- **The $4,000,000 balance on the bank line**: part of current liabilities, but its size limits no proposal.\n- **Accrued liabilities of $1,200,000**: they include the bonuses, but only the $1,000,000 payment matters.\n- **\"Ignore the effect of the price increase on the days measures\"** and **\"Ignore income taxes\"**: instructions that keep DPO at 45 and every effect pretax.",
+      "followups": [
+        "Why does the quick ratio leave out prepaid expenses and inventory?",
+        "Would any answer change if Fairhaven used a 360-day year?",
+        "Is the $4,000,000 bank line large enough to absorb all the cash released?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00018.tbs-walkthrough": 1,
+    "TBS-BAR-00018.tbs-concepts": 1,
+    "TBS-BAR-00018.tbs-key-facts": 1
+  }
+}

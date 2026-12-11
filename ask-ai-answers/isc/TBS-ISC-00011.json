@@ -1,0 +1,47 @@
+{
+  "question": "TBS-ISC-00011",
+  "hash": "04e3b7abdc91",
+  "answers": [
+    {
+      "id": "TBS-ISC-00011.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Before you run any query in your head, mark five rows in the **Database Tables** exhibit, because nearly every trap sits in one of them: invoice 7109 has a NULL Status, Corliss Contracting (330) has a NULL CreditLimit, invoice 7108 bills customer 390, who is not in Customers (the **Data Dictionary Excerpt** says the foreign key is not enforced), and invoices 7101 and 7112 fall in Year 1 and Year 3. Then take the queries in order.\n\n1. **COUNT(\\*) ... WHERE FiscalYear = 2 AND Status <> 'Paid'.** The Year 2 rows are invoices 7102 to 7111. 7102 and 7104 are Paid and fail the test. 7109's Status is NULL, and NULL <> 'Paid' is unknown, not true, so WHERE drops it as well. That leaves 7103, 7105, 7106, 7107, 7108, 7110 and 7111: **7**. Counting 7109 gives 8.\n\n2. **SUM(Amount) ... WHERE Status = 'Open' OR Status = 'Disputed' AND Amount > 10000.** AND is evaluated before OR, so the filter reads: Open, or (Disputed and over $10,000). There is no year test, so every open invoice counts: $22,000 + $4,500 + $18,000 + $6,200 + $27,000 + $5,000 = $82,700. Of the disputed invoices, 7105 is $9,000 and 7110 is $11,000, so only 7110 qualifies. $82,700 + $11,000 = **$93,700**. Reading the filter as (Open or Disputed) and over $10,000 gives $78,000.\n\n3. **SUM(i.Amount) with an inner join, Region = 'West' and FiscalYear = 2.** The West customers are 320 (Brennan Builders) and 350 (Everly Homes). Their Year 2 invoices are 7102, $12,500; 7109, $15,000 (no status test, so the NULL does not matter); and 7106, $4,500. Total **$32,000**. Invoice 7112 is Year 3; adding it gives $37,000.\n\n4. **COUNT(\\*) from Customers left joined to Invoices ON the customer AND FiscalYear = 2, WHERE i.InvoiceID IS NULL.** The left join keeps all six customers, and the year test in ON only limits which invoices may match. Customers 310, 320, 330, 340 and 350 each have a Year 2 invoice. Fenwick Hospitality (360) has only 7101, from Year 1, so it comes back with a NULL InvoiceID: **1**.\n\n5. **GROUP BY CustomerID HAVING SUM(Amount) > 30000, number of rows.** Total the Year 2 invoices by customer:\n\n| Customer | Year 2 invoices | Total | Over $30,000? |\n|---|---|---:|---|\n| 310 | 7103, 7110, 7111 | $60,000 | Yes |\n| 320 | 7102, 7109 | $27,500 | No |\n| 330 | 7105 | $9,000 | No |\n| 340 | 7104, 7107 | $49,000 | Yes |\n| 350 | 7106 | $4,500 | No |\n| 390 | 7108 | $6,200 | No |\n\nTwo groups pass HAVING: **2** rows. Testing single invoices against $30,000 finds only 7104.\n\n6. **AVG(CreditLimit).** AVG skips NULLs in both the total and the count: ($40,000 + $25,000 + $60,000 + $15,000 + $30,000) ÷ 5 = $170,000 ÷ 5 = **$34,000**. Dividing by 6 gives about $28,333.\n\n7. **COUNT(DISTINCT CustomerID) ... Period BETWEEN 10 AND 12.** BETWEEN includes both ends, so periods 10, 11 and 12 qualify: 7108 (390), 7109 (320), 7110 (310) and 7111 (310). Customer 310 counts once, and 390 counts because this query never touches Customers: **3**.\n\n8. **SUM(i.Amount) with an inner join, FiscalYear = 2.** The six totals above add to $156,200. The inner join drops 7108, whose customer 390 has no match in Customers: $156,200 - $6,200 = **$150,000**.\n\nOn a query-result task, mark the NULLs, the unmatched rows and each row's year in the exhibit first, then apply the clauses in the order the database runs them: FROM and JOIN, WHERE, GROUP BY, HAVING, then SELECT.",
+      "followups": [
+        "How would I rewrite the first query so that invoices with a NULL status are counted?",
+        "What would the left join query return if the year test were moved into the WHERE clause?",
+        "Why does COUNT(DISTINCT CustomerID) count customer 390 when it is not in Customers?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-ISC-00011.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests whether you can predict exactly what a query returns, which is what an auditor must do before relying on query output. Six ideas decide the answers.\n\n**NULL and three-valued logic.** NULL means unknown, so any comparison with it, including Status <> 'Paid', is unknown rather than true or false, and WHERE keeps only rows where the condition is true. The first query therefore drops invoice 7109. To catch missing values you must ask for them with IS NULL: FiscalYear = 2 AND (Status <> 'Paid' OR Status IS NULL) would count 8.\n\n**Operator precedence.** AND binds more tightly than OR, just as multiplication comes before addition. In the second query the amount test attaches only to Disputed, so every open invoice of any year counts. Parentheses are the fix, and a query without them is worth reading twice.\n\n**Inner joins drop unmatched rows.** An inner join keeps only rows with a match on both sides. Because Ravenhurst does not enforce Invoices.CustomerID as a foreign key, invoice 7108 can exist for customer 390, and every inner join to Customers silently loses its $6,200. That is why a query total is reconciled to the ledger or to the table's own total before anyone relies on it.\n\n**Left joins and where a condition sits.** A left join keeps every row of the left table. A condition on the right table placed in ON only limits which rows may match, so customers with no Year 2 invoice survive with NULLs and IS NULL finds them. The same condition in WHERE would remove those NULL rows and turn the left join into an inner join, the most common mistake with this pattern.\n\n**WHERE against HAVING.** WHERE filters rows before grouping; HAVING filters groups after the aggregates are computed. \"Customers billed more than $30,000 in total\" needs HAVING; \"invoices over $30,000\" needs WHERE.\n\n**Aggregates and NULL.** SUM, AVG and COUNT of a column ignore NULLs, while COUNT(\\*) counts rows. AVG(CreditLimit) divides by the five customers that have a limit, not by six. COUNT(DISTINCT ...) counts each value once, and BETWEEN includes both of its endpoints.",
+      "followups": [
+        "How does COUNT of a column differ from COUNT of all rows when the column holds NULLs?",
+        "Where should the parentheses go in the second query to sum only large open or disputed invoices?",
+        "Which query would list the invoices whose CustomerID has no match in Customers?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-ISC-00011.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The answers turn on a handful of rows and one sentence in the data dictionary.\n\n- **Invoice 7109's NULL Status** (Database Tables). It drops out of the first query, because NULL <> 'Paid' is unknown. It still counts in the West total and in the period 10 to 12 count, which test other fields.\n- **Corliss Contracting's NULL CreditLimit.** AVG ignores it, so the divisor is 5 and the answer is $34,000.\n- **Invoice 7108, billed to customer 390**, together with the dictionary's statement that Invoices.CustomerID is not enforced as a foreign key. Queries on Invoices alone count it (the open-invoice sum and the distinct-customer count), and inner joins to Customers drop it, which is why the last query returns $150,000 rather than $156,200.\n- **Invoice 7101, Year 1, Fenwick's only invoice.** It makes Fenwick the one customer with no Year 2 match in the left join: 1.\n- **Invoice 7112, Year 3.** The second query has no year test, so its $5,000 counts there; the West query excludes it.\n- **Invoice 7110, Disputed, $11,000, against 7105, Disputed, $9,000.** Only 7110 passes the Disputed and over $10,000 branch.\n- **The Period values** of 7108 to 7111, for the BETWEEN query.\n- **Each customer's Region**, for the West join: only 320 and 350.\n\nFacts that change nothing:\n\n- **\"Including sales tax\"** in the definition of Amount. Every query sums Amount as stored, so the tax never has to be separated.\n- **The fiscal year is the calendar year**, and periods run 1 to 12. This only confirms how to read FiscalYear and Period.\n- **The cloud-hosted service and the nightly backup.** They bear on availability, not on any query result.\n- **The extract date of January 9, Year 3**, and the internal audit purpose. They set the scene; \"the tables hold no other rows\" is the sentence that matters, because it tells you the rows shown are the whole population.",
+      "followups": [
+        "Would the answers change if the billing system enforced the foreign key on CustomerID?",
+        "How would the AVG answer change if Corliss's credit limit were stored as zero instead of NULL?",
+        "Why does the open-invoice sum include invoice 7112 from Year 3?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-ISC-00011.tbs-walkthrough": 1,
+    "TBS-ISC-00011.tbs-concepts": 1,
+    "TBS-ISC-00011.tbs-key-facts": 1
+  }
+}

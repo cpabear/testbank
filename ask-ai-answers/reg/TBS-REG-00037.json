@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00037",
+  "hash": "1dedf56938bd",
+  "answers": [
+    {
+      "id": "TBS-REG-00037.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Schedule M-1 starts with net income per books, adds back what reduced book income but is not deductible (and income taxable but not yet booked), and subtracts the reverse. Check each draft line against the **Income Statement** and the **Controller's Notes on Book-Tax Items**.\n\n**Line 2: $144,270.** Federal income tax per books is all of the federal tax expense that reduced net income, current and deferred: $140,805 + $3,465. The draft left out the deferred part. State income tax is deductible, so it does not belong here.\n\n**Line 3: $11,000.** Note 4 gives an $18,000 loss on Arlo stock and a $7,000 gain on Benning stock, a net capital loss of $11,000 that the books deducted. A corporation deducts capital losses only against capital gains, so the excess is added back; it carries back 3 years and forward 5.\n\n**Line 4: $24,000.** Note 3: the tenant paid $24,000 on December 20 for January through June 2027. Rent received in advance is taxable when received, even by an accrual-method corporation, and the deferral method for advance payments does not apply to rent. It is taxable in 2026 but not yet book income.\n\n**Line 5a: $0.** Book depreciation is $142,000 and tax depreciation is $210,000 (note 5). Tax exceeds book, so there is nothing to add; the $68,000 goes on line 8.\n\n**Line 5c: $15,500.** Half of the $18,000 of customer meals is nondeductible, $9,000, and the $6,500 golf outing is entertainment, all nondeductible.\n\n**Line 5 (other): $28,800.**\n\n| Item | Amount |\n|---|---:|\n| Fine paid to the state agency | $7,500 |\n| Officers' life insurance premiums (corporation is beneficiary) | 4,800 |\n| Bad debt expense over write-offs ($31,000 - $19,000) | 12,000 |\n| Warranty expense over claims paid ($26,000 - $21,500) | 4,500 |\n| Total | $28,800 |\n\nThe draft wrongly added the $38,000 of state income tax, which is deductible, and missed the bad debt and warranty differences: the return deducts bad debts only when written off and warranty costs only when paid.\n\n**Line 7: $9,600.** Only the tax-exempt municipal bond interest. The $40,000 of dividends is income on both the books and the return, and the $26,000 dividends-received deduction is taken after line 28, so it never appears on Schedule M-1.\n\n**Line 8: $68,000.** Tax depreciation over book depreciation: $210,000 - $142,000.\n\n**Line 10: $696,500.**\n\n| Line | Amount |\n|---|---:|\n| 1 Net income per books | $550,530 |\n| 2 Federal income tax per books | 144,270 |\n| 3 Excess of capital losses over gains | 11,000 |\n| 4 Income taxed but not on the books | 24,000 |\n| 5 Expenses not deducted ($15,500 + $28,800) | 44,300 |\n| 6 Total of lines 1 through 5 | $774,100 |\n| 7 Tax-exempt interest | (9,600) |\n| 8 Excess tax depreciation | (68,000) |\n| 10 Income (Form 1120, line 28) | $696,500 |\n\nAs a check, 21% × ($696,500 - $26,000) = $140,805, the current tax on the income statement.\n\n**Dividends-received deduction: Deducted after line 28 of Form 1120, as a special deduction.** Tamsin Ridge owns 25% of Pinecrest, so it deducts 65% × $40,000 = $26,000, but as a special deduction below the line Schedule M-1 reconciles to.\n\nExam technique: for each item ask whether book income was lowered or raised by something the return treats differently this year; the answer gives you both the line and its sign.",
+      "followups": [
+        "How would the M-1 change if book depreciation had exceeded tax depreciation?",
+        "Why is deferred tax expense added back on line 2 along with current tax?",
+        "What is Tamsin Ridge's taxable income after the dividends-received deduction?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00037.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**What Schedule M-1 does.** It reconciles net income per books to taxable income before the NOL deduction and special deductions (Form 1120, line 28). A corporation with total assets of $10 million or more files the more detailed Schedule M-3 instead; Tamsin Ridge, with $7.8 million, files M-1. The left side adds items that make taxable income higher than book income; the right side subtracts items that make it lower.\n\n**Permanent differences** never reverse. Here they are:\n\n- Federal income tax expense, current and deferred: added, because federal income tax is never deductible.\n- Tax-exempt municipal bond interest: subtracted.\n- The fine, the nondeductible half of meals, the golf outing and premiums on life insurance where the corporation is the beneficiary: added.\n\n**Temporary differences** reverse in later years:\n\n- Depreciation: when tax depreciation is larger than book, as with MACRS and bonus depreciation, the excess is subtracted now and added back later.\n- Bad debts: the books use an allowance, but the return deducts only specific write-offs, so the provision above write-offs is added.\n- Warranties: the return deducts costs only when economic performance occurs, here when claims are paid, so the accrual above payments is added.\n- Advance rent: taxed when received, so rent the books defer is added.\n- Capital losses: a corporation's net capital loss is not deductible this year; it is added back and carried back 3 years and forward 5 as a short-term loss.\n\nThe temporary differences explain the deferred tax on the income statement: ($68,000 - $24,000 - $12,000 - $4,500 - $11,000) × 21% = $3,465 of net deferred tax expense.\n\n**Special deductions.** The dividends-received deduction (50%, 65% or 100%, depending on ownership) is a permanent difference, but Form 1120 takes it after line 28, so it is not on Schedule M-1. The draft's main error was to subtract it on line 7 anyway, which would count it twice once the return also takes it as a special deduction.\n\n**The usual confusion.** State income tax is an expense on the books and a deduction on the return, so it needs no adjustment. Only federal income tax is added back.",
+      "followups": [
+        "When must a corporation file Schedule M-3 instead of Schedule M-1?",
+        "Which of these differences create deferred tax assets rather than liabilities?",
+        "How will the $11,000 net capital loss be used in later years?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00037.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "These facts decide the answers:\n\n- **Deferred federal income tax of $3,465** on the income statement. It goes on line 2 with the current tax.\n- **Note 4: an $18,000 loss and a $7,000 gain on stock.** The net $11,000 capital loss goes on line 3.\n- **Note 3: $24,000 received December 20 for 2027 rent.** Taxable when received, so it goes on line 4.\n- **Note 5: tax depreciation of $210,000** against book depreciation of $142,000. The $68,000 is a subtraction on line 8, which empties the draft's line 5a.\n- **Meals of $18,000 and the golf outing of $6,500.** Half of the meals and all of the golf go on line 5c.\n- **Note 6: write-offs of $19,000**, and **note 7: warranty claims paid of $21,500.** Against book expenses of $31,000 and $26,000, they give additions of $12,000 and $4,500.\n- **Note 8: the corporation is the beneficiary of the officers' policies.** That makes the $4,800 of premiums nondeductible.\n- **Municipal bond interest of $9,600.** The only item on line 7.\n- **Note 2: 25% of Pinecrest, held six years.** A 65% dividends-received deduction, taken after line 28, not on Schedule M-1.\n\nFacts that change nothing:\n\n- **State income tax of $38,000.** Deducted on both the books and the return, so it belongs on no line.\n- **Interest expense and the business interest limitation.** Note 1 says Tamsin Ridge is under the gross receipts threshold, so its interest is deductible in full.\n- **Total assets of $7,800,000.** It tells you the corporation files Schedule M-1 rather than M-3, but it changes no amount.\n- **The tenant had never paid in advance before.** What matters is that the rent was received in 2026.\n- **No charitable contributions or carryovers (note 9).** It leaves lines 5b and 8b empty.\n- **Sales, cost of goods sold, salaries and other operating expenses.** They are treated the same on the books and the return.",
+      "followups": [
+        "Would the advance payment be taxable in 2026 if it were for services instead of rent?",
+        "Why are premiums on officers' life insurance nondeductible when the corporation is beneficiary?",
+        "How would a 10% stake in Pinecrest change the dividends-received deduction?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00037.tbs-walkthrough": 1,
+    "TBS-REG-00037.tbs-concepts": 1,
+    "TBS-REG-00037.tbs-key-facts": 1
+  }
+}

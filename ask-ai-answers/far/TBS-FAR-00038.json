@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00038",
+  "hash": "108e59e0a1bb",
+  "answers": [
+    {
+      "id": "TBS-FAR-00038.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Part 1 sorts each transaction; Part 2 measures it. For every change in debt terms, first ask whether the borrower is in financial difficulty, because that decides which test applies.\n\n**Part 1**\n\n**Repurchase of $400,000 of the 6% bonds.** From **Ashcombe Debt Activity**: Ashcombe bought the bonds on the open market and retired them. Paying the creditor extinguishes the liability: **Extinguishment**.\n\n**Calder Point Bank amendment.** Ashcombe is profitable, in compliance and able to borrow at market rates, so this is not a troubled debt restructuring. Apply the 10% test at the original 8% rate (the loan was issued at par), with 5 years left, Years 3 to 7, using **Present Value Factors**:\n\n| New cash flows at 8% | Amount |\n| --- | ---: |\n| Interest, $140,000 × 3.992710 | $558,979 |\n| Principal, $2,000,000 × 0.680583 | 1,361,166 |\n| Fee paid to the lender | 40,000 |\n| Total | $1,960,145 |\n\nThe old terms are worth $2,000,000. The difference is 2.0%, under 10%: **Modification**.\n\n**Ellery Trust Co. amendment.** The same test at the original 9% rate, 4 years left, Years 3 to 6:\n\n| New cash flows at 9% | Amount |\n| --- | ---: |\n| Interest, $75,000 × 3.239720 | $242,979 |\n| Principal, $1,500,000 × 0.708425 | 1,062,638 |\n| Fee paid to the lender | 30,000 |\n| Total | $1,335,617 |\n\nAgainst $1,500,000 the difference is 11.0%, at least 10%: **Extinguishment**.\n\n**Trust for the Series B debentures.** The debenture holders have not been paid, and they have not released Ashcombe as the primary obligor. An in-substance defeasance does not extinguish debt: **Not extinguished**.\n\n**Thistledown agreement.** From the **Thistledown Restructuring Agreement**: default and substantial doubt about going concern (financial difficulty), and forgiven interest, reduced principal and a 3% rate (a concession). **Troubled debt restructuring by the debtor**.\n\n**Part 2**\n\n**Gain on the bond repurchase.** Net carrying amount of the issue: $1,000,000 + $25,000 premium - $10,000 issue costs = $1,015,000. The bonds retired are 40% of it, $406,000. The price is $400,000 × 97% = $388,000, so the gain is **$18,000**.\n\n**Calder Point carrying amount after the amendment.** In a modification the old carrying amount continues, and a fee paid to the lender is amortized as an adjustment of interest expense, like a discount: $2,000,000 - $40,000 = **$1,960,000**.\n\n**Gain or loss on the Ellery amendment.** The old note is removed at $1,500,000. The new note is recorded at fair value, and because its 5% rate equals the 5% market rate, that is $1,500,000. The fee is part of the cost of extinguishing the old note: $1,500,000 - ($1,500,000 + $30,000) = **-$30,000**.\n\n**Gain on restructuring recognized by Thistledown.** First reduce the $1,296,000 carrying amount ($1,200,000 principal + $96,000 accrued interest) by the equipment's $250,000 fair value, leaving $1,046,000. The $50,000 loss on the equipment is separate, and the instructions leave it out. Then compare with the undiscounted payments under the new terms: $800,000 + 3 × ($800,000 × 3%) = $872,000. The gain is $1,046,000 - $872,000 = **$174,000**.\n\n**Carrying amount of Thistledown's restructured note.** Reduced to the undiscounted payments: **$872,000**. Every later payment reduces it, and no interest expense is recognized.\n\nExam technique: in any change of debt terms, ask in order whether it is a troubled debt restructuring and, if not, whether the present value moves by 10% or more.",
+      "followups": [
+        "What new effective interest rate applies to the Calder Point loan after the modification?",
+        "What journal entry records the Ellery Trust extinguishment and the new note?",
+        "How would Thistledown record its $24,000 payment on December 31, Year 4?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00038.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "Debt that is changed or settled lands in one of four boxes, and the task asks you to sort and then measure.\n\n**Extinguishment.** A liability is extinguished only when the debtor pays the creditor or is legally released as the primary obligor. The debt is then removed at its net carrying amount (face plus any premium, less any discount and issue costs), and the difference from the reacquisition price is a gain or loss in income. A partial retirement removes the same share of every piece.\n\n**In-substance defeasance.** Putting risk-free assets in a trust to pay the debt does not count, because the creditor has been neither paid nor released the debtor. The debt and the trust's assets both stay on the balance sheet, with no gain or loss.\n\n**Troubled debt restructuring (ASC 470-60).** Two conditions: the debtor is in financial difficulty, and the creditor grants a concession it would not otherwise grant. For the debtor:\n\n- an asset transferred is first adjusted to fair value, with a gain or loss on disposition, and its fair value reduces the debt;\n- for a modification of terms, the remaining carrying amount, with accrued interest, is compared with the total undiscounted future payments. If the payments are less, the debt is written down to them, the difference is a gain, and no interest expense is recognized afterward. If they are more, there is no gain and a new effective rate applies.\n\n**Modification or extinguishment (ASC 470-50).** For a borrower not in difficulty, the new terms are substantially different when the present value of the new cash flows, including fees paid to the lender, differs by at least 10% from the present value of the remaining old cash flows, both at the original effective rate.\n\n| | Extinguishment (10% or more) | Modification (under 10%) |\n| --- | --- | --- |\n| Old debt | Removed | Kept |\n| New debt | At fair value | Old carrying amount continues |\n| Fees paid to the lender | In the gain or loss | Amortized as interest |\n| Gain or loss | Now | None |\n\nThe common confusion is using the current market rate in the 10% test. The market rate is used only to value the new debt after an extinguishment, and a troubled debt restructuring by modification uses no rate at all.",
+      "followups": [
+        "What happens in a TDR when undiscounted payments exceed the debt's carrying amount?",
+        "How are third-party costs treated in a modification versus an extinguishment?",
+        "How does Lakemoor account for its side of Thistledown's restructuring?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00038.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Ashcombe is profitable, in compliance and can borrow at market rates** (Ashcombe Debt Activity). No troubled debt restructuring, so the 10% test applies to both loans.\n- **Both loans issued at par** (Loan Amendment Summary). The original effective rates are the stated 8% and 9%, and the old cash flows are worth the principal.\n- **Remaining terms of 5 years (Calder) and 4 years (Ellery).** They pick the 8%, 5-period and 9%, 4-period factors.\n- **New rates of 7% and 5%, and fees of $40,000 and $30,000 paid to the lenders.** The fees go into the new cash flows for the test, then into the carrying amount (Calder) or the loss (Ellery).\n- **The 5% market rate.** Used once, to value the new Ellery note at par.\n- **Premium of $25,000, issue costs of $10,000, 40% retired at 97.** They give the $18,000 gain.\n- **The holders have not released Ashcombe.** It makes the trust an in-substance defeasance.\n- **Thistledown's default and going concern doubt, and the bank's concessions.** Together, a troubled debt restructuring.\n- **$1,200,000 of principal plus $96,000 of accrued interest, equipment worth $250,000, and new principal of $800,000 at 3% for 3 years.** They give $1,046,000 against $872,000.\n\n**Facts that change nothing**\n\n- **The 7%, 5-period and 10%, 3-period factors.** The 10% test uses the original rates, and a troubled debt restructuring compares undiscounted payments.\n- **Thistledown's 10% market rate.** Unused for the same reason.\n- **The $520,000 of Treasury securities in the trust.** However much is set aside, the debt stays.\n- **The equipment's $300,000 carrying amount.** It sets the $50,000 loss on disposition, which the instructions exclude.",
+      "followups": [
+        "Why does the 10% test use the original 8% rate instead of the 5% market rate?",
+        "How would the Calder Point test change if Ashcombe had paid no fee?",
+        "Why is the $50,000 equipment loss kept apart from the restructuring gain?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00038.tbs-walkthrough": 1,
+    "TBS-FAR-00038.tbs-concepts": 1,
+    "TBS-FAR-00038.tbs-key-facts": 1
+  }
+}

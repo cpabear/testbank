@@ -1,0 +1,47 @@
+{
+  "question": "TBS-AUD-00029",
+  "hash": "1de8786b5323",
+  "answers": [
+    {
+      "id": "TBS-AUD-00029.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Part 1 links procedures to misstatements; Part 2 recomputes depreciation from the **Machinery and Equipment Activity** exhibit; Part 3 proposes entries for the three items in **Matters for Review**.\n\n**Part 1.** The direction of a test decides what it can find.\n\n- **Register to plant floor** starts from the records, so it finds recorded assets that are not there: **An asset on the register has been scrapped or sold** (existence).\n- **Plant floor to register** starts from the assets, so it finds assets missing from the records: **An asset the company owns is not on the register** (completeness).\n- **Large charges to repairs and maintenance** is where expensed capital items end up: **A capital expenditure was charged to expense**.\n- **Loan agreements and the bank's confirmation, read for liens**: **Equipment pledged as collateral is not disclosed**.\n- **Recomputing depreciation**: **Depreciation expense is miscalculated**.\n\nEach misstatement is used once at most; leased equipment reported as owned and an addition at the wrong cost are left over.\n\n**Part 2: expected depreciation.** The policy is straight-line, no salvage, for each month in service, from the month placed in service through the month of disposal.\n\n| Asset | Computation | Depreciation |\n|---|---|---|\n| Machinery held all year | $7,200,000 ÷ 10 | $720,000 |\n| Molding press, January to May | $540,000 ÷ 10 × 5/12 | $22,500 |\n| Extruder, April to December | $900,000 ÷ 10 × 9/12 | $67,500 |\n| Granulator, March to December | $108,000 ÷ 10 × 10/12 | $9,000 |\n| Total | | $819,000 |\n\nEnter **819,000**. Recorded depreciation is $796,500, so the difference is $819,000 - $796,500 = **22,500**: the press's five months, which Harrowgate did not record because the press was gone by year end.\n\n**Part 3, entry 1: the molding press.** The correct accounting: accumulated depreciation at the sale = $405,000 + $22,500 = $427,500; carrying amount = $540,000 - $427,500 = $112,500; gain = $140,000 - $112,500 = $27,500. Harrowgate recorded a $5,000 gain and removed the $405,000 of accumulated depreciation it had on the books. Because the press and all its recorded accumulated depreciation are already off the books, the correction touches only the income statement: debit **Depreciation expense** $22,500, credit **Gain on sale of equipment** $22,500. Net income is unchanged; two line items move.\n\n**Entry 2: the cooling system.** The $64,000 system raised the line's output by 15%, and the policy capitalizes expenditures over $5,000 that increase output. Placed in service July 1 with a 4-year life, it needs six months of depreciation: $64,000 ÷ 4 × 6/12 = $8,000.\n\n| Account | Debit | Credit |\n|---|---|---|\n| Machinery and equipment | $64,000 | |\n| Depreciation expense | $8,000 | |\n| Repairs and maintenance expense | | $64,000 |\n| Accumulated depreciation | | $8,000 |\n\n**Entry 3: the extruder's freight and installation.** The cost of an asset includes what it takes to bring it to the place and condition for its intended use, so the $30,000 belongs in the $900,000 cost, and depreciation was computed on it. Check **No Entry Required**; Freight expense on the account list is a distractor.\n\n**Exam technique:** when a recorded entry is wrong, write out the correct entry in full, compare it line by line with what was recorded, and propose only the differences.",
+      "followups": [
+        "Why does correcting the press sale not change accumulated depreciation?",
+        "How would entry 2 change if the cooling system had only maintained the line's output?",
+        "Which procedure would detect equipment leased from another company reported as owned?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-AUD-00029.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests the audit of property, plant and equipment: the direction of tests, depreciation, disposals, and the line between capital and revenue expenditures.\n\n**Direction of testing.** Starting from the fixed asset register and finding each asset tests existence; it finds recorded assets that were sold or scrapped. Starting from the assets on the floor and tracing them to the register tests completeness; it finds assets never recorded. Neither direction can do the other's job.\n\n**Capital versus revenue expenditures.** Costs that extend an asset's life or increase its capacity or output are capitalized; ordinary repairs are expensed. Companies set a threshold, here $5,000. Because capital items charged to expense end up in repairs and maintenance, the auditor examines large charges there. That test addresses the completeness of the asset account and the occurrence of the expense.\n\n**Cost of an asset.** It includes the purchase price and the costs needed to bring the asset to the place and condition for its intended use, such as freight and installation.\n\n**Depreciation.** The auditor recalculates it for selected assets, or for the whole class as a substantive analytical procedure, from cost, useful life, salvage value, method and the months in service under the company's policy. A policy of depreciating through the month of disposal means a sold asset still has depreciation for the part of the year it was held.\n\n**Disposals.** On a sale, the company first records depreciation to the date of sale, then removes the asset's cost and all its accumulated depreciation and recognizes a gain or loss equal to the proceeds less the carrying amount. Skipping the first step overstates the gain by exactly the depreciation omitted, so the correction moves that amount from gain to depreciation expense.\n\n**Liens and disclosure.** Equipment pledged as collateral must be disclosed. Loan agreements, board minutes and bank confirmations reveal liens; this is a presentation and disclosure procedure tied to rights and obligations.\n\n**Proposed entries.** An audit adjustment corrects only what is wrong. The auditor compares the entry recorded with the correct entry and proposes the difference.\n\nThe rule most often confused is direction: register to floor for existence, floor to register for completeness. In the entries, the usual slip is removing accumulated depreciation a second time, which double counts it.",
+      "followups": [
+        "Why does the auditor look in repairs and maintenance to test the completeness of equipment?",
+        "How would a loss on the press sale change the correcting entry?",
+        "What substantive analytical procedure could test total depreciation expense?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-AUD-00029.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The depreciation policy and the details of the three matters decide Parts 2 and 3.\n\n- **Depreciation from the month placed in service through the month of disposal, no salvage** (Activity exhibit, Policies). It sets 5, 9 and 10 months for the press, the extruder and the granulator.\n- **Press sold May 31, $0 depreciation recorded** (Activity). It explains the $22,500 difference.\n- **Accumulated depreciation of $405,000 at January 1, and the entry Harrowgate recorded** (Matters for Review, item A). They show the press and its recorded accumulated depreciation are already off the books, so the correction is depreciation expense against gain.\n- **Cooling system: $64,000, output up 15%, in service July 1, 4-year life** (item B). The capitalization test is met, and six months of depreciation give $8,000.\n- **Extruder cost: $870,000 invoice plus $30,000 to ship and install it** (item C). Costs to get an asset ready for use are capitalized, so no entry.\n- **Useful lives of 10 years and the in-service dates** (Activity). They drive every depreciation figure.\n- **\"Ignore the matters ... except item A\"** (Part 2 instructions). It keeps the cooling system out of the Part 2 expectation.\n\nFacts that change nothing:\n\n- **The cost roll-forward from $7,740,000 to $8,208,000.** It agrees with the asset list and confirms the figures but enters no answer.\n- **Freight expense, Loss on sale of equipment, Cash and Retained earnings** on the account list. Plausible accounts that no entry needs.\n- **The unused Part 1 options,** leased equipment and an addition at the wrong cost. They fit none of the listed procedures.",
+      "followups": [
+        "Which fact tells you the press needs five months of depreciation, not four?",
+        "Why is the $30,000 of freight and installation not moved to freight expense?",
+        "Would the cooling system be capitalized if it had cost $4,800?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-AUD-00029.tbs-walkthrough": 1,
+    "TBS-AUD-00029.tbs-concepts": 1,
+    "TBS-AUD-00029.tbs-key-facts": 1
+  }
+}

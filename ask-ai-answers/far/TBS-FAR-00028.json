@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00028",
+  "hash": "0188f4ccd7ae",
+  "answers": [
+    {
+      "id": "TBS-FAR-00028.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Work each asset from the Draft Depreciation Schedule with the Depreciation Policies and Data exhibit and the Memo on Warehouse Racking. The task says accumulated depreciation at January 1, Year 3, is correct, so start from it.\n\n**Digital press.** The draft shows $48,000, which is $480,000 ÷ 10: the $30,000 salvage value was left out. Error: **Salvage value not deducted**. Correct depreciation: ($480,000 - $30,000) ÷ 10 = **$45,000**.\n\n**Bindery equipment.** The policy applies the declining-balance rate to book value at the start of the year and uses salvage value only as a floor. The preparer's note shows ($200,000 - $20,000 - $60,000) × 40%, so it deducted salvage. Error: **Salvage value deducted in computing declining-balance depreciation**. The rate is 2 × 1/5 = 40%. Book value at January 1, Year 3, is $200,000 - $60,000 = $140,000, and $140,000 × 40% = **$56,000**. Book value after Year 3 is $84,000, still above the $20,000 salvage value, so the floor does not limit the charge. (Year 2's $60,000 is $200,000 × 40% × 9/12, which confirms the opening balance.)\n\n**Delivery trucks.** The rate is ($150,000 - $10,000) ÷ 400,000 miles = $0.35 a mile. Year 3 miles were 72,000, and 72,000 × $0.35 = $25,200, the draft's figure. Error: **No error**; depreciation **$25,200**.\n\n**Warehouse racking.** The memo says the shorter life and new salvage value come from heavier loads, and the old estimates were not a mistake, so this is a change in estimate, applied prospectively. The draft recomputed depreciation from Year 1 under the new estimates and charged Year 3 with the shortfall for Years 1 and 2: ($96,000 - $5,000) ÷ 7 × 3 - $16,000 = $23,000. Error: **Change in estimate applied with a catch-up for prior years**. The correct computation:\n\n| Step | Amount |\n| --- | ---: |\n| Cost | $96,000 |\n| Accumulated depreciation, Jan. 1, Year 3 | (16,000) |\n| Book value | $80,000 |\n| Less revised salvage value | (5,000) |\n| To depreciate over Years 3 to 7 | $75,000 |\n| Year 3, $75,000 ÷ 5 | $15,000 |\n\nAnswer: **$15,000**. Five years remain because the racking was installed January 1, Year 1, and is now expected to last through December 31, Year 7.\n\n**Folding machine.** It was placed in service October 1, Year 3, and the policy computes partial years to the nearest month, but the draft charged a full year. Error: **Partial year not computed to the nearest month**. Correct depreciation: $60,000 ÷ 5 × 3/12 = **$3,000**.\n\nCorrected Year 3 depreciation totals $45,000 + $56,000 + $25,200 + $15,000 + $3,000 = $144,200, against the draft's $156,200.\n\nExam technique: recompute each line from the policies before reading the preparer's notes, then name the error by comparing your figure with the draft's.",
+      "followups": [
+        "How would the racking be handled if the old estimate had been a mistake?",
+        "When does depreciation on the bindery equipment stop?",
+        "How is declining-balance depreciation computed for a partial first year?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00028.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "Depreciation allocates an asset's cost, less salvage value, over the periods that benefit from it. It is an allocation, not a valuation, so fair value plays no part.\n\n**Straight-line** charges (cost - salvage value) ÷ useful life each year. Leaving out salvage value overstates depreciation, which is the press's error.\n\n**Declining balance** applies a fixed rate (for double-declining balance, twice the straight-line rate) to book value at the start of each year. Salvage value is not deducted before the rate is applied; it is a floor, and depreciation stops once book value reaches it. Deducting salvage first is the most common declining-balance mistake, and the bindery equipment's.\n\n**Units of production** charges a rate per unit of activity, (cost - salvage value) ÷ total expected units, times the units used in the year. The trucks' draft does this correctly.\n\n**Partial years.** When an asset is placed in service during the year, depreciation follows the company's convention; Holloway's is the nearest month. The folding machine bears three months in Year 3.\n\n**Changes in estimate.** Useful lives and salvage values are estimates, and new information can change them. Under ASC 250 a change in estimate is accounted for prospectively, in the period of change and later periods: take book value at the start of the year of change, subtract the new salvage value, and spread the rest over the remaining life. Prior periods are not restated, and the current year gets no catch-up for depreciation the earlier years would have had. The draft's catch-up for the racking is what the rule forbids.\n\n**Estimate or error.** The rule most often confused with a change in estimate is an error correction. An error is a mistake in applying the facts that existed when the statements were prepared, and it is corrected by restating prior periods. The racking memo says nothing in the earlier estimates was a mistake when made; the change comes from new loads, so it is a change in estimate.\n\nTax depreciation under MACRS is a separate system for the tax return and does not affect the depreciation in the financial statements.",
+      "followups": [
+        "What disclosure does a change in a depreciation estimate require?",
+        "Why is salvage value ignored when applying the declining-balance rate?",
+        "How does a change in depreciation method differ from a change in useful life?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00028.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **The digital press's $30,000 salvage value and the draft's $48,000.** $480,000 ÷ 10 = $48,000 shows the salvage value was left out.\n- **The declining-balance policy:** the rate applies to book value at the start of the year, and depreciation stops at salvage value. Read against the preparer's note, it shows the bindery error.\n- **\"Accumulated depreciation at January 1, Year 3, is correct.\"** It gives the bindery's $140,000 and the racking's $80,000 starting book values.\n- **72,000 miles in Year 3 and 400,000 in total,** which confirm the trucks' $25,200.\n- **The racking memo:** a total life through December 31, Year 7, a $5,000 scrap value, and \"nothing in the Year 1 and Year 2 estimates was a mistake.\" That makes it a change in estimate with five years left.\n- **The folding machine's October 1, Year 3, in-service date** and the nearest-month policy, which give three months.\n\nThe facts that change nothing:\n\n- **MACRS for income taxes.** Tax depreciation does not change book depreciation.\n- **The press's appraised fair value of $455,000.** Depreciation allocates cost; it does not track fair value.\n- **The trucks' 80,000 miles in Year 2.** They are already in the opening accumulated depreciation; only Year 3 miles matter now.\n- **The retirement part of the partial-year policy.** No asset was retired in Year 3.\n- **The racking's original 12-year life.** It explains the $16,000 recorded so far, but the Year 3 charge uses the current book value and the new estimates.",
+      "followups": [
+        "Why does the press's appraised fair value not affect its depreciation?",
+        "What will Year 4 depreciation on the warehouse racking be?",
+        "How many months would the folding machine bear if placed in service October 20?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00028.tbs-walkthrough": 1,
+    "TBS-FAR-00028.tbs-concepts": 1,
+    "TBS-FAR-00028.tbs-key-facts": 1
+  }
+}

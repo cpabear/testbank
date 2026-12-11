@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00009",
+  "hash": "1a3d449888c1",
+  "answers": [
+    {
+      "id": "TBS-TCP-00009.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "First sort Leona's income into self-employment income or not, then compute each tax with the **2026 Rates** exhibit, rounding each component to the nearest dollar.\n\n**Part 1.**\n\n- **Director's fees from Fairmount Community Bank: net earnings from self-employment.** A director is not an employee in that role, so the $8,000 on Form 1099-NEC is self-employment income, added to her consulting profit.\n- **Ashgrove Storage LP income: excluded, distributive share of a limited partner.** Under §1402(a)(13) a limited partner's share is excluded; only guaranteed payments for services would count, and she receives none.\n- **Duplex rent: excluded, rent from real estate.** Rents are excluded unless the owner is a dealer or provides substantial services to occupants; Leona provides only the usual ones.\n\n**Part 2, Leona Marsh.**\n\n- **Net earnings:** ($56,000 + $8,000) × 92.35% = $59,104.\n- **Social Security part:** her W-2 box 3 shows $150,000 of Social Security wages, which use up that much of the $184,500 base, leaving $34,500. 12.4% × $34,500 = $4,278.\n- **Medicare part:** 2.9% × $59,104 = $1,714.\n- **Self-employment tax: $4,278 + $1,714 = $5,992.**\n- **Deduction for one-half: $2,996**, deducted for AGI. The Additional Medicare Tax is not part of it.\n- **Additional Medicare Tax: $82.** Her $150,000 of Medicare wages (box 5) is under the $200,000 single threshold, so none is due on wages. The threshold for self-employment income is reduced by those wages: $200,000 - $150,000 = $50,000. 0.9% × ($59,104 - $50,000) = 0.9% × $9,104 = $82.\n\n**Part 2, Wendell and Tamsin Pruett.** Each spouse figures self-employment tax on his or her own businesses.\n\n- **Wendell's net earnings:** $210,000 × 92.35% = $193,935. He has no wages, so the whole base is open: 12.4% × $184,500 = $22,878. Medicare: 2.9% × $193,935 = $5,624.\n- **Self-employment tax: $22,878 + $5,624 = $28,502.** Tamsin's $15,000 loss gives her no self-employment tax and does not reduce Wendell's.\n- **Deduction for one-half: $14,251**, deducted for AGI on the joint return.\n- **Additional Medicare Tax: $0.** The joint threshold is $250,000, and their self-employment income is Wendell's $193,935; a loss is not netted against it, and the total is under the threshold anyway.\n\n| | Leona | Pruetts |\n|---|---|---|\n| Net earnings | $59,104 | $193,935 |\n| Social Security part | $4,278 | $22,878 |\n| Medicare part | $1,714 | $5,624 |\n| Self-employment tax | $5,992 | $28,502 |\n| Deduction for one-half | $2,996 | $14,251 |\n| Additional Medicare Tax | $82 | $0 |\n\n**Part 3: it does not affect their self-employment tax.** On a joint return each spouse with self-employment income files a separate Schedule SE for his or her own businesses. Tamsin's loss reduces the couple's AGI as a business loss on Schedule C, but not Wendell's net earnings. The $13,853 option is the loss times 92.35%, the mistake of netting the two.\n\nExam technique: start self-employment tax with box 3 of the W-2, not box 1, and check who owns each business before netting anything; most errors come from using the wrong wage figure or combining spouses.",
+      "followups": [
+        "How would Leona's tax change if her Social Security wages were $190,000?",
+        "Could Tamsin elect the optional method to earn Social Security credits despite her loss?",
+        "Would Wendell owe Additional Medicare Tax if his profit were $290,000?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00009.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests what is self-employment income and how the self-employment tax and the Additional Medicare Tax fit around wages.\n\n**What counts.** Net earnings from self-employment come from a trade or business the individual carries on, including fees for serving as a corporate director, who is not an employee in that capacity. Excluded are a limited partner's distributive share (guaranteed payments for services still count), rents from real estate unless the owner is a dealer or provides substantial services to occupants, and investment income such as interest and dividends.\n\n**The computation.** Net earnings are 92.35% of net profit, which stands in for the deduction an employer would get for its half of FICA. The tax is 12.4% for Social Security on net earnings up to the wage base ($184,500 for 2026) and 2.9% for Medicare on all net earnings. Because the wage base is shared, Social Security wages, box 3 of the W-2, use it up first. Box 3 includes 401(k) deferrals, which reduce box 1 but not FICA wages, so box 1 would understate the wages.\n\n**Deduction for half.** One-half of the self-employment tax is deducted for AGI. It does not include the Additional Medicare Tax.\n\n**Additional Medicare Tax.** A 0.9% tax on wages and self-employment income above $200,000 (single) or $250,000 (joint). For self-employment income, the threshold is reduced by the individual's Medicare wages, but not below zero, so wages are taxed first and self-employment income fills the rest. Self-employment losses are not taken into account.\n\n**Married couples.** Self-employment tax is figured person by person: each spouse completes a Schedule SE for his or her own businesses, and one spouse's loss never reduces the other's net earnings. The loss still reduces the couple's income tax, because it reduces AGI.\n\nThe most common confusion is between the income tax picture, where a spouse's business loss offsets the other's profit, and the self-employment tax picture, where it does not.",
+      "followups": [
+        "Why are net earnings 92.35% of net profit rather than the full profit?",
+        "When does a limited partner's share become self-employment income?",
+        "How do short-term rentals with hotel-like services change the rental exclusion?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00009.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "These facts decide the answers.\n\n- **Box 3 Social Security wages of $150,000** (Leona's documents). They use up that much of the $184,500 base, so only $34,500 of her net earnings bears the 12.4%.\n- **Box 5 Medicare wages of $150,000.** They are under $200,000 and cut her Additional Medicare Tax threshold for self-employment income to $50,000.\n- **Schedule C profit of $56,000 and $8,000 of director's fees with no expenses.** Together they are $64,000 of profit and $59,104 of net earnings.\n- **\"Limited partner who performs no services and receives no guaranteed payments\"** (Ashgrove K-1). This excludes the $11,000.\n- **\"Leona provides no services to the tenants beyond those normally provided\"** (duplex). This excludes the $14,000.\n- **Wendell's $210,000 profit, no wages, and \"each spouse owns and runs his or her own\" business** (Pruett Household). Wendell's tax uses the whole base, and Tamsin's loss stays on her own Schedule SE.\n- **The 92.35% factor, the rates and the thresholds** (2026 Rates).\n\nFacts that change nothing:\n\n- **Box 1 wages of $141,000 and the $9,000 of 401(k) deferrals.** The deferrals reduce income tax wages but not FICA wages, so box 1 is the wrong figure for every computation here.\n- **The amounts of the LP income and the rent.** Once they are excluded from self-employment income, their size does not matter.\n- **The Pruetts' $2,600 of interest.** Investment income is never self-employment income.\n- **\"Opened in 2026\"** (Tamsin's studio). A first-year loss is treated like any other loss.\n- **The businesses' trades (pharmacy consulting, landscape design, pottery).** Any trade or business produces self-employment income the same way.",
+      "followups": [
+        "Why does box 3 rather than box 1 of the W-2 set the remaining Social Security base?",
+        "What if Leona's director's fees had been paid to her as a bank employee on a W-2?",
+        "Would the Pruetts' answer change if Tamsin and Wendell ran one business together?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00009.tbs-walkthrough": 1,
+    "TBS-TCP-00009.tbs-concepts": 1,
+    "TBS-TCP-00009.tbs-key-facts": 1
+  }
+}

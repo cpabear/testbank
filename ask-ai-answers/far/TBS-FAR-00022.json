@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00022",
+  "hash": "1a9eaa570cc0",
+  "answers": [
+    {
+      "id": "TBS-FAR-00022.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Correct the accounts in Part 1 first, because every amount in Part 2 depends on the corrected balances.\n\n**Entry 1, the Saltgrass recovery.** The Memo from Credit Manager says the cashier debited cash and credited miscellaneous income for $3,500, and that Kettleby's policy is to reinstate a recovered account against the allowance, then record the collection. The full treatment would be: debit Accounts receivable, credit Allowance; then debit Cash, credit Accounts receivable. Cash is already right and the two accounts receivable lines cancel, so what remains is to move the credit from miscellaneous income to the allowance: debit **Miscellaneous income $3,500**, credit **Allowance for credit losses $3,500**.\n\n**Entry 2, Marlowe Cafe.** The write-off was approved December 28, Year 2, so it belongs in Year 2. Debit **Allowance for credit losses $12,000**, credit **Accounts receivable $12,000**. A write-off records no expense.\n\n**Required allowance for the pool.** Start from the Aged Trial Balance. Take Bellwether ($34,000), evaluated on its own, and Marlowe ($12,000), now written off, out of the over-90-day group: $86,000 - $34,000 - $12,000 = $40,000. Add the credit committee's 0.2 percentage points to each historical rate.\n\n| Age group | Balance | Rate | Allowance |\n| --- | ---: | ---: | ---: |\n| Current | $1,240,000 | 0.5% | $6,200 |\n| 1-30 days past due | $310,000 | 2.0% | $6,200 |\n| 31-60 days past due | $128,000 | 6.0% | $7,680 |\n| 61-90 days past due | $56,000 | 15.0% | $8,400 |\n| Over 90 days past due | $40,000 | 40.0% | $16,000 |\n| Total | | | $44,480 |\n\nAnswer: **$44,480**.\n\n**Required allowance for Bellwether.** Kettleby expects to collect 25% of the $34,000, so it expects to lose 75%: $34,000 × 75% = **$25,500**.\n\n**Balance before the year-end adjustment.** The Allowance Account Detail shows a $7,000 credit. Add the $3,500 recovery and subtract the $12,000 Marlowe write-off: $7,000 + $3,500 - $12,000 = $1,500 debit, entered as **-1,500**.\n\n**Credit loss expense for Year 2.** The required allowance is $44,480 + $25,500 = $69,980, a credit. Moving from a $1,500 debit to a $69,980 credit takes $69,980 + $1,500 = **$71,480**.\n\n**Accounts receivable, gross.** $1,820,000 - $12,000 = **$1,808,000**. The recovery leaves receivables unchanged, because the reinstatement and the collection offset.\n\n**Accounts receivable, net.** $1,808,000 - $69,980 = **$1,738,020**.\n\nExam technique: post every correcting entry to the allowance before you compute expense, then find expense as the amount that moves the unadjusted balance to the required balance, never directly.",
+      "followups": [
+        "Why does the recovery correction not touch accounts receivable?",
+        "What changes if the Marlowe write-off had been approved in January, Year 3?",
+        "What would credit loss expense be using only the historical loss rates?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00022.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "Under the current expected credit loss (CECL) model, the allowance for credit losses is a balance sheet estimate: the lifetime losses expected on the receivables on hand at year-end. Credit loss expense is not estimated on its own. It is whatever adjustment brings the allowance from its unadjusted balance to the required balance.\n\n**Estimating the required balance.** An aging schedule applies a loss rate to each age group, higher for older groups. CECL starts from historical loss rates but adjusts them for current conditions and reasonable and supportable forecasts, which is why each of Kettleby's rates rises by 0.2 percentage points. Kettleby has not elected the practical expedient for current receivables, so the committee's adjusted rates are the estimate. Historical rates alone would leave out CECL's forward-looking element.\n\n**Pools and individual assessment.** Receivables are estimated in pools that share risk characteristics. A balance that no longer shares them, such as a customer in bankruptcy, comes out of the pool and is measured on its own at the amount not expected to be collected. Leaving Bellwether in the over-90-day pool as well would count its loss twice; using the 25% it will collect as the loss rate is the other common slip.\n\n**Write-offs.** Writing off an account debits the allowance and credits receivables. It records no expense and leaves net receivables unchanged, because the loss was provided for when the allowance was built. A write-off approved in Year 2 belongs in Year 2, even if it was posted late.\n\n**Recoveries.** Collecting an account written off earlier first reinstates it (debit receivables, credit allowance) and then records the cash. A recovery is not income; it restores the allowance, which lowers the expense needed at year-end. Booking it to miscellaneous income overstates income and understates the allowance.\n\n**Debit balances.** Write-offs during the year can exceed the allowance, leaving a debit balance before adjustment. The year-end expense then covers both the shortfall and the required credit balance.\n\nThe approach most often confused with CECL here is the old percentage-of-sales method, which estimates expense directly from credit sales. Kettleby's former 0.5% of credit sales is that method, and it does not set the allowance under CECL.",
+      "followups": [
+        "How would electing the ASU 2025-05 practical expedient change this estimate?",
+        "Why is a recovery of a written-off account not recorded as income?",
+        "When should a receivable be taken out of a pool and evaluated on its own?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00022.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **The 0.2 percentage points** in the credit manager's memo. They turn 0.3%, 1.8%, 5.8%, 14.8% and 39.8% into 0.5%, 2%, 6%, 15% and 40%, the rates the pool uses.\n- **Bellwether's Chapter 11 filing and the 25% expected collection.** They take $34,000 out of the pool and give it its own allowance of $25,500.\n- **Marlowe's write-off, approved December 28, Year 2.** It takes $12,000 out of the over-90-day group, out of gross receivables and out of the allowance.\n- **The note under the Aged Trial Balance** that both balances are in the over-90-day group, which is how you know to subtract them from $86,000.\n- **The Saltgrass receipt and the policy** to reinstate recoveries against the allowance. They add $3,500 to the allowance and take it out of miscellaneous income.\n- **The $7,000 credit balance** in the Allowance Account Detail, the starting point for the unadjusted balance.\n- **\"Kettleby has made no entry\"** for the memo's matters, so both Part 1 entries are needed and the ledger reflects neither.\n\nThe facts that change nothing:\n\n- **Credit sales of $14,600,000 and the old 0.5% rate.** They belong to the percentage-of-sales method; $14,600,000 × 0.5% = $73,000 is a tempting but wrong expense.\n- **The bank's 80% borrowing base.** It is a loan measure, not an accounting estimate.\n- **The individual write-offs during Year 2** (Pinecrest Grill and the rest). They are already in the $7,000 balance; only the total matters.\n- **Net 30-day terms.** They explain the age groups but change no rate.\n- **The date of Bellwether's filing.** Any filing before year-end takes the balance out of the pool the same way.",
+      "followups": [
+        "What would the allowance be if Bellwether were left in the over-90-day pool?",
+        "Why may the allowance carry a debit balance before the year-end adjustment?",
+        "How do write-offs during the year affect the year's credit loss expense?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00022.tbs-walkthrough": 1,
+    "TBS-FAR-00022.tbs-concepts": 1,
+    "TBS-FAR-00022.tbs-key-facts": 1
+  }
+}

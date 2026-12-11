@@ -1,0 +1,47 @@
+{
+  "question": "TBS-ISC-00018",
+  "hash": "0e8311737a71",
+  "answers": [
+    {
+      "id": "TBS-ISC-00018.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Compare the extract with an independent source before you classify anything. The **Extract Transmittal** gives the extract's parameters and totals, the **Payroll Register Summary** gives the system's own count and total (run by internal audit, so it is independent of the payroll manager), and the **Profiling Results** list the rows that broke a rule.\n\n**Part 1: amounts**\n\n1. **Employees paid in December but missing from the extract: 4.** The transmittal says the file has one row per employee and 211 rows, but the profiling shows E-2207 on two identical rows, so the extract covers 210 employees. The register shows 214 paid. 214 - 210 = **4**. The HR terminations report names four hourly employees who ended employment in December and received final pay on December 31, and the extract's Status = Active parameter would have excluded them. Using 211 gives 3, which lets the duplicate hide one missing employee.\n\n2. **Gross pay of the missing employees: $12,800.** Remove the duplicate first: $1,479,050 - $5,600 = $1,473,450 for 210 distinct employees. The register's $1,486,250 - $1,473,450 = **$12,800**. Comparing $1,486,250 with $1,479,050 directly gives $7,200, because the $5,600 duplicate offsets part of the missing pay.\n\n| | Employees | Gross pay |\n|---|---:|---:|\n| Extract as received | 211 | $1,479,050 |\n| Less: E-2207's duplicate row | (1) | ($5,600) |\n| Distinct employees in the extract | 210 | $1,473,450 |\n| Payroll register | 214 | $1,486,250 |\n| Missing from the extract | 4 | $12,800 |\n\n3. **E-2114's December overpayment: $5,760.** Pay rate change form no. 4471 approves $26.00 an hour from November 1, but the clerk keyed $62.00. For December's 160 hours: ($62.00 - $26.00) × 160 = $36.00 × 160 = **$5,760**. December gross pay of $9,920 is $62.00 × 160; the correct amount was $26.00 × 160 = $4,160.\n\n**Part 2: data quality dimensions**\n\n- **E-2114, pay rate of $62.00: Accuracy.** $62.00 is inside the dictionary's range of $15.00 to $95.00, so it is valid, but it does not match the signed source document. A value that passes every rule and is still wrong fails accuracy.\n- **E-2150, no department: Completeness.** Department is required and is empty. HR knows the answer (Assembly), but the value was never recorded.\n- **E-2163, hire date of 11/31/Year 2: Validity.** November has 30 days, so the value is not a real date and breaks the field's rule. Whether it is the right hire date does not matter: it fails the format test first.\n- **E-2178, Active in payroll and Terminated in HR: Consistency.** The same fact disagrees between two systems, and the follow-up says no source document has yet shown which is right. Until one does, you know the systems are inconsistent, not which one is inaccurate. It still needs urgent follow-up, because 160 hours were paid in December to someone HR shows as gone since October 15.\n- **E-2207, two identical rows: Uniqueness.** One employee recorded twice where each should appear once; the register lists the employee once.\n- **The four terminated employees left out: Completeness.** Whole records that belong in the population are missing because of the extraction parameter.\n\nWhen an extract has both duplicates and omissions, remove the duplicates before you compare it with the control total; otherwise the two errors net and the shortfall looks smaller than it is.",
+      "followups": [
+        "What extraction parameters would have captured the four terminated employees?",
+        "Should internal audit report E-2114's November overpayment as well as December's?",
+        "What source document would settle whether E-2178 is still employed?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-ISC-00018.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests two linked skills: proving that a data set is complete and accurate before relying on it, and naming the data quality dimension each exception fails.\n\n**Completeness and accuracy of an extract.** Before testing data someone else produced, agree its record count and control totals to figures produced independently from the source, and read the parameters used to pull it. Here the payroll register, run by internal audit, is the independent figure, and the Status = Active parameter is the cause of the gap: employees terminated in December were still paid in December. Watch for netting. A duplicate adds a row and an amount while an omission removes them, so a raw comparison understates both problems; remove known duplicates first, then measure what is missing.\n\n**The six data quality dimensions.**\n\n- **Accuracy:** does the value match the real world, as shown by a source document?\n- **Completeness:** are all required records and values present?\n- **Consistency:** does the same fact agree across systems and records?\n- **Timeliness:** is the data current enough for its use?\n- **Validity:** does the value fit its required format, type and range?\n- **Uniqueness:** is each real-world item recorded only once?\n\n**Validity against accuracy.** Validity is a rule test that a system can run on its own; accuracy needs a comparison with something outside the data. E-2114's $62.00 passes the range check, so input validation cannot catch it; only agreement to the signed rate form does. E-2163's November 31 fails validity whatever the true hire date is.\n\n**Consistency against accuracy.** Two systems that disagree are inconsistent; at least one is wrong, but the disagreement alone does not say which. E-2178 is a consistency finding until a source document settles it, at which point the wrong system has an accuracy problem. Two systems can also agree and both be wrong, so consistency never proves accuracy.\n\n**Completeness of values against completeness of records.** E-2150 is a record with a required field empty; the four terminated employees are records missing from the population entirely. Both fail completeness, and the fixes differ: a required-field edit at entry, against correct extraction parameters and a reconciliation to the register.",
+      "followups": [
+        "Which data quality dimension would fail if payroll used pay rates updated only quarterly?",
+        "What input control would have stopped the November 31 hire date at setup?",
+        "Once E-2178's status is confirmed, which dimension does the wrong system then fail?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-ISC-00018.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The amounts depend on four facts, and the classifications on the profiling follow-up notes.\n\n- **211 rows and $1,479,050, \"one row for each employee\"** (Extract Transmittal). These are the totals to test.\n- **214 employees and $1,486,250** (Payroll Register Summary), run by internal audit. The independent figures.\n- **E-2207's two identical rows of $5,600.** The duplicate that must come out first; without it the answers would be 3 and $7,200.\n- **The Status: Active parameter** and the **HR terminations report** of four employees paid final wages on December 31. They explain who is missing and why.\n- **Form no. 4471: $26.00 from November 1, keyed as 62.00**, with 160 December hours. They give the $5,760 overpayment and make it an accuracy failure.\n- **The dictionary rules:** PayRate $15.00 to $95.00, Department required, HireDate a real date, each employee once. They let you sort validity (E-2163) from accuracy (E-2114), and point to completeness (E-2150) and uniqueness (E-2207).\n- **\"No source document has yet been examined to show which status is right\"** (E-2178). It is what keeps the finding at consistency rather than accuracy.\n\nFacts that change nothing:\n\n- **Hours paid of 32,860.** No question asks about hours, and the extract's hours total is not given.\n- **The salaried payroll in a separate file.** The population is hourly employees only, on both sides.\n- **Two foundries and twice-monthly pay dates.** Background.\n- **HR's confirmation that E-2150 works in Assembly.** It shows the value exists, but the record is still incomplete.\n- **The other hire dates, departments and pay rates** in the profiling table. They pass their rules.\n- **The planned overtime testing.** It is why the extract must be complete and accurate, not part of any answer.",
+      "followups": [
+        "Why is the payroll register a better comparison than the payroll manager's own totals?",
+        "How would the answers change if E-2207's two rows had different pay amounts?",
+        "Would E-2114's error be found by a range check set at $15.00 to $50.00?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-ISC-00018.tbs-walkthrough": 1,
+    "TBS-ISC-00018.tbs-concepts": 1,
+    "TBS-ISC-00018.tbs-key-facts": 1
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00049",
+  "hash": "1cd7307ea55e",
+  "answers": [
+    {
+      "id": "TBS-FAR-00049.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Part 1 turns on one question for each arrangement: who controls the goods, and when does the customer obtain control? The facts are in the **Marketplace Report** and the **Memo on Sales Arrangements**. Part 2 uses **Footwear Sales and Returns**.\n\n**Part 1**\n\n- **Sales by outside vendors through the marketplace: $60,000.** Vendors set the prices, hold and ship the goods, and handle returns, and Alder Ridge never holds the goods. It arranges sales as an agent, so its revenue is its commission, $500,000 × 12% = $60,000, not the $500,000 of vendor sales.\n- **Pinnacle tents: $240,000.** Alder Ridge sets the prices, must pay Pinnacle for each tent ordered, handles complaints and returns, and cannot send returned tents back, so it controls each tent before the customer gets it. As principal it reports the $240,000 billed to customers as revenue and the $150,000 owed to Pinnacle as cost of goods sold, even though Pinnacle ships directly.\n- **Kayaks shipped to Bayside: $30,000.** This is a consignment: Bayside owes nothing until it sells a kayak and can return the rest, so Alder Ridge keeps control until the sale to an end customer. 25 × $1,200 = $30,000. Bayside's 15% commission, $4,500, is a selling expense, not a reduction of revenue.\n- **Forgewell knives: $3,600.** Here Alder Ridge is the consignee: Forgewell sets the prices, and Alder Ridge can return unsold knives, so Forgewell keeps control. Alder Ridge earns only its commission, $18,000 × 20% = $3,600.\n- **Trailhead bikes: $100,000.** All four bill-and-hold criteria are met: Trailhead asked for the arrangement for a substantive reason (its store is not open), the bikes are tagged and stored apart, they are ready to ship, and Alder Ridge cannot use them for other orders. Trailhead controls them, so 200 × $500 = $100,000 is December revenue. The custodial service is immaterial, so no part of the price goes to it.\n- **Ridgeline tents: $0.** The tents sit in general stock and fill other orders, so they are not identified as Ridgeline's, and Alder Ridge can redirect them. A bill alone transfers nothing.\n\n**Part 2**\n\nA sale with a right of return is variable consideration: revenue is the amount Alder Ridge expects to keep, and the amount it expects to refund is a liability.\n\n**1. December footwear sales.** Customers owe the full $800,000. Expected returns are $800,000 × 6% = $48,000, so revenue is $800,000 - $48,000 = $752,000.\n\n- Dr Accounts receivable $800,000\n- Cr Sales revenue $752,000\n- Cr Refund liability $48,000\n\n**2. Cost of the December sales.** Under the perpetual system, the cost leaves inventory at the sale: $800,000 × 55% = $440,000. The cost of the pairs expected back, $48,000 × 55% = $26,400, is an asset for the right to recover them; they can be resold at full price, so no reduction is needed. Cost of goods sold is the rest: $440,000 - $26,400 = $413,600.\n\n- Dr Cost of goods sold $413,600\n- Dr Right of return asset $26,400\n- Cr Inventory $440,000\n\nThe $21,000 of November returns were charged against November's refund liability and do not enter December's entries.\n\nExam technique: for every principal-or-agent and consignment row, decide who controls the goods before the end customer gets them; revenue is then either the gross price or the commission, never something in between.",
+      "followups": [
+        "What entries does Alder Ridge make when a December pair of shoes is returned in January?",
+        "What would the Trailhead answer be if the bikes could be used to fill other orders?",
+        "Where do the 15 unsold kayaks appear in Alder Ridge's December 31 balance sheet?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00049.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Principal or agent.** When another party helps provide goods to a customer, the entity is a **principal** if it controls the good before it is transferred, and reports revenue at the gross amount; it is an **agent** if it only arranges for the other party to provide the good, and reports its fee or commission, net. The indicators of control are being primarily responsible for fulfilling the promise, bearing inventory risk (before transfer or on returns), and having discretion to set the price. Alder Ridge is principal for Pinnacle tents even though Pinnacle ships them, and agent for marketplace sales even though it collects the customers' cash. Who handles the cash is not an indicator, the most common confusion here.\n\n**Consignments.** In a consignment, the consignor keeps control of the goods until the consignee sells them to an end customer, because the consignee has no unconditional obligation to pay and can return them. The consignor recognizes revenue at the sale to the end customer, at the full price, and treats the consignee's commission as a selling expense. The consignee recognizes only its commission. Alder Ridge plays both roles: consignor to Bayside, consignee for Forgewell.\n\n**Bill-and-hold.** A customer can control goods the seller still holds only if all four criteria are met: a substantive reason for the arrangement (usually the customer's request), goods identified separately as the customer's, goods ready for physical transfer, and a seller that cannot use them or send them to another customer. A bill alone is not enough, as Ridgeline shows. When the criteria are met, the seller considers whether its custody of the goods is a separate performance obligation.\n\n**Rights of return.** A sale with a right of return is variable consideration. The seller recognizes revenue only for the consideration it expects to keep, a **refund liability** for what it expects to refund, and a **right of return asset** for its right to recover the goods, measured at their former carrying amount less any costs to recover them and any loss in their value. Cost of goods sold is reduced by that asset. Returns that arrive later are charged against the refund liability set up for the month of sale.",
+      "followups": [
+        "How would the right of return asset change if each returned pair cost $3 to restock?",
+        "Why doesn't collecting the customer's cash make Alder Ridge a principal?",
+        "When is custody in a bill-and-hold arrangement a separate performance obligation?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00049.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Vendors set prices, ship from their own warehouses, and handle returns; Alder Ridge never holds the goods** (Marketplace Report): agent, so the $60,000 commission.\n- **Alder Ridge sets the prices, handles complaints and returns, and cannot send tents back** (memo item 1): inventory risk and pricing discretion make it principal, so $240,000 gross.\n- **Bayside may return unsold kayaks and owes nothing until a kayak is sold; 25 sold** (item 2): a consignment, so revenue only on the 25.\n- **Forgewell sets the prices; Alder Ridge may return unsold knives** (item 3): Alder Ridge is the consignee and earns its 20%.\n- **Trailhead's request because its store is not open; bikes tagged, in a separate bay, ready to ship, not usable for other orders** (item 4): every bill-and-hold criterion.\n- **Ridgeline's tents in general stock, used to fill other orders** (item 5): not identified or set aside, so no transfer.\n- **$800,000 of sales; 6% expected returns from stable experience; cost 55%; returned pairs resell at full price** (footwear exhibit): the refund liability, the right of return asset, and no reduction of that asset.\n- **Perpetual inventory** (footwear exhibit): the cost entry is made at the sale.\n\n**Facts that change nothing**\n\n- **The $500,000 of vendor sales and $440,000 paid or payable to vendors**: an agent does not report the gross amounts.\n- **The $150,000 owed to Pinnacle**: cost of goods sold, not a reduction of revenue.\n- **\"We must pay Pinnacle whether or not the customer pays us\"**: that is credit risk, which ASC 606 no longer lists as an indicator; control, pricing and inventory risk decide.\n- **Bayside's 15% commission**: an expense, so revenue stays at $30,000.\n- **Trailhead's 30-day payment terms and the bill to Ridgeline**: billing and payment do not decide when control passes.\n- **The $21,000 of November returns**: charged against November's refund liability.",
+      "followups": [
+        "Would Pinnacle tents be reported net if Alder Ridge could return them to Pinnacle?",
+        "Why is Bayside's commission an expense rather than a reduction of revenue?",
+        "What if Alder Ridge had no history from which to estimate footwear returns?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00049.tbs-walkthrough": 1,
+    "TBS-FAR-00049.tbs-concepts": 1,
+    "TBS-FAR-00049.tbs-key-facts": 1
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00045",
+  "hash": "096a7f26c3f5",
+  "answers": [
+    {
+      "id": "TBS-FAR-00045.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The table asks the same five items for each lease. The terms are in **Lease Abstract: Tractors** and **Lease Abstract: Warehouse**, and the rate and factors in **Discount Rates and Factors**. Settle the rate first: Osprey cannot readily determine either implicit rate, so it uses its 6% incremental borrowing rate. The 5% in Summit's brochure is not Osprey's rate.\n\n**Classification**\n\n- **Tractor lease: Finance lease.** The 5-year term is 5 ÷ 6 = 83% of the tractors' 6-year remaining economic life, above the 75% guideline. The payment test also passes: $60,000 × 4.465106 (annuity due, 5 periods, 6%) = $267,906, which is 92% of the $290,000 fair value, above 90%. One criterion is enough.\n- **Warehouse lease: Operating lease.** No title transfer, no purchase option, a term of 4 ÷ 30 = 13% of the life, payments worth $138,604, about 9% of the $1,500,000 fair value, and no specialized use. It is still recognized on the balance sheet; a 4-year term rules out the short-term exception.\n\n**Lease liability at January 1, Year 1, after any payment that day**\n\n- **Tractor: $207,906.** The first payment is made at commencement, so 4 payments remain, an ordinary annuity: $60,000 × 3.465106 = $207,906 (the same as $267,906 - $60,000).\n- **Warehouse: $138,604.** Payments fall each December 31: $40,000 × 3.465106 = $138,604. The renewal is not reasonably certain, so its 4 years are left out.\n\n**Right-of-use asset at January 1, Year 1**\n\n- **Tractor: $271,906.** The $207,906 liability, plus the $60,000 paid at commencement, plus the $4,000 commission, an initial direct cost because it was payable only because the lease was signed. The $2,500 of legal fees would have been paid anyway, so they are expensed.\n- **Warehouse: $130,604.** The $138,604 liability less the $8,000 incentive received at commencement.\n\n**Lease cost for Year 1**\n\n- **Tractor: $66,855.** Interest: $207,906 × 6% = $12,474. Amortization is straight-line over the 5-year term, shorter than the 6-year life, because the tractors go back to Summit: $271,906 ÷ 5 = $54,381. Total: $12,474 + $54,381 = $66,855.\n- **Warehouse: $38,000.** An operating lease has one straight-line cost: ($40,000 × 4 - $8,000) ÷ 4 = $152,000 ÷ 4 = $38,000.\n\n**Right-of-use asset at December 31, Year 1**\n\n- **Tractor: $217,525.** $271,906 - $54,381.\n- **Warehouse: $100,920.** The asset's amortization is whatever keeps total cost at $38,000:\n\n| Warehouse, Year 1 | Amount |\n| --- | --- |\n| Interest on the liability, $138,604 × 6% | $8,316 |\n| Amortization of the asset, $38,000 - $8,316 | $29,684 |\n| Asset, $130,604 - $29,684 | $100,920 |\n| Liability, $138,604 + $8,316 - $40,000 | $106,920 |\n\nAs a check, the asset equals the liability less the $6,000 of incentive not yet amortized ($8,000 × 3/4).\n\nExam technique: match the factor to the payments still unpaid on the date you measure; a payment made at commencement is never inside the lease liability, but it is inside the right-of-use asset.",
+      "followups": [
+        "What is the tractor lease liability at December 31, Year 1, after accruing interest?",
+        "How would the tractor amounts change if Osprey used the 5% brochure rate?",
+        "What journal entries record the warehouse lease in Year 1?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00045.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Classification.** A lessee classifies a lease as a **finance lease** if any one of five criteria is met: ownership transfers by the end of the term; a purchase option the lessee is reasonably certain to exercise; a term for the major part of the asset's remaining economic life (75% or more is a common guideline); a present value of payments, plus any residual value guarantee, equal to substantially all of the fair value (90% or more); or an asset so specialized it has no alternative use to the lessor. Otherwise it is an **operating lease**. The tractors meet two criteria; the warehouse meets none. Under ASC 842 both kinds are on the balance sheet; only a lease of 12 months or less, with no purchase option the lessee is reasonably certain to exercise, may stay off it.\n\n**Discount rate.** The lessee uses the rate implicit in the lease if it can readily determine it, and otherwise its incremental borrowing rate for a similar term. A lessor's advertised financing rate is neither.\n\n**Lease term.** The noncancelable period plus renewal periods the lessee is reasonably certain to take, which leaves out Osprey's warehouse renewal.\n\n**Initial measurement.** The lease liability is the present value of the payments not yet made. The right-of-use asset is the liability, plus payments made at or before commencement, plus initial direct costs, less lease incentives received. **Initial direct costs** are only the incremental costs that would not have been incurred without the lease, such as a broker's commission. Legal fees for reviewing or negotiating a lease are not, because they are paid whether or not it is signed; this is the distinction most often missed.\n\n**A finance lease afterward.** Interest on the liability by the effective interest method, plus straight-line amortization of the asset over the shorter of the term and the useful life (the useful life if ownership transfers or a purchase option is reasonably certain). Total cost is higher in early years, because interest falls as the liability shrinks.\n\n**An operating lease afterward.** One lease cost: the total cost of the lease (payments, plus initial direct costs, less incentives) spread straight-line over the term. The liability still accrues interest and falls with payments, and the asset's amortization is the straight-line cost minus that interest, so the asset ends each year at the liability adjusted for unamortized incentives and initial direct costs and for any accrued or prepaid rent.",
+      "followups": [
+        "When would a renewal option be included in the lease term?",
+        "Why does a finance lease show more cost in early years than an operating lease?",
+        "How would a purchase option Osprey is reasonably certain to exercise change amortization?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00045.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **\"cannot readily determine the rate implicit\"; incremental borrowing rate 6%** (Discount Rates and Factors): every present value uses the 6% columns.\n- **Tractor payments due each January 1, the first at commencement** (tractor abstract): a 5-payment annuity due for classification, and a liability of only the 4 unpaid payments after the first.\n- **5-year term, 6-year remaining life, $290,000 fair value** (tractor abstract): 83% of the life and 92% of the fair value, so a finance lease.\n- **No purchase option; the tractors return to the lessor** (tractor abstract): amortization runs over the 5-year term, not the 6-year life.\n- **$4,000 commission \"payable only because the lease was signed\"** (tractor abstract): an initial direct cost added to the asset.\n- **Warehouse payments due each December 31** (warehouse abstract): an ordinary annuity of 4 payments.\n- **Renewal \"not reasonably certain\"** (warehouse abstract): the term stays at 4 years.\n- **$8,000 incentive paid on January 1, Year 1** (warehouse abstract): it reduces the asset and the total cost spread straight-line.\n- **Straight-line amortization of finance lease assets** (task): sets the tractor amortization at $54,381 a year.\n\n**Facts that change nothing**\n\n- **Summit's 5% brochure rate and the 5% factor columns**: not Osprey's rate, so never used.\n- **The 3-period rows**: no lease has three payments left at commencement.\n- **$2,500 of legal fees \"payable whether or not it was signed\"**: expensed, so they stay out of the asset and out of lease cost.\n- **The warehouse's $1,500,000 fair value and 30-year life**: they only confirm that no classification test is met.\n- **\"Neither ... is so specialized\"** (warehouse abstract): rules out one criterion for both leases and decides nothing alone.\n- **No residual value guarantee** (tractor abstract): nothing is added to the lease payments.",
+      "followups": [
+        "Why is the $2,500 of legal fees left out of the tractor lease cost?",
+        "Would the warehouse be a finance lease if its renewal were reasonably certain?",
+        "Why does the incentive reduce lease cost in all four years, not just Year 1?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00045.tbs-walkthrough": 1,
+    "TBS-FAR-00045.tbs-concepts": 1,
+    "TBS-FAR-00045.tbs-key-facts": 1
+  }
+}

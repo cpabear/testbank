@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00043",
+  "hash": "13b646b708b1",
+  "answers": [
+    {
+      "id": "TBS-TCP-00043.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Work the **2026 Asset Disposition Worksheet** in the order the Code does: recapture, then casualty netting, then the main §1231 netting, then the lookback from the **Section 1231 History**. The note under the worksheet tells you the showroom and shed are straight-line buildings, that the depreciation shown is all that was allowable, and that the shed was not replaced and the forklift was uninsured.\n\n**§1245 recapture on the dump truck.** Gain $64,000 - $22,000 = $42,000. Depreciation was $50,000, which is more than the gain, so all of it is ordinary income under §1245: **$42,000**. Nothing is left for §1231.\n\n**Net of the shed and the forklift.** Casualty and theft items on business property held more than a year are netted first:\n\n| Item | Gain (loss) |\n|---|---:|\n| Shed: $20,000 insurance - $15,000 basis | $5,000 |\n| Forklift: uninsured theft, loss = $9,000 basis | (9,000) |\n| Net | ($4,000) |\n\nThe shed is a straight-line building, so its gain has no recapture for an individual. Because losses exceed gains, both items stay out of §1231 and the net is ordinary. Enter **-4,000**.\n\n**Net §1231 gain before the lookback.** Land $85,000 gain + showroom ($30,000) loss = **$55,000**. Left out: the truck (all recapture), the casualty items (netted to a loss), the loader (held January to November 2026, one year or less), and the Norland shares (a capital asset).\n\n**Nonrecaptured net §1231 losses.** The 5 preceding years are 2021 through 2025.\n\n| Year | Net §1231 loss | Gain recaptured under the lookback |\n|---|---:|---:|\n| 2021 | $18,000 | |\n| 2023 | | $10,000 |\n| 2024 | 25,000 | |\n| 2025 | | 6,000 |\n| Total | $43,000 | $16,000 |\n\n$43,000 - $16,000 = **$27,000**. The 2020 gain is outside the window and was taxed as capital gain, so it recaptured nothing.\n\n**Part that is ordinary under the lookback.** The lesser of the $55,000 net gain or the $27,000 of unrecaptured losses: **$27,000**.\n\n**Part treated as long-term capital gain.** $55,000 - $27,000 = **$28,000**.\n\n**Treatment of each disposition.**\n\n- **2. Showroom building:** **§1231 gain or loss, netted with the other §1231 items.** Depreciable real property used in the business and held over a year; a sale at a loss has no recapture.\n- **4. Storage shed:** **Ordinary, because the year's casualty and theft losses exceed its casualty and theft gains.** The $5,000 gain is pulled out of §1231 with the forklift's loss.\n- **6. Compact loader:** **Ordinary, because the asset was held one year or less.** Business property held a year or less is neither a capital asset nor §1231 property.\n- **7. Norland Utilities shares:** **Long-term capital gain or loss, outside §1231.** Investment shares held from February 2023 to July 2026 go on Schedule D.\n\nExam technique: before you net anything, mark each line of a disposition schedule as recapture, casualty, short-held, capital, or §1231; the netting then takes a minute.",
+      "followups": [
+        "How would the answers change if the forklift had been insured for $12,000?",
+        "What part of a net §1231 gain would be unrecaptured §1250 gain on the showroom?",
+        "Which year's losses does the 2026 lookback use up first, 2021 or 2024?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00043.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Section 1231 property.** Land and depreciable property used in a trade or business and held more than one year are not capital assets, but §1231 gives them the better of two worlds. If the year's §1231 gains exceed its §1231 losses, the net gain is treated as long-term capital gain; if losses win, the net loss is ordinary. Here the land and the showroom net to a $55,000 gain.\n\n**Recapture comes out first.** Before any netting, §1245 converts gain on personal property, such as the dump truck, into ordinary income up to the depreciation taken. The truck's $42,000 gain is less than its $50,000 of depreciation, so none of it reaches §1231. Buildings are §1250 property, which recaptures only depreciation in excess of straight-line, so the showroom and shed have none for an individual.\n\n**Casualty and theft netting.** Casualty and theft gains and losses on business property held more than a year are netted among themselves before the main netting (§1231(a)(4)(C)). A net gain joins the main §1231 netting; a net loss is ordinary and every item in the group stays out. The shed's $5,000 gain is swallowed by the forklift's $9,000 loss, so both are ordinary. A theft loss on business property is its adjusted basis less any insurance.\n\n**Holding period.** Business property held a year or less is ordinary property, so the loader's loss is ordinary and never enters the netting.\n\n**The lookback rule.** Section 1231(c) stops a taxpayer from taking ordinary §1231 losses in one year and capital gain treatment in the next. A net §1231 gain is ordinary income to the extent of the net §1231 losses of the 5 preceding years that have not already been recaptured. Losses are recaptured oldest first, and each year's recapture uses them up. Here $27,000 of the 2021 and 2024 losses remains, so $27,000 of the $55,000 is ordinary and $28,000 is long-term capital gain.\n\n**Capital assets stay outside.** Investment stock is a capital asset, so the Norland gain goes straight to Schedule D.\n\n**A common confusion.** The lookback is not a carryover. The earlier losses were already deducted in full as ordinary losses; the lookback only recharacterizes later gain, so no loss is deducted twice.",
+      "followups": [
+        "Why is a net casualty gain on business property treated as a §1231 gain?",
+        "How do the lookback losses get used up when a later year has a net §1231 gain?",
+        "Why is a building's gain not §1245 recapture even when it was depreciated?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00043.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **Truck depreciation of $50,000 against a $42,000 gain** (worksheet line 3). All of the gain is §1245 recapture, so the truck adds nothing to §1231.\n- **\"The showroom and the storage shed are buildings, depreciated straight-line\"** (worksheet note). There is no §1250 recapture on either, so the showroom's loss and the shed's gain keep their §1231 and casualty roles.\n- **The bonus depreciation election out** (worksheet note). It confirms the depreciation and bases shown are the allowable amounts, so the gains and losses on the worksheet stand.\n- **The shed's insurance of $20,000 with no replacement or §1033 election, and the uninsured forklift** (note and email). They make the casualty group a $5,000 gain and a $9,000 loss, which net to an ordinary $4,000 loss.\n- **The loader's dates, January to November 2026** (worksheet line 6). Held a year or less, so it is ordinary.\n- **\"Investment\" beside the Norland shares** (worksheet line 7). It makes them a capital asset outside §1231.\n- **The 2021 and 2024 losses and the 2023 and 2025 recaptures** (Section 1231 History). They give $27,000 of unrecaptured losses within 2021 to 2025.\n\nFacts that change nothing:\n\n- **The 2020 gain of $12,000.** It is outside the 5-year window, and the note that there were no losses in 2015 to 2019 explains why it was all capital gain.\n- **Tomas's $85,000 of wages and the joint return.** They affect the tax rate, not the classification of any gain.\n- **The plan to buy a new dump truck in the spring.** A completed sale of equipment cannot be deferred by a later purchase; §1031 now covers only real property, and §1033 needs an involuntary conversion.\n- **The cost columns and the showroom's $351,000 cost.** They support the adjusted bases but add nothing once the basis is known.\n- **That the figures come from Form 1099-B and insurance letters.** Source, not substance.",
+      "followups": [
+        "Would the lookback still reach the 2021 loss in a 2027 return?",
+        "How would replacing the shed under §1033 change the casualty netting?",
+        "Why does the loader's January purchase date matter more than its loss amount?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00043.tbs-walkthrough": 1,
+    "TBS-TCP-00043.tbs-concepts": 1,
+    "TBS-TCP-00043.tbs-key-facts": 1
+  }
+}

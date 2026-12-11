@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00001",
+  "hash": "00d41ea13b2b",
+  "answers": [
+    {
+      "id": "TBS-TCP-00001.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Each item is priced at the marginal rate it meets in each year, with the 3.8% net investment income tax (NIIT) added where investment income is involved. Start with the **Tax Projection Summary**, which gives you the two benchmarks:\n\n| | 2026 | 2027 |\n|---|---|---|\n| Taxable income | $246,900 | $50,000 |\n| Bracket | 24% (runs to $403,550) | 12% (ends at $104,050) |\n| Deduction | Itemized, $37,100 | Standard, $33,200 |\n| MAGI over $250,000 | $34,000 | None |\n\nSo income is cheaper in 2027 and deductions are worth something only in 2026, the one year the Hallorans itemize.\n\n**1. Roth conversion of $30,000.** A conversion of pretax IRA money is ordinary income in the year it is made; the email says the IRA has no basis. In 2026: $30,000 × 24% = $7,200, and taxable income of $276,900 stays in the 24% bracket. In 2027: $30,000 × 12% = $3,600, and taxable income of $80,000 stays below $104,050. IRA income is not net investment income, and the 2026 NIIT is already 3.8% of the lesser of $3,000 of interest or $34,000 of excess MAGI, so the higher MAGI adds nothing. **January 2027, saving $7,200 - $3,600 = $3,600.**\n\n**2. Series EE bonds with $10,000 of unreported interest.** A cash-method owner who never elected to report the interest yearly reports all of it in the year of redemption. Interest is net investment income. In 2026 the regular tax is $10,000 × 24% = $2,400, and the NIIT base rises from $3,000 to $13,000 (still below the $44,000 of excess MAGI), adding $380, for $2,780. In 2027 the tax is $10,000 × 12% = $1,200, and MAGI of $93,200 is far below $250,000, so there is no NIIT. **January 2027, saving $2,780 - $1,200 = $1,580.** The car purpose rules out the education exclusion.\n\n**3. January 1, 2027, installment paid in December.** The **Mortgage Payment Schedule** shows its $950 of interest is for December 2026. Interest for a period within the year is deductible when a cash-method taxpayer pays it, so a December payment adds $950 to 2026 itemized deductions: $950 × 24% = $228. Paid in January, it lands in 2027, where the standard deduction makes it worthless. The $870 of principal is never deductible. **December 2026, $228.**\n\n**4. February 1, 2027, installment paid in December.** Its $945 of interest is for January 2027. Prepaid interest is deductible only in the period it covers (§461(g)), so it is a 2027 deduction whenever it is paid, and the standard deduction absorbs it. **Either month; the total tax is the same, $0.**\n\n**5. Fourth-quarter state estimate of $5,000.** State income tax is deductible in the year paid when the taxpayer reasonably expects to owe it, and the email says they will. 2026 state and local taxes become $17,400 + $8,600 + $5,000 = $31,000, under the $40,400 cap, and taxable income of $241,900 stays in the 24% bracket: $5,000 × 24% = $1,200. In 2027 the payment would only add to itemized deductions they will not use. **December 2026, $1,200.**\n\nExam technique: for any timing question, write down both years' marginal rate and whether each year itemizes before you touch an item; most answers then take one multiplication.",
+      "followups": [
+        "How would the answer change if the Roth conversion pushed 2026 income into the 32% bracket?",
+        "Why is the bond interest taxed at 27.8% in 2026 but the IRA conversion only at 24%?",
+        "Would paying 2027 real estate tax in December 2026 be deductible in 2026?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00001.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests one planning idea, **marginal-rate arbitrage between years**, through four sets of timing rules.\n\n**Shift income to the low-rate year and deductions to the high-rate year, but only where the deduction is used.** The Hallorans are in the 24% bracket in 2026 and the 12% bracket in 2027 because Dario's wages stop. A deduction saves tax only in a year the taxpayer itemizes; in a standard-deduction year, an extra itemized deduction is worth nothing until total itemized deductions pass the standard deduction. Here 2027 itemized deductions ($26,900) are far below $33,200, so every deduction belongs in 2026 if the law lets it go there.\n\n**When income is taxed.** A Roth conversion is income in the year of the conversion, to the extent the IRA has no basis. Series EE bond interest is deferred for a cash-method owner until redemption or final maturity unless the owner elects to report it each year, so the redemption date controls the whole $10,000.\n\n**Net investment income tax.** The NIIT is 3.8% of the lesser of net investment income or MAGI over $250,000 on a joint return. Interest is investment income; IRA distributions and conversions are not, though they raise MAGI. So a conversion changes the NIIT only when net investment income is the larger of the two amounts, which it is not here. The bond interest raises net investment income directly, so in 2026 it bears 27.8%.\n\n**When deductions are allowed.** A cash-method taxpayer deducts interest when paid, but §461(g) makes prepaid interest deductible only over the period it covers. Paying the January 1 installment early pays interest for December, a current period; paying the February 1 installment early pays interest for January of the next year, which is prepaid. State income tax is deductible when paid, including a December payment of an estimate the taxpayer reasonably expects to owe, subject to the SALT cap ($40,400 for 2026).\n\nThe rule this is most often confused with is the one for real estate tax paid before it is assessed, which is not deductible when paid. An estimated income tax payment for the current year is different: it is a payment of the current year's tax.",
+      "followups": [
+        "When can a cash-method taxpayer deduct prepaid interest on a home mortgage?",
+        "How does the NIIT treat IRA conversions and distributions compared with interest income?",
+        "Could the Hallorans elect to report the EE bond interest each year instead?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00001.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The decisive facts are in the **Tax Projection Summary** and the **Mortgage Payment Schedule**.\n\n- **Marginal rates and bracket edges** (projection and its notes): 24% in 2026 and 12% in 2027, with room to absorb $30,000 or $10,000 of extra income in both years without changing brackets ($276,900 is below $403,550, and $80,000 is below $104,050). These set every dollar amount.\n- **Itemized versus standard** (projection): 2026 itemized $37,100; 2027 itemized $26,900 against a $33,200 standard deduction. This is why every deduction item is worth something only in 2026.\n- **MAGI and investment income** (projection and the NIIT note): 2026 MAGI is $34,000 over $250,000 and the only investment income is $3,000 of interest. This makes the bond interest bear the 3.8% NIIT in 2026 and keeps the conversion out of it.\n- **\"Interest is for\" column** (Mortgage Payment Schedule): December 2026 for the January 1 installment and January 2027 for the February 1 installment. This one column separates item 3 ($228) from item 4 ($0).\n- **SALT room** (projection): $17,400 + $8,600 = $26,000 against the $40,400 cap, so the $5,000 estimate is fully deductible in 2026.\n- **\"We will owe at least that much state tax\"** and **\"the IRA has no basis\"** (email): these make the estimate deductible and the whole conversion taxable.\n\nFacts that change nothing:\n\n- **2025 total tax of $51,800 and Dario's withholding** concern the estimated tax penalty, not the timing of income or deductions.\n- **The $40,804 cap for 2027** never matters, because the Hallorans take the standard deduction in 2027.\n- **The $750,000 acquisition debt limit** only confirms the mortgage interest is deductible.\n- **Ages 60 and 62, and the AMT note** rule out the senior deduction and the AMT, so nothing else interferes.\n- **The principal amounts ($870 and $875)** are never deductible.\n- **\"Payments received before the due date are credited when received\"** simply confirms that an early payment is a payment.",
+      "followups": [
+        "Why does the 2027 SALT cap of $40,804 not matter in this task?",
+        "What if the Hallorans' 2027 itemized deductions were above the standard deduction?",
+        "Why does the Mortgage Payment Schedule's last column decide items 3 and 4?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00001.tbs-walkthrough": 1,
+    "TBS-TCP-00001.tbs-concepts": 1,
+    "TBS-TCP-00001.tbs-key-facts": 1
+  }
+}

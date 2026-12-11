@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00010",
+  "hash": "0e6c10882cd8",
+  "answers": [
+    {
+      "id": "TBS-FAR-00010.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Work the three tables in order: basic EPS, the treatment of each potential common share, then diluted EPS. The share data are in the Capital Structure Summary and the prices and income in the Financial and Market Data.\n\n**Weighted average common shares: 1,392,500.** The July 1 stock dividend brought in no resources, so it is treated as if it had happened on January 1: every share outstanding before it is multiplied by 1.10, with no separate weighting of the 130,000 dividend shares. The October 1 purchase comes after the dividend, so it is not restated.\n\n| Block | Shares | Restated for dividend | Fraction of year | Weighted |\n|---|---:|---:|---:|---:|\n| Outstanding January 1 | 1,200,000 | 1,320,000 | 12/12 | 1,320,000 |\n| Issued April 1 | 100,000 | 110,000 | 9/12 | 82,500 |\n| Bought for treasury October 1 | (40,000) | (40,000) | 3/12 | (10,000) |\n| **Total** | | | | **1,392,500** |\n\n**Basic EPS: 2.00.** The preferred stock is cumulative, so the year's dividend is subtracted even though none was declared: 20,000 × $100 × 8% = $160,000. ($2,945,000 - $160,000) ÷ 1,392,500 = $2,785,000 ÷ 1,392,500 = $2.00.\n\nNext, compute each security's effect per incremental share, then add them from the most dilutive up.\n\n**Stock options: Included in diluted EPS, 48,000.** The $24 exercise price is below the $40 average market price, so they are dilutive. Treasury stock method: proceeds of 120,000 × $24 = $2,880,000 buy back $2,880,000 ÷ $40 = 72,000 shares, leaving 120,000 - 72,000 = 48,000 incremental shares, with no effect on the numerator. EPS becomes $2,785,000 ÷ 1,440,500 = $1.93.\n\n**Convertible bonds: Included in diluted EPS, 100,000.** If converted on January 1, there are $4,000,000 ÷ $1,000 × 25 = 100,000 more shares, and the interest saved, after tax, is added back. Use interest expense, including discount amortization, not the coupon: $252,000 × (1 - 25%) = $189,000, or $1.89 a share. That is below $1.93, so the bonds are dilutive.\n\n**Convertible preferred stock: Excluded: antidilutive, 0.** Conversion adds back the $160,000 dividend for 20,000 × 2 = 40,000 shares, $4.00 a share. That is above the running EPS, so it would raise diluted EPS to ($2,974,000 + $160,000) ÷ 1,580,500 = $1.98. It is left out. That no dividend was declared is not the reason; the cumulative dividend was deducted in basic EPS anyway.\n\n**Warrants: Excluded: antidilutive, 0.** Their $45 exercise price is above the $40 average price, so assumed exercise would buy back more shares than it issues.\n\n| Security | Numerator ($) | Shares | Per share ($) | Result |\n|---|---:|---:|---:|---|\n| Options | 0 | 48,000 | 0.00 | Included |\n| Bonds | 189,000 | 100,000 | 1.89 | Included |\n| Preferred | 160,000 | 40,000 | 4.00 | Antidilutive |\n\n**Diluted EPS: 1.93.** ($2,785,000 + $189,000) ÷ (1,392,500 + 48,000 + 100,000) = $2,974,000 ÷ 1,540,500 = $1.93.\n\nExam technique: compute every security's incremental per-share effect before adding any, rank them from lowest to highest, and stop at the first one that would raise EPS.",
+      "followups": [
+        "How would diluted EPS change if the average market price had been $50 instead of $40?",
+        "What would basic EPS be if the preferred stock were noncumulative?",
+        "How would the computation change if the bonds had been issued on July 1, Year 2?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00010.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests basic and diluted earnings per share under ASC 260.\n\n**Basic EPS** is income available to common stockholders divided by the weighted average common shares outstanding. Income available to common is net income less preferred dividends: for cumulative preferred stock, the current year's dividend whether or not it was declared; for noncumulative preferred, only dividends declared. Candidates often skip an undeclared cumulative dividend, which overstates basic EPS.\n\n**Weighted average shares.** Shares issued or bought during the year are weighted by the fraction of the year they were outstanding. A stock dividend or split is different: it brings in nothing, so it is applied retroactively to all shares outstanding before it, as if it had happened at the start of the year (and to prior periods presented).\n\n**Diluted EPS** shows the lowest EPS that could result if every dilutive potential common share were issued.\n\n- **Options and warrants: the treasury stock method.** Assume exercise at the start of the year (or issue date), with the proceeds buying back shares at the average market price for the period. Only options whose exercise price is below the average price add shares. Year-end price is not used. For employee options that are not yet vested, unrecognized compensation cost also counts as assumed proceeds; these options are fully vested, so the exercise price alone is used.\n- **Convertible debt: the if-converted method.** Assume conversion at the start of the year, add the shares, and add back the after-tax interest expense, including amortization of any discount or premium.\n- **Convertible preferred: the if-converted method.** Add the shares and add back the preferred dividends that were subtracted in basic EPS.\n\n**Antidilution and sequencing.** A security that would raise EPS (or reduce a loss per share) is excluded. Because one security's effect depends on the others, compute each one's incremental EPS, rank them from the most dilutive (lowest) up, and add them one at a time, stopping when the next would raise EPS. Options, with no numerator effect, always come first. Here the bonds at $1.89 pass and the preferred at $4.00 fails.",
+      "followups": [
+        "Why are options always added before convertible securities in the ranking?",
+        "How is diluted EPS handled when there is a loss from continuing operations?",
+        "How do stock splits after year end but before issuance affect EPS?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00010.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **The dates in the share table: April 1 issuance, July 1 stock dividend, October 1 purchase** (Capital Structure Summary). They decide the weights and which blocks are restated by 1.10.\n- **The note that conversion rates and option and warrant shares are already adjusted for the stock dividend.** You use 25 shares per bond, 2 per preferred share and 120,000 option shares as given, without restating them again.\n- **8% cumulative preferred, $100 par, 20,000 shares, none declared and none in arrears.** Cumulative means the $160,000 is deducted in basic EPS anyway; no arrears means only one year's dividend.\n- **Interest expense of $252,000, coupon of $240,000 plus $12,000 of discount amortization.** The add-back uses the expense, so $189,000 after tax.\n- **The 25% tax rate** and **net income of $2,945,000** (Financial and Market Data).\n- **The $40 average market price,** which decides that the $24 options are dilutive and the $45 warrants are not, and sets the 72,000 shares bought back.\n- **The options are fully vested,** so no unrecognized compensation cost enters the assumed proceeds.\n\nFacts that change no answer:\n\n- **The $48 market price at December 31, Year 2.** The treasury stock method uses the average price for the period. At $48 the warrants would look dilutive, which is the trap.\n- **Cash dividends of $0.30 per common share.** Common dividends do not reduce income available to common stockholders.\n- **No discontinued operations.** It means only net income EPS is needed, with no separate continuing operations amounts.\n- **The bonds' Year 1 issue date at a discount.** It matters only through the $12,000 of amortization already inside interest expense.\n- **The 130,000 shares of the stock dividend and the 1,390,000 shares at year end.** The dividend shares are absorbed by the 1.10 restatement, and the year-end count is not the weighted average.",
+      "followups": [
+        "Why is the year-end market price ignored for the warrants?",
+        "What if dividends in arrears on the preferred stock existed at January 1, Year 2?",
+        "Would the options still be dilutive if they were not yet vested?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00010.tbs-walkthrough": 1,
+    "TBS-FAR-00010.tbs-concepts": 1,
+    "TBS-FAR-00010.tbs-key-facts": 1
+  }
+}

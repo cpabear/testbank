@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00031",
+  "hash": "0894aad2ea81",
+  "answers": [
+    {
+      "id": "TBS-FAR-00031.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Work each investment in two steps: decide how it is measured, then compare its year-end carrying amount with where it started the year. The starting points are the December 31, Year 1, carrying amounts in the **Equity Investment Schedule**, not the original costs.\n\n**Corvane Lighting Corp.** The schedule shows a listed stock measured at fair value through net income, carried at $336,000 (8,000 shares at $42.00). Equity securities with a readily determinable fair value are remeasured to fair value at each balance sheet date, with the change in net income. The December 31, Year 2, closing price in **Year 2 Investment Activity** is $47.00.\n\n- Carrying amount: 8,000 × $47.00 = **$376,000**\n- Effect on income: 8,000 × ($47.00 - $42.00) = **$40,000**\n\nMeasuring from the $310,000 original cost would give $66,000, counting again gains Harrowgate already reported in earlier years.\n\n**Pellbrook Foods Inc.** Also fair value through net income, carried at $60.00 a share. On June 15 Harrowgate sold 2,000 of its 5,000 shares at $55.00, so 3,000 remain at year-end.\n\n| Piece | Computation | Effect on income |\n| --- | --- | ---: |\n| Shares sold | 2,000 × ($55.00 - $60.00) | -$10,000 |\n| Shares still held | 3,000 × ($58.00 - $60.00) | -$6,000 |\n| Total | | **-$16,000** |\n\nCarrying amount: 3,000 × $58.00 = **$174,000**. The $52.00 original cost plays no part.\n\n**Tarnwell Robotics Inc.** A private company carried under the measurement alternative at its $250,000 cost. That carrying amount changes only for observable price changes in orderly transactions for the identical or a similar security of the same issuer, and for impairment. The **Email from Treasurer** reports that Tarnwell sold shares of the same class at $15.00 in an arm's-length round in September. That is an observable price, so Harrowgate remeasures its shares to fair value at that date.\n\n- Carrying amount: 20,000 × $15.00 = **$300,000**\n- Effect on income: $300,000 - $250,000 = **$50,000**\n\nHarrowgate's own model value of $17.00 is not an observable transaction, and the $10,000 dividend is dividend income, not a change in the carrying amount.\n\n**Quillfeather Analytics Inc.** Also under the measurement alternative, at $180,000. The treasurer's email says the qualitative assessment indicates impairment and gives a fair value of $110,000. An impaired security under the measurement alternative is written down to fair value, with the loss in net income.\n\n- Carrying amount: **$110,000**\n- Effect on income: $110,000 - $180,000 = **-$70,000**\n\n**Dividend income, Year 2.** Every dividend on these securities is dividend income, whichever measurement basis applies. From the activity report:\n\n| Investee | Computation | Amount |\n| --- | --- | ---: |\n| Corvane | 8,000 × $1.50 | $12,000 |\n| Pellbrook | 3,000 × $0.80 | 2,400 |\n| Tarnwell | 20,000 × $0.50 | 10,000 |\n| Total | | **$24,400** |\n\nQuillfeather has never paid a dividend, so it adds nothing.\n\nExam technique: for securities at fair value, measure the year's gain or loss from last year's carrying amount, and treat the original cost as history.",
+      "followups": [
+        "Would the Pellbrook loss change if the shares were remeasured on the sale date first?",
+        "What journal entry records Tarnwell's remeasurement to the $15.00 observable price?",
+        "How would Corvane be accounted for if Harrowgate had significant influence?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00031.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests ASC 321, the standard for investments in stock when the investor has neither significant influence nor control. It has two measurement bases, and the facts decide which one each holding uses.\n\n**Fair value through net income.** In plain English: if a stock has a market price, carry it at that price and run every change through earnings. The rule: equity securities with a readily determinable fair value are measured at fair value at each reporting date, and unrealized holding gains and losses go to net income. There is no available-for-sale category for stock, so nothing goes to other comprehensive income. Because each year's change is already in income, last year's carrying amount is the base for this year's change, and a gain or loss on a sale is only the change since the last remeasurement. That is why Corvane's gain is $40,000 and Pellbrook's sale loss is measured from $60.00, not $52.00.\n\n**The measurement alternative.** For a stock without a readily determinable fair value, such as a private company's shares, the investor may elect to carry it at cost, adjusted for observable price changes in orderly transactions for the identical or a similar security of the same issuer, less impairment. An observable transaction remeasures the security to fair value as of the transaction date, and the change goes to net income. Tarnwell's September round of the same class at $15.00 is such a transaction. The investor's own valuation model is not, however careful, because its inputs are not observable.\n\n**Impairment under the measurement alternative.** At each reporting date the investor makes a qualitative assessment: losing a major customer and breaching bank covenants are typical signs. If the assessment indicates impairment, the security is written down to fair value and the loss goes to net income. There is no recoverability step with undiscounted cash flows, which is the long-lived asset rule. Quillfeather drops from $180,000 to $110,000.\n\n**Dividends.** Under ASC 321, dividends are dividend income on both bases. The equity method is different: there, dividends reduce the investment. The task keeps dividends out of column C so that you report them once, on their own line, $24,400.\n\nThe rule most often confused with this one is the treatment of debt securities. Available-for-sale debt securities send unrealized gains and losses to OCI; equity securities never do.",
+      "followups": [
+        "Can Harrowgate later switch Tarnwell from the measurement alternative to fair value?",
+        "Why is there no undiscounted cash flow test for Quillfeather's impairment?",
+        "How would these stocks differ from available-for-sale debt securities?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00031.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **The December 31, Year 1, carrying amounts** in the Equity Investment Schedule ($42.00 for Corvane, $60.00 for Pellbrook, cost for Tarnwell and Quillfeather). Every Year 2 gain or loss is measured from them.\n- **The December 31, Year 2, closing prices** in Year 2 Investment Activity ($47.00 and $58.00). They set the year-end carrying amounts of the two listed stocks.\n- **The June 15 sale of 2,000 Pellbrook shares at $55.00.** It produces the $10,000 realized loss and leaves 3,000 shares, which also sets the dividend at 3,000 × $0.80.\n- **The Measurement column** of the schedule. It tells you which two holdings are under the measurement alternative.\n- **Tarnwell's September round at $15.00** in the treasurer's email: the same class, offered to several investors, at arm's length. It is the observable price that moves the carrying amount to $300,000.\n- **Quillfeather's impairment indication and the $110,000 fair value** from the outside valuation firm. Together they produce the $70,000 loss.\n- **The three dividend lines** in the activity report, which sum to $24,400.\n\n**Facts that change nothing**\n\n- **The original costs** ($310,000 for Corvane, $52.00 a share for Pellbrook). Earlier fair value changes are already in income, so cost no longer matters for these stocks.\n- **The February 15, Year 3, prices.** They come after the balance sheet date and do not affect Year 2 measurement.\n- **Harrowgate's $17.00 discounted cash flow value for Tarnwell.** None of its inputs is observable, so it is not an observable price change.\n- **The ownership percentages** and the statement that Harrowgate has no significant influence. They confirm that ASC 321 applies but change no amount.\n- **Quillfeather having never paid a dividend.** It only confirms that Quillfeather adds nothing to dividend income.\n- **No transaction costs and no purchases in Year 2.** They rule out complications rather than add any.",
+      "followups": [
+        "Why doesn't Harrowgate's $17.00 valuation model count as an observable price?",
+        "Would a Tarnwell sale of preferred stock have changed the carrying amount?",
+        "When would the February, Year 3, prices matter for Harrowgate?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00031.tbs-walkthrough": 1,
+    "TBS-FAR-00031.tbs-concepts": 1,
+    "TBS-FAR-00031.tbs-key-facts": 1
+  }
+}

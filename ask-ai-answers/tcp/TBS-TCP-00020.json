@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00020",
+  "hash": "02ea920fc159",
+  "answers": [
+    {
+      "id": "TBS-TCP-00020.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Work the corporation first, asset by asset from the Schedule of Distributions, then the shareholders, using the Plan of Liquidation for ownership, bases and the mortgage.\n\n**Part 1, Land.** Under §336(a) a liquidating corporation recognizes gain or loss as if it sold each asset at FMV: $500,000 - $150,000 = **$350,000**. The $100,000 mortgage is below the land's value, so §336(b) does not raise the gain.\n\n**Part 1, Delivery truck.** The truck has a $25,000 loss ($30,000 - $55,000), but it goes to Nadia, who owns 70%, more than 50%, so she is a related person. Section 336(d)(1) denies the loss on a distribution to a related person if the distribution is not pro rata or the property is disqualified property. Both are true: the truck goes to Nadia alone, and Nadia contributed it under §351 in April 2024, within five years of the June 30, 2026, distribution. The answer is **$0**.\n\n**Part 1, Equipment.** $120,000 - $40,000 = **$80,000**. Owen owns 30% and is not related, so it is treated like a sale.\n\n**Part 1, Marketable securities.** $90,000 - $130,000 = a $40,000 loss, entered with a leading minus sign as **-$40,000**. The securities go to Owen, an unrelated 30% owner, and Ridgeway bought them, so §336(d) does not apply.\n\n**Part 2, character of the equipment gain.** The schedule says the equipment cost $200,000 and now has a $40,000 basis, so $160,000 of depreciation has been taken, more than the $80,000 gain. All of it is recaptured: **Ordinary income under §1245**, which applies to a liquidating distribution as to a sale.\n\n**Part 3, Ridgeway's 2026 federal income tax.** The land has been used in the business since 2014, so its gain is §1231 gain; with no §1231 losses in the past five years, the net §1231 gain is long-term capital gain, which the $40,000 capital loss offsets.\n\n| Item | Amount |\n|---|---:|\n| Land, §1231 gain treated as capital gain | $350,000 |\n| Securities, capital loss | ($40,000) |\n| Equipment, §1245 ordinary income | $80,000 |\n| Truck, loss disallowed | $0 |\n| Taxable income | $390,000 |\n| Tax at 21% | **$81,900** |\n\n**Nadia's recognized gain or loss.** Under §331 the distribution is payment for her stock. Her amount realized is $130,000 cash + $500,000 land + $30,000 truck - $100,000 mortgage she assumed = $560,000. $560,000 - $180,000 basis = **$380,000**, long-term (held since 2012).\n\n**Owen's recognized gain or loss.** $120,000 + $90,000 + $30,000 = $240,000, against a $260,000 basis: a $20,000 long-term loss, entered as **-$20,000**. A shareholder's loss in a complete liquidation is allowed.\n\n**Nadia's basis in the land.** Property received in a liquidation in which gain or loss is recognized takes its FMV, **$500,000** (§334(a)). The mortgage she assumed is part of what she paid, not a reduction of basis.\n\n**Owen's basis in the equipment.** FMV, **$120,000**. Ridgeway's $40,000 basis does not carry over, because Ridgeway recognized the gain.\n\nA check: the net assets are $900,000 less the $100,000 mortgage, $800,000, and Nadia's $560,000 is 70% of it and Owen's $240,000 is 30%.\n\nExam technique: test every loss asset in a liquidation against §336(d) by asking who receives it, whether that person owns more than 50%, and how and when the corporation acquired it.",
+      "followups": [
+        "Would the truck loss be allowed if Ridgeway had distributed it to Owen instead of Nadia?",
+        "How would Ridgeway's gain on the land change if the mortgage had been $600,000?",
+        "Why is Nadia's amount realized reduced by the mortgage but her basis in the land is not?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00020.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Complete liquidation, two levels of tax.** A corporation that liquidates is treated as selling every asset at fair market value (§336), and each shareholder is treated as selling his stock for what he receives (§331). Gain is taxed at both levels, and the shareholder takes each asset at its value (§334(a)).\n\n**Corporate losses and the related-party limits.** A liquidating corporation can generally recognize losses, unlike a corporation making an ordinary distribution, which recognizes gain but never loss under §311. Section 336(d)(1) blocks a loss on property distributed to a related person (one owning more than 50%) if the distribution is not pro rata or the property is disqualified property, meaning property acquired in a §351 transfer or as a contribution to capital within five years before the distribution. Either is enough, and the whole loss is disallowed even if the value fell after the contribution. That is why the truck to Nadia produces no loss, while the securities to Owen do. It is often confused with §336(d)(2), a separate rule that reaches any shareholder but only for built-in loss on property contributed to create a loss.\n\n**Liabilities.** Under §336(b), distributed property is treated as worth at least the liability it carries. The land's $100,000 mortgage is below its $500,000 value, so it changes nothing for Ridgeway. For Nadia, the liability she assumes reduces her amount realized, but her basis in the land is still its full value.\n\n**Character at the corporate level.** Recapture still applies: depreciation taken on equipment comes back as ordinary income under §1245 up to the gain. Land used in the business is §1231 property; a net §1231 gain, with no recent §1231 losses to recapture, is long-term capital gain. A corporation's capital losses offset only capital gains, so the $40,000 securities loss is usable here against the land gain. All of Ridgeway's income is taxed at 21%.\n\n**Shareholder losses.** A shareholder whose basis exceeds what he receives has a capital loss, and the related-party loss rule of §267 does not apply to a complete liquidation. Owen's $20,000 loss is allowed.",
+      "followups": [
+        "How would the liquidation differ if a corporation owning 80% of Ridgeway received the assets?",
+        "What does §336(d)(2) disallow that §336(d)(1) does not?",
+        "Can Ridgeway's liquidation be reported on the installment method by its shareholders?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00020.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Nadia owns 70%, Owen 30%, and they are not related** (Plan of Liquidation). Nadia is a related person under §336(d), Owen is not.\n- **The truck goes to Nadia alone and was contributed by her under §351 in April 2024** (Schedule of Distributions). Not pro rata and disqualified property, so its $25,000 loss is disallowed.\n- **The securities were bought as an investment and go to Owen** (schedule). Their $40,000 loss is recognized.\n- **The equipment cost $200,000 and has a $40,000 basis** (schedule). $160,000 of depreciation exceeds the $80,000 gain, so all of it is §1245 ordinary income.\n- **The land was used in the business since 2014, and there were no §1231 losses in the past five years** (schedule). Its $350,000 gain is long-term capital gain, which absorbs the securities loss.\n- **The FMVs and adjusted bases of each asset** (schedule). They give each gain or loss and the shareholders' FMV bases.\n- **Nadia assumed the $100,000 mortgage** (plan). It reduces her amount realized to $560,000 but not her basis in the land.\n- **Stock bases of $180,000 and $260,000, acquired in 2012 and 2022** (plan). They give Nadia's $380,000 gain and Owen's $20,000 loss, both long-term.\n- **No other income or deductions, no carryovers, 21% rate** (schedule). Taxable income is just the liquidation items: $390,000.\n\n**Facts that change nothing**\n\n- **Book equity of $612,000.** Tax results use fair market value and tax basis, not book figures.\n- **Nadia plans to lease the land.** Her later use does not change the liquidation or her basis.\n- **The truck's value exceeded its basis when contributed.** It means §362(e)(2) did not cut Ridgeway's basis then and §336(d)(2) does not apply, but §336(d)(1) disallows the loss anyway.\n- **Operations stopped in December 2025 and the plan was adopted March 2, 2026.** The dates place everything in 2026 but change no amount.\n- **The tax set aside before the distribution.** It explains why the cash distributed is net of tax; it is not part of the computation.",
+      "followups": [
+        "Would the truck loss be allowed if Nadia had contributed it in 2019 instead of 2024?",
+        "How would the tax change if Ridgeway had a §1231 loss in 2023?",
+        "Why does Ridgeway's book equity of $612,000 not match the value distributed?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00020.tbs-walkthrough": 1,
+    "TBS-TCP-00020.tbs-concepts": 1,
+    "TBS-TCP-00020.tbs-key-facts": 1
+  }
+}

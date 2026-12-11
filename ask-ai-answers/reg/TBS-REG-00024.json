@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00024",
+  "hash": "0444e9fba34e",
+  "answers": [
+    {
+      "id": "TBS-REG-00024.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Part 1 sorts each item into a character; Part 2 nets the capital items group by group. Do Part 1 first, because the netting uses its results.\n\n**Part 1: treatment**\n\n**Corvan Biotech Inc. stock.** The **Form 1099-B Summary** shows it bought on April 29, 2025, and sold on April 29, 2026. The holding period begins the day after purchase and includes the day of sale, and long-term means more than one year. On April 29, 2026, Wendell had held it exactly one year, so the $9,000 - $23,000 = $14,000 loss is a **short-term capital loss**.\n\n**Gold coins.** The **Client Notes** say he bought them in 2019 as an investment and sold them in March 2026. Coins are collectibles, so the $30,000 - $12,000 = $18,000 long-term gain is in the **28% group**.\n\n**Exchange of Token B for Token C.** Trading one digital asset for another is a taxable disposition; §1031 covers only real property. The **Form 1099-DA and Wallet Records** show units bought January 7, 2026, with a $9,000 basis, exchanged June 3 for Token C worth $6,000: a $3,000 **short-term capital loss**.\n\n**Staking rewards.** Under Rev. Rul. 2023-14, staking rewards are **ordinary income** equal to their fair market value when he gains dominion and control, $1,200 in November 2026. That amount becomes their basis.\n\n**Move to the hardware wallet.** Moving a digital asset between one's own wallets is not a sale or exchange: **not a taxable event**.\n\n**Car.** He drove it to work and on vacations, so it was personal-use property. The $9,000 - $31,000 = $22,000 loss is a **nondeductible loss**.\n\n**Token A.** His records show a March 4, 2024, purchase for $40,000; he sold it August 18, 2026, for $52,000. A $12,000 gain held more than a year, and a digital asset is not a collectible, so it is in the **0%/15%/20% group**. The 1099-DA leaves out basis because the units were acquired before 2026.\n\n**Part 2: netting**\n\nFirst net within each group, then net across groups.\n\n| Group | Items | Net |\n|---|---|---:|\n| Short-term | Halden $21,500 - $15,000 = $6,500; Corvan ($14,000); Token B ($3,000) | ($10,500) |\n| 28% | Gold coins $18,000; long-term carryover ($4,000) | $14,000 |\n| 0%/15%/20% | Token A $12,000; Mercer $11,000 - $16,000 = ($5,000) | $7,000 |\n\n**Net short-term capital loss before netting with long-term items: -10,500.** There is no short-term carryover.\n\nThe $4,000 long-term capital loss carryover from the Client Notes is treated as a 28% group loss, which is why it sits in that row. Then a net short-term loss offsets the 28% group first: $14,000 - $10,500 = **3,500** taxed at a maximum of 28%.\n\nNothing is left of the short-term loss or the carryover, so the 0%/15%/20% group keeps **7,000**.\n\nCheck the total: net long-term gain is $18,000 + $12,000 - $5,000 - $4,000 = $21,000, less the $10,500 net short-term loss, a net capital gain of $10,500, which equals $3,500 + $7,000. The staking income and the car stay out of the netting.\n\n**Exam technique:** set up the three columns before you net anything, and send any net short-term loss or long-term carryover to the 28% group before the 0%/15%/20% group.",
+      "followups": [
+        "How would the netting change if Wendell had a $2,000 short-term capital loss carryover as well?",
+        "What would the 28% group be if Corvan had been sold on April 30, 2026?",
+        "How much capital loss could Wendell deduct if the coins had sold for only $12,000?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00024.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests the character of gains and losses on investments, digital assets, and personal-use property, and the order in which capital gains and losses are netted.\n\n**Holding period.** A gain or loss is long-term only if the asset was held for more than one year. The count begins the day after acquisition and includes the day of sale, so a sale on the one-year anniversary of the purchase, as with Corvan, is still short-term.\n\n**Capital and personal-use property.** Stock, digital assets held as investments, coins held as investments, and a personal car are all capital assets. A gain on personal-use property is taxed, but a loss on it is never deductible, which is why the car's $22,000 loss disappears.\n\n**Rate groups.** Long-term gains fall into groups by kind: collectibles (art, antiques, coins, stamps) at a maximum of 28%, unrecaptured §1250 gain at 25%, and everything else at 0%, 15%, or 20%. A digital asset is property, not a collectible, unless it is an NFT representing a collectible.\n\n**Netting order.** Net within each group first. Then a net loss in one group offsets the others, starting with the highest-taxed: a net short-term loss offsets the 28% group, then the 25% group, then the 0%/15%/20% group. A long-term capital loss carryover is treated as a loss in the 28% group (§1(h)(4)). The effect is that losses absorb the most heavily taxed gains first. The common mistake is to offset the 0%/15%/20% group first: here that would leave $10,500 taxed at 28% and nothing in the 0%/15%/20% group, instead of $3,500 and $7,000.\n\n**Digital assets.** For federal tax, digital assets are property:\n\n- Selling one for dollars, or exchanging it for another digital asset, is a taxable disposition. Section 1031 applies only to real property.\n- Moving one between your own wallets or accounts is not a disposition.\n- Staking rewards are ordinary income at fair market value when the taxpayer gains dominion and control (Rev. Rul. 2023-14), and that value is their basis.\n- Form 1099-DA reports gross proceeds, but basis only for covered assets acquired in the account from January 1, 2026, so the taxpayer's own records supply the basis of older units, as with Token A.",
+      "followups": [
+        "Is unrecaptured section 1250 gain netted before or after the 28% group when there is a net loss?",
+        "Would a collectible NFT sold after more than a year fall in the 28% group?",
+        "What basis does Wendell have in the Token C he received as staking rewards?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00024.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Corvan's dates, April 29, 2025, to April 29, 2026** (Form 1099-B Summary). Exactly one year makes the $14,000 loss short-term, which moves it into the short-term column.\n- **Halden's 2026 purchase and sale.** A $6,500 short-term gain that partly offsets the short-term losses.\n- **Mercer bought in 2015.** Its $5,000 loss is long-term and nets inside the 0%/15%/20% group.\n- **Gold coins bought in 2019 as an investment** (Client Notes). Long-term collectibles gain, $18,000, which sets up the 28% group.\n- **Token A bought March 4, 2024, for $40,000** (Wendell's own records). The 1099-DA reports no basis, so this record gives the $12,000 long-term gain.\n- **Token B acquired January 7, 2026, with a $9,000 basis, exchanged for Token C worth $6,000.** A $3,000 short-term loss.\n- **Staking rewards worth $1,200 when he gained control in November.** Ordinary income, so they stay out of Part 2.\n- **The long-term carryover of $4,000 and no short-term carryover** (Client Notes). The carryover reduces the 28% group first.\n- **The car used for commuting and vacations.** Personal use makes its loss nondeductible.\n\n**Facts there only to distract**\n\n- **Salary of $142,000 and $650 of savings interest.** Ordinary income that never enters capital gain netting.\n- **The move of Token C to his hardware wallet.** It is not a disposition, so it creates no gain or loss.\n- **Proceeds net of commissions and basis including commissions.** This only confirms that the 1099-B amounts are ready to use.\n- **\"Not reported\" on the 1099-DA for Token A.** It reflects the reporting rules for older units, not missing basis; his records fill the gap.\n- **The car's $22,000 loss.** It is large, but it never enters the netting.\n- **Where Token C goes after June 3.** Its basis ($6,000, plus $1,200 for the rewards) matters only when he disposes of it later.",
+      "followups": [
+        "Would Wendell owe tax when he later sells the Token C he received in the exchange?",
+        "Why does the long-term carryover reduce the coins' gain rather than the Token A gain?",
+        "What if Wendell had used the car mostly in a business before selling it at a loss?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00024.tbs-walkthrough": 1,
+    "TBS-REG-00024.tbs-concepts": 1,
+    "TBS-REG-00024.tbs-key-facts": 1
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "question": "TBS-ISC-00005",
+  "hash": "16383851dfda",
+  "answers": [
+    {
+      "id": "TBS-ISC-00005.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Before the scenarios, fix four facts from the **Backup Standard**: the sales database takes a full backup Sunday and incrementals Monday to Saturday at 11:00 p.m.; the inventory database takes a full backup Saturday and differentials Sunday to Friday at 10:00 p.m.; only the weekend's two full backups leave the building, copied to tape Monday at 7:00 a.m. and taken to the vault that afternoon; and incrementals and differentials are kept 14 days, full backups 5 weeks. Today is Thursday, March 26, so the latest backups ran Wednesday night.\n\n**Part 1**\n\n1. **Sales database, 9:00 a.m., appliance intact.** An incremental holds only the changes since the previous backup, so the restore needs the base and every link in the chain: **the full backup of March 22, then the incrementals of March 23, 24, and 25, in order**. The incrementals alone lack all the data that did not change this week.\n2. **Inventory database, 2:00 p.m., appliance intact.** A differential holds every change since the last full backup, so Wednesday's already contains Sunday's through Wednesday's changes: **the full backup of March 21 and the differential of March 25**. Paired with the March 14 full backup, it would miss the changes of March 15 to 21.\n3. **Fire at 5:00 a.m. destroys the server and the appliance.** Only the vault survives, and it holds only full backups. Sunday's sales backup went to tape Monday morning and reached the vault that afternoon: **the full backup of March 22 only, from the vault**. The incrementals were only on the appliance.\n4. **Faulty price update since Tuesday, March 10, at 2:00 p.m.** You need the newest backup taken before then that still exists. The log shows Sunday, March 22, so March 8 was a Sunday and March 9 a Monday. The Monday, March 9, incremental at 11:00 p.m. was clean, but at 14 days' retention it was deleted around March 23. The Sunday, March 8, full backup is clean and, at 18 days old, within 5 weeks: **the full backup of March 8 only**. March 1 is clean too but loses a week more.\n\n**Part 2**\n\n5. **Data restored in scenario 1.** From the **Backup Job Log**: 600 GB + 18 + 22 + 15 GB = **655** GB. Saturday's 20 GB incremental belongs to the previous week's chain.\n6. **Wednesday's inventory differential.** From the **Inventory Database Activity**: every change since Saturday's full backup, 6 + 14 + 12 + 9 = **41** GB. Each day changed different records, so nothing counts twice, and all changes were made by 9:00 p.m., before the 10:00 p.m. backup. Thursday's 4 GB came later. An incremental would have copied only 9 GB.\n7. **Hours of sales data lost in scenario 3.** From the full backup at 11:00 p.m. Sunday, March 22, to 11:00 p.m. Wednesday is 3 days, 72 hours, and on to the fire at 5:00 a.m. Thursday is 6 more: 72 + 6 = **78** hours.\n\n**Part 3**\n\n8. The fire destroyed every backup kept only at headquarters. Of the choices, only **\"Copy each night's backup off site as soon as it finishes\"** puts Wednesday's incremental outside the building. Differentials, longer retention, and a mirror in the same room all burn with it.\n\n| Scenario | Backups restored | Stored |\n|---|---|---|\n| 1 | Full March 22 + incrementals March 23, 24, 25 | Appliance |\n| 2 | Full March 21 + differential March 25 | Appliance |\n| 3 | Full March 22 | Vault |\n| 4 | Full March 8 | Appliance or vault |\n\nOn a restore-set question, list each backup's type, date, and location before you choose: the answer is the shortest complete set that still exists after the event.",
+      "followups": [
+        "How much data would IT restore in scenario 2?",
+        "What would scenario 3 restore if the fire happened on Monday at 9:00 a.m.?",
+        "Why can IT not use the March 9 incremental with the March 8 full backup?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-ISC-00005.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests how the three types of backup build a restore, and how retention and storage location limit which backups are there to use.\n\n**Full, incremental, and differential.** A **full backup** copies the whole database. An **incremental** copies only what changed since the previous backup of any type, so each one is small, but a restore needs the last full backup and every incremental since, in order, and one missing link breaks the chain. A **differential** copies everything changed since the last full backup, so it grows through the week, but a restore needs only the last full backup and the latest differential. Incrementals are quick to take and slow to restore; differentials are the reverse.\n\nBecause a differential is cumulative, Wednesday's inventory differential repeats Sunday's, Monday's, and Tuesday's changes: 41 GB, where an incremental would have copied Wednesday's 9 GB. The sum works because each day changed different records; a record changed twice would be copied once.\n\n**Retention.** A deleted backup cannot be restored, however clean it was. Short retention for incrementals is common, which is why recovering from corruption that went unnoticed for days often falls back to an older full backup and loses more work. The rule is to restore the newest clean backup that still exists.\n\n**Off-site storage.** A backup in the same room as the system protects against a failed disk, not against fire, flood, or theft. The usual standard is several copies on more than one kind of media, with at least one off site. Greywater sends only its weekly full backups off site, so after the fire its recovery point falls back to Sunday night, 78 hours of lost sales data.\n\n**Recovery point.** Data lost is the time between the last restorable backup and the event. Shortening it takes more frequent backups, or, as here, getting each backup out of harm's way as soon as it finishes. Mirroring is not a backup: a mirror in the same room shares the room's fate, and a mirror copies corruption as faithfully as good data, which is why it would not help in scenario 4 either.\n\nThe confusion to avoid is between the restore sets: an incremental chain needs every link since the full backup, while a differential needs only the latest one.",
+      "followups": [
+        "When is a differential schedule a better choice than an incremental one?",
+        "Why is a mirrored database not a substitute for a backup?",
+        "How long would incrementals need to be kept for the March 9 backup to be available today?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-ISC-00005.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "Most of the deciding facts are in the **Backup Standard**:\n\n- **Sales: full on Sunday, incrementals Monday to Saturday; inventory: full on Saturday, differentials Sunday to Friday.** They decide the restore sets in scenarios 1 and 2.\n- **Only the weekend's two full backups go to tape, on Monday at 7:00 a.m., and reach the vault that afternoon.** After the fire, the March 22 full backup is the newest copy left, which decides scenario 3, the 78 hours, and the Part 3 fix.\n- **Incrementals and differentials kept 14 days, full backups 5 weeks.** This removes the March 9 incremental and leaves the March 8 full backup for scenario 4.\n\nFrom the other exhibits and the task:\n\n- **The day names in the Backup Job Log.** Counting back two weeks from Sunday, March 22, puts March 8 on a Sunday and March 9 on a Monday.\n- **The sizes 600, 18, 22, and 15 GB.** They give 655 GB.\n- **6, 14, 12, and 9 GB of changes, made by 9:00 p.m. each day, to records not changed earlier in the week.** They add to 41 GB without double counting.\n- **\"The backup appliance is not affected\"** in scenarios 1 and 2. It keeps the incrementals and differentials available.\n- **Today's date and the time of each event.** They fix which nightly backups have already run.\n\nFacts that change nothing:\n\n- **The March 21 incremental of 20 GB.** It belongs to the chain the March 22 full backup replaced.\n- **Thursday's 4 GB of inventory changes.** No backup has captured them yet.\n- **The 320 GB inventory full backup and the database's size.** Part 2 asks for the differential, not the restore.\n- **Every inventory backup completing since January 1.** It rules out a failed job but decides no answer.\n- **40 stores and a website.** Scene-setting.",
+      "followups": [
+        "Which backups were in the vault at the time of the fire?",
+        "Would scenario 4's answer change if the faulty update had gone in on March 16?",
+        "Why does the March 21 incremental not belong in the scenario 1 restore?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-ISC-00005.tbs-walkthrough": 1,
+    "TBS-ISC-00005.tbs-concepts": 1,
+    "TBS-ISC-00005.tbs-key-facts": 1
+  }
+}

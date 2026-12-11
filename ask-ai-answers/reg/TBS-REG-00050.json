@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00050",
+  "hash": "05df47ba1ad7",
+  "answers": [
+    {
+      "id": "TBS-REG-00050.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Begin with control, because everything else depends on whether §351 applies. The **Subscription Agreement Excerpt** issues 200 shares, its only class, at $1,000 a share, all on June 1, 2026, in one transaction. Alma (100 shares) and Bruno (80 shares) transfer property; Celia (20 shares) transfers only services. Under §351(d)(1), stock issued for services is not issued for property, so Celia is not a transferor, but her shares are still outstanding. The transferors own 180 ÷ 200 = 90%, at least 80%, so §351 applies to Alma and Bruno.\n\n**Part 1: shareholders**\n\n- **Alma Fischer.** From **Schedule 1**: adjusted basis $55,000, fair market value $120,000. She receives 100 shares ($100,000) and $20,000 of cash. Realized gain is $120,000 - $55,000 = $65,000, but under §351(b) she recognizes gain only up to the boot: **20,000**. Stock basis under §358: $55,000 basis transferred - $20,000 cash received + $20,000 gain recognized = **55,000**.\n- **Bruno Saldana.** The lot has a $40,000 basis and a $70,000 mortgage that Brightwater assumes. The **Email from Bruno Saldana** says the loan paid for the dock and boat ramp in 2022, a business purpose, so §357(b) does not make it boot. But the liability exceeds his basis, and the excess is gain under §357(c): $70,000 - $40,000 = **30,000**. Stock basis: $40,000 - $70,000 (the liability counts as money received, §358(d)) + $30,000 = **0**. That is consistent: 80 shares worth $80,000 equal the lot's $150,000 value less the $70,000 mortgage.\n- **Celia Ward.** Stock for services is compensation: 20 × $1,000 = **20,000** of income. Her basis is the amount she includes in income: **20,000**.\n\n**Part 2: Brightwater's basis**\n\nUnder §362(a), the corporation takes the transferor's basis plus the gain the transferor recognized.\n\n| Asset | Transferor's basis | Gain recognized | Brightwater's basis |\n|---|---:|---:|---:|\n| Kayaks, trailers and racks | $55,000 | $20,000 | $75,000 |\n| Waterfront lot | 40,000 | 30,000 | 70,000 |\n\n- **Kayaks, trailers and racks: 75,000.**\n- **Waterfront lot: 70,000.** A partnership would not add the §357(c)-type gain to inside basis; a corporation does.\n\n**Part 3: concepts**\n\n- **How Celia's 20 shares are treated in the 80% control test: \"Counted in the shares outstanding but not toward the transferors' 80%.\"** She transferred no property, so her shares do not count for the transferor group, but they are part of the 200 shares in the denominator. Counting them toward the transferors, or leaving them out of the shares outstanding, would each make the transferors' share look like 100%; and stock for services does not make the whole exchange fail, it only keeps Celia outside §351.\n- **The character of the income Celia recognizes: \"Ordinary income.\"** Stock received for services is compensation, taxed at its $20,000 fair market value.\n\nThe attorney's statement in Bruno's email is the trap the task is built around: control makes §351 available, but it never shelters boot, liabilities in excess of basis, or stock received for services.\n\n**Exam technique:** test control first, counting only property transferors in the numerator, then compute each transferor's gain as the lesser of realized gain and boot, add any §357(c) excess, and carry every recognized gain into both stock basis and the corporation's basis.",
+      "followups": [
+        "Is Alma's $20,000 gain ordinary income because of the $35,000 of depreciation she claimed?",
+        "How would Bruno's results change if the mortgage had been $35,000 instead of $70,000?",
+        "Can Brightwater deduct the $20,000 of stock it issued to Celia for her design work?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00050.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests the formation of a corporation under §351 and the basis rules that follow from it.\n\n**Nonrecognition (§351).** No gain or loss is recognized when persons transfer property to a corporation solely for its stock and, immediately afterward, the transferors together control it: at least 80% of the voting power and 80% of each other class of stock (§368(c)). Transfers made as part of one plan are tested together, which is why the agreement's single closing matters.\n\n**Services are not property (§351(d)).** Stock received for services is compensation, ordinary income at its fair market value, and the person who receives it is not a transferor for the control test unless he or she also transfers property of more than nominal value. Celia's shares are counted as outstanding but not toward control, and her $20,000 is ordinary income with a $20,000 basis.\n\n**Boot (§351(b)).** Money or other property received with the stock is boot. The transferor recognizes gain equal to the lesser of the boot and the realized gain, and never recognizes a loss. Alma realizes $65,000 but recognizes only the $20,000 of cash.\n\n**Liabilities (§357).** A liability the corporation assumes is generally not boot (§357(a)). It becomes boot if the main purpose was tax avoidance or there was no business purpose (§357(b)). Separately, if the liabilities a transferor shifts exceed the basis of the property transferred, the excess is gain (§357(c)). Bruno's $70,000 mortgage against $40,000 of basis gives $30,000 of gain.\n\n**Basis.** The shareholder's stock basis (§358) is the basis of the property transferred, less money received (liabilities assumed count as money), plus gain recognized. The corporation's basis in each asset (§362(a)) is the transferor's basis plus the gain the transferor recognized. That is how the deferred gain is preserved twice: in the stock and in the assets.\n\n**What it is confused with.** A partnership formation (§721) has no control test, and a partner's gain from debt relief under §§752 and 731 does not increase the partnership's inside basis. The attorney's claim in the email, that more than 80% means nobody owes tax, confuses meeting the control test with escaping every exception to it.",
+      "followups": [
+        "How much property would Celia have needed to transfer to count toward the 80% test?",
+        "When does §357(b) treat an assumed liability as boot?",
+        "Why does Brightwater add Bruno's gain to its basis when a partnership would not?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00050.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Agreement, paragraphs 1 to 4:** 200 shares of one class at $1,000; 100 shares and $20,000 of cash to Alma; 80 shares and the mortgage assumption for Bruno; 20 shares to Celia for services only. These give the 90% control computation, Alma's boot and Celia's $20,000.\n- **Agreement, paragraph 5:** all transfers in one transaction on June 1, so control is tested for Alma and Bruno together.\n- **Schedule 1, adjusted bases:** $55,000 and $40,000. They are the starting point for every stock basis and for Brightwater's basis.\n- **Schedule 1, fair market values:** Alma's $120,000 gives her $65,000 of realized gain, which is more than the $20,000 of boot, so the boot is the limit.\n- **Schedule 1, liability assumed:** $70,000 on the lot, which exceeds its $40,000 basis and produces the §357(c) gain.\n- **Bruno's email, first sentence:** the mortgage financed the dock and boat ramp in 2022. That business purpose keeps §357(b) from turning the whole liability into boot.\n\n**Facts there only to distract**\n\n- **Alma's $90,000 cost and $35,000 of depreciation.** They would make her $20,000 gain ordinary §1245 recapture, but no response asks for its character.\n- **Bruno's loan on his fishing boat.** Brightwater did not assume it, so it is not part of the exchange.\n- **The attorney's statement.** It is a wrong conclusion, not a fact: control does not protect boot, the §357(c) excess, or stock for services.\n- **Acquisition years of 2021 and 2017, and the lot held as an investment.** They decide holding periods and character, which no response asks for.\n- **Brightwater's business of kayak rentals and guided tours.** It does not change any rule applied here.",
+      "followups": [
+        "Would §351 still apply if Celia had received 50 shares for her services?",
+        "What holding period does Brightwater have in the waterfront lot?",
+        "How would the answers change if Brightwater had also assumed Bruno's boat loan?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00050.tbs-walkthrough": 1,
+    "TBS-REG-00050.tbs-concepts": 1,
+    "TBS-REG-00050.tbs-key-facts": 1
+  }
+}

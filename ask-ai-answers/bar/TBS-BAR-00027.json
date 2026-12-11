@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00027",
+  "hash": "10225c89efc1",
+  "answers": [
+    {
+      "id": "TBS-BAR-00027.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Classify each cost in the Technical Division Cost Ledger using the facts in the Email from Director of Research and the Varden Laboratories Agreement, then add up the R&D.\n\n**T-1, chemists' salaries and benefits, $640,000.** Pay of people doing research and development is R&D cost, expensed as incurred: **Research and development expense in full**.\n\n**T-2, pilot plant, $500,000.** The director says the plant is far too small for commercial production, was built only to work out how to produce ThermaShield, and will be dismantled with nothing usable elsewhere. Building and operating a pilot plant not of a scale economically feasible for commercial production is an R&D activity, and with no alternative future use its cost is expensed now: **Research and development expense in full**.\n\n**T-3, spectrometry equipment, $400,000.** The equipment will be used on several projects after ThermaShield, so it has an alternative future use. It is capitalized, and its depreciation is R&D expense: **Capitalize; depreciation for the year is R&D expense**. Five years, straight-line, no residual value: $400,000 ÷ 5 = $80,000 for Year 2, a full year because it was bought on January 2.\n\n**T-4, Varden Analytical Laboratories, $300,000.** The agreement calls for the full fee up front, not refundable for any reason, for tests performed over 12 months. Under ASC 730-20, a nonrefundable advance for services to be rendered in future R&D activities is deferred and expensed as the services are performed: **Capitalize as a prepayment; R&D expense as the work is performed**. Varden's report shows $90,000 of tests performed in Year 2.\n\n**T-5, CoroGuard formula, $350,000.** The director says no employees, facilities or processes came with it, so it is not a business, and the formula has no use outside the CoroGuard project. In-process R&D bought in an asset acquisition with no alternative future use is expensed at once: **Research and development expense in full**. Only in a business combination would it be capitalized as an indefinite-lived intangible.\n\n**T-6, testing for Halberd Marine Inc., $210,000.** Halberd pays a fixed fee and owns the results, and none of the work relates to Pellucid's products. Research performed for others under contract is not the entity's own R&D: **Cost of contract services; not R&D**.\n\n**T-7, routine quality control, $70,000.** Testing during commercial production supports operations: **Cost of production; not R&D**.\n\n**T-8, survey of industrial buyers, $55,000.** Market research is excluded from R&D: **Selling and marketing expense; not R&D**.\n\n**Research and development expense for Year 2.**\n\n| Item | Amount |\n| --- | --- |\n| T-1 salaries and benefits | $640,000 |\n| T-2 pilot plant | $500,000 |\n| T-3 depreciation, $400,000 ÷ 5 | $80,000 |\n| T-4 tests performed by Varden in Year 2 | $90,000 |\n| T-5 CoroGuard formula | $350,000 |\n| Total | $1,660,000 |\n\nThe answer is **$1,660,000**. The Halberd contract costs, quality control and the survey are excluded, and the expected $45,000 patent application cost belongs to Year 3 (patent legal costs are not R&D in any case).\n\n**Prepaid research and development at December 31, Year 2.** $300,000 paid - $90,000 of tests performed = **$210,000**, to be expensed in Year 3 as Varden completes the rest of the tests.\n\n**Exam technique:** for each cost, ask two questions in order: is it the company's own R&D activity, and if so, does the item bought have an alternative future use?",
+      "followups": [
+        "Why isn't the whole $300,000 Varden payment expensed when paid, since it is nonrefundable?",
+        "How would T-5 be treated if the CoroGuard purchase had included employees and processes?",
+        "What if the spectrometry equipment could be used only on the ThermaShield project?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00027.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "ASC 730 answers two questions: which costs are research and development, and when they reach the income statement.\n\n**The general rule.** R&D costs are expensed as incurred, because the future benefit of any single project is too uncertain to measure. R&D is the search for new knowledge and its translation into a design for a new product or process, up to the start of commercial production. It includes researchers' salaries, materials used, contract services that others perform for the entity's own R&D, and building and operating preproduction prototypes and pilot plants not of a commercial scale.\n\n**Alternative future use.** Items acquired for R&D escape immediate expensing only if they have an alternative future use, in other R&D projects or otherwise. They are then capitalized, and the depreciation or amortization from their use in R&D is R&D expense. Equipment used on several projects qualifies; a pilot plant that will be dismantled when its one project ends does not.\n\n**Nonrefundable advance payments.** Paying a contract laboratory up front does not create an expense at once, even if the money cannot be returned. ASC 730-20 defers the payment and expenses it as the services are performed, or all at once when they are no longer expected to be performed. The rule changes the timing, not the total.\n\n**Acquired in-process R&D.** The treatment depends on how it was acquired. In an asset acquisition, in-process R&D with no alternative future use is expensed when acquired. In a business combination, it is recognized at fair value as an indefinite-lived intangible until the project is completed or abandoned. Candidates often mix these up; the deciding question is whether what was bought is a business.\n\n**What R&D is not.** Research performed for others under a contract, where the other party owns the results, is a cost of the contract revenue. Routine quality control, troubleshooting during production, and market research are excluded too; they belong to production and selling. Legal costs of patent applications are not R&D either.\n\nApplied here, these rules give R&D expense of $1,660,000 and a prepaid R&D asset of $210,000 at December 31, Year 2.",
+      "followups": [
+        "When would Pellucid have to expense the rest of the Varden prepayment at once?",
+        "How is in-process R&D from a business combination accounted for once the project is done?",
+        "Why is the testing done for Halberd not Pellucid's research and development?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00027.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **T-2: far too small for commercial production, built only for ThermaShield, to be dismantled, nothing usable elsewhere** (Email from Director of Research). A pilot plant with no alternative future use, so all $500,000 is R&D now.\n- **T-3: to be used on several projects after ThermaShield, a five-year life, straight-line, bought January 2** (same email and the ledger). The alternative future use makes it an asset, and a full year of depreciation, $80,000, is R&D.\n- **T-4: $300,000 paid on October 1, not refundable, for tests over 12 months** (Varden Laboratories Agreement), and **$90,000 of tests performed by December 31** (Varden's quarterly report). The payment is deferred and expensed as performed: $90,000 of expense and $210,000 prepaid.\n- **T-5: only the formula and its notebooks, not a business, with no use outside CoroGuard** (email). In-process R&D from an asset acquisition with no alternative future use is expensed.\n- **T-6: Halberd pays a fixed fee and owns all results, and none relates to Pellucid's products** (email). Contract research for others, not Pellucid's R&D.\n- **T-7: routine testing in commercial production,** and **T-8: a survey of buyers on demand** (ledger). Both are excluded from R&D by definition.\n\n**Facts that change nothing**\n\n- **Halberd's $260,000 fee.** It is the revenue the $210,000 cost is matched with; neither number is R&D.\n- **The $45,000 patent application expected in Year 3.** It is a future cost, and patent legal costs are not R&D.\n- **The ledger total of $2,525,000.** It only shows that everything was charged to one account.\n- **Pellucid's expectation that Varden will finish in Year 3.** It confirms the services are still expected, so the prepayment stays an asset, but it adds no amount.",
+      "followups": [
+        "Which fact shows that the spectrometry equipment has an alternative future use?",
+        "Does the Halberd contract revenue affect Pellucid's R&D expense in any way?",
+        "Why are the ThermaShield patent application costs not research and development?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00027.tbs-walkthrough": 1,
+    "TBS-BAR-00027.tbs-concepts": 1,
+    "TBS-BAR-00027.tbs-key-facts": 1
+  }
+}

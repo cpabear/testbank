@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00015",
+  "hash": "1332fe876ff7",
+  "answers": [
+    {
+      "id": "TBS-TCP-00015.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Rebuild taxable income from the Supporting Details for 2026 and the Loss Carryover Schedule, rather than from the staff's draft, and correct each line in the order Part 1 lists them.\n\n**Net capital gain included in 2026 taxable income.** The supporting details give a $50,000 long-term gain on Brightwater and an $8,000 short-term loss on Northgate: a $42,000 net capital gain. Carryovers are used oldest first, so the 2021 loss of $45,000 absorbs all $42,000. A corporation's capital losses offset only capital gains, so carryovers can bring the gain to zero but never produce a deductible loss. The answer is **$0**, not the draft's $(33,000).\n\n**Dividends-received deduction.** Fennimore has owned 25% of Calder, a domestic corporation, since 2019. Ownership of at least 20% but less than 80% gives a 65% DRD, not 50%: 65% × $40,000 = **$26,000**. The taxable income limit, 65% × $646,000, is far higher, so it does not cut the deduction back.\n\n**Taxable income before the NOL deduction.** $606,000 + $40,000 - $26,000 + $0 = **$620,000**.\n\n**NOL deduction.** The schedule shows $300,000 left of the 2023 NOL and $300,000 of the 2024 NOL, $600,000 in all. NOLs arising after 2017 can offset only 80% of taxable income before the NOL deduction: 80% × $620,000 = **$496,000**. The draft applied 80% to its wrong $593,000. The 2023 NOL is used first ($300,000), then $196,000 of the 2024 NOL.\n\n**Federal income tax at 21%.** Taxable income is $620,000 - $496,000 = $124,000, and 21% × $124,000 = **$26,040**.\n\n**NOL carryforward to 2027.** $600,000 - $496,000 = **$104,000**, all from 2024, and it never expires. The draft's $125,600 started from a smaller deduction.\n\n**Capital loss carryforward to 2027.** The 2021 loss used up all of the gain, so the 2024 loss is untouched: **$30,000**.\n\n**Capital loss carryover that expires unused at the end of 2026.** A corporation carries a capital loss back 3 years and forward 5. The 2021 loss went back to 2018-2020, where the schedule says there were no gains, and forward to 2022-2026. 2026 is its last year, so $45,000 - $42,000 = **$3,000** expires.\n\n| Line | Draft | Corrected |\n|---|---:|---:|\n| Net capital gain | ($33,000) | $0 |\n| DRD | ($20,000) | ($26,000) |\n| Taxable income before NOL | $593,000 | $620,000 |\n| NOL deduction | ($474,400) | ($496,000) |\n| Taxable income | $118,600 | $124,000 |\n| Tax at 21% | $24,906 | $26,040 |\n\n**Part 2, how the capital loss carryforward is treated in 2027.** A corporation's capital loss carryover is treated as a **short-term capital loss** in every year it is carried to, whatever its original character, and it offsets only capital gains. The $3,000 allowance against ordinary income is for individuals.\n\n**Part 2, the last year the carryforward can be used.** The 2024 loss goes back to 2021-2023 and forward to 2025-2029, so the answer is **2029**. Unlike a post-2017 NOL, it expires.\n\nExam technique: in a draft-return review, recompute from the source exhibits and test each carryover against its own limit (capital gains for capital losses, 80% of income for NOLs) before you trust any total.",
+      "followups": [
+        "How would the answers change if Fennimore owned 15% of Calder instead of 25%?",
+        "What would the NOL deduction be if the 2023 NOL had arisen in 2017 instead?",
+        "Why can the 2021 capital loss not be carried to 2027 like the 2024 loss?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00015.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Corporate capital losses.** A C corporation can deduct capital losses only against capital gains; there is no $3,000 allowance against ordinary income, which is an individual rule. A net capital loss is carried back 3 years and forward 5, oldest loss first, and in every year it is carried to it is treated as a short-term capital loss. Unused loss expires after the fifth year. Here the 2021 loss reaches its last year in 2026, absorbs the $42,000 gain, and $3,000 expires; the 2024 loss carries on to 2029.\n\n**Net operating losses after 2017.** A corporation's NOL arising after 2020 cannot be carried back, but it carries forward indefinitely. The deduction for post-2017 NOLs is limited to 80% of taxable income computed before the NOL deduction, so at least 20% of that income stays taxable while those NOLs remain. NOLs are used in the order they arose. Fennimore deducts $496,000 and carries $104,000 to 2027. The common confusion is to apply 80% to the NOL available instead of to taxable income, or to apply it after an error elsewhere has already changed taxable income, as the draft did.\n\n**Dividends-received deduction.** A corporation that owns stock of a domestic corporation deducts part of the dividends it receives, to limit taxing the same earnings three times: 50% if it owns less than 20%, 65% if it owns at least 20% but less than 80%, and 100% for affiliated corporations. The deduction can be limited to that percentage of taxable income computed without the DRD and NOL, but not here. At 25%, Fennimore deducts 65% × $40,000 = $26,000.\n\n**Order of the computation.** Operating income plus dividends and net capital gain, less the DRD, gives taxable income before the NOL deduction; the 80% limit applies to that figure. Each correction above changes the NOL deduction too, which is why fixing one line and keeping the draft's NOL deduction gives the wrong tax.\n\n**Ownership change.** A change of more than 50 percentage points in ownership would bring in §382, which caps the yearly use of NOLs. The schedule rules it out.",
+      "followups": [
+        "When does the taxable income limit on the dividends-received deduction actually apply?",
+        "How would an individual's $45,000 capital loss carryover differ from Fennimore's?",
+        "Why does the 80% NOL limit apply only to losses that arose after 2017?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00015.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **The $50,000 long-term gain and $8,000 short-term loss** (Supporting Details for 2026). The $42,000 net gain is the most the carryovers can absorb.\n- **The 2021 and 2024 capital loss carryovers, $45,000 and $30,000** (Loss Carryover Schedule). Oldest first, the 2021 loss takes all the gain and leaves the 2024 loss whole.\n- **No capital gains from 2018 through 2025** (schedule). Nothing was absorbed in the carryback or earlier carryforward years, so all $45,000 of the 2021 loss was still there, and 2026 is its fifth and last year.\n- **25% ownership of Calder, a domestic corporation, since 2019** (supporting details). That sets the DRD at 65%, not the draft's 50%.\n- **NOLs of $300,000 left from 2023 and $300,000 from 2024** (schedule). They are both post-2017, so the 80% limit applies, and $600,000 exceeds the $496,000 limit.\n- **No ownership change in the last three years** (schedule). Section 382 does not cap the NOL deduction.\n- **Income from operations of $606,000** (draft). The draft got this line right; every correction starts from it.\n\n**Facts that change nothing**\n\n- **$30,000 of estimated tax paid.** It affects the balance due, not taxable income or the tax at 21%.\n- **Book income before taxes of $648,000.** Taxable income comes from the tax computation, not the audited statements.\n- **2025 taxable income of $250,000 and the $200,000 used in 2025.** They show how the 2023 NOL got to $300,000, which the schedule already gives.\n- **The holding periods of Brightwater and Northgate.** For a corporation, long-term and short-term gains and losses net together and are taxed at 21% alike.\n- **The draft's staff notes.** They describe the errors, but the right answers come from the schedules.",
+      "followups": [
+        "What would happen to the NOLs if Fennimore had an ownership change under §382 in 2026?",
+        "Does the 2026 gain's long-term character change how the 2021 carryover offsets it?",
+        "How should the $30,000 of estimated tax be used on the corrected return?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00015.tbs-walkthrough": 1,
+    "TBS-TCP-00015.tbs-concepts": 1,
+    "TBS-TCP-00015.tbs-key-facts": 1
+  }
+}

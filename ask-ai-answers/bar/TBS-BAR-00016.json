@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00016",
+  "hash": "072fc2c28f41",
+  "answers": [
+    {
+      "id": "TBS-BAR-00016.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "**Part 1: intrinsic value and time value.** The Option Quotes exhibit gives the stock's close, $52.00, and each option's price.\n\n- **Call, exercise price $55.00.** A call's intrinsic value is the stock price less the exercise price, but never less than zero. $52 - $55 is negative, so the call is out of the money and its intrinsic value is **0.00**. Time value is the price less intrinsic value: $3.46 - $0.00 = **3.46**.\n- **Put, exercise price $55.00.** A put's intrinsic value is the exercise price less the stock price: $55 - $52 = **3.00**, so the put is in the money. Time value: $5.63 - $3.00 = **2.63**.\n\n| Option | Price | Intrinsic value | Time value |\n|---|---:|---:|---:|\n| Call, $55 | $3.46 | $0.00 | $3.46 |\n| Put, $55 | $5.63 | $3.00 | $2.63 |\n\n**Part 2: the memo.** The Warrant Valuation Inputs exhibit says each change is made alone, so each passage asks only which way one input moves a call's value. A warrant is a call: a higher stock price, a longer term, higher volatility and a higher risk-free rate raise its value; a higher exercise price and higher dividends lower it.\n\n- **Exercise price.** The draft says a higher exercise price increases value because holders \"receive more\". Holders pay the exercise price, so a higher one lowers the value. Choose the revision that says the value **decreases because holders would have to pay more to exercise**. At $65 the warrant is still worth about $11.69, all of it time value, so the revision about time value falling to zero is wrong, and the \"no change\" revision ignores the drop in time value.\n- **Term.** Seven years instead of five gives the stock more time to rise above $60, with the loss still capped at what was paid, and defers the exercise payment. The value rises, to about $16.09. Keep the **original text**.\n- **Volatility.** The draft says lower volatility raises the value because the stock is less risky. For an option holder, volatility helps: gains are open-ended and losses capped. Choose the revision that says the value **decreases because lower volatility reduces the chance of a large gain while the holder's loss is still limited**. At 25% the warrant is worth about $11.02.\n- **Risk-free rate.** The draft says a higher rate lowers the value by discounting the payoff. In Black-Scholes a higher rate lowers the present value of the exercise price the holder pays later, which raises a call's value, here to about $14.05. Choose the revision that says the value **increases because it lowers the present value of the exercise price**. The model does not discount at the cost of equity.\n- **Dividends.** Dividends move value out of the stock to shareholders, and warrant holders do not receive them, so a 2% yield lowers the value, to about $11.62. Keep the **original text**.\n- **Earnings growth.** The model's inputs are the stock price, exercise price, term, volatility, risk-free rate and dividends. It needs no estimate of earnings growth, the cost of equity or beta, so every version of the sentence is wrong: **Delete Text**.\n\nThe dollar values above come from the Black-Scholes formula with a continuous dividend yield; the task needs only the direction of each change.\n\nExam technique: before you read the alternatives, write the direction each input moves a call's value next to each passage, then pick the revision that matches both the direction and the reason.",
+      "followups": [
+        "What are the intrinsic and time values of the $45 call and the $45 put?",
+        "Why does a higher risk-free rate lower the value of a put?",
+        "Can a European put ever have a negative time value?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00016.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Intrinsic value and time value.** An option's price has two parts. Intrinsic value is what it would pay if exercised now: the stock price less the exercise price for a call, and the exercise price less the stock price for a put, never less than zero. Time value is the rest of the price, what buyers pay for the chance that the option moves further into the money before it expires; at expiration it is zero. The common errors are a negative intrinsic value and computing a put's intrinsic value the way you would a call's.\n\n**The Black-Scholes model** values a European-style call, one that can be exercised only at the end of its term, which is why the memo says it fits these warrants. It has six inputs: the current stock price, the exercise price, the time to expiration, the stock's volatility, the risk-free rate and the expected dividends. It needs no forecast of earnings growth, beta or the cost of equity, because the current stock price already reflects investors' expectations.\n\nHow an increase in each input moves a call's value:\n\n| Input increases | Call value | Why |\n|---|---|---|\n| Stock price | Rises | Closer to, or deeper in, the money |\n| Exercise price | Falls | The holder pays more to exercise |\n| Time to expiration | Rises | More time for a large move, and the exercise payment comes later |\n| Volatility | Rises | More upside, while the loss stays capped at the price paid |\n| Risk-free rate | Rises | Lower present value of the exercise price |\n| Dividends | Falls | Value leaves the stock, and the holder does not receive it |\n\nPuts move the opposite way for the stock price, the exercise price, the risk-free rate and dividends. Volatility raises the value of both calls and puts.\n\nThe idea most often confused here is volatility. To a shareholder it is risk; to an option holder, whose payoff is one-sided, more volatility means more upside with the same capped loss. The second is the risk-free rate, which is not a rate that discounts the payoff and lowers value, but the rate that shrinks the present value of the exercise price.\n\nWarrants a company issues work like calls on its own stock, and the same inputs drive the fair value of employee stock options.",
+      "followups": [
+        "Why does the Black-Scholes model not need the cost of equity?",
+        "How do the Black-Scholes inputs apply to employee stock options?",
+        "Why does volatility raise the value of both calls and puts?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00016.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "Facts that decide the answers:\n\n- **The stock price of $52.00** (Option Quotes): against the $55.00 exercise price, it makes the call out of the money and the put $3.00 in the money.\n- **Prices of $3.46 for the $55 call and $5.63 for the $55 put** (Option Quotes): time value is each price less its intrinsic value.\n- **\"Each change under discussion would be made alone\"** (Warrant Valuation Inputs): every memo passage is a one-input comparison, so only the direction of that input matters.\n- **The direction of each change** (Warrant Valuation Inputs): exercise price up from $60 to $65, term up from five to seven years, volatility down from 30% to 25%, risk-free rate up from 4.0% to 5.0%, and dividend yield up from 1.0% to 2.0%.\n- **\"Exercise only at the end of the term\"** (Warrant Valuation Inputs): the warrants are European style, so the model fits them, as the memo's opening says.\n- **The list of base-case inputs**: it shows which inputs the model uses, so a sentence adding earnings growth, beta or the cost of equity does not belong.\n\nFacts that change nothing:\n\n- **The $45 call and put**: Part 1 asks only about the $55 options.\n- **\"Estimated from the last two years of prices only\"** beside the 25% volatility: a reason to question the estimate, but the memo asks only which way the value moves.\n- **The base-case value of $13.12**: no direction depends on it.\n- **The six months to expiration of the quoted options**: intrinsic and time value are split from the prices given, so the term does not enter.\n- **The five-year notes the warrants come with**: their terms do not enter the warrant's value.",
+      "followups": [
+        "Should the two-year volatility estimate worry the CFO?",
+        "Why are the $45 options in the exhibit?",
+        "Does a longer term always raise a call's value when the stock pays dividends?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00016.tbs-walkthrough": 1,
+    "TBS-BAR-00016.tbs-concepts": 1,
+    "TBS-BAR-00016.tbs-key-facts": 1
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00043",
+  "hash": "0b227f07bced",
+  "answers": [
+    {
+      "id": "TBS-REG-00043.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Work every member the same way, in the order the rules require: add the year's income items, subtract money (actual cash plus the deemed cash from a smaller share of liabilities), recognize gain only if money exceeds basis, and only then give the land its basis.\n\n**Step 1: the year's increases.** The **Schedule K-1 Summary** gives each member $40,000 of net rental real estate income, $1,500 of interest, $2,000 of net §1231 gain and $500 of tax-exempt interest: $44,000. All four increase basis, tax-exempt income included. Distributions during the year are treated as made at year end, after these increases, and these were made on December 31 in any case.\n\n**Step 2: the deemed distribution.** Each member's share of liabilities fell from $9,000 to $3,000. Under §752(b), the $6,000 decrease is a distribution of money. It matches the **Minutes**: $18,000 of principal repaid, split three ways.\n\n**Step 3: money, then property.** Under §731(a)(1), a member recognizes gain only when money distributed exceeds outside basis. Distributed property then takes Pinecrest's basis, but no more than the member's remaining outside basis (§732(a)), and it never creates gain. The parcels' bases are in the table in the **Minutes**; the starting bases are in the **Basis Workpaper**.\n\n**Part 1**\n\n| | Rosa Delgado | Martin Okafor | Greta Lindqvist |\n|---|---:|---:|---:|\n| Basis, January 1, 2026 | $60,000 | $10,000 | $12,000 |\n| Income items | 44,000 | 44,000 | 44,000 |\n| Basis before distributions | 104,000 | 54,000 | 56,000 |\n| Cash | (20,000) | (20,000) | (75,000) |\n| Decrease in share of liabilities | (6,000) | (6,000) | (6,000) |\n| Basis after money | 78,000 | 28,000 | 0 |\n| Land | (40,000) | (28,000) | None |\n| Basis, December 31, 2026 | 38,000 | 0 | 0 |\n\n- **Rosa Delgado.** Money of $26,000 is well within $104,000, so gain **0**. Parcel 7's $40,000 basis is less than her remaining $78,000, so it carries over: **40,000**. Ending basis $78,000 - $40,000 = **38,000**.\n- **Martin Okafor.** Money of $26,000 is within $54,000, so gain **0**. Parcel 9's $32,000 basis exceeds his remaining $28,000, so the land takes **28,000** and his basis ends at **0**. The other $4,000 of Pinecrest's basis simply disappears for him: land cannot create gain, and basis cannot go negative. With no §754 election, Pinecrest makes no adjustment for it.\n- **Greta Lindqvist.** Money is $75,000 + $6,000 = $81,000 against $56,000 of basis, so gain is $81,000 - $56,000 = **25,000**, her basis ends at **0**, and she received no land (Not applicable).\n\n**Part 2: character of Greta's gain**\n\n**Long-term capital gain.** Gain under §731(a) is treated as gain from the sale or exchange of the partnership interest, a capital asset (§741). The task says Pinecrest has no inventory, receivables or depreciable property, so nothing is ordinary under §751. The **Basis Workpaper** shows Greta bought her interest in March 2023, more than a year before the December 31, 2026, distribution.\n\n**Exam technique:** for a current distribution, always add the year's income first, turn any drop in the share of liabilities into cash, and remember that only money can produce gain; property just absorbs whatever basis is left.",
+      "followups": [
+        "Why is Martin's basis in Parcel 9 $28,000 rather than Pinecrest's $32,000?",
+        "How would Greta's result change if she had also received a parcel of land?",
+        "Would Rosa recognize gain if Parcel 7 had a basis of $90,000 to Pinecrest?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00043.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests a partner's outside basis over a year and the rules for nonliquidating (current) distributions.\n\n**Outside basis through the year.** A member's basis increases by every income item, taxable or tax-exempt, and decreases by distributions, losses and nondeductible expenses. It includes the member's share of the LLC's liabilities, so a change in that share moves basis: an increase is treated as a contribution of money and a decrease as a distribution of money (§752). Each member's share fell by $6,000 when Pinecrest repaid principal.\n\n**Timing.** Distributions during the year, including deemed distributions from a drop in liabilities, are treated as made at the end of the year, after the year's income has been added. That is why $44,000 of income shelters each member's distributions before any gain is tested.\n\n**Money first, and only money creates gain (§731(a)(1)).** A member recognizes gain only when money distributed exceeds outside basis. Greta's $81,000 of money exceeds her $56,000 basis, so she has $25,000 of gain. A distribution of property never creates gain, whatever its basis or value. (Marketable securities can count as money, but none are distributed here.)\n\n**Basis of distributed property (§732(a)) and the member's remaining basis (§733).** In a current distribution, property takes the partnership's basis, limited to the member's outside basis left after money. Rosa's parcel carries over at $40,000; Martin's is cut from $32,000 to $28,000. Outside basis falls by the money and by the basis given to the property, never below zero.\n\n**Character.** Gain under §731 is treated as gain from selling the interest, a capital asset, so it is capital gain, long-term here because Greta has held her interest since March 2023. Section 751 would make part of it ordinary if the partnership had unrealized receivables or inventory, and Pinecrest has neither.\n\n**Rules to keep apart.** In a **liquidating** distribution, the member's remaining basis is spread over the property received, so land could take more than the partnership's basis, and a loss is possible when only money, receivables and inventory are received. In a **current** distribution, property basis is capped and no loss is recognized. And unlike an S corporation shareholder, a member counts a share of entity debt in basis.",
+      "followups": [
+        "How would the results differ if these distributions had liquidated each member's interest?",
+        "What would make part of Greta's gain ordinary income under §751?",
+        "How would a §754 election adjust Pinecrest's basis after Martin's distribution?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00043.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Basis Workpaper, January 1 bases:** $60,000, $10,000 and $12,000. The members' income and distributions are nearly identical, so the starting basis is what separates Rosa (plenty of basis), Martin (land basis cut back) and Greta (gain).\n- **K-1 Summary, income lines:** $44,000 per member, including the $500 of tax-exempt interest. It is added before the distributions are tested.\n- **K-1 Summary, liability shares:** $9,000 down to $3,000. The $6,000 decrease is money distributed to each member, and it is what pushes Greta's money to $81,000.\n- **Minutes, item 2:** $20,000 of cash plus a parcel to Rosa and to Martin, $75,000 of cash to Greta, all on December 31, without reducing anyone's interest. These are current, not liquidating, distributions.\n- **Minutes, parcel table, \"LLC's adjusted basis\":** $40,000 and $32,000. These carry over to Rosa and Martin, limited to their remaining basis.\n- **Task, \"no inventory, receivables or depreciable property\":** no §751 assets, so all of Greta's gain is capital.\n- **Basis Workpaper, Greta's acquisition in March 2023:** her interest is long-term.\n\n**Facts there only to distract**\n\n- **Appraised values of $55,000 per parcel.** Current distributions of property use the partnership's basis, not value. The values only show that each member received $75,000 of value.\n- **Parcels purchased in 2019.** Pinecrest's holding period carries over to the members, but no response asks about it.\n- **The $18,000 principal payment and the June parcel sale.** Both are already reflected: the payment in the liability shares and the sale in the $2,000 of §1231 gain.\n- **No §754 election.** It explains why Pinecrest's own basis is not adjusted for Martin's lost $4,000 or Greta's gain, but no keyed amount depends on it.\n- **Founding members since 2016, and why the bases differ.** Background only; the workpaper's figures are what you use.",
+      "followups": [
+        "Why is a decrease in a member's share of liabilities treated as a cash distribution?",
+        "What is Rosa's holding period for Parcel 7?",
+        "Would Martin recognize gain if Pinecrest had distributed $55,000 of cash to him instead of land?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00043.tbs-walkthrough": 1,
+    "TBS-REG-00043.tbs-concepts": 1,
+    "TBS-REG-00043.tbs-key-facts": 1
+  }
+}

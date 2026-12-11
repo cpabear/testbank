@@ -1,0 +1,47 @@
+{
+  "question": "TBS-ISC-00028",
+  "hash": "1bf4e76e9adb",
+  "answers": [
+    {
+      "id": "TBS-ISC-00028.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Both parts apply Ostrova's own standard, so keep the *Vulnerability Management Standard* open beside the other exhibits. Part 1 uses 7.2.2 (base severity) and 7.2.3 (adjustments); Part 2 uses 7.2.4 (deadlines), 7.2.5 (what counts as remediation), and 7.2.6 (risk acceptance).\n\n**Part 1: priorities for the June 3 findings** (*Scan Results*)\n\nStart from the CVSS base score: 0.1-3.9 Low, 4.0-6.9 Medium, 7.0-8.9 High, 9.0-10.0 Critical. Then raise one level if the asset is reachable from the internet **or** the flaw is in the KEV catalog (only one level even if both apply, and Critical stays Critical), or lower one level if the asset is in the isolated test lab.\n\n| Finding | Score | Base | Internet? | KEV? | Test lab? | Priority |\n|---|---|---|---|---|---|---|\n| V-01 Ordering website | 8.1 | High | Yes | No | No | **Critical** |\n| V-02 ERP database server | 9.8 | Critical | No | Yes | No | **Critical** |\n| V-03 Payroll file server | 6.9 | Medium | No | No | No | **Medium** |\n| V-04 Test server TL-03 | 9.1 | Critical | No | No | Yes | **High** |\n| V-05 Email gateway console | 6.1 | Medium | Yes | Yes | No | **High** |\n| V-06 Warehouse workstations | 7.0 | High | No | No | No | **High** |\n\nV-02 is in the KEV catalog, but Critical cannot rise further. V-03's 6.9 is the top of the Medium band; do not round it up. V-04 drops a level because the lab has no connection to the internet or production. V-05 meets both raising conditions but rises only one level, to High. V-06's 7.0 is the bottom of the High band.\n\n**Part 2: days past deadline** (*Remediation Tracker*)\n\nAll four findings were first reported by the March 4 scans. Deadlines run from that date: 7 days for Critical, 30 for High, 90 for Medium, 180 for Low. A finding is remediated on the date of the first later scan that no longer reports it; a closed ticket proves nothing. A finding whose risk the CIO accepts in writing before its deadline is not overdue.\n\n**R-1 (Critical).** Due March 4 + 7 = March 11. The ticket closed March 9, but the April 1 scan still reported the finding, so it was not remediated until the April 22 scan. Days late: 20 remaining days of March after the 11th (31 - 11 = 20) + 22 days of April = **42**.\n\n**R-2 (High).** Due March 4 + 30 = April 3. It is still open, but the CIO signed a risk acceptance on March 30, before the deadline, so under 7.2.6 it is not overdue: **0**.\n\n**R-3 (Medium).** Due March 4 + 90 = June 2 (27 days left in March, 30 in April, 31 in May, then 2 in June: 27 + 30 + 31 + 2 = 90). The June 3 scan still reported it and there is no acceptance, so count to June 30: 30 - 2 = **28**.\n\n**R-4 (Low).** Due March 4 + 180 = August 31. Open on June 30, but not yet due: **0**.\n\n| Finding | Deadline | Remediated or measured to | Days past deadline |\n|---|---|---|---|\n| R-1 | March 11 | April 22 | 42 |\n| R-2 | April 3 | Risk accepted March 30 | 0 |\n| R-3 | June 2 | June 30 (still open) | 28 |\n| R-4 | August 31 | Not yet due | 0 |\n\n**Exam technique:** when a task supplies the entity's own rules, apply them exactly as written, including the caps and exceptions, rather than general practice; then count days from the stated start date, month by month.",
+      "followups": [
+        "What would R-2's answer be if the CIO had signed the acceptance on April 10?",
+        "How would V-04 be prioritized if the test lab were connected to the production network?",
+        "Why does R-1's closed ticket on March 9 not stop the count of days?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-ISC-00028.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Vulnerability management** is the ongoing cycle of discovering assets, scanning them, prioritizing the findings, remediating, and verifying the fix. This task tests the last three steps, using Ostrova's own standard.\n\n**Severity versus priority.** The **CVSS base score** (0.0 to 10.0) measures how bad a flaw is in general: 0.1-3.9 Low, 4.0-6.9 Medium, 7.0-8.9 High, 9.0-10.0 Critical. It knows nothing about the organization. **Priority** adds context: how exposed the affected asset is and whether attackers are actually using the flaw. An internet-facing asset is easier to reach, and a flaw in CISA's **Known Exploited Vulnerabilities (KEV)** catalog is being exploited in the wild, so both raise priority. An asset with no network path to attackers, like an isolated test lab, lowers it. Ostrova's standard turns this into fixed rules with a cap (one level up at most, and Critical stays Critical), so the answer comes from the rules, not judgment. A common error is to stack both raises or to treat a boundary score (6.9, 7.0) as belonging to the next band.\n\n**Deadlines by priority.** A sound policy sets remediation deadlines by priority (here 7, 30, 90, and 180 days) and counts them from a fixed event, the scan that first reported the finding. Testing compliance means comparing each finding's remediation date with its deadline.\n\n**Evidence of remediation.** The fix is proven by a later scan that no longer reports the finding, not by a closed ticket. A ticket shows that someone believed the work was done; a rescan shows the flaw is gone. If a scan after the ticket closed still reports the finding, the clock keeps running, as for R-1.\n\n**Open findings at the test date.** A finding still open at the end of the period is late only if its deadline has passed (R-3); one whose deadline has not arrived is not a deviation yet (R-4).\n\n**Risk acceptance.** Management may decide to live with a risk rather than fix it, but only through the process the policy sets. Here the CIO's written acceptance before the deadline means the finding is not overdue (R-2). An acceptance signed after the deadline would not cure the lateness, a point often confused with the acceptance itself.",
+      "followups": [
+        "How does a CVSS base score differ from the environmental score in CVSS?",
+        "Why should a risk acceptance come before the remediation deadline?",
+        "What is the difference between a credentialed scan and an uncredentialed scan?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-ISC-00028.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide Part 1**\n\n- **The band table in 7.2.2** and each finding's score (*Scan Results*). 6.9 is Medium and 7.0 is High: V-03 and V-06 sit on the edges.\n- **\"Raise it only one level even if both apply; a Critical finding stays Critical\"** (7.2.3). This caps V-05 at High and keeps V-02 at Critical.\n- **\"Reachable from the internet\"** for V-01 and V-05, and **\"Yes\" in the KEV column** for V-02 and V-05. These trigger the one-level raise.\n- **\"Isolated test lab\"** for V-04, which the standard says \"has no connection to the internet or to the production network.\" It lowers V-04 from Critical to High.\n\n**Facts that decide Part 2**\n\n- **The deadlines in 7.2.4**, counted \"from the date of the scan that first reported it,\" and the tracker's **March 4** scan date.\n- **\"Closing the remediation ticket is not evidence of remediation\"** (7.2.5), with R-1's ticket closed March 9 but the finding **\"still reported by the April 1 scan\"** and gone by April 22. Count to April 22: 42 days late.\n- **R-2's \"Signed March 30\"** risk acceptance, before its April 3 deadline (7.2.6): 0.\n- **\"Still reported by the June 3 scan\"** for R-3, with no acceptance and a June 2 deadline: late through June 30, 28 days.\n- **\"Status as of June 30, Year 2\"** and the task's instruction to count open findings to June 30.\n\n**Facts that only distract**\n\n- **The vulnerability descriptions** (\"remote code execution,\" \"cross-site scripting\"). The standard prioritizes by score and exposure, not by your own view of how bad each flaw sounds.\n- **\"Warehouse workstations (42).\"** The number of affected machines does not change the priority under 7.2.3.\n- **7.2.1's scan schedule** (monthly credentialed, weekly external). It explains where the June 3 and April 22 dates come from but sets no deadline.\n- **The \"Open\" ticket status for R-2, R-3, and R-4.** An open ticket proves nothing either way; what counts is the scan evidence, the deadline, and any risk acceptance.\n- **\"Payroll\" and \"ERP\"** in asset names. Sensitivity is not one of the standard's adjustments.",
+      "followups": [
+        "Should Ostrova's standard also adjust priority for sensitive data like payroll?",
+        "What evidence would show the April 22 scan actually covered the VPN appliance?",
+        "When is each of the June 3 findings due under standard 7.2.4?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-ISC-00028.tbs-walkthrough": 1,
+    "TBS-ISC-00028.tbs-concepts": 1,
+    "TBS-ISC-00028.tbs-key-facts": 1
+  }
+}

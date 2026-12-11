@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00020",
+  "hash": "0c4e1ceccd43",
+  "answers": [
+    {
+      "id": "TBS-BAR-00020.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Write the equation from the Coefficients table first, with sales in thousands of dollars and selling area and households in thousands: Sales = 850.0 + 62.0 × Area + 18.5 × Households - 140.0 × Competing stores + 12.0 × Tenure.\n\n**Part 1.**\n\n- **Brookside's predicted sales.** From the Proposed Sites exhibit, 45,000 square feet enters as 45 and 80,000 households as 80.\n\n| Term | Computation | $000 |\n|---|---|---:|\n| Intercept | | 850 |\n| Selling area | 62.0 × 45 | 2,790 |\n| Households | 18.5 × 80 | 1,480 |\n| Competing stores | -140.0 × 2 | -280 |\n| Manager's tenure | 12.0 × 6 | 72 |\n| Predicted sales | | 4,912 |\n\n  The answer is **4,912**. Every Brookside value lies inside the Data Ranges, so this is not an extrapolation. The task says to use all four drivers as estimated, so tenure stays in although it is not significant.\n- **Lower end of the rough 95% range.** Use the standard error of the estimate, 410, from the regression statistics, not a coefficient's standard error: 4,912 - 2 × 410 = **4,092**.\n- **Upper end.** 4,912 + 2 × 410 = **5,732**.\n- **Elm Street expansion.** Only selling area changes, by 5,000 square feet, which enters as 5: 5 × 62.0 = **310**, holding the other drivers constant. The expanded store's 45,000 square feet is inside the 20,000 to 60,000 range of the data.\n\n**Part 2: the memo.**\n\n- **Fit.** R Square of 0.860 is the share of the variation in store sales the model explains, 86%. Keep the **original text**. The alternatives misread it as a hit rate or as proof of causation.\n- **Selling area.** A coefficient of 62.0, in thousands of dollars per thousand square feet, means about $62,000 of sales for each 1,000 square feet, holding the other drivers constant. Keep the **original text**.\n- **Tenure.** Its p-value is 0.429 and its t statistic 12.0 ÷ 15.0 = 0.80, far from the usual tests of a p-value below 0.05 or a t above about 2. Choose the revision saying tenure **is not a statistically significant driver (p-value 0.429)**. A high p-value marks a weak driver, not the strongest, and a large standard error does not reverse a coefficient's sign.\n- **Intercept.** It is the prediction when every driver is zero, and no store in the data comes close (area 20 to 60 thousand square feet, households 30 to 120 thousand). Choose the revision saying it **has no business meaning on its own**. It is neither fixed costs nor the typical miss.\n- **Westfield.** The equation gives 850 + 5,580 + 2,775 - 140 + 120 = 9,185, or about $9.2 million, but 90,000 square feet and 150,000 households lie beyond the data's maximums of 60,000 and 120,000. Choose the revision calling the prediction **an extrapolation that should not be relied on**. Neither R Square nor the two-standard-error range applies outside the data.\n- **Adjusted R Square.** It adds a penalty for each driver, so it is normally below R Square. The gap signals no error, no correlated drivers and no weaker fit for new stores, so every version of the sentence is false: **Delete Text**.\n\nExam technique: before predicting, check each variable's units and whether each input lies inside the range of the data; those two checks catch most regression traps.",
+      "followups": [
+        "How should the analyst evaluate a site like Westfield that lies outside the data?",
+        "Why does Elm Street's predicted change need only the selling area coefficient?",
+        "How would the 95% range for Brookside change with a standard error of 300?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00020.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**A regression equation** predicts a dependent variable, here store sales, from drivers. Each coefficient is the expected change in the dependent variable for a one-unit change in its driver, holding the others constant. Units decide the reading: with sales in thousands of dollars and area in thousands of square feet, 62.0 means $62,000 for each 1,000 square feet, and a 45,000-square-foot store enters as 45.\n\n**R Square** is the share of the variation in the dependent variable that the model explains; 0.860 means 86%. It is not the share of correct predictions, and it does not show causation. Multiple R is its square root. **Adjusted R Square** subtracts a penalty for each driver, so it is lower; use it to compare models with different numbers of drivers, because R Square rises whenever a driver is added, even a useless one.\n\n**Statistical significance.** The t statistic is a coefficient ÷ its standard error, and the p-value is the probability of a t that large if the true coefficient were zero. A p-value below 0.05, or a t above about 2 in absolute value, is the usual test. Tenure, with p = 0.429 and t = 0.80, fails: the data give no evidence that it predicts sales. A large standard error makes a coefficient unreliable but does not change its sign.\n\n**The standard error of the estimate** is the typical size of a prediction miss. About 95% of actual results fall within two standard errors of the prediction, which gives a rough range. A coefficient's standard error, such as the intercept's 300, measures something else and does not belong in that range.\n\n**The intercept** is the prediction when every driver is zero. When zero lies far outside the data, as here, it anchors the line but has no business meaning of its own.\n\n**Extrapolation.** A regression describes the relationship only within the range of the data it was fitted on. A prediction for inputs outside that range, like Westfield's 90,000 square feet and 150,000 households, assumes the line keeps going straight where there is no evidence, and a high R Square says nothing about that. The idea most often confused with this is fit: a model can fit its data well and still be unreliable beyond them.",
+      "followups": [
+        "Why does R Square always rise when a driver is added to a model?",
+        "Should tenure be dropped from the model and the regression run again?",
+        "How is a t statistic computed from the regression output?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00020.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "Facts that decide the answers:\n\n- **The coefficients** (Regression Output): 850.0, 62.0, 18.5, -140.0 and 12.0 produce every prediction.\n- **The units in the titles and variable names**: sales in thousands of dollars, and selling area and households in thousands. They turn 45,000 square feet into 45, and make 62.0 mean $62,000 for each 1,000 square feet.\n- **Brookside's drivers** (Proposed Sites): 45,000 square feet, 80,000 households, 2 competing stores and 6 years of tenure.\n- **The Elm Street note** (Proposed Sites): 5,000 more square feet with no change in the other drivers, so only the area coefficient matters.\n- **Standard Error of 410** in the regression statistics: the standard error of the estimate, which gives the 4,092 to 5,732 range.\n- **R Square of 0.860**: the fit sentence is right as written.\n- **Tenure's p-value of 0.429 and t Stat of 0.80**: tenure is not significant.\n- **The Data Ranges exhibit**: area runs from 20 to 60 thousand square feet and households from 30 to 120 thousand. Brookside and the expanded Elm Street are inside, Westfield's 90 and 150 are outside, and no store is near zero, which is why the intercept means nothing on its own.\n- **Adjusted R Square of 0.845 against 0.860**: a normal gap, so the sentence about it goes.\n\nFacts that change nothing:\n\n- **The coefficients' standard errors**, including the intercept's 300: they produce the t statistics, not the prediction range.\n- **Multiple R of 0.927**: the square root of R Square, adding nothing new.\n- **The means in the Data Ranges**, such as 38 and 72: the limits matter, not the averages.\n- **Elm Street's 64,000 households, 3 competitors and 8 years of tenure**: they do not change, so they drop out of the predicted change.\n- **Westfield's 1 competing store and 10 years of tenure**: inside the data, but its two out-of-range drivers already make the prediction an extrapolation.",
+      "followups": [
+        "Why is the intercept's standard error of 300 not used for the prediction range?",
+        "Would Westfield still be an extrapolation if only its selling area were outside the range?",
+        "What does Multiple R of 0.927 add to the R Square of 0.860?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00020.tbs-walkthrough": 1,
+    "TBS-BAR-00020.tbs-concepts": 1,
+    "TBS-BAR-00020.tbs-key-facts": 1
+  }
+}

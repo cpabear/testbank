@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00013",
+  "hash": "125a692438b9",
+  "answers": [
+    {
+      "id": "TBS-FAR-00013.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Part 1 decides which activities' costs may be split; Part 2 places every printing and professional fee in a function. The Joint Cost Policy sets the test: costs are allocated only if all three criteria (purpose, audience and content) are met, and if any one fails, all costs are fundraising.\n\n**Part 1**\n\n1. **Read Together mailing (April): Allocate between program services and fundraising.** Purpose and content: the packet asks parents to read with their child 20 minutes every day and offers free books, a specific action that advances the literacy mission. The memo adds that Brightwater mails the same calendar and tips without an appeal every fall, strong evidence of a program purpose, and nobody's pay depends on gifts raised. Audience: the addresses came from school enrollment and library card records in the six lowest-scoring zip codes, chosen for need, not from the donor list. All three are met.\n\n2. **Spring Appeal letter (May): Report entirely as fundraising.** It went to the 12,000 people who gave $100 or more in the last three years, an audience chosen for its likelihood to give, so the audience criterion fails. The letter describes literacy rates and results but asks for nothing except a gift, so purpose and content fail too.\n\n3. **Telephone campaign (October): Report entirely as fundraising.** The call invites parents in the same six zip codes to enroll their children in the summer program, which could satisfy audience and content. But Dialpoint is paid 30% of the contributions it raises and nothing else, so all of its pay depends on gifts. Under the compensation test in the policy, the purpose criterion fails, and one failure makes the whole cost fundraising.\n\n**Part 2.** Read Together's $90,000 is split by the policy's physical units method, 65% program and 35% fundraising: 65% × $90,000 = $58,500 and 35% × $90,000 = $31,500.\n\n| Printing and postage | Program | M&G | Fundraising |\n|---|---:|---:|---:|\n| Read Together packets, $90,000 | $58,500 | $0 | $31,500 |\n| Spring Appeal letter | 0 | 0 | 40,000 |\n| Tutor workbooks and classroom materials | 35,000 | 0 | 0 |\n| Board packets and audited statements | 0 | 10,000 | 0 |\n| **Total** | **$93,500** | **$10,000** | **$71,500** |\n\nThe three columns add to $175,000, the exhibit's total. Board packets and printed copies of the audited statements serve governance and the organization as a whole, so they are management and general.\n\n| Professional fees | Program | M&G | Fundraising |\n|---|---:|---:|---:|\n| Dialpoint Outreach | $0 | $0 | $24,000 |\n| Fenwick & Ames, annual audit | 0 | 18,000 | 0 |\n| Dr. Ortiz, curriculum design | 15,000 | 0 | 0 |\n| PayRight, payroll processing | 0 | 7,000 | 0 |\n| **Total** | **$15,000** | **$25,000** | **$24,000** |\n\nThe columns add to $64,000. Designing the adult literacy curriculum is part of the program itself; the audit and payroll support the whole organization, $18,000 + $7,000 = $25,000; and Dialpoint's fee, 30% × $80,000 = $24,000, is all fundraising because the campaign failed the purpose criterion.\n\nExam technique: run each joint activity through the three criteria and stop at the first failure; then tie each row of your functional table back to the natural-expense total in the exhibit.",
+      "followups": [
+        "What would change if Dialpoint were paid a flat fee for the telephone campaign?",
+        "Could Brightwater allocate the Read Together costs by a method other than physical units?",
+        "Would the Spring Appeal pass if it also asked readers to volunteer as tutors?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00013.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests ASC 958-720's rules for joint activities and the analysis of expenses by nature and function.\n\n**Functions.** Every NFP reports expenses by function: program services, which carry out the mission, and two supporting services, management and general and fundraising. It also presents an analysis of expenses by both nature (printing, professional fees) and function in one place: on the face of the statement of activities, in a separate statement, or in the notes. Each natural expense is assigned to the function it serves.\n\n**Joint activities.** A joint activity mixes fundraising with program or management and general content, such as a mailing that teaches and also asks for gifts. Its joint costs may be split among functions only if all three criteria are met:\n\n- **Purpose.** The activity must aim to accomplish a program function, which means it calls on its audience to take a specific action that helps the mission. Two strong signals: if a majority of anyone's pay for the activity depends on contributions raised, purpose fails (the compensation test); if the NFP conducts the same program content without the appeal, in the same medium and on a similar scale, purpose is met.\n- **Audience.** The audience must be chosen because it needs, or can take, the action called for. An audience of prior donors, or one chosen for its ability or likelihood to give, fails unless it was also chosen for that need.\n- **Content.** The material itself must call for the specific action, not just describe the cause.\n\n**All or nothing.** If any criterion fails, every cost of the activity is fundraising, including the cost of the educational part; only the cost of goods or services given to donors in exchange is kept out. This is the point most often confused: a good educational message does not rescue an activity aimed at donors or paid on commission, and there is no partial allocation for \"mostly educational\" content.\n\n**Allocation.** When all three are met, the joint costs are allocated by a rational and systematic method applied consistently, such as the physical units method Brightwater uses, based on each component's share of the content.\n\n**Applied here.** Read Together meets all three, so its $90,000 splits $58,500 to program and $31,500 to fundraising. The Spring Appeal fails audience, purpose and content; the telephone campaign fails purpose on the compensation test alone. Both are fundraising in full, and the rest of the expenses go to the function each one serves.",
+      "followups": [
+        "Where else may an NFP present its analysis of expenses by nature and function?",
+        "What allocation methods besides physical units are acceptable for joint costs?",
+        "Where are the costs of a gala dinner served to donors reported?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00013.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers, most of them in the Memo from Director of Development:\n\n- **Read Together's call to action: read 20 minutes a day and request free books.** It meets purpose and content.\n- **Addresses from school enrollment and library card records in the six lowest-scoring zip codes, not the donor list.** The households were chosen for need, so audience is met.\n- **The same calendar and tips are mailed without an appeal every fall.** Strong evidence that the purpose criterion is met.\n- **65% program and 35% appeal (Joint Cost Policy).** The split of the $90,000.\n- **Spring Appeal sent to people who gave $100 or more in the last three years, asking only for a gift.** It fails audience, purpose and content.\n- **Dialpoint is paid 30% of the contributions it raises and nothing else.** The compensation test fails purpose, so all $24,000 is fundraising.\n- **The descriptions in the Expense Detail.** Tutor workbooks and curriculum design are program; board packets, audited statements, the audit and payroll are management and general.\n\nFacts that change no answer:\n\n- **$36,000 of gifts and 2,100 book requests from Read Together.** Results do not decide the criteria, and the split follows the content, not what the mailing raised.\n- **The telephone campaign's audience and its invitation to enroll.** They would satisfy audience and content, but one failed criterion makes all of it fundraising.\n- **The Spring Appeal's description of adult literacy rates and tutor results.** Information without a call to action is not a program component.\n- **40,000 packets and 12,000 letters.** The costs are given in total, so the counts never enter the allocation.\n- **The $80,000 raised by the telephone campaign.** It only confirms the $24,000 fee already in the Expense Detail.",
+      "followups": [
+        "Would Read Together still pass the audience test if some households were prior donors?",
+        "Why does the $36,000 Read Together raised not change the 35% fundraising share?",
+        "Why are printed copies of the audited statements management and general?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00013.tbs-walkthrough": 1,
+    "TBS-FAR-00013.tbs-concepts": 1,
+    "TBS-FAR-00013.tbs-key-facts": 1
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00050",
+  "hash": "0bdf473db247",
+  "answers": [
+    {
+      "id": "TBS-TCP-00050.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Handle the couple and the corporation separately: an individual and a C corporation net capital gains and losses the same way but treat what is left very differently.\n\n**Theo and Celeste** (**Theo Marchetti: 2026 Sales** and **2025 Carryover Worksheet**)\n\nSort each sale by holding period, and leave out the SUV, whose loss is personal.\n\n| Item | Short-term | Long-term |\n|---|---:|---:|\n| Arbor Biotech, held Apr. 7 to Dec. 1, 2026 | $14,000 | |\n| Carryover from 2025 | (6,000) | |\n| Kestrel Rail, held since March 2023 | | ($40,000) |\n| Gold coins, held since 2021 | | 12,000 |\n| Carver Township lot, held since 2020 | | 9,000 |\n| Net | 8,000 | (19,000) |\n\n**Net short-term capital gain or loss.** $14,000 - $6,000 = **$8,000**.\n\n**Net long-term capital gain or loss.** $12,000 + $9,000 - $40,000 = **-19,000**. The collectibles gain nets with the other long-term items. No wash sale applies to Kestrel, since nothing was bought within 30 days.\n\n**Net capital loss deducted against ordinary income.** $8,000 - $19,000 = $11,000 net capital loss. On a joint return, **$3,000** is deductible against ordinary income.\n\n**Capital loss carryover to 2027.** $11,000 - $3,000 = **$8,000**, carried forward with no time limit.\n\n**Gain taxed at the 28% rate for collectibles.** **0**. The special rates apply only to a net capital gain, and Theo has a net capital loss, so the coins' gain was absorbed.\n\n**Character of the carryover.** **Long-term capital loss.** Under §1212(b), the net short-term gain of $8,000 and the $3,000 deduction (treated as short-term gain for this purpose, since the couple's taxable income is well above $3,000) both absorb long-term loss: $19,000 - $8,000 - $3,000 = $8,000 long-term. No short-term loss is left.\n\n**The $5,000 loss on the family SUV.** **Not deductible, because the SUV was personal-use property.** Section 165(c) allows an individual losses only on business or investment property and certain casualties. A gain on the SUV would have been taxable.\n\n**Marchetti Tile Corp.** (**Marchetti Tile Corp.: Capital Transactions**)\n\nThe items net to $25,000 + $10,000 - $60,000 = a $25,000 net capital loss.\n\n**Net capital loss deducted against ordinary income.** **0**. A corporation's capital losses offset only capital gains; there is no $3,000 allowance, so the $400,000 of ordinary taxable income is untouched.\n\n**Capital loss carryover to 2027.** A corporation carries a net capital loss back 3 years first, but Marchetti Tile had no capital gains in 2023 to 2025, so all **$25,000** carries forward.\n\n**Character and life of the carryover.** **Short-term capital loss that can be used through 2031.** Under §1212(a), the loss carries forward 5 years, 2027 to 2031, and is treated as short-term in each year, whatever its source.\n\nExam technique: build the short-term and long-term columns first, then apply the taxpayer's rule (individual or corporation) to whatever the netting leaves.",
+      "followups": [
+        "How would the carryover change if the Arbor Biotech shares had been held for 13 months?",
+        "What would the 28% gain be if the Kestrel loss were only $15,000?",
+        "How would Marchetti Tile use its carryover against a 2027 long-term gain?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00050.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Netting for an individual.** Capital gains and losses are first grouped by holding period: one year or less is short-term, more than one year is long-term. A carryover keeps its character and joins its group. Each group is netted, and then the two groups are netted against each other. Here the short-term group is an $8,000 gain and the long-term group a $19,000 loss, so the year ends with an $11,000 net capital loss.\n\n**The $3,000 limit and the carryover.** An individual deducts up to $3,000 of net capital loss a year against ordinary income ($1,500 if married filing separately) and carries the rest forward indefinitely (§1211(b), §1212(b)). To work out the character of the carryover, the $3,000 deducted is treated as a short-term gain. So a long-term loss is used first by the net short-term gain and then by the deduction, leaving an $8,000 long-term carryover.\n\n**Rate groups apply only to net gain.** Collectibles gain is taxed at up to 28%, unrecaptured §1250 gain at up to 25%, and other long-term gain at 0%, 15% or 20%. These rates apply only to a net capital gain. When losses wipe out the gain, as here, nothing is taxed at 28%.\n\n**Personal-use property.** Under §165(c), an individual deducts losses only on property used in a business, property held for profit, and certain casualties and thefts. A loss on selling a family car is not deductible at all, not even as a capital loss, though a gain on it would be taxable capital gain.\n\n**Wash sales.** A loss on stock is disallowed if substantially identical stock is bought within 30 days before or after the sale. The task rules this out for Kestrel.\n\n**Netting for a C corporation.** A corporation nets capital gains and losses the same way, but a net capital loss cannot offset any ordinary income, however much the corporation has. It is carried back 3 years and forward 5 (§1212(a)), and every carryover is treated as short-term. Marchetti Tile had no capital gains in its 3 prior years, so the whole $25,000 goes forward to 2027 through 2031.\n\n**Common confusions.** The $3,000 allowance and the indefinite carryforward are individual rules only, and a corporation's capital loss is not a net operating loss, which is ordinary.",
+      "followups": [
+        "Why is the $3,000 deduction treated as a short-term gain for the carryover?",
+        "In what order do capital losses offset the 28%, 25% and 15% gain groups?",
+        "Why can a corporation carry capital losses back but an individual cannot?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00050.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that drive the answers:\n\n- **Arbor Biotech bought April 7, 2026, and sold December 1, 2026** (Theo's sales). Held less than a year, so its $14,000 gain is short-term.\n- **The $6,000 short-term carryover and $0 long-term carryover** (2025 Carryover Worksheet). They join the short-term group, making it an $8,000 gain.\n- **Kestrel Rail held since March 2023, with no wash sale** (Theo's sales and note). Its $40,000 loss is long-term and fully counted.\n- **The coins (2021) and the Carver lot (2020).** Both are long-term, and with Kestrel they net to a $19,000 long-term loss.\n- **\"Family SUV (personal use only).\"** The $5,000 loss is not deductible at all.\n- **The joint return.** It sets the limit at $3,000, not $1,500.\n- **Taxable income of about $185,000 before capital items** (task). It is well above $3,000, so the full deduction counts as short-term gain in the carryover computation, leaving an $8,000 long-term carryover.\n- **Marchetti Tile's three items and their holding periods** (corporation exhibit). They net to a $25,000 capital loss.\n- **No capital gains in 2023, 2024 or 2025** (corporation exhibit). Nothing absorbs a carryback, so all $25,000 goes forward.\n\nFacts that change nothing:\n\n- **\"Collectibles\" beside the gold coins.** The 28% rate matters only when there is a net capital gain to tax.\n- **Marchetti Tile's $400,000 of taxable income.** However large, ordinary income cannot absorb a corporation's capital loss.\n- **The ETF's short holding period of 5 months.** Its gain is short-term, but within the corporation's single netting the result is the same $25,000 loss, and every corporate carryover is short-term anyway.\n- **Theo owning all of Marchetti Tile's stock.** The two returns are separate, and no sale was made between them.\n- **Celeste having no sales.** It simply means the joint return's capital items are all Theo's.",
+      "followups": [
+        "Would the answers change if Theo had bought Kestrel shares again 20 days after selling?",
+        "How would married filing separately change the deduction and the carryover?",
+        "What if Marchetti Tile had a $30,000 capital gain in 2024?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00050.tbs-walkthrough": 1,
+    "TBS-TCP-00050.tbs-concepts": 1,
+    "TBS-TCP-00050.tbs-key-facts": 1
+  }
+}

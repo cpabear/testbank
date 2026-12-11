@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00044",
+  "hash": "137c0815cd40",
+  "answers": [
+    {
+      "id": "TBS-BAR-00044.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The reconciliation starts from the governmental funds (modified accrual, current financial resources) and asks, for each item, how the government-wide statements (accrual, economic resources) treat it differently. A difference that makes net position change more than fund balance is positive; one that makes it change less is negative. The first five lines are given, so work from **Sale of road equipment** down.\n\n**Sale of road equipment.** The fund statement shows $85,000 of proceeds as an other financing source. The **Capital Asset and Debt Notes** give cost of $410,000 and accumulated depreciation of $290,000, so book value is $120,000 and the government-wide loss is $35,000. Remove the proceeds (-$85,000) and record the loss (-$35,000): **-$120,000**, the book value given up.\n\n**Land donated by a developer.** The funds recorded nothing because no current financial resources changed hands. Government-wide, the land and capital contribution revenue are recorded at the $650,000 acquisition value: **$650,000**.\n\n**General obligation bonds issued, including the premium.** The fund statement shows $6,000,000 of bonds and $240,000 of premium ($6,000,000 × 4%) as other financing sources. Government-wide both are a liability: **-$6,240,000**.\n\n**Amortization of the bond premium.** $240,000 ÷ 20 = $12,000 for the year (issued July 1, Year 1, the first day of the year). It reduces interest expense below the interest expenditures: **$12,000**.\n\n**Bond issuance costs.** The $90,000 is a debt service expenditure in the funds, and GASB 65 expenses issuance costs when incurred government-wide too. No difference: **0**. Only prepaid bond insurance would reconcile, and the notes say there was none.\n\n**Transfers between governmental funds.** The **Email from Finance Director** says the transfers ran from the General Fund to the Debt Service Fund. Both are inside governmental activities, and the $1,350,000 in and out already offset in the total column: **0**.\n\n**Compensated absences.** The funds record only matured leave. Government-wide expense includes leave earned: $3,275,000 - $3,120,000 = $155,000 more expense, so **-$155,000**.\n\n**Pensions.** Fund expenditures equal contributions of $2,900,000; GASB 68 pension expense is $3,380,000. $2,900,000 - $3,380,000 = **-$480,000**.\n\n**Property taxes reported as deferred inflows in the funds.** Only unavailable revenue reconciles. It rose from $940,000 to $1,060,000, so $120,000 is revenue government-wide that the funds deferred: **$120,000**. The $300,000 collected for next year is a deferred inflow on both bases.\n\n**Change in net position of governmental activities.**\n\n| Item | Amount |\n| --- | --- |\n| Net change in fund balances | $4,555,000 |\n| Capital outlay | 7,800,000 |\n| Depreciation | (4,350,000) |\n| Principal repayments | 2,600,000 |\n| Increase in accrued interest | (45,000) |\n| Sale of road equipment | (120,000) |\n| Donated land | 650,000 |\n| Bonds and premium issued | (6,240,000) |\n| Premium amortization | 12,000 |\n| Issuance costs and transfers | 0 |\n| Compensated absences | (155,000) |\n| Pensions | (480,000) |\n| Unavailable property taxes | 120,000 |\n| **Change in net position** | **$4,347,000** |\n\n**Exam technique:** for each item, ask what the fund recorded and what the government-wide statements record; the reconciling amount is the government-wide effect minus the fund effect.",
+      "followups": [
+        "Why is the sale entered at -$120,000 rather than the $35,000 loss?",
+        "How would prepaid bond insurance have changed the issuance cost line?",
+        "What would the premium amortization be if the bonds were issued on January 1, Year 2?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00044.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Two measurement focuses.** Governmental funds use the current financial resources focus and modified accrual: they report spendable resources, so buying a capital asset or repaying debt is an expenditure, and borrowing is an other financing source. Government-wide statements use the economic resources focus and full accrual, like a business: capital assets are assets that depreciate, debt is a liability, and revenues and expenses are recognized when earned or incurred. The reconciliation explains, line by line, why the two changes differ.\n\n**Capital assets.** Capital outlay is added back and depreciation subtracted. For a sale, the funds report only the cash; government-wide reports a gain or loss on book value, so the reconciling item is minus the book value given up ($120,000 here), not the loss alone. A donated asset never touches the funds, so its acquisition value ($650,000, not the donor's cost) is added. Land is not depreciated.\n\n**Long-term debt.** Debt issued, including any premium, is a source in the funds but a liability government-wide, so it is subtracted; principal repaid is added back. A premium is amortized government-wide as a reduction of interest expense, which adds to the change in net position. Issuance costs are commonly mistaken for an amortized item, but GASB 65 expenses them when incurred on both bases; only prepaid bond insurance is deferred.\n\n**Accrued expenses.** Governmental funds record expenditures only for amounts due and payable from current resources: matured compensated absences, contributions actually required for pensions, and interest due. Government-wide expenses include the full accrual: the increase in the compensated absence liability, GASB 68 pension expense, and accrued interest. Each excess of expense over expenditure is subtracted.\n\n**Revenue availability.** Funds recognize revenue only when it is measurable and available (collected within the availability period, 60 days for property taxes); the rest is a deferred inflow, called unavailable revenue. Government-wide statements have no availability test, so the increase in unavailable revenue is added. Do not confuse it with a time requirement: taxes levied for next year are a deferred inflow on both bases.\n\n**Internal activity.** Transfers among governmental funds are eliminated within governmental activities and net to zero in the total column, so they never reconcile. With no internal service funds, there is no allocation line either.",
+      "followups": [
+        "How would an internal service fund's net income enter this reconciliation?",
+        "Why are taxes levied for next year deferred even in the government-wide statements?",
+        "Under GASB 101, when does compensated absence leave count as matured?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00044.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **Cost of $410,000 and accumulated depreciation of $290,000 on the road equipment** (**Capital Asset and Debt Notes**), with the $85,000 of proceeds in the fund statement. Together they give the -$120,000.\n- **The land's $650,000 acquisition value.** It sets the donation line.\n- **Bonds of $6,000,000 issued at 104 on July 1, Year 1, for 20 years,** with interest paid June 30. These give the $240,000 premium, the -$6,240,000 line, and the $12,000 of amortization for a full year, and they explain why the new bonds add no accrued interest.\n- **\"The county bought no bond insurance.\"** It makes the $90,000 of issuance costs a non-reconciling item.\n- **The transfers ran between the General Fund and the Debt Service Fund** (**Email from Finance Director**). Both are governmental funds, so the transfers are zero.\n- **Compensated absences of $3,120,000 and $3,275,000, none matured.** The $155,000 increase is all accrued expense.\n- **Pension contributions of $2,900,000 against GASB 68 expense of $3,380,000.** The difference is -$480,000.\n- **Unavailable property tax revenue of $940,000 and $1,060,000.** The $120,000 increase is added.\n\nFacts that are there to distract:\n\n- **The developer's $480,000 cost** for the land. Donated assets are measured at acquisition value.\n- **The $300,000 of taxes collected for next year.** A time requirement defers them on both bases.\n- **\"We have no internal service funds.\"** It rules out an allocation line, so nothing is added.\n- **The $5,000 capitalization threshold.** All $7,800,000 of capital outlay is above it, and the capital outlay line is already entered.\n- **The detailed revenue and expenditure lines and the beginning and ending fund balances.** Only the $4,555,000 net change enters the reconciliation.\n- **Straight-line versus effective interest amortization.** The note says the difference is immaterial, so $240,000 ÷ 20 stands.",
+      "followups": [
+        "Why doesn't the developer's $480,000 cost matter for the donated land?",
+        "What would change if the transfers went to an enterprise fund?",
+        "Would the reconciliation change if some capital outlay were below the threshold?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00044.tbs-walkthrough": 1,
+    "TBS-BAR-00044.tbs-concepts": 1,
+    "TBS-BAR-00044.tbs-key-facts": 1
+  }
+}

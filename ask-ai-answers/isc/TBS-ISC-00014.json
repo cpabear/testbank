@@ -1,0 +1,47 @@
+{
+  "question": "TBS-ISC-00014",
+  "hash": "1e7485e072a4",
+  "answers": [
+    {
+      "id": "TBS-ISC-00014.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Start with the **Extract Control Summary**, because it holds the independent totals, the method, and the one event the extracts missed. Then use **Payments by Vendor** and the **Crosswalk and Profiling Notes** to explain the difference.\n\n**Part 1: amounts**\n\n1. **Shortfall against the check registers: $425,500.** The registers show Calloway $41,250,000 and Ashgrove $9,870,000, so $51,120,000 was paid in Year 2. The combined data set totals $50,694,500. $51,120,000 - $50,694,500 = $425,500.\n\n2. **Part caused by vendors with no crosswalk row: $245,500.** The method says Ashgrove payments were inner joined to the crosswalk on the Ashgrove vendor code, so any payment whose code is missing drops out. The crosswalk lists every individually listed Ashgrove vendor except A-093, Bramblewood Produce ($158,000, 14 payments), and A-097, Kestrel Sanitation Services ($87,500, 9 payments), and the note says every vendor in \"All other vendors\" has a row. $158,000 + $87,500 = $245,500. Prove it against the summary:\n\n| Check | Amount | Records |\n|---|---:|---:|\n| Calloway extract | $41,250,000 | 8,412 |\n| Ashgrove extract | $9,690,000 | 2,061 |\n| Less: dropped by the inner join | ($245,500) | (23) |\n| Combined data set | $50,694,500 | 10,450 |\n| Add back: dropped by the inner join | $245,500 | |\n| Add: December 28 run, after Ashgrove's extract | $180,000 | |\n| Check registers | $51,120,000 | |\n\nThe other $180,000 of the shortfall is the December 28 run ($9,870,000 - $9,690,000), a timing problem, not a join problem.\n\n3. **Total paid to Pinecrest Packaging: $2,990,000.** Profiling note 2 links C-1001 and A-077 by Tax ID 41-7720183. The extracts hold $2,340,000 + $610,000 = $2,950,000, and the summary says the December 28 run paid A-077 another $40,000: $2,950,000 + $40,000 = $2,990,000. The question asks what was paid, not what the data set shows.\n\n4. **Total paid to Juniper Freight Lines, crosswalk corrected: $2,076,000.** The crosswalk maps A-091, Juniper Freight, to C-1005, Velden Equipment Service. Compare Tax IDs: A-091's 52-6610978 is Juniper Freight Lines' (C-1004); Velden's is 84-4471320. Corrected, Juniper is $1,780,000 + $296,000 = $2,076,000. The December 28 run's other 44 payments went to vendors in \"All other vendors\", so nothing is added. As built, the data set shows Juniper at $1,780,000, under the director's $2 million threshold, and overstates Velden by $296,000.\n\n**Part 2: integration challenges**\n\n- **Note 1, DD/MM/YYYY against YYYY-MM-DD: Format differences.** Same fact, stored two ways; convert before combining.\n- **Note 2, Pinecrest under two numbers and spellings: Duplicate records.** One real vendor exists as two records in two systems, and its spend is split until they are linked.\n- **Note 3, blank Tax IDs: Data quality.** A missing value inside a record.\n- **Note 4, Ostrow's old address: Data quality.** An out-of-date value inside a record.\n- **Ashgrove extracted on December 21, Calloway after year end: Timing.** The sources were captured at different moments, which is why $180,000 is missing.\n- **Note 5, class \"S\" means services in one system and supplies in the other: Meaning.** Same code, different definitions.\n\nOn integration tasks, reconcile the combined result to independent source totals first, then split the difference into its causes; that split usually answers the rest of the task.",
+      "followups": [
+        "What query would list the Ashgrove payments that found no row in the crosswalk?",
+        "Why does the Pinecrest total include the December 28 payment but the data set does not?",
+        "How would Velden's combined total read before and after the crosswalk is corrected?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-ISC-00014.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests data integration: combining sources into one consistent view, then proving that nothing was lost or misassigned.\n\n**Reconcile to independent totals.** Whatever the method, the integrated result is compared with record counts and control totals produced independently from each source, here the check registers. A combined total that falls short means records were lost; the gap must be explained before the data is used. Here it splits into two causes: an inner join that dropped unmapped vendors, and an extract taken too early.\n\n**Inner joins through a mapping table.** An inner join keeps only rows that find a match. If the crosswalk is incomplete, the unmatched payments disappear silently, with no error message. The test is a left join from the payments to the crosswalk, listing the rows with no match, or a record count before and after the join: 8,412 + 2,061 - 23 = 10,450.\n\n**Validate the mapping itself.** A crosswalk can be complete and still wrong. Checking each mapped pair against a second, reliable key, the Tax ID, exposes A-091 mapped to the wrong Calloway vendor. A mapping error does not change the grand total, so reconciliation alone cannot find it; it shifts spend from one vendor to another, here enough to move Juniper across the $2 million threshold.\n\n**The five integration challenges.**\n\n- Format differences: the same data represented differently (date formats, currencies). Convert to one format.\n- Duplicate records: the same real-world customer or vendor held as separate records under different IDs or spellings, usually across systems. Link them through a mapping table and a shared key.\n- Data quality: problems inside a record, such as missing values, errors and out-of-date values. Correct them at the source.\n- Timing: sources captured or updated at different moments, so their figures cannot agree.\n- Meaning: the same term or code defined differently. Map both to one definition.\n\nTwo pairs are easy to confuse. **Duplicate records against data quality:** the question is whether the problem is how many records stand for one real entity (duplicates) or what a record's values say (quality). Pinecrest's two records are a duplicate problem even though each record is complete and correct. **Format against meaning:** a format difference keeps the meaning and changes the representation; a meaning difference keeps the representation and changes what it means.",
+      "followups": [
+        "Why can a mapping error leave the combined total unchanged?",
+        "How would the analyst match Ashgrove vendors that have a blank Tax ID?",
+        "Is a vendor set up twice inside one system a duplicate record or a data quality problem?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-ISC-00014.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The amounts all come from four places, and the classifications from the profiling notes.\n\n- **The check register totals** (Extract Control Summary): $41,250,000 and $9,870,000. They are the independent source totals; without them the shortfall cannot be measured.\n- **The December 28 payment run**: 45 payments, $180,000, after Ashgrove's December 21 extract, with $40,000 to A-077 and the rest to vendors in \"All other vendors\". It explains $180,000 of the shortfall, adds $40,000 to Pinecrest, adds nothing to Juniper, and is the timing difference in Part 2.\n- **The method: an inner join on the Ashgrove vendor code.** It is why vendors without a crosswalk row vanish.\n- **The crosswalk rows**, with no A-093 or A-097, and the note that every \"All other vendors\" code has a row. Together they confine the join loss to Bramblewood ($158,000) and Kestrel ($87,500).\n- **The Tax ID column** in Payments by Vendor. It links Pinecrest's two records and shows that A-091 belongs to Juniper Freight Lines (52-6610978), not Velden (84-4471320).\n- **The director's $2 million threshold** (email). It is why the Juniper mapping error matters: corrected, Juniper is $2,076,000 and qualifies.\n- **Profiling notes 1 to 5 and the two extract dates**, one per Part 2 row.\n\nFacts that change nothing:\n\n- **The 3% rebate rate, the February 10 meetings and the March 3 committee date.** They set the stakes, not the amounts.\n- **Harlan Mills, Ostrow and Lindqvist's amounts**, and their slightly different names. Their crosswalk rows are right, so they are combined correctly.\n- **Payment counts other than the 14 and 9** dropped by the join. They only confirm the record total.\n- **The figures 17 of 340 and Ostrow's move in Year 1.** They classify notes 3 and 4 as data quality problems but change no total.",
+      "followups": [
+        "Which suppliers would be on the director's rebate list once every correction is made?",
+        "How should the extracts be timed so that the two companies' totals agree?",
+        "Would a left join to the crosswalk have changed the combined total?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-ISC-00014.tbs-walkthrough": 1,
+    "TBS-ISC-00014.tbs-concepts": 1,
+    "TBS-ISC-00014.tbs-key-facts": 1
+  }
+}

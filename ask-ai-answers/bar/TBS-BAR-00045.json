@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00045",
+  "hash": "082f510e4ecb",
+  "answers": [
+    {
+      "id": "TBS-BAR-00045.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "GASB 103 sets the order of a proprietary fund's operating statement: operating revenues and expenses, operating income (loss), noncapital subsidies, the subtotal \"operating income (loss) and noncapital subsidies\", other nonoperating revenues and expenses, income before unusual or infrequent items, unusual or infrequent items, and the change in fund net position. An item is nonoperating only if it falls in one of five categories: subsidies, contributions to endowments, financing, disposals of capital assets and inventory, and investment income and expenses. Everything else is operating.\n\n**Part 1: Classification**\n\nUse the **Trial Balance Excerpt** for amounts and the **Notes from the Utility Controller** for what each item is.\n\n- **Connection fees, $260,000.** The controller says they recover only the cost of connecting customers. That is none of the five nonoperating categories, so **Operating revenue**. Fees that also paid for capacity would be capital contributions.\n- **Interest expense on revenue bonds, $1,150,000.** Financing expense, a nonoperating category, and not a subsidy: **Other nonoperating revenue or expense**.\n- **State energy assistance grant, $500,000.** The state gets nothing in return and the grant keeps rates lower, which is the definition of a subsidy. It is for operations, so **Noncapital subsidy**.\n- **Transfer out to the General Fund, $750,000.** GASB 103 treats all other transfers as subsidies, and this one is not for capital, so **Noncapital subsidy** (a negative one). Calling it a payment in lieu of taxes does not make it an operating expense.\n- **Federal substation grant, $1,200,000.** Restricted to a capital asset, so it is a capital contribution, reported with **Other nonoperating revenue or expense**, below the noncapital subsidy subtotal.\n- **Tornado damage, $600,000.** The first tornado in more than 40 years is infrequent in occurrence, so **Unusual or infrequent item**. \"Extraordinary item\" no longer exists under GASB 103.\n- **Repayment of revenue bond principal, $1,400,000.** On the accrual basis it only reduces the liability: **Not reported in this statement**.\n\n**Part 2: Subtotals**\n\n| Line | Computation | Amount |\n| --- | --- | --- |\n| Operating revenues | $18,400,000 + $260,000 | $18,660,000 |\n| Operating expenses | $9,800,000 + $3,600,000 + $2,100,000 + $950,000 | (16,450,000) |\n| **Operating income** | | **$2,210,000** |\n| State grant | | 500,000 |\n| Transfer out | | (750,000) |\n| **Operating income and noncapital subsidies** | | **$1,960,000** |\n| Investment income | | 240,000 |\n| Interest expense | | (1,150,000) |\n| Gain on sale of line trucks | | 70,000 |\n| Federal capital grant | | 1,200,000 |\n| Income before unusual or infrequent items | | $2,320,000 |\n| Tornado damage | | (600,000) |\n| **Increase in fund net position** | | **$1,720,000** |\n\nThe investment income stays nonoperating because the controller says the utility does not lend as part of its business, and the gain is a disposal of capital assets. The $2,300,000 of transformers and the $1,400,000 of principal are balance sheet items and appear nowhere in the statement.\n\n**Exam technique:** test each item against the closed list of nonoperating categories first; whatever is left over is operating.",
+      "followups": [
+        "Why is the transfer out a subsidy rather than an operating expense?",
+        "Where would system development fees appear in this statement?",
+        "How would a transfer restricted for capital be reported under GASB 103?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00045.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Operating by exclusion.** GASB 103 replaced the old practice of each government defining \"operating\" for itself. Now nonoperating revenues and expenses are a closed list: subsidies received and provided; contributions to permanent and term endowments; revenues and expenses related to financing; resources from the disposal of capital assets and inventory; and investment income and expenses. Everything else is operating. One exception: an item in those categories is operating if it is part of the fund's principal ongoing operations, such as interest on loans made by a fund whose business is lending. Stonebridge's controller rules that out for investment income.\n\n**Subsidies.** A subsidy is (1) resources received from a party that gets no goods or services in return and that keep the fund's fees lower than they would otherwise be, (2) resources provided to a party that gives nothing back and that the fund recovers through its pricing, or (3) all other transfers. Subsidies for operations are reported as noncapital subsidies, right after operating income, followed by the subtotal \"operating income (loss) and noncapital subsidies\". The state energy grant and the transfer out are both here. A common confusion is to treat a payment in lieu of taxes as an operating expense; when it is reported as a transfer, it is a subsidy.\n\n**Capital contributions.** Grants restricted to capital assets, developer contributions, and transfers restricted for capital are reported with the other nonoperating revenues and expenses, after the noncapital subtotal. In the superseded GASB 34 format they came after \"income before contributions, transfers, and special and extraordinary items\", which is the format most often confused with this one.\n\n**Financing and disposals.** Interest on revenue bonds is a financing expense even though the bonds built the utility's plant, so it is nonoperating. A gain on selling capital assets is nonoperating as a disposal.\n\n**Unusual or infrequent items.** GASB 103 eliminated special and extraordinary items. An item that is unusual in nature or infrequent in occurrence is reported separately as the last flow before the change in fund net position, and the notes describe it. The tornado qualifies on infrequency alone.\n\n**Accrual basis.** A proprietary fund measures economic resources, so debt principal and capital asset purchases change the balance sheet, not the operating statement. They appear in the statement of cash flows under capital and related financing activities.",
+      "followups": [
+        "When would interest income count as operating revenue for a proprietary fund?",
+        "What must the notes disclose about the tornado loss?",
+        "How would the state grant appear in the statement of cash flows?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00045.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **\"Connection fees recover only our cost of connecting new customers\"** (controller's notes). This keeps them operating revenue rather than a capital contribution.\n- **\"We do not lend money as part of our business.\"** It keeps the $240,000 of investment income nonoperating.\n- **The state grant gives the state nothing in return and keeps low-income customers' rates lower.** Both parts of the subsidy definition are met, and it is for operations, so it is a noncapital subsidy.\n- **The federal grant could be spent only on the Eastside substation.** That restriction to a capital asset makes it a capital contribution, an other nonoperating revenue.\n- **The transfer is a payment in lieu of property taxes, set by ordinance and recorded as a transfer out.** As a transfer not restricted for capital, it is a noncapital subsidy.\n- **The tornado was the first in more than 40 years.** Infrequency makes it an unusual or infrequent item.\n- **The trial balance amounts.** Operating revenues of $18,660,000 and operating expenses of $16,450,000 drive every subtotal.\n\nFacts that are there to distract:\n\n- **Fund net position of $41,350,000 at January 1, Year 3.** The task asks for the change, not the ending balance.\n- **The $1,400,000 of bond principal repaid.** It reduces the liability and is not an expense.\n- **The $2,300,000 of transformers capitalized.** They are capital assets; only their depreciation, already in the $2,100,000, reaches the statement.\n- **\"The damage was not insured.\"** It confirms there is no recovery to offset, but the $600,000 is already the net loss.\n- **\"The upgrade was finished in Year 3.\"** The grant's classification depends on its capital restriction, not on when the project ended.\n- **The utility is a major fund.** That affects which funds are shown separately in the city's statements, not how items are classified within this one.",
+      "followups": [
+        "Would the answer change if the tornado were common in the region?",
+        "What if the connection fees also paid for system capacity?",
+        "Why doesn't the $2,300,000 of transformers appear in the operating statement?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00045.tbs-walkthrough": 1,
+    "TBS-BAR-00045.tbs-concepts": 1,
+    "TBS-BAR-00045.tbs-key-facts": 1
+  }
+}

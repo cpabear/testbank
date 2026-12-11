@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00005",
+  "hash": "1f043fabfd07",
+  "answers": [
+    {
+      "id": "TBS-FAR-00005.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Classify each debt in the Debt Schedule at December 31, Year 2, using what happened before the statements were issued on March 12, Year 3 (the schedule's note). Then enter the amount that is current.\n\n**A. Kestrel Bank note, $500,000: Part current and part noncurrent, 150,000.** The note is due February 28, Year 3, so it starts as current. The Email from Treasurer says that on February 10, Year 3, before the statements were issued, Pellston issued $350,000 of 5-year notes to refinance it and repaid the rest from its own cash. A post-balance-sheet issuance of long-term debt demonstrates the ability to refinance, but only up to the amount refinanced. So $350,000 is noncurrent and $500,000 - $350,000 = $150,000, repaid with current assets, stays current.\n\n**B. Orland Savings note, $300,000: Current liability, 300,000.** Pellston intends to refinance it with the Bryce revolving credit agreement, signed January 20, Year 3. Intent is not enough; the agreement must show the ability to refinance, and it qualifies only if the lender cannot cancel it except for a violation that can be measured objectively. Section 9.1 lets Bryce refuse an advance on its own judgment of a material adverse change, a subjective test, so the agreement does not qualify. Bryce's capital, Pellston's compliance and the $500,000 limit cannot cure that.\n\n**C. First Meridian Bank term loan, $800,000: Current liability, 800,000.** The Letter from First Meridian Bank says the current ratio of 1.10 at December 31, Year 2, breached the 1.25 covenant, which lets the bank demand the whole loan, and there is no grace period. Callable debt stays noncurrent only if the lender waives its right to demand repayment for more than one year from the balance sheet date. The waiver runs only to July 1, Year 3, six months away, so all $800,000 is current, not just the $200,000 installment due October 1, Year 3.\n\n**D. Granite Trust mortgage note, $1,200,000: Part current and part noncurrent, 100,000.** The schedule shows $100,000 due each June 30 from Year 3 to Year 14. The installment due June 30, Year 3, is the current portion of long-term debt; the other $1,100,000 is noncurrent.\n\n**E. Series B bonds, $400,000: Noncurrent liability, 0.** The bonds mature August 1, Year 3, within a year, but the note under the schedule says the sinking fund, a noncurrent asset holding $400,000, will retire them. Debt that will be paid from assets not classified as current does not use working capital, so it stays noncurrent.\n\nA check on the whole schedule:\n\n| Debt | Current ($) | Noncurrent ($) |\n|---|---:|---:|\n| A. Kestrel | 150,000 | 350,000 |\n| B. Orland | 300,000 | 0 |\n| C. First Meridian | 800,000 | 0 |\n| D. Granite | 100,000 | 1,100,000 |\n| E. Series B bonds | 0 | 400,000 |\n| **Total** | **1,350,000** | **1,850,000** |\n\nThe two columns add to the schedule's $3,200,000.\n\nExam technique: for each short-term or callable debt, look for the event after year end and test it against the statement issue date and the one-year horizon from the balance sheet date.",
+      "followups": [
+        "How would the Orland note be classified if Section 9.1 were removed from the agreement?",
+        "What if First Meridian's waiver had run until March 1, Year 4?",
+        "How would the Kestrel note be classified if Pellston repaid it before issuing the new notes?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00005.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests the rules that decide whether debt is a current liability.\n\n**The basic test.** A current liability is an obligation expected to be settled with current assets, or by creating another current liability, within one year of the balance sheet date (or the operating cycle, if longer). That is why the next year's installment of long-term debt is current while the rest stays noncurrent.\n\n**Short-term debt expected to be refinanced (ASC 470-10).** Debt due within a year is excluded from current liabilities only if the entity intends to refinance it on a long-term basis and shows the ability to do so before the statements are issued. Ability is shown in one of two ways. One is actually refinancing after the balance sheet date, by issuing long-term debt or equity; the amount excluded is limited to what was refinanced, so any part repaid with current assets stays current. The other is a financing agreement, made before the statements are issued, that does not expire within a year, that the lender cannot cancel except for a violation of a provision that can be objectively measured, with no violation existing, and with a lender able to lend. A clause that lets the lender withdraw on its own judgment, such as a material adverse change clause, fails the test.\n\n**Callable debt.** Long-term debt that is callable at the balance sheet date because of a covenant violation is current, unless the lender waives or loses the right to demand repayment for more than one year from that date, or the agreement has a grace period and a cure within it is probable. A short waiver does not help.\n\nTwo rules here are easy to confuse. A subjective acceleration clause in long-term debt does not by itself make that debt current; it does so only when acceleration is likely. But the same kind of subjective clause in a refinancing agreement disqualifies the agreement, leaving the short-term note current.\n\n**Debt to be paid from noncurrent assets.** Debt due within a year that will be paid from a fund not classified as a current asset, such as a bond sinking fund, stays noncurrent, because paying it will not use working capital. If the fund is short, the part to be paid from general cash is current.",
+      "followups": [
+        "What must Pellston disclose about the debt it excludes from current liabilities?",
+        "How does a grace period in a loan agreement change the classification of callable debt?",
+        "When does a subjective acceleration clause make long-term debt a current liability?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00005.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **The issue date of March 12, Year 3** (note under the Debt Schedule). Every event after December 31, Year 2, and before that date counts for classification.\n- **The $350,000 of 5-year notes issued February 10, Year 3, and the $150,000 repaid from Pellston's own cash** (Email from Treasurer). They split the Kestrel note into $350,000 noncurrent and $150,000 current.\n- **Section 9.1 of the Bryce agreement** (email). The lender can cancel on its own judgment of a material adverse change, so the agreement does not show the ability to refinance, and the Orland note is current.\n- **The covenant breach, the absence of a grace period and the waiver only to July 1, Year 3** (Letter from First Meridian Bank). The waiver covers six months, not more than a year, so the whole $800,000 is current.\n- **$100,000 due each June 30** (Debt Schedule). One installment is current.\n- **The $400,000 sinking fund, reported with investments and funds, which will retire the Series B bonds** (note under the schedule). It keeps the bonds noncurrent.\n\nFacts that change no answer:\n\n- **The interest rates** in the schedule, and accrued interest, which is reported separately.\n- **The First Meridian installment schedule** ($200,000 each October 1). It would decide the current portion if the loan were not callable; the violation overrides it.\n- **Bryce's $500,000 limit, its strong capital and Pellston's compliance with the agreement.** These would matter for a qualifying agreement, but Section 9.1 disqualifies it whatever they say.\n- **Lower freight volume in the fourth quarter.** It explains the covenant breach but changes nothing.\n- **The Granite mortgage being on schedule.** It confirms there is no default that would make the whole mortgage callable.",
+      "followups": [
+        "Why does the statement issue date matter more than the balance sheet date here?",
+        "How would a sinking fund holding only $250,000 change the Series B bonds' classification?",
+        "Does the First Meridian waiver have to be signed before year end to count?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00005.tbs-walkthrough": 1,
+    "TBS-FAR-00005.tbs-concepts": 1,
+    "TBS-FAR-00005.tbs-key-facts": 1
+  }
+}

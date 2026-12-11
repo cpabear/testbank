@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00003",
+  "hash": "04f9c2658c60",
+  "answers": [
+    {
+      "id": "TBS-TCP-00003.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Check each underlined passage against the **Stock Option Summary** and the **Information Returns**. Two numbers drive most of the memo: the ISO bargain element, ($40 - $12) × 2,000 = $56,000, and the NQSO spread, ($40 - $15) × 3,000 = $75,000.\n\n**1. \"Exercising the ISOs on March 10 did not create any regular taxable income for 2026...\"** Keep the **original text**. An ISO produces no regular income at grant or exercise (§421(a)); tax comes when the shares are sold. The W-2 agrees: box 12, code V, shows $75,000, which is the NQSO spread alone, and the ISO exercise is reported on Form 3921.\n\n**2. \"...is ignored for the alternative minimum tax (AMT) for as long as you hold the shares.\"** Revise to **\"is a positive adjustment in figuring your 2026 alternative minimum taxable income if you still hold the shares at the end of the year.\"** The $56,000 bargain element is an AMT adjustment in the year of exercise when the shares are held at year end, as Teodora's 2,000 ISO shares are. Her AMT basis becomes $24,000 + $56,000 = $80,000.\n\n**3. \"Bramblewood will also include that spread in box 1 of your 2026 Form W-2 and withhold Social Security and Medicare tax on it.\"** Choose **Delete Text**. An ISO exercise is not wages: no box 1 income, no income tax withholding, no FICA. Both alternatives still treat the spread as wages, so the sentence has no correct version.\n\n**4. \"The $75,000 spread on the NQSOs ... is compensation income for 2026...\"** Keep the **original text**. An NQSO with no readily ascertainable value at grant is taxed at exercise on the spread, reported as wages, and the W-2 shows it.\n\n**5. \"Your basis in each share you acquired with the NQSOs is therefore $15...\"** Revise to **$40, its market value at exercise, with the holding period beginning on the exercise date, March 10, 2026.** Basis is the $15 paid plus the $25 per share already taxed as wages. The shares are acquired at exercise, not at grant.\n\n**6. \"Your sale of 1,000 of those shares on November 20 produced a $31,000 long-term capital gain.\"** Revise to **a $6,000 short-term capital gain**: $46,000 - (1,000 × $40) = $6,000, on shares held March 10 to November 20, 2026, not more than a year.\n\n**7. \"...we will report the sale exactly as the form shows it.\"** Revise to **increase the basis to $40,000 on Form 8949** so that the $25,000 (1,000 × $25) already in wages is not taxed again. The 1099-B note says its $15,000 basis is the exercise price only. The W-2 is correct, and there is no deduction for wages.\n\n**8. \"...you need to hold them only until after February 3, 2026, two years after the grant.\"** Revise to the version requiring **more than two years after the February 3, 2024, grant and more than one year after the March 10, 2026, exercise, so a sale on or after March 11, 2027, qualifies.** Both tests must be met; the later date controls.\n\n**9. \"If you sell them in December 2026 at about $44 per share instead, $56,000 ... ordinary compensation income and the other $8,000 short-term capital gain, and there will be no AMT adjustment for 2026.\"** Keep the **original text**. A sale before the holding periods end is a disqualifying disposition. The gain is ($44 - $12) × 2,000 = $64,000; ordinary income is the bargain element, $56,000, because it is less than the gain; the other $8,000 is short-term. A disqualifying sale in the year of exercise removes the AMT adjustment.\n\n| Passage | Answer |\n|---|---|\n| 1, 4, 9 | Original text |\n| 3 | Delete Text |\n| 2, 5, 6, 7, 8 | Revised |\n\nExam technique: in a document review, test each sentence against a specific line of an exhibit before choosing; a passage that every alternative leaves wrong is usually one to delete.",
+      "followups": [
+        "What would the result be if Teodora sold the ISO shares in April 2027 for $38 per share?",
+        "How is the $56,000 AMT adjustment reversed when the ISO shares are finally sold?",
+        "Why is the NQSO sale short-term even though the options were granted in 2025?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00003.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The memo tests how the two kinds of employee stock options are taxed at each stage, and how the return reports the result.\n\n**Incentive stock options (ISOs).** Under §421 and §422, an ISO produces no regular income at grant or exercise. If the employee holds the shares more than 2 years from grant and more than 1 year from exercise, all gain over the exercise price is long-term capital gain on sale. The employer reports the exercise on Form 3921, not as wages, and there is no withholding or FICA.\n\n**The AMT catch.** For the AMT, the bargain element at exercise (market value less exercise price) is a positive adjustment in the year of exercise if the shares are still held at year end. The AMT basis then includes the bargain element, so a later sale produces a smaller AMT gain and a negative adjustment.\n\n**Disqualifying dispositions.** Selling before both holding periods end turns the bargain element into ordinary compensation income in the year of sale, limited to the actual gain; any excess is capital gain, short- or long-term by the holding period from exercise. If the sale is in the same year as the exercise, the AMT adjustment disappears, since regular tax and AMT now agree.\n\n**Nonqualified stock options (NQSOs).** With no readily ascertainable value at grant, nothing happens until exercise. The spread at exercise is wages (W-2 box 1, with box 12 code V), subject to withholding and FICA. The shares' basis is the price paid plus the income recognized, which equals market value at exercise, and the holding period starts at exercise.\n\n**Reporting the sale.** Brokers report the basis of shares from options as the price paid, without the compensation element. The taxpayer reports the 1099-B basis on Form 8949 and adjusts it upward, so the compensation is not taxed twice.\n\nThe usual confusion is to give NQSO shares ISO treatment (or the reverse): taxing an ISO exercise as wages, or treating an NQSO spread as capital gain and starting its holding period at grant.",
+      "followups": [
+        "Can a disqualifying disposition ever produce less ordinary income than the bargain element?",
+        "Why does Bramblewood get a deduction for the NQSO spread but not for the ISO exercise?",
+        "Does the AMT credit let Teodora recover AMT paid because of the ISO exercise?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00003.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the passages are spread across both exhibits.\n\n- **Type of option, prices and dates** (Stock Option Summary): ISO at $12 and NQSO at $15, both exercised March 10, 2026, at $40. These give the $56,000 bargain element and the $75,000 spread, and the exercise date starts both holding periods.\n- **Grant date of the ISOs, February 3, 2024** (summary and Form 3921). With the exercise date, it sets the qualifying date of March 11, 2027, for passage 8.\n- **Shares held on December 4, 2026: all 2,000 ISO shares** (summary). Held at year end, they create the 2026 AMT adjustment in passage 2.\n- **\"Neither grant had a readily ascertainable fair market value when granted\"** (summary). This is why the NQSO is taxed at exercise, not at grant, which rules out the 2025 alternative in passage 4.\n- **W-2 box 12, code V, $75,000** (Information Returns). It confirms passages 1 and 4: only the NQSO spread is in wages.\n- **Form 3921** (Information Returns). It is the employer's report of an ISO exercise and supports deleting passage 3.\n- **Form 1099-B: proceeds $46,000, basis $15,000, short-term, and the note that the basis excludes compensation.** These decide passages 6 and 7.\n- **Closing price of $44.10.** It supports the memo's \"about $44\" estimate in passage 9.\n\nFacts that change nothing:\n\n- **W-2 box 3, $184,500, and box 5, $243,000.** These are payroll figures; Social Security wages are capped at the wage base and have no bearing on the options.\n- **The 2,000 NQSO shares still held.** Their basis is $40 like the others, but nothing about them is taxed in 2026.\n- **Market price on the grant dates equal to the exercise prices.** It shows the ISOs were properly priced; no answer depends on it.\n- **The exchange listing, the broker's name and the memo date** are background.",
+      "followups": [
+        "Would passage 2 change if Teodora had sold all the ISO shares by December 31, 2026?",
+        "What code and column adjustment go on Form 8949 for the $25,000 basis increase?",
+        "Why is the grant date relevant for the ISOs but not for the NQSOs?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00003.tbs-walkthrough": 1,
+    "TBS-TCP-00003.tbs-concepts": 1,
+    "TBS-TCP-00003.tbs-key-facts": 1
+  }
+}

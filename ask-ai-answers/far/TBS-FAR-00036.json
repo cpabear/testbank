@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00036",
+  "hash": "0caaeeef60fc",
+  "answers": [
+    {
+      "id": "TBS-FAR-00036.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Take the draft schedule a line at a time and test each balance against the supporting documents.\n\n**Accrued wages.** The **Payroll and Benefits Summary** says the January 8, Year 3, payroll of $180,000 covered 10 working days, 6 of them in Year 2. Only wages earned by year-end are a liability: $180,000 × 6/10 = **$108,000**. The draft accrued the whole payroll.\n\n**Vacation pay.** Unused vacation days vest, so the conditions for accruing compensated absences are met: the services are already rendered, the rights vest, payment is probable and the amount can be estimated. 2,400 days × $210 = **$504,000**. The draft is right.\n\n**Sick pay.** Unused sick days accumulate but are not paid when an employee leaves, so they do not vest. Accruing sick pay that accumulates but does not vest is permitted but not required, and the summary says Hollins Creek's policy is not to accrue it. The balance is **$0**.\n\n**Management bonus.** The bonus is 10% of income after deducting the bonus but before income taxes. Write the definition as an equation:\n\n- B = 10% × ($2,420,000 - B)\n- B = $242,000 - 0.10B\n- 1.10B = $242,000, so B = **$220,000**\n\nCheck: 10% × ($2,420,000 - $220,000) = $220,000. The draft took 10% of income before the bonus.\n\n**Self-insured medical claims.** A self-insurer accrues claims for care already received when the loss is probable and estimable, including claims incurred but not reported. $85,000 submitted + $40,000 estimated = **$125,000**.\n\n**Reserve for storm losses.** Choosing not to insure is not an obligation, and no storm damage occurred in Year 2. With no past event there is no liability: **$0**.\n\n**Termination benefits, Dalton plant.** From the **Memo on Dalton Plant Closure**: one-time benefits of $360,000, communicated on November 1, Year 2, payable only to employees who stay until April 30, Year 3. With no legal notification period, the minimum retention period is 60 days, and employees must work six months, beyond it. So the benefits are measured at the communication date and recognized ratably over the service period:\n\n| Item | Amount |\n| --- | ---: |\n| Total benefits | $360,000 |\n| Service period, November 1 to April 30 | 6 months |\n| Months served by December 31, Year 2 | 2 |\n| Liability, $360,000 × 2/6 | **$120,000** |\n\n**Supply contract termination, Dalton plant.** A contract termination cost is recognized when the entity terminates the contract under its terms. Written notice went to the supplier on December 15, Year 2, so the $45,000 penalty is a liability at year-end: **$45,000**. Paying it in January does not move it to Year 3.\n\nCorrected, the schedule totals $108,000 + $504,000 + $0 + $220,000 + $125,000 + $0 + $120,000 + $45,000 = $1,122,000, against the draft's $1,617,600.\n\nExam technique: for each accrual, ask what past event created the obligation and how much of it had happened by year-end; the payment date rarely matters.",
+      "followups": [
+        "What journal entry records the $120,000 of termination benefits at year-end?",
+        "How would the bonus change if it were based on income after the bonus and taxes?",
+        "What would the termination liability be if employees left within 60 days?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00036.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "Every line of this schedule turns on the definition of a liability: a present obligation that arises from a past event. The task applies that idea to six kinds of accruals.\n\n**Accrued wages.** Employees earn wages as they work, so the year-end liability is the pay for days already worked, whenever payday falls.\n\n**Compensated absences (ASC 710).** An employer accrues pay for future absences when the obligation relates to services already rendered, the rights vest or accumulate, payment is probable, and the amount can be reasonably estimated. Vacation that vests must be accrued. Sick pay has an exception: sick pay that accumulates but does not vest need not be accrued, because it is paid only if the employee falls ill. Sick pay that vests, paid when the employee leaves, must be accrued.\n\n**Bonuses based on income.** A bonus defined as a percentage of income after the bonus is a simple equation. Write the definition literally, solve for the bonus, and check the result against the definition.\n\n**Self-insurance.** Self-insuring is a decision to bear a risk, not an obligation. There is no liability for losses that have not happened, however predictable. Once a loss event occurs, the ordinary contingency rules apply, and claims incurred but not reported are accrued along with submitted claims.\n\n**Exit or disposal costs (ASC 420).** These costs are recognized when they are incurred, not when management commits to a plan.\n\n- One-time termination benefits are recognized when communicated to employees. If employees must work beyond the minimum retention period (the legal notification period, or 60 days if there is none) to receive them, they are measured at the communication date and recognized ratably over the remaining service.\n- Contract termination costs are recognized when the contract is terminated under its terms, here by written notice.\n- Other costs, such as moving equipment, are recognized when incurred.\n\nThe common confusion is between one-time benefits under ASC 420 and benefits under an ongoing plan or established practice, which ASC 712 accrues as soon as payment is probable and estimable. The closure memo rules that out: Hollins Creek has no ongoing severance plan or practice.",
+      "followups": [
+        "When must sick pay be accrued under ASC 710?",
+        "How does severance under an established practice differ from one-time benefits?",
+        "Why can't a company accrue for future losses it chooses to self-insure?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00036.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **6 of the 10 working days fell in Year 2** (Payroll and Benefits Summary). Accrued wages are 6/10 of $180,000.\n- **Vacation days vest.** It confirms the $504,000 draft balance.\n- **Sick days accumulate but do not vest, and the policy is not to accrue them.** Together they make sick pay zero.\n- **The bonus is 10% of income after the bonus, before taxes, and income before both is $2,420,000.** It gives $220,000.\n- **$40,000 of care received but not yet claimed.** It is added to the $85,000 of submitted claims.\n- **No storm damage occurred in Year 2.** It removes the storm reserve.\n- **Benefits communicated on November 1, Year 2, paid only to employees who stay until April 30, Year 3, and a 60-day minimum retention period** (closure memo). They spread the benefits over six months, 2/6 by year-end.\n- **No ongoing severance plan or practice.** It makes these one-time benefits under ASC 420.\n- **Written notice to the supplier on December 15, Year 2.** The contract was terminated in Year 2, so the $45,000 penalty is a liability.\n\n**Facts that change nothing**\n\n- **The payment dates** of the bonus (February), the penalty (January 20) and the termination benefits (April 30). A liability depends on the obligation, not on when cash moves.\n- **Ten years of storm experience.** Predictable future losses still have no past event.\n- **The $70,000 cost of moving equipment in May, Year 3.** It is recognized when incurred, in Year 3, and was rightly never in the draft.\n- **Discounting is immaterial.** It lets you use the stated amounts.\n- **460 unused sick days and the 30-day cap.** Irrelevant once sick pay is not accrued.",
+      "followups": [
+        "Why doesn't the February payment date of the bonus affect the year-end accrual?",
+        "Would the $70,000 equipment move ever be accrued before it happens?",
+        "How would the answer change if the supplier notice were sent in January, Year 3?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00036.tbs-walkthrough": 1,
+    "TBS-FAR-00036.tbs-concepts": 1,
+    "TBS-FAR-00036.tbs-key-facts": 1
+  }
+}

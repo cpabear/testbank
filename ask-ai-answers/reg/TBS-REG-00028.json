@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00028",
+  "hash": "0946159a768e",
+  "answers": [
+    {
+      "id": "TBS-REG-00028.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Classify the activities first, because the classification decides which limits apply; then work the numbers in the order of Part 2.\n\n**Part 1**\n\n**Halvard's design and manufacture of kitchen cabinets: qualified trade or business, not an SSTB.** Manufacturing is not a specified service field, so at the Kerrigans' income only the W-2 wage and property limit applies.\n\n**Ruth's management consulting practice: SSTB.** Consulting is on the statutory list with health, law, accounting, financial services and the others, so inside the phase-in range only part of its QBI counts.\n\n**Ansel's work as Halvard's production manager: not a qualified trade or business.** Performing services as an employee is not a trade or business for §199A, and reasonable compensation paid to an S corporation shareholder is excluded from QBI anyway.\n\n**Part 2**\n\n**Percentage of the phase-in range: 40.** The **Draft Return Notes** give taxable income before the QBI deduction of $463,500. The task gives the $403,500 threshold and the $150,000 range: ($463,500 - $403,500) ÷ $150,000 = 40%.\n\n**QBI from Halvard: 250,000.** The **Schedule K-1** box 1, already after Ansel's salary. The K-1's interest, capital gain and distributions are not QBI.\n\n**QBI from Kerrigan Advisory: 150,000.** The **Kerrigan Advisory Summary** shows net profit of $170,000, less the owner-level deductions attributable to the business: one-half of SE tax and self-employed health insurance. $170,000 - $12,010 - $7,990 = $150,000.\n\n**Halvard component: 46,000.**\n\n| Step | Amount |\n|---|---:|\n| 20% × $250,000 | $50,000 |\n| 50% × $80,000 of W-2 wages | $40,000 |\n| 25% × $80,000 + 2.5% × $600,000 of UBIA | $35,000 |\n| Limit (greater of the two) | $40,000 |\n| Shortfall, $50,000 - $40,000 | $10,000 |\n| Reduction, 40% × $10,000 | $4,000 |\n| Component, $50,000 - $4,000 | $46,000 |\n\n**Kerrigan Advisory component: 14,400.** For an SSTB inside the range, only the applicable percentage, 100% - 40% = 60%, of each item counts: QBI $90,000, W-2 wages $18,000, UBIA $14,400.\n\n| Step | Amount |\n|---|---:|\n| 20% × $90,000 | $18,000 |\n| 50% × $18,000 | $9,000 |\n| 25% × $18,000 + 2.5% × $14,400 | $4,860 |\n| Limit (greater) | $9,000 |\n| Reduction, 40% × ($18,000 - $9,000) | $3,600 |\n| Component, $18,000 - $3,600 | $14,400 |\n\nTreated as a non-SSTB, it would have been $30,000 - 40% × ($30,000 - $15,000) = $24,000.\n\n**Overall limit: 88,700.** The limit is 20% of taxable income before the QBI deduction, less net capital gain. For §199A, net capital gain includes qualified dividends (§1(h)(11) and Reg. 1.199A-1(b)(3)): $14,000 + $6,000 = $20,000. 20% × ($463,500 - $20,000) = $88,700. Leaving out the dividends would give $89,900.\n\n**QBI deduction: 60,400.** Combined components $46,000 + $14,400 = $60,400, less than $88,700. The deduction reduces taxable income, not AGI, whether or not the Kerrigans itemize.\n\n**Exam technique:** find the phase-in percentage first; it is used three times, once to shrink an SSTB's items and once in each business's wage-limit reduction.",
+      "followups": [
+        "What would the Kerrigans' QBI deduction be if their taxable income were $560,000?",
+        "How would Halvard's component change if its UBIA were $2,000,000?",
+        "What would the deduction be if the Kerrigans' taxable income were below $403,500?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00028.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests the qualified business income (QBI) deduction of §199A for a joint return whose taxable income sits inside the phase-in range.\n\n**The basic deduction.** An individual with income from a pass-through business may deduct 20% of the business's QBI. The deduction is taken after AGI, by itemizers and non-itemizers alike, and is limited overall to 20% of taxable income before the deduction, less net capital gain.\n\n**What QBI is.** QBI is the net income of a qualified trade or business conducted in the United States. It leaves out wages earned as an employee, reasonable compensation an S corporation pays its shareholder, guaranteed payments to a partner, and investment items such as interest, dividends, and capital gains. It is reduced by deductions on the owner's return that are attributable to the business: the deduction for half of SE tax, self-employed health insurance, and retirement contributions. That is why Ruth's QBI is $150,000, not her $170,000 net profit.\n\n**The threshold and the phase-in range.** Below the indexed threshold ($403,500 joint for 2026), neither of the two limits below applies. Above it, they phase in over the next $150,000 (joint), a range OBBBA widened from $100,000 starting in 2026. Above the range they apply in full.\n\n**The W-2 wage and property limit.** A business's 20% amount cannot exceed the greater of 50% of its W-2 wages, or 25% of W-2 wages plus 2.5% of the unadjusted basis of its qualified property (UBIA). Inside the range, only the phase-in percentage of the shortfall is lost: Halvard loses 40% of its $10,000 shortfall.\n\n**The SSTB limit.** A specified service trade or business is one in health, law, accounting, actuarial science, performing arts, consulting, athletics, financial and brokerage services, investing, or any business whose principal asset is the reputation or skill of its owners. Engineering and architecture are not SSTBs. Inside the range, only the applicable percentage (100% less the phase-in percentage) of an SSTB's QBI, wages, and UBIA counts; above the range, an SSTB yields nothing. Below the threshold, an SSTB is treated like any other business, which is the rule candidates most often forget.\n\n**Net capital gain in the overall limit.** The statute points to net capital gain as defined in §1(h), which treats qualified dividends as net capital gain, so the regulations subtract both. Income already taxed at capital gain rates is kept out of the 20% base.",
+      "followups": [
+        "Does the $400 minimum QBI deduction added in 2026 apply to the Kerrigans?",
+        "Why are guaranteed payments to a partner excluded from QBI?",
+        "Is an engineering firm treated as a specified service trade or business?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00028.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Taxable income before the QBI deduction, $463,500** (Draft Return Notes), with the **$403,500 threshold and $150,000 range** (task). They give the 40% that drives every limit.\n- **Halvard designs and manufactures cabinets** (K-1 note). Not an SSTB.\n- **Kerrigan Advisory's \"management consulting engagements.\"** Consulting is an SSTB, so only 60% of its items count.\n- **K-1 box 1, $250,000, \"computed after deducting Ansel's salary.\"** It is Halvard's QBI without further adjustment.\n- **K-1 box 17V: W-2 wages $80,000 and UBIA $600,000.** The 50%-of-wages test ($40,000) beats the wages-plus-property test ($35,000).\n- **Ruth's net profit $170,000, half of SE tax $12,010, self-employed health insurance $7,990.** Both deductions are attributable to the practice, giving QBI of $150,000.\n- **Ruth's analyst's wages $30,000 and UBIA $24,000.** After the 60% applicable percentage, they set her $9,000 limit.\n- **Net capital gain $14,000 and qualified dividends $6,000** (Draft Return Notes). Both come out of taxable income in the overall limit.\n\n**Facts there only to distract**\n\n- **Ansel's $95,000 of W-2 wages.** Employee wages are never QBI.\n- **K-1 interest of $3,000 and capital gain of $2,500.** Investment items, not QBI; the gain is already inside the $14,000 of net capital gain.\n- **Distributions of $120,000.** A return of basis, not income.\n- **Itemized deductions of $54,500 and the child tax credit.** The QBI deduction is allowed whether or not the Kerrigans itemize, and credits come after taxable income.\n- **\"Halvard offers no health plan.\"** It only confirms that the self-employed health insurance deduction is allowed, an amount already given.\n- **The UBIA's 2024 placed-in-service date.** It keeps the property within its depreciable period, so its basis counts, but changes no amount.",
+      "followups": [
+        "Would Ruth's SEP contribution, if she made one, reduce her practice's QBI?",
+        "How would a $20,000 QBI loss from another business be shared between Halvard and Kerrigan Advisory?",
+        "Why does the overall limit subtract qualified dividends along with net capital gain?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00028.tbs-walkthrough": 1,
+    "TBS-REG-00028.tbs-concepts": 1,
+    "TBS-REG-00028.tbs-key-facts": 1
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00012",
+  "hash": "04ed27a50961",
+  "answers": [
+    {
+      "id": "TBS-TCP-00012.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The task has four parts: Dexter's basis and gain on the farmland, Renata's two bases in the Corvane shares, the choice of asset, and the trade-off of giving the lot.\n\n**Part 1, Dexter's basis in the farmland.** The Summary of 2025 Gift Tax Return gives everything you need: value $1,019,000, Walter's basis $319,000, taxable gift $1,000,000 after the $19,000 exclusion, and $84,000 of gift tax paid. A donee takes the donor's basis, increased by the part of the gift tax that is attributable to the net appreciation (§1015(d)(6)):\n\n| Step | Amount |\n|---|---:|\n| Net appreciation ($1,019,000 - $319,000) | $700,000 |\n| Amount of the gift (after the exclusion) | $1,000,000 |\n| Gift tax added: $84,000 × $700,000 ÷ $1,000,000 | $58,800 |\n| Basis: $319,000 + $58,800 | **$377,800** |\n\nAdding all $84,000 would give $403,000, which overstates the basis.\n\n**Part 1, Dexter's recognized gain on the sale.** The task gives a 2026 price of $1,100,000, and the return says Dexter made no improvements and took no depreciation. $1,100,000 - $377,800 = **$722,200**. The $1,019,000 value at the date of the gift is not his basis.\n\n**Part 2, Renata's basis in the shares for computing gain.** The Schedule of Assets Under Consideration shows the Corvane shares worth $600,000 with a $900,000 basis. For gain, a donee uses the donor's basis, **$900,000**. No gift tax is paid (the memo says the credit covers the gift), and there is no appreciation, so nothing is added.\n\n**Part 2, Renata's basis for computing loss.** When the value at the gift is below the donor's basis, the donee uses that lower value for a loss: **$600,000**.\n\n**Part 2, Renata's gain or loss on a 2027 sale for $700,000.** Measured from the $900,000 gain basis there is no gain, and measured from the $600,000 loss basis there is no loss, so the answer is **$0**.\n\n**Part 3, which asset removes the most expected appreciation.** Each asset is worth $600,000, so each is the same $581,000 taxable gift. What leaves the estate is the growth after the gift, from the adviser's outlook: the lot doubles (+$600,000), Larkfield rises 80% (+$480,000), Corvane 5% (+$30,000) and the bonds hold their value. The answer is **The commercial lot**.\n\n**Part 3, what to do with the Corvane shares.** Giving loss property wastes the loss, because Renata's loss basis is $600,000. A charity would allow a deduction of only the $600,000 value, and at death the basis would fall to value. The answer is **Sell them, recognize the $300,000 capital loss himself, and give Renata the cash**.\n\n**Part 4, estate tax saved.** The memo sets a 40% rate. Kept until death, the lot would be in the estate at $1,200,000; given now, only its date-of-gift value enters the estate tax computation, as an adjusted taxable gift. 40% × $600,000 = **$240,000**.\n\n**Part 4, Renata's gain on a 2036 sale for $1,200,000.** She takes Walter's $450,000 carryover basis, with no gift tax added: $1,200,000 - $450,000 = **$750,000**. Inherited, the lot would have a $1,200,000 basis and no gain. That income tax is the price of the estate tax saved.\n\nExam technique: keep the two taxes apart. The gift fixes the transfer tax value on the date of the gift, while the donee's income tax runs from the donor's carryover basis.",
+      "followups": [
+        "What would Dexter's basis be if the farmland had been worth less than Walter's basis when given?",
+        "Why does the gift tax fraction use the $1,000,000 taxable gift rather than the $1,019,000 value?",
+        "How would Renata's loss be measured if she sold the Corvane shares for $500,000?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00012.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Carryover basis for gifts.** A donee generally takes the donor's adjusted basis, because a gift is not a sale and the donor's built-in gain is not taxed when the property changes hands. If gift tax is paid, the basis rises by the part of the tax attributable to the net appreciation: gift tax × (value - donor's basis) ÷ the amount of the gift, measured after the annual exclusion. For Dexter that is $84,000 × $700,000 ÷ $1,000,000 = $58,800, so his basis is $377,800. The rule most often confused with it is the pre-1977 one that added the whole tax; today only the share for appreciation is added.\n\n**The dual basis rule for loss property.** When property is worth less than the donor's basis at the gift, the donee uses the donor's basis to measure gain and the lower value to measure loss. A sale between the two produces nothing. Renata's $700,000 sale falls between $600,000 and $900,000, so she has neither gain nor loss. The decline that happened while Walter held the shares can never be deducted by her, which is why the planning answer is for Walter to sell, recognize the loss himself, and give cash.\n\n**Step-up at death.** Property included in a decedent's estate takes a basis equal to its value at death (§1014). That erases built-in gain, and it also steps a loss asset down, so holding the Corvane shares until death would lose the $300,000 loss for good.\n\n**Freezing the estate.** A gift is valued once, when made. Later growth stays out of the donor's estate, because a lifetime gift comes back into the estate tax computation only as an adjusted taxable gift at its date-of-gift value. So among assets of equal value, the one expected to grow most saves the most estate tax: 40% × $600,000 = $240,000 for the lot.\n\n**The trade-off.** Giving appreciated or fast-growing property moves its built-in and future gain to a donee who has a carryover basis instead of a stepped-up one. Renata's $750,000 gain in 2036 is the income tax cost of the $240,000 of estate tax saved. For a donor whose estate is well above the basic exclusion amount, as Walter's $38,000,000 estate is, the 40% estate tax saving usually outweighs it.",
+      "followups": [
+        "When is it better to keep appreciated property until death instead of giving it away?",
+        "How does a gift come back into the estate tax computation as an adjusted taxable gift?",
+        "What is Dexter's holding period for the farmland he received as a gift?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00012.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **The 2025 return's figures** (Summary of 2025 Gift Tax Return): $1,019,000 value, $319,000 basis, $1,000,000 taxable gift after the exclusion, and $84,000 of gift tax paid on this gift. They give the $58,800 increase and Dexter's $377,800 basis.\n- **Dexter's $1,100,000 sale price** (task) and **no improvements or depreciation** (return). His basis needs no other adjustment, so his gain is $722,200.\n- **Corvane's $600,000 value and $900,000 basis** (Schedule of Assets). The value below basis triggers the dual basis rule, and Renata's $700,000 price falls between the two bases.\n- **No gift tax on a 2026 gift** (Memo from Engagement Manager). No tax means no basis increase for Renata, on either the Corvane shares or the lot.\n- **The adviser's 10-year outlook** (Schedule of Assets). It ranks the assets by growth after the gift, which is what leaves the estate: lot $600,000, Larkfield $480,000, Corvane $30,000, bonds nothing.\n- **The 40% rate and an estate well above the exclusion** (memo). They turn the lot's $600,000 of growth into $240,000 of estate tax saved.\n- **The lot's $450,000 basis** (Schedule of Assets). It carries over to Renata, so a $1,200,000 sale gives a $750,000 gain.\n\n**Facts that change nothing**\n\n- **Walter's 37% bracket and that he does not need the income.** No response depends on his income tax rate.\n- **The bonds' 3.8% coupon and 2034 maturity.** They explain why the bonds hold their value, nothing more.\n- **Walter's cumulative gifts of $14,200,000 and earlier gifts of $13,200,000.** They support the memo's statement that the credit covers the 2026 gift, but you are told that directly.\n- **The equal $600,000 values.** They make every asset the same $581,000 taxable gift, so value at the gift cannot be what separates them.\n- **Larkfield's larger built-in gain ($480,000).** It is a reason to prefer the lot, not a separate answer.\n- **How the listed shares and the lot were valued.** The note confirms the values; no response tests the method.",
+      "followups": [
+        "Would Renata's basis in the lot rise if Walter had to pay gift tax on the 2026 gift?",
+        "Why does the lot beat the Larkfield shares if both are worth $600,000 today?",
+        "How much of Walter's basic exclusion amount is left after a $581,000 gift in 2026?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00012.tbs-walkthrough": 1,
+    "TBS-TCP-00012.tbs-concepts": 1,
+    "TBS-TCP-00012.tbs-key-facts": 1
+  }
+}

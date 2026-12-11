@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00038",
+  "hash": "17084241bc4f",
+  "answers": [
+    {
+      "id": "TBS-BAR-00038.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Sort every event in the **Controller's Event Log** into one of two boxes before you compute anything: new information about facts that existed on April 1, Year 1, learned within a year (a measurement period adjustment, which goes to goodwill), or something that happened after April 1 (earnings, or nothing).\n\n| Event | Box |\n|---|---|\n| April 1 fees of $210,000 | Expensed; never part of consideration |\n| June 5 fire | After the acquisition: a loss in earnings |\n| August 20 appraisal | Measurement period: customer relationships and goodwill |\n| October 10 hospital contract | Measurement period: Earn-out A and goodwill |\n| December 31 earn-out values | After the acquisition: A to earnings, B ignored |\n| April 15, Year 2, payment | After the acquisition: earnings |\n\n**Part 1**\n\n- **Goodwill on April 1, Year 1 (provisional).** Consideration includes both earn-outs at acquisition-date fair value, whatever their classification (**Purchase Agreement Summary**): $6,000,000 + $600,000 + $360,000 = $6,960,000. Identifiable net assets in the **Provisional Purchase Price Allocation** are $7,900,000 - $2,700,000 = $5,200,000. Goodwill is **$1,760,000**.\n- **Goodwill at December 31, Year 1.** The appraisal raises customer relationships from $1,200,000 to $1,500,000, lowering goodwill $300,000. The hospital contract raises Earn-out A's acquisition-date value from $600,000 to $680,000, raising goodwill $80,000. $1,760,000 - $300,000 + $80,000 = **$1,540,000**.\n- **Amortization for Year 1.** Measurement period adjustments are recorded as if the accounting had been complete on April 1: $1,500,000 ÷ 10 × 9/12 = **$112,500**. No statements were issued on the provisional figure, so there is no earlier period to catch up.\n- **Earn-out A liability at December 31.** A liability is remeasured at each reporting date: $600,000 + $80,000 + $170,000 = **$850,000**.\n\n**Part 2**\n\n**1. August 20.** Debit Customer relationships $300,000; credit Goodwill $300,000.\n\n**2. October 10.** The contract existed on April 1, so the change is to the acquisition-date value: debit Goodwill $80,000; credit Contingent consideration liability $80,000.\n\n**3. December 31, Earn-out A.** The rise from $680,000 to $850,000 comes from sales after the acquisition, so it goes to earnings: debit Loss on contingent consideration $170,000; credit Contingent consideration liability $170,000.\n\n**4. December 31, Earn-out B.** Equity-classified contingent consideration is not remeasured. Its $90,000 rise is ignored: **No Entry Required**.\n\n**5. April 15, Year 2.** The target was met, and the liability, still at $850,000, is settled for $1,000,000:\n\n| Account | Debit | Credit |\n|---|---:|---:|\n| Contingent consideration liability | 850,000 | |\n| Loss on contingent consideration | 150,000 | |\n| Cash | | 1,000,000 |\n\nThe measurement period is over and, in any case, the change came from Pell's later revenue, so goodwill is untouched.\n\nOn acquisition tasks with an event log, classify each event by when its underlying fact arose, not by when you learned of it; that one test separates goodwill adjustments from earnings.",
+      "followups": [
+        "How would goodwill change if the appraisal had been completed on May 10, Year 2?",
+        "What entry records Earn-out B if Pell's product is cleared by December 31, Year 2?",
+        "How is the June 5 fire loss recorded in Stanwick's consolidated statements?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00038.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests three parts of ASC 805: what counts as consideration, contingent consideration after the acquisition, and measurement period adjustments.\n\n**Consideration transferred.** The acquirer measures consideration at acquisition-date fair value: cash, shares, and **contingent consideration**, the obligation to pay more if targets are met. Earn-outs are included at fair value on the acquisition date whether they will be settled in cash or shares. Acquisition-related costs, such as legal and advisory fees, are not consideration; they are expensed. Goodwill is consideration (plus any noncontrolling interest and previously held interest) less identifiable net assets at fair value.\n\n**Classification decides what happens afterward.** An earn-out payable in cash is a **liability**, remeasured to fair value at each reporting date until settled, with changes in earnings. An earn-out settled by issuing a fixed number of shares is usually **equity**: it is not remeasured, and its settlement is accounted for within equity. A common mistake is to remeasure both, or to send the changes to goodwill.\n\n**The measurement period.** Valuations are rarely finished at the first reporting date, so the acquirer records provisional amounts and refines them for up to one year. Only new information about **facts and circumstances that existed at the acquisition date** qualifies. An appraisal of value on the acquisition date, or the discovery of a contract signed before it, qualifies. A fire after the closing, or sales running ahead of plan, does not; those are post-acquisition events in earnings. A qualifying adjustment changes the provisional asset or liability and goodwill. It is recognized in the period it is determined, not by restating earlier periods, but its effect on earnings (such as extra amortization) is computed as if the accounting had been complete at the acquisition date.\n\n**The line between the two.** The same earn-out can move for both reasons. In this task, $80,000 of Earn-out A's change reflected a contract that already existed, so it adjusted goodwill; the later $170,000 and $150,000 reflected Pell's results after the acquisition, so they went to earnings. Ask why the value changed, not just when.\n\n**After the measurement period.** The acquisition accounting is revised only to correct an error. Changes in a liability-classified earn-out still go to earnings until it is settled.",
+      "followups": [
+        "When is an earn-out to be settled in shares classified as a liability instead of equity?",
+        "How do I tell a measurement period adjustment from a post-acquisition event on the exam?",
+        "What disclosures does Stanwick make about the provisional amounts and adjustments?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00038.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **The three consideration elements and their April 1 fair values** (**Purchase Agreement Summary**): $6,000,000 cash, Earn-out A $600,000, Earn-out B $360,000. All three are consideration.\n- **Earn-out A is a cash obligation classified as a liability; Earn-out B is a fixed number of shares classified in equity.** This decides that A is remeasured through earnings and B is not remeasured at all.\n- **Identifiable net assets of $5,200,000** in the **Provisional Purchase Price Allocation**, with customer relationships marked \"appraisal in progress\".\n- **The August 20 appraisal**: customer relationships worth $1,500,000 on April 1, within the year. A measurement period adjustment of $300,000.\n- **The October 10 discovery** that the hospital contract existed on April 1, making Earn-out A worth $680,000 then. A measurement period adjustment of $80,000 to the liability and goodwill.\n- **The 10-year life from the acquisition date**, and no financial statements issued between April 1 and December 31. Amortization is $112,500 for nine months on the final value.\n- **The December 31 values**: Earn-out A $850,000 from post-acquisition sales. The $170,000 goes to earnings.\n- **The April 15, Year 2, payment of $1,000,000** with no remeasurement since December 31. The $150,000 difference is a loss in the same entry.\n\nFacts that change nothing:\n\n- **The $210,000 of legal and advisory fees.** Expensed when incurred; they are not consideration and do not touch goodwill.\n- **The June 5 fire.** It happened after the acquisition, so the $120,000 loss is in earnings, not in the allocation.\n- **Earn-out B's rise to $450,000**, from Stanwick's share price. Equity-classified contingent consideration is not remeasured.\n- **Pell's $9,400,000 revenue.** It confirms that the $9,000,000 target was met, but the amount above the target does not change the fixed $1,000,000 payment.",
+      "followups": [
+        "Why are the $210,000 of acquisition fees expensed instead of added to goodwill?",
+        "What would the Year 2 entry be if Pell had missed the revenue target?",
+        "Would amortization differ if Stanwick had issued quarterly statements on the provisional amount?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00038.tbs-walkthrough": 1,
+    "TBS-BAR-00038.tbs-concepts": 1,
+    "TBS-BAR-00038.tbs-key-facts": 1
+  }
+}

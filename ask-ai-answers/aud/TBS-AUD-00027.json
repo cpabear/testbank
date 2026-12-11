@@ -1,0 +1,47 @@
+{
+  "question": "TBS-AUD-00027",
+  "hash": "152401a1e3f1",
+  "answers": [
+    {
+      "id": "TBS-AUD-00027.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Part 1 builds four expectations from **Data for Expectations**, compares them with **Recorded Amounts**, and applies each account's threshold from **Planning Notes**. Part 2 refines room revenue with **Follow-up on Room Revenue**.\n\n**Room revenue.** Build it by season:\n\n- Peak: 26,010 room-nights × $180 = $4,681,800\n- Off-peak: 25,440 room-nights × $130 = $3,307,200\n- Expectation: **7,989,000**\n\nRecorded $8,061,000 - $7,989,000 = $72,000, more than the $40,000 threshold for this higher-risk account. Choose **Exceeds the threshold: inquire of management, corroborate the explanation, and perform other procedures as needed**.\n\n**Housekeeping wages.** Each half of the year at its own rate:\n\n- January to June: 38 × 1,040 × $18.50 = $731,120\n- July to December: 38 × 1,040 × $19.75 = $780,520\n- Expectation: **1,511,640**\n\nRecorded $1,568,400 - $1,511,640 = $56,760, more than the $50,000 threshold. Same conclusion: inquire, corroborate, and perform other procedures as needed. Overtime may explain it, but only once corroborated with payroll registers or approved overtime reports.\n\n**Card processing fees.** $7,450,000 × 2.6% = **193,700**. Recorded $196,100 exceeds it by $2,400, within the $60,000 threshold: **Within the threshold: accept the recorded amount for this procedure**.\n\n**Property tax expense.** $12,800,000 ÷ $1,000 × $21.50 = **275,200**. Recorded $287,900 exceeds it by $12,700, within $60,000: **Within the threshold: accept the recorded amount for this procedure**.\n\n| Account | Expectation | Recorded | Difference | Threshold | Conclusion |\n|---|---|---|---|---|---|\n| Room revenue | $7,989,000 | $8,061,000 | $72,000 | $40,000 | Investigate |\n| Housekeeping wages | $1,511,640 | $1,568,400 | $56,760 | $50,000 | Investigate |\n| Card fees | $193,700 | $196,100 | $2,400 | $60,000 | Accept |\n| Property tax | $275,200 | $287,900 | $12,700 | $60,000 | Accept |\n\nThe two wrong conclusions for a difference above the threshold each skip a step. Proposing an adjustment for the whole difference treats an unexplained difference as a known misstatement, and accepting an explanation because it fits treats a story as evidence.\n\n**Part 2: refine room revenue.** The controller says a $6 resort fee per occupied room-night on leisure stays began July 1 and is recorded in room revenue but is not in the average daily rates, which exclude fees. The audit senior corroborated it: board minutes approving it, the system report of 11,040 room-nights agreed to the resort fee subaccount, and a sample of guest folios. A corroborated explanation can be built into the expectation:\n\n- Resort fees: 11,040 × $6 = $66,240\n- Refined expectation: $7,989,000 + $66,240 = **8,055,240**\n\nThe remaining difference is $8,061,000 - $8,055,240 = $5,760, within $40,000. Choose **Within the threshold: accept the recorded amount for this procedure**.\n\n**Exam technique:** compare each difference with the threshold set for that account, not with performance materiality, and build an explanation into the expectation only after the facts show it was corroborated.",
+      "followups": [
+        "Why is the room revenue threshold lower than the threshold for card processing fees?",
+        "What evidence would corroborate an overtime explanation for housekeeping wages?",
+        "Why are resort fees computed on 11,040 room-nights rather than every occupied room-night?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-AUD-00027.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests substantive analytical procedures under AU-C 520: building an expectation, setting a threshold, and investigating differences.\n\n**The procedure.** The auditor develops an independent expectation of a recorded amount from data it has reason to trust, decides in advance how large a difference it will accept without investigation, compares, and investigates differences above that threshold. Done well, this gives substantive evidence about an account, especially an income statement account with a stable relationship: revenue driven by room-nights and rates, wages driven by headcount and pay rates, fees set by contract, and taxes set by assessment.\n\n**Precision.** A more precise expectation can detect smaller misstatements. Precision improves with disaggregation (by season, by half-year), with predictable relationships, and with reliable data, such as data from a system whose controls the auditor tested or from outside sources like a county assessment notice or a processor's statements. A reasonableness test, units times price, is more precise than a trend or a ratio.\n\n**The threshold.** It is the largest difference accepted without further investigation. It is based on materiality, usually performance materiality, and on the assurance the procedure must provide. As the assessed risk rises, the threshold falls, which is why room revenue, assessed as higher risk, has $40,000 while the low-risk accounts have $60,000. The difference is compared with the threshold, not with performance materiality.\n\n**Investigating differences.** For a difference above the threshold, the auditor inquires of management, corroborates the explanation with evidence, and performs other procedures if it cannot be corroborated. An explanation alone, however well it fits, is not evidence. A difference that stays unexplained is a potential misstatement, evaluated with the other misstatements, and usually leads to tests of details. Proposing an adjustment for the whole difference skips the investigation.\n\n**Refining the expectation.** Once an explanation is corroborated, its effect is built into the expectation and the comparison is made again. If the remaining difference is within the threshold, the auditor accepts the recorded amount for this procedure.\n\n**Documentation.** The auditor documents the expectation and how it was built, the comparison, and any follow-up, even when a difference is within the threshold.\n\nThe usual confusion is with analytical procedures used in planning or in the overall review near the end of the audit, which use broad comparisons. A substantive analytical procedure needs a precise expectation and a threshold set before the comparison.",
+      "followups": [
+        "Why does a higher assessed risk lead to a smaller threshold?",
+        "Can a substantive analytical procedure alone address a significant risk?",
+        "What should the team do if the controller could not support the resort fee?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-AUD-00027.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The thresholds and the operating data decide every answer.\n\n- **Thresholds by account** (Planning Notes). $40,000 for room revenue, $50,000 for wages, and $60,000 for the two low-risk accounts. Every conclusion turns on these, not on the $100,000 performance materiality.\n- **Room-nights and rates by season, from tested system data** (Data for Expectations). They give $7,989,000 and make the expectation precise.\n- **\"The rates exclude any fees\"** (Data). This is why the resort fee is missing from the first expectation.\n- **38 housekeepers, 1,040 hours each half, $18.50 and then $19.75** (Data). They give $1,511,640; using one rate for the whole year is the trap.\n- **Card receipts of $7,450,000 at 2.6%, and an assessed value of $12,800,000 at $21.50 per $1,000** (Data). They give $193,700 and $275,200.\n- **The Year 2 recorded amounts** (Recorded Amounts). The differences are $72,000, $56,760, $2,400 and $12,700.\n- **The resort fee: $6 on leisure stays from July 1, on 11,040 room-nights, corroborated by minutes, a system report agreed to the ledger, and folios** (Follow-up). Corroboration is what lets it into the refined expectation of $8,055,240.\n\nFacts that change nothing:\n\n- **Year 1 recorded amounts.** The expectations are built from Year 2 operating data, not from trends.\n- **The 200 rooms and the season dates.** They agree with the room-night data (153 and 212 nights) but enter no computation.\n- **Group and corporate rates exclude the fee.** It explains why only some stays carry the fee; the count of 11,040 is given.\n- **The sources of headcount and pay rates.** They support reliability, but no answer changes with them.\n- **Performance materiality of $100,000.** It informed the thresholds; the comparison uses the thresholds.",
+      "followups": [
+        "Why does the $12,700 property tax difference need no follow-up?",
+        "What makes the room-night data reliable enough to build an expectation?",
+        "Would the housekeeping conclusion change if the threshold were $60,000?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-AUD-00027.tbs-walkthrough": 1,
+    "TBS-AUD-00027.tbs-concepts": 1,
+    "TBS-AUD-00027.tbs-key-facts": 1
+  }
+}

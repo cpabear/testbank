@@ -1,0 +1,47 @@
+{
+  "question": "TBS-AUD-00024",
+  "hash": "0bd4a0b99e1b",
+  "answers": [
+    {
+      "id": "TBS-AUD-00024.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Part 1 uses the **Sampling Plan** and the **Sample Size Table**; Part 2 counts deviations in **Test Results** and reads the **Evaluation Table**.\n\n**Part 1: sample size.** Look up each attribute at its tolerable and expected rates, at 95% confidence:\n\n| Attribute | Expected | Tolerable | Size |\n|---|---|---|---|\n| A, credit approval | 1.0% | 5% | 93 |\n| B, price list | 1.5% | 6% | 103 |\n| C, shipping document | 0.5% | 7% | 66 |\n\nOne sample serves all three only if it is as large as the largest requirement, so enter **103**. Using 93, or an average, leaves attribute B under-sampled.\n\n**Part 2: count deviations attribute by attribute.** One invoice can fail one attribute and pass the others.\n\n**Attribute A, credit approval before shipment.** Invoice 41187 shipped on credit without approval: a deviation. Invoice 45670 has no approval, but the customer paid by wire before shipment, so there was no sale on credit for the control to cover: not a deviation. Invoice 43920 was properly voided and replaced by 43921, which passed: not a deviation. Deviations: **1**. The Evaluation Table, sample size 103, one deviation: **4.6**. The sample rate is 1 ÷ 103 = 1.0%; the rest is the allowance for sampling risk. 4.6% does not exceed the 5% tolerable rate, and nothing suggests the deviation was intentional: **Rely on the control as planned**.\n\n**Attribute B, price agrees with the price list.** Invoices 44502 ($1,240 billed against $1,180), 49033 (8% below list, no approved discount) and 50214 ($412 against $398) all depart from the list without an approved discount or price change. A price below the list fails the control as much as one above it. Deviations: **3**. Table, 103 and three deviations: **7.4**. That exceeds the 6% tolerable rate, even though the sample rate, 3 ÷ 103 = 2.9%, is well below it: **Do not rely on the control as planned; assess control risk higher and expand substantive procedures**.\n\n**Attribute C, shipping document matched to the invoice.** Invoice 47815's shipping document could not be located, and 52260 had another order's document attached while its own could not be found. A missing document is a deviation, and the customers' later payments do not show that the control was performed. Deviations: **2**. Table, 103 and two deviations: **6.0**. That does not exceed the 7% tolerable rate. Missing shipping documents can signal fictitious sales, but both customers paid in full and the shipping department says the paperwork was misfiled, so **Rely on the control as planned**.\n\n| Attribute | Deviations | Upper rate | Tolerable | Conclusion |\n|---|---|---|---|---|\n| A | 1 | 4.6% | 5% | Rely |\n| B | 3 | 7.4% | 6% | Do not rely |\n| C | 2 | 6.0% | 7% | Rely |\n\nThe other two conclusions are never right here. Adding invoices and evaluating only the added items ignores the deviations already found, and ordinary pricing or filing errors are not anomalies, which need a high degree of certainty that the deviation does not represent the population.\n\n**Exam technique:** read the Evaluation Table only on the row for the sample size actually examined, and compare the upper deviation rate, never the sample rate, with each attribute's own tolerable rate.",
+      "followups": [
+        "Why is invoice 45670 not a deviation when it has no credit approval?",
+        "What should the team do about sales prices now that it cannot rely on attribute B?",
+        "Would attribute A pass if the sample had been 93 invoices with one deviation?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-AUD-00024.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests statistical attribute sampling for tests of controls: sizing one sample for several attributes, deciding what counts as a deviation, and evaluating the results with an upper deviation rate.\n\n**Sample size.** Three inputs set it: the risk of assessing control risk too low (the complement of the confidence level), the tolerable deviation rate, and the expected deviation rate. Higher confidence and a higher expected rate raise the size; a higher tolerable rate lowers it. Population size matters little for large populations. Each attribute has its own size, and one sample covers them all only if it meets the largest.\n\n**What counts as a deviation.** A deviation is a departure from the control as prescribed, for an item subject to the control. A properly voided document was never subject to the control, so it is replaced. An item the control does not apply to, such as a cash-in-advance sale tested for credit approval, is not a deviation. A document that cannot be found is a deviation, because nothing shows the control was performed. An error in either direction, such as a price below the list, is a deviation.\n\n**Evaluation.** The sample deviation rate is the best single estimate of the population rate, but sampling risk means the true rate could be higher. The upper deviation rate adds the allowance for sampling risk, read from a table or software for the sample size and number of deviations. If the upper rate does not exceed the tolerable rate, the auditor may rely on the control as planned. If it exceeds it, the auditor does not rely as planned, assesses control risk higher, and changes the nature, timing or extent of substantive procedures, or tests other controls over the same risk.\n\n**Qualitative evaluation.** The nature and cause of every deviation are considered, whatever the numbers say. A deviation that suggests fraud can rule out reliance even when the upper rate passes. Here the paid invoices suggest the missing shipping documents are lost paperwork, not fictitious sales.\n\n**Anomalies and extending the sample.** A deviation is an anomaly only when further procedures give a high degree of certainty that it does not represent the population. Added items must be evaluated together with the original sample, never on their own.\n\nThe common confusion is comparing the sample rate, 2.9% for attribute B, with the tolerable rate. The decision always turns on the upper deviation rate.",
+      "followups": [
+        "Why does a higher expected deviation rate increase the sample size?",
+        "When can a deviation properly be treated as an anomaly?",
+        "How would the sample size change at a 10% risk of assessing control risk too low?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-AUD-00024.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The counts in **Test Results** and the 103 row of the **Evaluation Table** decide almost everything.\n\n- **Tolerable and expected rates by attribute** (Sampling Plan). 5% and 1.0%, 6% and 1.5%, and 7% and 0.5% give 93, 103 and 66 in the Sample Size Table, so attribute B sets the sample at 103.\n- **The 103 row of the Evaluation Table.** It gives 4.6% for one deviation, 6.0% for two and 7.4% for three.\n- **Invoice 45670: paid by wire before shipment.** The sale was not on credit, so it is not a deviation for attribute A.\n- **Invoice 43920: voided, every copy marked VOID, replaced by 43921.** Not a deviation, and the replacement passed.\n- **Invoice 49033: 8% below the list, no approved discount.** A price below the list is still a deviation for attribute B.\n- **Invoices 47815 and 52260: no matching shipping document.** Two deviations for attribute C. The customers' payments and the misfiling explanation suggest real sales, which supports reliance.\n- **\"Every other invoice in the sample was tested ... without exception.\"** It fixes the counts at 1, 3 and 2.\n- **Planned reliance** (Sampling Plan). Fewer confirmations and less testing of prices depend on the controls, so failing attribute B means more substantive testing of prices.\n\nFacts that change nothing:\n\n- **14,600 invoices, numbered 40001 to 54600.** Population size has almost no effect on sample size for a population this large.\n- **The 2.0% row and the 8% and 10% columns** of the Sample Size Table. They are there so you must find the right cell.\n- **The Evaluation Table rows for 66, 78, 93 and 124.** Only the size actually examined applies.\n- **The dollar amounts on invoices 44502 and 50214.** The size of a price error does not change a deviation count.",
+      "followups": [
+        "Why does the payment on invoice 47815 not cancel the deviation?",
+        "What if invoice 43920 had been missing instead of voided?",
+        "Why is the 93-invoice row of the Evaluation Table irrelevant here?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-AUD-00024.tbs-walkthrough": 1,
+    "TBS-AUD-00024.tbs-concepts": 1,
+    "TBS-AUD-00024.tbs-key-facts": 1
+  }
+}

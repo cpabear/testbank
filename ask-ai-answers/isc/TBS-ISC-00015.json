@@ -1,0 +1,47 @@
+{
+  "question": "TBS-ISC-00015",
+  "hash": "16319f25e21f",
+  "answers": [
+    {
+      "id": "TBS-ISC-00015.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Read the **Process Model** step table as you would the diagram: follow each \"Flows to\" entry, note which lane does each step, and look for steps whose output goes nowhere. Then use the **Process Metrics** and the **Email from Controller** to confirm what you see.\n\n**Part 1: what the model shows**\n\n- **S3, the printed receiving report: Document that no one uses.** The step itself says no flow leaves the warehouse file, and S2 has already recorded the quantities received in the ERP system. A document with no arrow out is a candidate to stop producing.\n- **S4, the Returns Log: Duplicate entry of data already in the system.** The coordinator keys the RA number and quantities received, read from the ERP receipt screen, into a spreadsheet. The same data is entered twice, adding work and a chance of error; the ERP system can report open returns itself.\n- **S5, preparing the credit memo: Missing control.** S5 uses the quantities requested, and no flow carries the quantities received at S2 into it. Nothing matches a credit to the goods that came back, which is how one customer was credited for 20 chairs when 12 were returned (controller's email). The fix is a system match of each memo to the quantities received.\n- **G1 and S6, approval of memos over $5,000: Control point that needs no change.** Someone outside customer service approves large memos, and the ERP system will not post one until it is approved. It works as an authorization control; it cannot replace the missing match, which every memo needs.\n- **The flow from S6 back to S5: Rework loop.** An arrow back to an earlier step is rework, and the metrics show 30% of reviewed memos sent back, mostly for a missing restocking fee. The fix is upstream, such as having the ERP system add the fee by rule.\n- **S7 and S8, the accounts receivable clerk: Segregation of duties conflict.** The same lane posts credit memos (recording) and opens the mail and deposits customer checks (custody of cash). The clerk could keep a payment and hide it with a credit memo.\n- **S9, the weekly list of gaps in RA numbers: Control point that needs no change.** A system-generated sequence check, with each gap investigated by a supervisor who performs none of the steps, is a working detective control over completeness.\n\n**Part 2: measures**\n\n**Capacity: 45 returns a day.** The metrics note says the capacities already allow for rework, so take each step's figure as stated and convert S6 to returns:\n\n| Step | Capacity (returns a day) |\n|---|---:|\n| S1 | No limit |\n| S2 and S3 | 60 |\n| S4 | 150 |\n| S5 | 45 |\n| S6 | 12 memos ÷ 20% = 60 |\n| S7 | 100 |\n\nThe process can handle no more than its bottleneck, customer service at S5: **45**. Taking the credit manager's 12 as the limit ignores that 80% of memos skip S6.\n\n**Cycle time efficiency: 1.25.** For a memo of $5,000 or less the path runs S2, S3, S4, S5, S7, skipping S6. Touch time: 15 + 2 + 3 + 8 + 2 = 30 minutes. Cycle time: 5 days × 8 hours × 60 minutes = 2,400 minutes. 30 ÷ 2,400 = 1.25%, entered as **1.25**. Nearly the whole cycle is waiting, so removing waits, not working faster, would shorten it.\n\nFor capacity questions, convert every step to the same unit (here returns a day) before you look for the minimum, and count only the steps the item actually passes through.",
+      "followups": [
+        "Which step becomes the bottleneck if customer service's capacity rises to 70 returns a day?",
+        "How would the ERP system match each credit memo to the quantities received at S2?",
+        "Who should take over opening the mail and depositing checks to fix the S7 and S8 conflict?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-ISC-00015.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests reading a business process model for improvements, and putting numbers on its waits and bottlenecks.\n\n**Reading a BPMN model.** Lanes show who does each step, gateways show decisions, and flows show where work and data go. The improvements show on the page if you know what to look for:\n\n- a document with no flow leaving it is never used;\n- data keyed from one system into another is duplicate entry;\n- an arrow back to an earlier step is rework, best fixed at its cause;\n- a missing approval, match or reconciliation before a commitment is a missing control;\n- one lane holding two incompatible duties is a segregation of duties conflict;\n- a control that is designed to address its risk and enforced needs no change.\n\n**Missing control against working approval.** An approval authorizes a transaction; it does not verify facts nobody gave the approver. The credit manager sees only memos over $5,000 and never sees the quantities received, so her approval cannot stop the 20-chairs-for-12 error. The missing control is a match of every credit memo to the receiving record, ideally enforced by the ERP system.\n\n**Segregation of duties.** Authorization, recording and custody of the same asset should be in different hands. Posting credit memos (recording) and handling customer checks (custody) in one role allows lapping or theft concealed by a credit, so one duty must move.\n\n**Detective controls over completeness.** A sequence check on system-assigned numbers, with gaps investigated by someone independent, detects missing or deleted documents. It is a working control and should be kept.\n\n**Capacity and the bottleneck.** Capacity is how many items a step can handle in a period. The process can handle no more than its slowest step, measured in the same unit. A step that only some items reach supports more items than its own figure: 12 memos a day at a 20% rate supports 60 returns.\n\n**Cycle time efficiency.** Touch time divided by cycle time, for the path an item actually takes. Administrative processes often score 1% or less, which tells you the cure is cutting waits and handoffs, not speeding up the work. Do not confuse it with capacity: efficiency is about one item's elapsed time; capacity is about volume.",
+      "followups": [
+        "Why does the credit manager's approval not catch memos for more units than were returned?",
+        "What is the difference between a value-adding and a business value-adding step?",
+        "How would a rework loop change capacity if the stated capacities did not allow for it?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-ISC-00015.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "Each Part 1 answer rests on one detail in the step table, and each Part 2 answer on a few metrics.\n\n- **\"No flow leaves the warehouse file\"** (S3) and **S2 recording the quantities in the ERP system.** Together they make the receiving report a document no one uses.\n- **\"Read from the ERP receipt screen\"** (S4). It shows the Returns Log re-keys data the system already has.\n- **\"Using the quantities requested\"** (S5), with no flow from S2, and the **controller's 20 chairs credited for 12 returned**. The missing match to goods received.\n- **\"The ERP system will not post a memo over $5,000 until it is approved\"** (S6). An enforced approval by someone outside customer service: a working control.\n- **\"Rejected: S5\"** and the **30% rejection rate** for missing restocking fees. The rework loop.\n- **The accounts receivable clerk's lane at both S7 and S8.** Recording and custody in one role.\n- **S9's weekly gap list for the customer service supervisor.** A working detective control.\n- **The capacities, the 20% of memos that reach S6, and the note that capacities already allow for rework.** Converting S6 to 60 returns leaves S5, at 45, as the bottleneck.\n- **The touch times for S2, S3, S4, S5 and S7, and the 5-day cycle of 8-hour days** for memos of $5,000 or less. They give 30 ÷ 2,400 = 1.25%.\n\nFacts that change nothing:\n\n- **Average volume of 38 returns a day and the 12% rise over Year 1.** They are demand, not capacity, and explain why customer service struggles at peaks.\n- **The returns policy**, 30 days and a 15% restocking fee. The controller says it is not changing.\n- **S6's 5 minutes of touch time.** A memo of $5,000 or less never reaches S6.\n- **S1's zero minutes and unlimited capacity.** The system step neither limits volume nor adds touch time.",
+      "followups": [
+        "Why does the capacity calculation divide the credit manager's 12 memos by 20%?",
+        "Would cycle time efficiency differ for a credit memo over $5,000?",
+        "Could the receiving report at S3 be useful if it were sent to customer service?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-ISC-00015.tbs-walkthrough": 1,
+    "TBS-ISC-00015.tbs-concepts": 1,
+    "TBS-ISC-00015.tbs-key-facts": 1
+  }
+}

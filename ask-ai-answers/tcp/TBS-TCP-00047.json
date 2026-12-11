@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00047",
+  "hash": "19ae6aac1acf",
+  "answers": [
+    {
+      "id": "TBS-TCP-00047.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "For each loss, decide first which replacement test and period apply, then compute: realized gain = proceeds - adjusted basis; recognized gain = the lesser of realized gain or proceeds not reinvested; basis of the replacement = its cost - deferred gain. The proceeds come from the **Insurance Settlement Letter** and the **Condemnation Award Notice**, and the bases and replacements from the **Fixed Asset and Replacement Log**. The task says Fenwick makes every §1033 election.\n\n**Warehouse B: realized gain.** The proceeds are the full $610,000, including the $150,000 the insurer paid to First Harbor Bank on Fenwick's behalf: $610,000 - $260,000 = **$350,000**.\n\n**Warehouse B: gain recognized.** The new cold storage warehouse does the same job, so it is similar or related in service or use. Its cost, $650,000, counts in full, including the $530,000 borrowed; §1033 compares total proceeds with total cost and does not trace the insurance money. $650,000 exceeds $610,000, so **0** is recognized. Comparing the $460,000 of cash received with the $120,000 of cash put in would wrongly recognize $340,000, and paying down the line of credit with $300,000 does not matter.\n\n**Warehouse B: basis of the rebuilt warehouse.** $650,000 - $350,000 = **$300,000**.\n\n**Parcel 17-C: gain recognized.** The task tells you to assume the $200,000 condominium is bought in March 2027.\n\n| Item | Amount |\n|---|---:|\n| Award | $240,000 |\n| Less basis | (90,000) |\n| Realized gain | 150,000 |\n| Award not reinvested, $240,000 - $200,000 | 40,000 |\n| Gain recognized, the lesser | 40,000 |\n| Gain deferred | 110,000 |\n\nEnter **40,000**.\n\n**Parcel 17-C: basis of the office condominium.** $200,000 - $110,000 = **$90,000**.\n\n**Delivery van: gain recognized.** Realized gain = $30,000 - $18,000 = $12,000. A forklift that moves pallets inside a warehouse is not similar or related in service or use to a delivery van, and the log says no van will be bought. Nothing qualifying is bought, so all **$12,000** is recognized. It is ordinary income under §1245, being less than the $52,000 of depreciation. Spending $35,000 on the forklift does not help.\n\n**Parcel 17-C: last day to buy replacement property.** **December 31, 2029.** The gain was realized in 2026, when the award was paid. For condemned real property held for business or investment, the period ends 3 years after the close of that year (§1033(g)(4)). December 31, 2028, is the 2-year period for the fire and the theft; the August dates count from the condemnation rather than from year end.\n\n**Parcel 17-C: does an office condominium qualify?** **Yes, because condemned real property held for business or investment may be replaced with like-kind real property.** Section 1033(g) applies the like-kind standard, so any real property held for business or investment qualifies. The similar-use test, which an office would fail against a parking lot, governs only the fire and the theft.\n\n**Parcel 17-C: year the recognized gain is reported.** **2026, the year the gain was realized, on an amended return if the original return claimed full deferral.** If Fenwick buys the condominium before it files its extended 2026 return, it reports the $40,000 on the original return.\n\nExam technique: label each conversion with its replacement test and its deadline before computing anything; most wrong answers come from applying the condemnation rules to a fire or the reverse.",
+      "followups": [
+        "What would Fenwick recognize if the rebuilt warehouse had cost only $580,000?",
+        "How would buying a new refrigerated van in 2028 change the van's answer?",
+        "What is the holding period of the office condominium?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00047.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Involuntary conversions under §1033.** When property is destroyed, stolen or condemned and the owner receives insurance or an award, the gain is realized like any sale. Section 1033 lets the owner elect to defer it by buying qualifying replacement property within the replacement period. Gain is recognized only to the extent the proceeds exceed the replacement's cost, never more than the realized gain. Losses are not deferred.\n\n**Basis and holding period.** The replacement's basis is its cost less the deferred gain, so the gain stays inside the new property, and the old holding period tacks on.\n\n**Proceeds and cost, without tracing.** Proceeds include everything paid for the property, including an amount the insurer pays straight to the mortgage lender. Cost includes borrowed money. The owner need not use the actual insurance cash for the replacement, so Fenwick could repay its line of credit and still defer all of Warehouse B's gain. Unlike §1031, no liabilities are netted; the only question is whether total cost reached total proceeds.\n\n**Two replacement standards.** The general test is \"similar or related in service or use.\" For an owner-user like Fenwick, the replacement must serve the same function: a cold storage warehouse for a cold storage warehouse qualifies, a forklift for a delivery van does not. For condemned real property held for business or investment, §1033(g) substitutes the broader like-kind standard of §1031, so an office condominium can replace a parking lot.\n\n**Replacement periods.** The period starts with the conversion (or the threat of condemnation) and ends 2 years after the close of the first tax year in which any gain is realized. Condemned business or investment real property gets 3 years, and a principal residence in a federally declared disaster area gets 4.\n\n**Timing and reporting.** The gain belongs to the year it is realized. An owner who elects deferral and then reinvests too little amends that year's return rather than reporting in the later year.\n\n**Related sellers.** A C corporation cannot defer gain by buying replacement property from a related person (§1033(i)); Fenwick's builder and developer are unrelated.\n\n**Confusions.** Do not borrow §1031's netting of mortgages, and do not give the like-kind standard or the 3-year period to destroyed or stolen property.",
+      "followups": [
+        "Why does the insurer's payment to the bank count as part of the proceeds?",
+        "How does the similar-use test differ for a lessor and an owner-user?",
+        "Why does §1033 defer gains but never losses?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00047.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **The $610,000 settlement, of which $150,000 went to the bank** (Insurance Settlement Letter). The proceeds are the whole $610,000, not the $460,000 enclosed.\n- **Warehouse B's $260,000 basis and the $650,000 rebuild, $530,000 of it borrowed** (log). Cost exceeds proceeds, so nothing is recognized and the basis is $300,000.\n- **\"New cold storage warehouse\"** (log). It serves the same function, which satisfies the similar-use test for a destroyed building.\n- **The $240,000 award, paid August 10, 2026, and the $90,000 basis** (Condemnation Award Notice, log). Gain is realized in 2026, which fixes the deadline at December 31, 2029.\n- **\"Employee parking lot\"** (notice). It is real property used in the business, so the condemnation gets the like-kind standard and the 3-year period.\n- **The $200,000 condominium, assumed bought in March 2027** (log and task). It leaves $40,000 of the award not reinvested.\n- **The van's $30,000 of proceeds, $18,000 basis and $52,000 of depreciation, and \"no van bought, and none will be\"** (log). The whole $12,000 gain is recognized and is §1245 recapture.\n- **Unrelated builder and developer** (log). The related seller bar for C corporations does not apply.\n\nFacts that change nothing:\n\n- **The $300,000 used to pay down the line of credit** and **the $120,000 of cash put into the rebuild.** Section 1033 does not trace funds.\n- **The forklift's $35,000 cost.** Spending more than the proceeds helps only if the property qualifies.\n- **The May 4, 2026, notice of intent.** It starts the replacement period under the threat of condemnation, but the end still runs from the close of 2026.\n- **The April 15 and October 15, 2027, due dates.** They decide whether the gain goes on the original or an amended 2026 return, not the year it belongs to.\n- **\"The land was not damaged.\"** It only explains why the warehouse was rebuilt on the same land.",
+      "followups": [
+        "Would the parking lot answers change if the county had condemned a warehouse instead?",
+        "Why does the May 4 notice of intent not move the replacement deadline?",
+        "How would a purchase of the condominium from Fenwick's shareholder change the result?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00047.tbs-walkthrough": 1,
+    "TBS-TCP-00047.tbs-concepts": 1,
+    "TBS-TCP-00047.tbs-key-facts": 1
+  }
+}

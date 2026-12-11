@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00022",
+  "hash": "011fce76a870",
+  "answers": [
+    {
+      "id": "TBS-BAR-00022.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Fill in Alternatives A and C with the loan agreement's own definitions, then answer the three questions.\n\n**Setting up the inputs.** From the Treasury Projections for Year 3 exhibit: debt $12,000,000, equity $16,000,000, 1,200,000 shares, EBIT $6,000,000, depreciation and amortization $1,500,000, interest on existing debt $720,000, existing principal due $1,600,000, a 25% tax rate, and shares at $30 net. From the Financing Alternatives Memo: the new loans repay principal each December 31, so the whole new balance is outstanding all of Year 3 and bears a full year of interest. Section 7.1 defines debt service coverage with scheduled principal on **all** funded debt, so the existing $1,600,000 is included.\n\n| Input | Alternative A | Alternative C |\n| --- | --- | --- |\n| Funded debt after financing | $12,000,000 + $9,000,000 = $21,000,000 | $12,000,000 + $4,500,000 = $16,500,000 |\n| Equity after financing | $16,000,000 | $16,000,000 + 150,000 × $30 = $20,500,000 |\n| Interest for Year 3 | $720,000 + $9,000,000 × 8% = $1,440,000 | $720,000 + $4,500,000 × 8% = $1,080,000 |\n| Principal for Year 3 | $1,600,000 + $3,000,000 = $4,600,000 | $1,600,000 + $1,500,000 = $3,100,000 |\n| Shares | 1,200,000 | 1,350,000 |\n\n**Debt-to-equity ratio.** Tested immediately after the financing. A: $21,000,000 ÷ $16,000,000 = 1.3125, entered as **1.31**. C: $16,500,000 ÷ $20,500,000 = 0.8049, entered as **0.80**. Both are within the 1.50 limit.\n\n**Times interest earned.** EBIT ÷ interest. A: $6,000,000 ÷ $1,440,000 = **4.17**. C: $6,000,000 ÷ $1,080,000 = **5.56**. Both clear the 3.00 minimum.\n\n**Debt service coverage.** EBITDA is $6,000,000 + $1,500,000 = $7,500,000. A: $7,500,000 ÷ ($1,440,000 + $4,600,000) = $7,500,000 ÷ $6,040,000 = **1.24**, below the 1.25 minimum. C: $7,500,000 ÷ ($1,080,000 + $3,100,000) = $7,500,000 ÷ $4,180,000 = **1.79**.\n\n**Earnings per share.** Net income is (EBIT - interest) × (1 - 25%). A: ($6,000,000 - $1,440,000) × 75% = $3,420,000, ÷ 1,200,000 = **$2.85**. C: ($6,000,000 - $1,080,000) × 75% = $3,690,000, ÷ 1,350,000 = **$2.73**.\n\n**EBIT at which A and B give the same EPS.** Alternative B has interest of only $720,000 and 1,500,000 shares. Set the two EPS amounts equal: (EBIT - $1,440,000) × 75% ÷ 1,200,000 = (EBIT - $720,000) × 75% ÷ 1,500,000. The 75% cancels, and cross-multiplying gives 1,500,000 × (EBIT - $1,440,000) = 1,200,000 × (EBIT - $720,000), so 300,000 × EBIT = $1,296,000,000,000 and EBIT = **$4,320,000**. Above that level debt gives the higher EPS, which is why A beats B at the projected $6,000,000.\n\n**Covenant Alternative A would breach.** Select **Minimum debt service coverage**. A's debt-to-equity (1.31) and times interest earned (4.17) pass, but its $3,000,000 of principal pulls coverage down to 1.24.\n\n**Alternative that meets the board's criterion.** The memo says the board wants the highest EPS while complying with every covenant. A has the highest EPS, $2.85, but breaches section 7.1, an event of default under section 8.1. Of B ($2.64, from the memo) and C ($2.73), C is higher, so select **Alternative C: half term loan and half common stock**.\n\n**Exam technique:** when a task quotes a loan agreement, compute each ratio exactly as its definitions say, including the principal of all funded debt, before you judge which plan looks best.",
+      "followups": [
+        "Why does the debt service coverage ratio include the existing loan's $1,600,000 of principal?",
+        "How would the answer change if the new loan's first repayment were due in Year 4?",
+        "Is there a quick way to find the EPS indifference point on the exam?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00022.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests how a financing choice moves leverage, coverage and earnings per share, and how covenants limit the choice.\n\n**Covenant ratios follow the agreement.** A financial covenant is a promise in a loan agreement to keep a ratio within a limit. Breaking it is an event of default, even if every payment is made on time, and lets the lender demand repayment. Each ratio is computed exactly as the agreement defines it. Here debt-to-equity uses total funded debt and is tested right after a borrowing, times interest earned uses EBIT, and debt service coverage uses EBITDA.\n\n**Times interest earned versus debt service coverage.** Times interest earned asks whether earnings cover interest. A term loan also demands principal, which is not an expense but takes cash all the same. Debt service coverage adds scheduled principal on all funded debt to the denominator and uses EBITDA, a rough measure of the cash the business produces. Alternative A shows why lenders use both: it covers interest 4.17 times, comfortably, but its $3,000,000 of principal leaves coverage of debt service at 1.24, under the 1.25 minimum. The common mistakes are to stop at times interest earned, or to leave out the existing loan's $1,600,000 of principal.\n\n**Financial leverage and EPS.** Debt adds fixed interest but no new shares; equity adds shares but no interest. When EBIT is high enough, debt raises EPS; when it is low, equity does. The EBIT at which two plans give the same EPS, the indifference point, is found by setting their EPS formulas equal. Here it is $4,320,000. Projected EBIT of $6,000,000 is above it, so the all-debt plan gives the highest EPS, $2.85 against $2.64 for all stock.\n\n**A constrained choice.** The board does not simply maximize EPS: it maximizes EPS among the plans that comply with every covenant. Leverage that breaks a covenant is not available, however good its EPS, so the mixed plan, with EPS of $2.73 and coverage of 1.79, is the one that fits. This is the trade-off most capital structure decisions come down to: more leverage raises expected EPS and risk together, and covenants set the ceiling.",
+      "followups": [
+        "Why do lenders on amortizing loans add debt service coverage to times interest earned?",
+        "What happens to EPS under each plan if EBIT falls below $4,320,000?",
+        "How would a covenant breach at year-end affect the classification of the term loan?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00022.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Section 7.1's definitions** (Loan Agreement Excerpt): EBIT for times interest earned, EBITDA for debt service coverage, and principal on **all** funded debt in the denominator. They make the existing $1,600,000 of principal part of every alternative's debt service.\n- **The 1.50, 3.00 and 1.25 limits** (section 7.1). Only Alternative A's 1.24 coverage falls short of one.\n- **Repayment each December 31** (Financing Alternatives Memo). The whole new balance is outstanding all year, so Year 3 interest is a full 8%: $720,000 for A and $360,000 for C. The $3,000,000 and $1,500,000 repaid in Year 3 enter debt service.\n- **Interest of $720,000 and principal of $1,600,000 on existing debt** (Treasury Projections for Year 3). They are in every alternative.\n- **EBIT of $6,000,000 and depreciation and amortization of $1,500,000.** EBITDA is $7,500,000.\n- **Debt of $12,000,000, equity of $16,000,000 and $30 a share net of issue costs.** They give the debt-to-equity ratios and the $4,500,000 of new equity in Alternative C.\n- **1,200,000 shares, new shares outstanding all year, and the 25% tax rate.** They drive EPS.\n- **Alternative B's EPS of $2.64** (memo). It is the figure C must beat.\n- **The board's criterion** (memo): the highest EPS while complying with every covenant.\n\n**Facts that change nothing**\n\n- **The BBB- credit rating.** No covenant refers to it.\n- **Section 7.2, audited statements within 120 days,** and **section 8.1, acceleration on default.** Section 8.1 explains why a breach rules out Alternative A, but neither changes a number.\n- **Alternative B's ratios of 0.48, 8.33 and 3.23.** They are correct, and B complies, but its lower EPS rules it out.\n- **The 25% tax rate, for the covenants and the indifference point.** Every covenant is measured before tax, and the rate cancels when the two EPS formulas are set equal; it matters only for the EPS amounts themselves.",
+      "followups": [
+        "Why is Year 3 interest on the new loan a full year even though principal is repaid in Year 3?",
+        "Would the credit rating matter if the agreement had a rating covenant?",
+        "Why does the tax rate cancel out when you solve for the indifference point?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00022.tbs-walkthrough": 1,
+    "TBS-BAR-00022.tbs-concepts": 1,
+    "TBS-BAR-00022.tbs-key-facts": 1
+  }
+}
