@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00035",
+  "hash": "100279ef47a6",
+  "answers": [
+    {
+      "id": "TBS-BAR-00035.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The plan's statements are on the accrual basis and record investment trades on the trade date, while the **Custodian's Year-End Statement** is on the settlement date and the **Trustee Cash Activity** is cash. Most of the work is converting those sources.\n\n**Part 1: statement of net assets, December 31, Year 2**\n\n- **Investments at fair value.** The custodian's $25,100,000 is a settlement-date figure. Settlement-date accounting is allowed only if the trades do not significantly change the mix of assets, and the custodian's note says both did. On the trade date, the bonds sold on December 30 are gone and the stocks bought on December 29 are in: $25,100,000 - $400,000 + $250,000 = **$24,950,000**.\n- **Employer contributions receivable.** A contribution is receivable when it is owed under a legal or contractual requirement or a formal commitment at year-end. The board's December 12 approval of $750,000 for Year 2 (**Memo from Benefits Administrator**) is a formal commitment: **$750,000**. The Year 3 schedule was approved after year-end.\n- **Receivable for securities sold.** The proceeds due January 3 for the bonds: **$400,000**.\n- **Due to broker for securities purchased.** The price owed for the stocks: **$250,000**.\n- **Net assets.** Assets: $24,950,000 + $750,000 + $400,000 + $110,000 + $85,000 = $26,295,000. Liabilities: $110,000 + $250,000 = $360,000. Net assets: **$25,935,000**.\n\n**Part 2: statement of changes, Year 2**\n\nConvert each cash figure to accrual using the beginning balances in the memo's first bullet and the ending balances in its second:\n\n| Item | Computation | Amount |\n|---|---|---:|\n| Interest and dividends | $960,000 + $110,000 - $90,000 | $980,000 |\n| Net appreciation | $310,000 + $1,180,000 - $245,000 | $1,245,000 |\n| Employer contributions | $1,050,000 + $750,000 | $1,800,000 |\n| Administrative expenses | $200,000 + $110,000 - $100,000 | $210,000 |\n\n- **Net appreciation** combines the change in fair value of investments sold during the year (up to sale) with that of investments still held. The pending trades were made at their year-end fair values, so they add nothing.\n- **Employer contributions.** The $600,000 received in February, Year 2, was the Year 1 contribution, already reported in Year 1 as a receivable, so it is not a Year 2 addition. Year 2's contributions are the four installments plus the December commitment. Using cash received, $1,650,000, is the trap.\n- **Check.** $24,000,000 + ($980,000 + $1,245,000 + $1,800,000 + $420,000) - ($2,300,000 + $210,000) = $25,935,000, which agrees with Part 1.\n\n**Part 3: accumulated plan benefits.** A defined benefit plan reports the actuarial present value of accumulated plan benefits as a separate statement, combined with the net asset statements, or in the notes. It is never a liability deducted from net assets. The answer is **As a separate statement, combined with the net asset statements, or in the notes, without reducing net assets**. Comparing the two shows the plan is overfunded by $25,935,000 - $23,600,000 = $2,335,000.\n\nOn plan statement tasks, prepare the statement of net assets first, then let the statement of changes prove it; a difference points straight to an accrual you missed.",
+      "followups": [
+        "Why does the $600,000 Year 1 contribution not appear in the Year 2 statement of changes?",
+        "When would settlement-date accounting have been acceptable for the two pending trades?",
+        "How would net assets change if the bonds had been worth $380,000 at year-end?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00035.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests the financial statements of a defined benefit pension plan under ASC 960.\n\n**The plan is its own reporting entity.** A pension plan is a trust separate from its sponsor. Its statements answer a participant's question: are there enough assets to pay the benefits? They show **net assets available for benefits** at year-end, the **changes** in them during the year, and the **accumulated plan benefits** and their changes.\n\n**Accrual basis.** Plan statements are on the accrual basis, so cash records have to be adjusted. Income earned but not received at year-end is added; amounts received this year but earned last year (accrued at the start) are taken out. The same works for expenses. This is how $960,000 of interest received becomes $980,000 earned, and $200,000 of fees paid becomes $210,000 incurred.\n\n**Contributions receivable.** The plan records a contribution receivable when it is owed at the reporting date under a legal or contractual requirement or a **formal commitment**, such as a board resolution approving a specific amount. The sponsor's pension cost under ASC 715 is not a commitment to contribute, and an approval after year-end is not one at year-end. A receivable recorded last year is collected this year without being counted as a new addition.\n\n**Investments at fair value, on the trade date.** Plan investments are measured at fair value, and the net appreciation for the year (realized and unrealized together) is one addition. Purchases and sales are recorded on the trade date. Settlement-date accounting is acceptable only when the securities' value does not change significantly between trade date and year-end **and** the trades do not significantly change the composition of plan assets. Here the second condition fails, so the plan replaces the bonds sold with a receivable and adds the stocks bought with a payable. Net assets end up the same, but the investments and receivables differ.\n\n**Accumulated plan benefits are not a liability.** The actuarial present value of accumulated plan benefits measures what participants have earned to date. A defined benefit plan reports it as a separate statement, combined with the net asset statements, or in the notes, but it is not deducted in arriving at net assets. Setting net assets beside it shows the funded status. Candidates sometimes confuse this with the sponsor's own balance sheet, where ASC 715 does report the funded status of the plan as an asset or liability; the plan's statements do not.",
+      "followups": [
+        "What evidence besides a board resolution supports a formal commitment to contribute?",
+        "How does the plan's funded status differ from the amount Thornbury reports under ASC 715?",
+        "What changes in accumulated plan benefits does the plan have to report each year?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00035.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **The pending trades** (**Custodian's Year-End Statement**): bonds sold December 30 for $400,000 still in holdings, stocks bought December 29 for $250,000 left out, and the note that both trades significantly changed the asset mix. That last point rules out settlement-date accounting and drives investments ($24,950,000), the $400,000 receivable and the $250,000 payable.\n- **The December 12 board approval of $750,000** (**Memo from Benefits Administrator**). A formal commitment at year-end, so it is both a receivable and a Year 2 contribution.\n- **The $600,000 received February 14, Year 2, for Year 1** (**Trustee Cash Activity**). It was last year's receivable, so it is excluded from Year 2 employer contributions.\n- **Beginning and ending accruals**: interest and dividends of $90,000 and $110,000, administrative expenses of $100,000 and $110,000 (memo). They turn cash into $980,000 and $210,000.\n- **The three fair value results** in the custodian's statement. Together they give net appreciation of $1,245,000.\n- **Beginning net assets of $24,000,000.** The anchor for the statement of changes and the check against Part 1.\n- **The actuary's $23,600,000.** Its only role is in Part 3, where it is reported but not deducted.\n\nFacts that change nothing:\n\n- **The Year 3 funding schedule of $1,100,000**, approved January 20, Year 3. It came after year-end, so there was no formal commitment at December 31.\n- **Thornbury's net periodic pension cost of $1,950,000.** It is the sponsor's expense under ASC 715, not an amount the plan is owed.\n- **The split of accumulated benefits into $21,900,000 vested and $1,700,000 nonvested.** It belongs in the benefit information, not in any amount you enter.\n- **The real estate fund at net asset value.** It stays in investments at the custodian's amount; it would matter only for the fair value disclosures.\n- **The February 13, Year 3, payment of the $750,000.** It confirms the commitment but does not change the year-end receivable.",
+      "followups": [
+        "Why is the sponsor's pension cost not evidence of a contribution receivable?",
+        "How would the answer change if the board had approved the $750,000 on January 5, Year 3?",
+        "Where does the real estate fund at net asset value appear in the fair value disclosures?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00035.tbs-walkthrough": 1,
+    "TBS-BAR-00035.tbs-concepts": 1,
+    "TBS-BAR-00035.tbs-key-facts": 1
+  }
+}

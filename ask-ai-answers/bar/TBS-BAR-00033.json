@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00033",
+  "hash": "142619c61444",
+  "answers": [
+    {
+      "id": "TBS-BAR-00033.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Everything turns on one question for each deal: is the leaseback a finance lease? If it is, control has not passed and the transfer is not a sale. The facts are in the **Sale and Leaseback Summary**, the 6% factors in **Present Value Factors**, and the policy and rate in the **Email from Chief Financial Officer**. Title passes in every deal, there is no repurchase option, nothing is specialized and no residual is guaranteed, so only the lease-term and present value tests can make a leaseback a finance lease.\n\n**Part 1**\n\n- **Transaction A (warehouse).** Term 5 ÷ 25 = 20% of the remaining life; payments $150,000 × 4.212364 = $631,855, or 32% of the $2,000,000 fair value. Operating lease, so **Operating lease; the transfer is a sale**.\n- **Transaction B (outlet).** Term 4 ÷ 20 = 20%; payments $60,000 × 3.465106 = $207,906, 21% of $1,000,000. Also **Operating lease; the transfer is a sale**. The price below fair value changes the measurement, not the conclusion.\n- **Transaction C (equipment).** The six-year leaseback covers the equipment's whole six-year remaining life, 100%, and the payments, $142,355 × 4.917324 = $700,006, equal its fair value. **Finance lease; the transfer is not a sale.**\n\n**Part 2: entries**\n\n**1. Warehouse, January 1.** The sale is at fair value, so the full gain is recognized: $2,000,000 - ($2,400,000 - $1,000,000) = $600,000. The leaseback is measured at the 6% incremental borrowing rate, since the implicit rate is unknown.\n\n| Account | Debit | Credit |\n|---|---:|---:|\n| Cash | 2,000,000 | |\n| Accumulated depreciation | 1,000,000 | |\n| Right-of-use asset | 631,855 | |\n| Buildings | | 2,400,000 |\n| Lease liability | | 631,855 |\n| Gain on sale of assets | | 600,000 |\n\n**2. Outlet, July 1.** The $900,000 price is $100,000 below fair value while the rent is at market, so the shortfall is prepaid rent, added to the right-of-use asset. The gain is measured from fair value: $1,000,000 - ($1,100,000 - $500,000) = $400,000. Debit Cash $900,000, Accumulated depreciation $500,000 and Right-of-use asset $307,906 ($207,906 + $100,000); credit Buildings $1,100,000, Lease liability $207,906 and Gain on sale of assets $400,000. Both sides total $1,707,906.\n\n**3. Equipment, January 1.** A failed sale is a financing. Brightwater keeps the equipment and its depreciation, and records the cash as a borrowing: debit Cash $700,000, credit Financial liability $700,000. No gain, right-of-use asset or lease liability.\n\n**4. Equipment payment, December 31.** Split the payment like a loan payment at the 6% the email specifies: interest $700,000 × 6% = $42,000, principal $142,355 - $42,000 = $100,355. Debit Interest expense $42,000 and Financial liability $100,355; credit Cash $142,355. The rate needs no adjustment, because the liability is paid off as the equipment becomes fully depreciated.\n\n**Part 3: warehouse amounts**\n\n- **Lease expense for Year 1.** An operating lease with level payments gives a single straight-line cost equal to the payment: **$150,000**.\n- **Lease liability at December 31, Year 1.** $631,855 × 1.06 = $669,766, less the $150,000 payment, is **$519,766**. Check: four payments remain, $150,000 × 3.465106 = $519,766.\n\nOn sale and leaseback tasks, classify the leaseback first, then compare the price with fair value before you compute any gain.",
+      "followups": [
+        "Why is the $100,000 shortfall on the outlet added to the right-of-use asset rather than recorded as a loss?",
+        "What would Brightwater record if the warehouse had sold for $2,100,000?",
+        "How much depreciation does Brightwater record on the packaging equipment for Year 1?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00033.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests the seller-lessee's side of a sale and leaseback under ASC 842, which leans on ASC 606.\n\n**The control question.** Selling an asset and leasing it back raises cash while keeping the use of the asset. Whether the deal is a sale depends on whether the buyer-lessor obtains control of the asset under ASC 606. Two features prevent that: a leaseback that is a **finance lease** for the seller-lessee (a sales-type lease for the buyer), because the seller has kept substantially all of the asset's use and value; and a **repurchase option**, unless it is priced at fair value when exercised and similar assets are readily available. Title passing to the buyer is not enough by itself.\n\n**Classifying the leaseback.** The seller-lessee applies the ordinary lessee criteria. Here only two could apply: a term that is a major part of the remaining economic life, and payments worth substantially all of fair value. Transactions A and B fail both; Transaction C meets both, since the leaseback runs for the equipment's whole remaining life.\n\n**A successful sale.** The seller-lessee derecognizes the asset, recognizes the **full gain or loss** at once (ASC 842 does not defer it, unlike the old standard), and accounts for the leaseback like any other lease, with a right-of-use asset and a lease liability at the present value of the payments. A lessee that cannot determine the implicit rate uses its incremental borrowing rate.\n\n**Off-market terms.** The gain must reflect fair value. A price above fair value is additional financing, a financial liability. A price below fair value, as in Transaction B, is a **prepayment of rent**, added to the right-of-use asset, which raises the gain to fair value less carrying amount.\n\n**A failed sale.** Nothing is sold. The seller-lessee keeps the asset on its books, keeps depreciating it, and records the cash as a **financial liability**. Each payment is split between interest and principal. The rate is adjusted only if it would leave the asset's carrying amount above the liability when the leaseback ends; here the equipment is fully depreciated by then, so 6% stands.\n\n**Operating leaseback afterward.** A single straight-line lease cost, with the liability accreting interest and the right-of-use asset reduced by the difference. Do not split the cost into interest and amortization; that is finance lease presentation, and it is the most common mix-up in this area.",
+      "followups": [
+        "Why does a finance leaseback mean the buyer-lessor has not obtained control?",
+        "When would a repurchase option still allow the transfer to count as a sale?",
+        "How would the buyer-lessor record the failed sale of the packaging equipment?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00033.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **Lease term against remaining economic life** (**Sale and Leaseback Summary**). A: 5 of 25 years. B: 4 of 20. C: 6 of 6, the whole remaining life, which makes C a finance lease and a failed sale.\n- **The annual rents and the 6% factors.** They give the present value tests (32%, 21%, 100%) and the lease liabilities of $631,855 and $207,906.\n- **The policy thresholds and the 6% incremental borrowing rate** in the **Email from Chief Financial Officer**, with the note that no implicit rate is available. The rate measures both leasebacks and the failed sale's interest.\n- **Price against fair value.** A and C sell at fair value. B sells at $900,000 for an outlet worth $1,000,000, while its rent is at market, so $100,000 is prepaid rent added to the right-of-use asset and the gain is $400,000, not $300,000.\n- **Cost and accumulated depreciation.** They give the carrying amounts ($1,400,000 and $600,000) behind the gains, and the amounts removed in entries 1 and 2.\n- **The paragraph under the summary.** Title passes, no repurchase option, no specialized asset and no guarantee, so no other criterion or control issue arises. Its note that equipment is depreciated with no salvage value means the equipment is fully depreciated when the leaseback ends.\n- **The instruction to use the effective interest method at 6%** for a failed sale, which fixes interest at $42,000.\n\nFacts that change nothing:\n\n- **Halsey's parent holds Brightwater's revolving line.** The email says Halsey is not related to Brightwater, and the lender's identity does not affect classification or control.\n- **The cash going to repay the revolver.** What Brightwater does with the proceeds has no bearing on the sale.\n- **Transaction B's July 1 date.** It shifts the timing of B's lease cost, which is not asked; the entry on the date of sale is the same.\n- **\"Market rent\" on A.** It confirms there is no off-market adjustment, so nothing changes from the plain case.",
+      "followups": [
+        "Would Transaction C still fail if the equipment's remaining life were ten years?",
+        "Why is the gain on the outlet measured from fair value instead of the sale price?",
+        "How would a residual value guarantee by Brightwater affect the warehouse leaseback?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00033.tbs-walkthrough": 1,
+    "TBS-BAR-00033.tbs-concepts": 1,
+    "TBS-BAR-00033.tbs-key-facts": 1
+  }
+}

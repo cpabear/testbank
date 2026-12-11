@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00032",
+  "hash": "1d8455288af6",
+  "answers": [
+    {
+      "id": "TBS-BAR-00032.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "**Part 1: the approach.** The second paragraph of the **Memo from Corporate Controller** lists the functional currency indicators: Kessel's prices are set by European competition, its labor and materials are bought and paid in euros, its loan is serviced from its own euro cash flows, it deals little with Corvallis, and its cash flows do not directly affect the parent's. Every indicator points to the euro. Kessel keeps its books in its functional currency, so its statements are **translated with the current rate method, and the adjustment goes to other comprehensive income**. Remeasurement with the temporal method applies only when the books are kept in a currency other than the functional currency.\n\n**Part 2: the worksheet.** Take the rates from **Exchange Rates** and apply the current rate method's rules:\n\n| Item | Rule | Computation | U.S. dollars |\n|---|---|---|---:|\n| Equipment, net | Current rate at the balance sheet date | €680,000 × $1.04 | $707,200 |\n| Common stock | Historical rate at issue | €500,000 × $1.20 | $600,000 |\n| Depreciation expense | Average rate (items arise evenly) | €80,000 × $1.08 | $86,400 |\n| Net income | Average rate | €210,000 × $1.08 | $226,800 |\n| Dividends declared | Rate on the declaration date | €60,000 × $1.06 | $63,600 |\n\nNet income in euros is €1,400,000 - €880,000 - €80,000 - €230,000 = €210,000, and the $1,512,000 of sales shown in the worksheet is €1,400,000 × $1.08, a check that the average applies.\n\n**Retained earnings, December 31, Year 2.** Never translate it at one rate. Roll last year's translated balance (from the memo) forward in dollars: $171,000 + $226,800 - $63,600 = **$334,200**.\n\n**Cumulative translation adjustment.** It is the plug that balances the translated balance sheet. Total assets in the **Kessel Trial Balance** are €120,000 + €210,000 + €280,000 + €680,000 = €1,290,000, and liabilities are €190,000 + €300,000 = €490,000, so net assets are €800,000 × $1.04 = $832,000. Equity accounts other than the adjustment total $600,000 + $334,200 = $934,200. The adjustment is $832,000 - $934,200 = a $102,200 debit, entered as **-102,200**.\n\n**Translation adjustment for Year 2.** The cumulative balance moved from the $56,000 debit in the memo to a $102,200 debit: **-46,200**. Check it by source:\n\n| Source | Computation | Effect |\n|---|---|---:|\n| Beginning net assets | €650,000 × ($1.04 - $1.10) | -$39,000 |\n| Net income | €210,000 × ($1.04 - $1.08) | -$8,400 |\n| Dividends | -€60,000 × ($1.04 - $1.06) | +$1,200 |\n| Total | | -$46,200 |\n\nThe euro weakened all year, so net assets held in euros lost dollar value, and a loss is what you should expect.\n\n**Part 3: presentation.** The year's adjustment is reported **in other comprehensive income, accumulated in AOCI within equity**. It is reclassified into net income only when Corvallis sells, or substantially or completely liquidates, its investment in Kessel.\n\nOn translation tasks, compute the cumulative adjustment as a plug from the translated balance sheet, then check the year's change by source; if the two disagree, a rate is wrong somewhere.",
+      "followups": [
+        "Why is retained earnings rolled forward rather than translated at the average rate?",
+        "How would the equipment and depreciation amounts differ under the temporal method?",
+        "What would the Year 2 adjustment be if the euro had strengthened to $1.14 at year-end?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00032.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests three linked ideas from ASC 830.\n\n**Functional currency decides the method.** The functional currency is the currency of the primary economic environment in which an entity generates and spends cash. The indicators are cash flows, sales prices, the sales market, expenses, financing, and intercompany transactions. A self-contained foreign operation that buys, sells and borrows locally and deals little with its parent has the local currency as its functional currency. Kessel is the textbook case, so the euro is its functional currency.\n\n**Translation versus remeasurement.** When the books are kept in the functional currency and that differs from the reporting currency, the statements are **translated** with the current rate method. When the books are kept in a currency that is not the functional currency, they are first **remeasured** with the temporal method, and the remeasurement gain or loss goes to net income. Candidates often mix the two, using a historical rate for equipment and depreciation, which belongs to remeasurement. The $1.15 rate in the exhibit is there to tempt that mistake.\n\n**The rates under the current rate method.** Assets and liabilities use the current rate at the balance sheet date. Revenues, expenses, gains and losses use the rates when they are recognized, and a weighted average is an acceptable stand-in when they arise evenly. Common stock and additional paid-in capital stay at historical rates. Dividends use the rate on the declaration date. Retained earnings is never translated as a balance; it rolls forward in dollars.\n\n**Why an adjustment arises.** Because assets and liabilities move to each new current rate while equity stays at historical rates, the translated balance sheet does not balance on its own. The difference is the translation adjustment. Economically, it is the gain or loss on the parent's net investment in a foreign currency: Kessel's €650,000 of beginning net assets lost $39,000 of dollar value as the euro fell from $1.10 to $1.04, and the year's income and dividends added smaller effects at their own rates.\n\n**Where it goes.** The year's adjustment is a component of other comprehensive income, and the cumulative balance sits in AOCI. It is not part of net income because it is unrealized and may reverse. It is reclassified to earnings on a sale, or a complete or substantially complete liquidation, of the investment. Under remeasurement, by contrast, the gain or loss goes straight to net income each year.",
+      "followups": [
+        "Which functional currency indicators would point to the U.S. dollar instead of the euro?",
+        "When is the cumulative translation adjustment reclassified into net income?",
+        "Why does the temporal method send its gain or loss to net income instead of OCI?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00032.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **The functional currency paragraph** in the **Memo from Corporate Controller**: local prices, local costs, a German loan serviced in euros, and little dealing with Corvallis. It makes the euro the functional currency and the current rate method the answer in Part 1.\n- **The December 31, Year 2, spot rate of $1.04** in **Exchange Rates**. It translates every asset and liability, including the equipment, and the €800,000 of net assets.\n- **The $1.20 rate when the stock was issued.** Common stock stays at $600,000.\n- **The weighted average of $1.08** and the memo's statement that revenues and expenses arise evenly. It translates depreciation and net income.\n- **The September 30 dividend at $1.06.** Dividends use the declaration-date rate, $63,600.\n- **Last year's translated retained earnings of $171,000 and the $56,000 debit adjustment** (memo). The first is the starting point for retained earnings; the second turns the cumulative adjustment into the Year 2 change.\n- **The trial balance itself.** You need total assets and liabilities in euros to get the €800,000 of net assets.\n\nFacts that change nothing:\n\n- **The March, Year 1, rate of $1.15** when the equipment was bought. Under the current rate method no asset or expense uses the rate of the purchase date; that rate belongs to remeasurement.\n- **The 90-day forward rate of $1.05.** Translation uses spot rates. A forward rate would matter only for a hedge or a forward contract.\n- **The January 1, Year 2, rate of $1.10.** You can use it to check the adjustment by source, but the keyed amounts come from the balance sheet plug without it.\n- **The indefinite reinvestment and no deferred taxes.** The task tells you to ignore income taxes, so they change no amount.\n- **The euro amount of retained earnings, €300,000.** It tempts you to translate a balance at one rate; retained earnings rolls forward in dollars.\n- **Kessel's customers in neighboring countries.** Its prices are still set by competition in the European market, so the sales market points to the euro all the same.",
+      "followups": [
+        "Why is the forward rate never used to translate the balance sheet?",
+        "How would deferred taxes on the translation adjustment be reported if Corvallis planned to sell Kessel?",
+        "Why does the dividend use the declaration-date rate instead of the average?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00032.tbs-walkthrough": 1,
+    "TBS-BAR-00032.tbs-concepts": 1,
+    "TBS-BAR-00032.tbs-key-facts": 1
+  }
+}
