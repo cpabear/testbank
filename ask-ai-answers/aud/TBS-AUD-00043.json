@@ -1,0 +1,47 @@
+{
+  "question": "TBS-AUD-00043",
+  "hash": "095d84328fd4",
+  "answers": [
+    {
+      "id": "TBS-AUD-00043.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Start with the **Memo on Uncorrected Misstatement**. The capitalized costs are engineers' design salaries, prototype materials, and prototype testing. Under ASC 730 all of these are research and development and must be expensed as incurred, so the whole net balance of capitalized development costs is a misstatement.\n\n**Part 1: schedule of effects**\n\nRoll the account forward from the memo's table. Amortization starts the year after the costs are incurred, so Year 1 has none and Year 2 has $800,000 ÷ 4 = $200,000.\n\n| Item | Amount ($) |\n|---|---:|\n| Year 1 costs capitalized | 800,000 |\n| Year 2 costs capitalized | 1,200,000 |\n| Less Year 2 amortization | (200,000) |\n| Net balance, December 31, Year 2 | 1,800,000 |\n\n- **Capitalized development costs, net:** the entire balance is overstated, **$1,800,000**.\n- **Deferred tax liability:** the memo says the liability is 25% of the net capitalized balance, because tax deducts the costs as incurred. Removing the asset removes it: $1,800,000 × 25% = **$450,000**.\n- **Year 2 income before income taxes:** expensing adds the $1,200,000 of Year 2 costs to expense and removes the $200,000 of amortization already recorded: $1,200,000 - $200,000 = **$1,000,000**. Using $1,200,000 forgets the amortization.\n- **Year 2 income tax expense:** deferred tax expense was recorded on the Year 2 increase in the net balance: $1,000,000 × 25% = **$250,000**.\n- **Year 2 net income:** $1,000,000 - $250,000 = **$750,000**.\n- **Stockholders' equity:** asset less liability, $1,800,000 - $450,000 = **$1,350,000**. Check it another way: the Year 1 effect in opening retained earnings, $800,000 × 75% = $600,000, plus the Year 2 net income effect of $750,000 gives $1,350,000.\n\nThe $300,000 of laboratory equipment is not in the account. It has alternative future uses, so it is properly recorded in property and equipment and depreciated.\n\n**Part 2: the report**\n\n1. **Heading.** The partner concluded the misstatement is material but not pervasive, so the opinion is qualified. Answer: **Qualified Opinion**.\n2. **Opinion wording.** A known misstatement is described as \"the effects\" of the matter. \"Possible effects\" is for a scope limitation, and \"because of the significance\" introduces an adverse opinion. Answer: **except for the effects of the matter described in the Basis for Qualified Opinion section of our report,**\n3. **The GAAP requirement.** The sentence that GAAP requires research and development costs to be expensed when incurred is correct and shows the reader why the capitalization is a departure. Answer: **[Original text]**.\n4. **Quantifying the effects.** When a misstatement relates to specific amounts, the basis section describes and quantifies its effects unless that is impracticable. The firm computed them in Part 1, so they must be given whatever management has done, and being not pervasive is no excuse. Answer: the **\"If these costs had been expensed as incurred ... would have been decreased by $[amount] ... respectively\"** alternative. The amounts to insert are $1,800,000, $450,000, $250,000, $750,000, and $1,350,000.\n5. **Evidence sentence.** In a modified report, the last sentence of the basis section names the modified opinion. The firm had enough evidence; the problem is the accounting. Answer: **... to provide a basis for our qualified audit opinion.**\n6. **Emphasis-of-matter paragraph.** Emphasis of matter is only for matters that are appropriately presented and disclosed, so it cannot be used for a departure, which the basis section already explains. Answer: **[Delete Text]**.\n\nExam technique: roll the account forward before computing any effect, then check that the equity effect equals the asset effect less the tax effect.",
+      "followups": [
+        "What would Part 1 show if amortization had started in the year the costs were incurred?",
+        "How would the report change if the partner judged the misstatement pervasive?",
+        "Why is pretax income overstated by $1,000,000 rather than $1,200,000?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-AUD-00043.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Research and development under ASC 730.** Costs of designing, building, and testing prototypes are research and development and are expensed when incurred, however promising the product. The exception is equipment and materials with alternative future uses, which are capitalized and depreciated (the depreciation is research and development expense while the asset is used in research). That is why the test equipment is properly capitalized and the development account is not.\n\n**Measuring a misstatement net of tax.** Thornbury deducts the costs for tax as incurred, so its book asset created a taxable temporary difference and a deferred tax liability. Removing the asset removes the liability, so every income and equity effect is after the 25% tax effect. A year's pretax income is overstated by that year's capitalized costs less the amortization recorded; equity is overstated by the asset less the liability, which equals the cumulative after-tax effect of both years.\n\n**Material versus pervasive.** A material misstatement leads to a modified opinion. If it is also pervasive (affecting many elements of the statements, or fundamental to users' understanding), the opinion is adverse; if it is confined to specific accounts, it is qualified. The partner concluded that this one is confined to one asset and the accounts tied to it.\n\n**The qualified report.** The opinion section is headed \"Qualified Opinion\" and says \"except for the effects of the matter described in the Basis for Qualified Opinion section.\" The basis section describes the departure, can state what GAAP requires, and quantifies the effects on the statements unless that is impracticable. Its last sentence refers to \"our qualified audit opinion.\"\n\n**Rules most often confused.** A scope limitation also leads to a qualified opinion, but its wording is \"except for the possible effects,\" because the auditor does not know whether a misstatement exists. An emphasis-of-matter paragraph draws attention to something properly accounted for and disclosed; it never replaces a modification, and disclosing a departure does not cure it. Finally, quantification does not depend on management: if the auditor can compute the effects, the report gives them.",
+      "followups": [
+        "When may software development costs be capitalized, unlike these costs?",
+        "What makes a misstatement pervasive rather than only material?",
+        "When is quantifying the effects of a departure considered impracticable?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-AUD-00043.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **What was capitalized** (memo, opening paragraph): design salaries, prototype materials, and prototype testing. All research and development, so the whole account is a misstatement.\n- **The account table**: $800,000 and $1,200,000 capitalized, $200,000 amortized in Year 2. These give the $1,800,000 balance and the $1,000,000 pretax effect.\n- **Amortization begins the year after the costs are incurred** (memo). Explains why Year 1 has no amortization and Year 2 has only $200,000.\n- **The deferred tax liability at 25% of the net balance** (memo, first bullet). Sets the $450,000 liability, the $250,000 tax expense, and the after-tax effects on net income and equity.\n- **The Year 1 statements were not presented** (task). Only Year 2 amounts are reported, and the Year 1 effect reaches Year 2 equity through opening retained earnings.\n- **Material but not pervasive** (partner's conclusion). Decides the qualified opinion and its heading.\n- **Management will not correct the misstatement** (task and memo). This forces the modification. The draft's remark that management has not determined the effects does not excuse the auditor from quantifying them.\n\nFacts that change nothing:\n\n- **The $300,000 of laboratory equipment.** It has alternative future uses, so it belongs in property and equipment and is outside the misstated account.\n- **Overall materiality of $250,000, net income of $1,640,000, and total assets of $21,400,000.** They support the partner's judgment that the misstatement is material, but the judgment is already given.\n- **Management's view that the analyzer is commercially promising.** Commercial prospects never permit capitalizing research and development under ASC 730.\n- **Note 5's description of the policy.** Disclosing a departure does not cure it, which is why the emphasis-of-matter paragraph is deleted.",
+      "followups": [
+        "How would the answers change if the equipment had no alternative future use?",
+        "Why does the Year 1 capitalization affect Year 2 equity but not Year 2 income?",
+        "Would a different tax rate change the pretax overstatement?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-AUD-00043.tbs-walkthrough": 1,
+    "TBS-AUD-00043.tbs-concepts": 1,
+    "TBS-AUD-00043.tbs-key-facts": 1
+  }
+}
