@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00018",
+  "hash": "1103575f1613",
+  "answers": [
+    {
+      "id": "TBS-REG-00018.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Work the task in its own order: classify the collateral, rank the claims to each item, then follow the money from the two sales. Filings and security agreements are in the **Secured Parties Summary**; uses, sales and defaults are in the **Controller's Notes**.\n\n**Part 1: classification** depends on how the person holding the goods uses them.\n\n- **The Ridgeway desks in Pemberton's warehouse.** Held for sale: **Inventory**.\n- **The Ventro copier.** Used in Pemberton's billing office, not held for sale: **Equipment**.\n- **The desk in Okafor's hands.** Bought for her home: **Consumer goods**. The same desk was inventory while Pemberton held it.\n\n**Part 2: priority on September 1**\n\n- **The 32 Ridgeway desks.** First Harbor filed on February 10, and its after-acquired clause covers inventory, so it has a perfected interest in the desks. Ridgeway holds a purchase money security interest (PMSI) in inventory, which beats an earlier filer if it is perfected when the debtor receives the goods and the earlier secured party receives notice before then. Ridgeway filed April 25, First Harbor received the signed notice April 28, and the desks arrived May 3: **Ridgeway Furniture Mfg.**\n\n- **The copier.** First Harbor's clause covers equipment too. A PMSI in equipment wins if it is perfected within 20 days after the debtor receives the goods. Delivery was June 5 and Ventro filed June 20, 15 days later: **Ventro Business Machines**. No notice is needed for equipment.\n\n- **The forklift.** Owned since 2024, so both Delmar (\"all equipment that Pemberton now owns\") and First Harbor cover it. Delmar attached first, on January 15, but never filed, so it is unperfected. First Harbor perfected by filing on February 10, and perfected beats unperfected: **First Harbor Bank**.\n\n- **The desk Okafor sold to Brandt.** Okafor bought from a dealer in the ordinary course, so she took free of First Harbor's interest. Pemberton kept a PMSI, perfected automatically because the desk was consumer goods in her hands. But Brandt bought from a consumer, for his family's use, for value and without knowing of the debt, and Pemberton never filed. Such a buyer takes free of an automatically perfected PMSI: **The buyer, free of every security interest**.\n\n**Part 3: sales after default.** Proceeds pay, in order, the expenses of repossession and sale, the selling party's debt, and then a subordinate secured party that sent a signed demand before distribution; any surplus goes to the debtor, who also owes any deficiency.\n\n| Copier sale | Amount ($) |\n|---|---:|\n| Proceeds | 16,500 |\n| Expenses of repossession and sale | (1,200) |\n| Ventro's debt | (14,000) |\n| **To First Harbor, which demanded** | **1,300** |\n\nFirst Harbor is owed $185,000, so it takes the whole $1,300, and nothing is left for Pemberton.\n\n| Desk sale | Amount ($) |\n|---|---:|\n| Ridgeway's balance | 19,500 |\n| Proceeds of $15,000 less expenses of $1,000 | (14,000) |\n| **Deficiency owed by Pemberton** | **5,500** |\n\nExam technique: put each secured party on one timeline of attachment, filing, notice and delivery dates before ranking them, then check whether a PMSI exception or a buyer rule overrides first to file.",
+      "followups": [
+        "What if Ridgeway's notice had reached First Harbor on May 5, after the desks arrived?",
+        "Would Ventro still have priority in the copier if it had filed on June 30?",
+        "Who would get the $1,300 left from the copier sale if First Harbor had sent no demand?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00018.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests three steps of Article 9: classifying collateral, ranking competing claims to it, and applying the proceeds of a sale after default.\n\n**Classification follows use.** Goods are **inventory** if held for sale or lease or used up as materials, **equipment** if used in a business, **consumer goods** if used mainly for personal, family or household purposes, and **farm products** if part of a farming operation. The same desk is Pemberton's inventory and Okafor's consumer goods. The class decides whether a PMSI is perfected automatically and which PMSI priority rule applies.\n\n**Basic priority.** Perfected beats unperfected. Between perfected interests, the first to file or perfect wins, and an after-acquired property clause lets a February filing reach goods bought in May. Attaching first does not help Delmar, because an unperfected interest loses to any perfected one; attachment order decides only between two unperfected interests.\n\n**PMSI exceptions.** A seller or lender whose credit let the debtor buy the goods can jump ahead of an earlier filer:\n\n- **Inventory:** the PMSI must be perfected when the debtor receives the goods, and the earlier secured party must receive the PMSI holder's signed notice before then. Inventory lenders advance money against goods that turn over constantly, so they get warning.\n- **Equipment and other goods:** perfection within 20 days after the debtor receives the goods is enough, with no notice.\n\nThe common mistake is to give inventory the 20-day grace period; it applies only to other goods.\n\n**Buyers.** A **buyer in the ordinary course of business** from a dealer takes free of security interests the dealer created, even perfected ones. A PMSI in **consumer goods** is perfected automatically, without filing, but a **consumer who buys from a consumer** for personal use, for value and without knowledge, takes free of it unless the secured party filed. Filing is the only protection against that buyer.\n\n**Disposition after default.** A secured party may repossess without breaching the peace and sell in a commercially reasonable way after notice. Proceeds pay the expenses of repossession and sale, then the selling party's debt, then any subordinate secured party that sent a signed demand before distribution. The debtor gets any surplus and owes any deficiency. A subordinate party that sends no demand gets nothing from that sale but keeps its claim against the debtor.",
+      "followups": [
+        "Why does a PMSI in inventory need notice to earlier lenders when one in equipment does not?",
+        "How could Pemberton have protected its interest in Okafor's desk against a buyer like Brandt?",
+        "Can a debtor get collateral back after repossession but before the sale?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00018.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "Facts that decide the answers:\n\n- **\"Pemberton sells office furniture... to businesses and households\"** and the desks **\"held in the warehouse for sale\"** (**Controller's Notes**). The desks are inventory.\n- **The copier \"used in Pemberton's billing office since June 5.\"** Equipment.\n- **Okafor bought the desk \"for use in her home.\"** Consumer goods in her hands.\n- **First Harbor's filing on February 10 and its clause \"now owned or later acquired\"** (**Secured Parties Summary**). First Harbor reaches the desks, the copier and the forklift.\n- **Ridgeway: filed April 25, notice received April 28, desks delivered May 3.** Filing and notice both came before delivery, so the inventory PMSI wins.\n- **Ventro: delivered June 5, filed June 20.** Fifteen days, inside the 20-day period.\n- **Delmar: \"Financing statement filed: None.\"** Unperfected, so it loses the forklift.\n- **\"Pemberton did not file\"** for Okafor's desk, and **Brandt bought it for his daughter's bedroom without knowing of the debt.** Brandt takes free.\n- **The copier's $16,500 sale, $1,200 of expenses, Ventro's $14,000 balance, and First Harbor's signed demand before distribution.** These give First Harbor $1,300.\n- **The desks' $15,000 sale, $1,000 of expenses and Ridgeway's $19,500 balance.** These give the $5,500 deficiency.\n\nFacts that change nothing:\n\n- **Delmar's earlier attachment, January 15.** Attachment order matters only between two unperfected interests.\n- **The original loan and sale amounts** ($50,000, $200,000, $24,000 and $18,000). Priority turns on dates, and Part 3 uses the balances owed at default.\n- **The eight desks sold for cash.** They explain why 32 were left; no answer asks about them.\n- **Brandt's $1,200 price and Okafor's $1,800 credit price.** Brandt gave value, which is all the rule needs.\n- **Delmar's $50,000 balance.** Delmar has no interest in the copier or the desks.\n- **Who in Brandt's household uses the desk.** A daughter's bedroom is still family use; it only confirms the consumer-to-consumer rule.",
+      "followups": [
+        "Would Delmar beat First Harbor on the forklift if Delmar had filed on February 1?",
+        "Would Brandt still take free if he had bought the desk for his home business?",
+        "When does the order in which security interests attach decide priority?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00018.tbs-walkthrough": 1,
+    "TBS-REG-00018.tbs-concepts": 1,
+    "TBS-REG-00018.tbs-key-facts": 1
+  }
+}
