@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00048",
+  "hash": "111f799cb10a",
+  "answers": [
+    {
+      "id": "TBS-REG-00048.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Work down the form, taking each amount from the **Trial Balance** and adjusting it with the **Notes from the Controller**. Lines 1c to 3 are given: $3,050,000 of sales less $50,000 of returns is $3,000,000, less $1,660,000 of cost of goods sold, for $1,340,000 of gross profit.\n\n**Income**\n\n- **Line 5, interest: 6,000.** Only the corporate bond interest is taxable. The $4,000 of municipal bond interest is excluded under §103, for a corporation as for an individual.\n- **Line 8, capital gain net income: 7,000.** Note 4: a $9,000 gain on stock held three years and a $2,000 loss on stock held eight months. A corporation nets all of its capital gains and losses: $9,000 - $2,000 = $7,000.\n- **Line 11, total income: 1,353,000.** $1,340,000 + $6,000 + $7,000.\n\n**Deductions**\n\n- **Line 12, compensation of officers: 210,000.** Note 1: Ruth owns 70%, more than 50%, so she and Quillfeather are related (§267(b)), and an accrual-method corporation cannot deduct an amount owed to a related cash-method person until she includes it in income: 2027 (§267(a)(2)). Sam owns 5%, is unrelated, and was paid March 2, within 2½ months of year end, so his $20,000 is deductible now. $240,000 - $30,000 = $210,000.\n- **Line 15, bad debts: 15,000.** Note 2: for tax, only accounts actually written off are deductible (the specific charge-off method). The $22,000 book provision is an allowance estimate.\n- **Line 17, taxes and licenses: 79,000.** Payroll taxes $52,000 + state income tax $18,000 + property taxes $9,000. The $52,000 of federal income tax expense is never deductible (§275).\n- **Line 20, depreciation: 112,000.** Note 3: tax depreciation on Form 4562, $64,000 of MACRS plus $48,000 of bonus, replaces the $85,000 of book depreciation.\n- **Line 26, other deductions: 64,000.** Half of the $12,000 of customer meals ($6,000), plus office supplies and utilities ($31,000), property and liability insurance ($16,000) and legal and accounting ($11,000). Left out, per note 6: entertainment ($8,000, §274(a)), fines paid to the state ($2,500, §162(f)), premiums on life insurance that benefits Quillfeather ($5,000, §264) and the political contribution ($1,500, §162(e)).\n\n**Line 28**\n\n| Line | Deduction | Amount |\n|---|---|---:|\n| 12 | Compensation of officers | $210,000 |\n| 13 | Salaries and wages | 410,000 |\n| 14 | Repairs and maintenance | 18,000 |\n| 15 | Bad debts | 15,000 |\n| 16 | Rents | 96,000 |\n| 17 | Taxes and licenses | 79,000 |\n| 18 | Interest | 14,000 |\n| 20 | Depreciation | 112,000 |\n| 22 | Advertising | 27,000 |\n| 23 | Pension, profit-sharing plans | 21,000 |\n| 24 | Employee benefit programs | 38,000 |\n| 26 | Other deductions | 64,000 |\n| 27 | Total deductions | $1,104,000 |\n\n**Line 28: 249,000.** $1,353,000 - $1,104,000. Dividends declared ($40,000) are distributions, not deductions.\n\n**A check from book income.** The trial balance's revenues less expenses give book net income of $168,000. Add back federal income tax ($52,000), Ruth's bonus ($30,000), the excess of book bad debts over write-offs ($7,000), entertainment ($8,000), half of the meals ($6,000), fines ($2,500), life insurance premiums ($5,000) and the political contribution ($1,500); subtract the municipal interest ($4,000) and the excess of tax over book depreciation ($27,000). The result is $249,000, the same figure.\n\n**Exam technique:** go through the trial balance account by account, marking each as in, out or changed, then reconcile from book income; if the two totals differ, an account was missed.",
+      "followups": [
+        "In which year, and on which line, does Quillfeather deduct Ruth's $30,000 bonus?",
+        "How would line 8 change if the short-term loss had been $12,000 instead of $2,000?",
+        "Which of these differences would appear on Schedule M-1, and on which lines?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00048.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests the computation of a C corporation's taxable income from its books, which comes down to knowing where tax rules depart from book accounting.\n\n**Exclusions.** Interest on state and local bonds is excluded from gross income (§103). Book income includes it; taxable income does not.\n\n**Capital gains and losses.** A corporation nets all of its capital gains and losses, short-term and long-term alike; a net gain is capital gain net income, taxed at the regular 21% rate. A net capital loss cannot offset ordinary income and is carried back three years and forward five.\n\n**Accrued compensation.** An accrual-method corporation deducts year-end bonuses when the all events test is met, if it pays them within 2½ months after year end. A separate rule overrides that: under §267(a)(2), an amount owed to a related cash-method person, such as an individual owning more than 50% of the stock, is deductible only when the payee includes it in income. Paying Ruth in January does not save the 2026 deduction; it puts it in 2027.\n\n**Bad debts (§166).** Tax uses the specific charge-off method: a deduction when an account becomes worthless. The GAAP allowance is an estimate and is not deductible.\n\n**Taxes.** State income, property and payroll taxes are deductible; federal income tax is not (§275).\n\n**Depreciation.** Tax depreciation, including bonus depreciation, from Form 4562 replaces book depreciation.\n\n**Nondeductible items.** Half of business meals (§274(n)), all entertainment (§274(a)), fines and penalties paid to a government (§162(f)), premiums on life insurance when the corporation is the beneficiary (§264) and political contributions (§162(e)). Dividends paid to shareholders are distributions of profit, never deductions.\n\n**Interest.** The §163(j) limit does not apply to a business under the small business gross receipts test, so the $14,000 is deductible in full.\n\n**The connection to Schedule M-1.** Every one of these differences is a line on Schedule M-1, which reconciles $168,000 of book income to $249,000 of taxable income. That is also the best check on your work: if the reconciliation does not reach your line 28, something was missed.\n\n**Common confusions.** Applying the 2½-month rule to a majority shareholder, deducting the book allowance, and leaving the book provision for federal income tax in taxes and licenses are the usual errors.",
+      "followups": [
+        "Would Sam's bonus be deductible for 2026 if it had been paid on March 20, 2027?",
+        "How does the 1% floor on corporate charitable contributions work in 2026?",
+        "Why is the political contribution not deductible even when it helps the business?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00048.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Note 1, ownership and payment dates:** Ruth owns 70% and is paid January 20, 2027; Sam owns 5%, is not related, and is paid March 2, 2027; both use the cash method. Together they move $30,000 to 2027 and keep $20,000 in 2026.\n- **Note 2, $15,000 written off:** replaces the $22,000 of book bad debt expense on line 15.\n- **Note 3, $112,000 of tax depreciation:** replaces the $85,000 of book depreciation; no depreciation sits in cost of goods sold, so nothing is counted twice.\n- **Note 4, the two stock sales:** the $9,000 gain and $2,000 loss net to $7,000 on line 8.\n- **Note 6, the nature of each expense:** customer meals (50%), hockey tickets (entertainment, none), fines paid to the state (none), life insurance with Quillfeather as beneficiary (none) and a contribution to a candidate (none). These decide line 26.\n- **Note 7:** federal income tax expense is the book provision, which keeps it out of line 17.\n- **Trial balance, interest income split:** $6,000 on corporate bonds is taxable; $4,000 on municipal bonds is not.\n\n**Facts there only to distract**\n\n- **Note 5, the working capital loan and the gross receipts test.** They confirm the $14,000 of interest is deductible, but line 18 is already given.\n- **Balance sheet accounts.** The $31,000 allowance, the $18,000 cash surrender value, prepaid expenses and accrued liabilities do not enter page 1. Accrued compensation of $50,000 only confirms the two bonuses.\n- **Dividends declared of $40,000.** Distributions, never deductions.\n- **The officers' titles and the stock holding periods.** The titles do not matter, and for a corporation the short-term and long-term split does not change the $7,000.\n- **No charitable contributions, dividends received, or carryovers (the task).** They tell you the lines you might expect to fill are empty.",
+      "followups": [
+        "Would Ruth's bonus be deductible for 2026 if she owned exactly 50% of the stock?",
+        "Why does the municipal bond interest not reduce the deduction for interest expense?",
+        "Where would the $4,000 of municipal bond interest appear on Schedule M-1?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00048.tbs-walkthrough": 1,
+    "TBS-REG-00048.tbs-concepts": 1,
+    "TBS-REG-00048.tbs-key-facts": 1
+  }
+}

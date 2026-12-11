@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00047",
+  "hash": "195832443797",
+  "answers": [
+    {
+      "id": "TBS-REG-00047.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Two facts in the **Email from Tax Manager** apply to every row: each corporation has a calendar year, and none has asked or will ask for relief for a late election or an inadvertent termination. So the statutory dates control, with no rescue.\n\n**Part 1: when the election first takes effect** (Form 2553 Filing Log and its notes)\n\nFor a calendar-year corporation, an election takes effect for the current year only if it is filed by the 15th day of the 3rd month, March 15, every required shareholder consents, and the corporation is eligible.\n\n- **Bellwether Freight Inc.: January 1, 2027.** Filed March 27, 2026, after March 15. A late election is treated as made for the following year (§1362(b)(3)).\n- **Copperleaf Dental Studio Inc.: January 1, 2027.** Filed on time, February 11, but note 1 says Hal Brenner owned 10% until January 20 and refused to consent. For an election to cover the current year, everyone who held stock earlier in that year must consent as well, so it is treated as made for 2027 (§1362(b)(2)).\n- **Driftwood Analytics Inc.: The first day of its 2026 tax year.** Note 2: incorporated January 6, but its first tax year begins on the earliest of the dates it has shareholders, acquires assets or begins business, which is April 1, 2026. Two months and 15 days from April 1 runs to June 15, so the June 12 filing is timely and the election takes effect April 1, 2026.\n- **Elmstead Brewing Inc.: No date: the corporation is not eligible.** Note 3: Elmstead Partners LP owns 6%. A partnership is not an eligible shareholder (§1361(b)(1)(B)), so Elmstead is not a small business corporation, however small the stake and however timely the filing.\n\n**Part 2: when the election ends** (S Corporation Client Events)\n\n| Corporation | Event | Rule | Answer |\n|---|---|---|---|\n| Fernhill Orchards | Revocation filed Feb. 25 by holders of 520 of 1,000 shares, no date named | More than 50% of all shares, voting and nonvoting (52%); filed by March 15 | January 1, 2026 |\n| Greystone Tile | Revocation filed May 4 by holders of 65%, no date named | Filed after March 15 | January 1, 2027 |\n| Ironwood Signs | 100 shares sold to a C corporation on Aug. 18 | Ineligible shareholder ends the election on the date of the event | The date of the event |\n| Juno Bakehouse | Shareholder died; estate holds the shares | An estate is an eligible shareholder | The election does not end |\n| Kittredge Holdings | C corporation E&P of $410,000; passive income over 25% in 2023, 2024 and 2025 | Ends at the start of the year after the third year | January 1, 2026 |\n| Larch Valley Farms | Passive income about 70%, but no E&P | The passive income test needs C corporation E&P | The election does not end |\n\nA few details deserve a closer look. Fernhill's revocation counts nonvoting shares: 400 + 120 = 520 of 1,000, which is 52%. Ironwood's S short year ends August 17 and its C short year begins August 18 (§1362(d)(2)(B)), so \"The day after the event\" is wrong. Kittredge's third consecutive year was 2025, so the election ends on the first day of 2026 (§1362(d)(3)). Larch Valley has always been an S corporation, so it has no C corporation E&P and its passive income, however high, cannot end the election.\n\n**Exam technique:** for each corporation ask three questions in order: is it eligible, was the filing and every consent timely, and does the document name a date; the answer is almost always the start of this year, the start of next year, or the day of the event.",
+      "followups": [
+        "Could Bellwether still be an S corporation for 2026 if it asked for late election relief?",
+        "What would Fernhill's result be if the revocation had named July 1, 2026?",
+        "How is Ironwood's 2026 income split between its S and C short years?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00047.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests the life cycle of an S election: who may elect, when an election takes effect, and the three ways it ends.\n\n**Eligibility (§1361(b)).** A small business corporation is a domestic corporation with no more than 100 shareholders, only eligible shareholders (individuals who are U.S. citizens or residents, estates, certain trusts and certain exempt organizations), and one class of stock. Partnerships and corporations are not eligible shareholders, so one share in Elmstead's partnership or Ironwood's corporate buyer is enough to disqualify. Differences in voting rights alone do not create a second class of stock, which is why Fernhill's voting and nonvoting shares are fine.\n\n**Making the election (§1362(b)).** Form 2553 filed by the 15th day of the 3rd month of the tax year, or at any time in the year before, takes effect for that year. A later filing takes effect the next year. Every shareholder on the filing date must consent, and for a current-year election so must anyone who held stock earlier in the year; if one does not, the election waits a year. A new corporation's first year starts when it first has shareholders, acquires assets or begins business, whichever comes first, not on its incorporation date.\n\n**Ending the election (§1362(d)).**\n\n- **Revocation.** Shareholders holding more than half of all outstanding shares, voting and nonvoting, consent. Filed by the 15th day of the 3rd month, it takes effect at the start of the year; later, at the start of the next year; or on any later date the revocation names.\n- **Ceasing to qualify.** The election ends on the date of the disqualifying event, such as a transfer to an ineligible shareholder. The S year ends the day before.\n- **Excess passive investment income.** Only a corporation with accumulated E&P from C corporation years is at risk: passive investment income above 25% of gross receipts for three consecutive years ends the election at the start of the fourth year.\n\n**After termination.** A corporation whose election ends generally cannot elect again for five tax years without IRS consent. Greystone's revocation takes effect in 2027, so it cannot elect again for 2028 without that consent.\n\n**Common confusions.** Candidates count only voting shares for a revocation, start a new corporation's year at incorporation, or apply the passive income test to a corporation that was always an S corporation.",
+      "followups": [
+        "Which kinds of trusts can be S corporation shareholders?",
+        "When is the earliest Greystone could make a new S election without IRS consent?",
+        "Would giving some shareholders larger distributions per share create a second class of stock?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00047.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Email from Tax Manager:** calendar years, no other eligibility problems, and no request for relief. Without the last point, Bellwether and Copperleaf might get relief and a 2026 date.\n- **Filing Log dates:** Bellwether's March 27 (late), Copperleaf's February 11 (timely), Driftwood's June 12 and Elmstead's March 2.\n- **Note 1:** Hal Brenner held stock until January 20 and refused to consent. This pushes Copperleaf to 2027 despite the timely filing.\n- **Note 2:** Driftwood's first shares and assets on April 1, 2026, which starts its tax year and makes June 15 the deadline.\n- **Note 3:** a limited partnership owns Elmstead stock, which makes it ineligible.\n- **Fernhill's share counts:** 520 of 1,000 total shares, filed February 25 with no date named.\n- **Greystone's filing date:** May 4, after March 15.\n- **Ironwood's buyer:** Ridgeway Supply Corp. is a C corporation, and the sale date is August 18.\n- **Juno's shares held by an estate,** an eligible shareholder.\n- **Kittredge's $410,000 of C corporation E&P against Larch Valley's none.** Both have high passive income; only E&P separates them.\n\n**Facts there only to distract**\n\n- **Elmstead's 6% stake, 30 shareholders and 29 citizens.** Any partnership shareholder disqualifies, whatever its share.\n- **Ironwood's 100 of 2,000 shares (5%).** The size of the sale does not matter.\n- **Fernhill's 400 of 700 voting shares.** Voting shares alone are not the test; all shares count.\n- **Juno's 30% shareholder and the date she died.** An estate is eligible, so nothing changes.\n- **Larch Valley's 70% passive income.** Without C corporation E&P, the test never applies.\n- **Greystone's question about 2028.** It does not change the 2027 termination date.\n- **Driftwood's January 6 incorporation in Ohio and May 4 start of business.** Neither starts its tax year.",
+      "followups": [
+        "Would Juno's election end if the estate later distributed the shares to a trust?",
+        "Would Elmstead have been eligible if the partnership had sold its shares before the filing?",
+        "Why does Larch Valley's 70% passive income not end its election?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00047.tbs-walkthrough": 1,
+    "TBS-REG-00047.tbs-concepts": 1,
+    "TBS-REG-00047.tbs-key-facts": 1
+  }
+}
