@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00021",
+  "hash": "04ba82198eac",
+  "answers": [
+    {
+      "id": "TBS-FAR-00021.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Start with the bank side in Part 1, then prove the answer from the book side, because the book-side items are the ones that need entries in Part 2.\n\n**Add: deposits in transit.** Match the deposits in the December Cash Records with the credits on the December Bank Statement. The $4,800 credited on Dec. 1 is November's deposit in transit (it is on the November Bank Reconciliation). The deposits of Dec. 5, 12, 19 and 27 were credited on Dec. 5, 12, 19 and 28. Only the Dec. 31 deposit is missing from the statement, so the answer is **$6,425**.\n\n**Deduct: outstanding checks.** Begin with the checks outstanding at November 30: nos. 1187 ($2,150), 1190 ($3,600) and 1191 ($975). The bank paid 1187 and 1190 in December, but not 1191. Of the December checks in the check register, the bank paid 1192 through 1197 and did not pay 1198, 1199 or 1200.\n\n| Check | Amount |\n| --- | ---: |\n| 1191 (written in November) | $975 |\n| 1198 | $2,985 |\n| 1199 | $4,400 |\n| 1200 | $1,150 |\n| Total | $9,510 |\n\nCheck no. 1201 was written January 2, Year 3, so it cannot be outstanding at December 31. Answer: **$9,510**.\n\n**Add: check charged in error.** The Email from Treasurer says check no. 2196 belongs to Ostrom Marine Repair. The bank's balance is $1,300 too low, so add **$1,300**.\n\n**Correct cash balance.** $70,830 + $6,425 - $9,510 + $1,300 = **$69,045**. Prove it from the book side. The ledger shows $64,625 (December Cash Records). Add the bank's net credit for the note, $6,150; subtract the $1,640 NSF check and the $90 by which check no. 1196 was under-recorded ($3,980 - $3,890): $64,625 + $6,150 - $1,640 - $90 = $69,045. The two sides agree, so nothing is left unexplained.\n\n**Entry 1, the note collection.** The treasurer says the Pier 9 Boatworks note is carried at $6,000, none of the $180 of interest was accrued, and the bank keeps a $30 fee. Debit **Cash $6,150** and **Bank service charges expense $30**; credit **Notes receivable $6,000** and **Interest income $180**. Interest receivable is not used, because nothing was accrued.\n\n**Entry 2, the NSF check.** Harbor Light still owes the $1,640 and is expected to pay in full, so debit **Accounts receivable $1,640** and credit **Cash $1,640**. The allowance is not touched.\n\n**Entry 3, check no. 1196.** The check cleared for $3,980 but was recorded at $3,890, so cash and accounts payable are each $90 too high. Debit **Accounts payable $90** and credit **Cash $90**.\n\n**Entry 4, check no. 2196.** The error is the bank's, and the bank reversed it in January. Ostrander's books are right, so check **No Entry Required**. The $1,300 appears only on the bank side of the reconciliation.\n\nExam technique: tick each deposit and check off between the books and the statement, carrying forward last month's open items, then prove the correct balance from the book side, which also lists the entries you need.",
+      "followups": [
+        "Why is check no. 1191 from November still on the outstanding check list?",
+        "How would entry 2 change if Harbor Light were not expected to pay?",
+        "Why is check no. 1201 left out of the outstanding checks?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00021.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "A bank reconciliation explains why the bank's balance and the general ledger's balance differ on the same date, and carries both to one correct cash balance, the amount reported on the balance sheet. The whole technique is sorting each item by who has not yet recorded it.\n\n**Bank-side items** are things Ostrander has recorded that the bank has not, plus the bank's own mistakes. Deposits in transit are added to the balance per bank and outstanding checks are subtracted; both clear on their own the next month. A bank error is corrected by the bank, so it is adjusted on the bank side and never booked by the company. Here the bank charged another depositor's $1,300 check to Ostrander, so it is added back.\n\n**Book-side items** are things the bank has recorded that Ostrander learns of only from the statement, plus errors in Ostrander's own books: notes the bank collected, interest, service charges, NSF checks and recording errors. Each needs a journal entry, because the ledger is what is wrong. In this task, the note collection, the NSF check and the error on check no. 1196 are book-side items.\n\n**Rolling items forward.** Deposits in transit at the end of a month are those in transit at the start, plus deposits recorded, less deposits the bank credited. Outstanding checks work the same way. That is why November's check no. 1191, still uncleared, belongs on the December list while nos. 1187 and 1190 drop off. A check written after year-end, like no. 1201, is never outstanding at December 31.\n\n**The entries.** A note collected by the bank removes the note at its carrying amount, records any unaccrued interest as income, and records the bank's fee as an expense. An NSF check goes back to accounts receivable when the customer is expected to pay; a write-off against the allowance would be right only if the amount were uncollectible. A recording error is corrected against the account the original entry used, here accounts payable, because the check paid an invoice recorded in November.\n\nThe point most often confused is the direction of an error. A check recorded for less than it was written leaves too much cash on the books, so the correction reduces cash. And however large, a bank error never produces an entry in the company's ledger.",
+      "followups": [
+        "How can I tell a bank-side item from a book-side item quickly?",
+        "When should an NSF check be written off against the allowance instead?",
+        "Could all the book-side adjustments be recorded in one combined entry?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00021.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **The outstanding checks on the November Bank Reconciliation.** Check no. 1191 ($975) was outstanding at November 30 and does not appear on the December statement, so it is still outstanding and part of the $9,510.\n- **The Dec. 31 deposit of $6,425** in the December Cash Records. It is the only deposit not on the statement. The $4,800 credited Dec. 1 is November's deposit in transit and must not be counted again.\n- **Checks 1198, 1199 and 1200** in the check register, none of which the bank paid in December.\n- **The treasurer's note on check no. 2196.** It makes the $1,300 a bank error, added to the balance per bank, with no entry.\n- **The treasurer's note on check no. 1196.** The statement shows $3,980 and the register $3,890, so the books are off by $90, corrected against accounts payable because the invoice was recorded there.\n- **The note details:** the $6,000 carrying amount, the $180 of unaccrued interest and the $30 fee, which split the bank's $6,150 credit into the four lines of entry 1.\n- **\"We expect to collect in full\"** for Harbor Light, which sends the NSF check back to accounts receivable rather than the allowance.\n- **The ledger balance of $64,625,** which lets you prove the $69,045 from the book side.\n\nThe facts that change nothing:\n\n- **Check no. 1201 for $3,300,** signed January 2, Year 3. It was written after year-end, so it is not outstanding at December 31.\n- **The $25,000 certificate of deposit.** It is reported separately from the operating account and is not part of this reconciliation.\n- **The payees in the check register.** Only check numbers and amounts matter for matching.\n- **The bank's reversal on January 5, Year 3.** It confirms the error is the bank's, but the $1,300 is reconciled the same way whenever the bank fixes it.\n- **Harbor Light's promised replacement check.** It supports collectibility but adds nothing to the December entry.",
+      "followups": [
+        "Why does the $4,800 credited on December 1 not count as a deposit in transit?",
+        "Would a bank error ever need a journal entry in the company's books?",
+        "How would the $25,000 certificate of deposit be classified on the balance sheet?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00021.tbs-walkthrough": 1,
+    "TBS-FAR-00021.tbs-concepts": 1,
+    "TBS-FAR-00021.tbs-key-facts": 1
+  }
+}

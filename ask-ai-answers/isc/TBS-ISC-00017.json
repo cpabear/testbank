@@ -1,0 +1,47 @@
+{
+  "question": "TBS-ISC-00017",
+  "hash": "03aa42c7e9ac",
+  "answers": [
+    {
+      "id": "TBS-ISC-00017.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Before matching, read the **Database Schema** for three facts that the queries depend on: Payments.VendorID is not enforced as a foreign key, so payments can point to vendors that do not exist; a missing TaxID may be NULL or blank text; and invoice numbers are captured electronically in one format, though different vendors can share a number. Then take each audit question and find the query whose rows match it exactly, no more and no fewer.\n\n1. **Vendors with no payment in Year 2: Query H.** The left join keeps every vendor, and because FiscalYear = 2 sits in the ON clause, only Year 2 payments can match. A vendor with none comes back with a NULL PaymentID, and WHERE p.PaymentID IS NULL keeps exactly those vendors. Query A puts the year test in WHERE; for an unmatched vendor FiscalYear is NULL, so the test is unknown and the row is dropped, while matched rows fail IS NULL. Query A returns nothing.\n\n2. **Vendors paid more than $250,000 in total in Year 2: Query D.** WHERE keeps Year 2 payments, GROUP BY forms one group per vendor, and HAVING keeps groups whose total exceeds $250,000. Query G tests each payment, so a vendor paid $300,000 in three payments of $100,000 would be missed.\n\n3. **Individual Year 2 payments over $250,000: Query G.** This is a row-level question, so the condition belongs in WHERE with the year. Query D answers the vendor-total question instead.\n\n4. **Payments, in any year, whose VendorID is not in the master file: Query F.** A left join from Payments keeps every payment; one with no matching vendor has a NULL v.VendorID, which WHERE keeps. Query C uses an inner join, which removes exactly those unmatched payments before WHERE runs, so it can never return a row. The unenforced foreign key is why such orphans can exist.\n\n5. **Vendor invoices paid more than once: Query B.** Grouping by VendorID and InvoiceNumber and keeping groups with COUNT(\\*) > 1 lists each invoice paid twice or more. Grouping by vendor as well keeps two vendors' invoices that share a number apart, and exact matching is reliable because the numbers are stored in one format.\n\n6. **Vendor records with no Tax ID, NULL or blank: None of the queries.** Query E is the only candidate, and TaxID = NULL is never true, because any comparison with NULL is unknown. Query E finds the blank Tax IDs and misses every NULL one. The test needs TaxID IS NULL OR TRIM(TaxID) = '', and no query has it.\n\n7. **Year 2 payments to vendors now marked Inactive: Query I.** The inner join attaches each payment's vendor record, and WHERE keeps Year 2 payments whose vendor's Status is 'Inactive'. An inner join is right here, because a payment with no vendor record has no status to test; those are Query F's job.\n\n8. **Number of Year 2 payments per vendor, with zero for vendors paid nothing: Query J.** The left join keeps every vendor and matches only Year 2 payments. COUNT(p.PaymentID) counts only non-NULL values, so a vendor with no match shows 0. Query K's COUNT(\\*) counts rows, and an unmatched vendor still has one row, so it shows 1.\n\n| Audit question | Query | Closest wrong query and why |\n|---|---|---|\n| No payment in Year 2 | H | A: year test in WHERE |\n| Vendor total over $250,000 | D | G: tests single payments |\n| Single payment over $250,000 | G | D: tests vendor totals |\n| Orphan payments | F | C: inner join |\n| Invoices paid more than once | B | None close |\n| No Tax ID | None | E: = NULL |\n| Payments to inactive vendors | I | F: finds orphans instead |\n| Year 2 count with zeros | J | K: COUNT of rows |\n\nOn query-matching tasks, write down for each question the unit of the answer (vendor, payment or invoice) and whether unmatched rows must appear; those two facts eliminate most of the library at once.",
+      "followups": [
+        "How would I write a query that finds vendors with a NULL or blank Tax ID?",
+        "What would Query A return if its year test were moved into the ON clause?",
+        "How could I extend Query B to list the individual payments behind each duplicate?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-ISC-00017.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests whether you can tell which query returns the population an audit question asks for. Five ideas do most of the work.\n\n**Left joins for unmatched records.** An inner join keeps only rows with a match on both sides, so it can never find what is missing. A left join keeps every row of the first table and fills the other side with NULLs where nothing matches; WHERE ... IS NULL then keeps just the unmatched rows. Vendors with no payments (H) and payments with no vendor (F) both use this pattern, from opposite sides.\n\n**ON against WHERE in a left join.** A condition on the right-hand table belongs in ON when unmatched rows must survive. In WHERE it is evaluated after the join, the NULLs fail it, and the left join collapses into an inner join. That is the whole difference between Query H, which works, and Query A, which returns nothing.\n\n**WHERE against HAVING.** WHERE filters individual rows before grouping; HAVING filters groups after aggregates are computed. \"Which payments exceeded $250,000\" is a WHERE question; \"which vendors were paid more than $250,000 in total\" is a HAVING question.\n\n**NULL is not a value.** Any comparison with NULL, including = NULL, is unknown, so WHERE drops the row. Missing values are found only with IS NULL. Blank text ('') is a value, so a complete test for a missing Tax ID needs both IS NULL and a test for blanks.\n\n**COUNT of a column against COUNT of rows.** COUNT(column) counts non-NULL values; COUNT(\\*) counts rows. After a left join, an unmatched vendor still has one row, so COUNT(\\*) shows 1 while COUNT(p.PaymentID) shows the correct 0.\n\nTwo schema facts frame the questions. Because the foreign key on Payments.VendorID is not enforced, orphan payments are possible, and testing for them matters. And grouping duplicates by vendor and invoice number together is necessary because different vendors' invoices can share a number; the single stored format means exact matching will not miss near duplicates such as \"INV-01\" and \"inv 01\".",
+      "followups": [
+        "Why does a condition in the WHERE clause turn a left join into an inner join?",
+        "How would NOT EXISTS find vendors with no Year 2 payment?",
+        "Would Query B catch an invoice paid twice under two different vendor records?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-ISC-00017.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The query library is the same for every question, so the facts that matter are the schema notes and the exact wording of each audit question.\n\n- **\"The database does not enforce this field as a foreign key to Vendors\"** (Payments.VendorID). It makes the orphan-payment question meaningful and explains why Query F can return rows.\n- **TaxID \"is NULL, or blank text (''), when a clerk saves a vendor without one.\"** Both forms must be found, which is why Query E, with = NULL, fails and the answer is None of the queries.\n- **InvoiceNumber \"stored in capital letters with no spaces\"** and **\"different vendors' invoices can share the same number.\"** The first makes exact grouping reliable; the second is why Query B groups by vendor as well.\n- **\"Vendors are deactivated, never deleted\"** and Status values of 'Active' and 'Inactive'. A payment to an inactive vendor still joins to its record, so Query I can find it.\n- **FiscalYear holds 1 or 2.** Every Year 2 question needs FiscalYear = 2 in the right clause.\n- **The wording of each question:** \"in total\" (D) against \"individual\" (G); \"in any year\" (F has no year test); \"showing zero\" (J, not K); \"whether NULL or blank\" (no query qualifies).\n\nFacts that change nothing:\n\n- **1,140 vendors and 26,300 payments**, and about 1,100 vendors paid. Counts of rows do not change which query is right.\n- **14 hotels.** Background only.\n- **Payments loaded each night from the bank's file.** It suggests how orphans arise, but the unenforced foreign key is the fact that matters.\n- **VendorName is the legal name and Amount is in whole dollars.** No question depends on either.",
+      "followups": [
+        "What would change if the database enforced Payments.VendorID as a foreign key?",
+        "Why does Query I use an inner join when Query F needs a left join?",
+        "Would Query I also list Year 2 payments made before the vendor was marked Inactive?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-ISC-00017.tbs-walkthrough": 1,
+    "TBS-ISC-00017.tbs-concepts": 1,
+    "TBS-ISC-00017.tbs-key-facts": 1
+  }
+}

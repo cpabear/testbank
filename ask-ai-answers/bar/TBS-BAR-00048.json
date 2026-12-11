@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00048",
+  "hash": "0908d236074a",
+  "answers": [
+    {
+      "id": "TBS-BAR-00048.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Start with total net position, then carve out net investment in capital assets and each restricted component; unrestricted is what is left. The amounts come from the **Governmental Activities Balances**, the **Memo from Finance Director**, and the **Long-Term Debt Schedule**.\n\n**Total net position** (last row, but compute it first).\n\n| Element | Computation | Amount |\n| --- | --- | --- |\n| Assets | $14,620,000 + $7,050,000 + $57,500,000 | $79,170,000 |\n| Deferred outflows | $3,400,000 + $450,000 | 3,850,000 |\n| Liabilities | $1,280,000 + $160,000 + $32,950,000 + $1,900,000 + $14,200,000 | (50,490,000) |\n| Deferred inflows | $1,600,000 + $5,200,000 | (6,800,000) |\n| **Total net position** | | **$25,730,000** |\n\n**Net investment in capital assets.** Capital assets less the debt attributable to them, plus or minus related deferrals.\n\n| Item | Amount |\n| --- | --- |\n| Capital assets, net | $57,500,000 |\n| Year 3 bonds, $8,000,000 less $3,200,000 unspent | (4,800,000) |\n| Refunding bonds and premium, $12,500,000 + $300,000 | (12,800,000) |\n| Year 1 bonds, 80% × $5,000,000 | (4,000,000) |\n| Lease liabilities | (1,150,000) |\n| Deferred loss on the City Hall refunding | 450,000 |\n| **Net investment in capital assets** | **$35,200,000** |\n\nThe refunding bonds take the character of the City Hall bonds they retired, so they are capital-related, and so is the deferred loss. The pension obligation bonds and the 20% of the Year 1 bonds that paid a legal settlement financed no capital asset.\n\n**Restricted for transportation.** The unspent state grant for road repairs, $750,000, less the $130,000 of repair bills payable from it, plus $420,000 of motor fuel taxes restricted by state law: $620,000 + $420,000 = **$1,040,000**.\n\n**Restricted for debt service.** The bond covenants restrict the $900,000 debt service account, and the memo says the $160,000 of accrued interest will be paid from it: $900,000 - $160,000 = **$740,000**.\n\n**Restricted for tourism promotion.** The ordinance that levies the hotel tax legally requires its use for tourism, a restriction by enabling legislation: **$280,000**.\n\n**Restricted for capital projects.** The $3,200,000 of unspent bond proceeds is restricted, but the $3,200,000 of debt left out of net investment in capital assets moves here with it. They offset: **$0**.\n\n**Cemetery perpetual care.** Principal the donors require to be kept intact permanently is **nonexpendable, $1,500,000**. Earnings restricted to upkeep are **expendable, $95,000**.\n\n**Unrestricted (deficit).** $25,730,000 - $35,200,000 - $1,040,000 - $740,000 - $280,000 - $0 - $1,500,000 - $95,000 = **-$13,125,000**. The council's $600,000 park set-aside is a self-imposed constraint that the council can undo, so it stays here. The deficit comes mainly from the net pension liability and the pension obligation bonds, which no asset offsets.\n\n**Exam technique:** compute total net position first and get unrestricted as the plug, then check that the plug makes sense from the liabilities that no restricted or capital asset covers.",
+      "followups": [
+        "Why does the deferred loss on refunding increase net investment in capital assets?",
+        "How would the answers change if the bond proceeds had all been spent?",
+        "Why is restricted for capital projects zero when $3,200,000 of cash is restricted?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00048.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Three components.** Net position (assets plus deferred outflows, less liabilities and deferred inflows) is split into net investment in capital assets, restricted, and unrestricted. The split tells readers how much of net position is tied up in capital assets, how much is limited by outsiders, and how much is free to use.\n\n**Net investment in capital assets.** Capital assets, net of accumulated depreciation, less the outstanding debt attributable to acquiring, building, or improving them, plus or minus deferred outflows and inflows attributable to those assets or that debt. Three refinements matter here. First, debt attributable to unspent proceeds is left out and placed in the same component as the unspent cash, where the two offset. Second, mixed-purpose debt is split by use of proceeds (80% capital for the Year 1 bonds). Third, refunding bonds take the character of the debt they refunded, and a deferred loss on refunding capital debt goes in this component too.\n\n**Restricted net position.** Assets are restricted when external parties (creditors, grantors, contributors, other governments' laws) or the government's own constitution or enabling legislation constrain their use. Enabling legislation must both create the revenue and legally require its use for a stated purpose, as the hotel tax ordinance does. Restricted net position is the restricted assets less the liabilities that will be paid from them, which is why the grant payables and the accrued interest reduce their components. When principal must be kept intact permanently, restricted net position is split into nonexpendable (the principal) and expendable (spendable earnings).\n\n**Unrestricted net position.** Everything else. Constraints the government places on itself, such as a council designation it can reverse, never make net position restricted, even though the same resources may be committed or assigned fund balance in the funds. This is the distinction most often confused: fund balance classifications are not net position components.\n\n**Why a deficit is possible.** Long-term liabilities with no matching asset, here the $14,200,000 net pension liability, the $6,000,000 of pension obligation bonds, and the settlement debt, fall entirely into unrestricted net position. A negative unrestricted balance alongside positive total net position is common for governments with large pension obligations.\n\n**Property taxes levied for next year.** The $5,200,000 receivable is offset by the $5,200,000 deferred inflow, so it adds nothing to any component.",
+      "followups": [
+        "How does the park set-aside appear in the General Fund's fund balance?",
+        "Which part of restricted net position must be disclosed as restricted by enabling legislation?",
+        "How would refunding bonds for pension obligation bonds be treated?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00048.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **$3,200,000 of unspent Year 3 bond proceeds** (memo) against $8,000,000 of Year 3 bonds (**Long-Term Debt Schedule**). Only $4,800,000 of that debt reduces net investment in capital assets; the rest offsets the cash in restricted.\n- **The refunding bonds retired the City Hall bonds,** and the $450,000 deferred outflow is the loss on that refunding. Both are capital-related, and so is the $300,000 unamortized premium: leave it out and net investment comes out $300,000 too high.\n- **80% of the Year 1 bond proceeds paid for road reconstruction.** Only $4,000,000 is capital debt.\n- **Lease liabilities of $1,150,000,** with lease assets inside capital assets. They are capital-related debt.\n- **The $130,000 of road repair bills payable from the state grant** and **the accrued interest payable from the debt service account.** Each reduces its restricted component.\n- **State law for motor fuel taxes and the ordinance that levies the hotel tax.** Both are legal restrictions.\n- **The donors' requirement to keep $1,500,000 intact.** It makes that amount nonexpendable.\n\nFacts that are there to distract:\n\n- **The council's $600,000 for park improvements.** The council can redirect it by resolution, so it is unrestricted.\n- **$4,800,000 of construction in progress** and **$1,100,000 of lease assets.** Both are already inside the $57,500,000 of capital assets; do not add them again.\n- **The $5,200,000 of property taxes levied for Year 4.** The receivable and the deferred inflow cancel.\n- **The pension obligation bonds.** They are debt but not capital-related, so they reduce unrestricted net position.\n- **The $6,875,000 of other cash.** Its use is unconstrained; it is simply part of unrestricted.",
+      "followups": [
+        "Why aren't the lease assets added to capital assets again?",
+        "Why is the hotel tax restricted when the city imposed the restriction on itself?",
+        "Why does the receivable for Year 4 property taxes add nothing to net position?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00048.tbs-walkthrough": 1,
+    "TBS-BAR-00048.tbs-concepts": 1,
+    "TBS-BAR-00048.tbs-key-facts": 1
+  }
+}

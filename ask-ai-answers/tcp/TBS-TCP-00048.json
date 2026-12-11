@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00048",
+  "hash": "07dd1df26111",
+  "answers": [
+    {
+      "id": "TBS-TCP-00048.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Begin with the **Family and Ownership Summary** and decide, for each buyer, whether it is related to Ingrid, counting constructive ownership. Then take the losses from the **2026 Sales Log**.\n\n| Sale | Loss | Buyer | Related? |\n|---|---:|---|---|\n| S1 | $30,000 ($70,000 - $100,000) | Solberg Marine Inc. | Yes, 55% |\n| S2 | 12,000 ($20,000 - $32,000) | Liv, her niece | No |\n| S3 | 30,000 ($170,000 - $200,000) | Gunnar, her husband | Spouse: §1041 |\n| S4 | 30,000 ($120,000 - $150,000) | Fjord Partners LP | Yes, 55% |\n\n**S1: Lot 4 to Solberg Marine.** Under §267(c), Ingrid owns her brother Anders's 250 shares constructively, so she owns 300 + 250 = 550 of 1,000 shares, 55%, more than 50%. The $30,000 loss is disallowed under §267(a)(1), even at fair market value. Choose **Disallowed under the related party rules; the buyer may use it to reduce its gain on a later sale.** The controlled-group deferral of §267(f) applies only between corporations.\n\n**S2: equipment to Liv.** The §267 family is siblings, spouse, ancestors and lineal descendants. A niece is not family, so the $12,000 loss on business equipment held since 2019 is a deductible §1231 loss: **Deductible in 2026.**\n\n**S3: duplex to Gunnar.** Section 267(g) hands transfers between spouses to §1041, under which no gain or loss is recognized, even on a sale for full value. Choose **Not recognized because the buyer is her spouse; the buyer takes her basis.** Filing separately does not matter, and Gunnar is a U.S. citizen.\n\n**S4: Pine Hollow lot to Fjord Partners.** Section 707(b)(1) disallows a loss between a partnership and a partner owning more than 50% of its capital or profits, counting constructive ownership under §267(c). Ingrid owns 40% and her daughter Freya's 15% is attributed to her: 55%. Choose **Disallowed under the related party rules; the buyer may use it to reduce its gain on a later sale.**\n\n**Ingrid's ownership of Solberg Marine (%).** 30% direct + 25% from her brother = **55**.\n\n**Total loss Ingrid deducts in 2026.** Only S2: **$12,000**. Her expected $102,000 assumes that a sale at fair value is always deductible.\n\n**Solberg Marine's gain on the December 8 resale.** Its basis is its $70,000 cost, so its realized gain is $110,000 - $70,000 = $40,000. Under §267(d), Ingrid's $30,000 disallowed loss reduces that gain: $40,000 - $30,000 = **$10,000**.\n\n**Gunnar's basis in the duplex.** Under §1041(b), the transfer is treated as a gift and Gunnar takes Ingrid's adjusted basis, **$200,000**, even though he paid $170,000 and the value is below her basis. Her $30,000 loss is postponed into his basis, not lost.\n\n**Fjord Partners' basis in the Pine Hollow lot.** A buyer from a related seller whose loss is disallowed takes a cost basis: **$120,000**. The disallowed loss is not added to basis; it can only reduce Fjord's gain if it later sells at a gain.\n\nExam technique: draw the family and ownership map first, adding attributed shares, and only then look at the losses; every answer follows from who is related.",
+      "followups": [
+        "What would Solberg Marine recognize if it had resold Lot 4 for $80,000 instead?",
+        "How would Ingrid's ownership change if Anders's shares were owned by his daughter Liv?",
+        "What is Gunnar's holding period for the duplex?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00048.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Why related party losses are disallowed.** A sale between related people can produce a tax loss while the property stays in the family's hands. Section 267(a)(1) disallows any loss on a sale or exchange between related persons, whatever the price, even full fair market value.\n\n**Who is related.** Section 267(b) lists the relationships, including members of a family and an individual and a corporation more than 50% of whose stock (by value) the individual owns directly or indirectly. The family is narrow: brothers and sisters, a spouse, ancestors and lineal descendants. Nieces, nephews, aunts, uncles, cousins and in-laws are not family.\n\n**Constructive ownership.** Under §267(c), an individual owns the stock owned by her family, and stock owned by an entity is attributed proportionately to its owners. That is how Ingrid's 30% becomes 55% with her brother's shares. The redemption rules of §318 use a different family that leaves out siblings, so do not borrow them here.\n\n**Partnerships.** Section 707(b)(1) applies the same disallowance to a sale between a partnership and a partner owning more than 50% of its capital or profits, using the §267(c) attribution rules. Ingrid's 40% plus her daughter's 15% crosses the line.\n\n**The buyer's later sale.** The buyer of related party property takes a cost basis. If it later sells at a gain, §267(d) lets it reduce that gain by the seller's disallowed loss, but not below zero and never into a loss. Solberg Marine's $40,000 gain becomes $10,000. If the buyer sells at a loss or never sells, the disallowed loss is gone.\n\n**Spouses are different.** Section 1041 says no gain or loss is recognized on any transfer between spouses, and §267(g) defers to it. The spouse takes a carryover basis, even when the property's value is below basis, so the loss survives in Gunnar's basis rather than being disallowed.\n\n**Controlled groups.** Section 267(f) defers, rather than disallows, a loss on a sale between members of a controlled group of corporations, until the property leaves the group. It applies only between corporations, not between an individual and her corporation.\n\n**A common mistake.** Treating every sale at fair value as deductible, or treating the §267 family like the §318 family.",
+      "followups": [
+        "How does §267(c) attribute stock owned by a partnership to its partners?",
+        "Why does a spouse take a carryover basis even when value is below basis?",
+        "How does the §318 family differ from the §267 family?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00048.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that settle each sale:\n\n- **Anders is Ingrid's brother and owns 250 of Solberg Marine's 1,000 shares; Ingrid owns 300** (ownership table). Siblings are §267 family, so she owns 55% and S1 is a related party sale.\n- **Liv is a niece** (family table). Nieces are outside the §267 family, so the S2 loss is deductible.\n- **Gunnar is her husband and a U.S. citizen** (family table). Section 1041 applies; it would not if he were a nonresident alien.\n- **Freya is Ingrid's daughter and owns 15% of Fjord; Ingrid owns 40%** (both tables). A lineal descendant's interest is attributed, giving 55% and a disallowed S4 loss under §707(b).\n- **The bases and prices in the 2026 Sales Log.** They give losses of $30,000, $12,000, $30,000 and $30,000.\n- **Hull molding equipment used in her sole proprietorship since 2019** (sales log). Business property held more than a year, so the deductible loss is a §1231 loss.\n- **Solberg Marine's resale for $110,000 on December 8, 2026** (email). It produces a $40,000 gain that the $30,000 disallowed loss reduces to $10,000.\n\nFacts that change nothing:\n\n- **\"Every one of these sales was at the appraised value.\"** Section 267 disallows losses on related party sales whatever the price.\n- **Halvorsen Capital's 450 shares and the three unrelated limited partners.** They only make up the remaining ownership.\n- **Ingrid's role as general partner.** Section 707(b) looks at percentages, not management.\n- **Filing separately from Gunnar.** Section 1041 applies to spouses however they file.\n- **Gunnar keeping the duplex as a rental.** His basis is carried over either way; his later use matters only to his own depreciation.\n- **The acquisition years for the land and the duplex.** They do not change whether a loss is allowed.",
+      "followups": [
+        "Would the S1 loss be allowed if Anders owned only 200 shares?",
+        "What would change if Gunnar were a nonresident alien?",
+        "Why does the S2 loss count as §1231 rather than capital?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00048.tbs-walkthrough": 1,
+    "TBS-TCP-00048.tbs-concepts": 1,
+    "TBS-TCP-00048.tbs-key-facts": 1
+  }
+}

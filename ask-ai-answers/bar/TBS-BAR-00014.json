@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00014",
+  "hash": "01bb4cb6dabc",
+  "answers": [
+    {
+      "id": "TBS-BAR-00014.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "**Part 1, Carton Line 4.** Every amount comes from the Capital Request, discounted with the factors in the Present Value Factors exhibit.\n\n- **Net initial investment.** $900,000 equipment + $100,000 installation + $100,000 of working capital = **$1,100,000**. The $25,000 feasibility study was paid last year, so it is sunk.\n- **After-tax operating cash flow, Years 1-5.** Tax depreciation is ($900,000 + $100,000) ÷ 5 = $200,000 a year.\n\n| Item | Computation | Amount |\n|---|---|---:|\n| Pretax cash margin | $700,000 - $340,000 | $360,000 |\n| After tax | $360,000 × (1 - 25%) | $270,000 |\n| Depreciation tax shield | $200,000 × 25% | $50,000 |\n| Operating cash flow | | $320,000 |\n\n  The answer is **$320,000**. The $30,000 of allocated overhead is not incremental, because total overhead does not change. The $63,000 of loan interest is a financing cost, which the 10% discount rate already charges for.\n- **Year 5 cash flow from the sale and working capital.** The line is fully depreciated for tax, so the whole $60,000 price is a taxable gain: $60,000 × (1 - 25%) = $45,000. The $100,000 of working capital comes back untaxed: **$145,000**.\n- **NPV at 10%.** $320,000 × 3.791 = $1,213,120 and $145,000 × 0.621 = $90,045. $1,213,120 + $90,045 - $1,100,000 = **$203,165**.\n- **Profitability index.** $1,303,165 ÷ $1,100,000 = 1.185, entered as **1.18**.\n- **Payback.** The operating flows are level, so $1,100,000 ÷ $320,000 = 3.4375, entered as **3.44** years. Three years recover $960,000, and the other $140,000 takes 140/320 of Year 4. The Year 5 terminal flow comes after payback.\n\n**Part 2.**\n\n- **IRR range.** NPV is positive at 10%, so test the higher rates in the exhibit. At 16%: $320,000 × 3.274 + $145,000 × 0.476 - $1,100,000 = $1,047,680 + $69,020 - $1,100,000 = $16,700. At 18%: $320,000 × 3.127 + $145,000 × 0.437 - $1,100,000 = $1,000,640 + $63,365 - $1,100,000 = -$35,995. NPV changes sign between them, so the IRR is **Between 16% and 18%** (about 16.6%).\n- **Which project.** The Email from CFO says the projects are mutually exclusive, capital is available for either, and both carry the same risk. Compare NPVs: $203,165 for Line 4 against $115,576 for the retrofit. The retrofit's higher IRR (about 20.8%), profitability index (1.29) and faster payback (2.94 years) come from its smaller size and quicker cash flows, not from more value. Choose **Line 4, because it adds more value in present value terms**.\n- **Accelerated depreciation.** The total deduction stays $1,000,000, but more of it comes early, so the tax savings arrive sooner and are worth more today. Choose **NPV rises, because the same total tax savings arrive sooner**. Payback would shorten too.\n\nExam technique: lay out the cash flows on a timeline (start of Year 1, Years 1-5, end of Year 5) before discounting; most errors come from including a sunk or financing cost or forgetting the terminal flow.",
+      "followups": [
+        "How would NPV change if the working capital were never recovered?",
+        "Why is the whole $60,000 sale price taxable?",
+        "How do I estimate the IRR more precisely by interpolating between 16% and 18%?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00014.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "Capital budgeting asks whether a project's future cash flows are worth more today than what it costs.\n\n**Incremental after-tax cash flows.** Count only cash that changes because of the project. Sunk costs, such as the feasibility study, are out. Allocated overhead that does not change in total is out. Financing costs are out, because the discount rate already charges for capital; subtracting the loan interest as well would charge for it twice. Depreciation is not a cash flow, but it lowers taxes, so its tax shield (depreciation × tax rate) is in. Working capital goes out at the start and comes back at the end, untaxed.\n\n**Terminal cash flow.** When equipment is sold, the after-tax proceeds are the price less tax on any gain over its tax basis. Fully depreciated equipment has no basis, so all of the $60,000 is taxed.\n\n**NPV and the profitability index.** NPV is the present value of the future cash flows less the initial investment; a positive NPV means the project earns more than the required return. The profitability index divides the present value of the future flows by the initial investment, and an index above 1.0 matches a positive NPV. It ranks projects when capital is rationed.\n\n**IRR.** The internal rate of return is the rate at which NPV is zero. If NPV is positive at one rate and negative at a higher one, the IRR lies between them. Accept a project whose IRR exceeds the required return.\n\n**Payback.** The years needed to recover the initial investment from undiscounted cash flows. It ignores the time value of money and everything after payback, so it screens for liquidity and risk; it does not measure value.\n\n**When the measures disagree.** For independent projects, NPV, IRR and the profitability index give the same accept-or-reject answer. For mutually exclusive projects of different size or timing they can rank differently, and NPV governs, because it measures the dollars of value added. A small project can have the higher IRR and index yet add less value, as the retrofit does. The profitability index decides only when capital is rationed, which the CFO rules out.\n\n**Depreciation method.** Faster tax depreciation changes the timing of the deductions, not their total, so it raises NPV by moving the tax savings earlier.",
+      "followups": [
+        "When should the profitability index decide between projects instead of NPV?",
+        "Why does subtracting loan interest double count the cost of financing?",
+        "What is the discounted payback period for Carton Line 4?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00014.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "Facts that decide the answers:\n\n- **Equipment $900,000, installation $100,000 and working capital $100,000** (Capital Request): the $1,100,000 outlay. Installation is also part of the $1,000,000 depreciable base.\n- **Revenue of $700,000 and cash operating costs of $340,000 a year** (Capital Request): the $360,000 pretax cash margin.\n- **Straight-line tax depreciation over five years with no salvage value** (Capital Request): $200,000 a year and a $50,000 tax shield.\n- **Sale for $60,000 when fully depreciated** (Capital Request): all of it taxable, leaving $45,000.\n- **Working capital recovered in full at the end of Year 5** (Capital Request): adds $100,000 to the terminal flow.\n- **The 25% tax rate and 10% required return** (note under the Capital Request).\n- **The factors at 10%, 16% and 18%** (Present Value Factors): 10% for NPV and the profitability index; 16% and 18% to bracket the IRR.\n- **Mutually exclusive, capital for either, same risk** (Email from CFO): this is why NPV decides the choice and why one 10% rate fits both projects.\n- **The retrofit's NPV of $115,576** (Email from CFO): the figure to compare with Line 4's $203,165.\n\nFacts that change nothing:\n\n- **The $25,000 feasibility study**: paid last year, so it is sunk.\n- **The $30,000 of allocated overhead**: total corporate overhead does not change.\n- **The 7% loan and its $63,000 of interest**: the cost of financing is in the discount rate.\n- **The 14% factors**: they serve only the wrong range of \"Between 10% and 14%\".\n- **The retrofit's IRR, profitability index and payback**: they are better than Line 4's, but they do not decide between mutually exclusive projects when capital is not limited.",
+      "followups": [
+        "Why is the installation cost included in the depreciable base?",
+        "How would capital rationing change which measure decides the choice?",
+        "Why are the 14% factors in the exhibit at all?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00014.tbs-walkthrough": 1,
+    "TBS-BAR-00014.tbs-concepts": 1,
+    "TBS-BAR-00014.tbs-key-facts": 1
+  }
+}

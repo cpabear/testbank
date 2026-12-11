@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00049",
+  "hash": "10fe8f8c9a24",
+  "answers": [
+    {
+      "id": "TBS-BAR-00049.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The task has two views of the same contracts: the General Fund (current financial resources) and the government-wide statements (economic resources). Measure the lease and the subscription first, because nearly every answer uses those two figures.\n\n**Measure the lease.** From the **Equipment Lease Summary**: five payments of $125,000 at the end of each year, with the 5% incremental borrowing rate because the implicit rate is unknown. Use the ordinary annuity factor for 5 periods from the **Present Value Factors**: $125,000 × 4.329477 = $541,184.63, rounded to **$541,185**.\n\n**Part 1: General Fund**\n\n- **Capital outlay expenditure at commencement.** A governmental fund records a lease at commencement as a capital outlay expenditure and an other financing source, both equal to the initial liability: **$541,185**.\n- **Debt service expenditures.** Each payment is principal and interest, and the fund records the whole payment as debt service: **$125,000**.\n\n**Part 2: Government-wide**\n\n| Item | Computation | Amount |\n| --- | --- | --- |\n| Amortization of the lease asset | $541,185 ÷ 5 | **$108,237** |\n| Interest expense | $541,185 × 5% | **$27,059** |\n| Principal paid | $125,000 - $27,059 | $97,941 |\n| Lease liability, December 31 | $541,185 - $97,941 | **$443,244** |\n\nThe lease asset equals the liability, since there were no prepayments, initial direct costs, or incentives (item 2). With no purchase option, it is amortized over the shorter of the 5-year term and the 10-year useful life. Interest is a full year because the payment came on December 31.\n\n- **Backhoe rental.** Item 4: nine months, no option to extend or purchase. The maximum possible term is 12 months or less, so it is a short-term lease, with no asset or liability. Expense the payments: 9 × $6,000 = **$54,000** (April through December).\n\n**Measure the subscription.** From the **Permitting System Subscription** memo: three payments of $80,000 at year-end, discounted at 5% with the 3-period ordinary annuity factor: $80,000 × 2.723248 = $217,859.84, rounded to $217,860.\n\n- **Subscription asset at commencement.** Liability plus capitalizable implementation costs. Only the initial implementation stage (configuring, coding interfaces, testing), $46,140, is capitalized: $217,860 + $46,140 = **$264,000**. Nothing was paid at commencement and there were no incentives.\n- **Amortization of the subscription asset.** Over the shorter of the 3-year term and the 5-year life of the underlying IT assets: $264,000 ÷ 3 = **$88,000**.\n- **Costs expensed rather than included in the subscription asset.** Preliminary project stage (evaluating proposals and choosing the vendor) $14,000, training $8,500, and post-go-live troubleshooting (operation stage) $3,000: $14,000 + $8,500 + $3,000 = **$25,500**. The $14,000 was expensed in Year 1 and the rest in Year 2; the row asks for the total.\n\n**Exam technique:** when present value factors are given, match the factor to the payment timing (end of period means ordinary annuity) and the number of payments, then round the liability before you compute interest, as the instructions say.",
+      "followups": [
+        "What entry does the General Fund make for the subscription at commencement?",
+        "How would the lease amounts change if the first payment were due on January 1, Year 2?",
+        "What is the subscription interest expense for Year 2?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00049.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**One model for leases and subscriptions.** GASB 87 (leases) and GASB 96 (subscription-based IT arrangements, or SBITAs) treat a contract that conveys control of the right to use someone else's asset as a financing: the government records a right-to-use asset and a liability for the present value of the payments. The asset is amortized and the liability accrues interest, much like a purchase on credit.\n\n**Measuring the liability.** Discount the payments over the term at the rate implicit in the contract or, if that cannot be readily determined, at the incremental borrowing rate. Payments at the end of each period use the ordinary annuity factor. The most common mistake is to pick the annuity due factor, which would apply only if the first payment were at commencement.\n\n**Measuring and amortizing the asset.** The lease asset is the liability plus payments made at or before commencement and initial direct costs, less incentives received. It is amortized over the shorter of the lease term and the asset's useful life, unless a purchase option is reasonably certain to be exercised, in which case over the useful life. The subscription asset is the liability plus payments at or before commencement and capitalizable implementation costs, less incentives, amortized over the shorter of the subscription term and the useful life of the underlying IT assets.\n\n**Implementation stages for SBITAs.** GASB 96 sorts implementation costs into three stages. Preliminary project stage costs (evaluating alternatives, choosing a vendor) are expensed. Initial implementation stage costs (configuration, coding, testing, installation) are capitalized. Operation and additional implementation stage costs (maintenance, troubleshooting) are expensed, and training is expensed whatever the stage. This mirrors the internal-use software model, which is the guidance it is most often confused with.\n\n**Short-term leases.** A lease whose maximum possible term, including options to extend, is 12 months or less is excluded: payments are simply expenses (or expenditures) as they come due. The backhoe's nine-month rental qualifies.\n\n**Governmental funds.** A governmental fund focuses on current financial resources, so it does not report the asset or the liability. At commencement it reports a capital outlay expenditure and an other financing source equal to the liability; each payment is then a debt service expenditure. Government-wide, the same contract produces amortization expense, interest expense, and a declining liability.",
+      "followups": [
+        "When would a lease asset be amortized over the useful life instead of the lease term?",
+        "How is data conversion treated among SBITA implementation costs?",
+        "How should the General Fund report the backhoe rental payments?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00049.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **Payments of $125,000 at the end of each year for five years** (**Equipment Lease Summary**, item 1). End-of-period payments call for the ordinary annuity factor, 4.329477.\n- **No readily determinable implicit rate; incremental borrowing rate of 5%** (item 3). This sets the discount rate.\n- **No purchase option or extension, and no prepayments, initial direct costs, or incentives** (item 2). The asset equals the liability, and amortization runs over the 5-year term.\n- **The first payment on December 31, Year 2.** Interest runs a full year, $27,059.\n- **The backhoe's nine-month term with no option to extend** (item 4). It is a short-term lease, so the $54,000 is expense.\n- **Subscription payments of $80,000 at year-end for three years,** nothing paid at commencement, and no incentives (**Permitting System Subscription**). The factor is 2.723248.\n- **The stage of each implementation cost.** Configuration, coding, and testing ($46,140) are capitalized; vendor selection, training, and troubleshooting ($25,500) are expensed.\n- **The three-year subscription term** against an IT life of at least five years. Amortization uses three years.\n\nFacts that are there to distract:\n\n- **The equipment's $590,000 fair value.** The liability is the present value of the payments, not fair value.\n- **The equipment's 10-year useful life.** The term is shorter, so it does not set amortization.\n- **The annuity due factors (4.545951 and 2.859410).** The payments are at the end of each period.\n- **The dates of the implementation costs** (Year 1 and Year 2). Costs in the initial implementation stage are capitalized even when paid before commencement; the stage, not the date, decides.\n- **\"Which the city controls the right to use.\"** It confirms the contract is a SBITA, but it changes no amount.\n- **The lessor's and vendor's names.** They identify the contracts only.",
+      "followups": [
+        "Why doesn't the $590,000 fair value of the equipment set the lease liability?",
+        "What if the backhoe contract had an option to extend for six more months?",
+        "Why is training expensed even though it came right after commencement?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00049.tbs-walkthrough": 1,
+    "TBS-BAR-00049.tbs-concepts": 1,
+    "TBS-BAR-00049.tbs-key-facts": 1
+  }
+}

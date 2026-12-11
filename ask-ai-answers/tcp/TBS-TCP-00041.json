@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00041",
+  "hash": "19053ed886ba",
+  "answers": [
+    {
+      "id": "TBS-TCP-00041.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Start with the **Operating Agreement Excerpts** and the **Member Capital and Basis Schedule**. Celia contributed Parcel 9 on March 15, 2022, at an agreed value of $400,000 when her basis was $150,000, so she brought in $250,000 of built-in gain. Section 4.4 says the Company uses the traditional method. The schedule gives Celia an outside basis of $190,000 and Dev $440,000, and says the Company has no liabilities. The three proposals are in the **Email from Managing Member**.\n\n**Proposal 1, gain allocated to Celia.** The Company's tax gain is $460,000 - $150,000 = $310,000. Section 704(c) gives the $250,000 built-in gain to Celia first, and only the $60,000 that the land gained after the contribution ($460,000 - $400,000) is shared 50/50. Celia: $250,000 + 50% × $60,000 = **$280,000**.\n\n**Proposal 1, gain allocated to Dev.** 50% × $60,000 = **$30,000**. Check: $280,000 + $30,000 = $310,000. Splitting the whole $310,000 equally, $155,000 each, is the mistake the item is built to catch.\n\n**Proposal 2, gain Celia recognizes in 2026.** A distribution to Dev on December 18, 2026, falls within 7 years of the March 15, 2022, contribution. Under §704(c)(1)(B), Celia recognizes the gain §704(c) would have allocated to her had the land been sold for its value at the distribution, $460,000 (the appraisal and Brightfield's offer). That is her $250,000 of built-in gain. The $60,000 of later appreciation is not §704(c) gain, so it stays out. She recognizes **$250,000** although she receives nothing.\n\n**Proposal 2, Dev's basis in Parcel 9.** Celia's gain raises the Company's basis in the land just before the distribution: $150,000 + $250,000 = $400,000. In a nonliquidating distribution Dev takes the Company's basis, limited to his outside basis. He receives no money and his basis is $440,000, so the limit does not bite: **$400,000**.\n\n**Proposal 2, Dev's outside basis after the distribution.** $440,000 - $400,000 = **$40,000**. He recognizes no gain, because he receives no money. (Celia's outside basis rises by her gain, to $440,000.)\n\n**Proposal 3, the $350,000 sale.** Compare book and tax:\n\n| | Book | Tax, traditional | Tax, remedial |\n|---|---:|---:|---:|\n| Company total | ($50,000) loss | $200,000 gain | $200,000 gain |\n| Celia | (25,000) | 200,000 | 225,000 |\n| Dev | (25,000) | 0 | (25,000) |\n\nThe book loss is $400,000 - $350,000 = $50,000, half to each member. The tax gain is $350,000 - $150,000 = $200,000. Dev's tax result should match his $25,000 book loss, but under the traditional method the Company can allocate only the tax items that exist, and the only one is a gain. That is the ceiling rule. All $200,000 goes to Celia, so enter **200,000** for Celia and **0** for Dev under the agreement.\n\n**Proposal 3 under the remedial method, Dev.** The remedial method creates a notional $25,000 tax loss for Dev, matching his book loss, and an equal notional gain for Celia, whose total becomes $225,000. Enter **-25,000**.\n\n**Celia's question.** Section 704(c)(1)(B) reaches distributions within 7 years of the contribution, so the answer is **After March 15, 2029 (7 years after the contribution)**. Two years is the disguised sale presumption, and 5 years is the S corporation built-in gains period.\n\nExam technique: for any §704(c) task, set out book and tax for each partner side by side before you allocate; the built-in gain and any ceiling rule shortfall fall out of that comparison.",
+      "followups": [
+        "How would curative allocations have handled Dev's missing $25,000 loss in Proposal 3?",
+        "What would Celia recognize if the land were distributed back to her instead of to Dev?",
+        "How would Proposal 2 change if Dev's outside basis were only $300,000?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00041.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Built-in gain at contribution.** A partner who contributes appreciated property recognizes nothing (§721), and the partnership takes her basis (§723). The partnership's books carry the property at its value, so a gap between book and tax opens on day one. Section 704(c)(1)(A) closes that gap by allocating the precontribution gain back to the contributor when the property is sold. Only the change in value after the contribution is shared under the agreement. Here the gap is $400,000 - $150,000 = $250,000, which is why Celia takes $280,000 of the $310,000 gain in Proposal 1.\n\n**The three methods and the ceiling rule.** Treas. Reg. §1.704-3 allows the traditional method, the traditional method with curative allocations, and the remedial method. The traditional method can allocate only tax items that actually exist (the ceiling rule). When the land falls below its contribution value, the sale produces a book loss but a tax gain, so the noncontributing partner bears part of the economic loss and gets no tax loss. That is Proposal 3: Dev's tax result is $0. The remedial method fixes the distortion with offsetting notional items, a $25,000 loss for Dev and $25,000 of gain for Celia. Curative allocations would need some other real tax item, which the Company does not have.\n\n**The 7-year rule for contributed property.** Without §704(c)(1)(B), a partnership could hand Celia's land to Dev and shift her built-in gain to him. Instead, a distribution of contributed property to another partner within 7 years makes the contributor recognize the §704(c) gain she would have been allocated on a sale at the property's value. It is limited to the built-in gain still left, so the $60,000 of later appreciation is not taxed to her. Her outside basis and the property's basis each rise by the gain.\n\n**Basis of distributed property.** In a nonliquidating distribution, the distributee takes the partnership's basis in the property, but not more than his outside basis less any money received (§732(a)), and his outside basis falls by that amount (§733). Dev's $440,000 is enough, so he takes $400,000 and is left with $40,000.\n\n**Rules it is confused with.** Section 737 is the mirror rule: it taxes the contributor when she receives other property within 7 years. The 2-year presumption belongs to disguised sales under §707(a)(2)(B). Neither changes this task.",
+      "followups": [
+        "How does §737 differ from §704(c)(1)(B) when Celia receives other property?",
+        "Why is the $60,000 of later appreciation left out of Celia's Proposal 2 gain?",
+        "When does the ceiling rule hurt the noncontributing partner on a depreciable asset?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00041.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The answers turn on a handful of facts, most of them in the operating agreement.\n\n- **Agreed value $400,000 and basis $150,000** (Agreement 3.1). They set the $250,000 built-in gain, which drives Celia's $280,000, her $250,000 under Proposal 2, and the ceiling rule in Proposal 3.\n- **Contribution on March 15, 2022** (Agreement 2.1 and 3.1). It puts the December 18, 2026, distribution inside the 7-year window and makes March 15, 2029, the end of it.\n- **The traditional method** (Agreement 4.4). It is why Dev gets $0 rather than a $25,000 loss on the $350,000 sale.\n- **The $460,000 value** (email and appraisal). It sets the post-contribution appreciation of $60,000 shared in Proposal 1. For Proposal 2 it confirms the value at distribution is above $400,000, so the whole $250,000 of built-in gain is still there to trigger.\n- **Dev's outside basis of $440,000** (capital schedule). It exceeds the $400,000 basis of the land, so the §732 limit does not apply and his remaining basis is $40,000.\n- **No liabilities** (capital schedule). No debt shifts in the distribution, so nothing else changes outside basis.\n- **The $350,000 price** (Proposal 3). It sits below the $400,000 book value but above the $150,000 tax basis, which is exactly when the ceiling rule bites.\n\nFacts that change nothing:\n\n- **The farm lease of about $19,000 a year**, and that it continues. Its income is shared equally and is the same for book and tax, and the task says to ignore income after November 30, 2026.\n- **The $95,000 of income and $55,000 of distributions per member.** They explain the outside bases, but the allocations depend only on the land's values and basis.\n- **The $480,000 money market account and Dev's role as managing member.** Neither enters any computation.\n- **Section 5.2's consent requirement and the plan to even up capital accounts next year.** They affect the members' economics, not the tax result of the distribution.\n- **Celia receiving nothing.** It does not prevent §704(c)(1)(B) gain; that is the point of the rule.",
+      "followups": [
+        "Would a $380,000 value at distribution change Celia's Proposal 2 gain?",
+        "Why does the lack of partnership liabilities matter in a property distribution?",
+        "What happens to the built-in gain if the land is distributed to Dev after March 2029?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00041.tbs-walkthrough": 1,
+    "TBS-TCP-00041.tbs-concepts": 1,
+    "TBS-TCP-00041.tbs-key-facts": 1
+  }
+}

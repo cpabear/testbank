@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00025",
+  "hash": "1c15d7c74432",
+  "answers": [
+    {
+      "id": "TBS-REG-00025.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Each K-1 item goes where Imogen would report it if she had earned or paid it herself. Use the **Schedule K-1 (Form 1120-S)** for the amounts and the **Email from Imogen Strand** for her own items and her situation.\n\n**Part 1: where reported**\n\n**Box 8a, net long-term capital gain, $9,000: Schedule D.** Capital gains keep their character when they pass through, so she nets this gain with her own capital gains and losses on Schedule D, on the line for gains from partnerships, S corporations, estates and trusts.\n\n**Box 9, net section 1231 gain, $4,200: Form 4797.** Section 1231 items are netted at the owner level, with her own §1231 items and the five-year lookback for net §1231 losses. Her email says she has none of her own, now or in the past five years, so the $4,200 leaves Form 4797 as a long-term capital gain and goes to Schedule D.\n\n**Box 12A, cash charitable contributions, $3,600: Schedule A.** A contribution is separately stated because each shareholder's deduction depends on her own AGI limits. She itemizes (email), so it goes on Schedule A, subject to the 0.5%-of-AGI floor that starts in 2026.\n\n**Box 16A, tax-exempt interest, $1,100: Form 1040, line 2a.** It is reported but not taxed, and it increases her stock basis.\n\n**Box 16C, nondeductible expenses, $700: not reported; reduces stock basis.** Penalties and the disallowed part of meals are deductible by no one, but they reduce basis.\n\n**Box 16D, distributions, $40,000: not reported; reduces stock basis.** The task says Coldwater has no accumulated earnings and profits, and the email says the distributions were less than her stock basis, so they are a tax-free return of basis. She is taxed on her share of income whether or not it is distributed.\n\n**Part 2: amounts**\n\n**Taxable interest (line 2b).** K-1 box 4 is portfolio interest, reported with her own: $1,800 + $650 = **2,450**. The $1,100 of tax-exempt interest stays on line 2a.\n\n**Qualified dividends (line 3a).** Box 5b plus her brokerage account's qualified dividends: $2,400 + $1,100 = **3,500**. Ordinary dividends on line 3b would be $3,000 + $1,300 = $4,300.\n\n**Net income from Coldwater on Schedule E, Part II.** Box 1 ordinary business income is $142,000. She works there full time, so she materially participates and it is nonpassive. The separately stated §179 deduction is figured on Form 4562 and claimed on the Schedule E line for the corporation: $142,000 - $6,000 = **136,000**. She has no other §179 deductions, and her business income easily covers the deduction, so neither owner-level limit cuts it.\n\n**Net earnings from self-employment.** An S corporation shareholder's share of income is not self-employment income, even when she works in the business. Her pay is the $85,000 of W-2 wages, already subject to payroll taxes. Enter **0**.\n\n| Response | Answer |\n|---|---|\n| Box 8a | Schedule D |\n| Box 9 | Form 4797 |\n| Box 12A | Schedule A |\n| Box 16A | Form 1040, line 2a |\n| Box 16C and Box 16D | Not reported; reduce stock basis |\n| Taxable interest | $2,450 |\n| Qualified dividends | $3,500 |\n| Schedule E, Part II | $136,000 |\n| Self-employment earnings | $0 |\n\n**Exam technique:** for each K-1 box, ask where the item would go if the shareholder had earned it directly, then add her own items of the same kind before you enter a total.",
+      "followups": [
+        "What would happen if Coldwater's $40,000 of distributions had exceeded Imogen's stock basis?",
+        "How would the box 9 gain be treated if Imogen had a net section 1231 loss two years ago?",
+        "Where would a box 1 loss go if Imogen did not materially participate in Coldwater?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00025.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests how an S corporation's results reach its shareholder's Form 1040, and why some items are reported separately.\n\n**Pass-through taxation.** An S corporation generally pays no income tax. Its income, deductions, and credits flow through to the shareholders pro rata, by shares and days held, and each shareholder is taxed on her share whether or not the corporation distributes cash (§1366).\n\n**Ordinary business income versus separately stated items.** Items that are treated the same way for every shareholder are netted into box 1. Items whose tax treatment can differ from one shareholder to the next are stated separately: capital gains (netted with the shareholder's own and taxed at preferential rates), §1231 gains (netted with her own §1231 items and the five-year lookback), charitable contributions (limited by her own AGI), the §179 deduction (subject to owner-level dollar and income limits), interest and dividends (portfolio income, and qualified dividends at capital gain rates), and tax-exempt interest. Each keeps its character and goes on the form where the shareholder would report it if she had earned it directly.\n\n**Stock basis.** A shareholder's stock basis rises with her share of income, tax-exempt income included, and falls with distributions, nondeductible expenses, and her share of losses and deductions, the §179 deduction included. Tax-exempt interest raises basis so that it is not taxed later as gain on a sale; nondeductible expenses lower basis so that they are not deducted later as a smaller gain.\n\n**Distributions.** For an S corporation with no accumulated earnings and profits, distributions are tax-free up to stock basis and reduce it; any excess is capital gain. A corporation with earnings and profits from C corporation years follows a more complex ordering, in which part of a distribution can be a taxable dividend, which is why the task states that Coldwater has none.\n\n**Self-employment tax.** A general partner's share of ordinary partnership income is self-employment income. An S corporation shareholder's share is not, even when she works in the business; instead the corporation must pay her reasonable compensation as W-2 wages. This is the contrast with partnerships most often tested.\n\n**Passive or nonpassive.** Box 1 income is nonpassive for a shareholder who materially participates, such as one who works in the business full time, and is reported in the nonpassive columns of Schedule E, Part II.",
+      "followups": [
+        "Why does a general partner pay self-employment tax on ordinary income but an S shareholder does not?",
+        "In what order are stock basis adjustments made when an S corporation also passes through a loss?",
+        "How are distributions taxed when an S corporation has earnings and profits from C corporation years?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-REG-00025.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **K-1 box amounts:** $9,000 in box 8a, $4,200 in box 9, $3,600 in box 12A, $1,100 in 16A, $700 in 16C, and $40,000 in 16D. Each box's code sets its form in Part 1.\n- **Box 4, $1,800, and box 5b, $2,400.** Added to her own interest and qualified dividends in Part 2.\n- **Her own $650 of interest and $1,100 of qualified dividends** (email). They complete the $2,450 and $3,500 totals.\n- **Box 1, $142,000, and box 11, $6,000.** Together they give the $136,000 on Schedule E.\n- **She works there full time** (email and task). Material participation makes the income nonpassive, and the work is paid as W-2 wages, so there is no self-employment income.\n- **No other §1231 items, now or in the past five years** (email). Confirms Form 4797 is where the box 9 gain is netted, with nothing to recapture as ordinary income.\n- **\"I will itemize my deductions again this year\"** (email). Puts the charitable contribution on Schedule A.\n- **No accumulated earnings and profits** (task) **and distributions less than her stock basis** (email). Together they make the $40,000 a nontaxable reduction of basis.\n\n**Facts there only to distract**\n\n- **Her 30% ownership.** The K-1 already shows her share; do not multiply again.\n- **W-2 wages of $85,000.** Reported as wages, not on Schedule E, and not part of the self-employment answer except to explain it.\n- **Box 5a ordinary dividends of $3,000** (and her $1,300 of ordinary dividends). They belong on line 3b, not 3a.\n- **Box 7, net short-term capital loss of $2,500.** It goes to Schedule D but no response asks about it.\n- **Box 17V, Section 199A information.** It feeds the QBI deduction, which this task does not ask about.\n- **She has owned the stock since 2019.** Holding period of the stock does not affect pass-through items.",
+      "followups": [
+        "Would Imogen's stock basis go up by the $9,000 long-term capital gain on the K-1?",
+        "How does the $6,000 section 179 deduction affect Imogen's stock basis?",
+        "Would the box 12A contribution be deductible at all if Imogen took the standard deduction?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00025.tbs-walkthrough": 1,
+    "TBS-REG-00025.tbs-concepts": 1,
+    "TBS-REG-00025.tbs-key-facts": 1
+  }
+}

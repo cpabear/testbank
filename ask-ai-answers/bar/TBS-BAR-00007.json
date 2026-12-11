@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00007",
+  "hash": "1e1da7e045a8",
+  "answers": [
+    {
+      "id": "TBS-BAR-00007.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Start with the physical flow in **Mixing Department Production Data**: 6,000 gallons in beginning work in process (30% converted) + 44,000 started = 50,000; 42,000 completed + 8,000 in ending work in process (75% converted) = 50,000. The note says materials go in at the start and conversion is added evenly, so materials and conversion need separate equivalent units. Costs are in **Mixing Department Cost Data**.\n\n**Part 1**\n\n**Equivalent units of conversion.**\n\n- Weighted average counts all work in the units completed and in ending inventory: 42,000 + 8,000 × 75% = **48,000**.\n- FIFO counts only May's work: finishing the beginning gallons, 6,000 × 70% = 4,200; starting and completing 42,000 - 6,000 = 36,000; and ending inventory, 8,000 × 75% = 6,000. Total **46,200**, which is 48,000 less the 1,800 equivalent units done in April (6,000 × 30%).\n\n**Cost per equivalent unit of conversion.**\n\n- Weighted average includes beginning inventory's conversion cost: ($12,120 + $98,400 + $225,000) ÷ 48,000 = $335,520 ÷ 48,000 = **6.99**.\n- FIFO uses May's cost only: ($98,400 + $225,000) ÷ 46,200 = $323,400 ÷ 46,200 = **7.00**.\n\nYou also need materials. Weighted average: 50,000 equivalent units (all gallons got their materials at the start), ($34,500 + $264,000) ÷ 50,000 = $5.97. FIFO: 36,000 + 8,000 = 44,000 equivalent units (the beginning gallons got theirs in April), $264,000 ÷ 44,000 = $6.00.\n\n**Cost of gallons transferred to Tinting.**\n\n- Weighted average: 42,000 × ($5.97 + $6.99) = 42,000 × $12.96 = **544,320**.\n- FIFO, in two layers:\n\n| Layer | Computation | Cost |\n|---|---|---:|\n| Beginning inventory, April cost | $34,500 + $12,120 | $46,620 |\n| Beginning inventory, May conversion | 4,200 × $7.00 | 29,400 |\n| Started and completed | 36,000 × ($6.00 + $7.00) | 468,000 |\n| **Transferred out** | | **$544,020** |\n\n**Cost of work in process, May 31.**\n\n- Weighted average: 8,000 × $5.97 = $47,760 + 6,000 × $6.99 = $41,940, total **89,700**.\n- FIFO: 8,000 × $6.00 = $48,000 + 6,000 × $7.00 = $42,000, total **90,000**.\n\nCheck both columns against the total cost to account for: $34,500 + $12,120 + $264,000 + $98,400 + $225,000 = $634,020. Weighted average: $544,320 + $89,700 = $634,020. FIFO: $544,020 + $90,000 = $634,020.\n\n**Part 2**\n\nThe answer is **\"FIFO reflects May's costs alone, while weighted average blends in the lower April cost of the work in beginning inventory.\"** April's conversion cost $12,120 ÷ 1,800 = about $6.73 per equivalent unit, less than May's $7.00. Weighted average pools that cheaper work with May's, pulling its rate to $6.99. The other choices reverse the facts: FIFO counts fewer equivalent units, and it is weighted average that includes the beginning cost.\n\n**Part 3**\n\nThe **Note from Controller** says the entry is made on the weighted average basis, and the gallons go on to Tinting for more work, not to finished goods. Debit **Work in Process - Tinting $544,320** and credit **Work in Process - Mixing $544,320**. The amount becomes Tinting's transferred-in cost.\n\nIn a process costing task, prove the report both ways: units in equal units out, and costs to account for equal costs accounted for.",
+      "followups": [
+        "How would Tinting compute its own equivalent units for the transferred-in cost?",
+        "Why are the FIFO equivalent units for materials 44,000 rather than 50,000?",
+        "When would weighted average and FIFO give the same cost per equivalent unit?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00007.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests process costing: equivalent units, cost per equivalent unit, and the difference between the weighted average and FIFO methods.\n\n**Why equivalent units.** In process costing, identical units flow through a department, so costs are averaged over output. But at month-end some units are only partly done. Equivalent units restate partial work as whole units: 8,000 gallons 75% converted are 6,000 equivalent units of conversion. Materials and conversion are counted separately because they are added at different points. Here materials go in at the start, so any gallon in process has all its materials, while conversion is added evenly, so work in process has only part of it.\n\n**Weighted average.** This method ignores the line between last period and this period. Equivalent units are units completed plus the equivalent units in ending inventory, and the cost per equivalent unit divides beginning inventory cost plus current cost by that total. Beginning inventory's cost and work are blended with May's.\n\n**FIFO.** This method treats beginning inventory as a separate layer finished first. Equivalent units count only the work done this period: completing beginning inventory, units started and completed, and ending inventory. The cost per equivalent unit uses current costs only. Units transferred out carry two layers: beginning inventory's prior cost plus the cost to finish it, and the started-and-completed units at the current rate.\n\n**How they differ.** The two methods differ only by the work and cost in beginning inventory. Weighted average equivalent units exceed FIFO's by the work done last period (1,800 here). If last period's cost per equivalent unit was lower than this period's, weighted average gives a lower rate, as in this task; if it was higher, weighted average gives a higher rate. With little beginning inventory or stable costs, the methods give nearly the same result. A common confusion is to think FIFO includes the beginning cost in the rate; it is the opposite.\n\n**Transferred-in costs.** In a multi-department process, completed units move to the next department, not to finished goods. The entry debits the next department's Work in Process and credits this one's. For Tinting, the $544,320 is a transferred-in cost, treated like a material added at the start of its process.",
+      "followups": [
+        "How would spoiled gallons change the equivalent unit computation?",
+        "Why is weighted average more common than FIFO in practice?",
+        "How are transferred-in costs handled in the next department's equivalent units?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00007.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **Beginning work in process: 6,000 gallons, 30% converted** (**Mixing Department Production Data**). The 30% sets the 1,800 equivalent units done in April, the gap between the methods, and the 70% left to finish in May under FIFO.\n- **Ending work in process: 8,000 gallons, 75% converted.** It gives 6,000 equivalent units of conversion under both methods.\n- **\"All materials ... are added at the start of the process.\"** Ending gallons have all their materials (8,000 equivalent units), and under FIFO the beginning gallons need none in May.\n- **\"No gallons were lost or spoiled.\"** Units started equal units accounted for, so there is no spoilage to compute.\n- **Beginning inventory costs, $34,500 of materials and $12,120 of conversion** (**Mixing Department Cost Data**). Weighted average puts them in the rates; FIFO keeps them as a separate layer. The $12,120 over 1,800 equivalent units ($6.73) explains Part 2.\n- **May's costs:** materials $264,000, direct labor $98,400 and overhead applied $225,000. Labor and overhead together are conversion cost.\n- **The Note from Controller:** Glenmoor uses weighted average, and the transfer entry is made on that basis. This decides that the entry is $544,320, not FIFO's $544,020.\n- **Completed gallons go to Tinting.** The transfer is to Work in Process - Tinting, not Finished Goods.\n\nFacts that change nothing:\n\n- **Tinting's conversion costs of $187,000.** They belong to the next department's report, not to Mixing's.\n- **The plant manager's interest in FIFO.** It explains why Part 1 asks for FIFO figures, but it does not change the method used for the entry.\n- **The 100% on the completed line.** Completed gallons are always fully converted; it is there for completeness.\n- **The names of the materials (resins, pigments and solvents).** They are all added at the start, which is the only thing that matters.",
+      "followups": [
+        "Why does the controller's note decide the journal entry amount?",
+        "What would change if conversion were 60% complete on the May 1 inventory?",
+        "Why is the Tinting Department's $187,000 not part of Mixing's costs?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00007.tbs-walkthrough": 1,
+    "TBS-BAR-00007.tbs-concepts": 1,
+    "TBS-BAR-00007.tbs-key-facts": 1
+  }
+}

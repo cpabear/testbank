@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00024",
+  "hash": "141495ed73a4",
+  "answers": [
+    {
+      "id": "TBS-FAR-00024.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "First set up the cost layers from the Inventory Activity exhibit and the Email from Chief Financial Officer. Every purchase was FOB shipping point, so freight Cinderhill pays is part of inventory cost. The March and August prices already include freight. The December lot costs $15,400 + $600 = $16,000, or $16,000 ÷ 400 = $40.00 a unit.\n\n| Layer | Units | Unit cost | Total |\n| --- | ---: | ---: | ---: |\n| Jan. 1 | 400 | $30.00 | $12,000 |\n| Mar. 12 | 800 | $33.00 | $26,400 |\n| Aug. 3 | 500 | $34.00 | $17,000 |\n| Dec. 4 | 400 | $40.00 | $16,000 |\n| Available | 2,100 | | $71,400 |\n\nUnits sold are 700 + 500 = 1,200, leaving 900, which agrees with the count. Under every method, ending inventory plus cost of goods sold must equal $71,400.\n\n**FIFO, periodic.** The 900 units left are the newest: 400 × $40 = $16,000 and 500 × $34 = $17,000. Ending inventory **$33,000**; cost of goods sold $71,400 - $33,000 = **$38,400**.\n\n**Weighted average, periodic.** One average for the year: $71,400 ÷ 2,100 = $34.00. Ending inventory 900 × $34 = **$30,600**; cost of goods sold 1,200 × $34 = **$40,800**.\n\n**LIFO, periodic.** Applied once at year-end, LIFO leaves the oldest costs on hand: 400 × $30 = $12,000 and 500 × $33 = $16,500. Ending inventory **$28,500**; cost of goods sold $71,400 - $28,500 = **$42,900**.\n\n**Moving average, perpetual.** Recompute the average after each purchase and cost each sale at the average on its date.\n\n| Date | Event | Units | Cost | Average |\n| --- | --- | ---: | ---: | ---: |\n| Mar. 12 | After purchase | 1,200 | $38,400 | $32.00 |\n| May 20 | Sale of 700 | (700) | ($22,400) | |\n| Aug. 3 | After purchase | 1,000 | $33,000 | $33.00 |\n| Oct. 15 | Sale of 500 | (500) | ($16,500) | |\n| Dec. 4 | After purchase | 900 | $32,500 | |\n\nEnding inventory **$32,500**; cost of goods sold $22,400 + $16,500 = **$38,900**.\n\n**LIFO, perpetual.** Each sale takes the newest units on hand at its date. The May 20 sale takes 700 March units, 700 × $33 = $23,100, leaving 100 March units and the 400 January units. The October 15 sale takes the 500 August units, $17,000. The December lot arrives after the last sale and stays in inventory. Ending inventory: 400 × $30 + 100 × $33 + $16,000 = $12,000 + $3,300 + $16,000 = **$31,300**. Cost of goods sold: $23,100 + $17,000 = **$40,100**.\n\nAs a check, each pair adds to $71,400: for example, $31,300 + $40,100 = $71,400.\n\nExam technique: build the layer table with freight added before you start, and check every method's two answers against goods available for sale.",
+      "followups": [
+        "Why does FIFO give the same result under periodic and perpetual systems?",
+        "How would each ending inventory change if the $600 of freight were expensed?",
+        "Why can periodic LIFO charge the December lot to cost of goods sold?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00024.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "A cost flow assumption decides which costs leave inventory as cost of goods sold and which stay on the balance sheet. The units are the same under every method; only the costs attached to them change. The total is fixed: goods available for sale, $71,400 here, is split between ending inventory and cost of goods sold.\n\n**What inventory costs.** Inventory includes every cost of bringing goods to their location and condition for sale. Under FOB shipping point the buyer owns goods in transit and bears the freight, so freight-in is added to the lot's cost. That makes the December units $40.00, not $38.50. Selling costs, such as commissions, and occupancy costs, such as showroom rent, are period expenses, never inventory.\n\n**FIFO** assumes the oldest units are sold first, so ending inventory holds the newest costs. Because the oldest units leave first whenever you look, periodic and perpetual FIFO give the same result.\n\n**Weighted average (periodic)** divides the cost of goods available for the year by the units available and applies that one average to units sold and units on hand.\n\n**Moving average (perpetual)** recomputes the average after each purchase, so each sale is costed at the average on its date. Later purchases do not change an earlier sale's cost.\n\n**LIFO** assumes the newest units are sold first. Under a **periodic** system it is applied once at year-end, so cost of goods sold can include purchases made after the last sale, like the December lot. Under a **perpetual** system each sale can take only units on hand at its date. That is why periodic LIFO produces the higher cost of goods sold here.\n\n**Rising prices** put the methods in a familiar order: FIFO gives the highest ending inventory and the lowest cost of goods sold, periodic LIFO the opposite, and the other methods fall between. Unit costs here rise from $30 to $40, so the pattern holds.\n\nThe rule most often confused with these is the LIFO conformity rule: a company that uses LIFO for its tax return must also use it in its financial statements. It matters to the board's choice of method, but it changes none of the amounts you compute.",
+      "followups": [
+        "What does the LIFO conformity rule require of a company?",
+        "Which method reports the highest gross profit when prices are rising?",
+        "Why are sales commissions not part of the cost of inventory?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00024.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **The $600 of freight on the December 4 lot** (CFO's email). With FOB shipping point it is part of inventory cost, raising the lot from $15,400 to $16,000, or $40.00 a unit. It changes every answer except periodic LIFO's ending inventory, which holds no December units.\n- **Freight included in the March and August unit prices.** Nothing is added to those lots.\n- **The dates of the sales and purchases** in the Inventory Activity exhibit. They matter only for the perpetual methods: the May sale follows only the March purchase, and the October sale follows the August purchase. The December lot arrives after the last sale, so under the perpetual methods it stays in ending inventory.\n- **Beginning inventory of 400 units at $30,** the same under every method, as the CFO notes.\n- **The count of 900 units,** which agrees with the records, so there is no shrinkage to account for.\n\nThe facts that change nothing:\n\n- **Selling prices of $58 and $60.** They set revenue, not inventory or cost of goods sold.\n- **Sales commissions of 5% and showroom rent of $4,200.** Both are period expenses, not inventory costs.\n- **The LIFO conformity rule.** It bears on the choice of method, not on any amount.\n- **The purchase of beginning inventory in December, Year 1.** It explains the $30 layer but adds nothing.\n- **\"Its only product in this line.\"** It confirms that all units are interchangeable K-50s, which the methods already assume.",
+      "followups": [
+        "What if the December lot had been shipped FOB destination instead?",
+        "Could the $4,200 of showroom rent ever be included in inventory?",
+        "How would perpetual LIFO change if the December lot arrived before October 15?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00024.tbs-walkthrough": 1,
+    "TBS-FAR-00024.tbs-concepts": 1,
+    "TBS-FAR-00024.tbs-key-facts": 1
+  }
+}

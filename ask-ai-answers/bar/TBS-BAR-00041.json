@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00041",
+  "hash": "1123d988b9ae",
+  "answers": [
+    {
+      "id": "TBS-BAR-00041.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Cash-settled SARs are a liability award, so every number in this task comes from one rule: at each reporting date, the liability equals the SARs still outstanding × the current fair value per SAR × the share of the service period completed. Each year's expense is whatever change brings the liability to that amount, plus any cash paid out.\n\n**Part 1: SAR liability**\n\nTake the SAR counts from the **SAR Rollforward**, the fair values from the **Valuation Summary**, and the three-year cliff vesting from item 3 of the **SAR Plan Terms**.\n\n| Date | SARs outstanding | Fair value | Service completed | Liability |\n| --- | --- | --- | --- | --- |\n| December 31, Year 1 | 24,000 | $10.00 | 1/3 | $80,000 |\n| December 31, Year 2 | 22,500 | $12.00 | 2/3 | $180,000 |\n| December 31, Year 3 | 22,000 | $7.50 | 3/3 | $165,000 |\n| December 31, Year 4 | 14,000 | $15.00 | 3/3 | $210,000 |\n\n- **December 31, Year 1.** 24,000 × $10.00 × 1/3 = **$80,000**. The $8.50 grant-date fair value is not used: only an equity award is measured once at the grant date.\n- **December 31, Year 2.** Item 6 of the plan terms says forfeitures are accounted for as they occur, so the 1,500 SARs forfeited in Year 2 drop out now: 22,500 × $12.00 × 2/3 = **$180,000**.\n- **December 31, Year 3.** The SARs vested that day, so the full fair value is recognized: 22,000 × $7.50 = **$165,000**.\n- **December 31, Year 4.** The 8,000 SARs exercised that day were paid in cash (note under the rollforward), so only 14,000 remain. Vested SARs stay a liability, remeasured until settled: 14,000 × $15.00 = **$210,000**.\n\n**Part 2: Compensation expense**\n\n- **Year 2.** Expense is the change in the cumulative cost: $180,000 - $80,000 = **$100,000**. That one figure already nets the added cost from the higher fair value against the reversal of Year 1 cost on the forfeited SARs.\n- **Year 4.** Two things happened: 8,000 SARs were settled for cash and the remaining 14,000 were remeasured. Cash paid on exercise is the intrinsic value, 8,000 × ($52 - $40) = $96,000 (share price from the **Valuation Summary**, base price from item 2 of the plan terms). Expense = cash paid $96,000 + ending liability $210,000 - beginning liability $165,000 = **$141,000**. Another way to see it: just before settlement, the liability is 8,000 × $12 + 14,000 × $15 = $306,000, and $306,000 - $165,000 = $141,000.\n\n**Part 3: Journal entries**\n\n**1. Remeasurement at December 31, Year 3.** The liability falls from $180,000 to $165,000, a $15,000 decrease, because the fair value per SAR fell from $12.00 to $7.50.\n\n| Account | Debit | Credit |\n| --- | --- | --- |\n| SAR liability | $15,000 | |\n| Compensation expense | | $15,000 |\n\nThe credit goes to compensation expense, not to \"Gain on remeasurement of SARs\" and not to other comprehensive income: the cumulative cost of a liability award follows its fair value up or down until settlement.\n\n**2. Cash paid on exercise at December 31, Year 4.** The task tells you the remeasurement is already recorded, so the liability for the 8,000 exercised SARs already equals their $96,000 intrinsic value.\n\n| Account | Debit | Credit |\n| --- | --- | --- |\n| SAR liability | $96,000 | |\n| Cash | | $96,000 |\n\nNo equity accounts are touched, because item 5 of the plan terms says the plan pays only in cash.\n\n**Exam technique:** for any liability award, build the liability table first (units × current fair value × fraction of service), then get each year's expense as the change in the liability plus cash paid.",
+      "followups": [
+        "Why is the Year 3 decrease a reduction of expense instead of a gain?",
+        "How would the answers change if Corliss were nonpublic and elected intrinsic value?",
+        "What entry records the Year 4 remeasurement before the cash payment?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00041.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Equity award versus liability award.** ASC 718 sorts share-based pay into two classes. If the company will settle in shares, the award is equity: it is measured once, at grant-date fair value, and never remeasured. If the company must (or can be required to) settle in cash, the award is a liability, because the company owes cash whose amount depends on its share price. Corliss's SARs pay only cash (item 5 of the plan terms), so they are liabilities.\n\n**Remeasurement until settlement.** A liability award is remeasured at each reporting date until it is settled. The cumulative cost at any date is the current fair value × the share of the requisite service period completed. Before vesting that share is a fraction (1/3, then 2/3 here); after vesting it is 100%. Remeasurement does not stop at vesting: Corliss keeps remeasuring the unexercised SARs in Year 4 and beyond, until they are exercised or expire in Year 7. Every change goes to compensation cost, which is why Year 3 shows a $15,000 reduction of expense rather than a gain.\n\n**Fair value, not intrinsic value.** Corliss is a public business entity, so it measures the liability at fair value. A nonpublic entity may elect to measure all of its liability awards at intrinsic value instead, which is the most common confusion in this topic. Intrinsic value does appear here once: at exercise, the fair value of a SAR being exercised equals its intrinsic value, because no time value is left. That is why the $96,000 paid equals 8,000 × ($52 - $40).\n\n**Forfeitures.** An entity either estimates forfeitures or accounts for them as they occur. Corliss uses the second policy, so SARs drop out of the measurement in the period the employee leaves, and the remeasurement automatically reverses the cost recognized for them earlier. Under an estimate policy, the Year 1 measurement would already have been reduced for expected departures.\n\n**Total cost equals cash paid.** Over the life of a cash-settled award, total compensation cost equals the cash the company ultimately pays. The yearly expense pattern is simply the path of the liability toward that cash, which is why expense can be negative in a year when the share price falls.\n\n**Settlement.** When SARs are exercised, the remeasured liability for them is paid off in cash with no further expense and no effect on equity. Contrast an equity-classified SAR settled in shares, where the credit goes to common stock and additional paid-in capital.",
+      "followups": [
+        "How would these SARs be measured if they were settled in shares?",
+        "Why does the fair value of an exercised SAR equal its intrinsic value?",
+        "How would estimating forfeitures change the Year 1 liability?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00041.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **\"The plan does not permit settlement in shares\"** (item 5, **SAR Plan Terms**). This makes the SARs a liability award, remeasured at every reporting date. Treat them as equity and every answer changes.\n- **\"A public business entity\"** (the task). It requires fair value. A nonpublic entity could elect intrinsic value.\n- **Cliff vesting on December 31, Year 3** (item 3). This sets the service fractions: 1/3 in Year 1, 2/3 in Year 2, and 100% from Year 3 on.\n- **Fair values per SAR at each year-end** (**Valuation Summary**): $10.00, $12.00, $7.50 and $15.00. These, not the share prices, measure the liability for SARs still outstanding.\n- **The closing share price of $52 on December 31, Year 4,** with the $40 base price (item 2). Together they give the $12 intrinsic value paid on the 8,000 SARs exercised, $96,000.\n- **Forfeitures accounted for as they occur** (item 6) and the counts in the **SAR Rollforward**: 22,500 at the end of Year 2, 22,000 at the end of Year 3, and 14,000 after the Year 4 exercises.\n- **All 8,000 SARs exercised and paid on December 31, Year 4** (note under the rollforward). This is why the Year 4 liability is for 14,000 SARs and why Year 4 expense includes the cash paid.\n\nFacts that change nothing:\n\n- **The $8.50 grant-date fair value.** It would measure an equity award. A liability award is remeasured, so the grant-date value never enters a computation.\n- **The Black-Scholes-Merton inputs** (volatility of 32%, a risk-free rate of 4.1%, an expected term of 1.8 years). The fair values are given; the inputs only show how they were estimated.\n- **The exercise window through Year 7.** It explains why vested SARs are still outstanding, but no amount depends on the expiry date.\n- **The 48 managers and 500 SARs each.** Only the total number of SARs matters.\n- **The share prices at Years 1 to 3.** They give intrinsic values, which a public entity does not use for SARs that are still outstanding.",
+      "followups": [
+        "Why is the $8.50 grant-date fair value never used?",
+        "What would change if the 8,000 SARs had been exercised on December 1, Year 4?",
+        "Do the 1,500 forfeited SARs affect Year 1 expense?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00041.tbs-walkthrough": 1,
+    "TBS-BAR-00041.tbs-concepts": 1,
+    "TBS-BAR-00041.tbs-key-facts": 1
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00017",
+  "hash": "1f02b6422f65",
+  "answers": [
+    {
+      "id": "TBS-BAR-00017.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "**Part 1: the actions.** Read each exposure in the Treasury Exposure Report against the Risk Committee Minutes: hedge only to reduce risk, use derivatives only for specific receivables, payables, purchases and borrowings, manage the reserve portfolio through the bonds it holds, and expect interest rates to rise.\n\n- **Euro receivable and payable.** Calloway receives €4,000,000 and pays €1,500,000 on the same date, a net asset of €2,500,000 that loses value if the euro weakens. Choose **Sell euros under a 90-day forward contract**, which locks in $1.09 a euro on the net amount.\n- **Variable-rate term loan.** Rising SOFR raises Calloway's interest. Choose **Enter a swap to pay fixed and receive SOFR**: the SOFR received offsets the SOFR paid on the loan.\n- **July wheat purchases.** A future buyer loses if prices rise. Choose **Buy wheat futures contracts**, which gain when wheat rises.\n- **Reserve bond portfolio.** Rising yields lower bond prices, and more so the longer the duration. The policy keeps derivatives for specific transactions and borrowings and manages the portfolio through its bonds, so choose **Shift the portfolio to bonds with a shorter duration**.\n- **September-October shortfall.** This is liquidity risk, and Calloway has no committed facility. Choose **Arrange a committed revolving credit facility**; the bank's $5,000,000 offer in the Market Quotes covers the $3,000,000 gap.\n\n**Part 2: the amounts.**\n\n- **Euros to sell forward.** The policy hedges net: €4,000,000 - €1,500,000 = **2,500,000**. Selling the gross €4,000,000 would leave Calloway short €1,500,000.\n- **Unhedged loss at $1.04.** The euro falls $1.10 - $1.04 = $0.06 from today's spot rate. The receivable loses €4,000,000 × $0.06 = $240,000, and the payable costs €1,500,000 × $0.06 = $90,000 less. Net loss: **150,000**, which is €2,500,000 × $0.06.\n- **Interest cost with the swap.**\n\n| Leg | Rate |\n|---|---|\n| Pay on the loan | SOFR + 1.75% |\n| Receive on the swap | SOFR, which offsets the loan's SOFR |\n| Pay on the swap | 4.10% fixed |\n| Net cost | 1.75% + 4.10% = 5.85% |\n\n  $20,000,000 × 5.85% = **1,170,000**, whatever SOFR does. Today's 3.60% does not enter.\n- **Net cost of the wheat.** Futures bought on March 31 are more than 60 days before the July purchase, so the policy allows two-thirds of 600,000 = 400,000 bushels. Calloway pays 600,000 × $6.90 = $4,140,000 for the wheat and gains 400,000 × ($6.90 - $6.20) = $280,000 on the futures: **3,860,000**. In effect, 400,000 bushels cost $6.20 and 200,000 cost $6.90. The $6.40 spot price plays no part.\n- **Decline in the reserve portfolio.** Change in value ≈ -modified duration × change in yield × value = -4.0 × 0.015 × $5,000,000 = -$300,000, entered as **300,000** because the task asks for positive numbers.\n\nExam technique: for each exposure, ask first what loses money if the market moves the way you fear, then take the position that gains in that same move, and check it against the stated policy.",
+      "followups": [
+        "How many dollars would Calloway receive on June 29 if it sells €2,500,000 forward at $1.09?",
+        "What would the wheat hedge gain or lose if wheat fell to $5.90 in July?",
+        "Why do the SOFR legs of the loan and the swap cancel?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00017.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "Financial risk management offsets an exposure with a position that gains when the exposure loses, within the limits the board sets.\n\n**Currency risk.** A receivable in a foreign currency loses dollar value if that currency weakens, and a payable in the same currency gains. Exposures in one currency on one date offset naturally, so only the net is hedged. A net asset is hedged by selling the currency forward, which fixes the dollar amount at the forward rate. Hedging the gross amount would create an exposure in the opposite direction.\n\n**Interest rate risk on debt.** Variable-rate debt costs more when rates rise. A swap in which the borrower pays fixed and receives the floating rate turns the loan into synthetic fixed-rate debt: the floating receipt offsets the floating payment, leaving the loan's spread plus the swap's fixed rate. Receiving fixed and paying floating does the opposite, and suits a holder of fixed-rate debt who expects rates to fall.\n\n**Commodity price risk.** A company that will buy a commodity loses when its price rises. A long hedge, buying futures, gains when the price rises. A producer or a holder of inventory, who loses when prices fall, sells futures. At delivery the futures price converges to the spot price, so the hedged quantity effectively costs the futures price.\n\n**Interest rate risk on bonds held.** Bond prices move opposite to yields. Modified duration approximates the percentage change in price for a one-point change in yield: change in value ≈ -modified duration × change in yield × value. A shorter duration means a smaller loss when yields rise.\n\n**Liquidity risk.** The risk of being unable to pay obligations when they come due. It is managed with cash reserves and committed borrowing capacity, not with derivatives, which manage price risk. A committed facility obliges the bank to lend, in return for a fee on the unused amount; an uncommitted line can be withdrawn just when it is needed.\n\n**Policy as part of the answer.** Enterprise risk management sets a risk appetite and policies, and the right action is the one that fits them. Here the policy requires net currency hedges, caps an early commodity hedge at two-thirds, and keeps derivatives away from the reserve portfolio, which rules out a swap there even though one would offset the rate risk.",
+      "followups": [
+        "When would a receive-fixed, pay-SOFR swap be the right hedge?",
+        "Why is a committed facility better than an uncommitted line for liquidity risk?",
+        "How accurate is the duration estimate for a large change in yields?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00017.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "Facts that decide the answers:\n\n- **Both euro amounts are due June 29** (Treasury Exposure Report) and **currency exposures are hedged net** (Minutes, item 3): the hedge is a forward sale of €2,500,000.\n- **Spot of $1.10 and the $1.04 in the task**: the $0.06 fall on the net €2,500,000 gives the $150,000 loss.\n- **SOFR + 1.75% on $20,000,000** (Exposure Report) and **pay 4.10% fixed and receive SOFR** (Market Quotes): the 5.85% fixed cost and $1,170,000.\n- **The treasurer expects SOFR and bond yields to rise** (Minutes, item 2): it points to the pay-fixed swap and the shorter duration.\n- **600,000 bushels to be bought in July** (Exposure Report), **July futures at $6.20** (Market Quotes), and **the two-thirds limit on a hedge placed more than 60 days ahead** (Minutes, item 3): 400,000 bushels hedged and $280,000 gained at $6.90.\n- **Modified duration of 4.0 on $5,000,000** (Exposure Report): the $300,000 decline for a 1.5-point rise.\n- **Derivatives only for specific receivables, payables, purchases and borrowings, with the portfolio managed through its bonds** (Minutes, item 3): no swap for the reserve portfolio.\n- **A shortfall of up to $3,000,000 and no committed facility** (Exposure Report), with **the bank's $5,000,000 committed offer** (Market Quotes): the liquidity answer.\n\nFacts that change nothing:\n\n- **SOFR of 3.60% today**: the SOFR legs cancel in the swap.\n- **Wheat spot of $6.40**: the hedge gain is measured from the futures price.\n- **The 90-day forward rate of $1.09**: the rate the hedge would lock in, but the unhedged loss is measured from today's spot.\n- **Wheat priced in U.S. dollars**: the wheat carries no currency risk.\n- **The facility's SOFR + 2.00% and its 0.25% commitment fee**: costs to weigh, not part of any computed answer.\n- **The buyer and supplier being German and Dutch**: both exposures are in euros, so they net.",
+      "followups": [
+        "Why does the 60-day rule limit the wheat hedge to 400,000 bushels?",
+        "Why is a swap not allowed for the reserve bond portfolio?",
+        "What would the 0.25% commitment fee cost Calloway in a year with no draws?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00017.tbs-walkthrough": 1,
+    "TBS-BAR-00017.tbs-concepts": 1,
+    "TBS-BAR-00017.tbs-key-facts": 1
+  }
+}

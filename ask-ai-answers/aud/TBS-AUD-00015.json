@@ -1,0 +1,47 @@
+{
+  "question": "TBS-AUD-00015",
+  "hash": "0ca17cb9720a",
+  "answers": [
+    {
+      "id": "TBS-AUD-00015.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "For each client, take three steps with the **Firm Materiality Policy**: pick the row of the table whose conditions fit, settle the figure to apply the percentage to (the forecast if the team found it reasonable, annualized results if there is no forecast, less any unusual or infrequent item not expected to recur), then multiply and leave the result unrounded. The facts are in the **Client Planning Data**.\n\n**Oakhollow Machine Works Inc.** A for-profit company. Its forecast pretax income includes a $1,260,000 gain on the sale of its only surplus warehouse, an infrequent item not expected to recur, so exclude it: $4,860,000 - $1,260,000 = $3,600,000. That is 5.9% of revenue ($3,600,000 ÷ $61,200,000), well above 2%, and Oakhollow earned $3,700,000 and $3,550,000 in the two preceding years, so earnings are stable. Benchmark: **Income before income taxes**. Materiality: $3,600,000 × 5% = **$180,000**. Using the unadjusted $4,860,000 gives $243,000, the main trap.\n\n**Lumenhall Analytics Inc.** Forecast pretax income of $85,000 is 0.35% of revenue ($85,000 ÷ $24,600,000), below 2%, and Lumenhall lost $410,000 in Year 1. Either fact sends it to the second row. Benchmark: **Total revenue**. Materiality: $24,600,000 × 0.5% = **$123,000**. Five percent of pretax income would give $4,250, a materiality too small to mean anything.\n\n**Harrowgate Income Fund LP.** An investment fund, whose users focus on the assets it holds. Benchmark: **Total assets**. Materiality: $86,400,000 × 0.5% = **$432,000**. Net assets of $84,100,000 would give $420,500, but total equity is not this policy's benchmark for a fund, and net investment income is not used.\n\n**Wrenbrook Literacy Foundation.** A nongovernmental not-for-profit entity, so the policy calls for **Total expenses**. Materiality: $7,840,000 × 1% = **$78,400**. Revenue and support of $8,300,000 would give $83,000, and total assets play no part.\n\n**Corvina Packaging Co.** Pretax income for nine months is 6% of revenue ($2,430,000 ÷ $40,500,000), and Corvina earned $3,180,000 in Year 1 and $2,960,000 the year before, so the first row applies: **Income before income taxes**. Management prepares no forecast and sales are steady, so annualize: $2,430,000 ÷ 9 × 12 = $3,240,000, consistent with prior years. Materiality: $3,240,000 × 5% = **$162,000**. The nine months alone would give $121,500.\n\n| Client | Benchmark | Base | % | Materiality |\n|---|---|---:|---:|---:|\n| Oakhollow | Pretax income | $3,600,000 | 5% | $180,000 |\n| Lumenhall | Total revenue | $24,600,000 | 0.5% | $123,000 |\n| Harrowgate | Total assets | $86,400,000 | 0.5% | $432,000 |\n| Wrenbrook | Total expenses | $7,840,000 | 1% | $78,400 |\n| Corvina | Pretax income | $3,240,000 | 5% | $162,000 |\n\nTotal equity is the one benchmark in the list that no client uses; it is there for candidates who treat a fund's net assets as its benchmark.\n\n**Exam technique:** before multiplying, write down the base figure and why you adjusted it (excluded, annualized, or taken from the forecast); most wrong answers in materiality tasks come from the base, not the percentage.",
+      "followups": [
+        "Would Oakhollow's materiality change if the warehouse sale were part of a regular program?",
+        "How should Corvina's materiality be set if its sales peaked in the fourth quarter?",
+        "Why does Lumenhall's Year 1 loss matter when its Year 2 forecast is a profit?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-AUD-00015.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests how an auditor sets materiality for the financial statements as a whole under AU-C 320.\n\n**What materiality is.** Misstatements are material if there is a substantial likelihood that, individually or in the aggregate, they would influence the judgment of reasonable users of the financial statements. The auditor sets an amount in planning so that it can decide what to test and, at the end, judge whether the uncorrected misstatements matter.\n\n**Benchmark and percentage.** The usual method applies a percentage to a benchmark that reflects what users focus on. AU-C 320 prescribes neither, so firms publish guidelines, and this task gives you the firm's. The logic behind them is what the exam tests:\n\n- **Pretax income** for profitable for-profit entities with stable earnings, because investors and lenders focus on earnings.\n- **Revenue** when earnings are near zero or volatile, because a percentage of a tiny or negative number gives a meaningless amount (Lumenhall).\n- **Total assets** for investment funds and similar entities, whose users care about the assets held (Harrowgate).\n- **Total expenses** for not-for-profit entities, whose donors and grantors care about spending on programs (Wrenbrook).\n\n**Choosing the figure.** Materiality is set before year end, so the auditor works from the best data available: a forecast the team has found reasonable, or results for part of the year annualized when the business is not seasonal (Corvina). It also adjusts the figure when one item makes the year unrepresentative. A gain on selling the only surplus warehouse will not recur, so including it would set materiality higher than users' focus on ongoing earnings justifies (Oakhollow). This adjustment is called normalizing.\n\n**Judgment, then documentation.** The amounts, the benchmark, the percentage and the reasons are documented, and the amount is revised later if information arises that would have led to a different amount at the start, such as actual results that differ from the forecast.\n\n**What it is not.** Overall materiality is not performance materiality, which is set lower to plan the procedures, and it is not the clearly trivial amount, below which misstatements are not accumulated. Do not round, and do not confuse net assets (equity) with total assets: they are different benchmarks with different users.",
+      "followups": [
+        "When should materiality be revised after it is set in planning?",
+        "How would performance materiality be set from these amounts?",
+        "Why do users of a not-for-profit focus on expenses rather than net assets?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-AUD-00015.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The deciding facts are the conditions in the policy and one or two figures for each client.\n\n- **The policy table's conditions.** \"Less than 2% of revenue, or ... a pretax loss in either of the two preceding years\" sends a for-profit client to revenue; \"investment fund\" sends Harrowgate to total assets; \"Not-for-profit entity\" sends Wrenbrook to total expenses.\n- **The policy bullets.** Exclude unusual or infrequent items not expected to recur; use a reasonable forecast, or annualize when there is none; do not round.\n- **Oakhollow's $1,260,000 gain on \"its only surplus warehouse.\"** It is the item to exclude, taking the base from $4,860,000 to $3,600,000.\n- **Lumenhall's $85,000 forecast and its $410,000 loss in Year 1.** Each alone triggers the revenue benchmark.\n- **Harrowgate is \"an investment fund.\"** It decides the benchmark; its total assets of $86,400,000 are the base.\n- **Wrenbrook is \"a nongovernmental not-for-profit entity\"** with total expenses of $7,840,000.\n- **Corvina: steady sales, no forecasts, nine months of results.** These call for annualizing $2,430,000 to $3,240,000.\n\nFacts that change nothing:\n\n- **Oakhollow's forecast total assets of $38,500,000** and **Lumenhall's $19,800,000.** Neither is a fund, so total assets is not their benchmark.\n- **Harrowgate's net assets of $84,100,000 and net investment income of $3,900,000.** They invite the total equity or an income benchmark, which the policy does not use for a fund.\n- **Wrenbrook's revenue and support of $8,300,000 and total assets of $12,500,000.** Not the not-for-profit benchmark.\n- **Corvina's and Oakhollow's prior-year pretax income.** They confirm stable earnings and no recent losses, but they are not the base: the base is this year's forecast or annualized figure.\n- **The industries** (machine tools, software, packaging). They give context but decide nothing.",
+      "followups": [
+        "Why is net assets not the benchmark for Harrowgate Income Fund?",
+        "What would Corvina's materiality be without annualizing the nine months?",
+        "Which fact would make Oakhollow's gain part of the base instead of excluded?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-AUD-00015.tbs-walkthrough": 1,
+    "TBS-AUD-00015.tbs-concepts": 1,
+    "TBS-AUD-00015.tbs-key-facts": 1
+  }
+}

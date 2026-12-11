@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00049",
+  "hash": "128136417470",
+  "answers": [
+    {
+      "id": "TBS-TCP-00049.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "A sole proprietorship is sold asset by asset. Allocate the price under §1060 using the **Asset Purchase Agreement Excerpts** and **Schedule A: Appraised Values**, then compute each gain with the **Seller's Tax Basis Records**.\n\n**Part of the price allocated to goodwill (Class VII).** The residual method fills each class up to its value, in order, and the rest is goodwill.\n\n| Class | Assets | Amount |\n|---|---|---:|\n| I | Cash (Odalys keeps it, section 1.1) | $0 |\n| III | Accounts receivable | 60,000 |\n| IV | Inventory | 90,000 |\n| V | Equipment $210,000, building $380,000, land $120,000 | 710,000 |\n| VI | Covenant not to compete (section 2.3) | 50,000 |\n| | Classes I to VI | 910,000 |\n| VII | Goodwill, $1,200,000 - $910,000 | 290,000 |\n\nEnter **290,000**. Schedule A's note says the customer relationships, telephone numbers and website have no value apart from goodwill, so nothing else sits in Class VI.\n\n**Gain on the equipment.** $210,000 - $140,000 = **$70,000**.\n\n**Gain on the building.** $380,000 - $255,000 = **$125,000**. Of this, the lesser of the gain or the $95,000 of straight-line depreciation, $95,000, is unrecaptured §1250 gain.\n\n**Total ordinary income.**\n\n| Asset | Price | Basis | Gain | Character |\n|---|---:|---:|---:|---|\n| Receivables | $60,000 | $0 | $60,000 | Ordinary |\n| Inventory | 90,000 | 70,000 | 20,000 | Ordinary |\n| Equipment | 210,000 | 140,000 | 70,000 | §1245 recapture |\n| Building | 380,000 | 255,000 | 125,000 | §1231 |\n| Land | 120,000 | 100,000 | 20,000 | §1231 |\n| Covenant | 50,000 | 0 | 50,000 | Ordinary |\n| Goodwill | 290,000 | 0 | 290,000 | Long-term capital |\n| Total | 1,200,000 | 565,000 | 635,000 | |\n\nOrdinary income = $60,000 + $20,000 + $70,000 + $50,000 = **$200,000**.\n\n**Character of each gain.**\n\n- **Accounts receivable: Ordinary income, not recapture.** A cash-method business has not reported its receivables, so they have no basis and collecting them through the sale is ordinary income. They were never depreciated.\n- **Printing and finishing equipment: Ordinary income from §1245 recapture.** The $70,000 gain is less than the $160,000 of depreciation, so all of it is recaptured.\n- **Building: §1231 gain.** Straight-line depreciation leaves no §1250 recapture, so the whole $125,000 is §1231 gain, $95,000 of it unrecaptured §1250 gain. With no §1231 losses or lookback, it is taxed as long-term capital gain.\n- **Covenant not to compete: Ordinary income, not recapture.** It pays her to stay out of the business, like compensation.\n- **Goodwill: Long-term capital gain.** Goodwill Odalys built since 2005 is a capital asset with no basis, never amortized.\n\n**Effect of moving $150,000 to the covenant.** **Odalys would turn $150,000 of long-term capital gain into ordinary income, and Lattice would still amortize both amounts over 15 years.** A covenant entered into in acquiring a business is a §197 intangible, amortized over 15 years whatever its term, just like goodwill, so Lattice gains nothing and Odalys loses the rate difference. Her bookkeeper's $635,000 is the right total gain, but only $435,000 of it ($125,000 + $20,000 + $290,000) is §1231 or capital gain.\n\nExam technique: build the allocation table and the gain table before answering any character question; the totals check each other, and the price less total basis must equal total gain.",
+      "followups": [
+        "How much of Odalys's gain is taxed at up to 25% as unrecaptured §1250 gain?",
+        "How would the allocation change if Schedule A valued the customer list at $80,000?",
+        "What would happen if the price were below the total of the Class I to VI values?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00049.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**A business is a bundle of assets.** When a sole proprietor sells her business, the law treats it as a sale of each asset, not of one capital asset called \"the business.\" Each asset's gain takes its own character, so one sale can produce ordinary income, recapture, §1231 gain and capital gain at once.\n\n**The residual method of §1060.** Buyer and seller allocate the price among seven classes in order, each up to the fair market value of its assets: cash (I), actively traded securities (II), receivables (III), inventory (IV), other tangible assets such as equipment, buildings and land (V), identifiable §197 intangibles such as a covenant not to compete or customer lists (VI), and goodwill and going concern value (VII), which takes whatever is left. Both parties file Form 8594, and a written allocation generally binds them.\n\n**Character by asset.**\n\n- Receivables of a cash-method business have no basis, so the amount received for them is ordinary income. Inventory gain is ordinary too.\n- Equipment is §1245 property: gain up to all depreciation taken is ordinary.\n- Buildings are §1250 property: with straight-line depreciation there is no recapture for an individual, and the gain is §1231 gain whose depreciation part is unrecaptured §1250 gain taxed at up to 25%. Land is §1231 property with no depreciation.\n- A covenant not to compete is ordinary income to the seller, because it pays her for not working in the field.\n- Self-created goodwill is a capital asset in the seller's hands. Purchased goodwill that was amortized would instead be §1231 property with §1245 recapture of the amortization.\n\n**The buyer's side.** Under §197, goodwill, customer-based intangibles and a covenant not to compete entered into in connection with acquiring a business are all amortized over 15 years, regardless of the covenant's actual term. That is why shifting price from goodwill to the covenant gives the buyer nothing and costs the seller the difference between ordinary and capital gain rates. The interests of buyer and seller in the allocation are usually opposed, which is why §1060 requires consistency.\n\n**Where it is confused.** Candidates often treat the whole gain as capital gain, or think a covenant is written off over its own term.",
+      "followups": [
+        "Why is self-created goodwill a capital asset but purchased goodwill §1231 property?",
+        "How does Form 8594 keep the buyer's and seller's allocations consistent?",
+        "Why does an accrual-method seller report no ordinary income on its receivables?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00049.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **The $1,200,000 price and \"Seller keeps all cash\"** (agreement 2.1 and 1.1). Class I is empty, so all of the price goes to Classes III to VII.\n- **The covenant's $50,000** (agreement 2.3). It fills Class VI before goodwill takes the rest.\n- **Schedule A's values** for receivables, inventory, equipment, building and land. They total $860,000, which with the covenant leaves $290,000 for goodwill.\n- **The note that customer relationships, telephone numbers and website have no value apart from goodwill** (Schedule A). Nothing else belongs in Class VI.\n- **Receivables with a $0 basis under the cash method** (basis records). The whole $60,000 is ordinary income.\n- **Equipment depreciation of $160,000, with bonus depreciation elected out** (basis records). The depreciation exceeds the $70,000 gain, so all of it is §1245 recapture.\n- **The building's straight-line depreciation of $95,000** (basis records). No §1250 recapture, and $95,000 of the $125,000 gain is unrecaptured §1250 gain.\n- **Goodwill built by Odalys since 2005** (basis records). It is a capital asset held long-term.\n- **No other §1231 transactions or prior losses** (basis records). The building and land gains are taxed as long-term capital gain.\n- **\"Signed as drafted\"** (task). The $150,000 shift in the email did not happen, so the keyed amounts use the $50,000 covenant.\n\nFacts that change nothing:\n\n- **The buyer assumes no liabilities.** Odalys pays them herself, so no liabilities are added to the amount realized.\n- **The covenant's 50-mile radius and 5-year term.** The buyer amortizes it over 15 years regardless.\n- **The original costs of the building, land and equipment.** Only adjusted bases enter the gains.\n- **The bookkeeper's $635,000.** It is the right total, but character, not total, is what the task tests.\n- **The email's date of September 22, 2026.** The question it raises is answered by the rules, not the date.",
+      "followups": [
+        "Would the answers change if Odalys had sold the cash with the business?",
+        "What would change if Odalys had bought the goodwill and amortized it?",
+        "Why does the covenant's 5-year term not shorten the buyer's amortization?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00049.tbs-walkthrough": 1,
+    "TBS-TCP-00049.tbs-concepts": 1,
+    "TBS-TCP-00049.tbs-key-facts": 1
+  }
+}

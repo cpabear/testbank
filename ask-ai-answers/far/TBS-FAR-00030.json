@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00030",
+  "hash": "13c0ebdfe9bd",
+  "answers": [
+    {
+      "id": "TBS-FAR-00030.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Use the Investment Register for amortized cost and fair values and the Memo from Treasurer for what happened to each security. Every security was bought at par, so amortized cost equals par. Interest income is excluded.\n\n**Corbin Energy (trading).** Trading securities are remeasured to fair value, with every change in net income: $297,000 - $306,000 = **-$9,000** in net income and **$0** in OCI.\n\n**Harwell Utilities (available-for-sale, sold).** The realized gain is proceeds less amortized cost: $204,000 - $200,000 = **$4,000** in net income. In OCI, the $7,000 unrealized gain in AOCI at January 1 ($207,000 - $200,000) must come out, in two pieces: a $3,000 holding loss as fair value fell from $207,000 to the $204,000 sale price, and a $4,000 reclassification adjustment for the gain now in net income. OCI: -$3,000 - $4,000 = **-$7,000**.\n\n**Dunmore Retail (available-for-sale, credit loss).** Fair value fell from $400,000 to $352,000, a $48,000 decline. Pelham does not intend to sell and is not likely to be required to, so the decline is split. The credit loss is amortized cost less the present value of expected cash flows: $400,000 - $382,000 = $18,000, through an allowance, within the $48,000 limit. Net income: **-$18,000**. The rest, $48,000 - $18,000 = $30,000, comes from interest rates and goes to OCI: **-$30,000**.\n\n**Keller Rail (held-to-maturity).** HTM bonds are carried at amortized cost less an allowance for lifetime expected credit losses. The allowance rises from $1,500 to $2,500, so credit loss expense is $1,000: **-$1,000** in net income. Fair value changes are not recognized, so OCI is **$0**.\n\n**Eastvale Foods (available-for-sale, intent to sell).** The board approved selling in January, Year 3, before amortized cost can be recovered. When the holder intends to sell, the whole excess of amortized cost over fair value goes to net income and amortized cost is written down, with no allowance: $150,000 - $141,000 = **-$9,000**. In OCI:\n\n| Piece | Amount |\n| --- | ---: |\n| Year 2 holding loss, $147,000 to $141,000 | ($6,000) |\n| Reclassification of the $9,000 now in net income | 9,000 |\n| OCI for Year 2 | $3,000 |\n\nAnswer: **$3,000**. That clears the $3,000 Year 1 loss from AOCI, which must be zero now that amortized cost equals fair value.\n\n| Security | Net income | OCI |\n| --- | ---: | ---: |\n| Corbin Energy | -$9,000 | $0 |\n| Harwell Utilities | $4,000 | -$7,000 |\n| Dunmore Retail | -$18,000 | -$30,000 |\n| Keller Rail | -$1,000 | $0 |\n| Eastvale Foods | -$9,000 | $3,000 |\n\nExam technique: for each available-for-sale security, work out the AOCI balance at the end of the year first; OCI for the year is that balance less the opening balance.",
+      "followups": [
+        "What journal entry records the Dunmore credit loss and the OCI decline?",
+        "How would Eastvale be treated if Pelham had no plan to sell the bonds?",
+        "Why is Harwell's reclassification adjustment a decrease in OCI?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00030.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "Debt securities fall into three categories, and each sends changes in value somewhere different.\n\n**Trading.** Securities bought and sold actively are measured at fair value, and every change in fair value goes to net income. Nothing goes to OCI, and credit losses are not separately recognized because fair value already reflects them.\n\n**Available-for-sale (AFS).** Measured at fair value, with unrealized gains and losses in OCI, accumulating in AOCI, except for credit losses.\n\n- **Credit losses** go to net income through an allowance, measured as amortized cost less the present value of expected cash flows. The allowance cannot exceed amortized cost less fair value, because the holder could always sell at fair value. The rest of a decline, from interest rates, stays in OCI.\n- **Intent to sell.** If the holder intends to sell, or more likely than not will be required to sell, before amortized cost is recovered, the whole excess of amortized cost over fair value goes to net income and amortized cost is written down. There is no split and no allowance.\n- **Sale.** The realized gain or loss is proceeds less amortized cost, and the amount already in AOCI is removed with a reclassification adjustment.\n\n**Held-to-maturity (HTM).** The holder has the positive intent and ability to hold to maturity, so the bonds are carried at amortized cost and changes in fair value are ignored. HTM securities follow the CECL model: an allowance for lifetime expected credit losses, adjusted each period through net income.\n\n**Reclassification adjustments.** OCI for the year is the change in AOCI. When an amount moves from OCI into net income, by a sale or by a write-down for intent to sell, the reclassification adjustment takes it out of OCI so it appears in comprehensive income only once. Harwell's gain and Eastvale's loss both pass through it.\n\nThe rule most often confused here is the credit loss model for AFS against HTM. HTM records lifetime expected losses from the start, whatever fair value does; AFS records a credit loss only when fair value is below amortized cost, and only up to that gap. The fair value option, which Pelham has not elected, would send every change to net income, as for trading.",
+      "followups": [
+        "How is an AFS credit loss allowance reduced if the credit outlook improves?",
+        "Why can an AFS credit loss not exceed amortized cost less fair value?",
+        "What happens to the other HTM securities if one is sold before maturity?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00030.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **The classification column** in the Investment Register. It decides which model each security follows.\n- **Bought at par, so amortized cost equals par.** It is the base for gains, credit losses and write-downs.\n- **Fair values at December 31, Year 1.** They set opening AOCI: a $7,000 gain on Harwell and a $3,000 loss on Eastvale. For Corbin, $306,000 is the starting point of the Year 2 change.\n- **Harwell's $204,000 sale price,** which gives the $4,000 gain and the $3,000 holding loss before the sale.\n- **Dunmore's $382,000 present value of expected cash flows** and the treasurer's statement that Pelham will not sell. Together they split the $48,000 decline into $18,000 of credit loss and $30,000 in OCI.\n- **Keller's allowance, $1,500 rising to $2,500,** which gives $1,000 of credit loss expense.\n- **The board's December 18 decision to sell Eastvale** before recovering amortized cost. It sends the whole $9,000 to net income.\n- **\"Pelham has not elected the fair value option.\"** Each security follows its category.\n\nThe facts that change nothing:\n\n- **Interest received of $58,900.** The task excludes interest income.\n- **Keller's fair values of $247,000 and $236,000.** HTM securities are not remeasured.\n- **The coupon rates.** They matter only for interest income.\n- **\"No credit loss had ever been recorded\" on Harwell.** It confirms amortized cost of $200,000 but changes nothing else.\n- **Eastvale's reason for selling, the plant expansion.** Only the intent to sell before recovery matters.\n- **Dunmore's two rating cuts.** They explain the credit loss but do not measure it; the present value does.",
+      "followups": [
+        "Would the Dunmore answers change if Pelham intended to sell the bonds?",
+        "Why is Keller's fair value decline not recognized anywhere?",
+        "What is Harwell's total effect on comprehensive income for Year 2?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00030.tbs-walkthrough": 1,
+    "TBS-FAR-00030.tbs-concepts": 1,
+    "TBS-FAR-00030.tbs-key-facts": 1
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00013",
+  "hash": "0258f14f8a39",
+  "answers": [
+    {
+      "id": "TBS-BAR-00013.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "**Part 1: the current structure.** The instructions fix the method: market-value weights and CAPM for common equity.\n\n- **After-tax cost of debt.** The Capital Structure Data exhibit gives the bonds' yield to maturity, 6.4%, the rate lenders require today. The 8.5% coupon is historical, and the current yield (8.5 ÷ 120 = 7.08%) ignores the premium that disappears by maturity. With the 25% marginal rate in the Memo from Treasurer: 6.4% × (1 - 25%) = **4.80**.\n- **Cost of preferred stock.** The dividend is 6% × $100 par = $6, and the shares trade at $75: $6 ÷ $75 = **8.00**. There is no tax adjustment, because preferred dividends are not deductible.\n- **Cost of common equity.** CAPM with the memo's inputs: 4.0% + 1.25 × (10.0% - 4.0%) = 4.0% + 7.5% = **11.50**. The dividend growth model agrees: $1.25 ÷ $25 + 6.5% = 11.5%.\n- **Weight of common equity.** Value each security at market:\n\n| Component | Computation | Market value | Weight |\n|---|---|---:|---:|\n| Bonds | $25,000,000 × 120% | $30,000,000 | 20% |\n| Preferred stock | 200,000 × $75 | $15,000,000 | 10% |\n| Common stock | 4,200,000 × $25 | $105,000,000 | 70% |\n| Total | | $150,000,000 | 100% |\n\n  The answer is **70.00**. Carrying amounts would give $63,000,000 ÷ $108,000,000 = 58.33%.\n- **WACC.** 20% × 4.80% + 10% × 8.00% + 70% × 11.50% = 0.96% + 0.80% + 8.05% = **9.81**.\n\n**Part 2: the plans.** The Investment Bank Proposal gives each plan's weights, pretax cost of debt, cost of preferred stock and beta, and says the risk-free rate (4.0%) and market return (10.0%) do not change, so the market risk premium stays at 6.0%.\n\n- **Cost of common equity:** Plan A 4.0% + 1.55 × 6.0% = **13.30**; Plan B 4.0% + 2.40 × 6.0% = **18.40**.\n- **WACC, Plan A:** after-tax debt is 7.2% × 75% = 5.40%. 40% × 5.40% + 10% × 8.00% + 50% × 13.30% = 2.16% + 0.80% + 6.65% = **9.61**.\n- **WACC, Plan B:** after-tax debt is 9.6% × 75% = 7.20%. 60% × 7.20% + 10% × 9.00% + 30% × 18.40% = 4.32% + 0.90% + 5.52% = **10.74**.\n\nThe given weights tie to the facts: Plan A adds $30,000,000 of bonds to the $30,000,000 outstanding ($60,000,000, or 40% of $150,000,000) and retires $30,000,000 of common, leaving $75,000,000 (50%). Plan B gives $90,000,000 of debt (60%) and $45,000,000 of common (30%).\n\n**Part 3.** WACC falls from 9.81% to 9.61% under Plan A and rises to 10.74% under Plan B, so Plan A gives the lowest cost. Choose **Plan A: the added after-tax debt saves more than the higher costs of debt and equity add**. The other Plan A option is wrong because Plan A raises the cost of common equity from 11.50% to 13.30%. Plan B shows that the most debt does not give the lowest WACC, and the costs plainly change with the structure, so \"neither\" fails.\n\nExam technique: compute each component's cost and weight in a small table before multiplying; a WACC written as three products is easy to check line by line.",
+      "followups": [
+        "Why is the current yield of 7.08% not the cost of debt?",
+        "How would the current WACC change if Ostrander used book value weights?",
+        "Why does the market risk premium stay at 6.0% under both plans?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00013.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The weighted average cost of capital is the return a company must earn for all of its investors together, each source weighted by its share of the financing. It is the hurdle rate for projects of average risk.\n\n**Cost of debt.** The relevant rate is what lenders require today, the yield to maturity, not the coupon set when the bonds were issued and not the current yield. Interest is deductible, so the cost is after tax: yield to maturity × (1 - marginal tax rate). Here 6.4% × 75% = 4.80%.\n\n**Cost of preferred stock.** Preferred dividends are fixed and not deductible, so the cost is the annual dividend ÷ the current price, with no tax adjustment: $6 ÷ $75 = 8.00%. The 6% stated rate is the dividend on par, not what investors require now.\n\n**Cost of common equity.** CAPM: risk-free rate + beta × (market return - risk-free rate). Beta multiplies the market risk premium, not the market return; using the 10.0% return would give 16.50%. The dividend growth model, next dividend ÷ price + growth, is the other common method, and here it also gives 11.50%. Flotation costs raise the cost only of newly issued stock, and neither plan issues any.\n\n**Market-value weights.** The weights describe what investors hold today, so they use market values: bonds at 120% of face, and preferred and common shares at their prices. Book values understate equity here and would give a WACC of about 9.30%.\n\n**Capital structure and WACC.** Adding debt replaces costly equity with cheaper after-tax debt, but it also makes the remaining equity riskier (a higher beta) and raises the cost of new debt and preferred stock. Under the trade-off theory, WACC falls at first, while the tax advantage of debt dominates, and then rises as the risk of financial distress takes over. Here Plan A, at 40% debt, lowers WACC; Plan B, at 60% debt and a BB rating, is past the low point.\n\nThe idea most often confused with this is the Modigliani and Miller proposition that capital structure does not matter. It holds only without taxes and distress costs; with them, as the plans show, structure changes the cost of capital.",
+      "followups": [
+        "What does the trade-off theory say about a company's optimal capital structure?",
+        "When do flotation costs enter the cost of common equity?",
+        "Why is the cost of preferred stock not adjusted for taxes?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00013.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "Facts that decide the answers:\n\n- **Yield to maturity of 6.4%** (Capital Structure Data): the pretax cost of debt.\n- **The quote of 120** (Capital Structure Data): needed only to value the bonds at $30,000,000 for the weights, not for the cost.\n- **Preferred stock: 6% on $100 par, trading at $75** (Capital Structure Data): the $6 dividend and the 8.00% cost.\n- **Share counts and prices**: 200,000 preferred shares at $75 and 4,200,000 common shares at $25. With the bonds they give $150,000,000 of market value and weights of 20%, 10% and 70%.\n- **Risk-free rate 4.0%, market return 10.0%, beta 1.25 and tax rate 25%** (Memo from Treasurer): the CAPM inputs and the tax shield on interest.\n- **Each plan's weights, pretax cost of debt, cost of preferred and beta** (Investment Bank Proposal): every Part 2 answer comes from these, with the unchanged 4.0% and 10.0%.\n\nFacts that are there only to distract or to confirm:\n\n- **The 8.5% coupon**: historical, not today's cost of borrowing.\n- **Carrying amounts** of $25,000,000, $20,000,000 and $63,000,000: book values, while the task asks for market-value weights.\n- **The expected dividend of $1.25 growing 6.5%**: the growth model gives the same 11.50%, so it confirms the CAPM answer but is not needed.\n- **Flotation costs of 4%**: they apply only to new common stock, and the memo says neither plan issues any.\n- **Expected credit ratings of BBB and BB**: they explain why the cost of debt rises, but the bank already gives the rates.\n- **Maturity in Year 19 and semiannual interest**: already reflected in the 6.4% yield.\n- **\"The bonds were issued at par\"** and **\"no other interest-bearing debt\"**: the first explains why the carrying amount equals face; the second confirms the bonds are the only debt in the weights.",
+      "followups": [
+        "Why is the 120 bond quote needed if the yield to maturity is given?",
+        "Does the BB credit rating change any computation for Plan B?",
+        "Could the dividend growth model ever give a different cost of equity here?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00013.tbs-walkthrough": 1,
+    "TBS-BAR-00013.tbs-concepts": 1,
+    "TBS-BAR-00013.tbs-key-facts": 1
+  }
+}

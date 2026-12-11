@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00006",
+  "hash": "1747af302d68",
+  "answers": [
+    {
+      "id": "TBS-BAR-00006.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Part 1 has three columns, and the third builds on the second, so work across each product's row.\n\n**Overhead per unit, plantwide rate.** The note under **Overhead Cost Pools** says overhead is applied on 60,000 budgeted direct labor hours: $1,800,000 ÷ 60,000 = $30.00 per hour. **Product Data** gives the hours per unit.\n\n- Standard ball valve: 1.25 × $30.00 = **37.50**\n- Custom control valve: 2.00 × $30.00 = **60.00**\n\n**Overhead per unit, ABC.** Compute a rate for each pool (cost ÷ total driver volume), then charge each product for the drivers it uses.\n\n| Activity | Rate | Standard valve | Custom valve |\n|---|---:|---:|---:|\n| Machining | $720,000 ÷ 36,000 = $20 per machine hour | 28,000 × $20 = $560,000 | 8,000 × $20 = $160,000 |\n| Machine setups | $360,000 ÷ 450 = $800 per setup | 150 × $800 = $120,000 | 300 × $800 = $240,000 |\n| Material handling | $240,000 ÷ 1,200 = $200 per move | 500 × $200 = $100,000 | 700 × $200 = $140,000 |\n| Quality inspection | $300,000 ÷ 2,000 = $150 per hour | 800 × $150 = $120,000 | 1,200 × $150 = $180,000 |\n| Engineering changes | $180,000 ÷ 90 = $2,000 per order | 20 × $2,000 = $40,000 | 70 × $2,000 = $140,000 |\n| **Total** | | **$940,000** | **$860,000** |\n\nThe two totals add to $1,800,000, the whole pool, which confirms the arithmetic. Per unit:\n\n- Standard valve: $940,000 ÷ 40,000 = **23.50**\n- Custom valve: $860,000 ÷ 5,000 = **172.00**\n\n**Full manufacturing cost per unit, ABC.** Direct materials + direct labor (hours × $24.00, from the note under **Product Data**) + ABC overhead:\n\n- Standard valve: $40.00 + 1.25 × $24.00 + $23.50 = $40.00 + $30.00 + $23.50 = **93.50**\n- Custom valve: $90.00 + 2.00 × $24.00 + $172.00 = $90.00 + $48.00 + $172.00 = **310.00**\n\nUnder the plantwide rate, the same costs would be $107.50 and $198.00.\n\n**Part 2: the cost hierarchy**\n\n- **Machining, driven by machine hours: Unit-level.** Each valve needs its own machining time, so the cost rises with every unit.\n- **Machine setups, driven by the number of setups: Batch-level.** The note says a setup prepares a machine for one production run \"whatever the run's size,\" so the cost follows runs, not units.\n- **Engineering changes, driven by change orders: Product-sustaining.** Change orders keep a product's design current; the cost supports the product line regardless of its volume or the number of runs.\n\n**Part 3**\n\nThe answer is **\"The plantwide rate overcosts the standard valve and undercosts the custom valve, which sells below its cost.\"** From the **Email from Vice President of Sales**, the standard valve sells for $130 against a competitor's $115, and the custom valve for $260. Under ABC the standard valve costs $93.50, so even $115 covers its manufacturing cost, while the custom valve costs $310.00, $50.00 more than its price. The custom valve uses about 22% of the machine hours but two-thirds of the setups and most of the engineering change orders, costs a labor-hour rate spreads onto the high-volume product. That explains why Larchmont loses standard work and wins custom work that no competitor wants.\n\nWhen you compute ABC costs, check that the amounts assigned to the products add back to the total overhead before you divide by units.",
+      "followups": [
+        "What price could Larchmont quote on the custom valve to cover its ABC manufacturing cost?",
+        "Which level of the cost hierarchy does material handling belong to?",
+        "Why does the plantwide rate charge the standard valve more overhead than ABC does?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00006.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests activity-based costing, the cost hierarchy, and what distorted product costs do to pricing decisions.\n\n**Why a plantwide rate misleads.** A single rate per direct labor hour assumes every overhead cost moves with labor hours. That works for costs driven by volume, but setups, material moves, inspections and engineering changes are driven by other things: the number of runs, the number of moves, the complexity of a product. When a low-volume, complex product uses a large share of those activities, a volume-based rate spreads their cost over all units in proportion to labor hours, and the high-volume product picks up much of the cost. This is called cross-subsidization: one product's costs are overstated and another's understated.\n\n**How ABC works.** Overhead is gathered into activity cost pools, each with a cost driver that causes the cost. A rate is computed for each pool (pool cost ÷ total driver volume), and each product is charged for the driver units it actually uses. The total overhead assigned is the same as under the plantwide rate; only its split between products changes.\n\n**The cost hierarchy.** Activities are classified by the level at which they consume resources:\n\n- **Unit-level**: performed for every unit, such as machining time or power.\n- **Batch-level**: performed once per batch or run, whatever its size, such as setups or purchase orders.\n- **Product-sustaining**: performed to support a product line, whatever its volume, such as engineering changes or maintaining specifications.\n- **Facility-level**: performed to sustain the plant as a whole, such as plant management or building depreciation.\n\nThe usual confusion is between batch-level and product-sustaining costs. A cost that recurs with each run is batch-level; one that exists because the product exists, regardless of how many runs, is product-sustaining. A volume-based rate treats all of them as unit-level, which is the source of the distortion.\n\n**Using the result.** Product costs inform pricing and product mix. Here, ABC shows that the standard valve can be priced to meet competition and still cover its manufacturing cost, while the custom valve, which looked profitable at $260 against $198, actually costs $310. A company that prices from distorted costs tends to lose its simple, high-volume products to rivals and win complex work that loses money.",
+      "followups": [
+        "Should facility-level costs be assigned to products under ABC at all?",
+        "When does a plantwide rate give about the same product costs as ABC?",
+        "Does ABC overhead per unit belong in inventory under U.S. GAAP?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00006.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **The five cost pools and their total driver volumes** (**Overhead Cost Pools**). Each pool's rate is its cost divided by its driver volume, and every ABC figure rests on them.\n- **Each product's driver usage** (**Product Data**): 28,000 and 8,000 machine hours, 150 and 300 setups, 500 and 700 moves, 800 and 1,200 inspection hours, 20 and 70 change orders. These assign the overhead.\n- **Units produced, 40,000 and 5,000.** They turn total overhead per product into overhead per unit.\n- **60,000 budgeted direct labor hours** (note under **Overhead Cost Pools**) and **1.25 and 2.00 hours per unit.** They give the $30.00 plantwide rate and the plantwide overhead per unit.\n- **Direct materials per unit** and **\"All direct labor is paid $24.00 an hour.\"** Needed for full manufacturing cost.\n- **\"Each setup prepares a machine for a production run of one product, whatever the run's size.\"** This is the fact that makes setups batch-level in Part 2.\n- **The prices in the Email from Vice President of Sales:** $130 for the standard valve, a competitor's $115, and $260 for the custom valve. Part 3 compares them with the ABC costs.\n\nThis task has few pure distractors, because almost every figure feeds the ABC computation. The ones that change nothing:\n\n- **Direct labor hours in total (50,000 and 10,000).** They repeat what units × hours per unit already give, and they matter only for the plantwide rate's check that 50,000 + 10,000 = 60,000.\n- **The competitor's name and the remark that \"no competitor seems to want\" custom work.** They support the conclusion's story, but no amount depends on them.\n- **The \"Facility-level\" option in Part 2.** None of the three activities asked about supports the plant as a whole, so it is never the answer here.",
+      "followups": [
+        "Why does the custom valve use two-thirds of the setups but only 22% of machine hours?",
+        "What would the standard valve's margin be at the competitor's $115 price?",
+        "Is the setup driver the reason the plantwide rate distorts costs so much here?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00006.tbs-walkthrough": 1,
+    "TBS-BAR-00006.tbs-concepts": 1,
+    "TBS-BAR-00006.tbs-key-facts": 1
+  }
+}

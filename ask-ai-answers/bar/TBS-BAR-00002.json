@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00002",
+  "hash": "1da2f1fdc537",
+  "answers": [
+    {
+      "id": "TBS-BAR-00002.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Begin with the standards on the **Standard Cost Card**: 4.5 pounds of alloy at $1.20 and 0.4 labor hours at $25.00 per skillet. Its note adds two rules you need later: the materials price variance is recorded at purchase, and Raw Materials is carried at standard. Then compute the standard quantities for the **actual** output in the **October Production and Cost Report**, 12,000 skillets:\n\n- Standard pounds allowed: 12,000 × 4.5 = 54,000\n- Standard hours allowed: 12,000 × 0.4 = 4,800\n\nThe budget of 11,000 skillets plays no part; variances are measured against the output achieved.\n\n**Part 1** (unfavorable positive, favorable negative)\n\n- **Materials price variance.** The actual price is $69,000 ÷ 60,000 pounds = $1.15. Measured on the pounds purchased: 60,000 × ($1.15 - $1.20) = **-3,000**, favorable. Measuring it on the 55,800 pounds used would give -2,790, which is not how Tilbury records it.\n- **Materials quantity variance.** (55,800 - 54,000) × $1.20 = **2,160**, unfavorable. It is priced at standard, so the cheaper alloy does not shrink it.\n- **Labor rate variance.** The actual rate is $128,000 ÷ 5,000 = $25.60, which is the old $25.00 raised 2.4% under the union contract (**Email from Plant Manager**). 5,000 × ($25.60 - $25.00) = **3,000**, unfavorable.\n- **Labor efficiency variance.** (5,000 - 4,800) × $25.00 = **5,000**, unfavorable.\n\n**Part 2**\n\nThe plant manager says that all the extra alloy and all the hours above standard came from the Ostrander alloy, and the purchasing manager's $3,000 \"saving\" is the price variance. So the change in supplier produced three of the four variances:\n\n| Variance | Amount |\n|---|---:|\n| Materials price | -$3,000 |\n| Materials quantity | $2,160 |\n| Labor efficiency | $5,000 |\n| **Net effect** | **$4,160** |\n\nEnter **4,160**. The labor rate variance comes from the union contract, not the alloy, so it stays out. The conclusion follows: **\"Return to the former supplier unless Ostrander's alloy improves: the extra alloy and labor cost more than the price saved.\"** Charging the quantity and efficiency variances to production would credit purchasing with a saving while the company lost $4,160.\n\n**Part 3**\n\n1. **Purchase.** Debit Raw Materials at standard, 60,000 × $1.20 = $72,000; credit Accounts Payable for the invoices, $69,000; credit Materials Price Variance $3,000 (favorable variances are credits).\n2. **Issue.** Credit Raw Materials at standard for the pounds issued, 55,800 × $1.20 = $66,960. Debit Work in Process for the standard pounds allowed at standard price, 54,000 × $1.20 = $64,800. Debit Materials Quantity Variance $2,160.\n3. **Labor.** Debit Work in Process for standard hours at standard rate, 4,800 × $25.00 = $120,000; debit Labor Rate Variance $3,000 and Labor Efficiency Variance $5,000; credit Wages Payable for the actual payroll, $128,000.\n\nEach entry balances, and the variances in the entries match Part 1, which is a useful check.\n\nOn the exam, compute the standard quantities for actual output first: every quantity variance and every debit to Work in Process uses them.",
+      "followups": [
+        "How would the entries change if Tilbury recorded the price variance when materials are used?",
+        "Should the variable overhead efficiency variance also count against the new supplier?",
+        "Why is the quantity variance priced at the standard $1.20 rather than the actual $1.15?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00002.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests standard cost variances for the prime costs, how linked variances are read together, and how a standard cost system records them.\n\n**Price and quantity.** A standard cost system splits the difference between actual and standard cost into a price part and a quantity part. The price (or rate) variance is (actual price - standard price) × actual quantity. The quantity (or efficiency) variance is (actual quantity - standard quantity allowed for actual output) × standard price. Pricing the quantity variance at standard keeps it free of price effects, so it measures only usage. The standard quantity always comes from actual output, never from the budget.\n\n**When the materials price variance is measured.** It can be isolated when materials are purchased (on the quantity bought) or when they are used (on the quantity issued). Measuring it at purchase, as Tilbury does, flags the price effect as early as possible and lets Raw Materials be carried at standard. The quantity variance is the same either way. A common mistake is to compute the price variance on the pounds used when the company records it at purchase: here that gives $2,790 instead of $3,000.\n\n**Labor.** The rate variance shows paying more or less per hour than standard; the efficiency variance shows using more or fewer hours than the output allows. Here the rate variance has a clear outside cause, a 2.4% contract raise that the standards have not caught up with, while the efficiency variance traces to the alloy.\n\n**Linked variances and responsibility.** Variances are not independent. A cheaper input that is harder to work produces a favorable price variance and unfavorable usage and efficiency variances. Judging each manager only by \"their\" variance rewards the decision that caused the loss. The right test is the net effect of the decision: here $3,000 saved on price against $7,160 of extra alloy and labor, a net cost of $4,160. That is the reasoning behind Part 2's conclusion.\n\n**Recording.** Inventories and Work in Process carry standard costs. Work in Process is charged with standard quantity allowed × standard price, and each variance goes to its own account: unfavorable variances are debits, favorable ones credits. Payables and wages carry actual amounts, so the variances are exactly what makes each entry balance.",
+      "followups": [
+        "How are the variance accounts closed at the end of the year?",
+        "What would make a favorable materials price variance a sign of a problem?",
+        "Why should the standards be updated for the union contract's new wage rate?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00002.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The decisive facts are spread across all three exhibits.\n\n- **Actual output, 12,000 skillets** (**October Production and Cost Report**), with no work in process at either date. It sets the standard quantities: 54,000 pounds and 4,800 hours.\n- **60,000 pounds purchased for $69,000.** These give the actual price of $1.15 and, because the price variance is taken at purchase, the base for the $3,000 favorable variance.\n- **\"Materials price variances are recorded when materials are purchased, and raw materials are carried at standard cost\"** (note on the **Standard Cost Card**). This decides both the price variance's base and the first two journal entries.\n- **55,800 pounds issued.** The actual quantity for the quantity variance, and the credit to Raw Materials.\n- **5,000 hours and a $128,000 payroll.** The actual hours and an actual rate of $25.60.\n- **The plant manager's attribution** (**Email from Plant Manager**): all the extra alloy and all the hours above standard came from the Ostrander alloy. This decides which variances enter Part 2.\n- **The 2.4% union raise on October 1.** It explains the whole rate variance ($25.00 × 1.024 = $25.60) and is why that variance is left out of the supplier's net effect.\n- **\"Work in process is charged with the standard cost of the output.\"** This sets the debits to Work in Process at standard quantities allowed.\n\nFacts that change nothing:\n\n- **Budgeted production of 11,000 skillets.** Variances compare actual inputs with the inputs allowed for actual output, so the budget does not enter.\n- **Variable overhead of $46,500** and the overhead rates on the cost card. No overhead variance is asked, and no overhead entry is required.\n- **The $39.00 average selling price.** Sales variances are not part of the task.\n- **\"No overtime was worked.\"** It rules out an overtime premium as the source of the higher rate, so the contract raise is the only cause, but it adds no amount.",
+      "followups": [
+        "Why does the 11,000-skillet budget not change the standard quantity of alloy?",
+        "What would the labor rate variance be if the standards used the new contract rate?",
+        "Which fact tells me to debit Raw Materials at $72,000 rather than $69,000?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00002.tbs-walkthrough": 1,
+    "TBS-BAR-00002.tbs-concepts": 1,
+    "TBS-BAR-00002.tbs-key-facts": 1
+  }
+}

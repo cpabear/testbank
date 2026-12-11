@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00046",
+  "hash": "043a90295918",
+  "answers": [
+    {
+      "id": "TBS-TCP-00046.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Ines does not elect out, so both sales use the installment method. For each, find the gross profit and the contract price first, then apply the gross profit percentage to the principal received each year. Interest on the notes is separate interest income.\n\n**Sale 1: the crane** (**Equipment Sale Agreement Summary** and **Fixed Asset Ledger Extract**)\n\n**§1245 recapture reported in 2026.** Total gain = $500,000 - $20,000 commission - $120,000 basis = $360,000. Recapture is the lesser of the gain or the $300,000 of depreciation: **$300,000**. Under §453(i), all recapture is reported in the year of sale, whatever cash arrives.\n\n**Gross profit percentage.** The recapture is added to basis so it is not taxed twice:\n\n| Item | Amount |\n|---|---:|\n| Selling price | $500,000 |\n| Less basis $120,000, commission $20,000, recapture $300,000 | (440,000) |\n| Gross profit | 60,000 |\n| Contract price (no mortgage) | 500,000 |\n| Gross profit percentage | 12.00% |\n\nEnter **12.00**. Using the whole $360,000 gain gives 72% and taxes the recapture again.\n\n**Total gain on the crane in 2026.** $300,000 recapture + 12% × $100,000 down payment = $300,000 + $12,000 = **$312,000**.\n\n**Gain on the crane in 2027.** The July 1, 2027, principal payment of $100,000 × 12% = **$12,000**. The 6% interest, above the applicable federal rate, is interest income, not a payment of the price.\n\n**Character of the 2027 gain.** **§1231 gain.** The crane is depreciable property used in the business for several years; the recapture was all taken in 2026, so what remains is §1231 gain reported as principal arrives.\n\n**Sale 2: the land** (**Land Closing Statement Summary**)\n\n**Contract price.** The buyer assumes a $200,000 mortgage, which exceeds Ines's $150,000 basis plus $10,000 of selling costs by $40,000.\n\n| Item | Amount |\n|---|---:|\n| Selling price | $600,000 |\n| Less mortgage assumed | (200,000) |\n| Plus mortgage over basis and selling costs, $200,000 - $160,000 | 40,000 |\n| Contract price | 440,000 |\n\nEnter **440,000**. Check: $80,000 cash + $320,000 note + $40,000 = $440,000.\n\n**Gain on the land in 2026.** Gross profit = $600,000 - $150,000 - $10,000 = $440,000, so the percentage is $440,000 ÷ $440,000 = 100%. Payments in 2026 are the $80,000 of cash plus the $40,000 excess, treated as received in the year of sale: **$120,000**, all gain.\n\n**Gain on the land in 2027.** $80,000 of principal × 100% = **$80,000**. Over the 5 years, $120,000 + 4 × $80,000 = $440,000, the whole gross profit.\n\n**Payments received on the land in 2026.** **The $80,000 of cash plus the $40,000 by which the mortgage exceeds her basis plus selling expenses.** An assumed mortgage is not a payment except for that excess. Leaving out the selling costs gives $50,000, and counting the whole mortgage would accelerate gain the Code defers.\n\nExam technique: write down gross profit, contract price and the percentage before touching the payments; when the percentage comes out over 100%, you have forgotten the mortgage-over-basis adjustment.",
+      "followups": [
+        "How would the crane's 2026 gain change if Ines elected out of the installment method?",
+        "What would the land's gross profit percentage be if the mortgage were only $120,000?",
+        "How is the 2027 interest on the crane note reported?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00046.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**The installment method.** Under §453, a seller who receives at least one payment after the year of sale reports gain as cash arrives: each payment of principal times the gross profit percentage. It applies automatically unless the seller elects out. Interest on the note is reported separately as interest income.\n\n**Gross profit and contract price.** Gross profit is the selling price less the adjusted basis and selling expenses. The contract price is the selling price less any qualifying mortgage the buyer assumes, plus any excess of that mortgage over basis and selling expenses. The gross profit percentage is gross profit divided by contract price, and over the life of the sale it brings exactly the gross profit into income.\n\n**Recapture is never deferred.** Section 453(i) requires all §1245 and §1250 recapture to be reported in the year of sale, even when little cash arrives. To avoid taxing it twice, the recapture is added to basis when computing gross profit. For the crane, $300,000 is ordinary income in 2026, and only the $60,000 above it is spread at 12%. The character of the spread gain is §1231, because the crane was business property held more than a year.\n\n**A mortgage that exceeds basis.** A buyer's assumption of the seller's mortgage is not a payment, because the seller receives no cash. But if the mortgage exceeds the seller's basis plus selling expenses, the seller has in effect recovered all her basis and more. The excess is treated as a payment in the year of sale and is added to the contract price, which makes the gross profit percentage 100%. For the land, $40,000 of the mortgage is a deemed payment, and every later dollar of principal is all gain.\n\n**Adequate interest.** When a note's stated interest is at least the applicable federal rate, the stated principal is the selling price. With inadequate interest, §483 or §1274 would recharacterize part of the principal as interest. Both of Ines's notes carry a rate above the AFR, so no imputed interest arises.\n\n**What is often confused.** The contract price is not the selling price when a mortgage is assumed, and selling expenses reduce gross profit but are not part of payments. Recapture belongs in the year of sale, not spread with the payments.",
+      "followups": [
+        "Why is recapture added to basis when computing the gross profit on an installment sale?",
+        "What happens if a related buyer resells installment property within 2 years?",
+        "When does the §453A interest charge apply to large installment obligations?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00046.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **The crane's $500,000 price, $100,000 down and four $100,000 installments** (Equipment Sale Agreement Summary). The down payment and the 2027 installment are the payments the 12% applies to.\n- **The $20,000 commission** (same exhibit). It reduces both the total gain and the gross profit.\n- **Depreciation of $300,000 and basis of $120,000** (Fixed Asset Ledger Extract). The depreciation is less than the $360,000 gain, so all $300,000 is recapture in 2026.\n- **Used \"in her rental business for several years\"** (agreement). It makes the crane §1231 property held more than a year, so the 2027 gain is §1231 gain.\n- **The land's $600,000 price, $200,000 assumed mortgage, $320,000 note and $80,000 down** (Land Closing Statement Summary). Together with the $150,000 basis and $10,000 of costs, they give the $40,000 mortgage excess and the 100% percentage.\n- **The $10,000 of seller's closing costs** (same exhibit). They raise basis for the mortgage test from $150,000 to $160,000, the difference between $40,000 and $50,000.\n- **Interest at 6%, above the applicable federal rate, on both notes.** The stated principal is the price, and interest stays out of the gain.\n- **No election out** (task). Both sales use the installment method.\n\nFacts that change nothing:\n\n- **The crane's $420,000 cost.** It only shows where the $300,000 of depreciation came from.\n- **The 2009 purchase and the 2019 mortgage.** The land is a long-held investment, and the mortgage was placed on it long before any sale was planned, so it counts as a mortgage the buyer assumes. The dates enter no computation.\n- **The buyers' names and that they are unrelated.** Unrelated buyers rule out the related party resale rule and §1239, which simply confirms the method applies.\n- **The interest itself.** It is income each year, but not gain on either sale.\n- **The cash \"before her costs.\"** Selling costs do not reduce the payment received; the $80,000 is the payment.",
+      "followups": [
+        "How would interest below the applicable federal rate change the crane's selling price?",
+        "Why do selling expenses matter for the mortgage test but not for the payments?",
+        "Would the answers change if the crane had been held for only 10 months?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00046.tbs-walkthrough": 1,
+    "TBS-TCP-00046.tbs-concepts": 1,
+    "TBS-TCP-00046.tbs-key-facts": 1
+  }
+}

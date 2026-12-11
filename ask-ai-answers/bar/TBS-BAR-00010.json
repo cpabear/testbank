@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00010",
+  "hash": "0278845fe34e",
+  "answers": [
+    {
+      "id": "TBS-BAR-00010.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The task has three parts: place each measure in a perspective, compute two results from **Operating Data**, and classify the two projects in the **Benchmarking Plan** before judging the completed scorecard.\n\n**Part 1: perspectives**\n\nAsk what each measure tells management about: owners, customers, the processes the company must excel at, or the people and capabilities behind them.\n\n- **Economic value added: Financial.** It measures whether operating profit exceeds the cost of the capital used, the shareholders' view.\n- **Customer retention rate: Customer.** It measures whether the grocery chains Ambrose serves stay with it.\n- **Loaves scrapped for quality defects, as a percentage of loaves baked: Internal business process.** It measures the quality of the baking process itself. Its effects reach customers and profit later.\n- **Training hours per production employee: Learning and growth.** It builds the workforce's skills.\n- **Employee turnover rate: Learning and growth.** It measures whether Ambrose keeps its people and their experience. Turnover can hurt process quality later, but it is a measure of the workforce, not of a process.\n\n**Part 2: results**\n\nThe note under **Operating Data** gives the basis: retention on the accounts held at the start of the year, and turnover on average headcount.\n\n- **Customer retention rate.** New accounts were not there to be retained, so take them out: (86 - 12) ÷ 80 = 74 ÷ 80 = **92.5**. Ignoring the new accounts gives 107.5%, which is impossible, and dividing by the ending count gives 86.0%.\n- **Employee turnover rate.** Average headcount is (400 + 440) ÷ 2 = 420, and 63 ÷ 420 = **15.0**. Dividing by the ending headcount would give 14.3%.\n\n**Part 3: benchmarking and the conclusion**\n\n- **Project A: comparing Ambrose's four bakeries with one another: Internal benchmarking.** The comparison is among units of the same company.\n- **Project B: learning changeover methods from an automotive parts maker: Functional benchmarking.** The parts maker is not a competitor. Ambrose is studying a strong performer of one process, changing a line between products, in another industry. Competitive benchmarking would compare Ambrose with rival bakeries.\n\nFor the conclusion, line up each actual result against its target:\n\n| Measure | Target | Actual | Result |\n|---|---:|---:|---|\n| Economic value added | $1,200,000 | $1,450,000 | Met |\n| Revenue growth | 6.0% | 9.0% | Met |\n| Customer retention | 95.0% | 92.5% | Missed |\n| Scrap rate | 2.0% or less | 1.8% | Met |\n| Training hours | 24 | 16 | Missed |\n| Employee turnover | 12.0% or less | 15.0% | Missed |\n\nThe answer is **\"Ambrose met its financial targets but missed its retention, training and turnover targets, which may foreshadow weaker results.\"** Customer and learning and growth measures tend to lead financial results, so misses there are an early warning even in a year when the financial measures look strong. The other choices fail on the facts: the scrap rate met its target, the financial targets were met, and the scorecard exists precisely because non-financial misses matter to shareholders.\n\nWhen a scorecard task asks you to compute a measure, read the company's stated basis first; the base of the ratio is where most wrong answers come from.",
+      "followups": [
+        "What would a churn rate be for Ambrose's grocery chain accounts in Year 2?",
+        "Would comparing Ambrose with a rival bakery's scrap rate be competitive benchmarking?",
+        "Why is employee turnover not an internal business process measure?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00010.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests the balanced scorecard, two common non-financial measures, and the three types of benchmarking.\n\n**The balanced scorecard.** Financial measures report what has already happened. The balanced scorecard sets them beside non-financial measures that tend to predict future results, grouped in four perspectives:\n\n- **Financial**: how the company looks to its owners (economic value added, revenue growth, return on investment).\n- **Customer**: how customers see the company (retention, satisfaction, market share, on-time delivery).\n- **Internal business process**: what the company must do well (quality, scrap, cycle time, productivity).\n- **Learning and growth**: whether the company can keep improving (training, employee turnover, skills, systems).\n\nThe perspectives form a cause-and-effect chain. Skilled, experienced people improve processes; better processes please customers; loyal customers drive revenue and profit. That is why a scorecard that meets its financial targets while missing learning and customer targets is a warning: the leading measures are slipping while the lagging ones still look good. A measure belongs to the perspective of what it directly measures, not to where its effects end up. Turnover may later hurt quality, but it measures the workforce, so it is learning and growth.\n\n**Customer retention and employee turnover.** Retention is (customers at the end - new customers) ÷ customers at the start. New customers are removed because they were not there to be retained; leaving them in can push the rate above 100%. Turnover is separations ÷ average headcount. Using average headcount matches the year's separations with the workforce that produced them, and a growing workforce can otherwise hide high turnover.\n\n**Benchmarking.** Benchmarking compares a measure with a reference point, and the type depends on the reference:\n\n- **Internal**: other units or periods of the same company. The data are easy to get and on the same accounting policies.\n- **Competitive** (external): direct competitors or industry averages.\n- **Functional**: the best performers of a particular process or function, often in another industry.\n\nThe usual confusion is between competitive and functional benchmarking. If the reference company is not a rival, and the comparison is about one process, it is functional. A bakery learning changeovers from an automotive parts maker is the textbook case.",
+      "followups": [
+        "Why is economic value added a financial measure rather than an internal process measure?",
+        "What are the risks of functional benchmarking against a company in another industry?",
+        "How could Ambrose link its training target to its scrap rate in the scorecard?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00010.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **The basis note under Operating Data:** retention on accounts held at the start of the year, and turnover on average headcount. It decides both Part 2 computations.\n- **80 accounts at January 1, 12 new accounts, and 86 at December 31.** Removing the 12 new accounts gives 74 retained out of 80, or 92.5%.\n- **400 and 440 production employees, and 63 separations.** Average headcount is 420, and turnover is 15.0%.\n- **The measures and targets in the Year 2 Scorecard Draft.** The Part 3 conclusion compares each actual with its target, including the \"2.0% or less\" and \"12.0% or less\" targets, where lower is better.\n- **Training of 16 hours against 24.** A miss in the learning and growth perspective that appears directly in the scorecard.\n- **Project A compares \"each of our four bakeries with the other three.\"** Units of the same company, so internal.\n- **Project B studies \"an automotive parts maker\"** for \"die changeover time.\" Not a competitor, and one process, so functional.\n\nFacts that change nothing:\n\n- **\"Bakeries in operation: 4.\"** It repeats what the task says and enters no computation.\n- **The scrap, overtime and energy measures named in Project A.** Whatever is compared, the comparison is among Ambrose's own bakeries, so the type does not change.\n- **The 60% cut in changeover time.** It explains why the parts maker is worth studying but does not affect the type of benchmarking.\n- **The new accounts and hires as growth.** Revenue growth of 9.0% and a larger workforce look healthy, but neither changes the retention or turnover computation, which is built to look past growth.\n- **The objectives' wording,** such as \"Bake it right the first time.\" It hints at the perspective but the measure itself decides it.",
+      "followups": [
+        "How many grocery chain accounts did Ambrose lose during Year 2?",
+        "Would Project A become competitive benchmarking if it used industry averages instead?",
+        "Why does the scrap rate count as meeting its target?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00010.tbs-walkthrough": 1,
+    "TBS-BAR-00010.tbs-concepts": 1,
+    "TBS-BAR-00010.tbs-key-facts": 1
+  }
+}

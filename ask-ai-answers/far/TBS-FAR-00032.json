@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00032",
+  "hash": "0cc3606e9ae8",
+  "answers": [
+    {
+      "id": "TBS-FAR-00032.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Rebuild the investment from the acquisition memo, then roll it forward a year at a time, fixing each line of the draft as you go.\n\n**Equity method goodwill included in the investment at January 1, Year 1.** From the **Acquisition Memo**:\n\n| Step | Amount |\n| --- | ---: |\n| Cost of the 30% interest | $2,400,000 |\n| Share of book value, 30% × $6,000,000 | (1,800,000) |\n| Excess of cost over book value | 600,000 |\n| Buildings, 30% × ($4,000,000 - $3,200,000) | (240,000) |\n| Inventory, 30% × ($1,250,000 - $1,100,000) | (45,000) |\n| Land, 30% × ($1,200,000 - $900,000) | (90,000) |\n| Goodwill | **$225,000** |\n\nThe draft has this figure right.\n\n**Equity in earnings of Wexcombe, Year 1.** Start with 30% of the $900,000 net income in **Wexcombe Financial Data**: $270,000. Then adjust for each piece of the excess:\n\n- Buildings: $240,000 ÷ 20 years = $12,000 a year\n- Inventory: all sold in Year 1, so the whole $45,000 is expensed\n- Land: not amortized\n- Goodwill: not amortized. Ostrander is a public business entity (the task), so the private company alternative to amortize goodwill is not available.\n\n$270,000 - $12,000 - $45,000 = **$213,000**. The draft left out the inventory and wrongly amortized goodwill.\n\n**Carrying amount, December 31, Year 1.** Dividends from an equity method investee reduce the investment: 30% × $300,000 = $90,000. $2,400,000 + $213,000 - $90,000 = **$2,523,000**. The draft recorded the dividends as income and left them in the balance.\n\n**Equity in earnings of Wexcombe, Year 2.** 30% × $1,100,000 = $330,000, less $12,000 of building amortization. Then eliminate Ostrander's share of the profit on Wexcombe's sales to Ostrander that is still in Ostrander's inventory (the note under the financial data):\n\n- Profit on the sales: $200,000 - $140,000 = $60,000\n- Still in inventory: 40% × $60,000 = $24,000\n- Ostrander's share: 30% × $24,000 = $7,200\n\n$330,000 - $12,000 - $7,200 = **$310,800**.\n\n**Ostrander's share of Wexcombe's OCI, Year 2.** Wexcombe reported $50,000 of OCI. Ostrander records 30% in its own OCI: **$15,000**. It increases the investment but is not part of equity in earnings.\n\n**Dividend income from Wexcombe, Year 2.** **$0**. The $120,000 received (30% × $400,000) reduces the investment.\n\n**Carrying amount, December 31, Year 2.**\n\n| Item | Amount |\n| --- | ---: |\n| Balance, January 1, Year 2 | $2,523,000 |\n| Equity in earnings | 310,800 |\n| Share of OCI | 15,000 |\n| Dividends received | (120,000) |\n| Balance, December 31, Year 2 | **$2,728,800** |\n\nThe $2,950,000 independent valuation is not used. The equity method does not remeasure to fair value, and a fair value above the carrying amount gives no sign of impairment.\n\nExam technique: build the excess allocation table first and mark each piece as amortized, expensed or left alone; every yearly figure then follows from it.",
+      "followups": [
+        "What journal entry records the $7,200 intra-entity profit elimination?",
+        "How would equity in earnings change if Ostrander had sold the materials to Wexcombe?",
+        "What happens to the $7,200 when Ostrander uses the materials in Year 3?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00032.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests the equity method under ASC 323 and the corrections a reviewer makes to a draft that applies it loosely.\n\n**One account, one line of income.** Under the equity method the investor records the investment at cost, adds its share of the investee's net income, and subtracts dividends. Dividends are a return of the investment, because the income behind them has already been recognized. Reporting them as dividend income, as the draft does, counts the same earnings twice.\n\n**The excess of cost over book value.** An investor usually pays more than its share of the investee's book value. The excess is assigned first to identifiable assets whose fair values exceed their carrying amounts, and the rest is goodwill. The pieces are not recorded separately; they sit inside the investment account and change the income the investor records:\n\n- excess on depreciable assets is amortized over their remaining lives (buildings, $12,000 a year);\n- excess on inventory is expensed when the investee sells the inventory ($45,000 in Year 1);\n- excess on land is never amortized;\n- equity method goodwill is not amortized and is not tested for impairment on its own. A private company that elects the goodwill alternative amortizes it, but Ostrander is a public business entity, so the draft's goodwill amortization is wrong.\n\n**Intra-entity profit.** Profit on a sale between investor and investee is not earned until the goods leave the buyer. The investor eliminates its percentage of the profit still in the buyer's inventory, whether the sale was upstream or downstream. Ostrander eliminates 30% of $24,000. Eliminating all of it is the consolidation rule, which is the usual confusion.\n\n**Other comprehensive income.** The investor's share of the investee's OCI goes to the investor's own OCI and increases the investment. It never enters equity in earnings.\n\n**No fair value remeasurement.** An equity method investment is not marked to fair value. A fair value below the carrying amount can signal an other-than-temporary decline that requires a write-down, but here fair value is higher in both years, so nothing is recorded.",
+      "followups": [
+        "When can a private company amortize equity method goodwill, and over what period?",
+        "Why does Ostrander eliminate only 30% of the unrealized profit, not all of it?",
+        "When would Ostrander have to write down an equity method investment?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00032.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Cost of $2,400,000 and Wexcombe's $6,000,000 book value** (Acquisition Memo). Together they give the $600,000 excess.\n- **The fair value table.** Buildings $800,000 over book with 20 years left, inventory $150,000 over book and all sold in Year 1, land $300,000 over book. Each line gets a different treatment, and the residual is $225,000 of goodwill.\n- **Ostrander is a public business entity** (the task). It rules out amortizing equity method goodwill and removes the draft's $22,500 a year.\n- **Net income of $900,000 and $1,100,000** (Wexcombe Financial Data). The base for equity in earnings.\n- **Dividends of $300,000 and $400,000.** Ostrander's 30% shares, $90,000 and $120,000, reduce the investment and are not income.\n- **OCI of $50,000 in Year 2.** It gives the $15,000 OCI line and raises the investment.\n- **The packaging sale: $200,000 price, $140,000 cost, 40% still held at the price Ostrander paid.** It gives the $7,200 elimination. Because the 40% is measured at selling price, apply it to the $60,000 profit.\n\n**Facts that change nothing**\n\n- **Fair value of Ostrander's interest ($2,700,000 and $2,950,000).** The equity method does not remeasure to fair value, and both values exceed the carrying amounts, so there is no sign of impairment.\n- **Two of seven board seats.** They support significant influence, which the memo already states.\n- **No preferred stock.** It rules out a deduction for preferred dividends.\n- **Dividends declared and paid in the same quarter.** No dividend receivable is left at year-end, so the dividends declared equal the cash that reduces the investment.\n- **No intra-entity transactions in Year 1.** Year 1 needs no elimination.",
+      "followups": [
+        "Why is the inventory excess expensed in Year 1 while the land excess never is?",
+        "Would a fair value below the carrying amount always require a write-down?",
+        "How would cumulative preferred stock at Wexcombe change equity in earnings?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00032.tbs-walkthrough": 1,
+    "TBS-FAR-00032.tbs-concepts": 1,
+    "TBS-FAR-00032.tbs-key-facts": 1
+  }
+}

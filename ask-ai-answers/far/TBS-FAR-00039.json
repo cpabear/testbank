@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00039",
+  "hash": "08f0b396421b",
+  "answers": [
+    {
+      "id": "TBS-FAR-00039.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Use the credit agreement's definitions, not the balance sheet's captions. Most covenants change one number from what the statements show.\n\n**EBITDA for Year 2, as defined in Section 7.3.** Start from net income in the **Draft Financial Statements** and adjust as the **Credit Agreement Excerpt** lists. Depreciation and amortization come from the **Email from Chief Financial Officer**.\n\n| Item | Amount |\n| --- | ---: |\n| Net income | $600,000 |\n| Interest expense | 250,000 |\n| Income tax expense | 200,000 |\n| Depreciation | 540,000 |\n| Amortization | 60,000 |\n| Noncash impairment loss | 150,000 |\n| Gain on sale of equipment | (80,000) |\n| EBITDA | **$1,720,000** |\n\n**7.1 Current ratio.** Current Assets exclude amounts due from officers: $3,800,000 - $160,000 = $3,640,000. Current Liabilities must include the revolving loan and the current portion of long-term debt, and the balance sheet already does: $2,400,000. $3,640,000 ÷ $2,400,000 = 1.5167, entered as **1.52**. The minimum is 1.55, so **Not in compliance**. The ratio from the statements as presented, 1.58, would hide the breach.\n\n**7.2 Total liabilities to tangible net worth.** Tangible Net Worth = $3,500,000 equity - $650,000 goodwill - $350,000 patents and trademarks - $160,000 due from officers = $2,340,000. Total Liabilities are $5,500,000. $5,500,000 ÷ $2,340,000 = 2.3504, so **2.35**. The maximum is 2.50: **In compliance**.\n\n**7.3 Debt service coverage.** Debt Service is interest expense plus scheduled principal payments of long-term debt, and it excludes revolving loan repayments. The CFO's email lists four term loan payments of $100,000: $250,000 + $400,000 = $650,000. $1,720,000 ÷ $650,000 = 2.646, so **2.65**. The minimum is 2.00: **In compliance**. Adding the $300,000 revolver repayment would give 1.81 and a false breach.\n\n**7.4 Minimum tangible net worth.** The measure is the same Tangible Net Worth, **$2,340,000**. It is below $3,000,000, but Section 7.4 is first tested as of December 31, Year 3: **Not tested at December 31, Year 2**.\n\n**7.5 Distributions.** The largest dividend permitted is 50% × $600,000 of net income = **$300,000**. The board declared $160,000 in June and $160,000 in December, $320,000 in all, so **Not in compliance**.\n\n| Covenant | Measure | Requirement | Result |\n| --- | ---: | --- | --- |\n| 7.1 | 1.52 | At least 1.55 | Not in compliance |\n| 7.2 | 2.35 | At most 2.50 | In compliance |\n| 7.3 | 2.65 | At least 2.00 | In compliance |\n| 7.4 | $2,340,000 | First tested Year 3 | Not tested |\n| 7.5 | $300,000 | Declared $320,000 | Not in compliance |\n\nExam technique: copy each definition into a line of working before you compute, and strike out whatever the definition removes from the statement total.",
+      "followups": [
+        "How should Garland classify its term loan if the bank does not waive the breaches?",
+        "What would the current ratio be if the officer repaid the loan before year-end?",
+        "How much net income would Garland have needed to stay within Section 7.5?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00039.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "Debt covenants are contract terms, so the question is never what GAAP calls a ratio but what the agreement defines it to be.\n\n**Why covenants exist.** A lender protects itself by requiring the borrower to keep certain measures within limits (liquidity, leverage, earnings available for debt service, net worth) and by restricting actions such as paying dividends. Breaking a covenant is a technical default even when every payment has been made on time.\n\n**Defined terms override everyday ratios.** Agreements adjust standard figures toward what the lender can rely on:\n\n- the **current ratio** here leaves out current assets the lender distrusts, such as a loan to an officer;\n- **tangible net worth** removes goodwill and other intangibles, which a lender cannot sell to recover a loan, and here related party receivables too;\n- **EBITDA** adds back interest, taxes, depreciation and amortization, and under this agreement noncash impairment losses, while removing gains on equipment sales, to approximate recurring cash earnings;\n- **debt service** counts only interest and scheduled principal. Revolver repayments are left out because the borrower can draw the money again.\n\n**Test dates matter.** A covenant applies only on the dates the agreement sets. A minimum first tested at the end of Year 3 cannot be breached at the end of Year 2, even when the measure is already below it.\n\n**Distribution limits** are measured against what the board declared in the year, as the agreement says.\n\n**Why compliance matters for the statements.** A breach that makes long-term debt callable at the balance sheet date generally requires classifying the whole debt as current, unless, before the statements are issued, the lender waives its right to demand repayment for more than one year from the balance sheet date, or a grace period cure is probable. Garland's breaches of Sections 7.1 and 7.5 raise exactly that question for its term loan, though the task stops at the measures.\n\nThe trap is computing from the statements as presented: that shows compliance with Section 7.1 at 1.58, and a breach of Section 7.3 at 1.81 if revolver repayments are counted. Both are wrong.",
+      "followups": [
+        "What kind of waiver lets Garland keep the term loan noncurrent?",
+        "Why do lenders exclude intangible assets from net worth covenants?",
+        "Does a grace period in the agreement change how a breach affects classification?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00039.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Section 7.1 excludes amounts due from officers**, and the balance sheet carries **$160,000 due from officers** in current assets. That moves the current ratio from 1.58 to 1.52, below 1.55.\n- **Section 7.2's Tangible Net Worth** deducts goodwill ($650,000), patents and trademarks ($350,000) and the $160,000 due from officers. It gives $2,340,000, used in both 7.2 and 7.4.\n- **The EBITDA definition**, with its add-back of noncash impairment and its deduction of equipment gains, and **depreciation of $540,000 and amortization of $60,000** from the CFO's email.\n- **Four scheduled principal payments of $100,000** (email). With $250,000 of interest, Debt Service is $650,000.\n- **Debt Service excludes revolver repayments.** It keeps the $300,000 repayment out.\n- **Section 7.4 is first tested at December 31, Year 3.** It makes the answer Not tested.\n- **Net income of $600,000 and two $160,000 dividends declared.** They give the $300,000 limit and the breach.\n\n**Facts that change nothing**\n\n- **The $500,000 drawn on the revolver.** Draws are not debt service.\n- **The officer loan being repayable in Year 3.** The agreement excludes it from Current Assets whenever it is due.\n- **Sales growth of 8% and the 7.5% prime rate.** No covenant uses them.\n- **The auditors accepting the draft without adjustment.** It tells you the figures are final, not how to measure.\n- **Deferred income taxes of $300,000.** Already part of Total Liabilities, and no definition treats them differently.",
+      "followups": [
+        "Why doesn't the $500,000 revolver draw enter debt service?",
+        "Would the impairment loss be added back if the agreement did not mention it?",
+        "What if the December dividend had been declared in January, Year 3, instead?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00039.tbs-walkthrough": 1,
+    "TBS-FAR-00039.tbs-concepts": 1,
+    "TBS-FAR-00039.tbs-key-facts": 1
+  }
+}

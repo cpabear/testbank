@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00004",
+  "hash": "0cd8fb8a0c32",
+  "answers": [
+    {
+      "id": "TBS-BAR-00004.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The instructions set two conventions you must follow throughout: measure the volume, mix, quantity, market size and market share variances in **budgeted contribution margin**, and enter **favorable as positive**, unfavorable as negative. Take the budget from the **Sales Budget** and the actual results from **Sales Results**.\n\n**Part 1: by model**\n\nThe sales price variance is (actual price - budgeted price) × actual units. The sales volume variance is (actual units - budgeted units) × budgeted contribution margin per unit.\n\n| Model | Sales price variance | Sales volume variance |\n|---|---:|---:|\n| Aria | ($145 - $150) × 30,800 = **-154,000** | (30,800 - 24,000) × $60 = **408,000** |\n| Aria Pro | ($255 - $250) × 13,200 = **66,000** | (13,200 - 16,000) × $120 = **-336,000** |\n\nUsing the budgeted selling price instead of contribution margin in the volume variance (for example, 6,800 × $150 = $1,020,000 for the Aria) is the most common mistake here.\n\n**Part 2: totals**\n\n- **Sales mix variance.** The budgeted mix is 24,000 ÷ 40,000 = 60% Aria and 40% Aria Pro; the actual mix is 30,800 ÷ 44,000 = 70% and 30%. Apply (actual mix % - budgeted mix %) × total actual units × budgeted CM: Aria 10% × 44,000 × $60 = $264,000 favorable; Aria Pro -10% × 44,000 × $120 = $528,000 unfavorable. Enter **-264,000**.\n- **Sales quantity variance.** The budgeted average contribution margin is ($1,440,000 + $1,920,000) ÷ 40,000 = $84. (44,000 - 40,000) × $84 = **336,000**. Check: -$264,000 + $336,000 = $72,000, the total volume variance ($408,000 - $336,000).\n- **Market size variance.** The budget assumed a 10% share of 400,000 units, and the industry actually sold 500,000 (note under **Sales Results**). (500,000 - 400,000) × 10% × $84 = **840,000**.\n- **Market share variance.** The actual share is 44,000 ÷ 500,000 = 8.8%. (8.8% - 10%) × 500,000 × $84 = **-504,000**. Put another way, a 10% share of the actual market was 50,000 units, and Larkhaven sold 6,000 fewer. Check: $840,000 - $504,000 = $336,000, the quantity variance.\n\n**Part 3**\n\n- **Which conclusion do the variances best support?** Compute contribution margin both ways. Budget: 24,000 × $60 + 16,000 × $120 = $3,360,000. Actual: 30,800 × ($145 - $90) + 13,200 × ($255 - $130) = $1,694,000 + $1,650,000 = $3,344,000, which is $16,000 short. That equals the price variances (-$154,000 + $66,000 = -$88,000) plus the volume variance ($72,000). The volume gain came from a market that grew 25%, offset by lost share, and the shift toward the lower-margin Aria cost $264,000. The answer is **\"Contribution margin fell $16,000 short of budget: the market grew, but Larkhaven lost share and sold more of the lower-margin Aria.\"** The $232,000 the vice president cites is revenue, which does not measure profit.\n- **Which variance best measures performance against competitors?** **Market share variance.** It holds the market at its actual size and isolates the share won or lost, which is what competitors affect. The market size variance reflects industry demand, and the quantity variance mixes the two.\n\nWhen a sales variance task splits the volume variance, check that the pieces add up: mix plus quantity equals volume, and market size plus market share equals quantity.",
+      "followups": [
+        "Why is the market share variance computed on the actual market rather than the budgeted one?",
+        "What would the sales volume variances be if measured in revenue instead of contribution margin?",
+        "How should the bonus pool be judged given these variances?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00004.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests the revenue-side variances and the habit of judging sales by contribution margin rather than revenue.\n\n**Price and volume.** The sales price variance, (actual price - budgeted price) × actual units, isolates what the prices charged did to results. The sales volume variance, (actual units - budgeted units) × budgeted contribution margin per unit, isolates what selling a different number of units did to profit. Measuring volume in contribution margin rather than in selling price matters: each extra unit brings its price but also its variable cost. Some questions ask for the revenue version, so read the requirement.\n\n**Mix and quantity.** With more than one product, the volume variance splits in two. The **sales quantity variance** is the effect of total units at the budgeted mix: (total actual units - total budgeted units) × budgeted average contribution margin. The **sales mix variance** is the effect of a different proportion of products: (actual mix % - budgeted mix %) × total actual units × each product's budgeted contribution margin. When the mix shifts toward the lower-margin product, as Larkhaven's did toward the Aria, the mix variance is unfavorable even if more units were sold.\n\n**Market size and market share.** The quantity variance says how many more units were sold, not why. With industry data, it splits again. The **market size variance**, (actual market - budgeted market) × budgeted share × budgeted average contribution margin, is the effect of the whole market growing or shrinking, largely outside management's control. The **market share variance**, (actual share - budgeted share) × actual market × budgeted average contribution margin, is the effect of winning or losing ground against competitors. Using the actual market in the share variance keeps the market's growth out of it, so the two add exactly to the quantity variance. A frequent error is to apply the share change to the budgeted market.\n\n**Reading the result.** A sales team can beat its unit target and its revenue budget while profit falls short. Larkhaven's extra units came from a market that grew 25% while its share fell from 10% to 8.8%, and promotional pricing moved sales toward the lower-margin model. Revenue rose $232,000, but contribution margin fell $16,000. A bonus tied to revenue or units would reward that, which is why the variances are measured in contribution margin.",
+      "followups": [
+        "Why does the sales quantity variance use a budgeted average contribution margin?",
+        "Could the sales price variance on the Aria have caused the unfavorable mix variance?",
+        "How does a market share variance differ from a sales mix variance?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00004.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **Budgeted units and contribution margins** (**Sales Budget**): 24,000 Aria at $60 and 16,000 Aria Pro at $120. They give the budgeted mix (60% and 40%), the $84 budgeted average, and every volume, mix and quantity variance.\n- **Budgeted selling prices** ($150 and $250) and **actual average prices** ($145 and $255) (**Sales Results**). Only the price variances use them.\n- **Actual units, 30,800 and 13,200** (44,000 in all). They set the actual mix (70% and 30%) and the actual share.\n- **\"Actual variable cost per unit equaled the budget.\"** With no cost variance, the price variances and the volume variance fully explain the change in contribution margin, which makes the $16,000 shortfall come out exactly.\n- **The budgeted 10% share of a 400,000-unit market** (note under **Sales Budget**) and the **500,000 units the industry actually sold** (note under **Sales Results**). These split the quantity variance into an $840,000 favorable size variance and a $504,000 unfavorable share variance.\n- **The instruction to measure in budgeted contribution margin, favorable positive.** It fixes both the base and the signs.\n\nFacts that change nothing:\n\n- **Fixed costs of $2,150,000, budgeted and actual.** They are equal and do not enter any sales variance; they would matter only for an operating income comparison.\n- **The revenue column and the vice president's \"$232,000 over budget.\"** True for revenue ($7,832,000 against $7,600,000), but revenue is not what the variances measure. It is there to tempt the fourth choice in Part 3.\n- **\"10% more than budget.\"** Units did rise 10%, but the variances show that the market grew 25%, so the rise hides a loss of share.\n- **The vice president's account of promotional pricing.** It explains why the mix moved, but the amounts come from the exhibits' figures.",
+      "followups": [
+        "Why do the fixed costs not appear in any of the sales variances?",
+        "What would the market share variance be if Larkhaven had kept its 10% share?",
+        "How does the equal variable cost per unit make the $16,000 shortfall come out exactly?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00004.tbs-walkthrough": 1,
+    "TBS-BAR-00004.tbs-concepts": 1,
+    "TBS-BAR-00004.tbs-key-facts": 1
+  }
+}

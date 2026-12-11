@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00035",
+  "hash": "0cb77314b863",
+  "answers": [
+    {
+      "id": "TBS-FAR-00035.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Work the five requirements in order; each one builds on the one before.\n\n**1. The obligation on January 1, Year 1.** An asset retirement obligation is recognized at fair value when it is incurred, here when the station is placed in service. Fair value is the expected present value of the retirement cost. From the **Engineering Estimate**, weight each scenario by its probability:\n\n| Scenario | Cost | Probability | Weighted |\n| --- | ---: | ---: | ---: |\n| Low | $1,000,000 | 25% | $250,000 |\n| Most likely | 1,200,000 | 50% | 600,000 |\n| High | 1,600,000 | 25% | 400,000 |\n| Expected cost | | | $1,250,000 |\n\nDiscount at the 7% credit-adjusted risk-free rate for 10 periods, from **Discount Rates and Factors**: $1,250,000 × 0.508349 = $635,436. The same amount is added to the station as the asset retirement cost.\n\n**Dr. Compression station $635,436; Cr. Asset retirement obligation $635,436.**\n\n**2. December 31, Year 1.** Accretion is the obligation times the rate used to measure it: $635,436 × 7% = $44,480.52, so $44,481. The asset retirement cost is depreciated over the 10-year life: $635,436 ÷ 10 = $63,543.60, so $63,544.\n\n**Dr. Accretion expense $44,481; Dr. Depreciation expense $63,544; Cr. Asset retirement obligation $44,481; Cr. Accumulated depreciation $63,544.**\n\n**3. The revision on January 1, Year 3.** The **Email from Regulatory Affairs** adds $200,000 to the cost in Year 10 dollars. An increase is a new layer, discounted at the current credit-adjusted risk-free rate, 8%, for the 8 years left (Years 3 to 10): $200,000 × 0.540269 = $108,053.80, so $108,054. The obligation and the asset rise together.\n\n**Dr. Compression station $108,054; Cr. Asset retirement obligation $108,054.**\n\n**4. The balances table.**\n\n- **Asset retirement obligation, December 31, Year 2:** $635,436 + $44,481 = $679,917 at the end of Year 1. Year 2 accretion is $679,917 × 7% = $47,594, so the balance is **$727,511**.\n- **Accretion expense, Year 3:** each layer accretes at its own rate. The original layer, $727,511 × 7% = $50,926; the new layer, $108,054 × 8% = $8,644. Total **$59,570**.\n- **Asset retirement obligation, December 31, Year 3:** $727,511 + $108,054 + $59,570 = **$895,135**.\n\n**5. Settlement on December 31, Year 10.** By then the obligation has been accreted to $1,450,000, the $1,250,000 original expected cost plus the $200,000 addition, and the asset retirement cost is fully depreciated. Saltmarsh paid $1,410,000, so the obligation is removed and the $40,000 it did not need is a gain.\n\n**Dr. Asset retirement obligation $1,450,000; Cr. Cash $1,410,000; Cr. Gain on settlement of asset retirement obligation $40,000.**\n\nNothing touches the station or accumulated depreciation at settlement, because the asset retirement cost was depreciated to zero over the station's life.\n\nExam technique: on a revision, first ask whether the estimate went up or down, because that decides which rate you discount at.",
+      "followups": [
+        "What would the revision entry be if the estimate had fallen by $200,000?",
+        "What is total depreciation of the asset retirement costs for Year 3?",
+        "What journal entry records the Year 3 accretion of the two layers?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00035.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task follows an asset retirement obligation under ASC 410-20 through its whole life.\n\n**What it is.** When a company has a legal obligation to dismantle an asset and restore the site, here under its land lease, the cost of doing so is part of the cost of the asset. The company records a liability as soon as the obligation is incurred, usually when the asset is built or placed in service, and adds the same amount to the asset.\n\n**Measurement.** The liability is recorded at fair value, normally measured with an expected present value technique: probability-weighted cash flows, including what a contractor would charge to bear the uncertainty, discounted at the entity's credit-adjusted risk-free rate. The most likely amount is not the measure, and the plain risk-free rate is not the discount rate, because the entity's own credit standing is part of the fair value of its liability.\n\n**After recognition.** Two things happen each year. The liability grows by accretion, the obligation times the rate used to measure it. Accretion is an operating expense, not interest expense, so it is never capitalized as interest. And the asset retirement cost is depreciated with the asset over its useful life.\n\n**Changes in the estimate.** A change in the amount or timing of the cash flows adjusts the liability and the asset together, with no gain or loss. An increase is a new layer measured at the current credit-adjusted risk-free rate. A decrease is taken out of the existing layers at the rate originally used for them. Each layer then accretes at its own rate. An exit cost liability under ASC 420 works differently: every revision, up or down, uses the original rate. Mixing the two is a common error.\n\n**Settlement.** By the retirement date the liability equals the expected cost, undiscounted. Paying the actual cost removes the liability, and any difference is a gain or loss on settlement.\n\nHere the layers are $635,436 measured at 7% and $108,054 measured at 8%, and a settlement $40,000 below the accreted $1,450,000 produces a gain.",
+      "followups": [
+        "How is a conditional asset retirement obligation measured when timing is uncertain?",
+        "Why is accretion an operating expense rather than interest expense?",
+        "How does an ASC 420 exit cost revision differ from an ARO revision?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00035.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **The three cost scenarios and their probabilities** (Engineering Estimate). The expected cost, $1,250,000, is the cash flow to discount.\n- **Costs stated in Year 10 dollars, including the contractor's compensation for uncertainty.** No inflation or risk premium has to be added.\n- **Credit-adjusted risk-free rates of 7% at January 1, Year 1, and 8% at January 1, Year 3** (Discount Rates and Factors). 7% measures and accretes the original layer; 8% measures and accretes the upward revision.\n- **The factors 0.508349 (7%, 10 periods) and 0.540269 (8%, 8 periods).** The only two you need.\n- **A 10-year useful life with no salvage value.** Depreciation of the asset retirement cost is $63,544 a year.\n- **The $200,000 increase effective January 1, Year 3** (regulatory email), with 8 years left to retirement.\n- **The $1,450,000 accreted balance and the $1,410,000 paid.** Their difference is the $40,000 gain.\n\n**Facts that change nothing**\n\n- **Risk-free rates of 4% and 5%.** The obligation is discounted at the credit-adjusted rate, never the risk-free rate.\n- **The factors 0.582009 (7%, 8 periods) and 0.463193 (8%, 10 periods).** The first would measure a decrease in the estimate; the second fits no layer.\n- **The $8,400,000 construction cost.** Its depreciation is recorded separately, and the task says it is already done.\n- **The $1,200,000 most likely cost.** Fair value uses the probability-weighted amount.\n- **Saltmarsh leasing the land from the state.** It explains why the obligation exists but does not change the measurement.",
+      "followups": [
+        "Why isn't the 4% risk-free rate used to discount the obligation?",
+        "When would the 0.582009 factor be the right one to use?",
+        "What if Saltmarsh had paid the contractor $1,500,000 at settlement?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00035.tbs-walkthrough": 1,
+    "TBS-FAR-00035.tbs-concepts": 1,
+    "TBS-FAR-00035.tbs-key-facts": 1
+  }
+}

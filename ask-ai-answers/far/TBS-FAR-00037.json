@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00037",
+  "hash": "13ff1575b670",
+  "answers": [
+    {
+      "id": "TBS-FAR-00037.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Build the effective interest schedule first; the table and both journal entries come straight out of it.\n\n**Set up.** From **Bond Terms and Closing Statement**: face $3,000,000 and a 6% coupon paid semiannually, so cash interest is $3,000,000 × 6% × 6/12 = $90,000 each half-year. The market yield at issue was 8%, 4% a half-year, and proceeds were $2,650,431, a discount of $349,569. Interest expense is the carrying amount at the start of each period times 4%, and its excess over $90,000 amortizes the discount, raising the carrying amount. Round each period, as the task says.\n\n| Period ending | Opening carrying amount | Expense (4%) | Cash | Amortization | Closing carrying amount |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| Jun. 30, Year 1 | $2,650,431 | $106,017 | $90,000 | $16,017 | $2,666,448 |\n| Dec. 31, Year 1 | 2,666,448 | 106,658 | 90,000 | 16,658 | 2,683,106 |\n| Jun. 30, Year 2 | 2,683,106 | 107,324 | 90,000 | 17,324 | 2,700,430 |\n| Dec. 31, Year 2 | 2,700,430 | 108,017 | 90,000 | 18,017 | 2,718,447 |\n\n**Interest expense, six months ended June 30, Year 1.** $2,650,431 × 4% = $106,017.24, so **$106,017**.\n\n**Interest expense, six months ended December 31, Year 1.** $2,666,448 × 4% = $106,657.92, so **$106,658**.\n\n**Carrying amount, December 31, Year 1.** $2,666,448 + ($106,658 - $90,000) = **$2,683,106**.\n\n**Interest expense, Year 2.** $2,683,106 × 4% = $107,324 for the first half and $2,700,430 × 4% = $108,017 for the second: **$215,341**.\n\n**Carrying amount, December 31, Year 2.** $2,700,430 + $18,017 = **$2,718,447**.\n\n**Entry 1, the correction.** The **Draft Amortization Schedule** posted straight-line amounts for Year 1: $223,696 of interest expense and $43,696 of discount amortization, leaving a carrying amount of $2,694,127. The effective interest figures are $212,675 of expense ($106,017 + $106,658) and $32,675 of amortization ($16,017 + $16,658). Both were overstated by $11,021. The task says Year 1 is not yet closed and its statements are not issued, so the fix goes through Year 1 interest expense, not retained earnings:\n\n**Dr. Discount on bonds payable $11,021; Cr. Interest expense $11,021.**\n\nThe debit puts back the discount that was over-amortized, and the carrying amount falls to $2,694,127 - $11,021 = $2,683,106, matching the schedule.\n\n**Entry 2, June 30, Year 2.** Expense is $2,683,106 × 4% = $107,324, cash is the $90,000 coupon, and the $17,324 difference amortizes the discount:\n\n**Dr. Interest expense $107,324; Cr. Discount on bonds payable $17,324; Cr. Cash $90,000.**\n\nNothing is accrued, because June 30 is an interest payment date and the payment covers the whole period.\n\nExam technique: when a draft used the wrong method, build the right schedule yourself and correct with one entry for the difference; do not try to reverse the draft line by line.",
+      "followups": [
+        "How would Whitcombe accrue bond interest at a March 31 quarter-end?",
+        "What would the loss be if Whitcombe called the bonds at 102 on January 1, Year 6?",
+        "How would the correction differ if the Year 1 statements had already been issued?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00037.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests the effective interest method for bonds issued at a discount, and the correction of an error found before the books close.\n\n**Why a discount.** The bonds pay 6% while investors wanted 8%, so they paid less than face: $2,650,431. The $349,569 discount is extra interest that Whitcombe pays at maturity, when it repays $3,000,000. Amortization spreads it over the bonds' life, and until then the discount is a contra account that reduces bonds payable.\n\n**The effective interest method.** Interest expense each period equals the carrying amount at the start of the period times the market rate at issue. Cash paid is face times the coupon rate. The difference amortizes the discount, so the carrying amount rises toward face and expense rises each period. The result is a constant rate of interest on the amount owed, which is why GAAP requires the method. Straight-line amortization, the same amount every period, is allowed only when its results are not materially different, and the auditors found the difference material here.\n\n**Why straight-line overstates the early expense on a discount.** Straight-line amortizes $21,848 every period, while the effective method starts at $16,017 and grows. In the early years, straight-line charges more expense and builds a higher carrying amount ($2,694,127 against $2,683,106); the two meet at maturity.\n\n**Correcting an error before the books close.** Using straight-line when the result is materially different is an error. Found before the period is closed and the statements issued, it is fixed by correcting that period's accounts: the excess expense comes out of interest expense and the discount is restored. Had Year 1 already been closed and its statements issued, the correction would be a prior period adjustment to opening retained earnings, the usual confusion in this kind of task.\n\n**Interest on a payment date.** When a period ends on a payment date, the entry records the period's expense, the cash coupon and the amortization, with no interest payable.\n\nThe call feature at 102 matters only if Whitcombe redeems the bonds after Year 5; it does not change how the discount is amortized now.",
+      "followups": [
+        "When is straight-line amortization of a bond discount acceptable?",
+        "How would the schedule change if the bonds had been issued at a premium?",
+        "How are debt issue costs presented and amortized under current GAAP?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00037.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Face of $3,000,000 and a 6% coupon paid June 30 and December 31** (Bond Terms and Closing Statement). Cash interest is $90,000 each half-year.\n- **Market yield at issue of 8%, 4% a half-year.** The rate applied to the carrying amount every period, for the bonds' whole life.\n- **Proceeds of $2,650,431.** The opening carrying amount.\n- **The rounding instruction** in the task: round each period and carry the rounded balance forward. The keyed amounts follow it exactly.\n- **The draft's Year 1 totals, $223,696 of expense and $43,696 of amortization, and its $2,694,127 carrying amount** (Draft Amortization Schedule), together with the statement that these entries were posted. They set the $11,021 correction.\n- **Year 1 not yet closed and its statements not issued** (the task). The correction goes to interest expense rather than retained earnings.\n- **June 30 is an interest payment date.** The entry pays cash and accrues nothing.\n\n**Facts that change nothing**\n\n- **Optional redemption at 102 after December 31, Year 5.** No call has happened, and a call option does not shorten the amortization period.\n- **No debt issue costs.** It rules out a second item to amortize.\n- **The auditor's request to agree Year 2 amounts to monthly accruals.** It explains why Year 2 figures are asked for but changes none of them.\n- **The purpose of the bonds, a new plant.** Interest capitalization is not part of this task, and no construction facts are given.",
+      "followups": [
+        "Why is the 8% yield at issue used even if market rates change later?",
+        "Does the call option at 102 shorten the period over which the discount is amortized?",
+        "What if the auditors had found the straight-line difference immaterial?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00037.tbs-walkthrough": 1,
+    "TBS-FAR-00037.tbs-concepts": 1,
+    "TBS-FAR-00037.tbs-key-facts": 1
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00044",
+  "hash": "01827f2e71a6",
+  "answers": [
+    {
+      "id": "TBS-TCP-00044.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Recompute each line from the **Fixed Asset Ledger Extracts** and the **Closing Statements Summary**, then compare with the **Draft Form 4797 Summary**. The task says neither taxpayer has other dispositions or prior §1231 losses, so there is no netting against other items and no lookback.\n\n**Desmond, office building: §1250 ordinary income.** Section 1250 recaptures only depreciation in excess of straight-line. The building was depreciated straight-line over 39 years, so there is none: **0**. The draft is right.\n\n**Desmond, office building: unrecaptured §1250 gain.** Gain = $760,000 - $432,000 = $328,000. Unrecaptured §1250 gain is the lesser of the gain or the depreciation taken, less any §1250 recapture: lesser of $328,000 or $192,000, minus $0 = **$192,000**. The draft's $328,000 taxes the $136,000 of appreciation above cost at 25%; that part did not come from depreciation.\n\n**Desmond: §1231 gain taxed at 0%, 15% or 20%.**\n\n| Source | Amount |\n|---|---:|\n| Building gain | $328,000 |\n| Land gain, $150,000 - $110,000 | 40,000 |\n| Net §1231 gain | 368,000 |\n| Less unrecaptured §1250 gain | (192,000) |\n| Taxed at 0%, 15% or 20% | 176,000 |\n\nEnter **176,000**. The land was never depreciated, so all of its gain belongs in this layer. The draft's $40,000 counted only the land.\n\n**Desmond, 3D laser scanning system: §1245 ordinary income.** Gain = $70,000 - $0 = $70,000. The $95,000 of 100% bonus depreciation is depreciation for §1245, which recaptures all of it to the extent of gain. The gain is less than $95,000, so all of it is ordinary: **70,000**. The staff note is wrong, and none of the gain is §1231 gain.\n\n**Achebe Metalworks, factory building: §291 ordinary income.** Gain = $1,070,000 - $750,000 = $320,000. Section 291 makes a C corporation treat 20% of the lesser of the gain or the straight-line depreciation as ordinary income: 20% × lesser of $320,000 or $420,000 = **64,000**.\n\n**Achebe Metalworks, factory building: §1231 gain.** $320,000 - $64,000 = **256,000**. The land under the factory is leased, so no land gain appears.\n\n**Achebe Metalworks, CNC machining center: §1245 ordinary income.** Gain = $200,000 - $90,000 = $110,000, less than the $150,000 of depreciation, so all of it is recapture: **110,000**. The draft is right.\n\n**Maximum rate on unrecaptured §1250 gain.** **25%**. The 28% rate is for collectibles and the taxable part of a partial §1202 exclusion; 37% is the top ordinary rate that recapture bears; 15% and 20% are the regular capital gain rates.\n\n**Software message (2).** **Enter the §291 amount: 20% of the lesser of the gain or the depreciation taken is ordinary income.** A corporation has no 25% rate, and a building is §1250 property, so §1245 full recapture does not apply. \"Leave it\" is the individual rule.\n\nExam technique: in a review task, build each correct figure from the source documents first and only then read the draft and the staff note, so their reasoning does not steer you.",
+      "followups": [
+        "How would Desmond's 25% layer change if he also had a $30,000 §1231 loss this year?",
+        "What would the scanner's character be if it had sold for $110,000?",
+        "How does §291 change if the corporation's building gain exceeds its depreciation?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00044.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Section 1245: personal property.** When equipment is sold at a gain, the gain is ordinary income up to all the depreciation taken: regular MACRS, §179 expensing and bonus depreciation alike. Only gain above the original cost is §1231 gain. The scanner had $95,000 of bonus depreciation and a $70,000 gain, so all $70,000 is ordinary. The CNC center's $110,000 gain is below its $150,000 of depreciation, so it is all ordinary too.\n\n**Section 1250: real property.** Buildings recapture only additional depreciation, the excess over straight-line. Real property placed in service after 1986 must use straight-line, so for an individual §1250 recapture is almost always zero, and the whole gain on a building held more than a year is §1231 gain.\n\n**Unrecaptured §1250 gain.** An individual's §1231 gain on a building is split into rate layers. The part that reflects depreciation, the lesser of the gain or the straight-line depreciation (less any §1250 recapture), is taxed at no more than 25%. The rest, including any appreciation above cost and all gain on land, is taxed at 0%, 15% or 20%. For Desmond that is $192,000 at 25% and $176,000 at the lower rates. The 25% layer is limited to the net §1231 gain, which is not a constraint here.\n\n**Section 291: the corporate add-on.** A C corporation has no capital gain rates, so the 25% layer means nothing to it. Instead, §291 converts 20% of the excess of what §1245 would have recaptured over the §1250 recapture into ordinary income. With straight-line depreciation, that is 20% of the lesser of the gain or the depreciation: 20% × $320,000 = $64,000 for Achebe Metalworks.\n\n**Bonus depreciation.** For property acquired after January 19, 2025, the special allowance is 100%. It reduces basis like any other depreciation and is recaptured the same way; it is not a separate category that escapes §1245.\n\n**Rates that get confused.** 25% is unrecaptured §1250 gain; 28% is collectibles gain and the included part of a partial §1202 exclusion; ordinary rates up to 37% apply to recapture.",
+      "followups": [
+        "Why does §1250 recapture almost never apply to buildings placed in service after 1986?",
+        "How is the 25% layer affected when the lookback rule recaptures part of a §1231 gain?",
+        "Why does §291 use 20% instead of recapturing all of a corporation's depreciation?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00044.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that settle the review:\n\n- **\"Straight-line, 39 years\"** for both buildings (ledger). It means no §1250 recapture for Desmond, and a §291 base equal to the lesser of gain or depreciation for the corporation.\n- **Desmond's $192,000 of depreciation against a $328,000 gain** (ledger and closing summary). The depreciation caps the 25% layer, leaving $136,000 for the lower rates.\n- **The contract allocation of $760,000 to the building and $150,000 to the land** (closing summary). It gives a separate $40,000 land gain with no 25% part.\n- **The scanner's $95,000 of 100% bonus depreciation, $0 basis, and $70,000 price** (ledger, closing summary). The note that Desmond signed the contract on January 27, 2025, confirms the 100% allowance was proper, so the $0 basis stands and all of the gain is recapture.\n- **Form 1120 for Achebe Metalworks** (ledger heading). A C corporation applies §291, not the 25% rate.\n- **The factory's $420,000 of depreciation exceeding its $320,000 gain** (ledger, closing summary). The §291 base is the gain.\n- **The CNC center's $150,000 of depreciation, with the election out of bonus** (ledger and note). The depreciation exceeds the $110,000 gain, so all of it is recapture.\n- **No other dispositions and no prior §1231 losses** (task). No netting or lookback alters the layers.\n\nFacts that change nothing:\n\n- **Desmond owns Achebe Metalworks.** Every buyer is unrelated, so §1239 and §267 never come into play.\n- **The factory's land is leased.** The corporation has no land gain to report.\n- **Prices net of selling expenses.** Use them as they are.\n- **Software message (1).** It points at the scanner but proves nothing by itself; the ledger decides.\n- **The placed-in-service dates of 2012 and 2014.** They confirm long holding periods and straight-line methods but enter no computation.",
+      "followups": [
+        "Would the scanner's answer change if only 40% bonus depreciation had applied?",
+        "Why does the land's gain fall entirely in the 0%, 15% or 20% layer?",
+        "How would Desmond selling to Achebe Metalworks change the character of his gains?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00044.tbs-walkthrough": 1,
+    "TBS-TCP-00044.tbs-concepts": 1,
+    "TBS-TCP-00044.tbs-key-facts": 1
+  }
+}

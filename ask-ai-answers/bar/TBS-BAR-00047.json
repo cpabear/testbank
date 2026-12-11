@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00047",
+  "hash": "01175626d82b",
+  "answers": [
+    {
+      "id": "TBS-BAR-00047.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Fernbrook uses two methods side by side: the modified approach for its roads and ordinary depreciation for its bridges (**Infrastructure Policies**, items 1 and 4). Decide which network each cost belongs to before you decide how to treat it.\n\n**Part 1: Treatment of each cost** (from **Year 6 Road and Bridge Costs**)\n\n- **Resurfacing 140 lane-miles, $2,650,000.** Roads, modified approach. Costs to preserve the network at its established condition are expensed: **Expense when incurred**.\n- **Widening Route 9, $3,800,000.** It increases capacity, so it is an addition. Additions and improvements are capitalized even under the modified approach, but the network is not depreciated: **Capitalize without depreciating**.\n- **Repainting and sealing six bridge decks, $310,000.** Bridges are depreciated, and this is maintenance that adds no capacity or life: **Expense when incurred**.\n- **Building the Millrace Creek bridge, $6,000,000.** A new asset in a depreciated network: **Capitalize and depreciate**.\n\n**Part 2: Amounts**\n\n- **Road network expense.** Preservation and maintenance only, with no depreciation: $2,650,000 + $420,000 (crack sealing and pothole repairs) = **$3,070,000**.\n- **Bridge depreciation.** Item 4 says straight-line from the month placed in service.\n\n| Bridges | Computation | Depreciation |\n| --- | --- | --- |\n| Existing | $48,000,000 ÷ 50 | $960,000 |\n| Millrace Creek | $6,000,000 ÷ 40 × 6/12 | 75,000 |\n| **Total** | | **$1,035,000** |\n\nThe 6/12 is for July 1 to December 31. None of the existing bridges was retired or fully depreciated, so a full year applies.\n\n- **Infrastructure, net, December 31, Year 6.**\n\n| Network | Computation | Amount |\n| --- | --- | --- |\n| Roads | $82,000,000 + $3,800,000 widening | $85,800,000 |\n| Bridges, cost | $48,000,000 + $6,000,000 | 54,000,000 |\n| Bridges, accumulated depreciation | $19,200,000 + $1,035,000 | (20,235,000) |\n| **Total** | | **$119,565,000** |\n\n**Part 3: RSI and the switch**\n\n- **Condition assessments in RSI.** The modified approach requires the three most recent complete condition assessments, with their dates. From item 2 of the policies, those are Year 2 (77), Year 4 (75), and Year 6 (73): **Years 2, 4, and 6**.\n- **Estimated and actual preservation costs.** RSI compares the estimate with the amount expensed for each of the past five reporting periods: **Years 2 through 6**. Year 6's actual figure is the $3,070,000 you just computed, against the $3,300,000 estimate in the **Preservation Cost Schedule**.\n- **If the requirements stop being met.** The county begins depreciating the roads prospectively and accounts for the switch as a change in accounting estimate: **Begin depreciating the network prospectively, as a change in accounting estimate**. Prior years are not restated, and a lower condition is not by itself an impairment.\n\n**Exam technique:** sort each cost by network and method first; the modified approach changes only depreciation, not the rule that additions and improvements are capitalized.",
+      "followups": [
+        "Why is the Route 9 widening capitalized but not depreciated?",
+        "How would road depreciation be computed if the county left the modified approach in Year 7?",
+        "Would the bridge deck repainting ever be capitalized?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00047.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Infrastructure and depreciation.** Infrastructure assets (roads, bridges, water systems) are long-lived capital assets that are normally depreciated in the government-wide statements, like any other capital asset. Fernbrook's bridges follow that rule: cost spread straight-line over the useful life from the month placed in service, with repairs that add neither capacity nor life expensed.\n\n**The modified approach.** GASB 34 lets a government skip depreciation on an eligible infrastructure network if it manages the network with an asset management system that keeps an up-to-date inventory, performs condition assessments and summarizes the results using a measurement scale, and estimates each year the amount needed to keep the assets at a condition level the government has established and disclosed. It must also document that the assets are being preserved approximately at, or above, that level. The idea is that if the government spends what it takes to keep the roads in shape, depreciation would not tell readers anything useful.\n\n**Costs under the modified approach.** Preservation costs (resurfacing, crack sealing, pothole repairs) are expensed as incurred, since they replace what depreciation would have charged. Additions and improvements that increase capacity or efficiency, such as new lanes, are still capitalized, but they are not depreciated because the network is not. The common mistake is to expense everything spent on a modified-approach network, or to depreciate the new lanes.\n\n**Required supplementary information.** A government using the modified approach presents, as RSI, the assessed condition from at least the three most recent complete condition assessments, with their dates, and the estimated annual amount needed to preserve the network compared with the amount actually expensed for each of the past five reporting periods. The notes to RSI explain significant changes. With assessments every two years, three assessments span about six years, while the cost comparison covers five.\n\n**Leaving the modified approach.** If the requirements stop being met (for example, condition falls below the established level and stays there), the government starts depreciating the network prospectively. GASB treats the switch as a change in accounting estimate, not a change in principle, so prior years are not restated. Do not confuse a decline in condition with an impairment, which requires a significant, unexpected decline in service utility.",
+      "followups": [
+        "What must the notes to RSI explain about the roads' condition and spending?",
+        "Can a government use the modified approach for only part of a network?",
+        "Why is leaving the modified approach a change in estimate rather than in principle?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00047.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **Roads under the modified approach, bridges depreciated** (**Infrastructure Policies**, items 1 and 4). This splits every cost into one of two treatments.\n- **\"To keep them at their current condition\"** for the resurfacing, and **\"to increase its traffic capacity\"** for the widening (**Year 6 Road and Bridge Costs**). Preservation is expensed; an addition is capitalized.\n- **Bridge cost of $48,000,000, 50-year lives, accumulated depreciation of $19,200,000,** and none retired or fully depreciated. These give $960,000 of depreciation and the bridges' net amount.\n- **Millrace Creek: $6,000,000, in service July 1, Year 6, 40-year life,** with depreciation from the month placed in service. Six months gives $75,000.\n- **Roads carried at $82,000,000 at January 1, Year 6.** Add the widening; nothing is subtracted.\n- **Condition assessments every two years: Years 0, 2, 4, and 6.** The three most recent are Years 2, 4, and 6.\n- **The Preservation Cost Schedule's Years 1 through 6.** The past five reporting periods are Years 2 through 6.\n\nFacts that are there to distract:\n\n- **The $2,400,000 of depreciation the roads \"would have\" had.** Under the modified approach it is neither recorded nor presented.\n- **The Year 0 baseline of 79.** It is older than the three most recent assessments.\n- **The PCI target of 70 and the downward trend (79, 77, 75, 73).** The roads still meet the target, so the modified approach still applies in Year 6. The trend matters only for the question about leaving the approach.\n- **The Year 6 estimate of $3,300,000.** It goes in RSI but does not change the expense, which is what was actually spent on preservation.\n- **\"140 lane-miles\" and \"six bridges.\"** The quantities do not enter any computation.\n- **The $13,180,000 total.** It mixes expensed and capitalized costs of both networks, so no answer uses it.",
+      "followups": [
+        "What would change if the Millrace Creek bridge entered service on October 1?",
+        "Does spending less than the estimate end the modified approach by itself?",
+        "Why isn't the $2,400,000 of hypothetical depreciation disclosed in RSI?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00047.tbs-walkthrough": 1,
+    "TBS-BAR-00047.tbs-concepts": 1,
+    "TBS-BAR-00047.tbs-key-facts": 1
+  }
+}

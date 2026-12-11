@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00042",
+  "hash": "03e526626453",
+  "answers": [
+    {
+      "id": "TBS-TCP-00042.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Gather four sets of facts first: the two prices in the **Letter of Intent Summary** ($4,000,000 for the stock, $4,600,000 for the assets), Thistledown's $1,800,000 total basis in the **Thistledown Asset Schedule**, the shareholders' bases in the **Shareholder Register** (Mara $210,000 for 700 shares, Rafael $540,000 for 300), and the rates in the **Email from Mara Ellison** (21% for Thistledown, 23.8% on every shareholder gain).\n\n**Offer 1, Mara's gain.** 70% × $4,000,000 = $2,800,000, less her $210,000 basis = **$2,590,000**. A stock sale is taxed once, to the shareholders.\n\n**Offer 1, Rafael's gain.** 30% × $4,000,000 = $1,200,000, less $540,000 = **$660,000**. He has held since June 1, 2023, so it is long-term.\n\n**Offer 2, Thistledown's tax.** Gain $4,600,000 - $1,800,000 = $2,800,000, at 21% = **$588,000**. A C corporation has no capital gain rate, so splitting the gain into recapture, inventory profit and goodwill changes nothing.\n\n**Offer 2, cash distributed.** The schedule says that after paying its liabilities Thistledown holds only the listed assets, so it distributes the price less its tax: $4,600,000 - $588,000 = **$4,012,000**.\n\n**Offer 2, Mara's gain.** Under §331 the liquidating distribution is treated as payment for her stock: 70% × $4,012,000 = $2,808,400, less $210,000 = **$2,598,400**. (Rafael's would be $1,203,600 - $540,000 = $663,600.)\n\n**Break-even stock price.** Each shareholder pays 23.8% of (cash received - basis), and the bases are the same under both offers. So the shareholders are equally well off after tax whenever they receive the same cash before tax: **$4,012,000**.\n\n**Which offer, and by how much.**\n\n| | Offer 1 | Offer 2 |\n|---|---:|---:|\n| Cash to the shareholders | $4,000,000 | $4,012,000 |\n| Less combined basis | (750,000) | (750,000) |\n| Shareholder gain | 3,250,000 | 3,262,000 |\n| Tax at 23.8% | (773,500) | (776,356) |\n| Cash after all taxes | 3,226,500 | 3,235,644 |\n\nOffer 2 wins by **$9,144**, which is 76.2% of the extra $12,000. The distractors come from dropping a step: $12,000 ignores the shareholders' tax, $457,200 ignores Thistledown's tax, and \"Offer 1 by $130,800\" taxes the shareholders on the full $4,600,000 instead of the $4,012,000 they actually receive.\n\n**Why Corvane pays $600,000 more.** A buyer of assets takes a cost basis and recovers the $4,600,000 through cost of goods sold, depreciation and 15-year §197 amortization of the goodwill and customer relationships. A buyer of stock keeps Thistledown's old $1,800,000 basis in its assets. The other options fail: a stock buyer, not an asset buyer, inherits the attributes; Thistledown owes no tax on its assets under Offer 1; and bonus depreciation does not reach goodwill, land or the building.\n\n**Had Thistledown always been an S corporation.** The gain would pass through to the shareholders and raise their stock basis, so the liquidation would add little or nothing: **once, to the shareholders, with recapture on the equipment passing through as ordinary income**. With no C corporation history there is no built-in gains tax.\n\nExam technique: in an entity-exit comparison, carry each structure through to the cash the owners keep after every level of tax, and compare those totals, not the prices.",
+      "followups": [
+        "How much of the $588,000 corporate tax do the shareholders effectively bear?",
+        "What stock price would Corvane need to offer to make Rafael alone indifferent?",
+        "How would a §338(h)(10) election change this comparison if Thistledown were an S corporation?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00042.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Two levels of tax on a C corporation's exit.** When a C corporation sells its assets, it pays tax on the gain at 21%. When it then liquidates, each shareholder treats the cash as the price of the stock (§331) and pays capital gain tax on the excess over basis. The same appreciation is taxed twice. A sale of the stock is taxed only once, to the shareholders, because the corporation sells nothing. Here the corporate tax of $588,000 costs the shareholders $588,000 × (1 - 23.8%) = $448,056 after their own tax effect, which is why a much higher asset price barely beats the stock price.\n\n**The buyer's side.** The two structures are not priced the same because the buyer's tax results differ. Buying assets gives Corvane a cost basis of $4,600,000 that it can recover through cost of goods sold, depreciation, and 15-year amortization of goodwill and other §197 intangibles. Buying stock leaves the target's $1,800,000 basis in place (absent a §338 election, which the facts do not mention). The asset premium is the value of those extra deductions to the buyer.\n\n**Break-even thinking.** Because the shareholders' tax depends only on what they receive and their bases, the shareholders can compare offers by the cash that reaches them. The corporate tax is paid out of the asset price before anything is distributed, so $4,012,000 of stock price is as good as the $4,600,000 asset deal. Any stock offer above that wins.\n\n**No rate preference for C corporations.** Character still matters for a corporation's capital losses and for §291, but its gain on the asset sale is all taxed at 21%, so recapture, inventory profit and goodwill gain cost the same.\n\n**S corporations are different.** An S corporation's gain passes through to its shareholders, keeping its character (so §1245 recapture is ordinary income to them), and increases their stock basis. The liquidation then produces little further gain, so the asset sale is taxed once. The built-in gains tax of §1374 applies only to an S corporation that was once a C corporation, within its 5-year recognition period. That is why Mara's friend's experience does not carry over to Thistledown, which has always been a C corporation.",
+      "followups": [
+        "Why does a stock buyer keep the target's old basis in its assets?",
+        "When would the §1374 built-in gains tax apply to an asset sale by an S corporation?",
+        "How does §331 differ from §332 when a corporation liquidates?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-TCP-00042.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "These facts decide the answers:\n\n- **The two prices** (Letter of Intent Summary): $4,000,000 for the stock and $4,600,000 for the assets, both closing December 15, 2026.\n- **Total asset basis of $1,800,000** (Thistledown Asset Schedule). It sets the corporate gain of $2,800,000 and the $588,000 tax.\n- **\"Thistledown will hold no cash or other assets apart from those listed\"** (schedule note), with liabilities paid before closing (LOI). This is why the distribution is exactly $4,600,000 - $588,000 = $4,012,000.\n- **No loss carryovers** (schedule note). Nothing shelters the corporate gain.\n- **The shareholders' bases**, $210,000 and $540,000 (Shareholder Register). They are the same under both offers, which is what makes $4,012,000 the break-even price.\n- **Rafael's purchase on June 1, 2023** (register). His gain is long-term, consistent with the 23.8% rate.\n- **Thistledown \"is a C corporation and always has been\"** and the 21% and 23.8% rates (email). These make the asset sale a two-level transaction and rule out a built-in gains tax in the S corporation question.\n- **Liquidation before December 31, 2026** (LOI). All the shareholder gain falls in 2026.\n\nFacts that change nothing:\n\n- **The $1,150,000 of accumulated depreciation and the split of value among the assets.** Thistledown pays 21% on all of its gain whatever its character. The split matters only in the S corporation question, where recapture would pass through as ordinary income.\n- **Mara's consulting at $120,000 a year.** It is the same under both offers, it is compensation rather than price, and the email says to ignore it.\n- **The friend's S corporation sale.** It describes a one-level regime that does not apply to a C corporation.\n- **The banker's remark** that Corvane can write off the assets. It explains the premium but changes no computation.\n- **Mara's 2008 acquisition at formation.** The email rules out the §1202 exclusion, so her gain is taxed at 23.8% like Rafael's.",
+      "followups": [
+        "Would the break-even price change if Mara's basis were higher?",
+        "How would a corporate NOL carryover change the Offer 2 comparison?",
+        "Why does the asset-by-asset split matter for an S corporation but not here?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00042.tbs-walkthrough": 1,
+    "TBS-TCP-00042.tbs-concepts": 1,
+    "TBS-TCP-00042.tbs-key-facts": 1
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00012",
+  "hash": "0be3a6aaba39",
+  "answers": [
+    {
+      "id": "TBS-BAR-00012.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Start with contribution margin per unit, because every response uses it. In the Product Data exhibit, materials, labor, variable overhead and the commission are variable. The $33.60 of applied fixed overhead is a fixed total spread over planned units, so it stays out.\n\n| | Model S | Model P |\n|---|---:|---:|\n| Selling price | $120 | $300 |\n| Variable cost | $44 + $18 + $10 + $6 = $78 | $99 + $36 + $24 + $15 = $174 |\n| Contribution margin | $42 | $126 |\n\nFixed costs, from the Year 3 Budget, are $1,008,000 + $504,000 = $1,512,000. The budget sells 22,500 S and 7,500 P, three to one, so a bundle of three S and one P earns 3 × $42 + $126 = $252, or $63 a unit.\n\n**Part 1.**\n\n- **Breakeven, total units:** $1,512,000 ÷ $63 = **24,000** (18,000 S and 6,000 P).\n- **Breakeven, sales revenue:** 18,000 × $120 + 6,000 × $300 = $2,160,000 + $1,800,000 = **$3,960,000**. The weighted contribution margin ratio, $1,890,000 ÷ $4,950,000, gives the same answer.\n- **Margin of safety:** ($4,950,000 - $3,960,000) ÷ $4,950,000 = **20.0**. As a check, the degree of operating leverage is $1,890,000 ÷ $378,000 = 5.0, and 1 ÷ 5.0 = 20%.\n- **Units for net income of $472,500:** the CFO's target is after tax, so gross it up at the 25% rate in the task: $472,500 ÷ (1 - 25%) = $630,000. ($1,512,000 + $630,000) ÷ $63 = **34,000** units, within the 36,000-unit capacity in the budget exhibit.\n- **Operating income 10% below budget:** 27,000 units × $63 = $1,701,000, less $1,512,000 = **$189,000**. With leverage of 5.0, a 10% fall in sales cuts income by 50%.\n- **Breakeven at two S for each P:** a bundle of three units earns 2 × $42 + $126 = $210, or $70 a unit, so $1,512,000 ÷ $70 = **21,600** units. More of the high-margin Model P lowers breakeven.\n\n**Part 2.** The CFO's email gives the robotic cell's costs. Variable cost becomes $44 + $14 + $8 + $6 = $72 for S and $99 + $24 + $18 + $15 = $156 for P, so contribution margins rise to $48 and $144. A bundle earns 3 × $48 + $144 = $288, or $72 a unit, and fixed costs rise by $252,000 to $1,764,000.\n\n- **Breakeven with the cell:** $1,764,000 ÷ $72 = **24,500** units.\n- **Indifference point:** set $63Q - $1,512,000 = $72Q - $1,764,000. The cell adds $9 of margin a unit for $252,000 of fixed cost, so Q = $252,000 ÷ $9 = **28,000** units, where each structure earns $252,000.\n\n**Part 3.**\n\n- **At 26,000 units:** below the indifference point, the structure with lower fixed costs earns more. Current: 26,000 × $63 - $1,512,000 = $126,000. Cell: 26,000 × $72 - $1,764,000 = $108,000. Answer: **The current cost structure**.\n- **At 30,000 units:** the cell earns 30,000 × $72 - $1,764,000 = $396,000 against $378,000, but its margin of safety is (30,000 - 24,500) ÷ 30,000 = 18.3%, below 20.0%. Answer: **Raises it; lowers it**.\n\nExam technique: in a two-product CVP task, compute the bundle's contribution margin once and reuse it for every breakeven, target and indifference answer, changing only what the row changes.",
+      "followups": [
+        "How would breakeven change if the mix shifted to one Model S for each Model P?",
+        "Why is the $33.60 of applied fixed overhead left out of contribution margin?",
+        "What is the degree of operating leverage with the robotic cell at 30,000 units?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00012.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "Cost-volume-profit analysis separates costs that change with volume from costs that do not, so you can see how profit responds to units sold.\n\n**Contribution margin.** Price less variable cost is what each unit contributes toward fixed costs and then profit. Only costs that change with units are variable: here materials, labor, variable overhead and the 5% commission. Fixed overhead applied per unit looks like a unit cost, but it is a fixed total divided by planned volume. Treating it as variable is the classic error.\n\n**Breakeven with more than one product.** Breakeven units = fixed costs ÷ contribution margin per unit. With two products, use the weighted average margin for the sales mix: three S and one P earn $252 a bundle, or $63 a unit. The answer depends on the mix, so a shift toward the higher-margin product lowers breakeven (21,600 units at two to one, against 24,000).\n\n**Target profit after tax.** Required units = (fixed costs + target pretax income) ÷ contribution margin per unit, where target pretax income = target net income ÷ (1 - tax rate). Adding the after-tax target directly understates the volume needed (31,500 units instead of 34,000).\n\n**Margin of safety and operating leverage.** The margin of safety is how far sales can fall before a loss: (budgeted sales - breakeven sales) ÷ budgeted sales. The degree of operating leverage is contribution margin ÷ operating income, the percentage change in operating income for each 1% change in sales, and it is the reciprocal of the margin of safety ratio. At 5.0, a 10% fall in sales cuts income by 50%.\n\n**Changing the cost structure.** Automation trades variable cost for fixed cost. The indifference point, where both structures earn the same, is the added fixed cost ÷ the added margin per unit: $252,000 ÷ $9 = 28,000 units. Above it the structure with more fixed cost earns more; below it, less. More fixed cost also raises breakeven and operating leverage and shrinks the margin of safety. At the budgeted 30,000 units the cell earns more ($396,000) but with more risk: an 18.3% margin of safety and leverage of about 5.5.",
+      "followups": [
+        "Why is the margin of safety ratio the reciprocal of operating leverage?",
+        "When is a cost structure with higher fixed costs worth the extra risk?",
+        "How does the sales mix change a weighted average contribution margin?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-BAR-00012.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "Facts that decide the answers:\n\n- **The per-unit cost lines** (Product Data): materials, labor, variable overhead and the 5% commission are the variable costs, giving margins of $42 and $126.\n- **The note on applied fixed overhead** (Product Data): $33.60 is $1,008,000 ÷ 30,000 units, a fixed cost already counted in the budget's fixed overhead, so it stays out of unit margin.\n- **Budgeted sales of 22,500 S and 7,500 P** (Year 3 Budget): the three-to-one mix behind the $63 weighted margin.\n- **Fixed costs of $1,008,000 and $504,000** (Year 3 Budget): the $1,512,000 numerator in every breakeven.\n- **The 25% tax rate** (task) and **the $472,500 target** (Email from CFO): the target must be grossed up to $630,000 before tax.\n- **Capacity of 36,000 units** (Year 3 Budget note): confirms that 34,000 units can be made.\n- **The two-to-one mix** (CFO email): used only in the mix-shift row.\n- **The robotic cell's savings and its $252,000 of added fixed cost** (CFO email): they give the $72 weighted margin, the 24,500-unit breakeven and the 28,000-unit indifference point.\n- **\"Prices, materials, commissions and the sales mix would not change\"** (CFO email): only labor, variable overhead and fixed overhead change with the cell.\n- **The Part 3 volumes, 26,000 and 30,000 units** (task): one below and one above the indifference point.\n\nFacts that change nothing:\n\n- **Total cost per unit of $111.60 and $207.60**: absorption costs that mix fixed with variable. CVP uses contribution margin.\n- **No finished goods inventory at the start or end of Year 3**: it only confirms that the budget's $378,000 of operating income is the same under absorption and variable costing.\n- **Budgeted net income of $283,500 and tax of $94,500**: they show the current budget falls short of the board's target, but no answer uses them.",
+      "followups": [
+        "Why must the $472,500 net income target be grossed up for tax?",
+        "Would any answer change if capacity were 33,000 units?",
+        "Why is the total cost per unit of $111.60 not used for breakeven?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00012.tbs-walkthrough": 1,
+    "TBS-BAR-00012.tbs-concepts": 1,
+    "TBS-BAR-00012.tbs-key-facts": 1
+  }
+}

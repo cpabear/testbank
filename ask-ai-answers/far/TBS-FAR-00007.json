@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00007",
+  "hash": "07af0053e307",
+  "answers": [
+    {
+      "id": "TBS-FAR-00007.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Work the income statement amounts first, then the balance sheet. The starting amounts are in the Separate Financial Statements exhibit; the adjustments come from the Intercompany Transactions exhibit and the Consolidation Memo.\n\n**Sales: 4,580,000.** Add both companies' sales and eliminate every intercompany sale in full, whatever the ownership: $3,400,000 + $1,500,000 - $200,000 (Delmar to Corvane) - $120,000 (resin, Corvane to Delmar) = $4,580,000.\n\n**Cost of goods sold: 2,635,500.** Delmar's gross profit is 25% of the selling price, and Corvane's on the resin is ($120,000 - $90,000) ÷ $120,000 = 25%.\n\n| Item | Amount ($) |\n|---|---:|\n| Corvane + Delmar | 2,940,000 |\n| Intercompany purchases eliminated ($200,000 + $120,000) | (320,000) |\n| Profit in Corvane's ending inventory, $80,000 × 25% (upstream) | 20,000 |\n| Profit in Delmar's ending resin, $30,000 × 25% (downstream) | 7,500 |\n| Profit in Corvane's beginning inventory, $48,000 × 25%, realized in Year 2 | (12,000) |\n| **Consolidated cost of goods sold** | **2,635,500** |\n\nProfit in ending inventory is deferred, which raises cost of goods sold; profit deferred last year in beginning inventory is earned this year, when the goods were used in products sold to outsiders, which lowers it.\n\n**Operating expenses: 1,075,000.** $760,000 + $300,000 + $15,000 of depreciation on the building's $150,000 step-up over 10 years.\n\n**Consolidated net income: 869,500.** $4,580,000 - $2,635,500 - $1,075,000 = $869,500. Corvane's $80,000 of dividend income from Delmar is eliminated. Check from the separate incomes: $680,000 - $80,000 + $300,000 - $15,000 - $20,000 - $7,500 + $12,000 = $869,500.\n\n**Net income attributable to the noncontrolling interest: 55,400.** The NCI shares in Delmar's income adjusted for the building depreciation and for profits on Delmar's own (upstream) sales:\n\n| Item | Amount ($) |\n|---|---:|\n| Delmar's reported net income | 300,000 |\n| Building step-up depreciation | (15,000) |\n| Upstream profit in ending inventory | (20,000) |\n| Upstream profit realized from beginning inventory | 12,000 |\n| Delmar's adjusted net income | 277,000 |\n| NCI share, 20% | 55,400 |\n\nThe $7,500 on Corvane's downstream resin sale is Corvane's profit and falls entirely on Corvane.\n\n**Net income attributable to Corvane: 814,100.** $869,500 - $55,400 = $814,100. Check: $600,000 of Corvane's own income - $7,500 + 80% × $277,000 = $814,100.\n\n**Accounts receivable: 585,000.** The exhibit says both intercompany amounts are in receivables: Corvane's receivable of $35,000 from Delmar and Delmar's receivable of $50,000 from Corvane. $410,000 + $260,000 - $35,000 - $50,000 = $585,000.\n\n**Inventory: 802,500.** $520,000 + $310,000 - $20,000 - $7,500 = $802,500, which carries the intercompany goods at the group's cost.\n\n**Noncontrolling interest: 454,000.** Start from the $418,600 reported at December 31, Year 1 (Consolidation Memo), add the $55,400 share of income, and subtract the NCI's share of Delmar's dividends, 20% × $100,000 = $20,000: $454,000. The $80,000 paid to Corvane is eliminated.\n\nExam technique: label every intercompany profit upstream or downstream before you compute anything; the label decides whether it touches the noncontrolling interest.",
+      "followups": [
+        "How would the NCI's share of income change if the $80,000 of goods had come from Corvane?",
+        "What worksheet entry defers the $20,000 of upstream profit in Corvane's ending inventory?",
+        "How would the consolidated amounts change if the resin were still all in Delmar's inventory?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00007.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The task tests consolidation with a noncontrolling interest, after the acquisition year.\n\n**Full consolidation.** The consolidated statements include 100% of the subsidiary's revenues, expenses, assets and liabilities, even though the parent owns 80%. The noncontrolling interest's share is shown separately: as net income attributable to the NCI on the income statement and as a component of equity on the balance sheet, never as a liability.\n\n**Intercompany eliminations are in full.** Sales and purchases between the companies, and receivables and payables between them, are eliminated at 100%. Eliminating only the parent's percentage is the classic wrong answer.\n\n**Unrealized profit.** Profit on goods sold within the group and still held at year end is deferred: it comes out of inventory and is added to cost of goods sold. The next year, when the goods are sold to outsiders, the deferred profit is realized and cost of goods sold is reduced. Use the seller's gross profit percentage of the selling price; a markup on cost needs converting first.\n\n**Upstream and downstream.** The direction of the sale decides who bears the elimination. Upstream profit (subsidiary to parent) was recorded by the subsidiary, so it is shared with the NCI in proportion to ownership. Downstream profit (parent to subsidiary) was recorded by the parent, so all of it reduces the parent's share. Either way, the full amount is eliminated from consolidated income; direction only changes the split.\n\n**Fair value adjustments.** Under U.S. GAAP the NCI is measured at fair value at acquisition, so goodwill and step-ups belong to all of the subsidiary, and depreciation of a step-up reduces the NCI's share of income too. Goodwill is tested for impairment rather than amortized (unless a private company elects to amortize it), and Corvane's has not been impaired.\n\n**Dividends.** Under the cost method the parent's dividend income is eliminated against the subsidiary's dividends. The part paid to the noncontrolling shareholders reduces the NCI balance, not consolidated income.\n\n**NCI rollforward.** The NCI balance grows by its share of adjusted income and shrinks by dividends paid to the noncontrolling shareholders.",
+      "followups": [
+        "Why does the building depreciation reduce the noncontrolling interest's share of income?",
+        "How is the noncontrolling interest presented in the consolidated statement of changes in equity?",
+        "How would consolidated earnings per share use these amounts?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    },
+    {
+      "id": "TBS-FAR-00007.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **80% ownership** (Consolidation Memo), which sets the 20% NCI share.\n- **The building step-up of $150,000 over 10 years, in operating expenses** (Consolidation Memo): $15,000 more operating expense, shared with the NCI.\n- **The NCI balance of $418,600 at December 31, Year 1** (Consolidation Memo), the start of the rollforward.\n- **Delmar's 25% gross profit on sales and its $200,000 of sales to Corvane** (Intercompany Transactions). Delmar is the seller, so these profits are upstream.\n- **Corvane's inventory from Delmar: $48,000 at the start of the year, all used in products sold in Year 2, and $80,000 at the end.** They give the $12,000 realized and the $20,000 deferred.\n- **The resin: $120,000 of sales, $90,000 of cost, $30,000 still held by Delmar, and the rest used in products sold to outsiders.** A downstream profit of $7,500, borne by Corvane alone.\n- **The two intercompany receivables of $35,000 and $50,000, both in accounts receivable.** Both come out of the consolidated balance.\n- **Delmar's dividends of $100,000 and Corvane's $80,000 of dividend income.** The $80,000 is eliminated; the $20,000 reduces the NCI.\n\nFacts that change no answer:\n\n- **The purchase price of $1,600,000, the NCI's acquisition-date fair value of $390,000 and Delmar's book value of $1,700,000.** They produced the goodwill and the opening NCI, which are already given.\n- **Goodwill of $140,000, not impaired.** No impairment loss enters Year 2 income.\n- **The acquisition date, January 1, Year 1.** Year 1's eliminations are already reflected in the $418,600 balance; only the profit in beginning inventory carries into Year 2's income.\n- **The cost method in Corvane's books.** It decides only which entry removes the dividends; consolidated amounts are the same under the equity method.",
+      "followups": [
+        "How was the $418,600 noncontrolling interest at December 31, Year 1, likely built up?",
+        "Why doesn't the NCI share in the profit on the resin sale?",
+        "What would change if goodwill had been impaired by $20,000 in Year 2?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-11"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00007.tbs-walkthrough": 1,
+    "TBS-FAR-00007.tbs-concepts": 1,
+    "TBS-FAR-00007.tbs-key-facts": 1
+  }
+}
