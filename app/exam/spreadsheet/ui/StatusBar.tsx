@@ -1,3 +1,5 @@
+import { useSkin } from "./skins/skin";
+
 interface StatusBarProps {
   mode: "Ready" | "Enter" | "Edit";
   totals: { count: number; average: string | null; sum: string | null } | null;
@@ -24,10 +26,14 @@ export function clampZoom(zoom: number): number {
 
 /** The green strip along the bottom: totals for the selection, and the zoom. */
 export function StatusBar({ mode, totals, zoom, onZoom }: StatusBarProps) {
+  const { chrome } = useSkin();
   const step = (by: number) => onZoom(clampZoom(Math.round((zoom + by) * 10) / 10));
   return (
     <div className="ss-status">
-      <span className="ss-status__mode">{mode}</span>
+      <span className="ss-status__mode">
+        {chrome.mark}
+        {mode}
+      </span>
       <span className="ss-status__totals" aria-live="polite">
         {totals && (
           <>
@@ -41,9 +47,7 @@ export function StatusBar({ mode, totals, zoom, onZoom }: StatusBarProps) {
         if (!(event.target as HTMLElement).closest("input")) event.preventDefault();
       }}>
         <button type="button" aria-label="Zoom out" disabled={zoom <= MIN_ZOOM} onClick={() => step(-0.1)}>
-          <svg viewBox="0 0 12 12" aria-hidden="true">
-            <path d="M0 6h12" />
-          </svg>
+          {chrome.zoomOut}
         </button>
         <input
           type="range"
@@ -55,9 +59,7 @@ export function StatusBar({ mode, totals, zoom, onZoom }: StatusBarProps) {
           onKeyDown={(event) => event.stopPropagation()}
         />
         <button type="button" aria-label="Zoom in" disabled={zoom >= MAX_ZOOM} onClick={() => step(0.1)}>
-          <svg viewBox="0 0 12 12" aria-hidden="true">
-            <path d="M0 6h12M6 0v12" />
-          </svg>
+          {chrome.zoomIn}
         </button>
         <span className="ss-status__percent">{Math.round(zoom * 100)}%</span>
       </span>

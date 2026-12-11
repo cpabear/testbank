@@ -1,0 +1,71 @@
+/* The page that shows the prototype skins side by side. */
+
+.exam.skin-preview {
+  display: block;
+  height: auto;
+  min-height: 100dvh;
+  padding: 24px 28px 40px;
+  box-sizing: border-box;
+}
+
+.skin-preview h1 {
+  margin: 0;
+  color: var(--exam-teal);
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.skin-preview__lede {
+  max-width: 760px;
+  margin: 6px 0 20px;
+  color: #444;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.skin-preview__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 750px);
+  gap: 28px 24px;
+}
+
+.skin-preview__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  min-height: 44px;
+  margin-bottom: 8px;
+}
+
+.skin-preview__head h2 {
+  margin: 0;
+  color: var(--exam-teal);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.skin-preview__head p {
+  flex: 1 1 360px;
+  margin: 0;
+  color: #555;
+  font-size: 13px;
+}
+
+.skin-preview__head a {
+  color: var(--exam-teal);
+  font-size: 13px;
+}
+
+/* A window in the page, not floating over it. */
+.exam-window.skin-preview__window {
+  position: relative;
+  z-index: auto;
+  right: auto;
+  bottom: auto;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.35);
+}
+
+.skin-preview__window .exam-window__titlebar {
+  cursor: default;
+}

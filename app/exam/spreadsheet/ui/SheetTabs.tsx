@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 
 import type { Sheet } from "../engine/workbook";
+import { useSkin } from "./skins/skin";
 
 interface SheetTabsProps {
   sheets: Sheet[];
@@ -29,6 +30,7 @@ function inkOn(color: string): string {
 
 /** The sheet tabs under the cells, with arrows for when they do not all fit. */
 export function SheetTabs(props: SheetTabsProps) {
+  const { chrome } = useSkin();
   const strip = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ left: false, right: false });
   const [name, setName] = useState("");
@@ -72,14 +74,10 @@ export function SheetTabs(props: SheetTabsProps) {
       {!props.side && (
         <>
           <button type="button" className="ss-tabs__arrow" aria-label="Scroll to earlier sheets" disabled={!edges.left} onClick={() => scroll(-90)}>
-            <svg viewBox="0 0 8 8" aria-hidden="true">
-              <path d="M6 0v8L1 4z" />
-            </svg>
+            {chrome.earlierSheets}
           </button>
           <button type="button" className="ss-tabs__arrow" aria-label="Scroll to later sheets" disabled={!edges.right} onClick={() => scroll(90)}>
-            <svg viewBox="0 0 8 8" aria-hidden="true">
-              <path d="M2 0v8l5-4z" />
-            </svg>
+            {chrome.laterSheets}
           </button>
         </>
       )}
@@ -125,10 +123,7 @@ export function SheetTabs(props: SheetTabsProps) {
       </div>
       {props.canAdd && (
         <button type="button" className="ss-tabs__add" aria-label="New sheet" title="New sheet" onClick={props.onAdd}>
-          <svg viewBox="0 0 16 16" aria-hidden="true">
-            <circle cx="8" cy="8" r="6.5" />
-            <path d="M8 4.5v7M4.5 8h7" />
-          </svg>
+          {chrome.addSheet}
         </button>
       )}
     </div>

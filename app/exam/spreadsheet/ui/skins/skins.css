@@ -1,0 +1,508 @@
+/*
+ * The prototype skins. Each one keeps every control where spreadsheet.css
+ * puts it and changes only color, line and shape. Classic has no rules here.
+ *
+ * The variables spreadsheet.css already reads are reset per skin:
+ *   --ss-green  the accent: selection, active headers, sheet tab, status bar
+ *   --ss-blue   accents on checkboxes, menu icons and the fx button
+ *   --ss-line   gridlines            --ss-edge   chrome borders
+ * and these are new:
+ *   --ss-ink    icon color           --ss-hover / --ss-on   button states
+ *   --ss-stroke line weight of icons, in 24ths of the icon
+ */
+
+/* ---- Shared by the icon-set skins ------------------------------------- */
+
+.ss:not([data-skin="classic"]) {
+  --ss-stroke: 1.6;
+  --ss-stroke-large: 1.4;
+  --ss-radius: 3px;
+}
+
+.ss .ss-icon.ss-icon--set {
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--ss-stroke);
+  color: var(--ss-ink);
+}
+
+.ss .ss-icon.ss-icon--set.ss-icon--large {
+  stroke-width: var(--ss-stroke-large);
+}
+
+.ss .ss-icon.ss-icon--solid {
+  fill: currentColor;
+  stroke: none;
+}
+
+.ss-rb--big .ss-icon.ss-icon--set {
+  margin: 2px 0 8px;
+}
+
+.ss-menu__icon .ss-icon.ss-icon--set {
+  width: 16px;
+  height: 16px;
+}
+
+/* The border pictures in the Border menu are drawn, not taken from a set. */
+.ss:not([data-skin="classic"]) .ss-icon .k {
+  stroke: var(--ss-ink);
+}
+
+.ss:not([data-skin="classic"]) .ss-icon .fk {
+  fill: var(--ss-ink);
+}
+
+/* Small marks in the chrome take the color of the button they are on. */
+.ss .ss-ci {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.ss .ss-ci.ss-ci--solid {
+  fill: currentColor;
+  stroke: none;
+}
+
+.ss .ss-formula__fx .ss-ci {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.7;
+}
+
+.ss .ss-tabs__add .ss-ci {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.6;
+}
+
+.ss .ss-status__zoom .ss-ci {
+  width: 12px;
+  height: 12px;
+  stroke-width: 2.2;
+}
+
+.ss .ss-group__launch .ss-ci {
+  width: 11px;
+  height: 11px;
+  color: #8a94a3;
+  stroke-width: 2.2;
+}
+
+.ss .ss-group__launch:hover .ss-ci {
+  color: var(--ss-green);
+}
+
+.ss:not([data-skin="classic"]) .ss-formula__buttons button {
+  width: 19px;
+}
+
+.ss:not([data-skin="classic"]) .ss-formula__buttons {
+  width: 68px;
+}
+
+/* A chevron instead of a solid triangle under drop-down buttons. */
+.ss:not([data-skin="classic"]) .ss-rb__caret {
+  width: 5px;
+  height: 5px;
+  border-style: solid;
+  border-color: currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  color: #6b7480;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.ss:not([data-skin="classic"]) .ss-rb--big .ss-rb__caret {
+  margin-top: 3px;
+}
+
+/* Sentence case: "Home", "Insert", "Table design". */
+.ss:not([data-skin="classic"]) .ss-ribbon__tab {
+  text-transform: lowercase;
+}
+
+.ss:not([data-skin="classic"]) .ss-ribbon__tab::first-letter {
+  text-transform: uppercase;
+}
+
+.ss:not([data-skin="classic"]) .ss-rb,
+.ss:not([data-skin="classic"]) .ss-namebox,
+.ss:not([data-skin="classic"]) .ss-input--bar,
+.ss:not([data-skin="classic"]) .ss-formula__buttons {
+  border-radius: var(--ss-radius);
+}
+
+.ss:not([data-skin="classic"]) .ss-rb:hover,
+.ss:not([data-skin="classic"]) .ss-rb--open {
+  background: var(--ss-hover);
+}
+
+.ss:not([data-skin="classic"]) .ss-rb--on,
+.ss:not([data-skin="classic"]) .ss-rb--on:hover {
+  background: var(--ss-on);
+}
+
+.ss:not([data-skin="classic"]) .ss-rb--on .ss-icon--set {
+  color: var(--ss-green);
+}
+
+.ss:not([data-skin="classic"]) .ss-combo,
+.ss:not([data-skin="classic"]) .ss-combo:hover,
+.ss:not([data-skin="classic"]) .ss-combo.ss-rb--open {
+  background: #fff;
+}
+
+.ss:not([data-skin="classic"]) .ss-combo:hover,
+.ss:not([data-skin="classic"]) .ss-combo.ss-rb--open,
+.ss:not([data-skin="classic"]) .ss-namebox:focus {
+  border-color: var(--ss-green);
+}
+
+.ss:not([data-skin="classic"]) .ss-input--cell {
+  border-color: var(--ss-green);
+}
+
+.ss:not([data-skin="classic"]) .ss-menu {
+  border-color: var(--ss-edge);
+  border-radius: var(--ss-radius);
+}
+
+.ss:not([data-skin="classic"]) .ss-menu .ss-menu__item:not(:disabled):hover,
+.ss:not([data-skin="classic"]) .ss-menu .ss-menu__item--open {
+  background: var(--ss-hover);
+}
+
+.ss:not([data-skin="classic"]) .ss-status__mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ss:not([data-skin="classic"]) .ss-status__zoom input[type="range"]::-webkit-slider-thumb {
+  width: 10px;
+  height: 10px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+}
+
+.ss:not([data-skin="classic"]) .ss-status__zoom input[type="range"]::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* ---- Slate: Lucide, slate ink, a teal accent ---------------------------- */
+
+.ss[data-skin="slate"] {
+  --ss-green: #0e6a86;
+  --ss-blue: #0e6a86;
+  --ss-ink: #3b4a5a;
+  --ss-line: #dfe4e8;
+  --ss-edge: #d6dce1;
+  --ss-hover: #edf1f4;
+  --ss-on: #dce9ef;
+  --ss-stroke: 1.75;
+  --ss-stroke-large: 1.5;
+}
+
+.ss[data-skin="slate"] .ss-ribbon__tab {
+  color: #3b4a5a;
+}
+
+.ss[data-skin="slate"] .ss-ribbon__tab--on {
+  border-color: transparent;
+  background: none;
+  box-shadow: inset 0 -2px var(--ss-green);
+  color: var(--ss-green);
+  font-weight: 500;
+}
+
+.ss[data-skin="slate"] .ss-group__label {
+  color: #6b7a89;
+}
+
+.ss[data-skin="slate"] .ss-combo {
+  border-color: #cdd5db;
+}
+
+.ss[data-skin="slate"] .ss-heads,
+.ss[data-skin="slate"] .ss-head,
+.ss[data-skin="slate"] .ss-corner {
+  background-color: #f7f9fa;
+  color: #56626e;
+}
+
+.ss[data-skin="slate"] .ss-head--on {
+  background: #e1eef3;
+  color: var(--ss-green);
+  font-weight: 600;
+}
+
+.ss[data-skin="slate"] .ss-tint {
+  background: rgb(14 106 134 / 0.13);
+}
+
+.ss[data-skin="slate"] .ss-status {
+  background: #0d3f52;
+}
+
+.ss[data-skin="slate"] .ss-bottom {
+  background: #f3f5f7;
+}
+
+.ss[data-skin="slate"] .ss-tab--on {
+  border-color: var(--ss-edge);
+  border-top-color: transparent;
+  box-shadow: inset 0 2px var(--ss-green);
+}
+
+/* ---- Ledger: Tabler, navy ink, an indigo accent ------------------------- */
+
+.ss[data-skin="ledger"] {
+  --ss-green: #4150c0;
+  --ss-blue: #4150c0;
+  --ss-ink: #24304a;
+  --ss-line: #e2e5ec;
+  --ss-edge: #d9dde6;
+  --ss-hover: #eef0f6;
+  --ss-on: #e1e5f8;
+  --ss-radius: 4px;
+  --ss-stroke: 1.5;
+  --ss-stroke-large: 1.35;
+}
+
+.ss[data-skin="ledger"] .ss-ribbon__tabs {
+  background: #f4f5f9;
+}
+
+.ss[data-skin="ledger"] .ss-ribbon__tab {
+  color: #4a5468;
+}
+
+.ss[data-skin="ledger"] .ss-ribbon__tab--on {
+  border-color: var(--ss-edge);
+  border-radius: 4px 4px 0 0;
+  background: #fff;
+  box-shadow: inset 0 2px var(--ss-green);
+  color: var(--ss-ink);
+  font-weight: 500;
+}
+
+.ss[data-skin="ledger"] .ss-group {
+  border-right-color: #e8eaf0;
+}
+
+.ss[data-skin="ledger"] .ss-group__label {
+  color: #8a93a6;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ss[data-skin="ledger"] .ss-combo {
+  border-color: var(--ss-edge);
+}
+
+.ss[data-skin="ledger"] .ss-heads,
+.ss[data-skin="ledger"] .ss-head,
+.ss[data-skin="ledger"] .ss-corner {
+  background-color: #f4f5f9;
+  color: #5d667a;
+  font-size: 12px;
+}
+
+.ss[data-skin="ledger"] .ss-head--on {
+  background: #e1e5f8;
+  color: var(--ss-green);
+  font-weight: 600;
+}
+
+.ss[data-skin="ledger"] .ss-head--col.ss-head--on {
+  box-shadow: inset 0 -2px var(--ss-green);
+}
+
+.ss[data-skin="ledger"] .ss-head--row.ss-head--on {
+  box-shadow: inset -2px 0 var(--ss-green);
+}
+
+.ss[data-skin="ledger"] .ss-tint {
+  background: rgb(65 80 192 / 0.1);
+}
+
+.ss[data-skin="ledger"] .ss-pane__sheet > .ss-handle {
+  border-radius: 50%;
+}
+
+.ss[data-skin="ledger"] .ss-status {
+  border-top: 1px solid var(--ss-edge);
+  background: #fafbfd;
+  color: #5d667a;
+}
+
+.ss[data-skin="ledger"] .ss-status__zoom button {
+  color: #5d667a;
+}
+
+.ss[data-skin="ledger"] .ss-status__zoom input[type="range"]::-webkit-slider-runnable-track {
+  height: 2px;
+  background: #c9cedb;
+}
+
+.ss[data-skin="ledger"] .ss-status__zoom input[type="range"]::-moz-range-track {
+  height: 2px;
+  background: #c9cedb;
+}
+
+.ss[data-skin="ledger"] .ss-status__zoom input[type="range"]::-webkit-slider-thumb {
+  background: var(--ss-green);
+}
+
+.ss[data-skin="ledger"] .ss-status__zoom input[type="range"]::-moz-range-thumb {
+  background: var(--ss-green);
+}
+
+.ss[data-skin="ledger"] .ss-bottom {
+  border-top-color: var(--ss-edge);
+  background: #fafbfd;
+}
+
+.ss[data-skin="ledger"] .ss-tab {
+  height: 20px;
+  margin: 2px 2px 0;
+  border: 0;
+  border-radius: 10px;
+}
+
+.ss[data-skin="ledger"] .ss-tab--on {
+  background: #e1e5f8;
+  box-shadow: none;
+  color: var(--ss-green);
+  font-weight: 600;
+}
+
+/* ---- Honey: Phosphor duotone, warm brown ink, honey fills --------------- */
+
+.ss[data-skin="honey"] {
+  --ss-green: #a4590f;
+  --ss-blue: #a4590f;
+  --ss-ink: #5b3d22;
+  --ss-duo: #f0b13a;
+  --ss-line: #ebe3d6;
+  --ss-edge: #e3d9c8;
+  --ss-hover: #f8efe1;
+  --ss-on: #f9e1b5;
+  --ss-radius: 6px;
+  --ss-bear-fill: #fbf3e4;
+}
+
+/* The second tone of a duotone icon. */
+.ss[data-skin="honey"] .ss-icon--solid [opacity] {
+  fill: var(--ss-duo);
+  opacity: 0.55;
+}
+
+.ss[data-skin="honey"] .ss-ribbon,
+.ss[data-skin="honey"] .ss-ribbon__slide,
+.ss[data-skin="honey"] .ss-ribbon__fold {
+  background: #fffcf7;
+}
+
+.ss[data-skin="honey"] .ss-ribbon__tabs {
+  padding-top: 3px;
+}
+
+.ss[data-skin="honey"] .ss-ribbon__tab {
+  height: 24px;
+  border: 0;
+  border-radius: 12px;
+  color: #6b4f33;
+}
+
+.ss[data-skin="honey"] .ss-ribbon__tab--on {
+  background: var(--ss-on);
+  color: #6b4318;
+  font-weight: 500;
+}
+
+.ss[data-skin="honey"] .ss-ribbon__tab:hover {
+  color: var(--ss-green);
+}
+
+.ss[data-skin="honey"] .ss-group {
+  border-right-color: #efe6d6;
+}
+
+.ss[data-skin="honey"] .ss-group__label {
+  color: #8d7456;
+}
+
+.ss[data-skin="honey"] .ss-combo {
+  border-color: #e0d5c3;
+}
+
+.ss[data-skin="honey"] .ss-heads,
+.ss[data-skin="honey"] .ss-head,
+.ss[data-skin="honey"] .ss-corner {
+  background-color: #faf6ef;
+  color: #7a6650;
+}
+
+.ss[data-skin="honey"] .ss-head--on {
+  background: var(--ss-on);
+  color: var(--ss-green);
+  font-weight: 600;
+}
+
+.ss[data-skin="honey"] .ss-tint {
+  background: rgb(164 89 15 / 0.1);
+}
+
+.ss[data-skin="honey"] .ss-status {
+  border-top: 1px solid var(--ss-edge);
+  background: #fbf3e4;
+  color: #6b4f33;
+}
+
+.ss[data-skin="honey"] .ss-bear {
+  color: #6b4318;
+}
+
+.ss[data-skin="honey"] .ss-status__zoom button {
+  color: #6b4f33;
+}
+
+.ss[data-skin="honey"] .ss-status__zoom input[type="range"]::-webkit-slider-runnable-track {
+  height: 2px;
+  background: #d9c6a5;
+}
+
+.ss[data-skin="honey"] .ss-status__zoom input[type="range"]::-moz-range-track {
+  height: 2px;
+  background: #d9c6a5;
+}
+
+.ss[data-skin="honey"] .ss-status__zoom input[type="range"]::-webkit-slider-thumb {
+  background: var(--ss-green);
+}
+
+.ss[data-skin="honey"] .ss-status__zoom input[type="range"]::-moz-range-thumb {
+  background: var(--ss-green);
+}
+
+.ss[data-skin="honey"] .ss-bottom {
+  border-top-color: var(--ss-edge);
+  background: #fbf6ee;
+}
+
+.ss[data-skin="honey"] .ss-tab--on {
+  border-color: var(--ss-edge);
+  border-top-color: transparent;
+  border-radius: 0 0 6px 6px;
+  box-shadow: inset 0 -2px var(--ss-duo);
+  color: #6b4318;
+}

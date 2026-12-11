@@ -4,6 +4,7 @@ import type { PointerEvent, ReactNode } from "react";
 import { parseRangeName } from "../engine/address";
 import type { Range } from "../engine/address";
 import type { Sheet } from "../engine/workbook";
+import { useSkin } from "./skins/skin";
 
 interface FormulaBarProps {
   /** The active cell's name, or the size of a selection being dragged out. */
@@ -20,6 +21,7 @@ interface FormulaBarProps {
 
 /** The strip above the cells: where you are, and what the cell really holds. */
 export function FormulaBar(props: FormulaBarProps) {
+  const { chrome } = useSkin();
   const [typed, setTyped] = useState<string | null>(null);
   const [nameWidth, setNameWidth] = useState(100);
   const grip = useRef<{ x: number; width: number } | null>(null);
@@ -75,17 +77,13 @@ export function FormulaBar(props: FormulaBarProps) {
       />
       <span className="ss-formula__buttons" onMouseDown={(event) => event.preventDefault()}>
         <button type="button" aria-label="Cancel" title="Cancel" disabled={!props.editing} onClick={props.onCancel}>
-          <svg viewBox="0 0 12 12" aria-hidden="true">
-            <path d="M2 2l8 8M10 2l-8 8" />
-          </svg>
+          {chrome.cancel}
         </button>
         <button type="button" aria-label="Enter" title="Enter" disabled={!props.editing} onClick={props.onAccept}>
-          <svg viewBox="0 0 12 12" aria-hidden="true">
-            <path d="M1.5 6.5l3 3 6-7" />
-          </svg>
+          {chrome.accept}
         </button>
         <button type="button" aria-label="Insert Function" title="Insert Function" className="ss-formula__fx" onClick={props.onFunction}>
-          <i>f</i>x
+          {chrome.fx}
         </button>
       </span>
       {props.input}
