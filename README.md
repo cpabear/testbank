@@ -5,8 +5,10 @@ exam's own. A companion to the open-source textbook at
 [book.cpabear.com](https://book.cpabear.com/).
 
 This is an independent study tool. It is not affiliated with or endorsed by the
-AICPA, NASBA or Prometric, and every question, icon, stylesheet and line of help
-text in this repository is original.
+AICPA, NASBA or Prometric, and every question, stylesheet and line of help text
+in this repository is original. The icons are drawn for this project, except
+the spreadsheet's, which are from [Lucide](https://lucide.dev) (ISC; see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
 
 ## What is here
 
@@ -85,6 +87,16 @@ result is kept to 15 significant digits; and a typed mixed number such as
 "5 1/2" stays text.
 
 The page never asks the browser for full screen.
+
+## The spreadsheet's look
+
+The spreadsheet keeps the exam's layout: every command is on the same tab, in
+the same group and in the same order, and does the same thing. Only its look is
+its own: [Lucide](https://lucide.dev) icons with a few drawn to match, slate
+text, a teal accent for the selection, headings and tabs, a deep teal status
+bar, and dialogs with a left-aligned title and a filled OK button. The colors are CSS
+variables at the top of `spreadsheet/ui/spreadsheet.css` (`--ss-accent`,
+`--ss-ink` and the rest), and every icon is chosen in `spreadsheet/ui/icons.tsx`.
 
 ## Running it
 

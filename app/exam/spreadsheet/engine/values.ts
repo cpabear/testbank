@@ -37,6 +37,21 @@ export interface Matrix {
   get(row: number, col: number): Scalar;
   /** Where the top-left corner sits, when the matrix is a range of cells. */
   origin?: { sheet: number; row: number; col: number };
+  /**
+   * What a single row or column of cells comes to, read as one value from a
+   * row or column it does not reach: #VALUE! unless given here. A range that
+   * IF, CHOOSE, OFFSET, INDIRECT or XLOOKUP hands back gives #N/A, as the
+   * sample test's spreadsheet has it.
+   */
+  miss?: CellError;
+  /**
+   * Set on an array typed into a formula, such as {1,2,3}, and on one worked
+   * out from it by an operator or a function: a function that wants one value
+   * runs once for each of its items, as the sample test's spreadsheet does, so
+   * SUM(ABS({-1,-2})) is 3. Any other array, such as what TRANSPOSE returns,
+   * gives its top-left value instead.
+   */
+  spread?: boolean;
 }
 
 export type Arg = Scalar | Matrix;
@@ -77,6 +92,11 @@ export interface Scope {
   depth?: number;
   /** The names a LET formula has given values to, by upper-case name. */
   locals?: ReadonlyMap<string, Arg>;
+  /**
+   * Set inside SUMPRODUCT's arguments, where a range is worked out cell by
+   * cell rather than cut down to the cell on the formula's own row.
+   */
+  array?: boolean;
 }
 
 export function rangeMatrix(
@@ -95,6 +115,30 @@ export function rangeMatrix(
   };
 }
 
+/**
+ * One value from an argument, where one value is wanted. A single column of
+ * cells gives its cell on the formula's own row, and a single row its cell in
+ * the formula's own column, on whichever sheet the range is; a range that does
+ * not reach that row or column, or that is more than one row and column, is
+ * not one value. A computed table, such as an array constant or what TRANSPOSE
+ * returns, gives its top-left value. This is how the sample test's
+ * spreadsheet reads them.
+ */
+export function single(arg: Arg, at: { row: number; col: number } | undefined): Scalar {
+  if (!isMatrix(arg)) return arg;
+  if (arg.rows === 1 && arg.cols === 1) return arg.get(0, 0);
+  const corner = arg.origin;
+  if (!corner) return arg.rows > 0 && arg.cols > 0 ? arg.get(0, 0) : ERR.VALUE;
+  if (arg.rows > 1 && arg.cols > 1) return ERR.VALUE;
+  if (at) {
+    const row = at.row - corner.row;
+    const col = at.col - corner.col;
+    if (arg.cols === 1 && row >= 0 && row < arg.rows) return arg.get(row, 0);
+    if (arg.rows === 1 && col >= 0 && col < arg.cols) return arg.get(0, col);
+  }
+  return arg.miss ?? ERR.VALUE;
+}
+
 export function matrixOf(rows: Scalar[][]): Matrix {
   return {
     rows: rows.length,
@@ -107,6 +151,41 @@ export function eachCell(matrix: Matrix, visit: (value: Scalar, row: number, col
   for (let row = 0; row < matrix.rows; row += 1) {
     for (let col = 0; col < matrix.cols; col += 1) visit(matrix.get(row, col), row, col);
   }
+}
+
+/**
+ * The value of an array at a position of a larger one laid over it: a single
+ * row or column repeats to fill the other's size, and a position the array
+ * does not reach is #N/A.
+ */
+export function valueAt(matrix: Matrix, row: number, col: number): Scalar {
+  const down = matrix.rows === 1 ? 0 : row;
+  const across = matrix.cols === 1 ? 0 : col;
+  return down < matrix.rows && across < matrix.cols ? matrix.get(down, across) : ERR.NA;
+}
+
+/**
+ * Works out a value at each position of some arrays laid over each other, as
+ * SUMPRODUCT's arguments are: the result is as large as the largest of them.
+ * An error at one position is that position's value.
+ */
+export function cellwise(arrays: Matrix[], work: (values: Scalar[], row: number, col: number) => Scalar): Matrix {
+  const rows = Math.max(...arrays.map((matrix) => matrix.rows));
+  const cols = Math.max(...arrays.map((matrix) => matrix.cols));
+  const out: Scalar[][] = [];
+  for (let row = 0; row < rows; row += 1) {
+    const line: Scalar[] = [];
+    for (let col = 0; col < cols; col += 1) {
+      try {
+        line.push(work(arrays.map((matrix) => valueAt(matrix, row, col)), row, col));
+      } catch (error) {
+        if (!(error instanceof CellError)) throw error;
+        line.push(error);
+      }
+    }
+    out.push(line);
+  }
+  return matrixOf(out);
 }
 
 // ---- Reading one kind of value as another -------------------------------

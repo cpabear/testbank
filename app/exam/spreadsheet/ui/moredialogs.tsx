@@ -17,7 +17,7 @@ import { ColorField } from "./Palette";
 function OkCancel({ onCancel, extra }: { onCancel: () => void; extra?: ReactNode }) {
   return (
     <Buttons>
-      <button type="submit" className="ss-button">
+      <button type="submit" className="ss-button ss-button--primary">
         OK
       </button>
       <button type="button" className="ss-button" onClick={onCancel}>

@@ -205,7 +205,7 @@ export function ColorsDialog(props: { color: string | undefined; onPick: (color:
           </span>
         </div>
         <Buttons>
-          <button type="submit" className="ss-button" disabled={!valid}>
+          <button type="submit" className="ss-button ss-button--primary" disabled={!valid}>
             OK
           </button>
           <button type="button" className="ss-button" onClick={props.onClose}>

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import { Menu } from "./Menu";
 import type { MenuItem, MenuPlace } from "./Menu";
+import { chrome } from "./icons";
 
 // ---- Building blocks ----------------------------------------------------
 
@@ -131,9 +132,7 @@ export function Group({ label, children, onLaunch }: { label: string; children: 
         {label}
         {onLaunch && (
           <button type="button" className="ss-group__launch" title={`${label} settings`} aria-label={`${label} settings`} onClick={onLaunch}>
-            <svg viewBox="0 0 10 10" aria-hidden="true">
-              <path d="M1 1h4M1 1v4M9 9H5.5M9 9V5.5M9 9L4 4" />
-            </svg>
+            {chrome.launcher}
           </button>
         )}
       </div>

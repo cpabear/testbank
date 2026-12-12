@@ -57,11 +57,16 @@
 /* ---- The spreadsheet -------------------------------------------------- */
 
 .ss {
-  --ss-green: #217346;
-  --ss-line: #d4d4d4;
-  --ss-edge: #d3d3d3;
-  --ss-blue: #367fc9;
-  --ss-ink: #333;
+  /* Selection, active headings and tabs, focus, the picked item in a list. */
+  --ss-accent: #0e6a86;
+  /* Text and icons of the chrome. */
+  --ss-ink: #3b4a5a;
+  --ss-line: #dfe4e8;
+  --ss-edge: #d6dce1;
+  --ss-hover: #edf1f4;
+  --ss-on: #dce9ef;
+  /* The edge of a field or box in a dialog or pane. */
+  --ss-field: #cdd5db;
 
   position: relative;
   display: flex;
@@ -74,6 +79,7 @@
   background: #fff;
   color: var(--ss-ink);
   font: 13px/1.2 Roboto, Arial, sans-serif;
+  accent-color: var(--ss-accent);
   user-select: none;
 }
 
@@ -112,18 +118,19 @@
   padding: 2px 12px 0;
   border: 1px solid transparent;
   border-bottom: 0;
-  color: #1e1e1e;
+  color: var(--ss-ink);
   font-size: 14px;
   letter-spacing: 0.1px;
 }
 
 .ss .ss-ribbon__tab:hover {
-  color: var(--ss-green);
+  color: var(--ss-accent);
 }
 
 .ss .ss-ribbon__tab--on {
-  border-color: var(--ss-edge);
-  background: #fff;
+  box-shadow: inset 0 -2px var(--ss-accent);
+  color: var(--ss-accent);
+  font-weight: 500;
 }
 
 .ss-ribbon__tabs,
@@ -192,7 +199,7 @@
 
 .ss .ss-ribbon__slide:hover,
 .ss .ss-ribbon__fold:hover {
-  background: #e6e6e6;
+  background: var(--ss-hover);
 }
 
 .ss-group {
@@ -211,7 +218,7 @@
 
 .ss-group__label {
   height: 18px;
-  color: #444;
+  color: #6b7a89;
   font-size: 11px;
   line-height: 14px;
   text-align: center;
@@ -269,6 +276,7 @@
   justify-content: center;
   box-sizing: border-box;
   border: 1px solid transparent;
+  border-radius: 3px;
   color: #333;
   font-size: 13px;
   line-height: 1.15;
@@ -286,12 +294,16 @@
 
 .ss .ss-rb:hover,
 .ss .ss-rb--open {
-  background: #e6e6e6;
+  background: var(--ss-hover);
 }
 
 .ss .ss-rb--on,
 .ss .ss-rb--on:hover {
-  background: #d5d5d5;
+  background: var(--ss-on);
+}
+
+.ss .ss-rb--on .ss-icon {
+  color: var(--ss-accent);
 }
 
 .ss .ss-rb--icon {
@@ -333,11 +345,11 @@
 }
 
 .ss-rb--big .ss-icon {
-  margin-bottom: 6px;
+  margin: 2px 0 8px;
 }
 
 .ss-rb--big .ss-rb__caret {
-  margin-top: 5px;
+  margin-top: 3px;
 }
 
 .ss .ss-rb--check {
@@ -351,29 +363,30 @@
 .ss-rb--check input {
   width: 13px;
   height: 13px;
-  accent-color: var(--ss-blue);
 }
 
+/* A chevron under a button that opens a menu. */
 .ss-rb__caret {
   flex: none;
-  width: 0;
-  height: 0;
-  border: solid transparent;
-  border-width: 4px 3.5px 0;
-  border-top-color: #555;
+  width: 5px;
+  height: 5px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  color: #6b7480;
+  transform: translateY(-2px) rotate(45deg);
 }
 
 .ss .ss-combo {
   justify-content: space-between;
   height: 26px;
   padding: 0 6px;
-  border-color: #c6c6c6;
+  border-color: #cdd5db;
   background: #fff;
 }
 
 .ss .ss-combo:hover,
 .ss .ss-combo.ss-rb--open {
-  border-color: #8a8a8a;
+  border-color: var(--ss-accent);
   background: #fff;
 }
 
@@ -398,73 +411,6 @@
   width: 117px;
 }
 
-/* The buttons that are a letter rather than a picture. */
-.ss-glyph {
-  color: var(--ss-blue);
-  font-size: 17px;
-  line-height: 18px;
-}
-
-.ss-glyph--bold {
-  font-weight: 700;
-}
-
-.ss-glyph--italic {
-  font-family: Georgia, "Times New Roman", serif;
-  font-style: italic;
-}
-
-.ss-glyph--underline {
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.ss-glyph--double {
-  padding: 0 1px;
-  border-bottom: 3px double currentColor;
-  line-height: 15px;
-}
-
-.ss-glyph--grow {
-  font-size: 18px;
-}
-
-.ss-glyph--shrink {
-  font-size: 14px;
-}
-
-.ss-glyph--grow i,
-.ss-glyph--shrink i {
-  position: relative;
-  top: -6px;
-  margin-left: 1px;
-  color: var(--ss-blue);
-  font-size: 6px;
-  font-style: normal;
-}
-
-.ss-glyph--shrink i {
-  top: -4px;
-}
-
-.ss-glyph--percent {
-  font-weight: 700;
-}
-
-.ss-glyph--comma {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 8px;
-}
-
-.ss-glyph--color {
-  color: #333;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 14px;
-}
-
 /* A picture over a bar of the color it will apply. */
 .ss-inked {
   display: inline-flex;
@@ -480,40 +426,38 @@
   height: 14px;
 }
 
+/* Lucide icons and the pictures drawn to match them, on a 24-unit grid. */
 .ss-icon {
   flex: none;
+  overflow: visible;
   fill: none;
   stroke: currentColor;
+  stroke-width: 1.75;
+  color: var(--ss-ink);
+}
+
+.ss-icon--large {
+  stroke-width: 1.5;
+}
+
+/* The border diagrams in the Border menu: hairlines on a 16-unit grid. */
+.ss-icon--diagram {
+  overflow: hidden;
   stroke-width: 1.1;
-  color: var(--ss-blue, #367fc9);
 }
 
-.ss-icon text {
-  stroke: none;
-  font-family: Roboto, Arial, sans-serif;
+.ss-icon--diagram .k {
+  stroke: var(--ss-ink);
 }
 
-.ss-icon .a {
-  stroke: #ef6c33;
-}
-
-.ss-icon .k {
-  stroke: #5b5b5b;
-}
-
-.ss-icon .f {
-  fill: currentColor;
-  stroke: none;
-}
-
-.ss-icon .fa {
-  fill: #ef6c33;
-  stroke: none;
-}
-
-.ss-icon .fk {
-  fill: #5b5b5b;
-  stroke: none;
+/* The small marks in the chrome take the color of their button. */
+.ss .ss-ci {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
 }
 
 /* ---- Formula bar ------------------------------------------------------ */
@@ -532,6 +476,7 @@
   height: 24px;
   padding: 0 4px;
   border: 1px solid #c6c6c6;
+  border-radius: 3px;
   box-sizing: border-box;
   background: #fff;
   font-size: 13px;
@@ -541,7 +486,7 @@
 
 .ss .ss-namebox:focus {
   outline: none;
-  border-color: var(--ss-green);
+  border-color: var(--ss-accent);
 }
 
 .ss-formula__grip {
@@ -560,16 +505,17 @@
   display: flex;
   flex: none;
   align-items: center;
-  width: 63px;
+  width: 68px;
   height: 24px;
   margin: 0 5px 0 0;
   padding: 0 3px;
   border: 1px solid #c6c6c6;
+  border-radius: 3px;
   box-sizing: border-box;
 }
 
 .ss .ss-formula__buttons button {
-  width: 17px;
+  width: 19px;
   height: 20px;
   color: #444;
 }
@@ -579,21 +525,17 @@
 }
 
 .ss .ss-formula__buttons button:not(:disabled):hover {
-  background: #e6e6e6;
-}
-
-.ss-formula__buttons svg {
-  width: 10px;
-  height: 10px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.4;
+  background: var(--ss-hover);
 }
 
 .ss .ss-formula__buttons .ss-formula__fx {
-  width: 20px;
-  color: var(--ss-blue);
-  font: italic 13px/20px Georgia, "Times New Roman", serif;
+  color: var(--ss-accent);
+}
+
+.ss .ss-formula__fx .ss-ci {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.7;
 }
 
 /* ---- The box an entry is typed in -------------------------------------- */
@@ -638,7 +580,7 @@
 }
 
 .ss-input--cell {
-  border: 2px solid #5292f7;
+  border: 2px solid var(--ss-accent);
 }
 
 .ss-input--bar {
@@ -646,6 +588,7 @@
   min-width: 0;
   height: 24px;
   border: 1px solid #c6c6c6;
+  border-radius: 3px;
   font: 13px/22px Roboto, Arial, sans-serif;
 }
 
@@ -752,15 +695,15 @@
   border-bottom: 1px solid var(--ss-line);
   background:
     linear-gradient(135deg, transparent 0 50%, #d0d0d0 50%) no-repeat right 3px bottom 3px / 12px 12px,
-    #fff;
+    #f7f9fa;
   overflow: hidden;
 }
 
 .ss-heads {
   position: relative;
   overflow: hidden;
-  background: #fff;
-  color: #444;
+  background: #f7f9fa;
+  color: #56626e;
   touch-action: none;
 }
 
@@ -780,7 +723,7 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  background: #fff;
+  background: #f7f9fa;
   white-space: nowrap;
 }
 
@@ -799,19 +742,19 @@
 }
 
 .ss-head--on {
-  background: #e1e1e1;
-  color: var(--ss-green);
-  font-weight: 700;
+  background: #e1eef3;
+  color: var(--ss-accent);
+  font-weight: 600;
 }
 
 .ss-head--col.ss-head--on {
-  box-shadow: inset 0 -1px var(--ss-green);
+  box-shadow: inset 0 -1px var(--ss-accent);
   bottom: -1px;
   padding-bottom: 1px;
 }
 
 .ss-head--row.ss-head--on {
-  box-shadow: inset -1px 0 var(--ss-green);
+  box-shadow: inset -1px 0 var(--ss-accent);
   right: -1px;
   padding-right: 1px;
 }
@@ -899,18 +842,18 @@
 }
 
 .ss-tint {
-  background: rgb(0 0 0 / 0.184);
+  background: rgb(14 106 134 / 0.13);
 }
 
 .ss-frame {
-  border: 2px solid var(--ss-green);
+  border: 2px solid var(--ss-accent);
 }
 
 .ss-pane__sheet > .ss-handle {
   width: 7px;
   height: 7px;
   border: 1px solid #fff;
-  background: var(--ss-green);
+  background: var(--ss-accent);
   cursor: crosshair;
   pointer-events: auto;
 }
@@ -953,7 +896,7 @@
 }
 
 .ss-clip {
-  border: 2px dashed var(--ss-green);
+  border: 2px dashed var(--ss-accent);
   background: none;
 }
 
@@ -1071,7 +1014,7 @@
   grid-area: 4 / 1 / 5 / 5;
   min-width: 0;
   border-top: 1px solid #c1c1c1;
-  background: #f6f6f6;
+  background: #f3f5f7;
 }
 
 .ss-tabs {
@@ -1108,12 +1051,6 @@
   color: #cfcfcf;
 }
 
-.ss-tabs__arrow svg {
-  width: 7px;
-  height: 7px;
-  fill: currentColor;
-}
-
 .ss-tabs__strip {
   display: flex;
   min-width: 0;
@@ -1136,15 +1073,15 @@
 }
 
 .ss .ss-tab:hover {
-  color: var(--ss-green);
+  color: var(--ss-accent);
 }
 
 .ss .ss-tab--on {
-  border-color: #c1c1c1;
-  border-top-color: #fff;
+  border-color: var(--ss-edge);
+  border-top-color: transparent;
   background: #fff;
-  box-shadow: inset 0 -2px var(--ss-green);
-  color: var(--ss-green);
+  box-shadow: inset 0 2px var(--ss-accent);
+  color: var(--ss-accent);
   font-weight: 700;
 }
 
@@ -1164,15 +1101,13 @@
 }
 
 .ss .ss-tabs__add:hover {
-  color: var(--ss-green);
+  color: var(--ss-accent);
 }
 
-.ss-tabs__add svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.2;
+.ss .ss-tabs__add .ss-ci {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.6;
 }
 
 /* ---- Status bar ------------------------------------------------------- */
@@ -1184,7 +1119,7 @@
   height: 24px;
   padding: 0 22px 0 10px;
   box-sizing: border-box;
-  background: var(--ss-green);
+  background: #0d3f52;
   color: #fff;
   font-size: 11px;
   white-space: nowrap;
@@ -1220,12 +1155,10 @@
   opacity: 0.45;
 }
 
-.ss-status__zoom svg {
+.ss .ss-status__zoom .ss-ci {
   width: 12px;
   height: 12px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1;
+  stroke-width: 2.2;
 }
 
 .ss .ss-status__zoom input[type="range"] {
@@ -1248,20 +1181,20 @@
 }
 
 .ss-status__zoom input[type="range"]::-webkit-slider-thumb {
-  width: 4px;
+  width: 10px;
   height: 10px;
-  margin-top: -5px;
+  margin-top: -4.5px;
   border: 0;
-  border-radius: 0;
+  border-radius: 50%;
   background: #fff;
   appearance: none;
 }
 
 .ss-status__zoom input[type="range"]::-moz-range-thumb {
-  width: 4px;
+  width: 10px;
   height: 10px;
   border: 0;
-  border-radius: 0;
+  border-radius: 50%;
   background: #fff;
 }
 
@@ -1279,7 +1212,8 @@
   /* A list longer than the screen scrolls inside itself. */
   max-height: calc(100dvh - 4px);
   padding: 3px 0;
-  border: 1px solid #c8c8c8;
+  border: 1px solid var(--ss-edge);
+  border-radius: 3px;
   box-sizing: border-box;
   overflow-y: auto;
   background: #fff;
@@ -1307,7 +1241,7 @@
 
 .ss-menu .ss-menu__item:not(:disabled):hover,
 .ss-menu .ss-menu__item--open {
-  background: #e8e8e8;
+  background: var(--ss-hover);
 }
 
 .ss-menu .ss-menu__item:disabled {
@@ -1320,7 +1254,12 @@
   align-items: center;
   justify-content: center;
   width: 32px;
-  color: var(--ss-blue, #367fc9);
+  color: var(--ss-accent);
+}
+
+.ss-menu__icon .ss-icon {
+  width: 16px;
+  height: 16px;
 }
 
 .ss-menu__label {
@@ -1387,7 +1326,7 @@
 
 .ss-menu .ss-swatch:hover {
   border-color: #fff;
-  outline: 1px solid #f29436;
+  outline: 1px solid var(--ss-accent);
 }
 
 .ss-menu .ss-swatch--none {
@@ -1431,7 +1370,7 @@
 .ss-menu .ss-gallery__item:hover {
   box-shadow:
     0 0 0 3px #fff,
-    0 0 0 4px #f29436;
+    0 0 0 4px var(--ss-accent);
 }
 
 /* ---- Dialogs ---------------------------------------------------------- */
@@ -1452,9 +1391,10 @@
   width: 400px;
   max-width: calc(100% - 16px);
   max-height: calc(100% - 16px);
-  border: 1px solid #c4c4c4;
-  background: #f0f0f0;
-  box-shadow: 0 2px 10px rgb(0 0 0 / 0.3);
+  border: 1px solid var(--ss-edge);
+  border-radius: 4px;
+  background: #f7f9fa;
+  box-shadow: 0 4px 16px rgb(13 63 82 / 0.18);
   color: #222;
   user-select: text;
 }
@@ -1486,32 +1426,37 @@
 .ss-dialog__title {
   position: relative;
   flex: none;
-  padding: 10px 34px;
+  padding: 10px 40px 9px 16px;
+  border-bottom: 1px solid var(--ss-edge);
+  border-radius: 4px 4px 0 0;
   background: #fff;
+  color: var(--ss-ink);
   font-size: 15px;
   font-weight: 500;
-  text-align: center;
 }
 
 .ss .ss-dialog__close {
   position: absolute;
   top: 6px;
-  right: 6px;
-  width: 24px;
-  height: 24px;
-  color: #444;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 3px;
+  color: #56626e;
 }
 
 .ss .ss-dialog__close:hover {
-  background: #e6e6e6;
+  background: var(--ss-hover);
+  color: var(--ss-ink);
 }
 
-.ss-dialog__close svg {
-  width: 11px;
-  height: 11px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.3;
+.ss .ss-dialog__close .ss-ci {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.75;
 }
 
 .ss-dialog__body {
@@ -1537,17 +1482,43 @@
   min-width: 80px;
   height: 30px;
   padding: 0 12px;
-  background: #e1e1e1;
-  color: #111;
+  border: 1px solid var(--ss-field);
+  border-radius: 3px;
+  background: #fff;
+  color: #222;
   font-size: 14px;
 }
 
 .ss .ss-button:hover:not(:disabled) {
-  background: #d2d2d2;
+  border-color: #b4bfc8;
+  background: var(--ss-hover);
 }
 
 .ss .ss-button:disabled {
   color: #9a9a9a;
+}
+
+/* The button that carries out the dialog. */
+.ss .ss-button--primary {
+  border-color: var(--ss-accent);
+  background: var(--ss-accent);
+  color: #fff;
+}
+
+.ss .ss-button--primary:hover:not(:disabled) {
+  border-color: #0b5870;
+  background: #0b5870;
+}
+
+.ss .ss-button--primary:disabled {
+  border-color: #9fbcc6;
+  background: #9fbcc6;
+  color: #fff;
+}
+
+.ss .ss-button--primary:focus-visible {
+  outline-color: #fff;
+  outline-offset: -3px;
 }
 
 .ss .ss-button--small {
@@ -1563,9 +1534,11 @@
   padding-top: 20px;
 }
 
-.ss-notice svg {
-  flex: none;
-  width: 32px;
+.ss .ss-notice .ss-ci {
+  width: 30px;
+  height: 30px;
+  color: #b7791f;
+  stroke-width: 1.75;
 }
 
 .ss-notice p {
@@ -1591,9 +1564,16 @@
   min-width: 0;
   height: 26px;
   padding: 0 6px;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--ss-field);
+  border-radius: 3px;
   box-sizing: border-box;
   background: #fff;
+}
+
+/* A field takes the accent while it has the focus, in place of the dotted line. */
+.ss-dialog :is(input:not([type="checkbox"], [type="radio"]), select, textarea):focus-visible {
+  outline: none;
+  border-color: var(--ss-accent);
 }
 
 .ss-form .ss-form__number {
@@ -1616,7 +1596,7 @@
   width: 100%;
   margin-bottom: 10px;
   padding: 0;
-  background: linear-gradient(#dcdcdc, #dcdcdc) no-repeat right center / calc(100% - 82px) 1px;
+  background: linear-gradient(var(--ss-edge), var(--ss-edge)) no-repeat right center / calc(100% - 82px) 1px;
 }
 
 .ss-form__status,
@@ -1648,12 +1628,26 @@
   width: 100%;
   height: 272px;
   padding: 0;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--ss-field);
   background: #fff;
 }
 
 .ss-listbox option {
   padding: 3px 6px;
+}
+
+/*
+ * The picked item in a list box, in place of the system's highlight. While the
+ * list has the focus the browser writes it in white, so it is filled solid.
+ */
+.ss-dialog select[size] option:checked {
+  background: linear-gradient(var(--ss-on), var(--ss-on));
+  color: var(--ss-accent);
+}
+
+.ss-dialog select[size]:focus option:checked {
+  background: linear-gradient(var(--ss-accent), var(--ss-accent));
+  color: #fff;
 }
 
 .ss-function__syntax {
@@ -1716,7 +1710,7 @@
 }
 
 .ss-filterbtn--on svg {
-  fill: var(--ss-green);
+  fill: var(--ss-accent);
 }
 
 .ss-head .ss-filterbtn {
@@ -1749,7 +1743,7 @@
   width: 100%;
   height: 24px;
   padding: 0 6px;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--ss-field);
   box-sizing: border-box;
   font: inherit;
 }
@@ -1783,7 +1777,7 @@
 .ss-filterpanel__list {
   height: 150px;
   padding: 3px 0;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--ss-field);
   overflow-y: auto;
   background: #fff;
 }
@@ -1798,7 +1792,7 @@
 }
 
 .ss-filterpanel__list label:hover {
-  background: #f0f0f0;
+  background: var(--ss-hover);
 }
 
 .ss-filterpanel__buttons {
@@ -1851,8 +1845,8 @@
 
 .ss-menu .ss-tablegallery__item:hover,
 .ss-menu .ss-tablegallery__item--on {
-  border-color: #f29436;
-  background: #fdf1e3;
+  border-color: var(--ss-accent);
+  background: var(--ss-on);
 }
 
 .ss-tablelook {
@@ -1877,8 +1871,8 @@
 }
 
 .ss .ss-ribbon__tab--extra {
-  color: var(--ss-green);
-  font-weight: 700;
+  color: var(--ss-accent);
+  font-weight: 500;
 }
 
 .ss .ss-rb--wide {
@@ -1928,7 +1922,7 @@
   height: 24px;
   margin: 0 4px 3px;
   padding: 0 5px;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--ss-field);
   box-sizing: border-box;
   font: 13px Roboto, Arial, sans-serif;
 }
@@ -2031,15 +2025,18 @@
 }
 
 .ss .ss-group__launch:hover {
-  background: #e6e6e6;
+  background: var(--ss-hover);
 }
 
-.ss-group__launch svg {
-  width: 9px;
-  height: 9px;
-  fill: none;
-  stroke: #666;
-  stroke-width: 1.1;
+.ss .ss-group__launch .ss-ci {
+  width: 11px;
+  height: 11px;
+  color: #8a94a3;
+  stroke-width: 2.2;
+}
+
+.ss .ss-group__launch:hover .ss-ci {
+  color: var(--ss-accent);
 }
 
 .ss-menu .ss-swatch--more {
@@ -2054,7 +2051,7 @@
   gap: 6px;
   height: 26px;
   padding: 0 6px 0 4px;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--ss-field);
   background: #fff;
 }
 
@@ -2089,7 +2086,7 @@
 .ss .ss-colors__cell:hover,
 .ss .ss-colors__cell--on {
   border-color: #fff;
-  outline: 2px solid #f29436;
+  outline: 2px solid var(--ss-accent);
 }
 
 .ss-colors__row {
@@ -2109,7 +2106,7 @@
 
 .ss-colors__sample {
   display: flex;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--ss-field);
 }
 
 .ss-colors__sample i {
@@ -2141,7 +2138,7 @@
 
 .ss-fc__tabs {
   display: flex;
-  border-bottom: 1px solid #c4c4c4;
+  border-bottom: 1px solid var(--ss-edge);
 }
 
 .ss .ss-fc__tabs button {
@@ -2154,12 +2151,12 @@
 }
 
 .ss .ss-fc__tabs button:hover {
-  color: var(--ss-green);
+  color: var(--ss-accent);
 }
 
 .ss .ss-fc__tabs .ss-fc__tab--on {
-  border-color: #c4c4c4;
-  background: #f0f0f0;
+  box-shadow: inset 0 -2px var(--ss-accent);
+  color: var(--ss-accent);
 }
 
 .ss-fc__body {
@@ -2199,7 +2196,7 @@
   height: auto;
   margin-bottom: 8px;
   padding: 0;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--ss-field);
   background: #fff;
 }
 
@@ -2216,7 +2213,7 @@
   height: 26px;
   margin-bottom: 10px;
   padding: 0 8px;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--ss-field);
   overflow: hidden;
   background: #fff;
   line-height: 26px;
@@ -2236,7 +2233,7 @@
 
 .ss .ss-fc__stack {
   width: 30px;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--ss-field);
   background: #fff;
   line-height: 1.5;
 }
@@ -2244,13 +2241,13 @@
 .ss .ss-fc__stack--on,
 .ss .ss-fc__toggle--on,
 .ss .ss-fc__edge--on {
-  background: #d5d5d5;
+  background: var(--ss-on);
 }
 
 .ss-fc__dial {
   width: 96px;
   height: 170px;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--ss-field);
   background: #fff;
   cursor: pointer;
 }
@@ -2260,7 +2257,7 @@
   align-items: center;
   justify-content: center;
   height: 70px;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--ss-field);
   overflow: hidden;
   background: #fff;
   white-space: nowrap;
@@ -2275,7 +2272,7 @@
   display: flex;
   flex-direction: column;
   margin-bottom: 10px;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--ss-field);
   background: #fff;
 }
 
@@ -2291,9 +2288,9 @@
 }
 
 .ss .ss-fc__linelist .ss-fc__line--on {
-  outline: 1px solid #217346;
+  outline: 1px solid var(--ss-accent);
   outline-offset: -2px;
-  background: #e3efe7;
+  background: var(--ss-on);
 }
 
 .ss-fc__linelist svg {
@@ -2327,7 +2324,7 @@
   justify-content: center;
   width: 24px;
   height: 24px;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--ss-field);
   background: #fff;
 }
 
@@ -2343,7 +2340,7 @@
 .ss-fc__borderview {
   flex: 1;
   height: 108px;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--ss-field);
 }
 
 .ss-fc__labelfont {
@@ -2371,14 +2368,14 @@
   position: relative;
   display: flex;
   min-height: 90px;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--ss-field);
   box-sizing: border-box;
   background: #fff;
 }
 
 .ss-fc__padview > span:last-child {
   flex: 1;
-  background: #e3efe7;
+  background: var(--ss-on);
 }
 
 .ss-fc__padlabel {
@@ -2393,7 +2390,7 @@
   width: 64px;
   height: 26px;
   padding: 0 2px 0 6px;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--ss-field);
   box-sizing: border-box;
   background: #fff;
 }
@@ -2402,7 +2399,7 @@
 
 .ss-tint--more {
   box-sizing: border-box;
-  border: 1px solid var(--ss-green);
+  border: 1px solid var(--ss-accent);
 }
 
 .ss-notemark {
@@ -2513,7 +2510,7 @@
 }
 
 .ss-ctl__toggle--on {
-  border-color: var(--ss-green);
+  border-color: var(--ss-accent);
   background: #cfe8dc;
 }
 
@@ -2532,12 +2529,12 @@
 
 .ss-ctl__box--on {
   background: #fff
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5.2l2.4 2.4 4.6-5.2' fill='none' stroke='%23217346' stroke-width='1.6'/%3E%3C/svg%3E")
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5.2l2.4 2.4 4.6-5.2' fill='none' stroke='%230e6a86' stroke-width='1.6'/%3E%3C/svg%3E")
     center / 10px no-repeat;
 }
 
 .ss-ctl__box--round.ss-ctl__box--on {
-  background: radial-gradient(circle, #217346 0 3px, #fff 3.5px);
+  background: radial-gradient(circle, var(--ss-accent) 0 3px, #fff 3.5px);
 }
 
 .ss-dialog--special {
@@ -2577,7 +2574,7 @@
 .ss-protect {
   margin-bottom: 4px;
   padding: 7px 9px 1px;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--ss-field);
   background: #fff;
   overflow: auto;
 }
@@ -2598,7 +2595,7 @@
 
 .ss-form textarea {
   padding: 4px 6px;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--ss-field);
   background: #fff;
   font: inherit;
   resize: vertical;
@@ -2658,8 +2655,8 @@
 }
 
 .ss-menu .ss-rulegallery button:hover {
-  border-color: #9fd5b7;
-  background: #d3f0e0;
+  border-color: rgb(14 106 134 / 0.4);
+  background: var(--ss-on);
 }
 
 .ss-ruleswatch {
@@ -2757,7 +2754,7 @@
 .ss-ruletypes {
   margin: 0 0 12px;
   padding: 2px;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--ss-field);
   background: #fff;
   list-style: none;
 }
@@ -2779,7 +2776,7 @@
   min-height: 150px;
   margin-bottom: 2px;
   padding: 10px 12px 3px;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--ss-field);
 }
 
 .ss-ruleform > b {
@@ -2804,7 +2801,7 @@
   justify-content: center;
   width: 150px;
   height: 24px;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--ss-field);
   box-sizing: border-box;
   background: #fff;
   overflow: hidden;
@@ -2830,7 +2827,7 @@
 .ss-rules__list {
   height: 210px;
   margin-bottom: 2px;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--ss-field);
   background: #fff;
   overflow: auto;
 }
@@ -2844,7 +2841,7 @@
   position: sticky;
   top: 0;
   padding: 4px 8px;
-  border-bottom: 1px solid #c4c4c4;
+  border-bottom: 1px solid var(--ss-field);
   background: #f1f1f1;
   font-weight: 400;
   text-align: left;
@@ -2921,7 +2918,7 @@
 }
 
 .ss .ss-outline__btn:hover {
-  background: #d3f0e0;
+  background: var(--ss-on);
 }
 
 .ss-outline__line {
@@ -3009,7 +3006,7 @@
   align-self: flex-start;
   margin: 0;
   padding: 6px 10px 2px;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--ss-field);
 }
 
 .ss-form .ss-series__groups legend {
@@ -3053,7 +3050,7 @@
 .ss-split__preview {
   height: 150px;
   margin: 0 0 4px;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--ss-field);
   background: #fff;
   overflow: auto;
 }
@@ -3081,7 +3078,7 @@
 }
 
 .ss-split__preview th {
-  border-bottom: 1px solid #c4c4c4;
+  border-bottom: 1px solid var(--ss-field);
   background: #f1f1f1;
   font-weight: 400;
   cursor: default;
@@ -3124,7 +3121,7 @@
 }
 
 .ss-split__ruler {
-  border-bottom: 1px solid #c4c4c4;
+  border-bottom: 1px solid var(--ss-field);
   color: #666;
   cursor: pointer;
   user-select: none;
@@ -3219,7 +3216,7 @@
 }
 
 .ss .ss-tabs--side .ss-tab--on {
-  box-shadow: inset 3px 0 var(--ss-green);
+  box-shadow: inset 3px 0 var(--ss-accent);
 }
 
 .ss .ss-tabs--side .ss-tabs__add {
@@ -3270,7 +3267,7 @@
 
 .ss-pane-side h2 {
   margin: 0;
-  color: var(--ss-green);
+  color: var(--ss-accent);
   font-size: 18px;
   font-weight: 400;
 }
@@ -3299,7 +3296,7 @@
   min-width: 0;
   height: 22px;
   padding: 0 8px;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--ss-field);
   background: #fdfdfd;
   font-size: 12px;
 }
@@ -3383,7 +3380,7 @@
   min-width: 0;
   height: 64px;
   padding: 4px 6px;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--ss-field);
   box-sizing: border-box;
   background: #fff;
   font: inherit;
