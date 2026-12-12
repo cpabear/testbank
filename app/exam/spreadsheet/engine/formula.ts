@@ -55,12 +55,18 @@ export interface RangeNode {
   to: Corner;
 }
 
-export type Node =
+/** One item of an array constant: a number, text, TRUE or FALSE, or an error. */
+export type ArrayItem =
   | { type: "number"; value: number }
   | { type: "string"; value: string }
   | { type: "boolean"; value: boolean }
-  | { type: "error"; code: ErrorCode }
+  | { type: "error"; code: ErrorCode };
+
+export type Node =
+  | ArrayItem
   | { type: "empty" }
+  /** An array constant, such as {1,2;3,4}: rows of items, all the same length. */
+  | { type: "array"; rows: ArrayItem[][] }
   | RefNode
   | RangeNode
   | { type: "name"; name: string }
@@ -84,7 +90,10 @@ export type TokenType =
   | "operator"
   | "open"
   | "close"
-  | "comma";
+  | "comma"
+  | "arrayOpen"
+  | "arrayClose"
+  | "semicolon";
 
 export interface Token {
   type: TokenType;
@@ -142,6 +151,9 @@ export function tokenize(text: string): Token[] {
     else if (char === "(") push("open", char);
     else if (char === ")") push("close", char);
     else if (char === ",") push("comma", char);
+    else if (char === "{") push("arrayOpen", char);
+    else if (char === "}") push("arrayClose", char);
+    else if (char === ";") push("semicolon", char);
     else throw new FormulaSyntaxError(`Unexpected "${char}"`);
   }
   return tokens;
@@ -252,10 +264,7 @@ class Parser {
     return node;
   };
 
-  private primary(): Node {
-    const token = this.peek();
-    if (!token) throw new FormulaSyntaxError("The formula ends too soon");
-    this.index += 1;
+  private literal(token: Token): Node {
     switch (token.type) {
       case "number":
         return { type: "number", value: Number(token.text) };
@@ -263,8 +272,21 @@ class Parser {
         return { type: "string", value: token.text.slice(1, -1).replace(/""/g, '"') };
       case "boolean":
         return { type: "boolean", value: token.text.toUpperCase() === "TRUE" };
-      case "error":
+      default:
         return { type: "error", code: token.text.toUpperCase() as ErrorCode };
+    }
+  }
+
+  private primary(): Node {
+    const token = this.peek();
+    if (!token) throw new FormulaSyntaxError("The formula ends too soon");
+    this.index += 1;
+    switch (token.type) {
+      case "number":
+      case "string":
+      case "boolean":
+      case "error":
+        return this.literal(token);
       case "ref":
         return parseReference(token.text);
       case "name":
@@ -276,9 +298,54 @@ class Parser {
         this.expect("close");
         return { type: "group", inner };
       }
+      case "arrayOpen":
+        return this.array();
       default:
         throw new FormulaSyntaxError(`Unexpected "${token.text}"`);
     }
+  }
+
+  /**
+   * An array constant, after its "{". It holds only plain values, as in the
+   * sample test's spreadsheet: numbers (a minus sign allowed), text, TRUE or
+   * FALSE, and errors, with "," between columns and ";" between rows. An
+   * item left out ({1,,2}) is passed over, and every row must be as long.
+   */
+  private array(): Node {
+    const rows: ArrayItem[][] = [[]];
+    for (;;) {
+      const token = this.peek();
+      if (!token) throw new FormulaSyntaxError("Expected }");
+      this.index += 1;
+      if (token.type === "arrayClose") break;
+      if (token.type === "comma") continue;
+      if (token.type === "semicolon") {
+        rows.push([]);
+        continue;
+      }
+      rows[rows.length - 1].push(this.item(token));
+    }
+    if (rows.some((row) => row.length !== rows[0].length)) {
+      throw new FormulaSyntaxError("Every row of an array must be as long");
+    }
+    return { type: "array", rows };
+  }
+
+  private item(token: Token): ArrayItem {
+    let item: ArrayItem;
+    const number = this.peek();
+    if (token.type === "operator" && token.text === "-" && number?.type === "number") {
+      this.index += 1;
+      item = { type: "number", value: -Number(number.text) };
+    } else if (token.type === "number" || token.type === "string" || token.type === "boolean" || token.type === "error") {
+      item = this.literal(token) as ArrayItem;
+    } else throw new FormulaSyntaxError("An array holds only plain values");
+    // A value goes on to a separator or the end of the array, not into a calculation.
+    const after = this.peek();
+    if (after && after.type !== "comma" && after.type !== "semicolon" && after.type !== "arrayClose") {
+      throw new FormulaSyntaxError("An array holds only plain values");
+    }
+    return item;
   }
 
   /** Arguments up to the closing parenthesis; an omitted one reads as empty. */
@@ -350,6 +417,8 @@ export function formulaText(node: Node): string {
       return node.code;
     case "empty":
       return "";
+    case "array":
+      return `{${node.rows.map((row) => row.map(formulaText).join(",")).join(";")}}`;
     case "ref":
       return sheetPrefix(node.sheet) + cornerText(node.at);
     case "range":

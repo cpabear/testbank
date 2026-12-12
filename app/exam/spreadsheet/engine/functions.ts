@@ -75,22 +75,28 @@ function define(syntax: string, about: string, run: Run, ...aliases: string[]) {
   }
 }
 
-// ---- Working a function out cell by cell, inside SUMPRODUCT ---------------
+// ---- Working a function out item by item --------------------------------
 
 /**
- * Thrown, inside SUMPRODUCT, by a function that wants one value where it was
- * given a range of several cells, so that it can be run once for each cell.
+ * Thrown by a function that wants one value where it was given several, an
+ * array such as {1,2,3} or, inside SUMPRODUCT, a range of cells, so that it
+ * can be run once for each.
  */
 class OneWanted {
   constructor(readonly range: Matrix) {}
 }
 
-/** Whether a range of several cells, read as one value, is to be taken cell by cell. */
+/** Whether a range of several cells, read as one value, is to be taken cell by cell: inside SUMPRODUCT. */
 let cellByCell = false;
 
-/** Called where a function wants one value and was given a range of several cells. */
+/** Called where a function wants one value and was given a range or an array of several. */
 function several(range: Matrix) {
-  if (cellByCell) throw new OneWanted(range);
+  if (cellByCell || range.spread) throw new OneWanted(range);
+}
+
+/** IF's test goes item by item over any array, even one that TRANSPOSE returned, as the sample test's spreadsheet has it. */
+function everyItem(arg: Arg) {
+  if (isMatrix(arg) && !arg.origin && arg.rows * arg.cols > 1) throw new OneWanted(arg);
 }
 
 /** The cell whose formula is being worked out, for a range read as one value. */
@@ -105,26 +111,32 @@ export function call(spec: FunctionSpec, args: Arg[], scope: Scope): Arg {
   const was = place;
   place = scope;
   try {
-    return scope.array ? runCellByCell(spec, args, scope) : spec.run(args, scope);
+    return itemByItem(spec, args, scope, scope.array === true);
   } finally {
     place = was;
   }
 }
 
 /**
- * Runs a function inside SUMPRODUCT's arguments, as the sample test's
- * spreadsheet does: an argument the function reads as one value (ABS's, the
- * criteria of COUNTIF) is taken cell by cell and the function run for each,
- * while an argument it reads as a range (SUM's, COUNTIF's first) goes whole.
+ * Runs a function, as the sample test's spreadsheet does: an argument it
+ * reads as one value (ABS's, the criteria of COUNTIF) that holds several, an
+ * array such as {1,2,3} or, inside SUMPRODUCT, a range of cells, is taken item
+ * by item and the function run for each, while an argument it reads as a range
+ * (SUM's, COUNTIF's first) goes whole. What comes of running it item by item
+ * is itself an array to take item by item; an array a function hands back as
+ * it was given it, as IF and CHOOSE do, is not.
  */
-function runCellByCell(spec: FunctionSpec, args: Arg[], scope: Scope): Arg {
+function itemByItem(spec: FunctionSpec, args: Arg[], scope: Scope, ranges: boolean): Arg {
   const spread: number[] = [];
   for (;;) {
     const was = cellByCell;
-    cellByCell = true;
+    cellByCell = ranges;
     try {
-      if (spread.length === 0) return spec.run(args, scope);
-      return cellwise(
+      if (spread.length === 0) {
+        const result = spec.run(args, scope);
+        return isMatrix(result) && result.spread ? { ...result, spread: false } : result;
+      }
+      const result = cellwise(
         spread.map((index) => args[index] as Matrix),
         (values, row, col) => {
           const each = args.slice();
@@ -134,6 +146,7 @@ function runCellByCell(spec: FunctionSpec, args: Arg[], scope: Scope): Arg {
           return isMatrix(result) ? valueAt(result, row, col) : result;
         },
       );
+      return { ...result, spread: true };
     } catch (thrown) {
       if (!(thrown instanceof OneWanted)) throw thrown;
       const index = args.indexOf(thrown.range);
@@ -378,6 +391,11 @@ function matching(pairsOf: Arg[], read: Reading = strictly): { matrix: Matrix; k
   };
 }
 
+/** SUMIF and SUMIFS take only ranges of cells, not arrays such as {1,2,3}, as the sample test's spreadsheet has it. */
+function references(...ranges: Arg[]) {
+  if (ranges.some((range) => !isMatrix(range) || !range.origin)) throw ERR.VALUE;
+}
+
 /** The numbers of `values` at the positions that pass the criteria. */
 function selected(values: Arg, criteria: Arg[], read: Reading = strictly): number[] {
   const source = asMatrix(values);
@@ -400,12 +418,18 @@ define("SUM(number1, [number2], ...)", "Adds its arguments.", (args) => sum(numb
 define(
   "SUMIF(range, criteria, [sum_range])",
   "Adds the cells that meet a condition, such as \">100\".",
-  (args) => sum(selected(args[2] ?? args[0], [args[0], args[1]], leniently)),
+  (args) => {
+    references(args[0], args[2] ?? args[0]);
+    return sum(selected(args[2] ?? args[0], [args[0], args[1]], leniently));
+  },
 );
 define(
   "SUMIFS(sum_range, criteria_range1, criteria1, ...)",
   "Adds the cells that meet every one of several conditions.",
-  (args) => sum(selected(args[0], args.slice(1))),
+  (args) => {
+    references(args[0], ...args.filter((_, index) => index % 2 === 1));
+    return sum(selected(args[0], args.slice(1)));
+  },
 );
 define(
   "SUMPRODUCT(array1, [array2], ...)",
@@ -2538,6 +2562,7 @@ define(
   "IF(logical_test, [value_if_true], [value_if_false])",
   "One value when a test is true, another when it is false.",
   (args) => {
+    everyItem(args[0]);
     if (flag(args[0])) return args.length > 1 ? handed(args[1] ?? 0) : true;
     return args.length > 2 ? handed(args[2] ?? 0) : false;
   },
@@ -2555,14 +2580,13 @@ define(
 /**
  * IFERROR's and IFNA's first argument, whose error is kept as a value. A range
  * gives the cell on the formula's own row, as the sample test's spreadsheet
- * has it, so that SUM(IFERROR(B1:B5,0)) in row 2 is B2; a computed table goes
- * whole.
+ * has it, so that SUM(IFERROR(B1:B5,0)) in row 2 is B2.
  */
 function tried(arg: Arg): Arg {
   if (!isMatrix(arg)) return arg;
   if (arg.rows * arg.cols === 1) return arg.get(0, 0);
   several(arg);
-  return arg.origin ? single(arg, place) : arg;
+  return single(arg, place);
 }
 
 define("IFERROR(value, value_if_error)", "A fallback to use when a formula gives an error.", (args) => {
@@ -2628,7 +2652,11 @@ category = "Text";
 define(
   "CONCATENATE(text1, [text2], ...)",
   "Joins pieces of text into one.",
-  (args) => args.map(str).join(""),
+  // An array gives every item, an error as its text, as the sample test's spreadsheet has it: CONCATENATE({"1","2"},"0") is "120".
+  (args) =>
+    args
+      .map((arg) => (isMatrix(arg) && !arg.origin ? cells(arg).map((item) => (item instanceof CellError ? item.code : toText(item))).join("") : str(arg)))
+      .join(""),
 );
 define("CONCAT(text1, [text2], ...)", "Joins text, including every cell of a range.", (args) =>
   args.flatMap((arg) => cells(arg).map(toText)).join(""),
@@ -3159,8 +3187,11 @@ define(
       });
     }
     if (at < 0) {
-      if (given(args[3])) return args[3];
-      throw ERR.NA;
+      if (!given(args[3])) throw ERR.NA;
+      // The sample test's spreadsheet hands back the fallback as text, in an
+      // array of its own: SUM passes over it, while +0 reads it as a number.
+      const fallback = one(args[3]);
+      return fallback instanceof CellError ? fallback : matrixOf([[toText(fallback)]]);
     }
     // The matching row or column of the return range, itself a range.
     return handed(along === "row" ? slice(result, 0, at, result.rows, 1) : slice(result, at, 0, 1, result.cols));
@@ -3221,10 +3252,12 @@ define(
   (args, scope) => {
     const start = origin(args[0]);
     const source = asMatrix(args[0]);
-    const top = start.row + whole(args[1]);
-    const left = start.col + whole(args[2]);
-    const height = given(args[3]) ? whole(args[3]) : source.rows;
-    const width = given(args[4]) ? whole(args[4]) : source.cols;
+    // An array gives its first number, as the sample test's spreadsheet has it.
+    const count = (arg: Arg) => whole(isMatrix(arg) && !arg.origin ? single(arg, undefined) : arg);
+    const top = start.row + count(args[1]);
+    const left = start.col + count(args[2]);
+    const height = given(args[3]) ? count(args[3]) : source.rows;
+    const width = given(args[4]) ? count(args[4]) : source.cols;
     const size = scope.host.size(start.sheet);
     if (height < 1 || width < 1) throw ERR.REF;
     if (top < 0 || left < 0 || top + height > size.rows || left + width > size.cols) throw ERR.REF;
@@ -4317,6 +4350,8 @@ define(
   "TYPE(value)",
   "A number for the kind of value: 1 number, 2 text, 4 logical, 16 error.",
   (args) => {
+    // An array, even of one item, is 64, as in the sample test's spreadsheet.
+    if (isMatrix(args[0]) && !args[0].origin) return 64;
     const value = peek(args[0]);
     if (value instanceof CellError) return 16;
     if (typeof value === "string") return 2;

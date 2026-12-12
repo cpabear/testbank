@@ -94,6 +94,7 @@ const CASES: [string, number | string | boolean, number | string | boolean][] = 
   ["=SUMPRODUCT((LEFT(A1:A5,1)=\"E\")*B1:B5)", 550, 550],
   ["=SUMPRODUCT(B1:B5*2)", 1600, 1600],
   ["=SUMPRODUCT(B1:B5*C1)", 1600, 1600],
+  ["=SUMPRODUCT(B1:B5*{1;2;3;4;5})", 2650, 2650],
   ["=SUMPRODUCT(-B1:B5)", -800, -800],
   ["=SUMPRODUCT(B1:B5%)", 8, 8],
   ["=SUMPRODUCT(B1:B5,C1:C4)", "#VALUE!", "#VALUE!"],

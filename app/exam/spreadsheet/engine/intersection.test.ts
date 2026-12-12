@@ -6,7 +6,9 @@
  * another sheet; anywhere else it is #VALUE!, or #N/A for a range that IF,
  * CHOOSE, OFFSET, INDIRECT or XLOOKUP hands back. COUNTIF and AVERAGEIF take a
  * range of criteria by its top-left cell instead, and count an error as a
- * value to look for, while SUMIF finds nothing for one.
+ * value to look for, while SUMIF finds nothing for one. An array constant,
+ * such as {"West","East"}, gives its first item, and XLOOKUP's fallback comes
+ * back as text (arrays.test.ts has more of both).
  *
  * Each formula was put below the data (K30), on a row of it (K2), and in a
  * column of the row E8:I8 (F12) or of B1:C5 (C30).
@@ -208,11 +210,15 @@ const CASES: [string, Record<string, number | string | boolean>][] = [
   ["=XLOOKUP(\"West\",H1:H2,B1:C2)", { K30: "#N/A", K2: "#N/A", F12: "#N/A", C30: 3 }],
   ["=XLOOKUP(\"West\",A1:A5,B1:B5)+0", { K30: 200, K2: 200, F12: 200 }],
   ["=COUNTIF(D1:D5,NA())", { K30: 0, K2: 0, F12: 0 }],
+  ["=COUNTIF(A1:A5,{\"West\",\"East\"})", { K30: 2, K2: 2, F12: 2 }],
+  ["=SUMIF(A1:A5,{\"West\",\"East\"},B1:B5)", { K30: 250, K2: 250, F12: 250 }],
+  ["=AVERAGEIF(A1:A5,{\"West\",\"East\"},B1:B5)", { K30: 125, K2: 125, F12: 125 }],
   ["=SUMIF(A1:A5,\"West\",B1:B5)", { K30: 250, K2: 250, F12: 250 }],
   ["=COUNTIF(A1:A5,\"<>\"&A1:A5)", { K30: 0, K2: 3, F12: 0 }],
   ["=SUMIF(D1:D5,1/0)", { K30: 0, K2: 0, F12: 0 }],
   ["=COUNTIF(D1:D5,D1)", { K30: 1, K2: 1, F12: 1 }],
   ["=SUMIF(A1:A5,A2,B1:B5)", { K30: 250, K2: 250, F12: 250 }],
+  ["=ABS({-1,-2,-3})", { K30: 1, K2: 1, F12: 1 }],
   ["=ABS(INDEX(B1:C5,0,1))", { K30: "#VALUE!", K2: 200, F12: "#VALUE!" }],
   ["=INDEX(B1:B5,0)", { K30: "#VALUE!", K2: 200, F12: "#VALUE!" }],
   ["=INDEX(B1:B5,0)+0", { K30: "#VALUE!", K2: 200, F12: "#VALUE!" }],
@@ -248,8 +254,13 @@ const CASES: [string, Record<string, number | string | boolean>][] = [
   ["=ROWS(XLOOKUP(\"West\",H1:H2,B1:C2))&\"x\"&COLUMNS(XLOOKUP(\"West\",H1:H2,B1:C2))", { K30: "1x2", K2: "1x2", C30: "1x2" }],
   ["=ISREF(XLOOKUP(\"West\",H1:H2,B1:C2))", { K30: true, K2: true, C30: true }],
   ["=ISREF(XLOOKUP(\"West\",A1:A5,B1:B5))", { K30: true, K2: true, C30: true }],
+  ["=SUM(IFERROR({1,2},0))", { K30: 3, K2: 3, C30: 3 }],
+  ["=SUM(IFNA({1,2},0))", { K30: 3, K2: 3, C30: 3 }],
+  ["=IFERROR({1,2},0)", { K30: 1, K2: 1, C30: 1 }],
+  ["=SUM(IFERROR(1/{1,0},0))", { K30: 1, K2: 1, C30: 1 }],
   ["=ISREF(IFERROR(B2,0))", { K30: false, K2: false, C30: false }],
   ["=ISREF(IF(TRUE,B2))", { K30: true, K2: true, C30: true }],
+  ["=XLOOKUP(\"zz\",A1:A5,B1:C5,B1:B5)", { K30: "#VALUE!", K2: "200", C30: "#VALUE!" }],
   ["=SUM(INDEX(B1:C5,2,0))", { K30: 203, K2: 203, C30: 203 }],
   ["=INDEX(B1:C5,2,0)", { K30: "#VALUE!", K2: "#VALUE!", C30: 3 }],
 ];

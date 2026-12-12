@@ -44,6 +44,14 @@ export interface Matrix {
    * sample test's spreadsheet has it.
    */
   miss?: CellError;
+  /**
+   * Set on an array typed into a formula, such as {1,2,3}, and on one worked
+   * out from it by an operator or a function: a function that wants one value
+   * runs once for each of its items, as the sample test's spreadsheet does, so
+   * SUM(ABS({-1,-2})) is 3. Any other array, such as what TRANSPOSE returns,
+   * gives its top-left value instead.
+   */
+  spread?: boolean;
 }
 
 export type Arg = Scalar | Matrix;

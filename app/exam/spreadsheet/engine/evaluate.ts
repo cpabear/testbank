@@ -21,7 +21,7 @@ import {
   toNumber,
   toText,
 } from "./values";
-import type { Arg, Host, Scalar, Scope } from "./values";
+import type { Arg, Host, Matrix, Scalar, Scope } from "./values";
 import { rowHidden } from "./workbook";
 import type { Workbook } from "./workbook";
 
@@ -87,16 +87,19 @@ function held<T extends Arg>(value: T): T {
 }
 
 /**
- * Applies an operator. Inside SUMPRODUCT a range is worked out cell by cell,
- * so (A1:A5="East")*B1:B5 is a column of five values; anywhere else a range
- * is cut down to one value first.
+ * Applies an operator. An array, such as {1,2}*2, is worked out item by item.
+ * Inside SUMPRODUCT so is a range, so (A1:A5="East")*B1:B5 is a column of five
+ * values; anywhere else a range is cut down to one value first.
  */
 function operation(parts: Arg[], scope: Scope, work: (values: Scalar[]) => Scalar): Arg {
-  if (scope.array && parts.some((part) => isMatrix(part) && part.rows * part.cols > 1)) {
-    return cellwise(
-      parts.map((part) => (isMatrix(part) ? part : matrixOf([[part]]))),
+  const itemized = (part: Arg): part is Matrix =>
+    isMatrix(part) && part.rows * part.cols > 1 && (scope.array === true || !part.origin);
+  if (parts.some(itemized)) {
+    const result = cellwise(
+      parts.map((part) => (itemized(part) ? part : matrixOf([[single(part, scope)]]))),
       work,
     );
+    return parts.some((part) => isMatrix(part) && part.spread) ? { ...result, spread: true } : result;
   }
   return work(parts.map((part) => single(part, scope)));
 }
@@ -126,6 +129,11 @@ function walk(node: Node, scope: Scope): Arg {
       return new CellError(node.code);
     case "empty":
       return null;
+    case "array":
+      return {
+        ...matrixOf(node.rows.map((row) => row.map((item) => (item.type === "error" ? new CellError(item.code) : item.value)))),
+        spread: true,
+      };
     case "name": {
       const bound = scope.locals?.get(node.name.toUpperCase());
       if (bound !== undefined) return bound;
