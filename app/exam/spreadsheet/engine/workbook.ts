@@ -585,14 +585,18 @@ export function currentRegion(sheet: Sheet, at: CellRef): Range {
 
 /**
  * A typed formula (without its "=") in its settled spelling, or null when it
- * cannot be read. Parentheses left open at the end are closed.
+ * cannot be read. Parentheses left open at the end are closed, and so is an
+ * array constant, as the sample test's spreadsheet does: =SUM({1,2 reads as
+ * =SUM({1,2}).
  */
 export function normalizeFormula(text: string): string | null {
   for (let closing = 0; closing <= 8; closing += 1) {
-    try {
-      return formulaText(parseFormula(text + ")".repeat(closing)));
-    } catch {
-      // Try again with one more parenthesis.
+    for (const brace of ["", "}"]) {
+      try {
+        return formulaText(parseFormula(text + brace + ")".repeat(closing)));
+      } catch {
+        // Try again with one more bracket.
+      }
     }
   }
   return null;

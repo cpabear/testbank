@@ -758,7 +758,7 @@ export function FormatCellsDialog({ api, arg }: { api: SheetApi; arg?: FormatTab
         Locked
       </label>
       <p className="ss-form__note">
-        Locking cells does nothing until the sheet is protected. To protect it, open Format on the HOME tab and choose
+        Locking cells does nothing until the sheet is protected. To protect it, open Format on the Home tab and choose
         Protect Sheet.
       </p>
     </>
@@ -806,7 +806,7 @@ export function FormatCellsDialog({ api, arg }: { api: SheetApi; arg?: FormatTab
           {bodies[tab]}
         </div>
         <Buttons>
-          <button type="submit" className="ss-button">
+          <button type="submit" className="ss-button ss-button--primary">
             OK
           </button>
           <button type="button" className="ss-button" onClick={api.close}>

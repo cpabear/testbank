@@ -53,7 +53,8 @@ import { CONTROL_NAMES } from "./moredialogs";
 import { groupCommand, splitSource, wholeAxis } from "./datadialogs";
 import { autoOutline, clearOutline, setDetail } from "../engine/outline";
 import { zoomToSelection } from "./dialogs";
-import { borderIcon, icon, libraryIcon } from "./icons";
+import { borderIcon, glyph, icon, library } from "./icons";
+import type { Shelf } from "./icons";
 import { TableDesign } from "./TableDesign";
 import { TableGallery } from "./TableGallery";
 import {
@@ -72,9 +73,9 @@ import { Palette } from "./Palette";
 import { ruleMenu } from "./rules";
 import { BigButton, BigDrop, Drop, Group, IconButton, caret } from "./ribbonparts";
 
-const TABS = ["HOME", "INSERT", "FORMULAS", "DATA", "VIEW"] as const;
+const TABS = ["Home", "Insert", "Formulas", "Data", "View"] as const;
 /** A tab that shows only while the selection is inside a table. */
-const TABLE_TAB = "TABLE DESIGN";
+const TABLE_TAB = "Table Design";
 type Tab = (typeof TABS)[number] | typeof TABLE_TAB;
 
 // ---- Named cell styles --------------------------------------------------
@@ -265,13 +266,13 @@ const BORDER_MENU: ({ kind: BorderKind; label: string; icon: ReactNode } | null)
   },
 ];
 
-const LIBRARY: { label: string; mark: string; category: Category }[] = [
-  { label: "Financial", mark: "$", category: "Financial" },
-  { label: "Logical", mark: "?", category: "Logical" },
-  { label: "Text", mark: "A", category: "Text" },
-  { label: "Date & Time", mark: "31", category: "Date and Time" },
-  { label: "Lookup & Reference", mark: "↗", category: "Lookup and Reference" },
-  { label: "Math & Trig", mark: "π", category: "Math and Trigonometry" },
+const LIBRARY: { label: string; shelf: Shelf; category: Category }[] = [
+  { label: "Financial", shelf: "financial", category: "Financial" },
+  { label: "Logical", shelf: "logical", category: "Logical" },
+  { label: "Text", shelf: "text", category: "Text" },
+  { label: "Date & Time", shelf: "date", category: "Date and Time" },
+  { label: "Lookup & Reference", shelf: "lookup", category: "Lookup and Reference" },
+  { label: "Math & Trig", shelf: "math", category: "Math and Trigonometry" },
 ];
 
 const SUMS = [
@@ -286,9 +287,9 @@ type Toggle = "rowHeaders" | "colHeaders" | "verticalLines" | "horizontalLines" 
 
 export function Ribbon({ api }: { api: SheetApi }) {
   const { session, calc, run } = api;
-  const [picked, setTab] = useState<Tab>("HOME");
+  const [picked, setTab] = useState<Tab>("Home");
   const table = activeTable(session);
-  const tab: Tab = picked === TABLE_TAB && !table ? "HOME" : picked;
+  const tab: Tab = picked === TABLE_TAB && !table ? "Home" : picked;
   // A table that has just been made brings its own tab forward.
   const knownTables = useRef(new Set<number>());
   useEffect(() => {
@@ -416,36 +417,32 @@ export function Ribbon({ api }: { api: SheetApi }) {
               {caret}
             </Drop>
             <IconButton title="Increase Font Size" onClick={() => run(stepFontSize(1))}>
-              <span className="ss-glyph ss-glyph--grow">
-                A<i>▲</i>
-              </span>
+              {glyph.grow}
             </IconButton>
             <IconButton title="Decrease Font Size" onClick={() => run(stepFontSize(-1))}>
-              <span className="ss-glyph ss-glyph--shrink">
-                A<i>▼</i>
-              </span>
+              {glyph.shrink}
             </IconButton>
           </div>
           <div className="ss-row ss-row--apart">
             <IconButton title="Bold" pressed={!!style.bold} onClick={() => run(toggleStyle("bold"))}>
-              <span className="ss-glyph ss-glyph--bold">B</span>
+              {glyph.bold}
             </IconButton>
             <IconButton title="Italic" pressed={!!style.italic} onClick={() => run(toggleStyle("italic"))}>
-              <span className="ss-glyph ss-glyph--italic">I</span>
+              {glyph.italic}
             </IconButton>
             <IconButton
               title="Underline"
               pressed={style.underline === "single"}
               onClick={() => run(toggleUnderline("single"))}
             >
-              <span className="ss-glyph ss-glyph--underline">U</span>
+              {glyph.underline}
             </IconButton>
             <IconButton
               title="Double Underline"
               pressed={style.underline === "double"}
               onClick={() => run(toggleUnderline("double"))}
             >
-              <span className="ss-glyph ss-glyph--double">D</span>
+              {glyph.doubleUnderline}
             </IconButton>
             <i className="ss-rule" />
             <Drop
@@ -482,8 +479,8 @@ export function Ribbon({ api }: { api: SheetApi }) {
               menuClass="ss-menu--plain"
               items={palette("Automatic", style.color, (color) => ({ color }))}
             >
-              <span className="ss-inked ss-glyph ss-glyph--color" style={{ borderColor: style.color ?? "#000000" }}>
-                A
+              <span className="ss-inked" style={{ borderColor: style.color ?? "#000000" }}>
+                {glyph.fontColor}
               </span>
             </Drop>
           </div>
@@ -623,10 +620,10 @@ export function Ribbon({ api }: { api: SheetApi }) {
           </div>
           <div className="ss-row ss-row--apart">
             <IconButton title="Percent Style" onClick={() => run(setFormat(FORMATS.percentWhole))}>
-              <span className="ss-glyph ss-glyph--percent">%</span>
+              {glyph.percent}
             </IconButton>
             <IconButton title="Comma Style" onClick={() => run(setFormat(FORMATS.comma))}>
-              <span className="ss-glyph ss-glyph--comma">,</span>
+              {glyph.comma}
             </IconButton>
             <i className="ss-rule" />
             <IconButton title="Increase Decimal" onClick={() => run(stepDecimals(1, calc))}>
@@ -857,7 +854,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
         <BigDrop
           title="AutoSum"
           label="AutoSum"
-          icon={libraryIcon("Σ", true)}
+          icon={library.autosum}
           items={() => SUMS.map(([label, name]) => ({ label, onPick: () => sum(name) }))}
         />
         {LIBRARY.map((shelf) => (
@@ -865,7 +862,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
             key={shelf.label}
             title={shelf.label}
             label={shelf.label}
-            icon={libraryIcon(shelf.mark)}
+            icon={library[shelf.shelf]}
             maxHeight={330}
             items={() => functionItems(shelf.category)}
           />
@@ -873,7 +870,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
         <BigDrop
           title="More Functions"
           label="More Functions"
-          icon={libraryIcon("…")}
+          icon={library.more}
           items={() =>
             CATEGORIES.filter((category) => !LIBRARY.some((shelf) => shelf.category === category)).map(
               (category) => ({ label: category, submenu: functionItems(category) }),
@@ -1092,11 +1089,11 @@ export function Ribbon({ api }: { api: SheetApi }) {
   );
 
   const bodies: Record<Tab, ReactNode> = {
-    HOME: home,
-    INSERT: insert,
-    FORMULAS: formulas,
-    DATA: data,
-    VIEW: viewTab,
+    Home: home,
+    Insert: insert,
+    Formulas: formulas,
+    Data: data,
+    View: viewTab,
     [TABLE_TAB]: table ? <TableDesign api={api} table={table} /> : null,
   };
 

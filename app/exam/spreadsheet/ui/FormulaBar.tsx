@@ -4,6 +4,7 @@ import type { PointerEvent, ReactNode } from "react";
 import { parseRangeName } from "../engine/address";
 import type { Range } from "../engine/address";
 import type { Sheet } from "../engine/workbook";
+import { chrome } from "./icons";
 
 interface FormulaBarProps {
   /** The active cell's name, or the size of a selection being dragged out. */
@@ -75,17 +76,13 @@ export function FormulaBar(props: FormulaBarProps) {
       />
       <span className="ss-formula__buttons" onMouseDown={(event) => event.preventDefault()}>
         <button type="button" aria-label="Cancel" title="Cancel" disabled={!props.editing} onClick={props.onCancel}>
-          <svg viewBox="0 0 12 12" aria-hidden="true">
-            <path d="M2 2l8 8M10 2l-8 8" />
-          </svg>
+          {chrome.cancel}
         </button>
         <button type="button" aria-label="Enter" title="Enter" disabled={!props.editing} onClick={props.onAccept}>
-          <svg viewBox="0 0 12 12" aria-hidden="true">
-            <path d="M1.5 6.5l3 3 6-7" />
-          </svg>
+          {chrome.accept}
         </button>
         <button type="button" aria-label="Insert Function" title="Insert Function" className="ss-formula__fx" onClick={props.onFunction}>
-          <i>f</i>x
+          {chrome.fx}
         </button>
       </span>
       {props.input}

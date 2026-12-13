@@ -4,43 +4,26 @@
  */
 import { parseFormula } from "./formula";
 import type { BinaryOperator, Corner, Node } from "./formula";
-import { FUNCTIONS } from "./functions";
+import { FUNCTIONS, call, plainly } from "./functions";
 import { serialOfLocal } from "./dates";
 import { cellKey } from "./address";
 import {
   CellError,
   ERR,
+  cellwise,
   compareValues,
   fifteen,
   isMatrix,
+  matrixOf,
   rangeMatrix,
   settle,
+  single,
   toNumber,
   toText,
 } from "./values";
-import type { Arg, Host, Scalar, Scope } from "./values";
+import type { Arg, Host, Matrix, Scalar, Scope } from "./values";
 import { rowHidden } from "./workbook";
 import type { Workbook } from "./workbook";
-
-/**
- * One value from a result. A range gives the cell on the formula's own row or
- * column, when it is a single column or row; any other range is not one value.
- * A computed table, such as an array constant or what TRANSPOSE returns, gives
- * its top-left value, as the sample test's spreadsheet shows it.
- */
-function single(arg: Arg, scope: Scope): Scalar {
-  if (!isMatrix(arg)) return arg;
-  if (arg.rows === 1 && arg.cols === 1) return arg.get(0, 0);
-  const at = arg.origin;
-  if (!at) return arg.rows > 0 && arg.cols > 0 ? arg.get(0, 0) : ERR.VALUE;
-  if (at.sheet === scope.sheet) {
-    const row = scope.row - at.row;
-    const col = scope.col - at.col;
-    if (arg.cols === 1 && row >= 0 && row < arg.rows) return arg.get(row, 0);
-    if (arg.rows === 1 && col >= 0 && col < arg.cols) return arg.get(0, col);
-  }
-  return ERR.VALUE;
-}
 
 function operate(op: BinaryOperator, left: Scalar, right: Scalar): Scalar {
   if (left instanceof CellError) return left;
@@ -99,9 +82,32 @@ function span(from: Corner, to: Corner, axis: "row" | "col", limit: number): [nu
 }
 
 /** Every step of a calculation is kept to 15 significant digits, as the sample test's spreadsheet does. */
-function held(value: Arg): Arg {
-  return typeof value === "number" ? fifteen(value) : value;
+function held<T extends Arg>(value: T): T {
+  return (typeof value === "number" ? fifteen(value) : value) as T;
 }
+
+/**
+ * Applies an operator. An array, such as {1,2}*2, is worked out item by item.
+ * Inside SUMPRODUCT so is a range, so (A1:A5="East")*B1:B5 is a column of five
+ * values; anywhere else a range is cut down to one value first.
+ */
+function operation(parts: Arg[], scope: Scope, work: (values: Scalar[]) => Scalar): Arg {
+  const itemized = (part: Arg): part is Matrix =>
+    isMatrix(part) && part.rows * part.cols > 1 && (scope.array === true || !part.origin);
+  if (parts.some(itemized)) {
+    const result = cellwise(
+      parts.map((part) => (itemized(part) ? part : matrixOf([[single(part, scope)]]))),
+      work,
+    );
+    return parts.some((part) => isMatrix(part) && part.spread) ? { ...result, spread: true } : result;
+  }
+  return work(parts.map((part) => single(part, scope)));
+}
+
+const negated = (op: "+" | "-") => (values: Scalar[]) => {
+  const value = toNumber(values[0]);
+  return op === "-" ? -value : value;
+};
 
 /** Works out a formula. Errors come back as values; nothing is thrown. */
 export function evaluate(node: Node, scope: Scope): Arg {
@@ -123,6 +129,11 @@ function walk(node: Node, scope: Scope): Arg {
       return new CellError(node.code);
     case "empty":
       return null;
+    case "array":
+      return {
+        ...matrixOf(node.rows.map((row) => row.map((item) => (item.type === "error" ? new CellError(item.code) : item.value)))),
+        spread: true,
+      };
     case "name": {
       const bound = scope.locals?.get(node.name.toUpperCase());
       if (bound !== undefined) return bound;
@@ -153,29 +164,24 @@ function walk(node: Node, scope: Scope): Arg {
       const [left, right] = span(node.from, node.to, "col", size.cols);
       return rangeMatrix(scope.host, sheet, top, left, bottom, right);
     }
-    case "unary": {
-      const value = toNumber(single(walk(node.operand, scope), scope));
-      return node.op === "-" ? -value : value;
-    }
+    case "unary":
+      return operation([walk(node.operand, scope)], scope, negated(node.op));
     case "percent":
-      return toNumber(single(walk(node.operand, scope), scope)) / 100;
-    case "binary": {
-      const left = single(evaluate(node.left, scope), scope);
-      const right = single(evaluate(node.right, scope), scope);
-      return held(operate(node.op, left, right));
-    }
+      return operation([walk(node.operand, scope)], scope, ([value]) => toNumber(value) / 100);
+    case "binary":
+      return operation([evaluate(node.left, scope), evaluate(node.right, scope)], scope, ([left, right]) =>
+        held(operate(node.op, left, right)),
+      );
     case "call": {
       const spec = FUNCTIONS[node.name];
       if (!spec) throw ERR.NAME;
       if (node.args.length < spec.min || node.args.length > spec.max) throw ERR.VALUE;
       if (node.name === "LET") return bind(node.args, scope);
+      // SUMPRODUCT works its arguments out cell by cell, as the sample test's spreadsheet does.
+      const inner = node.name === "SUMPRODUCT" ? { ...scope, array: true } : scope;
       // An argument that fails is handed over as an error, for IFERROR to see.
-      return held(
-        spec.run(
-          node.args.map((arg) => evaluate(arg, scope)),
-          scope,
-        ),
-      );
+      const args = node.args.map((arg) => evaluate(arg, inner));
+      return held(call(spec, args, scope));
     }
   }
 }
@@ -199,6 +205,10 @@ function bind(args: Node[], scope: Scope): Arg {
 
 /** The value a formula leaves in its cell. */
 export function evaluateFormula(formula: string, scope: Scope): Scalar {
+  return plainly(() => settled(formula, scope));
+}
+
+function settled(formula: string, scope: Scope): Scalar {
   let tree: Node;
   try {
     tree = parseFormula(formula);

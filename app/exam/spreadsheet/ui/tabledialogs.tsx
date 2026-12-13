@@ -111,7 +111,7 @@ export function CustomFilterDialog({ api, arg }: { api: SheetApi; arg: CustomFil
           Use * to represent any series of characters
         </p>
         <Buttons>
-          <button type="submit" className="ss-button">
+          <button type="submit" className="ss-button ss-button--primary">
             OK
           </button>
           <button type="button" className="ss-button" onClick={api.close}>
@@ -151,7 +151,7 @@ export function TopFilterDialog({ api, arg }: { api: SheetApi; arg: TopFilterArg
           </select>
         </div>
         <Buttons>
-          <button type="submit" className="ss-button">
+          <button type="submit" className="ss-button ss-button--primary">
             OK
           </button>
           <button type="button" className="ss-button" onClick={api.close}>
@@ -193,7 +193,7 @@ export function TableRangeDialog({ api, resizing }: { api: SheetApi; resizing: b
           </p>
         )}
         <Buttons>
-          <button type="submit" className="ss-button">
+          <button type="submit" className="ss-button ss-button--primary">
             OK
           </button>
           <button type="button" className="ss-button" onClick={api.close}>

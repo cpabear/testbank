@@ -204,7 +204,7 @@ export function FilterPanel({ api, target, onClose }: { api: SheetApi; target: F
           ))}
         </div>
         <div className="ss-filterpanel__buttons">
-          <button type="button" className="ss-button ss-button--small" disabled={kept.size === 0} onClick={accept}>
+          <button type="button" className="ss-button ss-button--small ss-button--primary" disabled={kept.size === 0} onClick={accept}>
             OK
           </button>
           <button type="button" className="ss-button ss-button--small" onClick={onClose}>

@@ -85,7 +85,8 @@ export function callAt(text: string, caret: number): { name: string; arg: number
       const before = tokens[index - 1];
       const called = before && before.type === "name" && before.end === token.start;
       open.push({ name: called ? before.text.toUpperCase() : null, arg: 0 });
-    } else if (token.type === "close") open.pop();
+    } else if (token.type === "arrayOpen") open.push({ name: null, arg: 0 });
+    else if (token.type === "close" || token.type === "arrayClose") open.pop();
     else if (token.type === "comma" && open.length > 0) open[open.length - 1].arg += 1;
   });
   for (let index = open.length - 1; index >= 0; index -= 1) {

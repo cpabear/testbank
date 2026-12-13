@@ -210,7 +210,7 @@ function FormatChoice({ value, onChange }: { value: CellStyle; onChange: (style:
 function OkCancel({ onCancel }: { onCancel: () => void }) {
   return (
     <Buttons>
-      <button type="submit" className="ss-button">
+      <button type="submit" className="ss-button ss-button--primary">
         OK
       </button>
       <button type="button" className="ss-button" onClick={onCancel}>
@@ -844,7 +844,7 @@ export function RulesManagerDialog({ api }: { api: SheetApi }) {
           </table>
         </div>
         <Buttons>
-          <button type="submit" className="ss-button">
+          <button type="submit" className="ss-button ss-button--primary">
             OK
           </button>
           <button type="button" className="ss-button" onClick={api.close}>

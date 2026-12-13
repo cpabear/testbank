@@ -19,6 +19,7 @@ import type { DialogName, SheetApi } from "./api";
 import { dataRange, defaultSize, deleteLines, insertLines, shift, sizeLines, sort } from "./commands";
 import { shownText } from "./display";
 import { ROW_HEADER_WIDTH } from "./Grid";
+import { chrome } from "./icons";
 import { clampZoom } from "./StatusBar";
 
 interface DialogProps {
@@ -63,9 +64,7 @@ export function Dialog(props: DialogProps) {
       <div className="ss-dialog__title">
         {props.title}
         <button type="button" className="ss-dialog__close" aria-label="Close" onClick={props.onClose}>
-          <svg viewBox="0 0 12 12" aria-hidden="true">
-            <path d="M1 1l10 10M11 1L1 11" />
-          </svg>
+          {chrome.close}
         </button>
       </div>
       {props.children}
@@ -82,14 +81,11 @@ export function Notice({ text, onClose }: { text: string; onClose: () => void })
   return (
     <Dialog title="Spreadsheet" className="ss-dialog--notice" onClose={onClose}>
       <div className="ss-dialog__body ss-notice">
-        <svg viewBox="0 0 32 28" aria-hidden="true">
-          <path d="M16 1l15 26H1z" fill="#f5c400" />
-          <path d="M16 10v9M16 22v2" stroke="#222" strokeWidth="3" />
-        </svg>
+        {chrome.warning}
         <p>{text}</p>
       </div>
       <Buttons>
-        <button type="button" className="ss-button" data-first onClick={onClose}>
+        <button type="button" className="ss-button ss-button--primary" data-first onClick={onClose}>
           OK
         </button>
       </Buttons>
@@ -221,7 +217,7 @@ function GoToDialog({ api }: { api: SheetApi }) {
           {problem}
         </p>
         <Buttons>
-          <button type="submit" className="ss-button">
+          <button type="submit" className="ss-button ss-button--primary">
             OK
           </button>
           <button type="button" className="ss-button" onClick={api.close}>
@@ -276,7 +272,7 @@ function FunctionDialog({ api }: { api: SheetApi }) {
         <p className="ss-function__about">{spec.about}</p>
       </div>
       <Buttons>
-        <button type="button" className="ss-button" onClick={accept}>
+        <button type="button" className="ss-button ss-button--primary" onClick={accept}>
           OK
         </button>
         <button type="button" className="ss-button" onClick={api.close}>
@@ -334,7 +330,7 @@ function ZoomDialog({ api }: { api: SheetApi }) {
           )}
         </fieldset>
         <Buttons>
-          <button type="submit" className="ss-button">
+          <button type="submit" className="ss-button ss-button--primary">
             OK
           </button>
           <button type="button" className="ss-button" onClick={api.close}>
@@ -395,7 +391,7 @@ function SizeDialog({ api, name }: { api: SheetApi; name: "rowHeight" | "colWidt
           <input data-first className="ss-form__number" inputMode="decimal" value={text} onChange={(event) => setText(event.currentTarget.value)} />
         </label>
         <Buttons>
-          <button type="submit" className="ss-button">
+          <button type="submit" className="ss-button ss-button--primary">
             OK
           </button>
           <button type="button" className="ss-button" onClick={api.close}>
@@ -435,7 +431,7 @@ function CellsDialog({ api, inserting }: { api: SheetApi; inserting: boolean }) 
           ))}
         </fieldset>
         <Buttons>
-          <button type="submit" className="ss-button">
+          <button type="submit" className="ss-button ss-button--primary">
             OK
           </button>
           <button type="button" className="ss-button" onClick={api.close}>
@@ -523,7 +519,7 @@ function SortDialog({ api }: { api: SheetApi }) {
           </label>
         </div>
         <Buttons>
-          <button type="submit" className="ss-button">
+          <button type="submit" className="ss-button ss-button--primary">
             OK
           </button>
           <button type="button" className="ss-button" onClick={api.close}>
