@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00063",
+  "hash": "16a9109fcd6d",
+  "answers": [
+    {
+      "id": "TBS-BAR-00063.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "**Part 1: current WACC**\n\nFrom **Capital Structure and Market Data**: cost of equity by CAPM = 4.0% + 1.10 × (10.0% - 4.0%) = 10.6%. After-tax cost of debt = 6.0% × (1 - 25%) = 4.5%. Market values: debt $30,000,000 (at par), equity 4,000,000 × $40 = $160,000,000, total $190,000,000.\n\nWACC = ($30,000,000 × 4.5% + $160,000,000 × 10.6%) ÷ $190,000,000 = ($1,350,000 + $16,960,000) ÷ $190,000,000 = **9.64%**.\n\n**Part 2: pro forma Year 3**\n\nFirst the operating base. EBITDA = $20,000,000 + $8,000,000 = $28,000,000. D&A = $5,000,000 + $1,500,000 = $6,500,000, so EBIT = $21,500,000.\n\n| Measure | Plan D | Plan E |\n| --- | --- | --- |\n| Debt | $30,000,000 + $48,000,000 = $78,000,000 | $30,000,000 |\n| Interest expense | $1,800,000 + $3,600,000 = $5,400,000 | $1,800,000 |\n| Debt to EBITDA | $78,000,000 ÷ $28,000,000 = **2.79** | **1.07** |\n| EBITDA to interest | $28,000,000 ÷ $5,400,000 = **5.19** | $28,000,000 ÷ $1,800,000 = **15.56** |\n| Net income | ($21,500,000 - $5,400,000) × 75% = $12,075,000 | ($21,500,000 - $1,800,000) × 75% = $14,775,000 |\n| Shares | 4,000,000 | 5,200,000 |\n| EPS | **$3.02** | **$2.84** |\n\nInterest on the existing notes stays at the 6.0% coupon under both plans; the higher market yield under Plan D affects the cost of capital, not the interest Kingsferry pays.\n\n**WACC, Plan D:** cost of equity 4.0% + 1.20 × 6.0% = 11.2%; after-tax cost of debt 7.5% × 75% = 5.625%. ($78,000,000 × 5.625% + $160,000,000 × 11.2%) ÷ $238,000,000 = ($4,387,500 + $17,920,000) ÷ $238,000,000 = **9.37%**.\n\n**WACC, Plan E:** cost of equity 4.0% + 1.06 × 6.0% = 10.36%; equity 5,200,000 × $40 = $208,000,000. ($30,000,000 × 4.5% + $208,000,000 × 10.36%) ÷ $238,000,000 = ($1,350,000 + $21,548,800) ÷ $238,000,000 = **9.62%**.\n\n**Part 3**\n\n- **Plan D:** 2.79 exceeds the 2.75 leverage maximum (the most debt allowed is 2.75 × $28,000,000 = $77,000,000), while 5.19 clears the 4.00 coverage minimum. **Breaches the leverage covenant only.**\n- **Plan E:** 1.07 and 15.56 are both inside the limits. **Meets the leverage and coverage covenants.**\n- **Board's choice:** the lower WACC among plans that meet both covenants. Plan D's lower WACC (9.37%) and higher EPS do not count, because it fails the leverage test. **Plan E.**",
+      "followups": [
+        "How much could Kingsferry borrow under Plan D without breaching the leverage covenant?",
+        "At what EBIT would Plans D and E give the same EPS?",
+        "Why is the 6.0% coupon used for interest under Plan D?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00063.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Weighted average cost of capital.** WACC weights each source of capital's cost by its share of total capital at **market values**: WACC = (D ÷ V) × kd × (1 - t) + (E ÷ V) × ke. Debt's cost is after tax because interest is deductible. Book value of equity ($96,000,000 here) is not used.\n\n**Cost of equity by CAPM.** ke = risk-free rate + beta × (market return - risk-free rate). The market risk premium is 10.0% - 4.0% = 6.0%; multiplying beta by the whole 10.0% market return is a common error.\n\n**Leverage and the cost of capital.** Adding debt replaces expensive equity with cheaper after-tax debt, which lowers WACC at first. But more debt raises financial risk, so both lenders (a higher yield) and shareholders (a higher beta) demand more. Plan D shows both effects: beta rises from 1.10 to 1.20 and the yield on all debt to 7.5%, yet WACC still falls to 9.37%. Plan E lowers beta to 1.06 but uses more equity, so WACC barely moves (9.62%).\n\n**Market yield versus coupon.** The cost of capital uses what investors require today, the 7.5% market yield. Interest expense, which drives EPS and the coverage covenant, uses the contractual coupons: 6.0% on the existing notes and 7.5% on the new loan.\n\n**Financial leverage and EPS.** Debt magnifies EPS when the return on the new assets exceeds the after-tax cost of the debt. Here Plan D gives $3.02 against Plan E's $2.84, because issuing 1,200,000 new shares dilutes EPS more than the extra interest reduces net income. The price is higher risk: degree of financial leverage (EBIT ÷ (EBIT - interest)) is about 1.34 under Plan D and 1.09 under Plan E.\n\n**Covenants.** Loan agreements limit leverage (debt to EBITDA) and require minimum coverage (EBITDA to interest), measured on the agreement's own definition of EBITDA. A plan that breaches a covenant can trigger default, so a board will often treat covenant compliance as a hard constraint and only then compare cost or EPS. That is the criterion here, and it rules out Plan D despite its lower WACC and higher EPS.",
+      "followups": [
+        "Why does WACC fall under Plan D even though beta and the debt yield rise?",
+        "Why are market values, not book values, used to weight WACC?",
+        "What does the degree of financial leverage tell the board?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00063.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **CAPM inputs** (**Capital Structure and Market Data**): risk-free rate 4.0%, market return 10.0%, beta 1.10 now, 1.20 under Plan D and 1.06 under Plan E (**Financing Proposal**).\n- **Market values:** 4,000,000 shares at $40 now, 5,200,000 after Plan E, and the instruction to use the face amount of debt as its market value and a $40 share price under either plan.\n- **The 25% tax rate.** It turns the debt yields into after-tax costs (4.5% and 5.625%) and net income into after-tax amounts.\n- **The 7.5% market yield on all debt under Plan D.** It sets Plan D's cost of debt for WACC. The existing notes' **fixed 6.0% coupon** sets their interest expense.\n- **Year 2 EBITDA of $20,000,000 and D&A of $5,000,000, plus Ebbsfleet's $8,000,000 and $1,500,000.** Together: EBITDA $28,000,000 and EBIT $21,500,000.\n- **Treating the acquisition and financing as of January 1, Year 3.** Interest, EBITDA and shares are all for a full year.\n- **The covenant limits** (**Credit Agreement Covenants**): debt no more than 2.75 × EBITDA and EBITDA at least 4.00 × interest, with EBITDA defined without other adjustments.\n- **The board's criterion** (the task): the lower WACC among plans meeting both the leverage and coverage covenants.\n\nFacts that change nothing:\n\n- **Book value of equity of $96,000,000.** WACC uses market-value weights.\n- **The $1.00 annual dividend and the restricted payments covenant.** Both plans would pay well under 50% of net income, and EPS and WACC do not depend on dividends.\n- **The notes' Year 9 maturity and the loan's seven-year term.** No calculation needs them.\n- **The January 31 closing date.** You are told to treat Year 3 as a full year from January 1.\n- **Ebbsfleet's business and Kingsferry's own (cold storage, refrigerated trucking).** Context only; the analysis uses the EBITDA and D&A given.",
+      "followups": [
+        "Why is book value of equity irrelevant to the WACC calculation?",
+        "Which facts change between the current WACC and Plan D's WACC?",
+        "Why do the dividend covenant and the $1.00 dividend not affect the choice?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00063.tbs-walkthrough": 1,
+    "TBS-BAR-00063.tbs-concepts": 1,
+    "TBS-BAR-00063.tbs-key-facts": 1
+  }
+}

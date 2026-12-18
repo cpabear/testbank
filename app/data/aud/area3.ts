@@ -344,7 +344,7 @@ export const audArea3: McqQuestion[] = [
   },
   {
     id: "aud-search-unrecorded-liabilities",
-    blueprint: "III-D",
+    blueprint: "III-D-1",
     skill: "Application",
     reference: `${acct}/auditing-payables-and-expenses`,
     stem: [
@@ -362,7 +362,7 @@ export const audArea3: McqQuestion[] = [
   },
   {
     id: "aud-repairs-expense-completeness",
-    blueprint: "III-D",
+    blueprint: "III-D-1",
     skill: "Application",
     reference: `${acct}/auditing-property-plant-and-equipment`,
     stem: [
@@ -394,7 +394,7 @@ export const audArea3: McqQuestion[] = [
   },
   {
     id: "aud-payroll-fictitious-employees",
-    blueprint: "III-D",
+    blueprint: "III-D-1",
     skill: "Application",
     reference: `${acct}/auditing-debt-and-equity`,
     stem: [

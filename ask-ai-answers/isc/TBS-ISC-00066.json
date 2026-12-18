@@ -1,0 +1,47 @@
+{
+  "question": "TBS-ISC-00066",
+  "hash": "0c141f21f718",
+  "answers": [
+    {
+      "id": "TBS-ISC-00066.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Part 1 matches each requirement in *Access Requirements* to a design, using the *Identity and Access Standard* and the *April Incident Summary*. Part 2 classifies six planned controls by when they act.\n\n**Part 1: designs**\n\n1. **R-1, 22 cloud applications: single sign-on through the corporate identity provider, with MFA at that sign-in.** One sign-in ends the 22 passwords, the 1,100 monthly resets, and the reuse, and section 1 routes applications through the identity provider. One stolen SSO login would open everything, so MFA goes on that sign-in.\n2. **R-2, Inchcape's adjusters: federation with the partner's identity provider under the trust agreement.** Inchcape has its own identity provider with MFA, the agreement is signed, and section 3 prefers federation. Inchcape disables adjusters it releases, which keeps pace with weekly storm-season turnover. Castlemere-created accounts on emailed requests would lag behind.\n3. **R-3, treasury staff: FIDO2 security keys for every sign-in.** In April a look-alike page relayed the password and the authenticator code within 20 seconds. Any factor a user can type or approve can be relayed, and the summary says number matching would not have helped. A FIDO2 key answers only the genuine site, which meets section 2. Text message codes are weaker still.\n4. **R-4, staff adjusters: attribute-based access control, evaluated on each request.** Each approval depends on the policy's state against the adjuster's licenses, the amount against the adjuster's limit, and whether the device is company-managed. Section 4 sends access that depends on changing facts to a policy decided at each request.\n5. **R-5, underwriting assistants: role-based access control, with one role for each job function.** Access depends only on function and is identical within each, so four roles fit section 4.\n6. **R-6, database administrators: a separate administrator account for each person, checked out from a vault for a limited time, with sessions recorded.** Section 5 bans administrator rights on accounts used for email and browsing and bans standing rights. They need rights for about an hour a day, so time-limited checkout fits.\n\n**Part 2: preventive, detective, or corrective**\n\n| Control | Classification | Why |\n|---|---|---|\n| Conditional access blocks unmanaged devices | Preventive | Stops the sign-in before access |\n| SIEM alert on sign-ins from two countries within an hour | Detective | Finds suspicious sign-ins after they happen |\n| Playbook ends sessions, disables the account, forces a reset | Corrective | Limits damage after a compromise |\n| Quarterly access review | Detective | Finds access already granted that is no longer needed |\n| Lockout after 5 failed attempts | Preventive | Stops further guessing |\n| Restoring identity provider settings from the baseline | Corrective | Returns the system to its approved state |",
+      "followups": [
+        "Why would push notifications with number matching not have stopped the April attack?",
+        "How should Castlemere review access granted through federation with Inchcape?",
+        "Is a quarterly access review ever a preventive control?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-ISC-00066.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Authentication: proving who you are.** Factors come from three categories: something you know, something you have, and something you are. Multi-factor authentication (MFA) combines categories.\n\n- **Single sign-on (SSO)** gives one authentication for many applications, which cuts password fatigue, resets, and reuse. It concentrates risk, so it is paired with MFA.\n- **Federation** extends sign-on across organizations: under a trust agreement, Castlemere's applications accept identities that a partner's identity provider has authenticated. The partner manages its people's identities, including removing them when they leave. Castlemere's standard defines it, since it is a design choice rather than a rule.\n- **Phishing-resistant MFA.** Codes by text message can be stolen by SIM swapping, codes from an app can be typed into a fake page and relayed, and push approvals invite MFA fatigue; number matching blunts fatigue but not a real-time relay. FIDO2 keys and passkeys, and PKI smart cards, use public key cryptography tied to the genuine site, so a look-alike page gets nothing it can use.\n\n**Authorization: deciding what you may do.**\n\n- **Role-based access control (RBAC)** attaches permissions to job roles. It fits when access depends only on job function.\n- **Attribute-based access control (ABAC)** evaluates a policy on each request against attributes of the user (licenses, approval limit), the resource (the policy's state), the action, and the environment (the device). It fits when access depends on facts that change from request to request.\n- **Discretionary access control** lets each owner grant access; it is flexible but gives up central control.\n\n**Privileged access.** Administrators should use a separate privileged account, never their everyday account for email and browsing, so a phished everyday account carries no administrator rights. Standing rights are replaced by checkout from a privileged access vault for a limited time, with sessions recorded, which keeps accountability to one person.\n\n**Preventive, detective, and corrective controls.** Classify by when the control acts. Preventive controls stop an event (conditional access, lockout, firewalls, encryption). Detective controls discover it during or after (SIEM alerts, log reviews, access reviews). Corrective controls limit the damage and restore normal operation afterward (ending sessions and resetting a compromised account, restoring settings or data, patching). When a control could play more than one role, choose its main purpose.",
+      "followups": [
+        "What is the difference between federation and single sign-on?",
+        "When does attribute-based access control become too complex to manage?",
+        "How does a privileged access vault preserve accountability for shared admin accounts?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-ISC-00066.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **\"22 cloud applications, each with its own password\", \"about 1,100 passwords a month\", \"reuse one password\"** (R-1). The problems single sign-on solves, and section 1's identity provider.\n- **\"runs its own identity provider with MFA\"** and **\"have signed a trust agreement\"** (R-2), with section 3's preference for federation and **\"hires and releases adjusters every week\"**. Federation, not Castlemere-made accounts.\n- **\"Within 20 seconds, the attacker's tool passed both to our real sign-in page\"** and **\"Our push notification pilot would not have helped\"** (*April Incident Summary*), with section 2. Only a phishing-resistant method fits: FIDO2 keys.\n- **\"only for a policy in a state where they hold a license, only up to their own authority limit ... and only from a company-managed device\"** (R-4). Attributes that change by request: ABAC.\n- **\"Everyone in a function needs exactly the same access\"** (R-5). Roles.\n- **\"domain administrator rights on their everyday accounts, which they also use for email and browsing\"** and **\"about an hour a day\"** (R-6), with section 5. Separate, time-limited privileged accounts.\n- **The verbs in Part 2**: \"blocks\" and \"locked\" (prevent), \"raises an alert\" and \"review\" (detect), \"ends all of its sessions\" and \"restored\" (correct).\n\n**Facts that only distract**\n\n- **\"$18 a reset\"** (R-1). The cost supports the case for SSO but does not change the design.\n- **\"about $40 million a month\"** (R-3). The amount makes the risk serious, but the attack method is what decides the factor.\n- **\"$212,000 wire, which the bank held for callback\"** (summary). The bank's control stopped the loss; it does not make Castlemere's sign-in safe.\n- **\"ranges from $5,000 to $250,000\"** (R-4). The range shows limits vary; the exact amounts do not matter.\n- **\"140\", \"240\", \"60\", \"six\"** head counts. Numbers of users do not change which design fits.",
+      "followups": [
+        "Which sentence in the incident summary rules out number matching?",
+        "Which detail in R-4 rules out role-based access control?",
+        "How should I spot the classification from the wording of a control?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-ISC-00066.tbs-walkthrough": 1,
+    "TBS-ISC-00066.tbs-concepts": 1,
+    "TBS-ISC-00066.tbs-key-facts": 1
+  }
+}

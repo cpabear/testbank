@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00065",
+  "hash": "10ae9831a0cc",
+  "answers": [
+    {
+      "id": "TBS-TCP-00065.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Rebuild the years in order: the 2024 capital loss first, then the NOL year by year.\n\n**2024 capital loss carried back to 2021: $16,000.** A corporation carries a net capital loss back three years, earliest first, against capital gain net income only. 2021 had $16,000 and 2022 had none.\n\n**Carried forward to 2025: $34,000.** 2023 cannot absorb any: it was an NOL year, and a capital loss carryback may not create or increase an NOL. $50,000 - $16,000 = $34,000.\n\n**2024 NOL deduction: $144,000.** The 2023 NOL may offset only 80% of taxable income figured without the NOL deduction: 80% × $180,000. The capital loss does not reduce ordinary income.\n\n| Year | Income before NOL | 80% limit | NOL deducted | Taxable income | NOL left |\n|---|---:|---:|---:|---:|---:|\n| 2024 | $180,000 | $144,000 | $144,000 | $36,000 | $376,000 |\n| 2025 | 210,000 | 168,000 | 168,000 | 42,000 | 208,000 |\n| 2026 | 300,000 | 240,000 | 208,000 | 92,000 | 0 |\n\n**2025 taxable income: $42,000.** The $34,000 carryover absorbs the $14,000 gain, so income before the NOL is $210,000.\n\n**2026 NOL deduction: $208,000.** The 80% limit is $240,000, but only $208,000 of NOL is left, so the deduction is the smaller amount. The $20,000 capital loss carryover absorbs the $9,000 gain.\n\n**2026 taxable income: $92,000.** Tax at 21% is $19,320.\n\n**NOL to 2027: $0.** Fully used.\n\n**Capital loss to 2027: $11,000.** $34,000 - $14,000 - $9,000.\n\n**Part 2.**\n- The 2024 capital loss may be used through **2029** (three back, five forward).\n- No carryback to 2023 because **carrying the loss back would increase the net operating loss for that year**.\n- The 2023 NOL was not carried back because **an NOL arising after 2020 may only be carried forward, except farming and certain insurance losses**.\n\nA quick check of the whole schedule: the NOL deductions of $144,000, $168,000 and $208,000 total $520,000, the full 2023 loss, and the capital loss uses of $16,000, $14,000 and $9,000 leave $50,000 - $39,000 = $11,000.",
+      "followups": [
+        "How would the answers change if the 2023 NOL had been $700,000?",
+        "What would happen to an unused capital loss at the end of 2029?",
+        "How do dividends received deductions interact with the 80% NOL limit?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00065.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Corporate capital losses.** A corporation deducts capital losses only against capital gains. A net capital loss is carried back three years and forward five, always as a short-term capital loss. The carryback is mandatory and goes to the earliest year first. In each carryback year it may absorb only that year's capital gain net income, and it may not create or increase a net operating loss in that year. Whatever is left after the five forward years expires. Individuals, by contrast, carry capital losses forward indefinitely and may deduct $3,000 a year against ordinary income.\n\n**NOLs arising after 2020.** Since the 2017 tax act, an NOL is carried forward indefinitely and may not be carried back, except for farming losses (two years) and certain insurance company losses. The CARES Act allowed a five-year carryback only for NOLs of 2018, 2019 and 2020.\n\n**The 80% limit.** An NOL arising after 2017 may offset no more than 80% of taxable income computed without the NOL deduction (and without the §199A and §250 deductions). Pre-2018 NOLs, if any, are deducted first without that limit. The deduction in any year is the smaller of the 80% limit and the NOL remaining, so in the last year the limit may not bind.\n\n**Ordering within a year.** Capital loss carryovers offset capital gains first, which fixes taxable income before the NOL deduction. The NOL deduction is then computed against that amount.\n\n**Why it matters.** The 80% limit means a profitable year after a large loss still pays tax on at least 20% of its income. Planning tools such as accelerating income or deferring deductions can change when an NOL is absorbed but not how much is absorbed in a given year.\n\n**Capital gain net income in a loss year.** A year can show capital gain and still have an NOL, as 2023 does. Its capital gain cannot absorb a capital loss carryback, because using it would increase that year's NOL.",
+      "followups": [
+        "Why can't a capital loss carryback create an NOL in the carryback year?",
+        "How did the CARES Act change carrybacks for 2018 through 2020 losses?",
+        "Does the 80% limit apply to a pre-2018 NOL carried into 2026?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00065.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the task:\n\n- **2021: $16,000 of net capital gain in a profitable year** (prior returns). The only carryback year that can absorb the 2024 loss.\n- **2022: no capital asset sales** (prior returns). Nothing to absorb.\n- **2023: a $520,000 NOL with $12,000 of net capital gain** (prior returns). The gain cannot absorb a carryback because the year has an NOL.\n- **No NOLs or capital losses before 2023** (prior returns). There is no pre-2018 NOL to deduct first.\n- **2024 net capital loss of $50,000** (results). Carried back to 2021 and then forward.\n- **Taxable income from operations of $180,000, $210,000 and $300,000** (results). The base for each year's 80% limit.\n- **Net capital gains of $14,000 and $9,000 in 2025 and 2026** (results). They absorb the capital loss carryover.\n- **Not a farming business or insurance company** (results). The 2023 NOL could not be carried back.\n\nFacts that change nothing:\n\n- **Dividends paid of $40,000 and $60,000.** Not deductible by the corporation.\n- **The 2021 tax paid at 21%.** It matters only for the size of the refund the carryback produced.\n- **The names of the stocks sold.** The losses and gains are capital whatever stock produced them.\n- **The cause of the 2023 loss.** The Craigwell contract only explains the NOL.\n\nWhere candidates slip:\n\n- Carrying the capital loss back to 2023 because that year shows $12,000 of capital gain.\n- Letting the capital loss reduce ordinary income in 2024.\n- Deducting the 80% limit in 2026 when less NOL than that is left.\n- Giving the corporate capital loss an indefinite carryforward, which is the rule for individuals.",
+      "followups": [
+        "Would the answers change if 2022 had $10,000 of capital gain net income?",
+        "What if Mainwaring were an S corporation in 2024?",
+        "How would a 2027 capital loss interact with the $11,000 carryover?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00065.tbs-walkthrough": 1,
+    "TBS-TCP-00065.tbs-concepts": 1,
+    "TBS-TCP-00065.tbs-key-facts": 1
+  }
+}

@@ -328,7 +328,7 @@ export const simulations: TbsQuestion[] = [
     id: "TBS-FAR-00012",
     title: "NFP contributions: promises to give, conditional grants, agency transfers, and contributed services",
     blueprint: "III-C",
-    skill: "Analysis",
+    skill: "Application",
     reference: "/far/specialized-reporting/not-for-profit-accounting",
     directions: SCROLL,
     exhibits: [
@@ -820,7 +820,7 @@ export const simulations: TbsQuestion[] = [
     kind: "tbs",
     id: "TBS-FAR-00015",
     title: "Governmental funds: measurement focus and basis of accounting by fund type",
-    blueprint: "I-C-1",
+    blueprint: "I-C-2",
     skill: "Application",
     reference: "/far/specialized-reporting/governmental-accounting",
     directions: SCROLL,
@@ -1332,7 +1332,7 @@ export const simulations: TbsQuestion[] = [
     id: "TBS-FAR-00019",
     title: "Income tax basis statements: statement titles and differences from GAAP",
     blueprint: "I-E",
-    skill: "Analysis",
+    skill: "Application",
     reference: "/far/specialized-reporting/modified-cash-basis",
     directions: SCROLL,
     exhibits: [
@@ -1532,7 +1532,7 @@ export const simulations: TbsQuestion[] = [
     id: "TBS-FAR-00020",
     title: "Financial statement ratios and budget-to-actual variances",
     blueprint: "I-F",
-    skill: "Analysis",
+    skill: "Application",
     reference: "/far/specialized-reporting/financial-ratio-analysis",
     directions: SCROLL,
     exhibits: [

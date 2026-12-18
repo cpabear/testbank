@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00065",
+  "hash": "09e24e92f44c",
+  "answers": [
+    {
+      "id": "TBS-REG-00065.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "AGI is given as $180,000 in the **Income and Investment Summary**, and every floor below is a percentage of it. Work each row in order.\n\n**1. Medical and dental: $7,000.** From the **Medical Expense Log**, keep only qualifying costs, net of reimbursement:\n\n| Item | Amount |\n| --- | --- |\n| Physicians and hospital | $12,700 |\n| Less reimbursement | $(1,500) |\n| Prescription drugs | $1,300 |\n| Dental | $2,600 |\n| Orthodontia | $5,400 |\n| Total | $20,500 |\n\nLeave out the $6,000 of premiums paid with pretax cafeteria plan dollars (already excluded from wages), teeth whitening (cosmetic), the gym (general health) and nonprescription drugs. Floor: 7.5% × $180,000 = $13,500. Deduction: $20,500 - $13,500 = $7,000.\n\n**2. Investment interest: $3,500.** Deductible only up to net investment income. Because the couple will not elect, qualified dividends and net capital gain are excluded. NII = $2,400 interest + $1,100 nonqualified dividends = $3,500. The lesser of $9,000 or $3,500 is $3,500.\n\n**3. Carryforward: $5,500.** $9,000 - $3,500 = $5,500, carried forward indefinitely.\n\n**4. Casualty: 0.** The **Other Deduction Records** say the tornado damaged the couple's home but neither the President nor the governor declared a disaster, and they had no other casualties or thefts. A personal casualty loss is deductible only to the extent it is attributable to a federally declared or state declared disaster, or offsets personal casualty gains. The realized loss is $31,000 (the $46,000 decline in value, which is less than the $410,000 basis, minus $15,000 of insurance), but none of it is deductible. Entering $12,900 ($31,000 - $100 - 10% × $180,000) applies the floors to a loss that is not allowed at all.\n\n**5. Charitable: $59,100.**\n\n- Cash to the church: $6,000, under the 60% limit.\n- Appreciated long-term stock to a public charity: deductible at its $60,000 value but limited to 30% of AGI: 30% × $180,000 = $54,000.\n- Allowable before the floor: $6,000 + $54,000 = $60,000.\n- 0.5% floor: 0.5% × $180,000 = $900. Deduction: $60,000 - $900 = $59,100.\n\nMaeve's volunteer hours are not a contribution of property, so her billing rate is irrelevant.\n\n**6. Charitable carryover: $6,900.** The stock over the limit, $60,000 - $54,000 = $6,000, carries forward five years. The floor is applied first to the 30% capital gain property; because that limit was exceeded this year, the $900 lost to the floor joins the carryover: $6,000 + $900 = $6,900.\n\n**7. Total itemized: $99,600.** $7,000 + $15,200 SALT + $14,800 mortgage interest + $3,500 + $0 casualty + $59,100 = $99,600, well above the $32,200 standard deduction.\n\n**8. Taxable income: $80,400.** $180,000 - $99,600 = $80,400.",
+      "followups": [
+        "How would the investment interest answer change if they elected to include the dividends?",
+        "What if the church gift had been $1,000 instead of $6,000?",
+        "What if the President had declared the tornado a major disaster?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00065.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task covers five itemized deductions, each with its own limit.\n\n**Medical and dental expenses.** Unreimbursed costs for diagnosis, treatment and prevention of disease, including prescription drugs, dental work and orthodontia, are deductible to the extent they exceed 7.5% of AGI. Not deductible: cosmetic procedures, general health costs such as a gym, nonprescription drugs (other than insulin), and anything paid with pretax dollars, such as premiums through a cafeteria plan, because that money was never taxed.\n\n**Investment interest.** Interest on money borrowed to buy investments is deductible only up to net investment income: interest, nonqualified dividends, and other portfolio income, less investment expenses. Qualified dividends and net capital gain count only if the taxpayer elects to give up the lower capital gains rate on them. Any excess carries forward with no time limit.\n\n**Personal casualty losses.** For individuals, a casualty or theft loss on personal-use property is deductible only to the extent it is attributable to a federally declared disaster (or, from 2026, a state declared disaster) or offsets personal casualty gains. The One Big Beautiful Bill Act made this limit permanent. When a loss does qualify, it is the lesser of the decline in fair market value or the adjusted basis, less insurance, reduced by $100 for each casualty and, in total, by 10% of AGI. Here no disaster was declared and the couple had no casualty gains, so the tornado loss is not deductible, however large it is.\n\n**Charitable contributions.** Several layers apply:\n\n- **Valuation.** Cash is deducted at face value. Long-term capital gain property given to a public charity is generally deducted at fair market value, so the untaxed appreciation is never taxed.\n- **Percentage limits.** Cash to public charities: up to 60% of AGI. Appreciated capital gain property: up to 30% of AGI. Amounts over the limits carry forward five years.\n- **The 0.5% floor (new for 2026).** After the percentage limits, itemized contributions are deductible only to the extent they exceed 0.5% of AGI. The floor is applied first to the most restricted categories, and the amount it disallows carries forward only when a percentage limit was also exceeded that year.\n- Contributed services are not deductible, though out-of-pocket costs of volunteering can be.\n\n**State and local taxes and mortgage interest** were confirmed for you; for 2026 the SALT cap is far above $15,200, and the couple's income is well below the phase-down range.\n\n**Itemize or not.** A taxpayer deducts the greater of itemized deductions or the standard deduction. With $99,600 against a $32,200 standard deduction, itemizing clearly wins.",
+      "followups": [
+        "What happens to the $900 floor amount if no percentage limit is exceeded?",
+        "Can the Ketterings elect to deduct the stock at its basis instead of value?",
+        "Which medical costs for a dependent child are deductible?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00065.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Income and Investment Summary:** AGI of $180,000 sets every floor and limit: $13,500 for medical, $54,000 for the stock, and $900 for the charitable floor.\n- **Same exhibit, investment detail:** $2,400 of interest and $1,100 of nonqualified dividends make up net investment income; $9,000 of margin interest is the expense.\n- **\"Will not elect to treat any qualified dividends or net capital gain as investment income\":** keeps NII at $3,500.\n- **\"No carryovers from earlier years\":** nothing to add to this year's contributions or investment interest.\n- **Medical Expense Log:** the $1,500 reimbursement must be subtracted; the qualifying items total $20,500.\n- **Other Deduction Records, tornado:** \"neither the President nor the governor declared a disaster\" and \"no other casualties or thefts.\" With no declared disaster and no casualty gains to offset, the loss is not deductible, so the casualty row is 0.\n- **Charitable gifts:** cash to a church and four-year-old stock to a public university, worth $60,000 with a $15,000 basis. Holding period and public charity status make it a 30% fair value gift.\n\n**Facts there only to distract**\n\n- **The tornado's appraisal values, the $410,000 basis and the $15,000 insurance payment.** They measure a $31,000 loss, but since the loss is not deductible, none of them changes an answer.\n- **$6,000 of cafeteria plan premiums.** Already excluded from wages, so not deductible again.\n- **Teeth whitening, the gym and nonprescription items ($1,850).** None qualifies as medical care.\n- **Maeve's 120 volunteer hours at $95 an hour.** Services are not a deductible contribution.\n- **The $15,000 basis of the stock.** It would matter only if the couple elected the 50% limit with a basis deduction, which they did not.\n- **State income tax and property tax detail.** The deductible SALT total is already confirmed at $15,200.\n- **Written acknowledgments and the publicly traded stock.** They confirm the gifts are substantiated and need no appraisal, so they change nothing.",
+      "followups": [
+        "Would the tornado loss be deductible if the governor had declared a state disaster?",
+        "Why is the $15,000 basis of the stock irrelevant here?",
+        "How would the medical deduction change if the insurance paid $4,000?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00065.tbs-walkthrough": 1,
+    "TBS-REG-00065.tbs-concepts": 1,
+    "TBS-REG-00065.tbs-key-facts": 1
+  }
+}

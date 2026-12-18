@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00067",
+  "hash": "1c75dfd37082",
+  "answers": [
+    {
+      "id": "TBS-FAR-00067.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Check each underlined passage of Note 12 against the **Letter from Counsel**, the **Management Memo and Guarantee** and the **Year-End Entries Recorded**. Loxley is a nonissuer whose statements are available to be issued on March 13, Year 3.\n\n**Part 1: the draft note**\n\n1. **Kessock accrual** (\"accrued $650,000, the midpoint\"). Counsel says probable, $400,000 to $900,000, and no amount is better than another. Accrue the minimum. Choose **\"The Company has accrued $400,000, the minimum amount in that range.\"**\n2. **Kessock excess** (\"up to $500,000\"). $900,000 - $400,000 = $500,000. Choose **[Original text]**.\n3. **Environmental fines** (\"accrued $250,000, the fine ... another manufacturer\"). Fines are probable but counsel cannot estimate them until the review ends. Another company's fine is not an estimate. Choose **\"No amount has been accrued because the fines cannot be reasonably estimated until the Department completes its review.\"** The matter is still disclosed.\n4. **Ollinger** (\"accrued $100,000\"). The dismissal was in Year 2, so the condition existed at year-end, and counsel rates the loss reasonably possible, $100,000 to $250,000. Choose **\"Counsel considers a loss reasonably possible but not probable and estimates it at $100,000 to $250,000; no amount has been accrued.\"** It is not a subsequent event just because the suit was filed in January.\n5. **Torrance award** (\"recorded a receivable and a gain of $600,000\"). A gain under appeal is not realized. Choose **\"Torrance has appealed, and the Company will recognize the award only when it is realized.\"**\n6. **Primer batch.** An unasserted claim that is not probable of assertion is neither accrued nor disclosed. Choose **[Delete Text]**.\n7. **Marrow Lane recognition** (\"recognized a guarantee liability of $40,000\"). Loxley and Marrow Lane are under common control, an exception to ASC 460's recognition rule, though not to its disclosures. Choose **\"Because the guarantee is between entities under common control, no liability has been recognized for it.\"**\n8. **Maximum potential payments** (\"$2,000,000\"). Disclosed without deducting collateral. Choose **[Original text]**.\n\n**Part 2: correcting entries**\n\n1. The recorded accrual was $1,000,000 ($650,000 + $250,000 + $100,000); the correct amount is $400,000.\n\n| Account | Debit | Credit |\n| --- | --- | --- |\n| Estimated litigation and claims liability | 600,000 | |\n| Litigation and claims expense | | 600,000 |\n\n2. The jury award is reversed in full.\n\n| Account | Debit | Credit |\n| --- | --- | --- |\n| Gain on litigation | 600,000 | |\n| Litigation receivable | | 600,000 |\n\nThe $40,000 guarantee entry should also be reversed (debit guarantee liability, credit guarantee expense), though the task does not ask for it.",
+      "followups": [
+        "How would the Kessock accrual change if counsel named $700,000 as the most likely loss?",
+        "What would Loxley record for the Marrow Lane guarantee if the two companies were unrelated?",
+        "When should Loxley recognize the Torrance award?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00067.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Loss contingencies (ASC 450-20).** A loss is accrued when it is **probable** that a liability existed at the balance sheet date and the amount can be **reasonably estimated**. When counsel gives a range, the best estimate within it is accrued; if no amount is better than any other, the **minimum** is accrued, and the reasonably possible excess is disclosed. A probable loss that cannot be estimated is not accrued but is disclosed, with a statement that an estimate cannot be made. A **reasonably possible** loss is disclosed with an estimate or range, or a statement that none can be made. A **remote** loss is generally neither accrued nor disclosed.\n\n**When the condition arose.** The test is whether the underlying cause existed at the balance sheet date, not when the suit was filed. A Year 2 dismissal that leads to a Year 3 suit is a Year 2 contingency, evaluated with everything known before the statements are available to be issued.\n\n**Unasserted claims.** For a claim no one has made, ask first whether assertion is probable. If it is not, nothing is accrued or disclosed. If it is, the claim is evaluated like any other contingency.\n\n**Gain contingencies (ASC 450-30).** A gain is not recognized before it is realized or realizable. A jury verdict on appeal is neither, however strong the case. The note may describe it, but must not mislead about the likelihood of realization.\n\n**Guarantees (ASC 460).** A guarantor normally recognizes a liability at inception for the fair value of its obligation to stand ready, even when payment is remote. The recognition rule does not apply to guarantees between a parent and its subsidiaries or between entities under common control, but the disclosures still do: the nature and term of the guarantee, the **maximum potential amount** of future payments, undiscounted and without reduction for recourse or collateral, and any recourse or collateral, described separately.\n\n**Reviewing a draft note.** Each passage must agree with the documents and with the accounting. A midpoint, a conservative maximum, another company's experience and a reduced maximum all look reasonable and are wrong under U.S. GAAP.",
+      "followups": [
+        "Why does U.S. GAAP accrue the minimum of a range rather than the midpoint?",
+        "What must Loxley disclose about the environmental fines?",
+        "How would the unasserted primer claim be treated if assertion were probable?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00067.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **\"probable,\" $400,000 to $900,000, \"no amount within that range is a better estimate\"** (Letter from Counsel, item 1): accrue $400,000; the excess of $500,000 is disclosed.\n- **\"we cannot estimate the amount of the fines until it does\"** (item 2): probable but not estimable, so no accrual and disclosure only.\n- **Dismissed in October, Year 2; \"reasonably possible but not probable\"; $100,000 to $250,000** (item 3): a Year 2 condition, disclosed with its range.\n- **Jury award of $600,000 on February 17, Year 3; \"Torrance has appealed\"** (item 4): a gain contingency not yet realized.\n- **\"not probable that one will be\" asserted** (Management Memo, primer batch; counsel concurs): the paragraph is deleted.\n- **\"both controlled by Vera Corrigal, our majority shareholder\"** (memo, Marrow Lane): common control, so no liability is recognized for the guarantee.\n- **$2,000,000 loan guaranteed; equipment of $600,000 pledged as collateral**: the maximum potential payment is $2,000,000, and the collateral is described, not subtracted.\n- **Entries of $1,000,000, $600,000 and $40,000** (Year-End Entries Recorded): the amounts the corrections reverse.\n\n**Facts that are only there to distract**\n\n- **Kessock's $2,500,000 demand**: the plaintiff's claim is not an estimate of the loss.\n- **\"the fine the Department assessed another manufacturer in Year 1\"** ($250,000): another case is not a reasonable estimate of this one.\n- **\"We believe the appeal is unlikely to succeed\"**: confidence does not make a gain realized.\n- **\"A bank would have charged $40,000\"** and **\"Default is remote\"**: they would measure and support the liability for an unrelated guarantee, but the common-control exception removes recognition, and remoteness does not remove disclosure.",
+      "followups": [
+        "Why is the January, Year 3, suit filing not a nonrecognized subsequent event?",
+        "Would the primer paragraph stay if the customer had already complained in writing?",
+        "Which fact turns the Marrow Lane guarantee into a disclosure-only item?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00067.tbs-walkthrough": 1,
+    "TBS-FAR-00067.tbs-concepts": 1,
+    "TBS-FAR-00067.tbs-key-facts": 1
+  }
+}

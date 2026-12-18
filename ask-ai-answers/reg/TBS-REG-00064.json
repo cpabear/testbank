@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00064",
+  "hash": "1f702db788a9",
+  "answers": [
+    {
+      "id": "TBS-REG-00064.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Compare each draft line with the **Gift and Estate Records** and the **Client Questionnaire**. The draft's errors come from using the wrong basis rule and the wrong holding period.\n\n**Part 1: Recognized gain or loss**\n\n- **Line 1, Tenwick: $16,000.** A gift sold at a gain uses the donor's basis, $18,000. The $30,000 value at the gift matters only for losses. $34,000 - $18,000 = $16,000. The draft used $30,000 and got $4,000.\n- **Line 2, Ossian: 0.** The donor's basis ($50,000) exceeds the value at the gift ($36,000), so two bases apply: $50,000 for gain and $36,000 for loss. The $41,000 sale price is between them: no gain using $50,000, no loss using $36,000. The draft's $(9,000) used the donor's basis for a loss.\n- **Line 3, Delmore: -6,000.** The donor's basis ($25,000) exceeds the value ($20,000), and the sale ($14,000) is below the value, so the loss basis is $20,000: $14,000 - $20,000 = $(6,000). The draft reported $(11,000).\n- **Line 4, land: 5,000.** Inherited property takes the value at death, $210,000. Amount realized: $228,000 - $13,000 = $215,000. Gain: $215,000 - $210,000 = $5,000. The draft used the father's $90,000 cost.\n- **Line 5, Pellworth: 0.** The $(12,000) loss ($28,000 - $40,000) came from a sale to her brother, a related person under §267, so it is disallowed.\n\n**Part 2: Holding periods**\n\n- **Tenwick: long-term, donor's holding period added.** When basis is figured from the donor's basis, the donor's period tacks on. The aunt bought in 2012, so the sale is long-term even though Philippa held the shares only 285 days.\n- **Delmore: short-term, holding period begins at the gift.** The loss basis is the $20,000 value at the gift, not the donor's basis, so there is no tacking. September 15, 2025 to August 3, 2026 is 322 days.\n- **Land: long-term, whatever the holding period.** Inherited property with a date-of-death basis is automatically long-term.\n\n**Part 3: House and Schedule D**\n\n- **House: $60,000.** Amount realized $705,000 - $35,000 = $670,000; realized gain $670,000 - $360,000 = $310,000. She owned and lived in it at least two of the last five years, so she excludes $250,000 as a single filer: $310,000 - $250,000 = $60,000, long-term. The draft omitted it entirely.\n- **Line 16: $75,000.**\n\n| | Short-term | Long-term |\n| --- | --- | --- |\n| Tenwick | | $16,000 |\n| Delmore | $(6,000) | |\n| Land | | $5,000 |\n| House | | $60,000 |\n| Total | $(6,000) | $81,000 |\n\n$81,000 - $6,000 = $75,000. Ossian and Pellworth add nothing, and the $9,000 car loss is a nondeductible personal loss.",
+      "followups": [
+        "What basis would Leandro use if he later sold the Pellworth shares for $45,000?",
+        "How would the Ossian answer change if Philippa had sold for $33,000?",
+        "Would the house gain change if Philippa had married before the sale?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00064.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This review tests how basis and holding period are set when property is acquired other than by purchase, and when a realized gain or loss is not recognized.\n\n**Gifts: carryover basis with a loss limit (§1015).** A donee generally takes the donor's adjusted basis. If the property's value at the date of the gift is below the donor's basis, a **dual basis** applies:\n\n- For computing **gain**, use the donor's basis.\n- For computing **loss**, use the lower value at the gift.\n- If the sale price falls between the two, there is **no gain or loss**.\n\nThe rule stops donors from shifting a built-in loss to someone else. When the value exceeds the donor's basis, as with Tenwick, only the donor's basis matters. (Gift tax paid on appreciation would add to basis, but none was paid here.)\n\n**Holding period of gifts (§1223(2)).** The donor's holding period is added whenever the donee's basis is figured from the donor's basis. When the loss basis (value at the gift) is used instead, the holding period starts on the date of the gift. That is why Tenwick is long-term but Delmore is short-term.\n\n**Inherited property (§1014).** Basis is generally the fair market value at the date of death (or the alternate valuation date if the estate elects it, which requires an estate tax return). This \"step-up\" wipes out the decedent's unrealized gain. Holding period is automatically long-term, regardless of how long the heir holds it.\n\n**Realized versus recognized.** Realized gain or loss is amount realized minus adjusted basis. It is recognized (taxed or deducted) unless a provision says otherwise:\n\n- **§267 related-party losses.** A loss on a sale to a related person, including a brother or sister, is disallowed. The buyer takes a cost basis, but may use the disallowed loss to reduce gain on a later sale.\n- **§121 home sale exclusion.** A taxpayer who owned and used a home as a principal residence for at least two of the five years before the sale may exclude up to $250,000 of gain ($500,000 on most joint returns). Gain above the exclusion is recognized as capital gain.\n- **Personal-use losses.** A loss on a personal car is not deductible at all, while a gain on personal property would be taxable.\n\n**Netting on Schedule D.** Short-term and long-term results are netted separately and then combined. Here a $6,000 short-term loss offsets part of the $81,000 long-term gain, leaving a $75,000 net capital gain, all long-term in character.",
+      "followups": [
+        "Why does the law give a donee two different bases for the same property?",
+        "When can an estate elect the alternate valuation date?",
+        "Does the §267 loss rule apply to sales between cousins?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00064.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Gift and Estate Records, Tenwick row:** donor's basis $18,000, value $30,000. Value above basis means the donor's basis controls, and the donor's 2012 purchase gives tacking.\n- **Ossian row:** basis $50,000, value $36,000, and (from the draft) a $41,000 sale. A sale between the two bases gives no gain or loss.\n- **Delmore row:** basis $25,000, value $20,000, sale $14,000. Below both, so the $20,000 value is the loss basis, and the holding period starts September 15, 2025.\n- **Executor's letter:** value at death $210,000 and no alternate valuation date. That value is the basis, and the holding period is automatically long-term.\n- **$13,000 of selling costs on the land:** reduces the amount realized to $215,000.\n- **Client Questionnaire, Pellworth:** sold to \"my brother, Leandro,\" which triggers §267 disallowance even at fair value.\n- **House answer:** owned and lived in since 2018, never rented, no prior exclusion, single. The $250,000 exclusion applies in full, and the $35,000 of costs reduce the amount realized.\n- **Draft Form 8949 Summary:** shows what the preparer did wrong on each line, which is useful for spotting which basis rule was misapplied.\n\n**Facts there only to distract**\n\n- **\"Title passed to you on March 3, 2026.\"** The holding period of inherited property does not depend on when title passes, and inheritance is long-term anyway.\n- **Donors paid no gift tax.** This rules out a gift tax basis adjustment, so it confirms rather than changes the answers.\n- **The car sold at a $9,000 loss.** Correctly omitted: losses on personal-use property are not deductible.\n- **Philippa's $148,000 of wages and $27,400 withheld.** Not part of capital gain netting.\n- **The $19,000 cash gift to her niece.** A gift tax matter for Philippa, not income.\n- **The preparer's note that she \"lived in it for more than two years.\"** True, but the exclusion is capped, so some gain remains taxable.",
+      "followups": [
+        "What if the uncle had paid gift tax on the Delmore shares?",
+        "Would the land be short-term if the estate had elected alternate valuation?",
+        "Why is the Ossian holding period not asked?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00064.tbs-walkthrough": 1,
+    "TBS-REG-00064.tbs-concepts": 1,
+    "TBS-REG-00064.tbs-key-facts": 1
+  }
+}

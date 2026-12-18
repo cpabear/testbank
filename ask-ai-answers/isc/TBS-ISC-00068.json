@@ -1,0 +1,47 @@
+{
+  "question": "TBS-ISC-00068",
+  "hash": "0e125e247601",
+  "answers": [
+    {
+      "id": "TBS-ISC-00068.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The *Controls and Methodology* exhibit gives the commitment (disable access by the end of the next business day), Wrexley's holidays, the three CC6.2 controls, and Hollinshead & Lindell's rules for samples. The *Termination Sample* lists the 25 items, and *Other Evidence* holds the account creation results, internal audit's finding, the contractor facts, and management's comments.\n\n**Part 1: amounts**\n\n1. **CC6.2-01 accounts tested: 40.** The first 25 had 1 deviation with an isolated cause (a misread ticket status, the technician's other 4 tickets in order), so the methodology called for 15 more: 25 + 15 = 40.\n2. **CC6.2-01 deviation rate: 2.5%.** 1 ÷ 40 = 2.5%.\n3. **CC6.2-02 deviations in the sample: 2.** For each item, find the next business day after the last day worked:\n   - **Item 5:** last day Tuesday, March 10; deadline Wednesday, March 11; disabled Thursday, March 12. Late.\n   - **Item 15:** last day Friday, August 14; deadline Monday, August 17; disabled Tuesday, August 18. Late.\n   - **Items 10, 13, 17, 22 are on time.** May 25 (Monday), July 3 (Friday), September 7 (Monday), and November 26 and 27 are holidays, so the deadlines move to Tuesday, May 26; Monday, July 6; Tuesday, September 8; and Monday, November 30.\n   - Fridays disabled on Monday (items 2, 6, 8, 12, 19, 23) are on time.\n4. **CC6.2-02 sample rate: 8.0%.** 2 ÷ 25 = 8.0%. The internal audit item is outside the sample.\n5. **Employee deviations to evaluate and report: 3.** The 2 in the sample plus the employee internal audit found: last day Monday, June 15, deadline Tuesday, June 16, access removed June 29. Known deviations count even outside the sample. The contractors are a different matter.\n\n**Part 2: conclusions**\n\n- **CC6.2-01: operated effectively.** One isolated deviation in 25 and none in the 15 added is what the methodology needs. The deviation is still reported with the 40 items tested.\n- **CC6.2-02: did not operate effectively.** Two deviations in the first 25 decide it; extending the sample would not help.\n\n**Part 3: matters**\n\n- **Contractors: a design deficiency.** CC6.2-02 starts when HR records a departure, and contractors never enter the HR system, so the control would miss every contractor even if it worked perfectly. The commitment covers contractors, so this is not \"no exception\", and it is not a set of operating deviations.\n- **Quarterly review: no, it cannot remove access by the end of the next business day.** It is in the description and tested without exceptions, but another control must also act in time, and up to three months is far too late.\n- **CC6.2: not met.** Removal failed for employees, does not reach contractors, and nothing else acts in time. The clean sign-in logs show luck, not control.",
+      "followups": [
+        "How would the conclusion change if only item 5 had been late?",
+        "How should the results of tests describe the CC6.2-02 deviations?",
+        "What would the service auditor do to measure the contractor deficiency's extent?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-ISC-00068.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Design versus operation.** Ask whether the control, performed exactly as described, would meet the criterion. If not, it is a **design deficiency**. If it would, but it was skipped, late, or done by the wrong person in some instances, those are **operating deviations**. The cause of a finding can move it: contractor departures that never reach the HR system are not late removals, they are a population the control cannot see, which is design.\n\n**Samples and deviations.** Service auditors plan samples expecting no deviations. Under a typical methodology, a control that operates many times a day calls for 25 items. One deviation with an isolated cause allows 15 more items, and the control is supported only if those are clean; 1 in 40 limits the possible population rate to an acceptable level. Two or more deviations in the first 25 mean the control did not operate effectively. Every deviation is reported in the results with the number of items tested, whatever the conclusion.\n\n**Counting deviations correctly.** Applying a deadline means reading the commitment precisely: \"the end of the next business day\" skips weekends and holidays. Items that look late on a calendar may be on time, and the reverse. Deviations the service auditor learns of from other sources, such as internal audit, monitoring reports, or incidents, count even if they fall outside the sample: a clean or small sample cannot cancel a known failure.\n\n**Other controls and the criterion.** The conclusion that drives the opinion is reached for the criterion as a whole. A redundant or compensating control can carry the criterion only if it is in the description, was tested and operated effectively, and addresses the same risk in time to meet the commitment. A quarterly access review passes the first two conditions but cannot meet a next-business-day removal commitment.\n\n**What does not count.** Whether harm occurred is not the test: unused accounts after departure are good fortune. Fixes made after the period belong in management's response, not in the evaluation.\n\n**CC6.2.** Under the 2017 Trust Services Criteria, CC6.2 covers registering and authorizing users before granting access and removing access when it is no longer authorized. Granting can work while removal fails; the criterion needs both.",
+      "followups": [
+        "Why does one deviation in 40 support a control when two in 25 do not?",
+        "When does a cluster of deviations point to a systematic cause?",
+        "How do the CC6.2 findings affect the opinion on operating effectiveness?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-ISC-00068.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **\"by the end of the next business day after the person's last day\"** and **the holiday list: January 1, May 25, July 3, September 7, November 26 and 27, and December 25** (*Controls and Methodology*). These turn items 10, 13, 17, and 22 from apparently late to on time and leave items 5 and 15 late.\n- **The methodology bullets**: 1 isolated deviation in 25 means 15 more; 2 or more in the first 25 means not effective; deviations from other sources are evaluated and reported; another control counts only if described, effective, and timely.\n- **\"one account was created at 10:05 a.m. ... its manager approved the request at 1:20 p.m.\"**, **\"misread the ticket's status\"**, and **\"We tested 15 more accounts\"** (*Other Evidence*, item 1). One isolated deviation in 40: CC6.2-01 operated effectively.\n- **\"an employee whose last day was Monday, June 15, Year 2, kept production access until Monday, June 29\"** (item 2). A third known deviation in CC6.2-02.\n- **\"which does not feed the HR system, so no ticket opens when a contract ends\"** (item 3), with the commitment covering **\"every employee and contractor\"**. A design deficiency.\n- **CC6.2-03's quarterly frequency** against the next-business-day commitment. Too late to compensate.\n\n**Facts that only distract**\n\n- **\"25 employees selected from the 64\"** and **\"412 accounts created\"**. Population sizes do not change the sample of 25 or the evaluation.\n- **\"the accounts of 4 contractors stayed active 12 to 40 days\"**. The count and duration show the effect, but the classification turns on why: the control cannot see contractors.\n- **\"sign-in logs show no account was used after its owner left\"** (management's comments). Harm is not the test.\n- **\"our tests of it found no exceptions\"** for CC6.2-03. True, but timing still rules the review out.\n- **Items disabled on the last day worked** (1, 4, 7, and others). Early removal is never a deviation.",
+      "followups": [
+        "Which holiday dates change whether a sample item is late?",
+        "Why does the internal audit finding count when it was not sampled?",
+        "Why is the contractor problem design rather than operation?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-ISC-00068.tbs-walkthrough": 1,
+    "TBS-ISC-00068.tbs-concepts": 1,
+    "TBS-ISC-00068.tbs-key-facts": 1
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00065",
+  "hash": "12e36a42bfff",
+  "answers": [
+    {
+      "id": "TBS-BAR-00065.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "**Order of testing.** The **Controller's Memo** says the trade name and goodwill are tested at the same date, and the **Reporting Unit Carrying Amounts** note says long-lived assets were tested and none was impaired. Other assets come first, so the trade name is tested before Publishing's goodwill.\n\n**Part 1**\n\n1. **Trade name.** An indefinite-lived intangible is tested alone: carrying amount $4,800,000 - fair value $3,500,000 (**Valuation Report Summary**) = **$1,300,000**.\n2. **Publishing goodwill.** The trade name loss reduces the unit's carrying amount to $44,000,000 - $1,300,000 = $42,700,000. Fair value is $40,600,000, a shortfall of $2,100,000, less than the unit's $9,000,000 of goodwill: **$2,100,000**. Testing goodwill first would give $44,000,000 - $40,600,000 = $3,400,000.\n3. **Events goodwill.** Carrying amount $21,000,000 - fair value $15,900,000 = $5,100,000, but the loss cannot exceed the unit's goodwill: **$3,600,000**.\n4. **Total impairment losses in net income:** $1,300,000 + $2,100,000 + $3,600,000 = **$7,000,000**. Digital has none: fair value $33,800,000 exceeds carrying amount $30,700,000.\n5. **Goodwill at December 31, Year 2:** $18,800,000 - $2,100,000 - $3,600,000 = **$13,100,000** (Publishing $6,900,000, Events $0, Digital $6,200,000).\n\n**Part 2: entries**\n\n| Entry | Debit | Credit |\n| --- | --- | --- |\n| 1. Trade name | Impairment loss $1,300,000 | Trade name $1,300,000 |\n| 2. Publishing goodwill | Impairment loss $2,100,000 | Goodwill $2,100,000 |\n| 3. Digital goodwill | No entry required | |\n\nEntry 1 credits the trade name directly; its new cost basis is $3,500,000, and it is not amortized because its life is still indefinite. Entry 2 credits goodwill directly. Entry 3 needs nothing: Digital passes its test, and goodwill is never written up. Each reporting unit stands alone, so Digital's $3,100,000 cushion cannot offset the losses elsewhere.\n\n**The market capitalization check.** The fair values total $90,300,000 against market capitalization of $81,000,000, an implied control premium of about 11.5%, which the valuation firm judged reasonable. This supports the fair values; it is not a separate test and changes no amount.",
+      "followups": [
+        "Why is the trade name tested before Publishing's goodwill?",
+        "What happens to the rest of Events' $5,100,000 shortfall?",
+        "How much goodwill remains in each reporting unit after the tests?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00065.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Goodwill impairment (ASC 350-20, after ASU 2017-04).** Goodwill is tested at the reporting unit level at least annually. A public business entity may start with a qualitative assessment or go straight to the quantitative test. The quantitative test is a single step: compare the reporting unit's fair value with its carrying amount, including goodwill. If carrying amount exceeds fair value, the impairment loss is the excess, **limited to the goodwill allocated to that unit**. The old step 2 (implied fair value of goodwill) no longer exists.\n\n**The cap.** Events' carrying amount exceeds its fair value by $5,100,000, but only its $3,600,000 of goodwill can be written off by the goodwill test. The goodwill test never writes down a unit's other assets; those are tested under their own rules (here they were found recoverable).\n\n**Indefinite-lived intangible assets (ASC 350-30).** An intangible with no foreseeable limit on its useful life, such as a trade name renewed routinely, is not amortized. It is tested at least annually by comparing its fair value with its carrying amount, in one step, without the undiscounted cash flow test that applies to finite-lived assets under ASC 360. The loss is the excess of carrying amount over fair value, and the written-down amount becomes the new basis.\n\n**Order of tests.** When goodwill and other assets of a reporting unit are tested at the same time, the other assets are tested first (ASC 350-20-35-31), and any loss on them reduces the unit's carrying amount before the goodwill test. Reversing the order double counts: Publishing's goodwill loss would be $3,400,000 instead of $2,100,000.\n\n**Each unit stands alone.** A surplus in one reporting unit (Digital) does not offset a shortfall in another. Total company fair value and market capitalization are used to check that the unit fair values are reasonable, with a control premium explaining any excess, not to measure impairment.\n\n**No reversals.** Impairment losses on goodwill and on indefinite-lived intangibles are never reversed under U.S. GAAP, even if fair value later recovers.\n\n**Private company alternative.** Private companies may elect to amortize goodwill and test it at the entity level. Morven is a public business entity, so the alternative is not available.",
+      "followups": [
+        "How did ASU 2017-04 change the goodwill impairment test?",
+        "Why does a surplus in Digital not offset losses in other units?",
+        "How would a private company that elected the alternative test goodwill?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00065.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **The carrying amounts by reporting unit** (**Reporting Unit Carrying Amounts**): Publishing $44,000,000 (including the $4,800,000 trade name and $9,000,000 of goodwill), Events $21,000,000 ($3,600,000 of goodwill), Digital $30,700,000 ($6,200,000 of goodwill).\n- **The fair values** (**Valuation Report Summary**): Publishing $40,600,000, Events $15,900,000, Digital $33,800,000, trade name $3,500,000.\n- **\"The Morven Weekly trade name is used only by the Publishing reporting unit\"** and is indefinite-lived (**Controller's Memo**, item 2). That places its loss in Publishing's carrying amount and makes it a one-step fair value test.\n- **The long-lived assets were tested and none was impaired** (note to the carrying amounts). Nothing else reduces the carrying amounts before the goodwill test.\n- **Quantitative tests for all four items** (**Controller's Memo**, item 3). The qualitative results only explain why fair values were measured; the numbers decide the losses.\n- **Public business entity, no private company alternative** (item 1). Goodwill is not amortized and is tested by reporting unit.\n- **Ignore income taxes** (item 4).\n\nFacts that change nothing:\n\n- **Market capitalization of $81,000,000 and the 11.5% implied control premium.** They support the fair values but are not a test of impairment.\n- **The valuation approaches** (income, market, relief-from-royalty). The fair values are given.\n- **The 18% fall in print advertising and the cancelled trade shows.** They explain the qualitative conclusions only.\n- **Digital's choice to skip the qualitative assessment.** It changes nothing, because its fair value exceeds its carrying amount.\n- **\"No impairments in earlier years.\"** It confirms the carrying amounts include all goodwill, but no amount depends on it.",
+      "followups": [
+        "Why does the market capitalization not change any impairment amount?",
+        "What would Publishing's loss be if the trade name were tested second?",
+        "Why are the valuation approaches irrelevant to the answers?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00065.tbs-walkthrough": 1,
+    "TBS-BAR-00065.tbs-concepts": 1,
+    "TBS-BAR-00065.tbs-key-facts": 1
+  }
+}

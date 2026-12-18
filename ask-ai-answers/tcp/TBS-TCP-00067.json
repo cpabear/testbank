@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00067",
+  "hash": "1358ad765479",
+  "answers": [
+    {
+      "id": "TBS-TCP-00067.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Compute fiduciary accounting income first, because it drives the depreciation split, then DNI, the distribution deduction and taxable income.\n\n**Accounting income: $84,000.** Rents $96,000 - operating expenses $32,000 + taxable interest $12,000 + tax-exempt interest $12,000 - half the fee $4,000. The capital gain is principal, and with no reserve allowed, depreciation does not reduce income.\n\n**Trust's depreciation: $10,000.** With no reserve, depreciation is shared on the basis of the income allocable to each. Henrietta received $42,000 of $84,000, one-half, so $10,000 is hers and $10,000 the trust's.\n\n**DNI: $70,000.** The fee allocated to tax-exempt interest is $8,000 × $12,000 ÷ $120,000 = $800.\n\n| Item | Amount |\n|---|---:|\n| Net rents ($96,000 - $32,000 - $10,000) | $54,000 |\n| Taxable interest | 12,000 |\n| Tax-exempt interest, net ($12,000 - $800) | 11,200 |\n| Deductible fee ($8,000 - $800) | (7,200) |\n| DNI | 70,000 |\n\n**Distribution deduction: $45,360.** The shares count at the lesser of basis and value, $12,000, so distributions are $54,000. The tax-exempt part, $11,200 × $54,000 ÷ $70,000 = $8,640, is not deductible.\n\n**Taxable income: $43,340.** Gross income $96,000 + $12,000 + $30,000 = $138,000, less $32,000, $10,000, $7,200, $45,360 and the $100 exemption.\n\n**Henrietta's tax-exempt interest: $8,640.** **Her depreciation: $10,000.** **Her basis in the shares: $12,000** (the trust's basis, with no election).\n\n**Part 2.**\n- The $30,000 gain is taxed to **the trust**, because gains allocated to principal and not distributed are excluded from DNI.\n- With a §643(e)(3) election, **the trust would recognize $18,000 of gain, and Henrietta's basis would be $30,000**.\n\nA check on the K-1: Henrietta reports $45,360 of taxable income items, $8,640 of tax-exempt interest and a $10,000 depreciation deduction. The trust and Henrietta together deduct all $20,000 of depreciation, and the $54,000 of distributions is fully accounted for: $45,360 + $8,640.",
+      "followups": [
+        "How would the depreciation split change if the instrument required a reserve?",
+        "What would DNI be if the trust instrument allocated gains to income?",
+        "How would a 65-day election change the distribution deduction?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00067.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Fiduciary accounting income.** Determined by the trust instrument and local law, not the Code. Here receipts are split between income and principal: rents and interest are income, gains are principal, the fee is charged half to each, and income taxes are charged to principal. Depreciation reduces accounting income only if the instrument or local law requires or permits a reserve and the trustee sets one aside.\n\n**Depreciation of trust property.** Under §167(d), when the instrument says nothing else and no reserve is kept, depreciation is apportioned between the income beneficiaries and the trust on the basis of the trust income allocable to each. The beneficiary deducts her share directly (Schedule K-1 reports it as a directly apportioned deduction), and the trust deducts only its share.\n\n**Distributable net income.** Taxable income of the trust with these changes: no distribution deduction or exemption, capital gains allocated to principal and not distributed are left out, and tax-exempt interest is added back net of the expenses allocable to it. Indirect expenses such as a trustee's fee are allocated to tax-exempt income in a reasonable proportion; a common method uses the ratio of tax-exempt income to total income other than excluded gains.\n\n**Distribution deduction.** The lesser of distributions and DNI, less the tax-exempt part of the amount carried out. Each class of income in DNI is deemed distributed in proportion, so the beneficiary's share keeps its character.\n\n**Property distributed in kind (§643(e)).** Without an election, the distribution counts at the lesser of the trust's basis and value, the beneficiary takes the trust's basis, and the trust recognizes nothing. With the §643(e)(3) election, the trust recognizes gain or loss as if it sold the property, the distribution counts at value, and the beneficiary takes a value basis. The election applies to all in-kind distributions of the year.\n\n**Complex trusts.** A trust that may accumulate income or distributes principal is complex. Its exemption is $100.",
+      "followups": [
+        "Why does the beneficiary, and not the trust, deduct part of the depreciation?",
+        "How would the answers change for a simple trust?",
+        "When would a trustee want to make the §643(e)(3) election?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00067.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the task:\n\n- **Gains are principal; the fee is half income, half principal; rental expenses other than depreciation are income** (Article 5). They fix accounting income at $84,000.\n- **No depreciation reserve** (Article 6). Depreciation does not reduce accounting income and is split by income allocable to each.\n- **Cash of $42,000 charged to income** (ledger). Half of accounting income, so half the depreciation goes to Henrietta.\n- **The shares: basis $12,000, value $30,000, charged to principal, no §643(e)(3) election** (ledger). They count at $12,000, and Henrietta's basis is $12,000.\n- **Tax-exempt interest of $12,000 and the fee allocation method** (ledger and notes). $800 of the fee is not deductible, and the exempt share of DNI is $11,200.\n- **One beneficiary, complex trust, no 65-day election** (notes). The $100 exemption applies, and all distributions count in 2026.\n- **Long-term gain of $30,000** (ledger). It stays in the trust's taxable income.\n\nFacts that change nothing:\n\n- **Estimated tax of $6,000.** A payment of tax, not a deduction, and Article 5 charges income taxes to principal, so it does not reduce accounting income either.\n- **The grantor's death in 2019.** It only confirms the trust is not a grantor trust.\n- **The trustee's identity and the 2011 agreement date.** No effect on the computations.\n- **The property manager.** The passive activity rules are ignored.\n\nWhere candidates slip:\n\n- Deducting depreciation in computing accounting income when the instrument forbids a reserve.\n- Letting the trust deduct all $20,000 of depreciation, instead of only its share.\n- Counting the shares at their $30,000 value without the §643(e)(3) election.\n- Deducting the part of the trustee's fee allocated to tax-exempt interest.",
+      "followups": [
+        "Would the answers change if the trust had two beneficiaries sharing equally?",
+        "What if the shares had been worth $9,000 when distributed?",
+        "How does the net investment income tax apply to a trust like this one?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00067.tbs-walkthrough": 1,
+    "TBS-TCP-00067.tbs-concepts": 1,
+    "TBS-TCP-00067.tbs-key-facts": 1
+  }
+}

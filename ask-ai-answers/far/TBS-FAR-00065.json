@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00065",
+  "hash": "0136842ea3b8",
+  "answers": [
+    {
+      "id": "TBS-FAR-00065.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Work each liability from its exhibit: the **Payroll and Benefits Summary** for compensated absences and the bonus, the **Workers' Compensation Summary** for self-insurance, and the **Memo on Ashcott Plant Closure** with the **Entries Recorded for the Closure** for the exit costs.\n\n**Part 1**\n\n1. **Vacation pay: 292,000.** Days carry over and are paid at termination, so they vest: 1,460 × $200. Mabry's policy uses year-end rates, so the Year 3 raise is ignored.\n2. **Sick pay: 111,600.** Production employees' sick days are paid in cash on leaving, so they vest and must be accrued: 620 × $180. Office employees' days accumulate but are lost at termination; accrual is optional, and Mabry's policy is not to accrue them.\n3. **Bonus: 90,000.** B = 6% × (net income after bonus and tax) = 6% × 75% × ($2,090,000 - B) = 0.045 × ($2,090,000 - B). 1.045B = $94,050, so B = $90,000. Check: $2,000,000 before tax, $500,000 tax, $1,500,000 net income, 6% = $90,000.\n4. **One-time termination benefits: 216,000.** Office staff were not required to work beyond the 60-day minimum retention period, so their $96,000 was recognized in full on November 1 and is unpaid at year-end. Production staff must stay until May 31, Year 3, seven months from November 1, so their $420,000 is recognized ratably: $420,000 × 2/7 = $120,000. Total $216,000.\n5. **Self-insured workers' compensation: 92,000.** Claims filed but unpaid $64,000 + incurred but not reported $28,000. Year 3 injuries have not happened.\n\n**Part 2**\n\n1. **Correct the November 1 entry.** It recorded $516,000; the right liability is $216,000.\n\n| Account | Debit | Credit |\n| --- | --- | --- |\n| Accrued termination benefits | 300,000 | |\n| Restructuring expense | | 300,000 |\n\n2. **Kiln contract cancellation.** Written notice on December 20 terminated the contract, so the $30,000 penalty is a liability now.\n\n| Account | Debit | Credit |\n| --- | --- | --- |\n| Restructuring expense | 30,000 | |\n| Accrued contract termination costs | | 30,000 |\n\n3. **Security contract: No Entry Required.** Mabry keeps using the service until May 31, Year 3. A liability for the remaining payments is recognized only at the cease-use date.",
+      "followups": [
+        "How would the liability for the security contract be measured on May 31, Year 3?",
+        "What would the bonus be if it were 6% of income after the bonus but before taxes?",
+        "When is the $55,000 cost of moving the kilns recognized?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00065.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Compensated absences (ASC 710).** An employer accrues pay for future absences when four conditions are met: the obligation relates to services already rendered, the rights vest or accumulate, payment is probable, and the amount can be estimated. Vacation that vests must be accrued. **Sick pay** is different: it must be accrued only if it vests, meaning it is paid whether or not the employee is ever sick. Sick pay that only accumulates may be accrued, but need not be. The measurement uses current pay rates or, by policy, rates expected when paid.\n\n**Bonuses.** A bonus earned during the year is accrued at year-end. When the formula is based on income after the bonus, or after the bonus and taxes, the bonus appears on both sides and is solved algebraically.\n\n**Self-insurance.** An entity without insurance accrues a loss for claims arising from events before the balance sheet date, both claims filed and claims incurred but not reported, when the loss is probable and estimable. It cannot accrue for future events: a projection of next year's injuries is a business risk, not a liability.\n\n**Exit and disposal costs (ASC 420).** A liability is recognized when it is incurred, not when management commits to a plan.\n- **One-time termination benefits** are recognized when the plan is communicated to employees, if they are not required to work beyond the minimum retention period. If they must work longer to earn the benefit, the liability is recognized ratably over that future service period. The minimum retention period is the legal notification period or, if none, 60 days.\n- **Contract termination costs** are recognized when the contract is terminated under its terms, such as by written notice.\n- **Costs that continue under a contract without economic benefit** are recognized at the cease-use date, measured at the remaining payments less any sublease income.\n- **Other costs**, such as relocating equipment, are recognized when incurred.\n\n**Here.** Mabry's November entry treated the production employees' benefit as earned at once, although they must keep working, and it omitted the contract penalty. The security contract stays in use, so nothing is recorded yet.",
+      "followups": [
+        "How is the minimum retention period set when a law requires 90 days of notice?",
+        "Why can a company choose not to accrue sick pay that accumulates but does not vest?",
+        "How would ongoing severance benefits under an established plan be accounted for?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00065.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Vacation \"paid in cash when an employee leaves\"; 1,460 days; $200 rate; policy of year-end rates** (Payroll summary): vested, accrued at $292,000.\n- **Union sick days \"paid in cash ... when the employee leaves or retires\"; 620 days at $180**: vesting sick pay, accrued at $111,600.\n- **Office sick days \"lost when an employee leaves\" and a policy not to accrue them**: no accrual.\n- **Bonus of 6% after the bonus and income taxes; $2,090,000; 25% rate**: solved algebraically at $90,000.\n- **Claims filed but unpaid $64,000, actuary's IBNR $28,000** (Workers' Compensation Summary): the $92,000 liability.\n- **Benefits explained to the employees on November 1, Year 2; no severance plan or practice; no law requiring advance notice** (Closure memo item 1): November 1 is the communication date, the benefits are one-time termination benefits under ASC 420, and with no legal notice period the minimum retention period is 60 days.\n- **Office staff let go December 15, not required to work after that** (item 2): within 60 days of November 1, so $96,000 at communication.\n- **Production staff paid only if they stay until May 31, Year 3** (item 3): $420,000 over seven months, $120,000 by year-end.\n- **Written notice terminating the kiln contract on December 20** (item 4): the $30,000 penalty is a Year 2 liability.\n- **Security service used until May 31, Year 3** (item 5): no liability before the cease-use date.\n- **November 1 entry for $516,000** (Entries Recorded): overstated by $300,000.\n\n**Facts that are only there to distract**\n\n- **The 4% raise effective January 1, Year 3**: excluded by Mabry's measurement policy.\n- **$236,000 of claims paid in Year 2** and **$110,000 projected for Year 3 injuries**: neither is a year-end liability.\n- **The $55,000 kiln move in June, Year 3**: recognized when incurred.\n- **The bonus payment date of March 15, Year 3**: the bonus is still a Year 2 liability.",
+      "followups": [
+        "Why does the December 15 release date keep the office benefits within the retention period?",
+        "Would the IBNR estimate be accrued if Mabry carried workers' compensation insurance?",
+        "Which fact makes the production employees' benefit a ratable accrual?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00065.tbs-walkthrough": 1,
+    "TBS-FAR-00065.tbs-concepts": 1,
+    "TBS-FAR-00065.tbs-key-facts": 1
+  }
+}

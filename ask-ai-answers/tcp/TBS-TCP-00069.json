@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00069",
+  "hash": "08c60948a36c",
+  "answers": [
+    {
+      "id": "TBS-TCP-00069.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Begin with the conversion figures, then 2026, then the 2027 planning question.\n\n**NUBIG: $405,000.** Net of all built-in items at January 1, 2023: inventory $30,000 + land $120,000 + building $80,000 + patent $210,000 - trucks $35,000. Cash and receivables have none.\n\n**RBIG on the patent: $210,000.** The $265,000 gain is limited to the $250,000 - $40,000 built in at conversion.\n\n**2026 net recognized built-in gain: $145,000.**\n\n| Step | Amount |\n|---|---:|\n| Patent RBIG | $210,000 |\n| Trucks RBIL (actual loss, less than $35,000 built in) | (20,000) |\n| Before limits | 190,000 |\n| Taxable income limit | 145,000 |\n| NUBIG not yet used ($405,000 - $30,000) | 375,000 |\n| Net recognized built-in gain (smallest) | 145,000 |\n\n**BIG tax: $30,450.** 21% × $145,000.\n\n**Carried to 2027: $45,000.** $190,000 - $145,000, treated as RBIG in 2027, still inside the recognition period.\n\n**Excess net passive income: $26,000.** Passive investment income is the net-lease rent, interest and dividends, $250,000; the equipment rent with services is not passive. Net passive income is $200,000. Passive income over 25% of gross receipts: $250,000 - $217,500 = $32,500. ENPI = $200,000 × $32,500 ÷ $250,000 = $26,000.\n\n**§1375 tax: $5,460.** 21% × $26,000. It applies because Blakemore has C corporation earnings and profits.\n\n**BIG tax if sold in December 2027: $48,300.** Built-in gain on land and building, $200,000, plus the $45,000 carryover = $245,000. Taxable income would be $480,000. NUBIG left is $375,000 - $145,000 = $230,000, the smallest, so the tax is 21% × $230,000.\n\n**Part 2.**\n- A January 2028 sale cuts the tax **by $38,850**: in 2027 only the $45,000 carryover is taxed ($9,450).\n- **The IRS may treat part of the distributions as wages**, subject to employment taxes.\n- Only **the sale of 10% of the shares to Sackville Partners LLC** terminates the election; nonvoting shares are not a second class of stock.",
+      "followups": [
+        "Would the BIG tax change if the trucks had been sold for $70,000?",
+        "What happens if passive income exceeds 25% of gross receipts in 2027 and 2028 too?",
+        "How does the BIG tax paid flow through to Theron's Schedule K-1?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00069.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Built-in gains tax (§1374).** A C corporation that elects S status pays a corporate tax at 21% on net recognized built-in gain during the five-year recognition period that begins with the first S year. Recognized built-in gain on an asset is limited to the gain built in at conversion, and recognized built-in loss to the loss built in. Net recognized built-in gain for a year is the smallest of (1) RBIG less RBIL, (2) taxable income computed as if the corporation were a C corporation, and (3) net unrealized built-in gain at conversion less net recognized built-in gain of earlier years. An amount cut off by the taxable income limit carries to the next year, but only if that year is still inside the recognition period.\n\n**Planning with the recognition period.** Selling an appreciated asset after the period ends avoids the BIG tax entirely; selling inside the period triggers it up to the NUBIG left. Built-in loss assets sold inside the period reduce the tax.\n\n**Excess net passive income tax (§1375).** An S corporation with accumulated C corporation earnings and profits at year end pays 21% on excess net passive income when passive investment income exceeds 25% of gross receipts. ENPI = net passive income × (passive investment income - 25% of gross receipts) ÷ passive investment income, limited to taxable income. Passive investment income means royalties, rents, dividends, interest and annuities; rents are not passive when the corporation provides significant services.\n\n**Termination for passive income.** If passive investment income exceeds 25% of gross receipts for three consecutive years while the corporation has C corporation earnings and profits, the election ends at the start of the fourth year.\n\n**Reasonable compensation.** A shareholder-employee who provides substantial services must be paid reasonable wages before distributions. The IRS can recharacterize distributions as wages subject to FICA.\n\n**Eligibility.** Partnerships, corporations and nonresident aliens cannot be shareholders. An S corporation may have only one class of stock, but shares that differ only in voting rights are allowed.",
+      "followups": [
+        "Why does the BIG tax use taxable income as a limit?",
+        "Can a distribution of appreciated property trigger the BIG tax?",
+        "How do courts decide what reasonable compensation is for an S corporation owner?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00069.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the task:\n\n- **S election effective January 1, 2023** (task). The five-year recognition period runs from that date, so it ends December 31, 2027: a sale in December 2027 is inside it, and one in January 2028 is not.\n- **The conversion appraisal** (exhibit). It sets every built-in gain and loss, and NUBIG of $405,000.\n- **$30,000 of RBIG taxed in 2023** (appraisal). It uses part of NUBIG.\n- **Patent sold for $290,000 with an adjusted basis of $25,000** (results). Gain of $265,000, RBIG limited to $210,000.\n- **Trucks sold at a $20,000 loss** (results). RBIL of $20,000.\n- **Taxable income of $145,000 as a C corporation** (results). The binding limit for 2026.\n- **Net-lease rent, interest and dividends of $250,000, directly connected expenses of $50,000, gross receipts of $870,000** (results). They give ENPI of $26,000.\n- **Accumulated E&P of $310,000** (results). Needed for the §1375 tax.\n- **Warehouse offer: $760,000, basis $340,000, closing in December 2027 or January 2028** (email).\n- **No salary and $240,000 of distributions** (email).\n- **Sackville is taxed as a partnership; the new shares differ only in voting rights** (email).\n\nFacts that change nothing:\n\n- **Cash and receivables at conversion.** They have no built-in gain.\n- **Passive income under 25% in 2024 and 2025.** No three-year termination risk.\n- **AAA above $240,000.** The distributions come out of AAA first, so they are not dividends.\n- **The 1998 incorporation date.** It only explains the earnings and profits.\n\nWhere candidates slip:\n\n- Leaving the trucks' built-in loss out of NUBIG.\n- Treating the equipment rent as passive income.\n- Forgetting that the NUBIG already used limits the 2027 BIG tax.",
+      "followups": [
+        "Would the answers change if the equipment rent had no services attached?",
+        "What if the warehouse buyer paid half in 2027 and half in 2028 on an installment note?",
+        "Would a 2027 sale of the trucks' replacement affect the BIG tax?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00069.tbs-walkthrough": 1,
+    "TBS-TCP-00069.tbs-concepts": 1,
+    "TBS-TCP-00069.tbs-key-facts": 1
+  }
+}

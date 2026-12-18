@@ -1,0 +1,47 @@
+{
+  "question": "TBS-ISC-00064",
+  "hash": "02d04e9eb922",
+  "answers": [
+    {
+      "id": "TBS-ISC-00064.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Compare each entry in the *Production Change Log* and the *Credit Parameter Change Log* with the section of the *Change Management Policy* that governs it.\n\n**Part 1: production changes**\n\n1. **D-1, co-borrower income field: No exception.** Ticket CHG-5101, written by P. Iyer and approved by R. Dyal, all stages passed. Sections 4.1 to 4.3 are met.\n2. **D-2, adverse action notice: Merged without approval by an engineer other than the author.** R. Dyal wrote and approved the pull request. Section 4.2 requires another engineer; being a repository administrator is how the self-approval got through, not an excuse for it.\n3. **D-3, PDF library upgrade: Deployed although a required stage failed.** The security scan failed with 2 high-severity findings, and an administrator's override pushed the build out. Section 4.3 deploys only builds that pass every stage. The pull request was properly approved, so authorization is not the exception.\n4. **D-4, payment due date fix: Reached production outside the pipeline, with no ticket.** The files were copied from C. Mbeki's workstation with a server administrator account. Only the file integrity monitoring tool recorded it.\n5. **D-5, integration test time limit: Pipeline changed without an approved pull request.** Section 4.4 puts pipeline changes under section 4.2. S. Novak committed straight to the main branch; the ticket CHG-5160 does not supply the independent review.\n6. **D-6, loan funding restored: No exception.** All disbursements had stopped, which section 4.5 counts as an emergency. The emergency path may omit the integration test, the on-call manager approved by phone, and the application owner approved on Wednesday, December 9, the next business day.\n7. **D-7, holiday banner: Handled as an emergency although it did not qualify.** A promotional banner neither restores stopped loan processing nor closes an exploited vulnerability. Its approval the next day was on time, so lateness is not the exception.\n\n**Part 2: credit parameters**\n\n- **P-1: No exception.** Approved Thursday, October 8; changed Friday, October 9.\n- **P-2: Changed before the chief credit officer approved it.** Changed Thursday, November 12; approved Monday, November 16. For four days, loans were decided under a ratio no one had authorized.\n- **P-3: Changed with no approved ticket.** The vendor's support account raised the maximum loan amount with no ticket. The weekly comparison caught it and P-4 reversed it, but the change was still unauthorized.\n- **P-4: No exception.** The reversal was approved on Monday, December 7, before the change that day.\n\n**Part 3: procedures and prevention**\n\n- **Population:** start from **the production change log and the admin console log, traced back to tickets.** Tickets list only changes that went through the process; tracing them forward cannot find D-4 or P-3. Merged pull requests would miss both too.\n- **Preventing another D-4:** **remove developers' standing administrator access to the production servers**, granting any emergency access through a temporary, logged account. A monthly log review only detects the bypass afterward, and a ticket rule or another pipeline stage does nothing about changes that never touch the pipeline.",
+      "followups": [
+        "Why is D-5 an exception when it has a change ticket?",
+        "Would D-7 be an exception if the application owner had approved it before deployment?",
+        "What should internal audit do next about the vendor support account in P-3?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-ISC-00064.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**What change control must achieve.** Every change to production, whether code, pipeline, or configuration, should be authorized, tested, approved before deployment, and recorded. The policy is tested by comparing what actually happened with each requirement.\n\n**Continuous integration and deployment (CI/CD).** When code reaches production automatically, the controls move into the pipeline:\n\n- **Authorization at the merge.** A change cannot be merged until someone other than its author approves it. Self-approval, even by an administrator, defeats this (D-2).\n- **Automated tests as gates.** A required stage that fails must stop the build, and no one should be able to override it (D-3).\n- **The pipeline itself is protected.** Whoever can edit the pipeline can remove its gates, so pipeline changes need the same review as code (D-5).\n- **A complete trail.** Every build, test, approval, and deployment is logged.\n\n**Emergency changes.** A sound policy defines what qualifies, lets a named manager approve quickly, and requires documented approval afterward within a set time. An emergency path that skips some testing is acceptable for a genuine emergency (D-6). Using it for routine work, such as a promotional banner, turns it into a back door around normal review (D-7). A high share of \"emergencies\" is a warning sign.\n\n**Configuration parameters.** Settings such as a minimum credit score or a maximum loan amount change how every transaction is decided, so they need a baseline, restricted change rights, approval before each change, and periodic comparison of live settings with the baseline. Approval after the change (P-2) does not authorize it. A detective comparison that catches an unauthorized change (P-3) shows the detective control worked, but the change is still an exception. Vendor support accounts that can change production settings are a risk in themselves.\n\n**Choosing the population.** Tracing tickets forward to production tests whether ticketed changes were authorized and tested. To find changes that bypassed the process, the auditor starts from what actually changed, such as the deployment log, file integrity monitoring, and the admin console log, and traces back to tickets.\n\n**Preventive versus detective fixes.** A change made from a developer's workstation with a standing administrator account is best prevented by removing that standing access and using a temporary, logged emergency account when one is truly needed. Reviews of logs detect such changes after the fact.",
+      "followups": [
+        "How can an auditor tell whether a pipeline's gates can be overridden?",
+        "What makes an emergency change process a back door around normal review?",
+        "Why is a weekly baseline comparison a detective rather than a preventive control?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-ISC-00064.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Section 4.2: \"an engineer other than its author approves it\"** with D-2's **\"Author R. Dyal; approved by R. Dyal, repository administrator\"**. Self-approval.\n- **Section 4.3** with D-3's **\"security scan failed ... deployed on an override\"**. A gate that was overridden.\n- **D-4: \"Files copied to the production servers from C. Mbeki's workstation, using a server administrator account\"**, ticket **\"None\"**, and the log heading **\"Compiled ... from the pipeline's deployment records and the file integrity monitoring tool\"**. A change outside the pipeline, visible only from the production side.\n- **Section 4.4** with D-5's **\"Committed directly to the main branch by S. Novak\"**. No pull request review, though a ticket exists.\n- **Section 4.5's definition of an emergency**: restoring stopped loan processing or closing an actively exploited vulnerability. It makes D-6 (\"stopped all disbursements\") an emergency and D-7 (\"holiday promotion banner\") not one.\n- **The weekday dates.** D-6 was approved Wednesday after a Tuesday change, the next business day; P-2 was changed Thursday, November 12, and approved Monday, November 16.\n- **P-3: \"by lp-vendor-support, the software vendor's support account\"** with ticket **\"None\"**. Unauthorized, however quickly it was reversed.\n\n**Facts that only distract**\n\n- **\"LoanPath had 126 production deployments in the quarter\"**. No answer depends on the volume.\n- **D-6's \"unit tests and security scan passed\"** and **\"omits the integration test stage\"**. The missing integration test is allowed on the emergency path, so it is not an exception for D-6.\n- **D-7's on-time approval on Friday, December 11.** It tempts the \"approved too late\" option; the real problem is that the change did not qualify as an emergency. The on-call manager's phone approval of D-6 and D-7 likewise rules out the option for an emergency change with no approval.\n- **P-4 itself.** It shows the weekly comparison working and the reversal properly approved; it adds no exception.\n- **D-3's properly approved pull request.** Authorization was fine; the failed gate is the problem.",
+      "followups": [
+        "Which log revealed D-4, and why would the tickets alone have missed it?",
+        "How does the business-day rule apply to emergency approvals made on a Friday?",
+        "Does the quick reversal in P-4 reduce the severity of P-3?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-ISC-00064.tbs-walkthrough": 1,
+    "TBS-ISC-00064.tbs-concepts": 1,
+    "TBS-ISC-00064.tbs-key-facts": 1
+  }
+}

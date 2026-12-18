@@ -1,0 +1,47 @@
+{
+  "question": "TBS-ISC-00070",
+  "hash": "1fa434f2b1c3",
+  "answers": [
+    {
+      "id": "TBS-ISC-00070.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Treat each matter as if it were the only one found, as the task says. Two questions decide every opinion:\n\n- **What kind of problem is it?** Evidence that something is wrong (the description is misstated, or controls were badly designed or failed) is different from a lack of evidence (a scope limitation).\n- **How far does it reach?** Material but confined to part of the subject matter, or material and pervasive.\n\n**Part 1: the opinion**\n\n1. **M-1: Qualified, except for the effects.** The tests found 5 of 40 disbursements paid without approval, and no other control covers CO3, so CO3 was not achieved. That is evidence of failure, but every other objective was achieved, so the problem is confined.\n2. **M-2: Qualified, except for the effects.** The description claims a reconciliation that never existed, and management will not take it out, so the description is misstated. The auditor knows exactly what is wrong, so the effects are known, not possible, and they touch one control.\n3. **M-3: Adverse.** The auditor has evidence that access and change controls failed, and every other objective depends on the programmed controls those failures expose. Material and pervasive evidence of failure gives an adverse opinion.\n4. **M-4: Qualified, except for the possible effects.** The approvals were destroyed, so the auditor cannot tell whether the control worked from March through June. That is a scope limitation, confined to CO2.\n5. **M-5: Unmodified.** One deviation with an isolated cause, and CO1 was still achieved. The deviation is reported in Section IV with the items tested; it does not modify the opinion.\n6. **M-6: Disclaimer of opinion.** With records gone for most objectives, the possible effects of the scope limitation are pervasive. Adverse would claim evidence of failure that the auditor does not have.\n\n**Part 2: which opinion is modified**\n\nA Type 2 report gives three opinions: the description is fairly presented, the controls are suitably designed, and they operated effectively.\n\n- **M-1: operating effectiveness.** The control was well designed and accurately described; it was skipped.\n- **M-2: fair presentation of the description.** CO4 was met by other controls that were suitably designed and operated effectively, so only the description is wrong.\n- **M-4: operating effectiveness.** Nothing suggests a design or description problem; only the testing of operation was blocked.\n\n**Part 3: content and placement**\n\n- **Where the reason goes:** a paragraph immediately before the opinion describes the matter, and the opinion refers to it. Section IV still reports the deviations, but it does not replace that paragraph. An emphasis paragraph is only for matters that are properly presented.\n- **The second approver added October 19, Year 2:** Section V, other information from Ellingham. It is management's statement, which the auditor reads for inconsistencies but does not opine on. The approver started after the period ended on September 30, so putting it in Section III would claim a control that operated during the period.\n- **If M-6 occurred:** the report states that no opinion is expressed, does not describe the procedures performed, and still identifies any deficiencies found.",
+      "followups": [
+        "How would M-1 change if another control also achieved CO3?",
+        "Could M-2 lead to an adverse opinion on the description?",
+        "What would the opinion be if M-1 and M-4 were both found?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-ISC-00070.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**The report and its sections.** A SOC 1 Type 2 report usually has five parts: the service auditor's report (Section I), management's assertion (II), management's description of the system (III), the control objectives, controls, tests, and results (IV), and, if management wishes, other information (V). The user entities and their auditors rely on it to understand controls relevant to financial reporting.\n\n**Three opinions in one report.** In a Type 2 report, the service auditor opines on whether:\n\n1. the description fairly presents the system as designed and implemented throughout the period,\n2. the controls were suitably designed to achieve the control objectives, and\n3. the controls operated effectively throughout the period.\n\nEach can be modified on its own. A described control that never existed affects the description; a control that cannot meet its objective even when performed affects design; a control skipped or not testable affects operating effectiveness.\n\n**Choosing the modification**\n\n| Nature of the matter | Material, not pervasive | Material and pervasive |\n|---|---|---|\n| Misstatement or control failure (evidence obtained) | Qualified: except for the effects | Adverse |\n| Scope limitation (evidence not obtainable) | Qualified: except for the possible effects | Disclaimer |\n\n**Deviations are not modifications.** Deviations are expected in a sample. When the cause is isolated and the control objective is still achieved, the opinion stays unmodified and the deviations appear in the results of tests.\n\n**Where explanations go**\n\n- **Basis for modification:** a paragraph before the opinion that describes the matter.\n- **Emphasis of matter:** draws attention to something already properly presented. It cannot substitute for a modification.\n- **Other information (Section V):** management's responses, remedies, or future plans. The service auditor reads it for material inconsistencies but gives no opinion on it, and the report says so.\n\n**Disclaimers.** When pervasive possible effects prevent any opinion, the report says no opinion is expressed. It omits a description of the procedures performed, because that could suggest some assurance, but it still identifies any deficiencies found.\n\n**Why it matters to users.** A user auditor reads the modification to decide which control objectives cannot be relied on and what extra work is needed at the user entity.",
+      "followups": [
+        "How does an emphasis paragraph differ from an other-matter paragraph?",
+        "What does a user auditor do with a qualified SOC 1 opinion?",
+        "How does a Type 1 report's opinion differ from a Type 2 opinion?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-ISC-00070.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **\"Consider each matter ... as if it were the only matter found\"** (task). Judge each matter alone, without combining them.\n- **\"5 were paid without approval. No other control addresses CO3. All other control objectives were achieved\"** (M-1). Evidence of failure, confined: qualified for the effects, on operating effectiveness.\n- **\"never put in place, and management declines to remove it from the description\"** and **\"CO4 was achieved through Ellingham's other described controls\"** (M-2). A known misstatement of the description only.\n- **\"Every other control objective depends on the servicing system's programmed controls ... The effects are material and pervasive\"** (M-3). Adverse.\n- **\"no other evidence shows whether those adjustments were approved. The matter is confined to CO2\"** (M-4). A confined scope limitation: qualified for possible effects.\n- **\"The cause was isolated, and CO1 was achieved\"** (M-5). Unmodified.\n- **\"no copy survived ... cannot obtain evidence ... for most of the control objectives\"** (M-6). Pervasive scope limitation: disclaimer.\n- **\"Other information provided by Ellingham\"** (*Draft Report Outline*, Section V). The home for the second approver added October 19, Year 2, after the period ended on September 30, Year 2.\n\n**Facts that only distract**\n\n- **\"about 82,000 residential mortgage loans, with balances of about $9.4 billion, for 40 community banks and credit unions\"** (*Engagement Summary*). Size does not change which opinion results; the matters are already stated to be material.\n- **\"(not yet drafted)\"** (Section V). Whether the section exists yet does not change what belongs in it.\n- **\"In August, Year 2\"** (M-6). When the ransomware struck matters less than the fact that the records for the whole period are gone.",
+      "followups": [
+        "Which words show that M-4 is a scope limitation?",
+        "Why is M-3 adverse and not a disclaimer?",
+        "What makes M-5 a deviation rather than a modification?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-ISC-00070.tbs-walkthrough": 1,
+    "TBS-ISC-00070.tbs-concepts": 1,
+    "TBS-ISC-00070.tbs-key-facts": 1
+  }
+}

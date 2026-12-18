@@ -269,7 +269,7 @@ export const simulations: TbsQuestion[] = [
     kind: "tbs",
     id: "TBS-TCP-00022",
     title: "S corporation: shareholder basis, AAA, and distributions",
-    blueprint: "II-B-2",
+    blueprint: "II-B-1",
     skill: "Analysis",
     reference: "/tcp/entity-tax-compliance/s-corporations",
     directions: SCROLL,

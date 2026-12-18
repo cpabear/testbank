@@ -1,0 +1,47 @@
+{
+  "question": "TBS-AUD-00062",
+  "hash": "01e965d1952c",
+  "answers": [
+    {
+      "id": "TBS-AUD-00062.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Read the two exhibits first. The *Planning Memo Excerpt* is what the firm actually plans; the *Email from Audit Committee Chair* contains three requests, each of which tempts the drafter into an error. Then test every underlined passage against AU-C 260: is it required, is it accurate, and does it give away anything that would make the audit predictable?\n\n**Our responsibilities**\n\n1. **Relieve.** AU-C 260 requires telling those charged with governance that the audit does **not** relieve management or them of their responsibilities. The chair's email assumes the opposite. Choose **\"Our audit of the financial statements does not relieve management or the audit committee of their responsibilities.\"**\n2. **Assurance.** An audit gives reasonable, not absolute, assurance and may not detect every fraud. \"Limited assurance that no material modifications are needed\" is review language. Choose **\"reasonable, rather than absolute, assurance about whether the financial statements as a whole are free of material misstatement, whether due to fraud or error.\"**\n\n**Planned scope and timing**\n\n3. **Risks.** The draft names the three significant risks from the memo and says, in general terms, how the firm will address them with its own specialist. That is what the overview should contain. The alternatives contradict the memo (no reliance on internal audit this year). Keep **[Original text]**.\n4. **Counts.** The overview must not be so detailed that procedures become predictable. Naming Maple Glen, Juniper Crest and July 1, or warning directors a week ahead, defeats an unannounced count. Choose **[Delete Text]**.\n5. **Materiality.** The overview may explain how materiality is applied, not the amounts. The memo says firm practice is not to disclose $1,100,000 or the $55,000 threshold, and the committee does not approve materiality. Choose the version that begins **\"We apply the concept of materiality in planning and performing the audit\"**.\n\n**Matters communicated at the end**\n\n6. **Disagreements.** Significant findings include disagreements with management **whether or not satisfactorily resolved**. Choose that version.\n7. **Misstatements.** The auditor communicates uncorrected misstatements **other than clearly trivial ones** and their effect on the opinion, not only those above materiality. Choose that version.\n8. **Writing.** AU-C 260: significant findings in writing when oral communication would not be adequate, with oral matters documented. The 60-day deadline belongs to AU-C 265. Keep **[Original text]**.\n9. **Independence.** GAAS do not require a written independence confirmation for a nonissuer; PCAOB Rule 3526 and audit committee preapproval apply to issuers. Brindlewood is a nonissuer. Choose **[Delete Text]**.\n10. **Two-way.** The auditor asks the committee about known or suspected fraud, its view of risks, and matters needing attention. Approving the audit program would make the audit predictable. Keep **[Original text]**.\n\nResult: five revisions, two deletions, and three passages kept.",
+      "followups": [
+        "Would the independence sentence be required if Brindlewood were an issuer?",
+        "May the auditor share the timing of interim fieldwork with the committee?",
+        "What should the auditor do if the chair insists on knowing the count locations?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-AUD-00062.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Why AU-C 260 exists.** The auditor and those charged with governance (here an audit committee of three independent directors) both oversee financial reporting, so the standard sets up a two-way exchange: the auditor explains its responsibilities and plan, and learns what the committee knows.\n\n**Auditor's responsibilities.** The communication says the auditor forms and expresses an opinion on statements prepared by management with the committee's oversight, and that the audit does not relieve management or those charged with governance of their responsibilities. It often adds that an audit gives reasonable, not absolute, assurance. Candidates sometimes keep a sentence that sounds reassuring to the client; if it shifts responsibility to the auditor or promises fraud detection, it is wrong.\n\n**Planned scope and timing.** The auditor gives an overview, including how it plans to address significant risks and, where relevant, its approach to internal control and its use of specialists. The limit is **predictability**. Specific locations, dates, sample sizes, or materiality amounts could help someone hide a misstatement. The standard lets the auditor describe how materiality is applied (the factors considered) without giving the numbers. Unannounced procedures stay unannounced even if the committee asks.\n\n**Significant findings.** At the end of the audit, the auditor communicates its views on qualitative aspects of accounting practices, significant difficulties, disagreements with management (resolved or not), significant matters discussed with management, and the written representations requested. Under AU-C 260, uncorrected misstatements the auditor has accumulated (all but clearly trivial ones) go to those charged with governance with their effect on the opinion and a request that they be corrected.\n\n**Form.** Significant findings are communicated in writing when the auditor judges oral communication inadequate; oral communications are documented. Do not confuse this with AU-C 265, which always requires writing for significant deficiencies and material weaknesses, no later than 60 days after the report release date.\n\n**Independence.** Under GAAS for a nonissuer there is no requirement to confirm independence in writing. PCAOB Rule 3526 requires it, along with a description of relationships bearing on independence, for issuer audits, and preapproval of services is an SEC and PCAOB requirement for issuers.\n\n**Two-way communication.** The auditor asks about fraud, risks, and the committee's concerns. The committee's views inform risk assessment; they do not approve the audit plan.",
+      "followups": [
+        "What significant findings must be communicated at the end of the audit?",
+        "How does AU-C 260 differ from AU-C 265 on written communication?",
+        "Why can't the audit committee approve the materiality amounts?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-AUD-00062.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **\"a nonissuer\"** (Planning Memo, first bullet). Removes Rule 3526 and preapproval, so the independence sentence goes.\n- **\"Community directors are not to be told which communities or when\"** (Planning Memo). Makes the counts sentence a deletion, not a revision, since every alternative still warns the directors.\n- **\"Firm practice is not to disclose materiality amounts or thresholds to the client\"** (Planning Memo). Points to the materiality revision that describes the concept without amounts.\n- **The three significant risks and \"our own actuarial specialist\"; \"We do not plan to use its work this year\"** (Planning Memo). Confirm the risks passage is right and the internal audit alternative is wrong.\n- **The chair's three requests** (Email). Each is a trap: telling directors the count locations, believing the audit shifts responsibility and catches all fraud, and asking for a written independence confirmation \"which I understand the auditing standards require.\" The draft should correct the misunderstandings, not accommodate them.\n\n**Facts that change nothing**\n\n- **The timing dates** (May 11, August 3, September 25). They appear in plain text, not underlined, and general timing is a normal part of the overview.\n- **\"All independent directors; none is part of management\"** (Planning Memo). It explains why a separate communication to the committee is needed, but no passage turns on it.\n- **Internal audit's two staff members reporting to the CFO.** Relevant to the decision not to use their work, which the draft does not discuss.\n- **The $1,100,000 and $55,000 amounts themselves.** Their size is irrelevant; the point is that they are not shared.\n\n**Where candidates slip**\n\n- Keeping the oral-only or 60-day writing alternatives: the 60-day rule is from AU-C 265.\n- Choosing \"unresolved\" disagreements: AU-C 260 covers disagreements whether or not resolved.\n- Limiting misstatements to those above materiality: the cutoff is clearly trivial.",
+      "followups": [
+        "Which facts would make an oral communication of a finding inadequate?",
+        "What if management were also the only member of the board?",
+        "Why are resolved disagreements still communicated?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-AUD-00062.tbs-walkthrough": 1,
+    "TBS-AUD-00062.tbs-concepts": 1,
+    "TBS-AUD-00062.tbs-key-facts": 1
+  }
+}

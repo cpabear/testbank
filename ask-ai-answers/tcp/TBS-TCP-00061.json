@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00061",
+  "hash": "1b2fa29db9dc",
+  "answers": [
+    {
+      "id": "TBS-TCP-00061.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Work from AGI down. The four new deductions are taken after AGI, so AGI comes first, then MAGI, then each deduction with its own limit and phase-out, then taxable income.\n\n**AGI: $204,000.** Add the two projected Forms W-2, box 1, and the investment income: $48,300 + $147,000 + $3,100 + $5,600 = $204,000. Box 1 already includes the tips, the service charges and all of the overtime, and already leaves out the $8,000 of 401(k) deferrals. The $2,800 of municipal bond interest is excluded.\n\n**MAGI: $204,000.** For these deductions MAGI adds back only income excluded under §911, §931 or §933. There is none, and tax-exempt interest is not added, so $206,800 is wrong.\n\n**Qualified tips: $22,600.** Only the voluntary tips count. The 18% banquet charge is added to every bill, so the diner has no choice about paying it: it is a service charge, which is wages but not a tip. $22,600 is under the $25,000 cap, and MAGI is under $300,000, so nothing is phased out.\n\n**Qualified overtime: $12,000.** Only the premium the FLSA requires counts. Overtime at 1.5 times the regular rate is one part premium to two parts regular pay, so the premium is $36,000 ÷ 3 = $12,000. The union holiday premium is not required by the FLSA. The $25,000 joint cap and the $300,000 threshold are not reached.\n\n**Car loan interest: $3,100.** The new, U.S.-assembled pickup qualifies; the used SUV does not, because its original use did not start with the couple.\n\n| Step | Amount |\n|---|---:|\n| Interest on the pickup loan | $3,900 |\n| MAGI over $200,000 | 4,000 |\n| Reduction, 4 × $200 | (800) |\n| Deduction | 3,100 |\n\n**Senior deduction: $2,760.** Only Fenella is 65 or older. $6,000 - 6% × ($204,000 - $150,000) = $6,000 - $3,240 = $2,760.\n\n**Taxable income: $129,690.** The standard deduction is $32,200 + $1,650 = $33,850, more than the $24,700 itemized. Then $204,000 - $33,850 - $22,600 - $12,000 - $3,100 - $2,760 = $129,690.\n\n**Part 2.** If Benedikt were also 65, each spouse's $6,000 is reduced separately by $3,240, so the total is 2 × $2,760 = **$5,520**. On separate returns, only the **car loan interest deduction** survives; the other three require a joint return for married taxpayers. All four **reduce taxable income but not AGI, and are allowed whether or not the couple itemizes**.",
+      "followups": [
+        "Would the tips deduction change if the banquet charge were optional and shown as a suggested tip?",
+        "How would the overtime deduction work for a worker paid double time on Sundays?",
+        "What happens to the car loan deduction if the pickup is also used half for business?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00061.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Where the four deductions sit.** H.R. 1 added four deductions for 2025 through 2028: qualified tips (§224), qualified overtime compensation (§225), interest on a loan for a new personal vehicle (§163(h)(4)) and the senior deduction (§151(d)(5)(C)). None is an adjustment to AGI, and none is an itemized deduction. Each is subtracted in computing taxable income, alongside either the standard deduction or itemized deductions. That is why they leave AGI, and every AGI-based limit, unchanged.\n\n**MAGI.** For all four, MAGI is AGI plus foreign earned income and possession income excluded under §911, §931 and §933. Tax-exempt interest is not added back.\n\n**Qualified tips.** Up to $25,000 per return of cash or charged tips that the customer pays voluntarily, in an occupation Treasury lists as customarily tipped before 2025, reported on a Form W-2 or similar statement. Mandatory service charges, negotiated amounts and amounts the employer decides are not tips. The deduction falls by $100 for each $1,000 of MAGI over $150,000 ($300,000 joint).\n\n**Qualified overtime.** Up to $12,500 ($25,000 joint) of the premium portion of overtime pay that §7 of the Fair Labor Standards Act requires: the \"half\" in time-and-a-half. Premiums paid only because of a union contract, state law or company policy do not qualify. Same phase-out as tips.\n\n**Car loan interest.** Up to $10,000 of interest on debt incurred after 2024 to buy a new vehicle (original use begins with the taxpayer) for personal use, with final assembly in the United States, secured by a first lien, and under 14,000 pounds. It falls by $200 for each $1,000, or part of $1,000, of MAGI over $100,000 ($200,000 joint).\n\n**Senior deduction.** $6,000 for each individual who is 65 or older by year end and has a valid SSN. Each $6,000 is reduced by 6% of MAGI over $75,000 ($150,000 joint).\n\n**Joint return rules.** Married taxpayers must file jointly to claim the tips, overtime and senior deductions. The car loan interest deduction has no joint return requirement.",
+      "followups": [
+        "Why are these deductions taken below AGI instead of as adjustments to income?",
+        "Which occupations are on Treasury's list of tipped occupations?",
+        "Can a self-employed person claim the qualified tips deduction?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00061.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the task:\n\n- **Tips of $22,600 that \"diners chose to leave\"** (pay summary). Voluntary, so they are qualified tips.\n- **The 18% banquet charge \"added to every private-event bill\"** (pay summary). It is mandatory, so it is a service charge and not a tip. Counting it would push the tips to $26,800 and hit the $25,000 cap.\n- **Overtime \"at 1.5 times the regular rate as the Fair Labor Standards Act requires\"** (pay summary). Only one-third of the $36,000 is the premium.\n- **The union holiday premium in weeks of 40 hours or fewer.** No FLSA overtime is involved, so it does not qualify.\n- **The new pickup: personal use, U.S. final assembly, first lien, under 14,000 pounds, bought in 2026.** Every requirement for car loan interest is met.\n- **The used SUV.** Original use did not begin with the couple, so its interest is not deductible.\n- **Birth dates of March 8, 1960 and October 2, 1963** (organizer). Only Fenella is 65 or older at the end of 2026.\n- **Standard deduction $32,200 and additional $1,650** (2026 amounts). Together $33,850, more than the $24,700 of itemized deductions.\n- **No foreign income.** MAGI equals AGI.\n\nFacts that change nothing:\n\n- **The $2,800 of municipal bond interest.** It is excluded from AGI and is not added back to MAGI for these deductions.\n- **The $8,000 of 401(k) deferrals.** Already left out of box 1; subtracting them again double counts.\n- **The $900 of union dues.** An unreimbursed employee expense, which is not deductible.\n- **The $24,700 of itemized deductions.** They lose to the standard deduction, and the four deductions apply either way.\n\nWhere candidates slip:\n\n- Treating the four deductions as adjustments to AGI, which would also lower the MAGI used for every phase-out.\n- Taking half, not one-third, of the overtime pay as the premium. At time-and-a-half the premium is 0.5 of 1.5.\n- Starting the senior deduction from $12,000 and making one $3,240 reduction, instead of reducing each spouse's $6,000 separately.",
+      "followups": [
+        "Would the answer change if the SUV had been bought new from a dealer?",
+        "What if Fenella's tips were reported only on her own records and not to the employer?",
+        "How would a $160,000 MAGI change the tips and overtime deductions?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00061.tbs-walkthrough": 1,
+    "TBS-TCP-00061.tbs-concepts": 1,
+    "TBS-TCP-00061.tbs-key-facts": 1
+  }
+}

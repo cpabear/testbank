@@ -15,10 +15,6 @@ import {
   p,
   pick,
   picker,
-  review,
-  rfields,
-  rp,
-  segment,
   table,
   ul,
 } from "../build";
@@ -1570,201 +1566,204 @@ export const simulations: TbsQuestion[] = [
   {
     kind: "tbs",
     id: "TBS-BAR-00050",
-    title: "The ACFR: MD&A, budgetary comparisons, and other required supplementary information",
-    blueprint: "III-A",
+    title: "Government-wide statements: preparing the statement of activities",
+    blueprint: "III-A-1",
     skill: "Application",
-    reference: "/bar/governmental-financial-statements/managements-discussion-and-analysis",
+    reference: "/bar/governmental-financial-statements/government-wide-financial-statements",
     directions: SCROLL,
     exhibits: [
       exhibit(
-        "email",
-        "Email from Finance Director",
-        fields(
-          ["From:", "Finance Director, City of Ashford Falls"],
-          ["To:", "Senior accountant"],
-          ["Sent:", "January 30, Year 3"],
-          ["Subject:", "Review of the ACFR planning memo"],
+        "trial-balance",
+        "Government-Wide Trial Balance",
+        p(
+          "**City of Ashford Falls**\n**Governmental activities: preclosing trial balance from the government-wide worksheet (economic resources measurement focus, accrual basis, after the conversion entries)**\n**December 31, Year 2**",
         ),
-        p("Please review the staff accountant's planning memo before it goes to the Controller. Some background:"),
-        ul(
-          "The city's employees are covered by the Ashford Falls Employees' Retirement Plan, a single-employer defined benefit plan. We have applied GASB 68 for more than ten years.",
-          "We have reported the road network under the modified approach for many years. Our engineers complete a condition assessment of the whole network every two years.",
-          "In November, Year 2, the City Council adopted a property tax rate increase effective for Year 3.",
-          "The city has no component units.",
+        table(
+          ["Account", "Debit ($)", "Credit ($)"],
+          [
+            ["Cash and investments", "9,850,000", ""],
+            ["Property taxes receivable, net", "1,240,000", ""],
+            ["Due from other governments", "420,000", ""],
+            ["Capital assets, net of accumulated depreciation", "68,900,000", ""],
+            ["Deferred outflows of resources, pensions", "2,100,000", ""],
+            ["Accounts payable", "", "1,380,000"],
+            ["Accrued interest payable", "", "160,000"],
+            ["Compensated absences", "", "2,250,000"],
+            ["General obligation bonds payable", "", "16,000,000"],
+            ["Net pension liability", "", "8,700,000"],
+            ["Deferred inflows of resources, pensions", "", "1,320,000"],
+            ["Net position, January 1, Year 2", "", "48,300,000"],
+            ["Property taxes", "", "11,900,000"],
+            ["Sales taxes", "", "3,400,000"],
+            ["Motor fuel tax", "", "860,000"],
+            ["Licenses, permits, and records fees", "", "520,000"],
+            ["Traffic fines and forfeitures", "", "380,000"],
+            ["Ambulance fees", "", "640,000"],
+            ["Recreation program fees and pool admissions", "", "470,000"],
+            ["State grant: police training and road repairs", "", "500,000"],
+            ["State revenue-sharing aid", "", "900,000"],
+            ["State grant: community outreach and youth programs", "", "240,000"],
+            ["Federal grant: Mill Street bridge reconstruction", "", "1,500,000"],
+            ["Capital contributions: donated park land", "", "650,000"],
+            ["Investment earnings", "", "310,000"],
+            ["State disaster grant: tornado cleanup", "", "600,000"],
+            ["Transfer in from the Water and Sewer Fund", "", "450,000"],
+            ["Expenses: general government", "3,150,000", ""],
+            ["Expenses: public safety", "7,480,000", ""],
+            ["Expenses: public works", "2,940,000", ""],
+            ["Expenses: culture and recreation", "1,260,000", ""],
+            ["Depreciation expense", "2,350,000", ""],
+            ["Interest expense, general obligation bonds", "640,000", ""],
+            ["Tornado cleanup costs", "1,100,000", ""],
+            ["**Totals**", "**101,430,000**", "**101,430,000**"],
+          ],
+          { widths: [null, 150, 150], align: ["left", "right", "right"] },
+        ),
+        p(
+          "The function expense accounts hold salaries, benefits (including compensated absences measured under GASB Statement No. 101 and pension expense), supplies, and contracted services. They include no depreciation or interest.",
         ),
       ),
       exhibit(
-        "funds",
-        "List of Funds",
-        p("**City of Ashford Falls**\n**Funds and budgets, year ended December 31, Year 2**"),
-        table(
-          ["Fund", "Fund type", "Major or nonmajor", "Budget"],
-          [
-            ["General Fund", "General", "Major", "Legally adopted annual budget"],
-            ["Street Maintenance Fund", "Special revenue", "Major", "Legally adopted annual budget"],
-            ["Library Fund", "Special revenue", "Nonmajor", "Legally adopted annual budget"],
-            ["Capital Projects Fund", "Capital projects", "Major", "Project-length budgets"],
-            ["Debt Service Fund", "Debt service", "Nonmajor", "Legally adopted annual budget"],
-            ["Water and Sewer Fund", "Enterprise", "Major", "Annual operating plan, not legally adopted"],
-          ],
-          { widths: [190, 140, 140, 250], align: ["left", "left", "left", "left"] },
+        "notes",
+        "Notes from the Finance Office",
+        fields(
+          ["From:", "Finance Director, City of Ashford Falls"],
+          ["To:", "Senior accountant"],
+          ["Sent:", "February 9, Year 3"],
+          ["Subject:", "Background for the Year 2 statement of activities"],
+        ),
+        p("Here is what you asked about the accounts in the governmental activities trial balance:"),
+        ol(
+          "**Functions.** We report four functions: general government, public safety (the police and fire departments and the municipal court), public works, and culture and recreation. We do not allocate indirect expenses, and we do not allocate interest on the general obligation bonds to functions.",
+          "**Depreciation.** City hall, used by general government, $180,000. The municipal services building, used 80% by the police department and 20% by the parks and recreation department, $250,000. Fire stations and fire trucks, $420,000. Streets, bridges, and storm drains, the general infrastructure that the public works department builds and maintains, $1,200,000. Park buildings and equipment, $300,000.",
+          "**Fees and fines.** Licenses, permits, and records fees are collected by the city clerk's office, part of general government. Traffic fines are assessed by the municipal court on tickets written by the police. Ambulance fees are charged by the fire department.",
+          "**Motor fuel tax.** The city levies its own tax on motor fuel sold in the city. A city ordinance restricts the proceeds to street maintenance.",
+          "**State grants.** The award for the $500,000 police training and road repairs grant specifies $300,000 for police training and $200,000 for road repairs. The $240,000 grant is restricted to the police department's community outreach program and the parks department's youth programs, but neither the award nor our application says how much is for each. Revenue-sharing aid may be used for any purpose.",
+          "**Donated land.** On September 9, Year 2, a developer gave the city 14 acres for a public park. The developer had paid $410,000 for the land; its acquisition value when we accepted it was $650,000.",
+          "**Investment earnings.** None of the earnings is restricted to a program.",
+          "**Tornado.** On May 14, Year 2, a tornado struck the city, the first recorded in its history. The cleanup costs and the state disaster grant, which reimburses part of them, arose only from the tornado.",
+          "**Water and Sewer Fund.** Our only enterprise fund. For Year 2: charges for services $6,800,000; operating expenses, including $900,000 of depreciation, $6,100,000; interest on revenue bonds $300,000; a federal grant restricted to upgrading the sewage treatment plant $1,200,000; unrestricted investment earnings $90,000; and the $450,000 transfer to the General Fund approved in the annual budget.",
         ),
       ),
     ],
     body: [
       p(
-        "The City of Ashford Falls (a city) is planning its annual comprehensive financial report (ACFR) for the year ended December 31, Year 2. You are a senior accountant in the finance office. The finance director has asked you to review a staff accountant's planning memo, using the exhibits above and current GASB standards.",
+        "The City of Ashford Falls (a city) is preparing its annual comprehensive financial report for the year ended December 31, Year 2, under current GASB standards. You are a senior accountant in the finance office, preparing the government-wide statement of activities. The rows for general government, interest on long-term debt, and the business-type activities have been completed. Use the exhibits above.",
       ),
       p(
-        "To revise the memo, select a passage of underlined text and choose the best revision from the list. If the passage is best left as it is, choose [Original text]. If the passage should be removed altogether, choose [Delete Text].",
+        "**Part 1.** Enter in each response cell of the excerpt below the amount for the function in column A. Enter whole numbers. If an amount is zero, enter a zero.",
       ),
-      review(
-        "memo",
-        rfields(
-          ["To:", "Controller, City of Ashford Falls"],
-          ["From:", "Staff accountant"],
-          ["Date:", "January 28, Year 3"],
-          ["Subject:", "Planned contents of the Year 2 ACFR (DRAFT)"],
-        ),
-        rp(
-          "The ACFR will have three sections: introductory, financial, and statistical. The introductory section will contain the letter of transmittal, the organization chart, and the list of principal officials.",
-        ),
-        rp(
-          "**Financial section.** The financial section will open with the independent auditor's report. ",
-          segment(
-            "mda-placement",
-            "MD&A will follow the notes to the basic financial statements, with the other required supplementary information (RSI).",
-            [
-              "MD&A will come right after the auditor's report, immediately before the basic financial statements.",
-              "MD&A will be presented in the introductory section, after the letter of transmittal.",
-              "MD&A will be presented as supplementary information, after the combining statements.",
-            ],
-            "MD&A will come right after the auditor's report, immediately before the basic financial statements.",
-            "MD&A is RSI, but it is the only RSI presented before the basic financial statements, right after the auditor's report. The letter of transmittal, not MD&A, is in the introductory section.",
+      grid("program-revenues", [220, 150, 150, 150, 150], [
+        [
+          head("Function or program"),
+          head("Expenses ($)"),
+          head("Charges for services ($)"),
+          head("Operating grants and contributions ($)"),
+          head("Capital grants and contributions ($)"),
+        ],
+        [cell("**Governmental activities:**"), cell(""), cell(""), cell(""), cell("")],
+        [cell("General government"), cell("3,330,000", "right"), cell("520,000", "right"), cell("0", "right"), cell("0", "right")],
+        [
+          cell("Public safety"),
+          num(
+            8100000,
+            "Direct expenses of public safety: $7,480,000 of department costs + $420,000 of fire station and truck depreciation + 80% × $250,000 = $200,000 of the municipal services building's depreciation, which is divided by use. Total $8,100,000. Charging the whole building to public safety would give $8,150,000.",
           ),
-          " ",
-          segment(
-            "mda-sections",
-            "MD&A will be organized in the five sections GASB 103 requires: an overview of the financial statements, a financial summary, detailed analyses, significant capital asset and long-term financing activity, and currently known facts, decisions, or conditions.",
-            [
-              "MD&A will be organized in the eight topics listed in GASB 34, including an analysis of budget variances and a discussion of infrastructure under the modified approach.",
-              "MD&A will follow whatever outline management chooses, because GASB does not prescribe its sections.",
-            ],
-            "original",
-            "GASB 103 limits MD&A to these five sections, listed correctly. The budget variance analysis and the modified approach discussion that GASB 34 placed in MD&A moved to the notes to RSI.",
+          num(
+            1020000,
+            "Charges for services include fines and forfeitures, which belong to the function that generates them, here the municipal court in public safety: $380,000 of traffic fines + $640,000 of ambulance fees = $1,020,000.",
           ),
-        ),
-        rp(
-          "The financial summary will compare condensed government-wide information for Year 2 with Year 1. ",
-          segment(
-            "detailed-analyses",
-            "The detailed analyses will explain the reasons for the changes in the government-wide results and in the nonmajor funds in the aggregate.",
-            [
-              "The detailed analyses will explain the reasons for the changes in the government-wide results and in each major fund.",
-              "The detailed analyses will explain the reasons for the changes in the government-wide results only, leaving the funds to the fund statements.",
-              "The detailed analyses will explain the reasons for the changes in every fund, major and nonmajor, but not in the government-wide results.",
-            ],
-            "The detailed analyses will explain the reasons for the changes in the government-wide results and in each major fund.",
-            "GASB 103's detailed analyses explain why results changed at the government-wide level and for each major fund: here the General, Street Maintenance, Capital Projects, and Water and Sewer Funds. Nonmajor funds need no analysis, individually or in the aggregate.",
+          num(
+            300000,
+            "The police training and road repairs grant is a multipurpose grant whose award identifies the amount for each program, so $300,000 is an operating grant of public safety. The $240,000 outreach and youth grant names no amounts, so it is a general revenue, not program revenue.",
           ),
-          " ",
-          segment(
-            "variances-in-mda",
-            "The detailed analyses will also explain the significant variances between the General Fund's final budget and its actual results.",
-            [
-              "The financial summary will also explain the significant variances between the General Fund's final budget and its actual results.",
-              "The letter of transmittal will also explain the significant variances between the General Fund's final budget and its actual results.",
-            ],
-            "delete",
-            "GASB 103 moved the explanation of budget variances out of MD&A to the notes to RSI, next to the budgetary comparison schedules. The memo already provides for it there, so this sentence should be removed. The letter of transmittal is not where GAAP requires it either.",
+          cell("0", "right"),
+        ],
+        [
+          cell("Public works"),
+          num(
+            4140000,
+            "$2,940,000 of department costs + $1,200,000 of general infrastructure depreciation = $4,140,000. Infrastructure depreciation goes to the function that builds and maintains the infrastructure. The $1,100,000 of tornado cleanup costs is an unusual or infrequent item, not a function expense; including it would give $5,240,000.",
           ),
-        ),
-        rp(
-          "The final section of MD&A will describe the property tax rate increase that the City Council adopted in November, Year 2, and its expected effect on Year 3. ",
-          segment(
-            "forecast",
-            "It will also present our projection of general revenues for each of the next five years, so that readers can see where the city is headed.",
-            [
-              "The financial summary will also present our projection of general revenues for each of the next five years, so that readers can see where the city is headed.",
-              "The notes to RSI will also present our projection of general revenues for each of the next five years, so that readers can see where the city is headed.",
-            ],
-            "delete",
-            "MD&A rests on currently known facts, decisions, or conditions, such as the adopted tax rate. A five-year revenue projection rests on assumptions about conditions not yet known, so it is a forecast, which MD&A does not present. It is not RSI anywhere else either.",
+          cell("0", "right"),
+          num(
+            200000,
+            "The road repairs part of the state grant, identified in the award, is an operating grant of public works: $200,000. The $860,000 motor fuel tax is restricted to street maintenance, but all taxes are general revenues, so it is not added here ($1,060,000 would be wrong).",
           ),
-        ),
-        rp(
-          "The basic financial statements will include the government-wide statements, the fund statements, and the notes to the financial statements.",
-        ),
-        rp(
-          "Budgetary comparison schedules ",
-          segment(
-            "budget-funds",
-            "for the General Fund and for every fund with an annual budget, including the Library Fund and the Debt Service Fund,",
-            [
-              "for the General Fund only",
-              "for the General Fund and the Street Maintenance Fund",
-              "for the General Fund, the Street Maintenance Fund, and the Capital Projects Fund",
-            ],
-            "for the General Fund and the Street Maintenance Fund",
-            "Budgetary comparisons are required for the General Fund and for each major special revenue fund with a legally adopted annual budget, which here is only the Street Maintenance Fund. The Library Fund is nonmajor, a debt service fund is not required even if budgeted, and the Capital Projects Fund has project-length budgets.",
+          num(
+            1500000,
+            "A grant restricted to building or rebuilding a capital asset of a function is a capital grant of that function. The bridge is part of the street system public works maintains: $1,500,000.",
           ),
-          " ",
-          segment(
-            "budget-placement",
-            "will be presented as basic financial statements, right after the governmental funds' statement of revenues, expenditures, and changes in fund balances.",
-            [
-              "will be presented as RSI, after the notes to the basic financial statements.",
-              "will be presented as supplementary information, with the combining statements.",
-              "will be presented in the statistical section.",
-            ],
-            "will be presented as RSI, after the notes to the basic financial statements.",
-            "GASB 103 removed the option to present the budgetary comparison as a basic financial statement. It is always RSI, presented after the notes, and the auditor applies limited procedures to it.",
+        ],
+        [
+          cell("Culture and recreation"),
+          num(
+            1610000,
+            "$1,260,000 of department costs + $300,000 of park depreciation + 20% × $250,000 = $50,000 of the municipal services building's depreciation = $1,610,000.",
           ),
-          " Each schedule ",
-          segment(
-            "budget-columns",
-            "will show the original budget, the final budget, actual amounts on the budgetary basis, and the variance between the final budget and actual amounts.",
-            [
-              "will show the final budget, actual amounts on the GAAP basis, and the variance between them.",
-              "will show the original budget, the final budget, actual amounts on the budgetary basis, and two variance columns: original to final budget, and final budget to actual.",
-              "will show the original budget, the final budget, and actual amounts on the budgetary basis, with no variance columns.",
-            ],
-            "will show the original budget, the final budget, actual amounts on the budgetary basis, and two variance columns: original to final budget, and final budget to actual.",
-            "Under GASB 103 both variance columns are required: original to final budget, and final budget to actual. Actual amounts stay on the budgetary basis, reconciled to GAAP on the schedule or in the notes to RSI.",
+          cell("470,000", "right"),
+          num(
+            0,
+            "The $240,000 grant is restricted to the youth programs and the police outreach program, but neither the award nor the application identifies the amount for each, so no part of it is program revenue of culture and recreation; it is a general revenue. Splitting it between the two functions would put an amount here that the grant documents do not support.",
           ),
-        ),
-        rp(
-          "For the Ashford Falls Employees' Retirement Plan, the RSI will include the schedule of changes in the net pension liability and related ratios and the schedule of employer contributions, ",
-          segment(
-            "pension-years",
-            "each covering the current year and the prior year.",
-            [
-              "each covering the current year only.",
-              "each covering the last five years.",
-              "each covering the last ten years.",
-            ],
-            "each covering the last ten years.",
-            "A single employer presents ten-year pension schedules. They are built prospectively until ten years accumulate, and the city has applied GASB 68 for more than ten years, so each schedule covers the last ten years.",
+          num(
+            650000,
+            "Donated capital assets are capital grants and contributions of the function they serve, recorded at acquisition value, the price that would be paid for the land on the date the city accepted it: $650,000. The developer's $410,000 cost does not matter.",
           ),
-        ),
-        rp(
-          "For the road network, which the city reports under the modified approach, the RSI will present ",
-          segment(
-            "modified-approach",
-            "the results of the three most recent complete condition assessments and the estimated and actual preservation costs for each of the past five years.",
-            [
-              "the results of the most recent condition assessment and the estimated and actual preservation costs for Year 2.",
-              "the results of the three most recent complete condition assessments and the depreciation the city would have recorded on the roads.",
-            ],
-            "original",
-            "Modified approach RSI is the three most recent complete condition assessments, with their dates, and the estimated amount needed to preserve the network compared with the amount expensed for each of the past five reporting periods. No depreciation is recorded or presented.",
-          ),
-          " The notes to RSI will explain significant budget variances and describe factors that significantly affect the trends in these schedules.",
-        ),
-        rp(
-          "Combining statements for the nonmajor funds will follow the RSI as supplementary information. The statistical section will present mostly ten-year information on the city's financial trends, revenue capacity, debt capacity, demographic and economic conditions, and operations.",
-        ),
+        ],
+        [cell("Interest on long-term debt"), cell("640,000", "right"), cell("0", "right"), cell("0", "right"), cell("0", "right")],
+        [cell("**Business-type activities:**"), cell(""), cell(""), cell(""), cell("")],
+        [cell("Water and sewer"), cell("6,400,000", "right"), cell("6,800,000", "right"), cell("0", "right"), cell("1,200,000", "right")],
+      ]),
+      p(
+        "**Part 2.** Enter in column B the amount of each item in the lower section of the statement of activities for governmental activities. Enter whole numbers, and enter a decrease as a negative number, using a leading minus sign.",
       ),
+      grid("general-revenues", [560, 260], [
+        [head("Item"), head("Governmental activities ($)")],
+        [
+          cell("General revenues: taxes"),
+          num(
+            16160000,
+            "All taxes are general revenues, even a tax restricted to one program: $11,900,000 of property taxes + $3,400,000 of sales taxes + $860,000 of motor fuel tax = $16,160,000. Leaving out the motor fuel tax would give $15,300,000.",
+          ),
+        ],
+        [
+          cell("General revenues: grants and contributions not restricted to specific programs"),
+          num(
+            1140000,
+            "Revenue-sharing aid usable for any purpose, $900,000, plus the $240,000 outreach and youth grant, a multipurpose grant whose award and application do not identify the amount for each program: $1,140,000. The police training and road repairs grant is program revenue.",
+          ),
+        ],
+        [cell("General revenues: unrestricted investment earnings"), cell("310,000", "right")],
+        [cell("Transfers"), cell("450,000", "right")],
+        [
+          cell("Change in net position"),
+          num(
+            4400000,
+            "Expenses of the functions and interest total $3,330,000 + $8,100,000 + $4,140,000 + $1,610,000 + $640,000 = $17,820,000, and program revenues $4,660,000, a net expense of $13,160,000. Add general revenues ($16,160,000 + $1,140,000 + $310,000 = $17,610,000) and the $450,000 transfer, and deduct the tornado item ($600,000 grant - $1,100,000 costs): -$13,160,000 + $17,610,000 + $450,000 - $500,000 = $4,400,000. Net position rises from $48,300,000 to $52,700,000.",
+          ),
+        ],
+      ]),
+      p(
+        "**Part 3.** Select how the tornado cleanup costs and the state disaster grant should be reported in the statement of activities.",
+      ),
+      grid("tornado", [330, 490], [
+        [head("Item"), head("Reporting")],
+        [
+          cell("Tornado cleanup costs, $1,100,000, and state disaster grant, $600,000"),
+          pick(
+            [
+              "Public works expense and operating grant, within net (expense) revenue",
+              "Extraordinary item, net of the grant, after transfers",
+              "Unusual or infrequent item, net of the grant, after transfers",
+              "Unusual or infrequent item, costs and grant shown gross, after transfers",
+              "Unusual or infrequent item, costs and grant shown gross, before transfers",
+            ],
+            "Unusual or infrequent item, costs and grant shown gross, after transfers",
+            "The first tornado in the city's history is infrequent in occurrence. GASB 103 replaced extraordinary and special items with unusual or infrequent items, each reported separately as the last flows before the change in net position, after transfers, with its inflows and outflows shown gross: a $600,000 grant line and a $1,100,000 cost line.",
+          ),
+        ],
+      ]),
     ],
   },
 ];

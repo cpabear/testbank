@@ -426,7 +426,7 @@ export const simulations: TbsQuestion[] = [
     kind: "tbs",
     id: "TBS-AUD-00013",
     title: "Control deficiencies: deficiency, significant deficiency or material weakness",
-    blueprint: "I-F-2",
+    blueprint: "III-F",
     skill: "Analysis",
     reference: "/aud/completing-the-audit-and-reporting/misstatements-and-internal-control-deficiencies",
     directions: SCROLL,
@@ -578,7 +578,7 @@ export const simulations: TbsQuestion[] = [
     id: "TBS-AUD-00014",
     title: "Service organizations: using SOC 1 reports and complementary user entity controls",
     blueprint: "II-C-4",
-    skill: "Analysis",
+    skill: "Application",
     reference: "/aud/internal-control/soc-reports",
     directions: SCROLL,
     exhibits: [
@@ -1387,7 +1387,7 @@ export const simulations: TbsQuestion[] = [
     id: "TBS-AUD-00019",
     title: "Using the work of internal auditors and specialists",
     blueprint: "II-F",
-    skill: "Evaluation",
+    skill: "Application",
     reference: "/aud/audit-evidence-and-procedures/using-the-work-of-others",
     directions: SCROLL,
     exhibits: [
@@ -1567,8 +1567,8 @@ export const simulations: TbsQuestion[] = [
     kind: "tbs",
     id: "TBS-AUD-00020",
     title: "Related parties and accounting estimates: identifying risks",
-    blueprint: "II-G",
-    skill: "Analysis",
+    blueprint: "II-G-3",
+    skill: "Application",
     reference: "/aud/auditing-specific-accounts-and-transactions/auditing-related-parties",
     directions: SCROLL,
     exhibits: [

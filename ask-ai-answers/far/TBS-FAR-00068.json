@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00068",
+  "hash": "0faa735a3370",
+  "answers": [
+    {
+      "id": "TBS-FAR-00068.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Read each gift in the **Gift and Grant Summary** for a barrier, a right of return or release, a restriction, and who controls the money. Use **Donated Services and Goods** for the in-kind items.\n\n**Part 1: treatment**\n\n1. **Abbotsley matching promise: Contribution revenue as the barrier is overcome.** Matching new-donor gifts is a measurable barrier, and the Foundation is released from unmatched amounts, so the promise is conditional. Each matched dollar becomes unconditional.\n2. **Brantwood Trust gift: Contribution revenue when received or promised.** A purpose restriction is not a barrier, and there is no right of return. It is revenue with donor restrictions when received, not when spent.\n3. **Fairleigh promise: Not recognized; disclosed as a conditional promise.** The license is a barrier with a right of release, nothing is overcome, and nothing was paid.\n4. **Neighbors Fund: Contribution revenue when received or promised.** Donors explicitly gave Sorrelwood variance power, so the gifts are its own revenue, and payments to Harlowe Street are grant expenses.\n5. **Ostberg gift: Liability to the specified beneficiary.** No variance power and no financial interrelationship, so Sorrelwood is an agent.\n6. **Marketing executive: Not recognized as revenue or as an asset.** Sorrelwood would not have bought the work.\n\n**Part 2: amounts**\n\n1. **Abbotsley revenue: 180,000.** New-donor gifts of $180,000, under the $250,000 cap. The other $70,000 remains conditional.\n2. **Abbotsley receivable: 60,000.** $180,000 - $120,000 paid.\n3. **Brantwood released: 55,000.** Spending on the program meets the restriction for that amount; $35,000 stays restricted.\n4. **Dorrance accretion: 15,593.** $259,883 × 6%, reported as contribution revenue.\n5. **Dorrance receivable, net: 200,476.** $259,883 + $15,593 - $75,000. Check: $75,000 × (0.943396 + 0.889996 + 0.839619) = $200,476.\n6. **Contributed services: 44,800.** Dentists only: 320 × $140.\n7. **Contributed nonfinancial assets line: 118,800.** Dentists $44,800 + building use 12 × $4,000 = $48,000 + supplies $26,000.\n\n**Part 3**\n\n1. The $15,593 is **Contribution revenue, with donor restrictions**: accretion follows the pledge's class, and the unpaid installments carry an implied time restriction.\n2. Contributed nonfinancial assets appear **On their own line, apart from contributions of cash and other financial assets** (ASU 2020-07), with a note disaggregating them by category.",
+      "followups": [
+        "How would the Abbotsley match be recorded if Sorrelwood raised $300,000 by February 28, Year 3?",
+        "What entries record the Neighbors Fund gifts and the $30,000 paid to Harlowe Street?",
+        "How would the Fairleigh promise be recorded if the Auxiliary had advanced $20,000?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00068.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Conditional or unconditional (ASU 2018-08).** A promise is **conditional** only if it has both a **barrier** the recipient must overcome and a **right of return** of assets transferred or a **right of release** from the promise. Indicators of a barrier include a measurable performance requirement, such as raising matching gifts or obtaining a license, and limits on the recipient's discretion. A conditional promise is recognized when, and to the extent that, the barrier is overcome. Until then it is disclosed, and any cash advanced is a refundable advance.\n\n**Restrictions are not conditions.** A donor that limits a gift to a program imposes a **restriction**. The gift is revenue with donor restrictions when received or unconditionally promised, and the restriction is released as the NFP spends on the program.\n\n**Promises to give over several years.** An unconditional promise payable in future years is recognized at the present value of the expected payments. The discount accretes by the interest method and is reported as **contribution revenue**, not interest, in the class of the original promise. Installments not yet due carry an implied time restriction.\n\n**Intermediaries and agents.** When a donor gives assets to an NFP for a beneficiary the donor names, the NFP is usually an agent: it records a liability, and the beneficiary has the contribution. If the donor **explicitly grants variance power**, the unilateral power to redirect the gift, the NFP recognizes the contribution itself. Financially interrelated organizations follow a third set of rules.\n\n**Contributed services.** Services are recognized only if they **create or enhance a nonfinancial asset**, or they **require specialized skills**, are provided by people with those skills, and **would typically need to be purchased** if not donated. Unskilled volunteer time is not recognized however valuable.\n\n**Contributed nonfinancial assets (ASU 2020-07).** Gifts in kind, including recognized services, the use of facilities and supplies, are measured at fair value and presented as a separate line item in the statement of activities, apart from contributions of cash and other financial assets. The notes disaggregate them by category and describe how they were used and valued. The donor's cost is not fair value.",
+      "followups": [
+        "How does a refundable advance become contribution revenue?",
+        "When are two not-for-profit entities financially interrelated?",
+        "What must the notes disclose about each category of contributed nonfinancial assets?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00068.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **\"match, dollar for dollar ... up to $250,000\" and \"released from any amount not matched\"; $180,000 raised; $120,000 paid** (Gift and Grant Summary, item 1): conditional, $180,000 recognized, $60,000 receivable.\n- **Brantwood: \"to fund Sorrelwood's diabetes education program,\" \"no other terms,\" $55,000 spent** (item 2): unconditional with donor restrictions; $55,000 released.\n- **Fairleigh: a state license by June 30, Year 3, released if not obtained; nothing paid** (item 3): conditional, disclosed only.\n- **Neighbors Fund form: Sorrelwood \"may redirect any gift ... at its sole discretion\"** (item 4): explicit variance power, so Sorrelwood's revenue.\n- **Ostberg: no power to redirect, clinics not financially interrelated** (item 5): an agency liability.\n- **Dorrance: $75,000 a year, Year 2 through Year 5; recorded at $259,883 at 6%; first $75,000 collected** (item 6): accretion $15,593 and a receivable of $200,476.\n- **Dentists, whom Sorrelwood \"would hire\" otherwise, 320 hours at $140** (Donated Services and Goods): $44,800 recognized.\n- **Marketing executive: Sorrelwood \"would not have hired anyone\"**: not recognized.\n- **Building at $4,000 a month for 12 months; supplies at $26,000 wholesale fair value**: $48,000 and $26,000 of contributed nonfinancial assets.\n\n**Facts that are only there to distract**\n\n- **Wickersham's $9,000 cost**: gifts in kind are measured at fair value.\n- **The greeters' 1,500 hours at $16**: unskilled services are not recognized.\n- **The Dorrances' seats on the board**: they do not change how the pledge is measured.\n- **Construction beginning in April, Year 3**: it only confirms the Abbotsley revenue stays restricted.\n- **The 30-day termination right on the building**: it means only use already received is recognized.",
+      "followups": [
+        "Why is the Brantwood gift not a cost-reimbursement grant recognized as costs are incurred?",
+        "Would the marketing services be recognized if Sorrelwood usually hired an agency for its appeal?",
+        "Why is the building use recognized monthly rather than as a multi-year promise?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00068.tbs-walkthrough": 1,
+    "TBS-FAR-00068.tbs-concepts": 1,
+    "TBS-FAR-00068.tbs-key-facts": 1
+  }
+}

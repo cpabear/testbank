@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00063",
+  "hash": "114bc6bbe09c",
+  "answers": [
+    {
+      "id": "TBS-TCP-00063.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Sort each transfer first: excluded, not a gift, or a gift. Then split the third-party gifts between the spouses and apply one $19,000 exclusion per donee per spouse.\n\n| Transfer | Treatment |\n|---|---|\n| $230,000 to Annelie | Gift to a spouse who is not a citizen: $194,000 exclusion, no marital deduction, not split |\n| $500,000 to the revocable trust | Not a completed gift |\n| $150,000 to Niamh's 529 plan | Split, $75,000 each; five-year election, $15,000 a year |\n| $10,000 check to Niamh | Split, $5,000 each |\n| $48,000 tuition paid to the college | Excluded under §2503(e), not reported |\n| $25,000 room and board and $17,000 check to Emrys | Gifts, $21,000 each after splitting |\n| $22,000 paid to the hospital | Excluded medical payment |\n| $64,000 to Caspian | Split, $32,000 each |\n\n**Gift to Annelie: $36,000.** $230,000 - $194,000.\n\n**Gifts to Niamh: $1,000.** $15,000 (one-fifth of $75,000) + $5,000 = $20,000, less $19,000.\n\n**Gifts to Emrys: $2,000.** $42,000 ÷ 2 = $21,000, less $19,000. Room and board are not tuition.\n\n**Stellan's total: $52,000.** $36,000 + $1,000 + $2,000 + $13,000 (Caspian, $32,000 - $19,000).\n\n**Annelie's total: $16,000.** $1,000 + $2,000 + $13,000.\n\n**Exclusion left: $11,748,000.** $15,000,000 - $3,200,000 - $52,000.\n\n**Gift tax: $0.** The applicable credit covers the tax on $3,252,000 of cumulative gifts.\n\n**Part 2.**\n- **Annelie must file her own Form 709.** Her shares of the gifts to Niamh, Emrys and Caspian exceed what the consenting-spouse exception allows, and she makes her own five-year election.\n- If Annelie were a **nonresident** noncitizen, **gift splitting would not be available**, and Stellan would report every third-party gift alone. The $194,000 exclusion for her would not change.\n- **Tuition paid directly is excluded and is not reported on Form 709 at all.**\n- For 2027 each spouse has **$4,000** of exclusion left for Niamh, because $15,000 of each spouse's 529 gift is treated as made in each year through 2030.",
+      "followups": [
+        "How would Stellan's 2026 gifts change if Annelie became a U.S. citizen in November 2026?",
+        "What happens to the five-year election if Stellan dies in 2028?",
+        "Would paying Emrys's room and board on a 529 account withdrawal change anything?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00063.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Taxable gifts.** Gross gifts less the annual exclusion, the marital and charitable deductions, and transfers the Code excludes entirely. Taxable gifts accumulate over a lifetime; the gift tax on each year's gifts is computed on the cumulative total and reduced by the applicable credit for the basic exclusion amount ($15,000,000 for 2026 under H.R. 1).\n\n**Annual exclusion.** $19,000 per donee for 2026, for gifts of present interests.\n\n**Spouses who are not citizens.** The unlimited marital deduction is not available for gifts to a spouse who is not a U.S. citizen. Instead, present-interest gifts to that spouse get a larger annual exclusion, $194,000 for 2026. This applies whether or not the spouse is a U.S. resident.\n\n**Gift splitting (§2513).** Spouses may treat every gift either makes to a third party during the year as made one-half by each. Both must consent, and neither may be a nonresident who is not a citizen. Gifts to one's own spouse cannot be split. A consenting spouse who made no gifts of her own may skip filing only if each third-party donee received no more than $38,000 (twice the exclusion), all in present interests.\n\n**Qualified tuition programs (§529).** A contribution is a completed gift of a present interest. A donor may elect to treat a contribution of up to five times the exclusion ($95,000 for 2026) as made ratably over five years. Each spouse makes the election on her or his own return, and the yearly fifth uses that spouse's exclusion for the donee in each year.\n\n**Tuition and medical payments (§2503(e)).** Amounts paid directly to an educational organization for tuition, or to a provider for medical care, are not gifts at all, without limit and regardless of the relationship. Room, board, books and payments made to the student are not covered. These payments are not reported on Form 709.\n\n**Incomplete gifts.** A transfer to a revocable trust is not a gift because the grantor keeps the power to take the property back.",
+      "followups": [
+        "Why is the marital deduction denied for a spouse who is not a citizen?",
+        "How does the five-year 529 election interact with the generation-skipping transfer tax?",
+        "Is a political contribution ever a taxable gift?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00063.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the task:\n\n- **Stellan is a citizen; Annelie is a citizen of Austria domiciled in the United States** (notes). No marital deduction for gifts to her, but she is a resident, so gift splitting is allowed.\n- **Both spouses consent to split, and both elect the five-year 529 treatment** (notes).\n- **The tuition paid to Brynmor College** (log). Paid directly for tuition, so it is excluded.\n- **Room and board paid to the college, and the $17,000 check** (log). Not tuition, so both are gifts.\n- **The hospital bill paid to Beaumaris Medical Center for a friend** (log). A direct medical payment is excluded for anyone.\n- **The revocable trust** (log). Stellan can revoke it, so the gift is incomplete.\n- **Prior taxable gifts of $3,200,000** (notes). They reduce the basic exclusion left.\n- **The 2026 amounts: $19,000, $194,000 and $15,000,000** (exhibit).\n- **Niamh and Emrys are not skip persons** (notes). No generation-skipping transfer tax issue arises.\n\nFacts that change nothing:\n\n- **Stellan's gifts came from his separate accounts.** Gift splitting does not depend on whose funds were used.\n- **The marriage date, 2011, and the year Annelie arrived, 2009.** Only her status when each gift was made matters, and the first fact above already settles that she is a resident.\n- **Niamh's age of 16.** A 529 gift is a present interest whatever the beneficiary's age.\n- **No gift tax was paid on the 2021 gifts.** They count in full as prior taxable gifts all the same.\n\nWhere candidates slip:\n\n- Giving Stellan a marital deduction for the gift to Annelie, or splitting that gift between them.\n- Treating room and board paid to the college as excluded tuition.\n- Counting the whole $75,000 of each spouse's 529 gift in 2026, which ignores the five-year election.\n- Treating the transfer to the revocable trust as a $500,000 gift.",
+      "followups": [
+        "Would the answer change if the room and board were paid by Emrys's 529 account?",
+        "What if Stellan had paid the friend's hospital bill to the friend instead?",
+        "Does Annelie's Austrian citizenship affect the gifts she is treated as making?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00063.tbs-walkthrough": 1,
+    "TBS-TCP-00063.tbs-concepts": 1,
+    "TBS-TCP-00063.tbs-key-facts": 1
+  }
+}

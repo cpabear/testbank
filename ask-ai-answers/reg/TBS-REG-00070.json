@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00070",
+  "hash": "091ad182f9a4",
+  "answers": [
+    {
+      "id": "TBS-REG-00070.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Read the **Partnership Agreement Excerpts** first: they classify every payment to a partner. Then rebuild page 1 and Schedule K from the **General Ledger Summary**, and compare with the **Draft Form 1065 Summary**.\n\n**1. Ordinary business income: $582,000.**\n\n| Item | Amount |\n| --- | --- |\n| Gross receipts | $1,240,000 |\n| Wages to employees | $(410,000) |\n| Guaranteed payments for services (Hana $72,000, Stefan $48,000) | $(120,000) |\n| Hana's health insurance (a guaranteed payment) | $(14,000) |\n| Lorna's guaranteed payment for capital | $(6,000) |\n| Rent | $(66,000) |\n| Depreciation | $(38,000) |\n| Meals, 50% of $8,000 | $(4,000) |\n| Ordinary business income | $582,000 |\n\nThe draft's $584,700 put interest and capital gain in ordinary income, deducted the full meals, the fine, the contribution and the truck loss, and missed Lorna's $6,000. Those items are separately stated (interest, capital gain, §1231 loss, contribution) or nondeductible (fine, half the meals).\n\n**2. Line 4a, guaranteed payments for services: $134,000.** $72,000 + $48,000 + Hana's $14,000 of premiums. Premiums a partnership pays for a partner are guaranteed payments, not an employee benefit, because partners are not employees.\n\n**3. Line 4b, guaranteed payments for capital: $6,000.** Lorna gets 6% × $100,000 whether or not there is income: a guaranteed payment for the use of capital, deductible by the partnership and ordinary income to her. The draft wrongly treated it as a distribution.\n\n**4. Line 13a, cash contributions: $5,000.** A partnership cannot deduct contributions; they pass through to the partners.\n\n**5. Line 14a, net earnings from self-employment: $657,800.** General partners' shares of ordinary income, 90% × $582,000 = $523,800, plus guaranteed payments for services, $134,000. Lorna's 10% share and her guaranteed payment for capital are excluded, because a limited partner's distributive share is not self-employment income, and only guaranteed payments for services would count for her. The draft included her share, which is what the second diagnostic flagged.\n\n**6. Line 18c, nondeductible expenses: $6,500.** $4,000 of meals + $2,500 fine.\n\n**7. Line 19a, distributions: $150,000.** Only the profit distributions. The first diagnostic was right to flag $156,000; the preparer's explanation is wrong, because the $6,000 is a guaranteed payment.\n\n**8. Hana's box 1: $261,900.** 45% × $582,000.\n\n**9. Hana's box 14A: $347,900.** $261,900 + her guaranteed payments for services, $72,000 + $14,000 = $86,000.\n\nDraft versus correct: box 1 was $263,115 (45% of the wrong OBI) and box 14A was $335,115 (missing the premiums and based on the wrong OBI).",
+      "followups": [
+        "Would Lorna's share be self-employment income if she worked in the business?",
+        "How does Hana deduct her own health insurance premiums?",
+        "Where on Schedule K do the interest, capital gain and truck loss belong?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00070.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Partnership reporting.** A partnership files Form 1065 but pays no income tax. Page 1 computes ordinary business income from trade or business items. Schedule K lists items that must be separately stated because they can affect each partner's tax differently, and each partner's share appears on a Schedule K-1.\n\nSeparately stated items include portfolio income (interest, dividends), capital gains and losses, §1231 gains and losses, charitable contributions, §179 expense, tax-exempt income, nondeductible expenses, guaranteed payments, and self-employment earnings.\n\n**Guaranteed payments (§707(c)).** A payment to a partner for services or for the use of capital, determined without regard to partnership income, is a guaranteed payment. The partnership deducts it (if it would be deductible as an ordinary business expense) in computing ordinary income, and the partner reports it as ordinary income, whatever the partnership earns. Because a partner is not an employee:\n\n- health insurance premiums the partnership pays for a partner are guaranteed payments for services, not employee benefits;\n- the partner may then take the self-employed health insurance deduction;\n- no wages are paid and no payroll taxes withheld.\n\nA return on capital fixed without regard to income, such as 6% of a capital account, is a guaranteed payment for capital, not a distribution.\n\n**Distributions** are different: a draw against profits does not reduce ordinary income and is not taxable when received unless cash exceeds basis.\n\n**Self-employment earnings.** A general partner's distributive share of ordinary business income and guaranteed payments for services are self-employment earnings. A limited partner's distributive share is excluded, and only guaranteed payments for services actually rendered count for a limited partner. Portfolio income, capital gains and §1231 items are excluded for everyone. A guaranteed payment for capital is not a payment for services, so it is not self-employment income.\n\n**Nondeductible items** such as fines and the nondeductible half of meals do not reduce ordinary income, but they are reported on line 18c because they reduce each partner's basis.\n\n**Why it matters.** Misclassifying a payment ripples through: treating premiums as an employee benefit understates guaranteed payments and self-employment earnings; treating a capital return as a distribution overstates ordinary income and distributions; and lumping portfolio items into ordinary income overstates self-employment earnings for the general partners.\n\n**Applied here.** The correct ordinary income of $582,000 leads to $657,800 of self-employment earnings for the partnership and $347,900 for Hana.",
+      "followups": [
+        "Does a guaranteed payment change a partner's basis?",
+        "How are guaranteed payments treated when the partnership has a loss?",
+        "Is the qualified business income deduction available on guaranteed payments?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00070.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Agreement, item 1:** Hana and Stefan are general partners at 45% each; Lorna is a limited partner at 10%. The split decides who has self-employment earnings and Hana's 45% share.\n- **Item 2:** $72,000 and $48,000 \"whether or not it has income,\" which makes them guaranteed payments for services.\n- **Item 3:** Hana's $14,000 of premiums, also fixed, so a guaranteed payment for services, not an employee benefit.\n- **Item 4:** Lorna's 6% return on $100,000 \"whether or not it has income,\" a guaranteed payment for capital. \"Takes no part in managing\" confirms her limited partner status for self-employment.\n- **General Ledger Summary:** interest $3,200, capital gain $9,000 and a four-year-old truck sold at a $4,000 loss (§1231) are separately stated; meals $8,000 are half deductible; the $2,500 fine is nondeductible; the $5,000 contribution passes through; distributions of profits are $150,000.\n- **Draft Form 1065 Summary:** each draft line shows which rule the preparer missed; the diagnostics point to lines 19a and 14a.\n- **Preparer's notes in the diagnostics:** both explanations are wrong, which is exactly what you are asked to correct.\n\n**Facts there only to distract**\n\n- **11 employees.** Their wages are a plain deduction; the count does not matter.\n- **No interest expense and receipts below the threshold.** Rules out the business interest limitation, which would otherwise complicate ordinary income.\n- **\"Surveying\" as the business.** The preparer's note claims the type of business makes Lorna's share self-employment income; it does not.\n- **\"General partners decide the amount and timing of distributions.\"** Explains distributions but changes no amount.\n- **The diagnostic about Schedules L, M-1 and M-2.** Correct but unrelated to the lines you are asked for.",
+      "followups": [
+        "What if Lorna's 6% were payable only out of partnership profits?",
+        "Would Stefan's box 14A include any of the health insurance?",
+        "Why is the truck loss not an ordinary deduction on page 1?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00070.tbs-walkthrough": 1,
+    "TBS-REG-00070.tbs-concepts": 1,
+    "TBS-REG-00070.tbs-key-facts": 1
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00062",
+  "hash": "06a374c08ba7",
+  "answers": [
+    {
+      "id": "TBS-FAR-00062.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Take each activity in the **Memo from Finance Director** and look for its legal document in the **Document Excerpts**. Choose the fund first, then the measurement focus and basis that every fund of that type uses. Governmental funds use the current financial resources focus and modified accrual; proprietary and fiduciary funds use the economic resources focus and accrual.\n\n| Activity | Fund | Focus; basis |\n| --- | --- | --- |\n| 1. 911 surcharge and dispatch center | Special revenue fund | Current financial resources; modified accrual |\n| 2. Juvenile justice center construction | Capital projects fund | Current financial resources; modified accrual |\n| 3. Cedar Run assessments and bonds | Debt service fund | Current financial resources; modified accrual |\n| 4. Information technology department | General fund | Current financial resources; modified accrual |\n| 5. Landfill | Enterprise fund | Economic resources; accrual |\n| 6. Selwyn bequest for the park | Permanent fund | Current financial resources; modified accrual |\n| 7. Court fines collected for the state | Custodial fund | Economic resources; accrual |\n| 8. Deputies' pension plan | Pension trust fund | Economic resources; accrual |\n\n1. **911.** Excerpt 1 restricts the surcharge to operating answering points, and it is about 85% of the center's resources, a substantial share. A restricted revenue source spent on a purpose other than debt service or capital projects goes in a special revenue fund; the general fund's share arrives as a transfer.\n2. **Juvenile justice center.** Bond proceeds and a grant restricted to building a general capital facility are reported in a capital projects fund. The building itself appears only in the government-wide statements.\n3. **Cedar Run.** Excerpt 3 obligates the county to advance general resources if assessments are delinquent, so the county is obligated in some manner. Its debt service is then reported in a debt service fund. A custodial fund would apply only if the county were not obligated in any manner.\n4. **IT.** An internal service fund needs charges to other departments on a cost-reimbursement basis. IT charges nothing and is tax-financed, so it stays in the general fund. Its 42 employees do not matter.\n5. **Landfill.** Excerpt 2 requires fees that recover full cost, including capital costs. When law requires that, an enterprise fund must be used.\n6. **Selwyn bequest.** Excerpt 4: principal kept intact, income spent on a county program. That is a permanent fund. Under GASB 84, assets from a voluntary nonexchange transaction such as a gift are not a fiduciary activity (certain pass-through grants aside), so it is not a private-purpose trust fund.\n7. **Court fines.** The money belongs to the state, and no trust agreement covers it, so it is a custodial fund. The old \"no measurement focus\" described agency funds, which no longer exist.\n8. **Pension plan.** Excerpt 5 describes a qualifying trust: irrevocable contributions, assets dedicated to benefits and protected from creditors. That is a pension (and other employee benefit) trust fund.",
+      "followups": [
+        "Would the 911 center still be a special revenue fund if the surcharge were only 20% of its resources?",
+        "How would the landfill be reported if no law required full cost recovery?",
+        "Where would the Cedar Run bonds appear if the county were not obligated in any manner?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00062.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Three fund categories.** A state or local government reports **governmental funds** for activities financed mainly by taxes and intergovernmental revenue, **proprietary funds** for activities run like a business and financed by charges, and **fiduciary funds** for resources it holds for others.\n\n**The five governmental funds.**\n- **General fund:** everything not required to be reported elsewhere. There is only one.\n- **Special revenue funds:** restricted or committed revenue sources that make up a substantial part of the fund's inflows, spent on a purpose other than debt service or capital projects.\n- **Capital projects funds:** resources for acquiring or building capital facilities, other than those of proprietary or fiduciary funds.\n- **Debt service funds:** resources for principal and interest on general long-term debt, including special assessment debt for which the government is obligated in some manner.\n- **Permanent funds:** resources legally restricted so that only earnings, not principal, may be spent, for the government's own programs.\n\n**Proprietary funds.** An **enterprise fund** serves the public for a fee. It is required when debt is backed solely by fees, when laws require fees to recover costs including capital costs, or when pricing policy sets fees to do so. An **internal service fund** provides goods or services to other departments on a cost-reimbursement basis.\n\n**Fiduciary funds (GASB 84).** A **pension trust fund** reports a plan held in a qualifying trust. **Investment trust** and **private-purpose trust** funds hold other resources in trust for others. A **custodial fund** holds resources for others without a qualifying trust. Resources a government receives in voluntary nonexchange transactions, such as gifts, are not fiduciary activities, apart from certain pass-through grants.\n\n**Measurement focus and basis.** Governmental funds report near-term spendable resources: the current financial resources focus and the modified accrual basis, under which revenue is recognized when measurable and available and capital outlays and debt principal are expenditures. Proprietary and fiduciary funds report all economic resources on the accrual basis, as a business does, including capital assets and long-term liabilities. The government-wide statements use the economic resources focus and accrual for everything.\n\n**Here.** Each activity's documents decide its fund: a statute restricting a revenue source, a resolution creating a county obligation, a law on fee-setting, a will limiting spending to income, the absence of a trust, and a trust agreement that meets the GASB 84 tests.",
+      "followups": [
+        "What does available mean in the modified accrual basis for property taxes?",
+        "How do the government-wide statements report the juvenile justice center?",
+        "When would a gift to the county be reported in a private-purpose trust fund?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00062.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **\"used solely to operate and equip public safety answering points\" and about 85% of the center's resources** (excerpt 1, memo item 1): a restricted source that is a substantial share of inflows, so a special revenue fund.\n- **$12,000,000 of general obligation bonds and a grant \"that may be spent only on its construction\"** (memo item 2): a capital projects fund.\n- **\"the County shall advance from its general resources\"** (excerpt 3): the county is obligated in some manner for the special assessment bonds, so a debt service fund, not a custodial fund.\n- **\"does not charge the departments for its services\"** (memo item 4): no cost-reimbursement, so no internal service fund; the general fund.\n- **Fees \"sufficient to recover the full cost of operation, including depreciation\"** (excerpt 2): the law requires an enterprise fund.\n- **\"principal shall be invested and kept intact forever, and only the income may be spent\"** on a county park (excerpt 4): a permanent fund.\n- **Fines remitted to the state treasurer, \"No trust agreement covers the money\"** (memo item 7): a custodial fund.\n- **Irrevocable contributions, assets dedicated to benefits and protected from creditors** (excerpt 5): the plan is held in a qualifying trust, so a pension trust fund.\n- **The fund types themselves**: every governmental fund uses current financial resources and modified accrual; every proprietary and fiduciary fund uses economic resources and accrual.\n\n**Facts that are only there to distract**\n\n- **The surcharge of about $3,200,000 a year**: the share of resources matters, not the amount.\n- **IT's 42 employees**: size does not create an internal service fund.\n- **The general fund budget of $96,000,000 and the AA bond rating** (memo): neither affects which fund reports an activity.\n- **The fiscal year beginning October 1, Year 2**: it sets the reporting period only.",
+      "followups": [
+        "Which word in the Selwyn will rules out a special revenue fund?",
+        "Why does the absence of a trust agreement point to a custodial fund for the court fines?",
+        "Could the landfill be reported in the general fund if the state law were repealed?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00062.tbs-walkthrough": 1,
+    "TBS-FAR-00062.tbs-concepts": 1,
+    "TBS-FAR-00062.tbs-key-facts": 1
+  }
+}

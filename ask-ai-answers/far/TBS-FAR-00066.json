@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00066",
+  "hash": "03c94895c33f",
+  "answers": [
+    {
+      "id": "TBS-FAR-00066.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The **Memo from Controller** lists six matters, the **Inventory and Machine Data** exhibit gives the numbers, and **Year 2 Amounts as Reported** gives the starting balances. The Year 3 statements present Year 3 and Year 2, so Year 2 is the earliest period restated, and the tax rate is 25%.\n\n**Part 1: classification**\n\n1. **LIFO to FIFO: Change in accounting principle.** FIFO is preferable and FIFO data exist for every year, so it is applied retrospectively.\n2. **Units-of-production: Change in estimate effected by a change in principle.** A new depreciation method is applied prospectively.\n3. **Warehouse life: Change in accounting estimate.** New information from the engineering study, applied from Year 3.\n4. **Land charged to repairs: Correction of an error.** Expensing land misapplied GAAP; Year 2 is restated.\n5. **Combined statements with Fulbrook: Change in reporting entity.**\n6. **Extended warranties: Not an accounting change.** A principle adopted for transactions that are new.\n\n**Part 2: amounts**\n\n1. **Retained earnings, January 1, Year 2, restated: 3,980,000.** FIFO exceeds LIFO by $720,000 - $640,000 = $80,000 at December 31, Year 1; after tax, $60,000. $3,920,000 + $60,000. The land error arose in Year 2, so it does not touch this balance.\n2. **Net income, Year 2, restated: 1,336,000.** The FIFO excess grew by $112,000 - $80,000 = $32,000, so cost of goods sold falls and net income rises by $32,000 × 0.75 = $24,000. Removing $96,000 of repairs expense adds $96,000 × 0.75 = $72,000. $1,240,000 + $24,000 + $72,000.\n3. **Retained earnings, December 31, Year 2, restated: 5,016,000.** $3,980,000 + $1,336,000 - $300,000. Check: $4,860,000 + $112,000 × 0.75 + $72,000 = $5,016,000.\n4. **Year 3 depreciation of the machines: 200,000.** Book value at January 1, Year 3: $1,800,000 - $320,000 = $1,480,000. ($1,480,000 - $200,000 salvage) ÷ 1,280,000 units = $1.00 a unit × 200,000 units.\n\n**Part 3: the land correction**\n\n| Account | Debit | Credit |\n| --- | --- | --- |\n| Land | 96,000 | |\n| Income taxes payable | | 24,000 |\n| Retained earnings | | 72,000 |\n\nLand is not depreciated, so the full $96,000 is restored. The amended return will cost $96,000 × 25% = $24,000. Year 2 is closed, so the after-tax $72,000 goes directly to retained earnings as a prior period adjustment, not through Year 3 income.",
+      "followups": [
+        "What adjustment to retained earnings would Ivyridge report at January 1, Year 3?",
+        "How much depreciation would the warehouse change produce if it cost $3,000,000?",
+        "How would the LIFO to FIFO change be shown if FIFO data for Year 1 were unavailable?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00066.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Four kinds of accounting change (ASC 250).**\n- A **change in accounting principle** moves from one generally accepted principle to another that is preferable. It is applied **retrospectively**: every period presented is restated, and the cumulative effect on earlier periods adjusts the opening retained earnings of the earliest period presented. If retrospective application is impracticable, it is applied from the earliest date practicable. A change to LIFO is the classic example applied prospectively, because earlier LIFO layers cannot be reconstructed.\n- A **change in accounting estimate** results from new information, such as a revised useful life. It is applied **prospectively**, in the period of change and later periods, with no restatement.\n- A **change in estimate effected by a change in principle**, such as a new depreciation method, is accounted for prospectively like an estimate, though the new method must be preferable.\n- A **change in reporting entity**, such as presenting combined statements in place of one company's, is applied retrospectively to all periods presented. A business combination is not one.\n\n**Error corrections.** An error is a mistake in recognition, measurement, presentation or disclosure: a math mistake, a misapplication of GAAP, or oversight of facts that existed. Changing from a method that is not GAAP to one that is corrects an error. Errors in issued statements are corrected by **restatement**: the prior periods presented are restated, and the effect on earlier periods is a **prior period adjustment** to opening retained earnings, net of tax.\n\n**Not an accounting change.** Adopting a principle for transactions that are new or different in substance, or that were immaterial before, is not a change in principle.\n\n**Tax effects.** Retrospective adjustments are reported net of their income tax effect. When the error also affected the tax return, the correction creates a current tax liability or receivable.\n\n**Prospective depreciation changes.** The remaining book value at the start of the year of change, less salvage, is spread over the remaining life or output by the new method. Nothing already recorded is redone.",
+      "followups": [
+        "What disclosures does ASC 250 require for a change in accounting principle?",
+        "How is a counterbalancing inventory error corrected if found two years later?",
+        "Why does a change in depreciation method need to be preferable if it is applied prospectively?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00066.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **\"The Year 3 financial statements will present Year 3 and Year 2\"** (memo): Year 2 is the earliest period presented, so cumulative effects land in retained earnings at January 1, Year 2.\n- **25% tax rate; adjustments net of tax** (memo): every pre-tax difference is multiplied by 0.75.\n- **\"our auditors agree that FIFO is preferable\" and \"the FIFO cost of inventory at every year-end\"** (item 1): a change in principle that can be applied retrospectively.\n- **LIFO $640,000 and FIFO $720,000 at December 31, Year 1; $700,000 and $812,000 at December 31, Year 2** (data exhibit): the $80,000 opening difference and the $32,000 Year 2 effect.\n- **\"because their wear now follows output\"** (item 2): a change in method, prospective.\n- **Cost $1,800,000, salvage $200,000, accumulated $320,000, 1,280,000 units remaining, 200,000 units in Year 3** (fixed asset record): $1.00 a unit and $200,000.\n- **\"An engineering study in Year 3\"** (item 3): new information, a change in estimate.\n- **$96,000 of land charged to repairs and deducted on the Year 2 return; amended return to be filed** (item 4): an error with a $24,000 tax payable.\n- **Combined statements in place of Ivyridge's alone** (item 5): a change in reporting entity.\n- **\"our first service contracts\"** (item 6): a new type of transaction, not a change.\n\n**Facts that are only there to distract**\n\n- **Inventory at December 31, Year 3** ($765,000 and $890,000): it affects Year 3, not the restated Year 2 amounts asked for.\n- **The 10-year straight-line life used through Year 2**: the change is prospective, so the old life matters only for the accumulated depreciation already given.\n- **MACRS for tax**: the depreciation change has no tax effect to record.\n- **The Hallowell family's ownership**: it explains why the statements can be combined but does not change the classification.",
+      "followups": [
+        "Why does the land error not affect retained earnings at January 1, Year 2?",
+        "Which part of the memo shows the warehouse change is not an error?",
+        "What would change if the Year 2 statements had not yet been issued when the land error was found?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00066.tbs-walkthrough": 1,
+    "TBS-FAR-00066.tbs-concepts": 1,
+    "TBS-FAR-00066.tbs-key-facts": 1
+  }
+}

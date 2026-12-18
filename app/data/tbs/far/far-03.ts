@@ -911,7 +911,7 @@ export const simulations: TbsQuestion[] = [
     id: "TBS-FAR-00026",
     title: "Revenue: costs to obtain and fulfill a contract",
     blueprint: "III-C",
-    skill: "Analysis",
+    skill: "Application",
     reference: "/far/special-topics-and-transactions/revenue-recognition",
     directions: SCROLL,
     exhibits: [

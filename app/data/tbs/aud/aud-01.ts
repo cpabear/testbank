@@ -66,24 +66,42 @@ const issuerService = picker(ISSUER_SERVICES);
 const LAST_YEARS = ["Year 4", "Year 5", "Year 6", "Year 7", "Year 8", "Year 9"];
 const lastYear = picker(LAST_YEARS);
 
-/* ---- TBS-AUD-00004: preconditions, acceptance, predecessor auditor ------- */
+/* ---- TBS-AUD-00004: terms of the engagement, recurring audits, changes --- */
 
 const PREDECESSOR_STEPS = [
   "Required before the firm accepts the engagement",
-  "Permitted after the firm accepts the engagement, with Sablewood's authorization",
+  "Permitted after acceptance, with Sablewood's authorization",
+  "Permitted before acceptance, without Sablewood's authorization",
   "Not permitted",
 ];
 const predecessorStep = picker(PREDECESSOR_STEPS);
 
-const ACCEPTANCE_EFFECTS = [
-  "Do not accept: a precondition for an audit is not present",
-  "Do not accept: management's restriction would lead to a disclaimer of opinion",
-  "Ask management for its reasons, and weigh them in deciding whether to accept",
-  "Weigh the matter as evidence about management's integrity in deciding whether to accept",
-  "Does not prevent the firm from accepting the engagement",
-  "Accept the engagement as a review instead of an audit",
+const LETTER_RESPONSES = [
+  "Make the change: GAAS do not require the item in the letter",
+  "Keep the item: GAAS require the letter to include it",
+  "Decline unless management relents: a precondition is missing",
+  "Make the change, provided Sablewood's bank agrees to it",
+  "Make the change, and explain the item in the auditor's report",
 ];
-const acceptanceEffect = picker(ACCEPTANCE_EFFECTS);
+const letterResponse = picker(LETTER_RESPONSES);
+
+const RECURRING_TERMS = [
+  "Revise the terms and document them in a new written agreement",
+  "Keep the terms; remind management of them and document it",
+  "Keep the terms; no reminder or documentation is required",
+  "Ask the bank to countersign the existing engagement letter",
+  "Decline to continue: a precondition for the audit is now missing",
+];
+const recurringTerms = picker(RECURRING_TERMS);
+
+const CHANGE_RESPONSES = [
+  "Agree; document the new terms in writing; the review report does not mention the audit",
+  "Agree; document the new terms in writing; the review report explains why the audit ended",
+  "Agree; the existing engagement letter already covers a review, so no new terms are needed",
+  "Refuse; if Sablewood will not let the audit continue, withdraw and inform the board",
+  "Agree, and modify the review conclusion for the receivables the team could not verify",
+];
+const changeResponse = picker(CHANGE_RESPONSES);
 
 /* ---- TBS-AUD-00005: communications with those charged with governance ---- */
 
@@ -118,7 +136,7 @@ const PLAN_CHANGES = [
 ];
 const planChange = picker(PLAN_CHANGES);
 
-/* ---- TBS-AUD-00008: COSO components and principles ------------------------ */
+/* ---- TBS-AUD-00008: entity-level controls and general IT controls --------- */
 
 const COSO_PRINCIPLES = [
   "Control environment, Principle 1: commitment to integrity and ethical values",
@@ -126,15 +144,21 @@ const COSO_PRINCIPLES = [
   "Control environment, Principle 3: structures, reporting lines, authorities, and responsibilities",
   "Risk assessment, Principle 7: identifies and analyzes risks",
   "Risk assessment, Principle 8: considers the potential for fraud",
-  "Risk assessment, Principle 9: identifies and assesses significant change",
-  "Control activities, Principle 10: selects and develops control activities",
   "Control activities, Principle 11: general control activities over technology",
-  "Information and communication, Principle 14: communicates internally",
-  "Information and communication, Principle 15: communicates with external parties",
   "Monitoring activities, Principle 16: ongoing and separate evaluations",
   "Monitoring activities, Principle 17: evaluates and communicates deficiencies",
 ];
 const cosoPrinciple = picker(COSO_PRINCIPLES);
+
+const DESIGN_IMPLEMENTATION = [
+  "Designed effectively and implemented; no deficiency found",
+  "Control deficiency: the control is not designed effectively",
+  "Control deficiency: designed effectively but not implemented",
+  "Not yet determined: the procedures do not show it is in use",
+  "Not yet determined: operating effectiveness must be tested first",
+  "No evaluation needed: not relevant to the financial statements",
+];
+const designImplementation = picker(DESIGN_IMPLEMENTATION);
 
 /* ---- TBS-AUD-00009: general IT controls ----------------------------------- */
 
@@ -674,26 +698,12 @@ export const simulations: TbsQuestion[] = [
   {
     kind: "tbs",
     id: "TBS-AUD-00004",
-    title: "Accepting a new audit client: preconditions and the predecessor auditor",
-    blueprint: "I-D-1",
+    title: "Terms of the audit engagement: a new client's letter, a recurring audit and a request to change",
+    blueprint: "I-D-2",
     skill: "Application",
     reference: "/aud/ethics-professional-responsibilities-and-general-principles/engagement-acceptance-and-terms",
     directions: SCROLL,
     exhibits: [
-      exhibit(
-        "meeting-notes",
-        "Notes from Prospective Client Meetings",
-        p("**Sablewood Outdoor Gear Inc.**\n**Notes from meetings with the prospective client**"),
-        p("Prepared by Joan Hartigan, partner, after meetings on October 7 and 14, Year 3."),
-        ol(
-          "**Background.** Sablewood designs and sells camping equipment through 40 retail dealers and its website. It is privately held, with 12 shareholders, and has a $9 million line of credit. Its bank requires annual financial statements audited under GAAS and prepared in accordance with U.S. GAAP.",
-          "**Reason for the change.** Mark Sable, the CEO, says that Corbin Tate CPAs, which audited the Year 1 and Year 2 statements, raised its fee for Year 3 by 30%.",
-          "**Predecessor auditor.** The CEO authorized us to contact Corbin Tate and asked it to answer our questions, except that it should not discuss \"the Year 2 inventory adjustment\", which he called old news.",
-          "**Representations.** Dana Whitlow, the CFO, said that management will not sign a representation letter or any statement acknowledging responsibility for internal control, because \"that is what we pay auditors for.\" The CEO agreed with her when we raised it again on October 14.",
-          "**Inventory and receivables.** The CEO said that our team may not observe the physical inventory at any location or contact dealers to confirm their balances, because it upsets the dealers. Inventory and receivables make up 65% of total assets, and we do not expect any alternative procedures to give us sufficient appropriate evidence about either balance.",
-          "**Staffing.** No one at our firm has audited an outdoor equipment company. We have arranged for a manager with eight years of retail and consumer products experience to transfer from our Denver office for this engagement.",
-        ),
-      ),
       exhibit(
         "predecessor",
         "Reply from Predecessor Auditor",
@@ -703,109 +713,183 @@ export const simulations: TbsQuestion[] = [
           ["Date:", "October 21, Year 3"],
           ["Subject:", "Your inquiries about Sablewood Outdoor Gear Inc."],
         ),
+        p("Sablewood's management has authorized us to respond fully to your inquiries. Our replies follow."),
+        ol(
+          "**Integrity of management.** Nothing came to our attention in our audits of the Year 1 and Year 2 financial statements that caused us to question the integrity of management.",
+          "**Fraud and noncompliance.** We identified no fraud or suspected fraud and no noncompliance with laws and regulations, and we made no communications about such matters to the board of directors.",
+          "**Disagreements.** We had no disagreements with management about accounting principles, auditing procedures, or other significant matters.",
+          "**Internal control.** For Year 2, we communicated one significant deficiency, in the review of dealer credit memos.",
+          "**Reason for the change.** Our understanding is that Sablewood objected to our proposed Year 3 fee, which rose 30% because of additional work on dealer returns.",
+        ),
         p(
-          "Sablewood's management has authorized us to respond to your inquiries. As Mr. Sable requested, we are not able to discuss the inventory adjustment recorded in Year 2. Our replies to your other questions follow.",
+          "Once you have accepted the engagement and Sablewood has authorized it, we will let you review our Year 2 audit documentation, after Sablewood signs our consent and acknowledgment letter.",
+        ),
+      ),
+      exhibit(
+        "draft-letter",
+        "Draft Engagement Letter",
+        p("**Hartigan & Lowe LLP**\n**Draft audit engagement letter: summary of paragraphs**"),
+        p(
+          "Sent to Dana Whitlow, chief financial officer of Sablewood Outdoor Gear Inc., on October 30, Year 3. Addressed to the board of directors and to Mark Sable, chief executive officer.",
         ),
         ol(
-          "**Integrity of management.** In February, Year 3, we told Sablewood's board of directors that the vice president of sales had recorded $260,000 of sales to dealers in the last week of Year 2 for goods that had not been shipped. The entries were reversed before the Year 2 statements were issued. The board took no further action, and the vice president remains in his position.",
-          "**Disagreements.** Apart from the matter we are not able to discuss, we had no disagreements with management about accounting principles, auditing procedures, or other significant matters.",
-          "**Internal control.** We communicated one significant deficiency, in the review of dealer credit memos, for Year 2.",
-          "**Reason for the change.** Our understanding is that Sablewood objected to our proposed Year 3 fee, which rose 30% because of the additional work on dealer returns.",
+          "**Objective and scope.** We will audit Sablewood's financial statements as of and for the year ending December 31, Year 3, prepared in accordance with accounting principles generally accepted in the United States of America (U.S. GAAP). The objectives of our audit are to obtain reasonable assurance about whether the financial statements as a whole are free from material misstatement, whether due to fraud or error, and to issue an auditor's report that includes our opinion.",
+          "**Our responsibilities.** We will conduct the audit in accordance with auditing standards generally accepted in the United States of America (GAAS), exercise professional judgment and maintain professional skepticism throughout, and communicate to you any significant deficiencies and material weaknesses in internal control that we identify.",
+          "**Management's responsibilities.** Management acknowledges and understands that it is responsible for the preparation and fair presentation of the financial statements in accordance with U.S. GAAP; for the design, implementation, and maintenance of internal control relevant to the preparation and fair presentation of financial statements that are free from material misstatement, whether due to fraud or error; and for giving us access to all relevant information, additional information we request, and unrestricted access to persons within Sablewood. Management will provide written representations at the end of the audit.",
+          "**Inherent limitations.** Because of the inherent limitations of an audit, together with the inherent limitations of internal control, an unavoidable risk exists that some material misstatements may not be detected, even though the audit is properly planned and performed in accordance with GAAS.",
+          "**Reporting.** We expect to issue a written report on the financial statements. Circumstances may arise in which our report may differ from its expected form and content based on the results of our audit.",
+          "**Predecessor auditor.** Sablewood will authorize Corbin Tate CPAs to let us review its audit documentation for Year 2 and will sign the consent and acknowledgment letter that Corbin Tate requests.",
+          "**Timing and fees.** Interim work November 16-25, Year 3; year-end fieldwork February 1-26, Year 4; report by March 31, Year 4. A fixed fee of $74,000, billed in three equal parts: at the start of interim work, at the start of year-end fieldwork and on delivery of the report.",
+          "**Agreement.** Please sign and return a copy of this letter to show that it reflects your understanding of, and agreement with, the arrangements for our audit, including our respective responsibilities.",
         ),
-        p(
-          "Once you have accepted the engagement and Sablewood has authorized it, we will make our Year 2 working papers available for your review.",
+      ),
+      exhibit(
+        "cfo-email",
+        "Email from CFO",
+        fields(
+          ["From:", "Dana Whitlow, CFO, Sablewood Outdoor Gear Inc."],
+          ["To:", "Joan Hartigan, Hartigan & Lowe LLP"],
+          ["Date:", "November 3, Year 3"],
+          ["Subject:", "Draft engagement letter"],
         ),
+        p("Joan, Mark and I have been through the draft. Four requests before we sign:"),
+        ol(
+          "**Paragraph 1.** Please delete the words naming U.S. GAAP. Our bank has said it may accept statements on the income tax basis from Year 4 on, and we would rather not sign a new letter if we switch.",
+          "**Paragraph 3.** Please take out the words about internal control. Mark and I will not sign anything that makes management responsible for internal control: in our view, and the board's, controls are what we pay auditors to look at. We told you this at our meeting on November 1, and our answer has not changed.",
+          "**Paragraph 4.** Please delete it. Our bank may read it as your firm hedging before the audit has even started.",
+          "**Paragraph 6.** Please delete it. Whatever you arrange with Corbin Tate is between the two firms, and we will sign their consent letter whenever they send it.",
+        ),
+        p("The timing and the fee in paragraph 7 are fine. We would like to sign by November 10.\nDana"),
       ),
     ],
     body: [
       p(
-        "Your firm, Hartigan & Lowe LLP, has been asked to audit the financial statements of Sablewood Outdoor Gear Inc., a nonissuer, for the year ending December 31, Year 3. Sablewood would replace its current auditor, Corbin Tate CPAs. The partner has met with Sablewood's management and has received Corbin Tate's reply to the firm's inquiries. The firm has not yet decided whether to accept the engagement.",
+        "In October, Year 3, your firm, Hartigan & Lowe LLP, was asked to audit the financial statements of Sablewood Outdoor Gear Inc., a nonissuer, for the year ending December 31, Year 3, replacing Corbin Tate CPAs. Sablewood is privately held, designs camping equipment that it sells through 40 retail dealers and its website, and has a $9 million line of credit. Its bank requires annual financial statements audited under GAAS and prepared in accordance with U.S. GAAP; no law or regulation requires Sablewood to be audited.",
       ),
       p(
-        "**Part 1.** For each step in column A, select in column B whether it is required before the firm accepts the engagement, permitted after acceptance, or not permitted. " +
+        "You are the senior on the engagement, and the partner, Joan Hartigan, has asked you to help with the terms of the engagement, from acceptance through the Year 4 audit.",
+      ),
+      p(
+        "**Part 1.** For each step in column A, select in column B whether the firm is required to take it before accepting the engagement, is permitted to take it, or is not permitted to take it. " +
           ANY_TIMES,
       ),
       grid("predecessor-steps", [500, 330], [
         [head("Step"), head("Requirement")],
         [
-          cell("Ask Sablewood's management to authorize Corbin Tate to respond fully to the firm's inquiries"),
-          predecessorStep(
-            "Required before the firm accepts the engagement",
-            "Before accepting, the successor asks management to authorize the predecessor to respond fully to its inquiries. The predecessor is bound by confidentiality and can answer only with the client's permission.",
-          ),
-        ],
-        [
           cell(
-            "Ask Corbin Tate about its communications to those charged with governance about identified or suspected fraud and noncompliance with laws and regulations",
+            "Ask Corbin Tate about identified or suspected fraud, and noncompliance with laws and regulations, that came to its attention in its audits",
           ),
           predecessorStep(
             "Required before the firm accepts the engagement",
-            "SAS 147 made explicit that the successor's inquiries before acceptance include the predecessor's communications to those charged with governance about fraud and noncompliance with laws and regulations. The successor also documents the inquiries and the replies.",
+            "Before accepting an initial audit, the successor asks management to authorize the predecessor to respond fully, then makes inquiries that bear on the acceptance decision. Since SAS 147, these expressly include identified or suspected fraud and noncompliance with laws and regulations that came to the predecessor's attention, and the successor documents the inquiries and the replies.",
           ),
         ],
         [
-          cell("Review Corbin Tate's Year 2 working papers on inventory and receivables to plan the work on opening balances"),
+          cell("Review Corbin Tate's Year 2 audit documentation on inventory and receivables to plan the work on opening balances"),
           predecessorStep(
-            "Permitted after the firm accepts the engagement, with Sablewood's authorization",
-            "Reviewing the predecessor's working papers helps with opening balances and consistency but is not part of the acceptance decision. It usually happens after acceptance, with the client's authorization, and the predecessor decides which documentation to make available, as Corbin Tate's reply anticipates.",
+            "Permitted after acceptance, with Sablewood's authorization",
+            "Reviewing the predecessor's documentation is one way to obtain evidence about opening balances, not a requirement, and it is not part of the acceptance decision. It comes after acceptance and needs the client's authorization, because the predecessor may not share confidential client information without it, as Corbin Tate's reply says.",
           ),
         ],
         [
-          cell(
-            "State in the firm's report on the Year 3 statements that its opinion on the opening balances is based in part on Corbin Tate's audit",
-          ),
+          cell("State in the report on the Year 3 statements that the firm's opinion on the opening balances relies in part on Corbin Tate's audit"),
           predecessorStep(
             "Not permitted",
-            "What the successor learns from the predecessor may shape its own procedures on opening balances, but the conclusions are the successor's alone. Its report may not refer to the predecessor's report or work as a basis, in part, for its own opinion.",
+            "What the successor learns from the predecessor may shape its own procedures on opening balances, but the conclusions are its own. Its report may not refer to the predecessor's report or work as a basis, in part, for its own opinion.",
           ),
         ],
       ]),
       p(
-        "**Part 2.** Consider each matter in column A on its own, as if it were the only open question about the engagement. Using the exhibits above, select in column B how it affects the firm's decision whether to accept the engagement. " +
+        "**Part 2.** The CFO returned the firm's draft engagement letter with the requests in the CFO's email. For each request in column A, select in column B how the firm should respond. " +
           ANY_TIMES,
       ),
-      grid("acceptance", [400, 430], [
-        [head("Matter"), head("Effect on the acceptance decision")],
+      grid("letter", [360, 470], [
+        [head("Request"), head("Firm's response")],
         [
-          cell("The CFO's statement about representations and internal control (meeting notes, item 4)"),
-          acceptanceEffect(
-            "Do not accept: a precondition for an audit is not present",
-            "Management's acknowledgment of its responsibility for the financial statements, for internal control, and for giving the auditor access, with its agreement to provide written representations, is a precondition for an audit. Management refused even after the partner raised it again, so the firm should not accept unless law or regulation requires it. A review would need the same acknowledgment.",
+          cell("Item 1: delete the words naming U.S. GAAP from paragraph 1"),
+          letterResponse(
+            "Keep the item: GAAS require the letter to include it",
+            "The written terms must identify the applicable financial reporting framework. Sablewood will prepare its Year 3 statements under U.S. GAAP, an acceptable framework, so the precondition is met and the letter names it. If Sablewood later switches to the income tax basis, the terms are revised then; leaving the framework out now is not an option.",
           ),
         ],
         [
-          cell("The CEO's restriction on observing inventory and confirming receivables (meeting notes, item 5)"),
-          acceptanceEffect(
-            "Do not accept: management's restriction would lead to a disclaimer of opinion",
-            "Inventory and receivables are 65% of total assets and no alternative procedures would give evidence about them, so the possible effects of the restriction are material and pervasive and would lead to a disclaimer of opinion. An auditor does not accept an audit whose terms include a limitation that it expects to result in a disclaimer. That rule on scope limitations, not the preconditions (the framework and management's acknowledgment of its responsibilities), is the one that decides this matter.",
+          cell("Item 2: take out the words about internal control in paragraph 3"),
+          letterResponse(
+            "Decline unless management relents: a precondition is missing",
+            "Management's acknowledgment of its responsibility for internal control relevant to the financial statements, along with its responsibility for the statements and for giving the auditor access, is a precondition for an audit. The CFO says management will not give it and that its answer has not changed, so unless management relents, the firm should not accept the engagement: no law or regulation requires Sablewood's audit. Keeping the words in a letter that management will not sign solves nothing.",
           ),
         ],
         [
-          cell("The Year 2 inventory adjustment that Corbin Tate may not discuss (meeting notes, item 3, and the predecessor's reply)"),
-          acceptanceEffect(
-            "Ask management for its reasons, and weigh them in deciding whether to accept",
-            "Sablewood authorized the predecessor to respond but limited the response. When management limits the predecessor's response, the successor asks why and considers the implications in deciding whether to accept. The limit is a warning sign, not proof of a problem, so it does not by itself require declining.",
+          cell("Item 3: delete paragraph 4"),
+          letterResponse(
+            "Keep the item: GAAS require the letter to include it",
+            "The letter must state that, because of the inherent limitations of an audit and of internal control, an unavoidable risk exists that some material misstatements may not be detected, even in an audit properly planned and performed under GAAS. How the bank might read it is no reason to drop a required term. The CFO is asking, not refusing, so the firm explains the requirement and keeps the paragraph.",
           ),
         ],
         [
-          cell("The sales recorded by the vice president of sales (predecessor's reply, item 1)"),
-          acceptanceEffect(
-            "Weigh the matter as evidence about management's integrity in deciding whether to accept",
-            "Sales recorded by an officer for goods never shipped, with no action by the board, bear directly on the integrity of those who manage and govern Sablewood, which is what the inquiry of the predecessor is meant to surface. It is not a precondition: the preconditions concern the framework and management's acknowledgment of its responsibilities.",
+          cell("Item 4: delete paragraph 6"),
+          letterResponse(
+            "Make the change: GAAS do not require the item in the letter",
+            "Arrangements with the predecessor auditor in an initial audit are among the matters a letter may include when relevant, not among the terms GAAS require. The firm can still ask Sablewood to authorize the review of Corbin Tate's documentation, which the CFO says Sablewood will do, without the paragraph. The bank has no say in the terms between the firm and Sablewood.",
+          ),
+        ],
+      ]),
+      p(
+        "**Part 3.** The engagement letter was signed on November 12, Year 3, and the firm reported on the Year 3 financial statements on March 18, Year 4. In October, Year 4, the firm is planning the Year 4 audit. Consider each development in column A on its own, as if it were the only change since the Year 3 audit, and select in column B what the firm should do about the terms of the Year 4 engagement. " +
+          ANY_TIMES,
+      ),
+      grid("recurring", [430, 400], [
+        [head("Development"), head("Terms of the Year 4 engagement")],
+        [
+          cell(
+            "Sablewood's bank has agreed that the Year 4 financial statements may be prepared on the income tax basis instead of U.S. GAAP, and management has decided to make the change.",
+          ),
+          recurringTerms(
+            "Revise the terms and document them in a new written agreement",
+            "The written terms must identify the applicable financial reporting framework, and audited statements on the income tax basis, a special purpose framework, call for a different form of report. When management adopts another framework, the agreed terms have changed, so the firm and Sablewood agree on and document new terms. A reminder of the Year 3 terms would describe the wrong framework and report.",
           ),
         ],
         [
-          cell("The firm's lack of experience with outdoor equipment companies (meeting notes, item 6)"),
-          acceptanceEffect(
-            "Does not prevent the firm from accepting the engagement",
-            "The firm considers whether it has the competence and resources to perform the engagement. Assigning a manager with relevant industry experience gives the team that competence, so this matter does not stand in the way of acceptance.",
+          cell(
+            "Revenue grew 5% in Year 4. Sablewood's owners, management, board, financial reporting framework, and bank requirements are the same as in Year 3.",
+          ),
+          recurringTerms(
+            "Keep the terms; remind management of them and document it",
+            "Nothing that might call for revised terms has happened: no change in ownership, senior management, the framework, or reporting requirements, and 5% growth is not a significant change in the size of the business. On a recurring audit whose terms need not be revised, AU-C 210 still requires the auditor to remind management of the terms, in writing or orally, and to document the reminder.",
           ),
         ],
         [
-          cell("The reason Sablewood is changing auditors (meeting notes, item 2, and the predecessor's reply)"),
-          acceptanceEffect(
-            "Does not prevent the firm from accepting the engagement",
-            "The successor asks the predecessor why the entity is changing auditors. A fee increase, explained the same way by Sablewood and by Corbin Tate, does not suggest a problem with management's integrity or with the predecessor's work.",
+          cell(
+            "An amendment to the credit agreement requires Sablewood to give the bank, with the Year 4 audited statements, a separate report from the auditor on whether anything came to its attention indicating noncompliance with the agreement's financial covenants.",
+          ),
+          recurringTerms(
+            "Revise the terms and document them in a new written agreement",
+            "The terms must refer to the expected form and content of every report the auditor will issue. The covenant compliance report is a new report, required by a change in Sablewood's reporting requirements, so the terms are revised to cover it. The bank uses the reports but is not a party to the engagement, so its signature is not what is needed.",
+          ),
+        ],
+      ]),
+      p(
+        "**Part 4.** In February, Year 5, during year-end fieldwork on the Year 4 audit, Sablewood's CEO asks the firm to change the engagement to a review of the Year 4 financial statements. Consider each set of circumstances in column A on its own, and select in column B how the firm should respond. " +
+          ANY_TIMES,
+      ),
+      grid("change", [400, 430], [
+        [head("Circumstances of the request"), head("Firm's response")],
+        [
+          cell(
+            "In January, Year 5, the bank amended the credit agreement to accept reviewed rather than audited statements for Year 4 and later years. The CEO wants to save fees. The team has found no problems so far.",
+          ),
+          changeResponse(
+            "Agree; document the new terms in writing; the review report does not mention the audit",
+            "A change in circumstances that affects the need for the service, here the bank's decision to accept reviewed statements, is a reasonable justification for the change, and nothing suggests that the request is meant to avoid an unfavorable result. The firm and Sablewood agree on and document the new terms, and the review report refers neither to the original audit engagement nor to procedures performed in it.",
+          ),
+        ],
+        [
+          cell(
+            "Dealers have not replied to confirmation requests for 60% of year-end receivables, and the CEO will not let the team examine the dealers' January, Year 5, remittances. The credit agreement still requires audited statements, and the CEO wants the bank to receive a report without a modified opinion.",
+          ),
+          changeResponse(
+            "Refuse; if Sablewood will not let the audit continue, withdraw and inform the board",
+            "A request to change the engagement to avoid a qualified opinion or a disclaimer, after the auditor could not obtain evidence about receivables, is not reasonably justified, and the bank still needs an audit. If Sablewood will not let the audit continue, the firm withdraws where law or regulation allows, communicates the circumstances to those charged with governance (Sablewood's board), and determines whether it has any obligation to report them to others. A review conclusion modified for receivables would still rest on an unjustified change.",
           ),
         ],
       ]),
@@ -817,7 +901,7 @@ export const simulations: TbsQuestion[] = [
     kind: "tbs",
     id: "TBS-AUD-00005",
     title: "Communicating with those charged with governance: required matters",
-    blueprint: "I-F",
+    blueprint: "I-F-2",
     skill: "Application",
     reference: "/aud/ethics-professional-responsibilities-and-general-principles/communication-with-management-and-governance",
     directions: SCROLL,
@@ -1154,7 +1238,7 @@ export const simulations: TbsQuestion[] = [
     kind: "tbs",
     id: "TBS-AUD-00007",
     title: "Planning the audit: overall audit strategy and audit plan",
-    blueprint: "II-A-1",
+    blueprint: "II-A-2",
     skill: "Application",
     reference: "/aud/audit-planning-and-risk-assessment/planning-the-audit",
     directions: SCROLL,
@@ -1286,108 +1370,188 @@ export const simulations: TbsQuestion[] = [
   {
     kind: "tbs",
     id: "TBS-AUD-00008",
-    title: "COSO internal control framework: components and principles",
-    blueprint: "II-C-1",
+    title: "Entity-level controls and general IT controls: evaluating design and implementation",
+    blueprint: "II-C-2",
     skill: "Application",
     reference: "/aud/internal-control/coso-framework",
     directions: SCROLL,
     exhibits: [
       exhibit(
-        "notes",
-        "Notes from Inquiries and Walkthroughs",
-        p("**Brannock Medical Supply Inc.**\n**Understanding of internal control, Year 4 audit**"),
-        p("Prepared by the audit senior from inquiries of management and the audit committee chair, inspection of documents, and walkthroughs."),
-        ol(
-          "Every employee signs Brannock's code of conduct each year. At each quarterly all-staff meeting, the CEO talks through an ethical dilemma that an employee has faced and how it should be handled.",
-          "The audit committee consists of three directors who are not employees and have no business with Brannock. It meets privately with the internal auditor and with our firm each quarter and questions management about how it designs and runs internal control.",
-          "The board approved an organization chart and a delegation-of-authority policy that set out the reporting lines of each department and the decisions that each level of management may make.",
-          "Each year the CFO leads a workshop with the controller and the sales and purchasing managers on how someone could misstate the financial statements or misappropriate assets at Brannock: the pressures that sales bonuses create, the opportunities that weak segregation leaves open, and the ways management could override controls.",
-          "Before Brannock moved its warehouse system to a new vendor in March, a team from IT and accounting analyzed how the new system and the related changes in staff duties would affect the existing reconciliation and approval controls.",
-          "Before a vendor invoice is paid, an accounts payable clerk agrees it to the purchase order and the receiving report and holds any invoice that does not match.",
-          "Changes to the ERP system's programs need written approval from the IT manager and the controller before they are moved into production, and only the IT security administrator can create user accounts.",
-          "Employees can report concerns about accounting or controls, anonymously if they wish, through a hotline whose reports go directly to the audit committee chair.",
-          "Each quarter the internal auditor tests the key controls at one of Brannock's four distribution centers, so that each center is visited once a year.",
-          "Control deficiencies found by management, the internal auditor, or our firm are entered in a log that shows who is responsible for correcting each one and the target date. The CFO and the audit committee review the log each quarter until each deficiency is corrected.",
+        "memo",
+        "Planning Memo",
+        p("**Brannock Medical Supply Inc.**\n**Year 4 audit: understanding of internal control**"),
+        p("Prepared by the audit senior, October 6, Year 4."),
+        ul(
+          "Brannock distributes medical supplies to clinics and hospitals from four distribution centers. It has 214 employees, and revenue for Year 4 is expected to be about $186 million.",
+          "Brannock's ERP system handles purchasing, sales, inventory, and the general ledger. The vendor's package was modified when it was installed, and Brannock's two-person IT department makes later changes to its programs.",
+          "We plan to rely on the ERP system's automated three-way match in purchasing and to use the system-generated inventory aging report in our work on the inventory reserve. The ERP system is therefore subject to risks arising from the use of IT, and we have identified the general IT controls over it that address unauthorized access, unauthorized program changes, and loss of data.",
+          "We have also identified the entity-level controls listed in the next exhibit. Before we finalize our risk assessment, we will evaluate the design of each identified control and determine whether it has been implemented. We do not plan to test the operating effectiveness of the entity-level controls this year.",
+          "Brannock's public website is hosted by an outside vendor. It describes Brannock's products, takes no orders or payments, and has no connection to the ERP system or to Brannock's network.",
+        ),
+      ),
+      exhibit(
+        "procedures",
+        "Risk Assessment Procedures and Results",
+        p("**Brannock Medical Supply Inc.**\n**Controls: procedures performed and results, Year 4 audit**"),
+        table(
+          ["Ref.", "Control, as described by Brannock", "Procedures performed and results"],
+          [
+            [
+              "E1",
+              "Every employee signs Brannock's code of conduct each January, and at each quarterly all-staff meeting the CEO talks through an ethics case.",
+              "Inquired of the HR director, who said that all 214 employees signed the code in January, Year 4, and that the CEO discussed an ethics case at every quarterly meeting.",
+            ],
+            [
+              "E2",
+              "An audit committee of three directors who are not employees and have no business with Brannock meets each quarter, meets privately with the internal auditor and with our firm, and questions management about internal control.",
+              "Inspected the minutes of the four Year 4 committee meetings, each of which records private sessions with the internal auditor and with our firm and the committee's questions to management, and the directors' Year 4 conflict-of-interest questionnaires, which report no employment or business with Brannock.",
+            ],
+            [
+              "E3",
+              "Each year the CFO leads a workshop with the controller and the sales and purchasing managers to identify the risks of fraud at Brannock, which are recorded in a risk register.",
+              "Inspected the agenda, attendance list, and risk register of the June, Year 4, workshop. The agenda states that the workshop covers theft of inventory and cash and kickbacks from vendors, and that fraudulent financial reporting and management override of controls are outside its scope because the participants are the managers who would be assessed.",
+            ],
+            [
+              "E4",
+              "Control deficiencies are entered in a log with an owner and a target date, and the CFO and the audit committee review the log each quarter until each deficiency is corrected.",
+              "Inspected the log and the committee minutes. The CFO initialed the review of the log in March, Year 4. No later review by the CFO or the committee is recorded, and the six deficiencies logged since April have no owner or target date.",
+            ],
+            [
+              "G1",
+              "Only the IT security administrator can create ERP user accounts or change users' access rights.",
+              "With the IT manager, ran the ERP's user rights report in our presence: only the IT security administrator's account holds the right to create users or change access. Observed the controller try to create a test user; the system refused.",
+            ],
+            [
+              "G2",
+              "Brannock's IT policy requires ERP passwords of at least 12 characters and locks an account after five failed sign-in attempts.",
+              "Inspected the ERP's security settings with the IT manager: the minimum password length is set to 6 characters, and account lockout is turned off.",
+            ],
+            [
+              "G3",
+              "Changes to the ERP programs are approved by the IT manager before they are moved into production.",
+              "Walked through the March, Year 4, change to the pricing program: the IT manager wrote the change, approved it, and moved it into production. No one else reviews or approves the IT manager's changes, and the IT manager writes most of them.",
+            ],
+            [
+              "G4",
+              "The ERP database is backed up each night, and IT restores a backup to a test server each quarter to show that the backups can be used.",
+              "Inspected the IT policy manual, approved by the CFO in January, Year 4, which requires both procedures. The IT manager said that every backup and every restore test in Year 4 was performed.",
+            ],
+            [
+              "G5",
+              "The marketing manager approves each change to the content of Brannock's public website.",
+              "No procedures performed yet.",
+            ],
+          ],
+          { widths: [50, 360, 420] },
         ),
       ),
     ],
     body: [
       p(
-        "Your firm is auditing the financial statements of Brannock Medical Supply Inc., a nonissuer that distributes medical supplies to clinics and hospitals, for the year ending December 31, Year 4. As part of obtaining an understanding of Brannock's internal control, the audit senior documented the observations in the exhibit, organized by the components and principles of the COSO *Internal Control: Integrated Framework* (2013).",
+        "Your firm is auditing the financial statements of Brannock Medical Supply Inc., a nonissuer, for the year ending December 31, Year 4. As part of the risk assessment, the audit senior has documented Brannock's entity-level controls and the general IT controls over its ERP system and has performed the procedures in the exhibits. You are reviewing the work before the team finalizes its assessment of the risks of material misstatement.",
       ),
       p(
-        "For each observation in column A, select in column B the COSO component and principle that it best illustrates. " + ANY_TIMES,
+        "**Part 1.** For each entity-level control in column A, select in column B the component and principle of the COSO *Internal Control: Integrated Framework* (2013) that it addresses. " +
+          ANY_TIMES,
       ),
       grid("coso", [380, 450], [
-        [head("Observation"), head("COSO component and principle")],
+        [head("Entity-level control"), head("COSO component and principle")],
         [
-          cell("1. Annual sign-off on the code of conduct and the CEO's quarterly discussions of ethical dilemmas"),
+          cell("E1. Annual sign-off on the code of conduct and the CEO's quarterly ethics cases"),
           cosoPrinciple(
             "Control environment, Principle 1: commitment to integrity and ethical values",
-            "A code of conduct that employees acknowledge, and a CEO who sets the tone at the top by talking openly about ethics, show the organization's commitment to integrity and ethical values, the first principle of the control environment.",
+            "A code of conduct that employees acknowledge each year, and a CEO who sets the tone at the top by discussing ethics openly, express the organization's commitment to integrity and ethical values, the first principle of the control environment.",
           ),
         ],
         [
-          cell("2. An audit committee of independent directors that meets privately with the auditors and questions management"),
-          cosoPrinciple(
-            "Control environment, Principle 2: board independence and oversight",
-            "Principle 2 is that the board demonstrates independence from management and exercises oversight of the development and performance of internal control. Independent members, private sessions with the auditors, and questioning management are that oversight.",
-          ),
-        ],
-        [
-          cell("3. The organization chart and delegation-of-authority policy"),
-          cosoPrinciple(
-            "Control environment, Principle 3: structures, reporting lines, authorities, and responsibilities",
-            "Management, with board oversight, establishes structures, reporting lines, and appropriate authorities and responsibilities. An approved organization chart and a policy that limits each level's authority do exactly that.",
-          ),
-        ],
-        [
-          cell("4. The CFO's annual workshop on how the statements could be misstated or assets misappropriated"),
+          cell("E3. The CFO's annual fraud risk workshop"),
           cosoPrinciple(
             "Risk assessment, Principle 8: considers the potential for fraud",
-            "Considering incentives and pressures, opportunities, and management override in assessing risks is Principle 8, which looks at the potential for fraud. Principle 7 covers risks to objectives in general, but the workshop is aimed specifically at fraud.",
+            "A workshop on how someone could commit fraud at Brannock is the risk assessment principle that considers the potential for fraud (Principle 8), rather than the identification of risks in general (Principle 7). Its narrow scope bears on its design, in Part 2, not on which principle it serves.",
           ),
         ],
         [
-          cell("5. The analysis of how the new warehouse system would affect existing controls"),
-          cosoPrinciple(
-            "Risk assessment, Principle 9: identifies and assesses significant change",
-            "Principle 9 calls for the organization to identify and assess changes, such as a new system and new duties, that could significantly affect internal control. The team's analysis came before the change, as part of risk assessment.",
-          ),
-        ],
-        [
-          cell("6. The clerk's matching of each invoice to the purchase order and receiving report"),
-          cosoPrinciple(
-            "Control activities, Principle 10: selects and develops control activities",
-            "A three-way match before payment is a transaction-level control activity that reduces the risk of paying for goods not ordered or received, which is Principle 10. It is performed by a clerk, not through general controls over technology.",
-          ),
-        ],
-        [
-          cell("7. Approval of program changes and the restriction on creating user accounts"),
-          cosoPrinciple(
-            "Control activities, Principle 11: general control activities over technology",
-            "Controls over program changes and over access to systems are general control activities over technology, Principle 11. They support the continued proper operation of the ERP system and of the automated controls in it.",
-          ),
-        ],
-        [
-          cell("8. The anonymous hotline to the audit committee chair"),
-          cosoPrinciple(
-            "Information and communication, Principle 14: communicates internally",
-            "A separate line of communication, such as a whistle-blower hotline, that lets employees raise concerns around the normal reporting lines is part of internal communication under Principle 14. Principle 15 covers communication with outside parties, and the hotline is for employees.",
-          ),
-        ],
-        [
-          cell("9. The internal auditor's rotating tests of controls at the distribution centers"),
-          cosoPrinciple(
-            "Monitoring activities, Principle 16: ongoing and separate evaluations",
-            "Periodic tests by someone outside the process are separate evaluations, which along with ongoing evaluations make up Principle 16. They tell management whether the components of internal control are present and functioning.",
-          ),
-        ],
-        [
-          cell("10. The deficiency log reviewed by the CFO and the audit committee until each deficiency is corrected"),
+          cell("E4. The deficiency log and its quarterly review"),
           cosoPrinciple(
             "Monitoring activities, Principle 17: evaluates and communicates deficiencies",
-            "Principle 17 requires deficiencies to be evaluated and communicated in a timely manner to those responsible for corrective action, including senior management and the board, and their correction to be tracked. The log does all three.",
+            "Recording each deficiency with an owner and a target date, and reviewing the log with senior management and the audit committee until each one is corrected, is Principle 17: deficiencies are evaluated and communicated to those responsible for corrective action. Principle 16 covers the evaluations that find the deficiencies.",
+          ),
+        ],
+      ]),
+      p(
+        "**Part 2.** For each entity-level control in column A, select in column B what the procedures and results in the exhibits show about its design and implementation. " +
+          ANY_TIMES,
+      ),
+      grid("entity-level", [380, 450], [
+        [head("Entity-level control"), head("Design and implementation")],
+        [
+          cell("E1. Code of conduct and ethics cases"),
+          designImplementation(
+            "Not yet determined: the procedures do not show it is in use",
+            "The only procedure was an inquiry of the HR director, and inquiry alone does not establish that a control has been implemented. The team should corroborate it, for example by inspecting a sample of signed acknowledgments and the record of the quarterly meetings, before concluding.",
+          ),
+        ],
+        [
+          cell("E2. Audit committee oversight"),
+          designImplementation(
+            "Designed effectively and implemented; no deficiency found",
+            "Members independent of management, private sessions with the internal auditor and with the firm, and questions to management are what board oversight calls for, so the design is effective. The minutes of all four meetings and the directors' questionnaires show that the committee exists and works as described, evidence beyond inquiry.",
+          ),
+        ],
+        [
+          cell("E3. Fraud risk workshop"),
+          designImplementation(
+            "Control deficiency: the control is not designed effectively",
+            "The workshop took place, but by design it leaves out fraudulent financial reporting and management override of controls, the fraud risks most likely to lead to a material misstatement of the statements. A process that excludes them cannot identify them, so the control is not designed effectively, and testing whether it operated would add nothing.",
+          ),
+        ],
+        [
+          cell("E4. Deficiency log and quarterly review"),
+          designImplementation(
+            "Control deficiency: designed effectively but not implemented",
+            "A quarterly review of the log by the CFO and the audit committee, with an owner and a target date for each deficiency, is a sound design. But no review is recorded after March, and the deficiencies logged since April have no owner or date, so the entity is not using the control: it is designed but not implemented.",
+          ),
+        ],
+      ]),
+      p(
+        "**Part 3.** For each IT control in column A, select in column B what the procedures and results in the exhibits show about its design and implementation, or whether no evaluation is needed. " +
+          ANY_TIMES,
+      ),
+      grid("it-controls", [380, 450], [
+        [head("IT control"), head("Design and implementation")],
+        [
+          cell("G1. Creating ERP users and changing access rights"),
+          designImplementation(
+            "Designed effectively and implemented; no deficiency found",
+            "Restricting the right to create users and change access to one administrator addresses the risk of unauthorized access. A report run in the team's presence, and an attempt by another user that the system refused, show that the restriction exists and is in use, which is evidence beyond inquiry.",
+          ),
+        ],
+        [
+          cell("G2. ERP password and lockout settings"),
+          designImplementation(
+            "Control deficiency: designed effectively but not implemented",
+            "Passwords of at least 12 characters, with lockout after five failed attempts, are an appropriate design against unauthorized access. The ERP is set to 6 characters with no lockout, so the policy is not in effect in the system: the control is designed but not implemented.",
+          ),
+        ],
+        [
+          cell("G3. Approving and moving ERP program changes"),
+          designImplementation(
+            "Control deficiency: the control is not designed effectively",
+            "As described, the control lets the IT manager write, approve, and move changes into production, with no one else reviewing them. Nothing would prevent or detect an unauthorized change by the person who makes most of the changes, so the control is not designed effectively. That the walkthrough found it working as described does not cure the design.",
+          ),
+        ],
+        [
+          cell("G4. Nightly backups and quarterly restore tests"),
+          designImplementation(
+            "Not yet determined: the procedures do not show it is in use",
+            "A written policy shows how the controls are designed, not that IT performs them, and the IT manager's statement is inquiry. To determine implementation, the team could inspect the backup job logs and the record of a restore test; until then it has no evidence that the controls are in use.",
+          ),
+        ],
+        [
+          cell("G5. Approving changes to the public website"),
+          designImplementation(
+            "No evaluation needed: not relevant to the financial statements",
+            "The auditor identifies general IT controls for the IT applications that are subject to risks arising from the use of IT, based on the controls it has identified. The website takes no orders or payments and has no connection to the ERP system or the network, so no identified control depends on it, and its content approvals need no evaluation in this audit.",
           ),
         ],
       ]),
@@ -1399,7 +1563,7 @@ export const simulations: TbsQuestion[] = [
     kind: "tbs",
     id: "TBS-AUD-00009",
     title: "General IT controls: classifying controls and evaluating test results",
-    blueprint: "II-C-2",
+    blueprint: "III-D-1",
     skill: "Analysis",
     reference: "/aud/internal-control/information-technology-controls",
     directions: SCROLL,
@@ -1537,7 +1701,7 @@ export const simulations: TbsQuestion[] = [
     kind: "tbs",
     id: "TBS-AUD-00010",
     title: "Preliminary analytical procedures: computing ratios and responding to risk indicators",
-    blueprint: "II-B",
+    blueprint: "II-E",
     skill: "Analysis",
     reference: "/aud/audit-evidence-and-procedures/analytical-procedures",
     directions: SCROLL,

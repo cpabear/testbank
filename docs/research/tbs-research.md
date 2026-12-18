@@ -362,9 +362,15 @@ About 90% of TCP is Application and Analysis (TCP note). Good TBSs:
    and name the tempting wrong answer and why it fails. Do not open with
    praise.
 9. **Skill.** Write at Application or Analysis (AUD may add Evaluation),
-   matching a representative task in the section's blueprint, and record its
-   blueprint code. Analysis means reconciling, reviewing a draft or finding
-   what is wrong, as both retired TBSs do.
+   at a skill the section's blueprint lists for the topic you tag, and record
+   that topic's code. The skill is the skill of the representative task that
+   most of the points test, not something the format decides: a document
+   review can be Application (AUD IV-A, "Determine the appropriate form and
+   content of an auditor's report"), and both retired TBSs are Analysis
+   because their tasks are listed at Analysis (AUD III-A-3, FAR I-A-1). Where
+   a group has topics, tag the topic. `app/data/tbs/blueprint-skills.ts`
+   holds the skills each code lists, and `npm run check-tbs` checks every
+   simulation against it.
 10. **Originality.** Do not copy or closely paraphrase the retired TBSs, the
     sample test or review-course items; build new facts that test the same
     skill.

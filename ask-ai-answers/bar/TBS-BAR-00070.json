@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00070",
+  "hash": "1a4090f28f0a",
+  "answers": [
+    {
+      "id": "TBS-BAR-00070.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "**Part 1: the memo**\n\n| Passage | Answer | Why |\n| --- | --- | --- |\n| Capital assets of $81,900,000, leaving out construction in progress | Revise: add $85,000,000, including land and construction in progress | Nondepreciable capital assets are still capital assets: $134,300,000 - $49,300,000 = $85,000,000. Adding the fleet vehicles here would double count them with the internal service fund line |\n| Subtract unavailable revenue | Revise: add the $1,570,000 | The accrual basis has no availability test, so the deferred property taxes ($1,150,000) and grants ($420,000) are revenue already earned |\n| Taxes levied for fiscal Year 3 stay deferred | Original | Taxes received before the year they are levied for are a deferred inflow on both bases |\n| Add the $300,000 interfund receivable | Delete | Both funds are governmental, so the balances eliminate and change nothing |\n| No accrued interest | Revise: subtract $320,000 | $24,000,000 × 4% × 4/12 for March 1 to June 30 |\n| Subtract $3,400,000 of compensated absences | Revise: subtract $3,140,000 | The $260,000 matured portion is already in General Fund accrued payroll |\n| Pensions | Original | Subtract the net pension liability and deferred inflows, add the deferred outflows |\n| Fleet Services Fund in business-type activities | Revise: add its $4,600,000 net position | An internal service fund serving governmental departments goes in governmental activities |\n| Add the Water Utility Fund | Delete | An enterprise fund is business-type, not governmental |\n\n**Part 2: the statement of net position**\n\n- **Capital assets, net:** $85,000,000 + the Fleet Services Fund's vehicles $3,800,000 = **$88,800,000**. On the face of the statement, the internal service fund's assets are reported line by line in governmental activities.\n- **Total liabilities:** accounts payable $2,330,000 + accrued payroll $1,050,000 + Fleet Services Fund liabilities $700,000 + accrued interest $320,000 + bonds $24,000,000 + premium $900,000 + compensated absences $3,140,000 + net pension liability $18,600,000 = **$51,040,000**. The $300,000 due to other funds is eliminated.\n- **Total deferred inflows:** pensions $1,900,000 + taxes levied for fiscal Year 3 $680,000 = **$2,580,000**.\n- **Total net position:** $9,070,000 + $85,000,000 + $1,570,000 + $4,200,000 + $4,600,000 - $24,000,000 - $900,000 - $320,000 - $3,140,000 - $18,600,000 - $1,900,000 = **$55,580,000**.\n\nCheck: total assets are $11,990,000 + $2,170,000 + $540,000 + $1,500,000 + $88,800,000 = $105,000,000; $105,000,000 + $4,200,000 of deferred outflows - $51,040,000 - $2,580,000 = $55,580,000.",
+      "followups": [
+        "How would the reconciliation show the Fleet Services Fund's vehicles separately?",
+        "Why does the September 1 interest payment not create a larger accrual?",
+        "How much of the bonds is reported as due within one year?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00070.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Two bases, one set of books.** Governmental funds use the current financial resources measurement focus and the modified accrual basis. The government-wide statements use the economic resources focus and the full accrual basis. Most governments keep the funds all year and convert at year-end, adding what the funds leave out and removing what accrual statements would not report.\n\n**Items the funds leave out.**\n\n- **Capital assets** (including land, construction in progress and infrastructure), net of accumulated depreciation.\n- **Long-term liabilities:** bonds and their unamortized premium, compensated absences not yet due, and the net pension liability, along with pension deferred outflows and inflows.\n- **Accrued interest:** the funds record interest when it is due; the accrual basis records it as it accrues. Interest from the last payment date to year-end is a liability.\n\n**Deferred inflows.** In the funds, a receivable that is not collected soon enough to be **available** is offset by unavailable revenue, a deferred inflow. The government-wide statements have no availability test, so that revenue is recognized and the deferred inflow removed. Taxes received before the period they are levied for are different: under GASB 33 the time requirement is not met, so they are a deferred inflow on both bases.\n\n**Compensated absences (GASB 101).** The government-wide liability is all leave earned that is more likely than not to be used or paid. The funds report only the portion that has **matured** (due and payable, such as leave owed to employees who have left). Only the unmatured remainder is a reconciling item.\n\n**Internal service funds.** An internal service fund that serves mainly governmental departments is reported in the governmental activities column. Its assets and liabilities appear line by line in the statement of net position, which is why its vehicles are in capital assets. In the reconciliation, it is usually shown as one line, its net position.\n\n**Eliminations and exclusions.** Receivables and payables between governmental funds are eliminated within governmental activities. **Internal balances** appear only between governmental and business-type activities. Enterprise funds belong in the business-type activities column, and fiduciary funds, such as a custodial fund, are left out of the government-wide statements altogether.",
+      "followups": [
+        "Why is unavailable revenue a reconciling item but taxes levied for next year are not?",
+        "When are internal balances reported in the statement of net position?",
+        "How does GASB 101 measure the compensated absences liability?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00070.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **Total fund balances of $9,070,000** (**Governmental Funds Balance Sheet**), the starting point.\n- **The deferred inflows, line by line:** unavailable property taxes $1,150,000 and grants $420,000 (reversed government-wide), and taxes levied for fiscal Year 3 $680,000 (kept). The note that the grant eligibility requirements were met confirms the grants are earned.\n- **The $300,000 due from and due to other funds,** both inside governmental funds, so eliminated.\n- **The $260,000 of matured leave in General Fund accrued payroll** (note to the balance sheet), which is why only $3,140,000 of the $3,400,000 GASB 101 liability is subtracted (**Year-End Information from the Finance Office**, item 2).\n- **The capital asset schedule,** which excludes the Fleet Services Fund: $85,000,000 net, including $12,400,000 of land and $3,100,000 of construction in progress.\n- **Bond terms:** $24,000,000 at 4% with interest paid March 1 and September 1, and nothing recorded for September 1. Four months of interest, $320,000, has accrued. The $900,000 premium is part of the liability.\n- **Pension amounts:** net pension liability $18,600,000, deferred outflows $4,200,000, deferred inflows $1,900,000.\n- **The Fleet Services Fund serves only governmental departments** (**Other Funds of the City**, item 1), with $1,500,000 of current assets, $3,800,000 of vehicles, $700,000 of liabilities and $4,600,000 of net position.\n\nFacts that change nothing:\n\n- **The Water Utility Fund's $21,700,000.** Business-type activities.\n- **The custodial fund's $2,300,000 for the school district.** Fiduciary, outside the government-wide statements.\n- **The Fleet Services Fund's $2,900,000 of billings.** They affect the statement of activities, not net position.\n- **The $1,600,000 of principal due September 1.** It splits the bonds between due within one year and later, but the total liabilities are the same.\n- **The fund balance classifications** (restricted, assigned, unassigned). Only the total enters the conversion.",
+      "followups": [
+        "Why is only $3,140,000 of compensated absences added?",
+        "Why are the Fleet Services Fund's billings irrelevant to net position?",
+        "Which fact shows the grants were earned by June 30?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00070.tbs-walkthrough": 1,
+    "TBS-BAR-00070.tbs-concepts": 1,
+    "TBS-BAR-00070.tbs-key-facts": 1
+  }
+}

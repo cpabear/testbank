@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00068",
+  "hash": "1b3b580fc57c",
+  "answers": [
+    {
+      "id": "TBS-TCP-00068.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Take the formation and the liquidation separately.\n\n**Formation.** The three transferors together receive all of Tavish's stock, so §351 applies to each of them.\n\n**Corentin's gain: $30,000.** Realized gain is $200,000 - $50,000 = $150,000. He recognizes it only to the extent of the $30,000 of cash.\n\n**Corentin's stock basis: $50,000.** $50,000 basis - $30,000 cash + $30,000 gain.\n\n**Agathe's gain: $50,000.** The mortgage had a business purpose, so it is not boot under §357(b), but under §357(c) liabilities over basis are gain: $190,000 - $140,000. Her stock basis is $140,000 - $190,000 + $50,000 = $0.\n\n**Tavish's basis in the building: $190,000.** $140,000 + $50,000 of gain recognized.\n\n**Liquidation, Plan A.** Duquesne owns 75%, so §332 does not apply.\n\n| Asset | Gain (loss) | Recognized? |\n|---|---:|---|\n| Inventory to Duquesne | $120,000 | Yes, §336 |\n| Equipment to Wilhelmina | 140,000 | Yes, §336 |\n| Land to Duquesne | (150,000) | No: §336(d)(1), non-pro-rata distribution to a related person |\n| **Net recognized** | **260,000** | |\n\n**Duquesne's gain under Plan A: $150,000.** $300,000 + $280,000 + $170,000 = $750,000, less $600,000 of stock basis, under §331.\n\n**Liquidation, Plan B.** After buying 5%, Duquesne owns 80% before the plan is adopted, so §332 and §337 apply to what it receives.\n\n**Merriwether's gain under Plan B: $140,000.** Only the equipment distributed to the minority shareholder: $200,000 - $60,000.\n\n**Duquesne's basis in the land under Plan B: $430,000.** Carryover basis under §334(b), keeping the built-in loss.\n\n**Part 2.**\n- Corentin's gain is **ordinary income, because it is depreciation recapture under §1245**; the $210,000 of depreciation exceeds the $30,000 recognized.\n- If the mortgage had no business purpose, all of it is boot under §357(b): she recognizes the lesser of $190,000 and her $260,000 realized gain, **$190,000**.\n- Recommend **Plan B**: Merriwether recognizes $120,000 less gain and Duquesne recognizes no gain on its stock. Wilhelmina's $140,000 is the same either way.",
+      "followups": [
+        "How would Plan B change if Duquesne bought the 5% after the plan of liquidation was adopted?",
+        "What would Agathe's stock basis be if Tavish had not assumed the mortgage?",
+        "How would a §338(h)(10) election compare with liquidating Merriwether?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00068.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Section 351.** No gain or loss is recognized when property is transferred to a corporation solely for stock if the transferors, as a group, control the corporation (at least 80% of voting power and of each class of stock) immediately after the exchange. Money or other property received (boot) causes gain to be recognized up to the boot. The gain takes its character from the property transferred, so depreciation recapture comes first.\n\n**Basis rules.** The shareholder's stock basis is the basis of the property transferred, less boot and liabilities assumed by the corporation, plus gain recognized. The corporation's basis in the property is the transferor's basis plus gain the transferor recognized.\n\n**Liabilities.** A liability the corporation assumes is generally not boot (§357(a)). Under §357(b), if the principal purpose of the assumption is tax avoidance or lacks a business purpose, all liabilities assumed are treated as money. Under §357(c), if liabilities assumed exceed the transferor's total basis, the excess is gain, even with a business purpose.\n\n**Complete liquidations.** Under §331 a shareholder treats a liquidating distribution as full payment for the stock: gain or loss is value received less stock basis, and the shareholder takes a value basis in the property. Under §336 the corporation recognizes gain and loss as if it sold the property at value, but §336(d)(1) disallows losses on distributions to a related person (more than 50% owner) that are not pro rata or are of disqualified property.\n\n**Subsidiary liquidations.** If a parent owns at least 80% of the vote and value from the adoption of the plan through the final distribution, §332 gives the parent no gain or loss, §337 gives the subsidiary no gain or loss on property it distributes to the parent, and §334(b) carries over the subsidiary's basis and holding period. Tax attributes, such as NOLs and earnings and profits, pass to the parent under §381. Distributions to minority shareholders are still taxed: the subsidiary recognizes gain (but not loss) on them, and the minority shareholders are taxed under §331.",
+      "followups": [
+        "Why is a §357(c) gain recognized even when the transfer has a business purpose?",
+        "How can a parent lose the protection of §332 after the plan is adopted?",
+        "What is disqualified property under §336(d)(1)?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00068.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the task:\n\n- **All of Tavish's stock goes to the three transferors** (formation). The control test is met.\n- **Corentin's equipment: basis $50,000, value $200,000, $210,000 of depreciation, $30,000 of cash** (formation). Gain of $30,000, all §1245 recapture.\n- **Agathe's building: basis $140,000, mortgage $190,000 taken out in 2019 to expand the building** (formation). Business purpose, so only §357(c) applies.\n- **Merriwether's assets: inventory and equipment with gain, land with a $150,000 loss** (balance sheet).\n- **Duquesne's 75% and Wilhelmina's 25%** (balance sheet). Duquesne is below 80% unless it buys more before the plan.\n- **Plan A gives the land only to Duquesne** (memo). A non-pro-rata distribution to a related person, so the loss is disallowed.\n- **Plan B: Duquesne buys 5% before the plan is adopted** (memo). It reaches 80% in time for §332.\n- **Plan B gives the equipment to Wilhelmina** (memo). Merriwether's only recognized gain.\n\nFacts that change nothing:\n\n- **Duquesne's $120,000 cash contribution to Tavish.** It counts toward control but produces no gain.\n- **The final tax reserve.** It is set aside and ignored.\n- **Wilhelmina's own gain.** It is $140,000 under either plan ($28,000 on the sale of 5% and $112,000 in the liquidation under Plan B).\n- **Duquesne's 21% rate.** It changes the size of the saving, not which plan wins.\n\nWhere candidates slip:\n\n- Treating Agathe's mortgage as boot in full when it had a business purpose.\n- Allowing Merriwether the land loss in Plan A.\n- Thinking §337 shelters the gain on property distributed to a minority shareholder.\n- Giving Duquesne a value basis in the land under Plan B.",
+      "followups": [
+        "Would Plan A's land loss be allowed if Merriwether distributed the land to both shareholders pro rata?",
+        "What if Corentin had also received a $10,000 note from Tavish?",
+        "How would the answers change if Merriwether had a large NOL?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00068.tbs-walkthrough": 1,
+    "TBS-TCP-00068.tbs-concepts": 1,
+    "TBS-TCP-00068.tbs-key-facts": 1
+  }
+}

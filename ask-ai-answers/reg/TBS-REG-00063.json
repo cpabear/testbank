@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00063",
+  "hash": "03783a856a93",
+  "answers": [
+    {
+      "id": "TBS-REG-00063.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Lay the **Secured Financing Record** out as a timeline first, then answer each part in order. All dates are 2026.\n\n**Part 1: Westerly's interest in the boat lifts and forklift**\n\nAttachment needs three things, in any order: (1) the secured party gives value, (2) the debtor has rights in the collateral, and (3) the debtor signs a security agreement describing it.\n\n- Rights: Lowmoor has owned the equipment since 2023.\n- Signed agreement: March 9.\n- Value: March 16, the day Westerly approved the line and advanced $450,000. The record stresses there was no earlier commitment, so no value was given before then.\n\nThe last of the three is March 16, so the interest **attached March 16, 2026**.\n\nPerfection by filing happens when the interest attaches and a financing statement is on file. Westerly filed January 8, before attachment, which is allowed, so it was **perfected March 16, 2026**. The January 8 filing date is what counts for priority.\n\n**Part 2: How each interest was perfected**\n\n- **Cove Point's interest in the promissory note: possession.** A negotiable note is an instrument; the lender took possession under Lowmoor's agreement, which both attaches (no signed agreement needed) and perfects.\n- **Inglenook's interest in the kayak: automatic on attachment.** Liesel bought it for her family, so it is consumer goods, and Inglenook financed the price: a purchase money security interest (PMSI) in consumer goods perfects without filing.\n- **Norrland's interest in the diagnostic system: filing.** The system is equipment in Lowmoor's hands, so no automatic perfection; Norrland filed May 21.\n\n**Part 3: First priority on September 1**\n\n- **Boat lifts and forklift: Westerly.** Both interests are perfected by filing; the first to file or perfect wins. Westerly filed January 8 and Yamada January 20, so Westerly is first even though Yamada attached and perfected first.\n- **The seven Fitch boats: Westerly.** A PMSI in inventory gets priority over an earlier filer only if it is perfected when the debtor receives the goods and the earlier secured party receives written notice before then. Fitch filed March 30 and delivered April 1, but Westerly got the notice April 10. The super-priority fails, and the first-to-file rule favors Westerly.\n- **The diagnostic system: Norrland.** A PMSI in equipment beats an earlier filer if perfected within 20 days after the debtor receives the goods. Delivery May 4 plus 17 days is May 21, inside the window. No notice is needed for equipment.\n- **Dr. Basu's boat: Dr. Basu, the buyer, free of every security interest.** She bought from a dealer's showroom in the ordinary course, so she takes free of interests the dealer created, even perfected ones she knew about. Westerly keeps a claim to the $52,000 check as proceeds.",
+      "followups": [
+        "What would change if Westerly had committed to lend on March 9?",
+        "How could Fitch have kept its priority in the boats?",
+        "Could Inglenook lose priority in the kayak to anyone?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00063.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "Article 9 of the UCC governs security interests in personal property. Three ideas carry this simulation.\n\n**Attachment: the interest exists between the parties.** It attaches when all three conditions are met: value given, debtor's rights in the collateral, and either a signed (authenticated) security agreement or the secured party's possession or control under the debtor's agreement. A binding commitment to lend counts as value; an application or an agreement signed without any commitment does not. So the date of attachment is the date of the last element to occur.\n\n**Perfection: the interest is effective against third parties.** The main methods:\n\n| Method | Typical collateral |\n| --- | --- |\n| Filing a financing statement | Almost anything: inventory, equipment, accounts, instruments |\n| Possession | Goods, instruments (such as negotiable notes), money, tangible chattel paper |\n| Control | Deposit accounts, investment property, letter-of-credit rights, electronic chattel paper |\n| Automatic | A PMSI in consumer goods (other than titled vehicles); certain small assignments of accounts |\n\nA financing statement may be filed before attachment, but perfection never precedes attachment.\n\n**Priority: who gets paid first from the collateral.**\n\n- Between perfected interests, the first to file or perfect wins. Filing early protects the lender's place in line even before it lends.\n- A PMSI gets super-priority over an earlier filer if its holder follows the special rules. For **inventory**, it must be perfected when the debtor receives the goods, and the holder must send written notice that the earlier filer receives before then. For **equipment and other goods**, it must be perfected within 20 days after the debtor receives the goods; no notice is required.\n- A **buyer in the ordinary course of business**, someone who buys from a seller in the business of selling goods of that kind, in good faith, takes free of a security interest created by the seller, even a perfected one the buyer knows exists. The secured party's interest continues in the proceeds.\n\n**Collateral classification matters.** The same boat is inventory in the dealer's showroom and consumer goods once a family buys it; the diagnostic system is equipment because the dealer uses it in its service shop. Classification decides the perfection method and the PMSI rule that applies.\n\nIn this task: Westerly's early filing beats Yamada; Fitch's late notice costs it the inventory super-priority; Norrland's timely filing wins the equipment; and Dr. Basu, as an ordinary course buyer, takes her boat free.",
+      "followups": [
+        "What does it mean for a secured party to have control of a deposit account?",
+        "Why is a PMSI in consumer goods perfected without filing?",
+        "When does a buyer of consumer goods take free of a perfected PMSI?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00063.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Secured Financing Record, January 8:** Westerly files first. That filing date beats Yamada (filed January 20) for the equipment and beats Fitch for the boats once Fitch loses its PMSI priority.\n- **March 9 and March 16 entries:** Lowmoor signs on March 9, but Westerly made \"no commitment to lend before\" March 16. Value is the last element, so attachment and perfection both fall on March 16.\n- **January 20 (Yamada):** a non-purchase-money loan against equipment Lowmoor already owned. Without PMSI status, Yamada cannot jump ahead of the earlier filer.\n- **April 1 and April 10 (Fitch):** delivery came before notice. For inventory, notice must reach the earlier filer before the debtor receives the goods, so Fitch's PMSI priority fails.\n- **May 4 and May 21 (Norrland):** 17 days between delivery and filing, within the 20-day equipment window.\n- **June 3 (Cove Point):** possession of a negotiable note, which attaches and perfects without a signed agreement or filing.\n- **Notes from Collateral Review, Basu bullet:** she bought in the dealer's showroom, which makes her a buyer in the ordinary course. Her knowledge of Westerly's financing does not hurt her.\n- **Kayak bullet:** Liesel bought it \"for her family\" from a seller who financed it, so it is a PMSI in consumer goods, perfected automatically.\n- **Notes, first bullet:** the boats are held for sale (inventory); the lifts, forklift and diagnostic system are used in the shop (equipment).\n\n**Facts there only to distract**\n\n- **The sign reading \"Inventory financing provided by Westerly Bank.\"** It tempts you to think knowledge defeats an ordinary course buyer; it does not.\n- **Liesel being president and sole shareholder.** The kayak is hers, not the company's, and her role does not make it business collateral.\n- **Lowmoor's $4,100,000 of sales and the $430,000 balance.** Neither changes attachment, perfection or priority.\n- **The September 1 default.** It fixes when priority is measured but changes no answer.",
+      "followups": [
+        "Would Dr. Basu still win if she had bought the boat from a private seller?",
+        "What if Fitch's notice had reached Westerly on March 31?",
+        "Why doesn't Yamada's earlier attachment give it priority?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00063.tbs-walkthrough": 1,
+    "TBS-REG-00063.tbs-concepts": 1,
+    "TBS-REG-00063.tbs-key-facts": 1
+  }
+}

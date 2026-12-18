@@ -5,6 +5,7 @@ import { reviewSegments, scoreSimulation } from "~/exam/simulation/responses";
 import { parseRichText } from "~/exam/simulation/richtext";
 import type { TbsQuestion } from "~/exam/simulation/types";
 import type { Bank } from "../bank";
+import { BLUEPRINT_SKILLS, SKILL_EXCEPTIONS, SKILL_MARKS } from "./blueprint-skills";
 import { BANNED_CHARACTERS, perfectResponses, strings } from "./check";
 
 /**
@@ -199,6 +200,29 @@ describe.each(files)("simulations in %s", (path, load) => {
     }
   });
 
+  it("name a Blueprint topic that lists the simulation's skill", async () => {
+    const { simulations } = await load();
+    const topics = BLUEPRINT_SKILLS[section];
+    expect(topics, `no Blueprint skills for ${section}`).toBeDefined();
+    for (const s of simulations) {
+      const code = s.blueprint!;
+      const listed = topics[code];
+      if (listed === undefined) {
+        const under = Object.keys(topics).filter((c) => c.startsWith(`${code}-`));
+        const problem = under.length
+          ? `${code} is a group; the Blueprint lists its tasks under ${under.join(", ")}`
+          : `the ${section} Blueprint has no ${code}`;
+        expect.fail(`${s.id}: ${problem}`);
+      }
+      const exception = SKILL_EXCEPTIONS[s.id];
+      if (exception?.blueprint === code && exception.skill === s.skill) continue;
+      expect(
+        listed.split(" "),
+        `${s.id}: the Blueprint lists ${listed} for ${code}, not ${SKILL_MARKS[s.skill!]} (${s.skill})`,
+      ).toContain(SKILL_MARKS[s.skill!]);
+    }
+  });
+
   it("leave no emphasis marker unclosed", async () => {
     const { simulations } = await load();
     const stray = (text: string) => parseRichText(text).some((run) => /\*\*|__/.test(run.text));
@@ -226,5 +250,25 @@ describe("the bank of simulations", () => {
     }
     const repeated = ids.filter((id, i) => ids.indexOf(id) !== i);
     expect(repeated).toEqual([]);
+  });
+
+  it.runIf(!only)("grants skill exceptions only to simulations that still need them", async () => {
+    const byId = new Map<string, TbsQuestion>();
+    for (const [, load] of files) {
+      for (const s of (await load()).simulations) byId.set(s.id, s);
+    }
+    for (const [id, exception] of Object.entries(SKILL_EXCEPTIONS)) {
+      const s = byId.get(id);
+      expect(s, `${id}: no such simulation`).toBeDefined();
+      expect([s!.blueprint, s!.skill], `${id}: the exception was granted for another code or skill`).toEqual([
+        exception.blueprint,
+        exception.skill,
+      ]);
+      const section = id.split("-")[1];
+      const listed = BLUEPRINT_SKILLS[section][exception.blueprint]?.split(" ") ?? [];
+      expect(listed, `${id}: ${exception.blueprint} lists ${exception.skill}, so needs no exception`).not.toContain(
+        SKILL_MARKS[exception.skill],
+      );
+    }
   });
 });

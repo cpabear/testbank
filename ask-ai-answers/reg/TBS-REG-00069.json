@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00069",
+  "hash": "16254d7ba11c",
+  "answers": [
+    {
+      "id": "TBS-REG-00069.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Use the **Income and Expense Summary** for the items, the **Shareholder Records** for the ownership changes, and the **Equity Accounts** for AAA.\n\n**Part 1: Classification**\n\n- **Clementine's health premiums: ordinary business income.** A more-than-2% shareholder-employee's premiums are treated as wages: included in her W-2 and deducted by the corporation in ordinary income. She may then claim the self-employed health insurance deduction herself.\n- **Section 1231 gain on the kiln: separately stated.** Each shareholder nets §1231 items personally, so they cannot be mixed into ordinary income.\n- **The nondeductible half of meals: nondeductible expense.** Reported on Schedule K line 16c and reduces basis and AAA.\n\n**Part 2: Amounts**\n\n**1. Ordinary business income: $365,000.**\n\n| Item | Amount |\n| --- | --- |\n| Gross receipts | $1,480,000 |\n| Cost of goods sold | $(610,000) |\n| Salaries and wages | $(385,000) |\n| Clementine's health premiums | $(12,000) |\n| Rent | $(60,000) |\n| Depreciation | $(45,000) |\n| Meals, 50% of $6,000 | $(3,000) |\n| Ordinary business income | $365,000 |\n\nLeave out §179 expense, contributions, interest, dividends, capital and §1231 gains, the fine and municipal interest.\n\n**2. Kaia's share: $49,000.** Allocate per share, per day. Total share-days: 1,000 × 365 = 365,000, so each share-day carries $365,000 ÷ 365,000 = $1. Clementine is treated as owning the shares on April 30, so Kaia owns 200 shares from May 1 through December 31, 245 days: 200 × 245 = 49,000 share-days, or $49,000.\n\n**3. Clementine's share: $170,000.** January 1 to April 30 is 31 + 28 + 31 + 30 = 120 days at 600 shares: 72,000 share-days. Then 400 shares for 245 days: 98,000. Total 170,000 share-days, or $170,000. (Jonas: 400 × 365 = 146,000, so the three add to 365,000.)\n\n**4. Kaia's long-term capital gain: $980.** $7,300 × 49,000 ÷ 365,000 = $980.\n\n**5. AAA at December 31: $376,860.**\n\n| Item | Amount |\n| --- | --- |\n| Beginning AAA | $120,000 |\n| Ordinary business income | $365,000 |\n| Interest, dividends, capital gain, §1231 gain ($3,650 + $2,190 + $7,300 + $10,950) | $24,090 |\n| Section 179 and contributions ($29,200 + $8,030) | $(37,230) |\n| Nondeductible meals and fine ($3,000 + $2,000) | $(5,000) |\n| Before distributions | $466,860 |\n| Distributions | $(90,000) |\n| Ending AAA | $376,860 |\n\nMunicipal interest goes to the other adjustments account, not AAA. Including it gives $378,685; skipping the nondeductible items gives $381,860.",
+      "followups": [
+        "How would the allocation change if the shareholders had elected to close the books?",
+        "What if Ashgill had accumulated earnings and profits from C corporation years?",
+        "Can AAA go negative from distributions?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00069.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Pass-through reporting.** An S corporation generally pays no income tax. Its income, deductions and credits flow to shareholders on Schedule K-1. Items that could affect a shareholder's tax differently depending on that shareholder's situation are **separately stated**; everything else is lumped into **ordinary business income**.\n\nSeparately stated items include: interest, dividends, capital gains and losses, §1231 gains and losses, §179 expense, charitable contributions, tax-exempt income, nondeductible expenses, and credits. The logic: each has its own limit or netting rule at the shareholder level.\n\n**Shareholder-employees.** A more-than-2% shareholder is treated like a partner for fringe benefits. Health insurance the corporation pays for that shareholder is included in her W-2 wages and deducted by the corporation as compensation. She may then deduct it as self-employed health insurance. Her salary is also deductible and subject to payroll taxes.\n\n**Per-share, per-day allocation.** When ownership changes during the year, each item is divided equally among the days of the year and then among the shares outstanding on each day. On a sale, the seller is treated as owning the shares on the day of the transfer, and the buyer from the next day. When a shareholder's entire interest ends, or when a qualifying disposition such as a sale of 20% or more of the stock occurs, the corporation and the affected shareholders may elect to close the books instead, allocating actual income before and after the date. Clementine's sale of 200 of 1,000 shares could have qualified, but no election was made, so per-share, per-day applies.\n\n**The accumulated adjustments account (AAA).** AAA tracks income taxed to shareholders but not yet distributed. It matters most when the corporation has accumulated earnings and profits from C corporation years, because distributions out of AAA are tax-free (to the extent of basis) while distributions beyond it may be dividends. It is kept even when there is no E&P.\n\nAAA is:\n\n- **increased** by all taxable income items, ordinary and separately stated;\n- **decreased** by losses, deductions (including §179 and contributions) and nondeductible expenses that do not relate to tax-exempt income;\n- then **decreased** by distributions, but not below zero by distributions.\n\nTax-exempt income, such as municipal interest, and the expenses related to it go into the **other adjustments account**, not AAA. This keeps tax-exempt income from being counted as previously taxed income.\n\n**Applying it here.** Ordinary income is $365,000, which spreads at $1 per share-day; the classification shows which items stay outside it; and AAA rises by all taxable income, falls by deductions, nondeductible items and distributions, and ignores municipal interest.",
+      "followups": [
+        "Why does an S corporation track AAA if it never was a C corporation?",
+        "How does a 2% shareholder's health insurance affect her self-employment tax?",
+        "Which shareholders must consent to the election to close the books?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00069.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Shareholder Records:** 1,000 shares; Clementine's 600 drops to 400 on April 30; she is treated as owning the shares that day; no election to close the books. These set per-share, per-day allocation and the 120 and 245-day split.\n- **Clementine is president and works full time:** with 60% (later 40%), she is a more-than-2% shareholder-employee, which makes her health premiums wages.\n- **Income and Expense Summary, health premiums row:** \"included in the wages on her Form W-2\" confirms the treatment.\n- **Meals of $6,000:** half deductible in ordinary income, half nondeductible.\n- **Section 179, contributions, interest, dividends, capital gain and §1231 gain:** all separately stated, but all (except contributions and §179, which reduce it) increase AAA.\n- **Fine of $2,000:** nondeductible; reduces AAA.\n- **Municipal interest of $1,825:** tax-exempt, goes to the other adjustments account.\n- **Equity Accounts:** beginning AAA of $120,000 and $90,000 of distributions.\n\n**Facts there only to distract**\n\n- **Kaia's $210,000 purchase price.** It sets her stock basis, not her share of income.\n- **No accumulated earnings and profits.** It means distributions are tax-free up to basis, but AAA is still computed the same way.\n- **Clementine's $95,000 salary inside the $385,000.** Already in the wage total; do not deduct it again.\n- **\"An S corporation since its formation in 2014.\"** Confirms there is no E&P; no effect on the numbers.\n- **Jonas's unchanged 400 shares.** His share is not asked, though it is a useful check that the share-days total 365,000.\n- **\"Distributions in proportion to shareholdings.\"** Confirms there is no second class of stock problem, which would otherwise threaten the S election.",
+      "followups": [
+        "Would Kaia's share change if she had bought the shares on April 1 instead?",
+        "Where does the municipal interest appear on Kaia's Schedule K-1?",
+        "Why doesn't the §179 deduction go into ordinary business income?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00069.tbs-walkthrough": 1,
+    "TBS-REG-00069.tbs-concepts": 1,
+    "TBS-REG-00069.tbs-key-facts": 1
+  }
+}

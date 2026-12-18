@@ -196,7 +196,7 @@ const equityMethod: TbsQuestion = {
   id: "TBS-FAR-00032",
   title: "Equity method investment: correcting the investment schedule",
   blueprint: "II-E-3",
-  skill: "Analysis",
+  skill: "Application",
   reference: "/far/assets/investments",
   directions: SCROLL,
   exhibits: [
@@ -464,7 +464,7 @@ const intangiblesMemo: TbsQuestion = {
   id: "TBS-FAR-00034",
   title: "Intangible assets: patents, purchased software and cloud computing implementation costs",
   blueprint: "II-F",
-  skill: "Analysis",
+  skill: "Application",
   reference: "/far/assets/intangible-assets",
   directions: SCROLL,
   exhibits: [
@@ -1009,7 +1009,7 @@ const bondsPayable: TbsQuestion = {
   id: "TBS-FAR-00037",
   title: "Bonds payable at a discount: effective interest amortization and carrying amount",
   blueprint: "II-H-1",
-  skill: "Analysis",
+  skill: "Application",
   reference: "/far/liabilities/long-term-liabilities-and-bonds",
   directions: SCROLL,
   exhibits: [
@@ -1151,7 +1151,7 @@ const debtChanges: TbsQuestion = {
   id: "TBS-FAR-00038",
   title: "Debt: extinguishment, modification against extinguishment, and troubled debt restructuring",
   blueprint: "II-H-1",
-  skill: "Analysis",
+  skill: "Application",
   reference: "/far/liabilities/long-term-liabilities-and-bonds",
   directions: SCROLL,
   exhibits: [

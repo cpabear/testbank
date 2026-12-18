@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00061",
+  "hash": "1a9cc3908dfe",
+  "answers": [
+    {
+      "id": "TBS-BAR-00061.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Every ratio here comes from the **Comparative Balance Sheets** and **Comparative Income Statements**, using the conventions in the **Email from CFO**: a ratio that mixes a balance sheet amount with an income statement amount uses the average of the opening and closing balances, and a year has 365 days.\n\n**Part 1: Year 2 ratios before either transaction**\n\n| Ratio | Computation | Result |\n| --- | --- | --- |\n| Days sales outstanding | ($4,600,000 + $7,300,000) ÷ 2 = $5,950,000; $5,950,000 ÷ $47,500,000 × 365 | **45.7** days |\n| Inventory turnover | $33,725,000 ÷ (($5,000,000 + $7,600,000) ÷ 2 = $6,300,000) | **5.35** |\n| Current ratio | $15,950,000 ÷ $11,350,000 | **1.41** |\n| Total liabilities to equity | $19,850,000 ÷ $14,200,000 | **1.40** |\n\nAll sales are on credit, so total net sales is the right sales figure for DSO. Inventory turnover uses cost of goods sold, because inventory is carried at cost.\n\n**Part 2: each transaction on its own**\n\n*Transaction 1* converts the $3,900,000 revolver into a five-year term loan before December 31. Only the $780,000 due in Year 3 stays current: current liabilities become $11,350,000 - $3,900,000 + $780,000 = $8,230,000, and the current ratio is $15,950,000 ÷ $8,230,000 = **1.94**. Total liabilities do not change, so total liabilities to equity stays **1.40**.\n\n*Transaction 2* sells $2,000,000 of receivables for $1,940,000 and uses all the cash to pay suppliers. Current assets fall by $2,000,000 (receivables out, and the cash in goes straight back out), to $13,950,000. Current liabilities fall by $1,940,000, to $9,410,000. Current ratio: $13,950,000 ÷ $9,410,000 = **1.48**. Total liabilities become $17,910,000 and the $60,000 loss cuts equity to $14,140,000, so the ratio is $17,910,000 ÷ $14,140,000 = **1.27**.\n\n**Part 3: interpretation**\n\n- **Covenant cure.** Before the transactions, only the current ratio covenant fails (1.41 against a 1.50 minimum). Total liabilities to equity of 1.40 is inside 1.75, and tangible net worth of $14,200,000 (no intangibles) is above $12,000,000. Transaction 1 lifts the current ratio to 1.94; Transaction 2 only to 1.48. The answer is **Transaction 1 only**.\n- **DSO.** The rise from 37.4 to 45.7 days comes from Doverton's 75-day terms, in place since July 1 and covering about 30% of second-half sales. Sales rose 13%, so a sales decline cannot explain it.\n- **Inventory turnover.** The fall from 6.13 to 5.35 comes from the fourth-quarter build of Lowick inventory, which is not yet being sold. A higher cost of goods sold would raise turnover, not lower it.",
+      "followups": [
+        "Why does refinancing the revolver leave total liabilities to equity unchanged?",
+        "How would DSO change if Winterbourne used year-end receivables?",
+        "What current ratio results if both transactions are completed?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00061.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Liquidity, activity and leverage ratios.** The task uses one ratio from each family a lender watches:\n\n- **Days sales outstanding (DSO)** measures how long receivables take to collect: average receivables ÷ credit sales × 365. A rising DSO ties up cash and can signal looser credit terms or collection problems.\n- **Inventory turnover** measures how many times inventory is sold and replaced: cost of goods sold ÷ average inventory. A falling turnover means more inventory per dollar of cost sold, which also ties up cash.\n- **The current ratio** (current assets ÷ current liabilities) measures short-term liquidity.\n- **Total liabilities to stockholders' equity** measures leverage: how much of the company is financed by creditors.\n\n**Averages versus year-end balances.** When a ratio combines a flow (sales, cost of goods sold) with a balance, averaging the opening and closing balance matches the balance to the whole year. Winterbourne's package does this, so using the year-end receivables (56.1 days) or inventory (4.44) gives a different answer from the one asked for.\n\n**How transactions move ratios.** Two rules do most of the work here:\n\n1. **Classification matters for the current ratio, not for leverage.** Refinancing a current obligation into long-term debt before the balance sheet date moves it out of current liabilities, except the part due within a year. Total liabilities do not change, so total liabilities to equity does not move.\n2. **Paying a current liability with a current asset raises a current ratio above 1.0.** When current assets exceed current liabilities, taking the same amount off both sides raises the ratio. Transaction 2 does this, but by less than it seems, because the receivables given up ($2,000,000) exceed the liabilities paid ($1,940,000), and the $60,000 loss also reduces equity.\n\n**Covenants.** A loan covenant is a contractual test, measured exactly as the agreement says. Gresham tests three items at December 31. A transaction \"cures\" a breach only if, after it, every covenant is met. Transaction 2 improves both ratios but leaves the current ratio below 1.50, so only Transaction 1 cures the breach.\n\n**Interpreting changes.** Ratio analysis asks why a ratio moved. Look for a business event that changes the numerator or the denominator: longer customer terms raise receivables (DSO), and inventory bought for a product not yet on sale raises average inventory without adding cost of goods sold (turnover). Financing choices, such as drawing on the revolver, change the liabilities but not the activity ratios.",
+      "followups": [
+        "Why does paying a liability with a current asset raise a current ratio above 1.0?",
+        "When does refinanced short-term debt count as long-term?",
+        "Why does a higher cost of goods sold raise inventory turnover?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00061.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **The averaging convention and 365-day year** (**Email from CFO**). This is what makes DSO 45.7 and turnover 5.35, rather than 56.1 and 4.44 on year-end balances.\n- **\"All sales are on credit\"** (note to the **Comparative Income Statements**). It lets you use total net sales of $47,500,000 in DSO.\n- **Year 1 and Year 2 balances** of receivables ($4,600,000 and $7,300,000), inventories ($5,000,000 and $7,600,000), current assets ($15,950,000), current liabilities ($11,350,000), total liabilities ($19,850,000) and equity ($14,200,000) (**Comparative Balance Sheets**).\n- **The covenant limits** (**Email from CFO**): current ratio of at least 1.50, total liabilities to equity of no more than 1.75, tangible net worth of at least $12,000,000.\n- **Transaction 1's $780,000 due in Year 3.** It stays current, which is why the current ratio is 1.94, not 2.14.\n- **Transaction 2's terms:** $2,000,000 of receivables, $1,940,000 of cash, all used to pay suppliers, and a $60,000 loss. Each piece moves a different line.\n- **\"Evaluate each one on its own\"** (**Email from CFO**). The answers are for one transaction at a time, not both together.\n- **Doverton's net 75-day terms from July 1 and its 30% share of second-half sales,** and **the October-December build of Lowick inventory for a February launch** (both in the email). These explain the DSO and turnover changes.\n- **\"Winterbourne has no intangible assets\"** (note to the balance sheets). It makes tangible net worth equal to equity, so the third covenant is easy to check.\n\nFacts that change nothing:\n\n- **The $2,150,000 of dividends.** They explain the change in retained earnings but enter no ratio.\n- **The $5,200,000 finishing line and its $4,000,000 term loan.** They explain why long-term debt and PP&E grew, but the ratios use the balances, which already include them.\n- **Last year's ratios** (37.4, 6.13, 1.80, 0.93). They are for comparison in Part 3; no Year 2 computation uses them.\n- **Interest expense, income taxes and net income.** No ratio asked uses them, apart from the loss in Transaction 2, which you are told to treat before tax.",
+      "followups": [
+        "Why is the $780,000 due in Year 3 still a current liability?",
+        "Why do the dividends not affect any ratio in this task?",
+        "How does the averaging convention change the inventory turnover answer?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00061.tbs-walkthrough": 1,
+    "TBS-BAR-00061.tbs-concepts": 1,
+    "TBS-BAR-00061.tbs-key-facts": 1
+  }
+}

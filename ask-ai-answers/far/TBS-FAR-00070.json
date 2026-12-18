@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00070",
+  "hash": "0ac536d3729d",
+  "answers": [
+    {
+      "id": "TBS-FAR-00070.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Start with the **Reporting Calendar** to fix the evaluation period, then classify each event in the **Controller's Log of Events**, and use **Year 2 Ledger Data** for the amounts.\n\n**Part 1**\n\n1. **Evaluation date: March 2, Year 3, when the statements are issued in the Form 10-K.** Vossberg is an SEC filer, so it evaluates through the date its Form 10-K is filed. February 24, the approval date, is the available-to-be-issued date used by entities that are not SEC filers.\n2. **Disclosure of the date: It need not disclose the date through which it evaluated subsequent events.** ASC 855 exempts SEC filers.\n3. **April 14 ruling in the reissued statements: Not recognized; disclosed if needed to keep the statements from being misleading.** Reissued statements do not recognize events between the original issue date and the reissue date unless GAAP or a regulator requires it. The loss belongs to Year 3.\n\n**Part 2**\n\n| Event | Treatment |\n| --- | --- |\n| 1. VS-7 sales, January 18 | Recognized: adjust Year 2 amounts |\n| 2. Northpass rebate report, January 25 | Recognized: adjust Year 2 amounts |\n| 3. Senior notes, February 5 | Nonrecognized: disclose without adjusting Year 2 amounts |\n| 4. Stock split, February 20 | Restate share and per-share amounts retroactively, and disclose |\n| 5. Brennock flood, February 27 | Nonrecognized: disclose without adjusting Year 2 amounts |\n| 6. Sedgefield agreement, March 9 | Neither recognized nor disclosed in the Year 2 statements |\n\nThe competitor's November launch and Year 2 purchases are conditions at year-end; the notes and the flood are new events. Brennock's flood is inside the window only because Vossberg evaluates through March 2. The Sedgefield agreement is after it.\n\n**Part 3**\n\n1. **Inventory write-down: 300,000.** NRV = $780 - $30 = $750. 2,000 units × ($900 - $750).\n2. **Accrued customer rebates: 162,000.** The final report replaces the $140,000 estimate.\n3. **Basic EPS: 1.40.** Pre-tax adjustments -$322,000; after tax -$241,500. Net income $8,641,500 - $241,500 = $8,400,000. Shares restated for the split: 6,000,000. $8,400,000 ÷ 6,000,000 = $1.40.\n\n**Part 4**\n\n| VS-7 inventory | Debit | Credit |\n| --- | --- | --- |\n| Cost of goods sold | 300,000 | |\n| Inventory | | 300,000 |\n\n| Northpass rebate | Debit | Credit |\n| --- | --- | --- |\n| Sales revenue | 22,000 | |\n| Accrued customer rebates | | 22,000 |\n\n**Brennock receivable: No Entry Required.** Brennock was current at year-end; the loss, an estimated $410,000 × 75% = $307,500, is disclosed and recognized in Year 3.",
+      "followups": [
+        "Through what date would Vossberg evaluate events if it were not an SEC filer?",
+        "How would the Brennock event be treated if Brennock had been in financial trouble all of Year 2?",
+        "What would basic EPS be if the stock split had happened after March 2?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00070.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Subsequent events (ASC 855).** Events between the balance sheet date and the date the statements are issued, or available to be issued, are of two types.\n- **Recognized events** give more evidence about conditions that existed at the balance sheet date: a sale after year-end that shows inventory was worth less than cost, a settlement of a claim that arose before year-end, a final figure for an estimate made at year-end. Year-end amounts are adjusted.\n- **Nonrecognized events** arise from conditions that came into being after the balance sheet date: a borrowing, a casualty, a customer's bankruptcy caused by a later disaster, an acquisition. They are disclosed if needed to keep the statements from being misleading, with the nature of the event and an estimate of its effect, but year-end amounts are not changed.\n\n**The evaluation period.** An **SEC filer** evaluates subsequent events through the date the statements are **issued**, widely distributed or filed with the SEC, and need not disclose that date. Every other entity evaluates through the date the statements are **available to be issued**, complete under GAAP with all approvals obtained, and discloses that date and which kind it is.\n\n**Stock splits and dividends.** A stock split or stock dividend after year-end but before issuance is the exception to the nonrecognized rule for share data: shares outstanding and EPS of all periods presented are restated retroactively, and the change is disclosed. Other balances are not adjusted.\n\n**Reissued statements.** When statements are reissued, for example in a registration statement, the entity does not recognize events that occurred between the original issuance and the reissuance unless GAAP or regulatory requirements call for it. It may disclose them to keep the reissued statements from being misleading.\n\n**Related measurement rules.** Inventory under FIFO is carried at the lower of cost and net realizable value, the expected selling price less costs to sell. A volume rebate is variable consideration that reduces revenue. Credit losses are measured on conditions at the reporting date, so a loss caused by a later event belongs to the later period.",
+      "followups": [
+        "How do revised statements differ from reissued statements in ASC 855?",
+        "Is a cash dividend declared after year-end ever recognized in the earlier year?",
+        "What makes financial statements available to be issued?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00070.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **\"an SEC filer\"** (task description) and **Form 10-K filed March 2, Year 3** (Reporting Calendar): the evaluation period ends March 2, and the date need not be disclosed.\n- **Form S-3 on May 18, Year 3**: the statements are reissued, so the April 14 ruling is not recognized in them.\n- **\"a competitor launched a cheaper model in November, Year 2\"; $780 price, $30 commission; 800 units still on hand** (log, January 18): the decline existed at year-end, and all 2,000 units are written down to $750.\n- **\"rebate ... on those purchases is $162,000\"; $140,000 accrued** (log, January 25; Ledger Data): a Year 2 obligation, increased by $22,000.\n- **$40,000,000 of notes issued February 5**: a new transaction, disclosed only.\n- **2-for-1 split on February 20**, **3,000,000 shares outstanding throughout Year 2**: 6,000,000 shares for Year 2 EPS.\n- **Brennock \"had paid on time throughout Year 2\"; flood February 27** (log): a nonrecognized event, inside the March 2 window.\n- **Sedgefield agreement March 9**: after issuance, so neither recognized nor disclosed in the 10-K.\n- **Net income $8,641,500 before adjustments; 25% tax rate** (Ledger Data): adjusted net income of $8,400,000.\n\n**Facts that are only there to distract**\n\n- **February 24 approval and auditor's report date**: the date for entities that are not SEC filers.\n- **February 10 draft completion**: a draft is neither issued nor available to be issued.\n- **The $31.50 closing stock price**: it has no role in basic EPS.\n- **The $410,000 Brennock balance and 25% recovery**: they size the disclosure, not an adjustment.\n- **The $18,000,000 acquisition price**: outside the evaluation period.",
+      "followups": [
+        "Why are the 800 unsold units written down along with the 1,200 sold?",
+        "Which date would decide the Brennock event if Vossberg were a nonissuer?",
+        "Why does the stock split change Year 2 EPS when the notes issue does not change debt?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00070.tbs-walkthrough": 1,
+    "TBS-FAR-00070.tbs-concepts": 1,
+    "TBS-FAR-00070.tbs-key-facts": 1
+  }
+}

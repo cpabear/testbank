@@ -51,13 +51,14 @@ const educationCredit = picker([
   "Neither credit",
 ]);
 
-/* ---- TBS-TCP-00035: Schedule M-3 differences ----------------------------- */
+/* ---- TBS-TCP-00035: consolidated taxable income -------------------------- */
 
-const differenceType = picker([
-  "Temporary difference that creates a deferred tax asset",
-  "Temporary difference that creates a deferred tax liability",
-  "Permanent difference",
-  "No book-tax difference",
+const membership = picker([
+  "Member for all of 2026: include all of its income",
+  "Member for part of 2026: include only its income while a member",
+  "Member: include only Tamsin's ownership share of its income",
+  "Not a member: include only the dividends it pays Tamsin, with a DRD",
+  "Not a member: include none of its income or dividends",
 ]);
 
 /* ---- TBS-TCP-00036: retirement distributions ----------------------------- */
@@ -281,7 +282,7 @@ export const simulations: TbsQuestion[] = [
     id: "TBS-TCP-00032",
     title: "S corporation compliance: reviewing a draft Form 1120-S",
     blueprint: "II-B-2",
-    skill: "Analysis",
+    skill: "Application",
     reference: "/tcp/entity-tax-compliance/s-corporations",
     directions: SCROLL,
     exhibits: [
@@ -465,7 +466,7 @@ export const simulations: TbsQuestion[] = [
     id: "TBS-TCP-00033",
     title: "Trusts: reviewing a Form 1041 memo on classification, income and deductions",
     blueprint: "II-D-2",
-    skill: "Analysis",
+    skill: "Application",
     reference: "/tcp/entity-tax-compliance/trusts",
     directions: SCROLL,
     exhibits: [
@@ -847,110 +848,164 @@ export const simulations: TbsQuestion[] = [
   {
     kind: "tbs",
     id: "TBS-TCP-00035",
-    title: "C corporation compliance: Schedule M-3 book-tax differences",
-    blueprint: "II-A",
+    title: "Consolidated return: a member acquired midyear, intercompany items and the CNOL deduction",
+    blueprint: "II-A-3",
     skill: "Application",
-    reference: "/tcp/entity-tax-compliance/c-corporations",
+    reference: "/tcp/entity-tax-compliance/consolidated-returns",
     directions: SCROLL,
     exhibits: [
       exhibit(
-        "financials",
-        "Selected Financial Data",
-        p("**Tamsin Robotics Inc.**\n**Selected amounts from the audited financial statements, year ended December 31, 2026**"),
+        "structure",
+        "Group Structure",
+        p("**Tamsin Robotics Inc. and related corporations**\n**Stock ownership during 2026**"),
         table(
-          ["Item", "Amount ($)"],
+          ["Corporation", "Owners", "Since"],
           [
-            ["Total assets, December 31, 2026", "14,200,000"],
-            ["Income before income taxes", "1,450,000"],
-            ["Depreciation expense", "210,000"],
-            ["Warranty expense", "45,000"],
-            ["Meals expense", "38,000"],
-            ["Interest income, Clarion County general obligation bonds", "18,000"],
-            ["Research and development expense", "300,000"],
+            ["Tamsin Robotics Inc. (common parent)", "Individual shareholders; no shareholder owns more than 30%", ""],
+            ["Kerrow Precision Parts Inc.", "Tamsin, 100%", "2019"],
+            ["Quillon Sensor Corp.", "Tamsin, 60%; Kerrow, 25%; an unrelated individual, 15% (one class of stock)", "2020"],
+            ["Marrow Creek Freight Inc.", "Tamsin, 100%, bought from the company's two founders for $3,900,000 at the end of the day on June 30, 2026", "June 30, 2026"],
+            ["Ashgrove Coatings Inc.", "Tamsin, stock with 85% of the voting power and 75% of the value; unrelated investors own the rest, including all of a class of nonvoting common stock", "2018"],
           ],
-          { widths: [null, 150], align: ["left", "right"] },
+          { widths: [200, null, 110], align: ["left", "left", "left"] },
+        ),
+        p(
+          "All five are domestic C corporations with calendar tax years. Tamsin has filed consolidated returns since 2019, and its group includes every corporation eligible to join it.",
         ),
       ),
       exhibit(
-        "controller-notes",
-        "Controller's Notes",
-        fields(
-          ["From:", "Priya Halloran, Controller"],
-          ["To:", "Tax manager"],
-          ["Date:", "February 18, 2027"],
-          ["Subject:", "Items for the 2026 Schedule M-3"],
+        "separate",
+        "Separate Taxable Income Worksheet",
+        p("**Tamsin Robotics Inc. group: 2026 taxable income computed as if each corporation filed its own return**"),
+        table(
+          ["Corporation", "Taxable income ($)"],
+          [
+            ["Tamsin Robotics Inc.", "1,046,000"],
+            ["Kerrow Precision Parts Inc.", "310,000"],
+            ["Quillon Sensor Corp.", "95,000"],
+            ["Marrow Creek Freight Inc., January 1 through December 31, 2026", "352,000"],
+          ],
+          { widths: [null, 160], align: ["left", "right"] },
         ),
         ul(
-          "**Depreciation.** Book depreciation is straight-line. Tax depreciation on the assets we placed in service in 2025 is $160,000 under MACRS. In March 2026 we bought and placed in service a new robotic assembly line for $360,000, under a purchase contract signed in February 2026. We are taking 100% bonus depreciation on it and are not electing out.",
-          "**Warranties.** We accrue estimated warranty costs when we sell a robot. In 2026 we accrued $45,000 and paid $28,000 of claims, all for repairs completed in 2026.",
-          "**Meals.** $30,000 is for meals with customers at restaurants during sales visits. The other $8,000 is the cost of free lunches in our on-site cafeteria, which we provide so that engineers stay on the premises during production runs.",
-          "**Research.** The $300,000 is wages and supplies for research and experimental work done in our Ohio lab. Tamsin was incorporated in January 2025, has not elected to capitalize research costs, and does not claim the research credit.",
+          "Each figure leaves out capital gains and losses, the dividends-received deduction and any NOL deduction, and is before any consolidated return adjustment. It includes every other item for 2026, including each intercompany item described in the controller's email when it occurred.",
+          "Tamsin's figure includes the $230,000 of dividends it received in 2026, with no dividends-received deduction.",
+          "Marrow Creek closed its books at the end of the day on June 30, 2026: its taxable income for January 1 through June 30 was $138,000. No election will be made to allocate its 2026 items ratably.",
+        ),
+      ),
+      exhibit(
+        "controller-email",
+        "Email from Group Controller",
+        fields(
+          ["From:", "Group Controller, Tamsin Robotics Inc."],
+          ["To:", "Tax senior"],
+          ["Sent:", "March 2, 2027"],
+          ["Subject:", "Items for the 2026 consolidated return"],
+        ),
+        ol(
+          "**Components.** On the 2025 consolidated return, $52,000 of Kerrow's profit on components still in Tamsin's inventory at December 31, 2025, was deferred. Those components were all used in robots sold to customers in 2026. During 2026, Kerrow sold Tamsin components for $640,000 that cost Kerrow $480,000. At December 31, 2026, components bought from Kerrow in 2026 for $160,000 were still in Tamsin's inventory, as parts or in unsold robots.",
+          "**Freight.** Marrow Creek has delivered Tamsin's robots to customers since 2022 for $8,000 a month. Tamsin paid it $96,000 for 2026, $48,000 in each half of the year, and deducts the charges as a selling expense.",
+          "**Dividends.** Kerrow paid Tamsin a $120,000 dividend in June 2026. Marrow Creek paid its founders a $30,000 dividend in May 2026 and paid Tamsin a $50,000 dividend in November 2026. Ashgrove paid Tamsin a $60,000 dividend in September 2026.",
+          "**Land.** In April 2026, Tamsin sold Quillon a parcel of land it had held as an investment since 2016, for $310,000. Tamsin's basis was $390,000. Quillon still holds the land as an investment.",
+          "**Stock sales.** Tamsin sold stock of an unrelated public company that it had held for four years at a $60,000 long-term capital gain. Quillon sold stock of another unrelated company that it had held for two years at a $25,000 long-term capital loss. In March 2026, Marrow Creek sold investment land at a $20,000 long-term capital gain.",
+          "**Losses carried forward.** The group's 2023 consolidated net operating loss has $1,400,000 left to carry to 2026. None of it is attributable to Marrow Creek, which has no losses of its own to carry forward. The group has no capital loss carryovers.",
         ),
       ),
     ],
     body: [
       p(
-        "Tamsin Robotics Inc., a calendar-year C corporation, designs and builds industrial robots. Because its total assets at the end of 2026 are $10 million or more, it reconciles book income to taxable income on Schedule M-3 of its 2026 Form 1120, which splits each difference into its temporary and permanent parts.",
+        "Tamsin Robotics Inc. is the common parent of an affiliated group that files a consolidated federal income tax return. You are the tax senior preparing the group's 2026 Form 1120. The facts are in the exhibits above.",
       ),
       p(
-        "For each item in column A, select in column B how the item affects the reconciliation, and enter in column C the amount deducted or included on Tamsin's 2026 Form 1120. Enter whole numbers. If an amount is zero, enter a zero. " +
+        "**Part 1.** For each corporation in column A, select in column B how it is treated on the group's 2026 consolidated return. " +
           ANY_TIMES,
       ),
-      grid("m3", [250, 340, 225], [
-        [head("Item"), head("Type of difference"), head("Amount on the 2026 tax return ($)")],
+      grid("members", [330, 490], [
+        [head("Corporation"), head("Treatment")],
         [
-          cell("Depreciation"),
-          differenceType(
-            "Temporary difference that creates a deferred tax liability",
-            "Tax depreciation of $520,000 exceeds book depreciation of $210,000 by $310,000 this year. The assets' tax basis is used up faster than their book basis, so book depreciation will exceed tax depreciation later and taxable income will then be the higher one: a temporary difference that creates a deferred tax liability.",
-          ),
-          num(
-            520000,
-            "$160,000 of MACRS depreciation on the 2025 assets + 100% bonus depreciation on the $360,000 assembly line, acquired after January 19, 2025 = $520,000.",
+          cell("Quillon Sensor Corp."),
+          membership(
+            "Member for all of 2026: include all of its income",
+            "A corporation is a member if members of the group together own stock with at least 80% of its voting power and value. Tamsin's 60% and Kerrow's 25% are combined, because Kerrow is itself a member, for 85%. A member's income is included in full; the 15% outside owner does not reduce it.",
           ),
         ],
         [
-          cell("Warranty costs"),
-          differenceType(
-            "Temporary difference that creates a deferred tax asset",
-            "The books expense estimated warranty costs at the sale, but for tax a warranty cost is deducted only when economic performance occurs, as the repairs are made. The $17,000 accrued but not yet paid will be deducted in a later year, so it is a temporary difference that creates a deferred tax asset.",
-          ),
-          num(
-            28000,
-            "Only the $28,000 of claims paid for repairs completed in 2026 is deductible. The $17,000 left in the warranty liability waits for economic performance.",
+          cell("Marrow Creek Freight Inc."),
+          membership(
+            "Member for part of 2026: include only its income while a member",
+            "Tamsin bought all of Marrow Creek's stock at the end of the day on June 30, so Marrow Creek became a member then and its tax year ended. Its income for January 1 through June 30 goes on its own short-year return, and its income from July 1 on goes on the group's return.",
           ),
         ],
         [
-          cell("Meals"),
-          differenceType(
-            "Permanent difference",
-            "The disallowed part of the meals is never deductible, so the $38,000 - $15,000 = $23,000 difference never reverses: a permanent difference, with no deferred tax.",
+          cell("Ashgrove Coatings Inc."),
+          membership(
+            "Not a member: include only the dividends it pays Tamsin, with a DRD",
+            "Membership needs 80% of the value as well as 80% of the voting power. Tamsin's 75% of the value falls short, and nonvoting common stock is not the plain preferred stock that is left out of the count. Ashgrove files its own return, and its dividend to Tamsin is income from outside the group, eligible for a DRD.",
           ),
+        ],
+      ]),
+      p("**Part 2.** Enter in column B the amount of each item in the group's 2026 consolidated taxable income."),
+      ul(
+        "Enter whole numbers.",
+        "Enter an adjustment that reduces taxable income as a negative number, using a leading minus sign. Enter the dividends-received deduction and the net operating loss deduction as positive amounts.",
+        "If an amount is zero, enter a zero.",
+      ),
+      grid("amounts", [560, 260], [
+        [head("Item"), head("Amount ($)")],
+        [
+          cell("Marrow Creek's taxable income included in the consolidated return"),
           num(
-            15000,
-            "Customer meals are 50% deductible: 50% × $30,000 = $15,000. Starting in 2026, §274(o) disallows all of the cost of meals an employer provides on its premises for its own convenience, so none of the $8,000 of cafeteria lunches is deductible.",
+            214000,
+            "Marrow Creek closed its books, so the group includes its actual income from July 1 through December 31: $352,000 - $138,000 = $214,000. Including the whole $352,000 would reach back before it joined; a ratable split, 184/365 × $352,000 = $177,447, applies only if elected.",
           ),
         ],
         [
-          cell("Interest on the Clarion County bonds"),
-          differenceType(
-            "Permanent difference",
-            "Interest on state and local government bonds is excluded from gross income under §103 and never becomes taxable, so the difference is permanent.",
+          cell("Adjustment for Kerrow's intercompany sales of components"),
+          num(
+            12000,
+            "Kerrow's 2026 gross profit rate is ($640,000 - $480,000) ÷ $640,000 = 25%, so the profit on the $160,000 of components still in Tamsin's inventory, 25% × $160,000 = $40,000, is deferred. The $52,000 deferred from 2025 is taken into account now, because Tamsin sold those components outside the group in 2026: $52,000 - $40,000 = $12,000. Deferring only this year's profit would give -$40,000.",
           ),
+        ],
+        [
+          cell("Adjustment for the freight Marrow Creek charged Tamsin"),
           num(
             0,
-            "The $18,000 is book income but never taxable income, so the tax return includes $0. On Schedule M-3 it is subtracted from book income as a permanent difference.",
+            "For July through December, Tamsin's $48,000 deduction and Marrow Creek's $48,000 of income are both in the group's income and offset. For January through June, Marrow Creek was not a member: its income is on its own return, and Tamsin's deduction for a payment to an outsider stays. Neither half needs an adjustment.",
           ),
         ],
         [
-          cell("Research and development"),
-          differenceType(
-            "No book-tax difference",
-            "For tax years beginning after 2024, §174A lets a corporation deduct domestic research and experimental costs when paid or incurred, just as GAAP expenses them. Tamsin did not elect to capitalize them, claims no research credit, and has no older capitalized costs, so book and tax agree.",
-          ),
+          cell("Adjustment for intercompany dividends"),
           num(
-            300000,
-            "All $300,000 is deducted for 2026. Amortizing it over five years from the middle of the year, as the law required for 2022 through 2024, would have allowed only $30,000, but that rule no longer applies to domestic research.",
+            -170000,
+            "A distribution from one member to another is excluded from the recipient's income: Kerrow's $120,000 and Marrow Creek's November dividend of $50,000, paid while it was a member, for -$170,000. Ashgrove's $60,000 comes from outside the group and stays in income, and the $30,000 Marrow Creek paid its founders never reached the group.",
+          ),
+        ],
+        [
+          cell("Consolidated capital gain net income"),
+          num(
+            35000,
+            "Capital gains and losses are netted on group totals: Tamsin's $60,000 gain less Quillon's $25,000 loss = $35,000. Tamsin's $80,000 loss on the land ($310,000 - $390,000) is deferred while Quillon, a member, holds the land, and Marrow Creek's March gain is on its separate return for the months before it joined.",
+          ),
+        ],
+        [
+          cell("Dividends-received deduction"),
+          num(
+            39000,
+            "Only Ashgrove's dividend is eligible. Tamsin owns at least 20% of Ashgrove, so the deduction is 65% × $60,000 = $39,000, well under 65% of the group's taxable income. Ashgrove is not in Tamsin's affiliated group, so the 100% deduction is not available.",
+          ),
+        ],
+        [
+          cell("Consolidated net operating loss deduction"),
+          num(
+            1202400,
+            "CTI before the NOL deduction is $1,046,000 + $310,000 + $95,000 + $214,000 + $12,000 + $0 - $170,000 + $35,000 - $39,000 = $1,503,000. A CNOL arising after 2017 is deductible only up to 80% of that amount: 80% × $1,503,000 = $1,202,400, less than the $1,400,000 available.",
+          ),
+        ],
+        [
+          cell("Consolidated taxable income"),
+          num(
+            300600,
+            "$1,503,000 - $1,202,400 = $300,600, taxed at 21% for a consolidated tax of $63,126. The other $1,400,000 - $1,202,400 = $197,600 of the CNOL carries forward to 2027.",
           ),
         ],
       ]),
@@ -1441,7 +1496,7 @@ export const simulations: TbsQuestion[] = [
     kind: "tbs",
     id: "TBS-TCP-00039",
     title: "Entity planning: compensation and distributions for owner-employees",
-    blueprint: "III",
+    blueprint: "III-C",
     skill: "Analysis",
     reference: "/tcp/entity-tax-planning/tax-planning-for-s-corporations",
     directions: SCROLL,

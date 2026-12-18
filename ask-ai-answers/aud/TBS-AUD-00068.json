@@ -1,0 +1,47 @@
+{
+  "question": "TBS-AUD-00068",
+  "hash": "0d538601ce27",
+  "answers": [
+    {
+      "id": "TBS-AUD-00068.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Read *Management's Schedule of Legal Matters* for what management says, then the *Status of Letters of Audit Inquiry* for what the team has found. The expected report date, **March 12, Year 3**, matters for timing, and materiality, **$250,000**, matters in Part 3.\n\n**Part 1**\n\n1. **Galbraith & Sole.** Direct reply, effective March 2, ten days before the report date, giving both likelihood (probable) and amount (a range). Answer: **Acceptable as it stands; use the response in evaluating the matter.**\n2. **Linacre & Fenchurch.** Effective January 23, about seven weeks before the report date. A response covers matters only through its effective date. Answer: **Request an updated response from the lawyer, effective close to the date of the auditor's report.**\n3. **Tremaine & Cardew.** Declined in writing and orally, no in-house counsel, no other evidence. A lawyer's refusal is a scope limitation when other procedures cannot fill the gap. Answer: **A scope limitation, since no other evidence is available; the opinion cannot be unmodified.**\n4. **Quigg & Peverell.** Limits to matters given substantive attention and to an agreed $100,000 threshold are normal. Answer: **Acceptable as it stands.**\n5. **The CFO's offer.** Management prepares the letter, but under AU-C 501 the auditor sends it and the reply comes directly to the auditor. Answer: **Not acceptable; the auditor sends the letter, and the lawyer replies directly to the auditor.**\n6. **Mottram payments.** The legal expense account reveals a firm the schedule omits, advising on a state notice. Answer: **Ask management about the matter and send a letter of audit inquiry to that firm as well.**\n\n**Part 2** (ASC 450)\n\n- Counsel says a loss is **probable** and estimates **$420,000 to $960,000** with no better estimate in the range. Accrue the minimum: **$420,000**.\n- Reasonably possible additional loss to disclose: $960,000 less $420,000 = **$540,000**.\n- Durward recorded $250,000, its rejected settlement offer, and the insurer has denied coverage. Adjustment: $420,000 less $250,000 = $170,000.\n\n| Account | Debit | Credit |\n|---|---|---|\n| Loss on litigation | $170,000 | |\n| Accrued litigation liability | | $170,000 |\n\nLegal fees expense is the wrong debit (it is for counsel's services), and no insurance receivable is recorded.\n\n**Part 3**\n\n- **Material but not pervasive, no evidence:** **Qualified opinion because of an inability to obtain sufficient appropriate audit evidence.**\n- **Material and pervasive:** **Disclaimer of opinion.**\n- **Adjustment not recorded:** uncorrected misstatements $170,000 + $110,000 = $280,000, above $250,000, material but not pervasive: **Qualified opinion because of a material misstatement.** An emphasis-of-matter paragraph never cures a misstatement.",
+      "followups": [
+        "What if Galbraith & Sole said it could not estimate the loss at all?",
+        "How would the report change if management refused to let the team contact Tremaine & Cardew?",
+        "Would a $280,000 total still be material if one item understated income?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-AUD-00068.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**The accounting: ASC 450.** A loss contingency is accrued when a loss is **probable** and **reasonably estimable**. The accrual is the best estimate within the range; when no amount in the range is better than any other, it is the **minimum** of the range, and the possible additional loss is disclosed. A reasonably possible loss is disclosed, not accrued; a remote one generally needs neither. Settlement offers and amounts sought by plaintiffs are not the measure of the loss, and an insurance recovery is recognized only if it is probable.\n\n**The audit: AU-C 501.** Management is the primary source of information about litigation, so the auditor corroborates it. The auditor asks management for a list and evaluation of matters, reads minutes and contracts, and examines legal expense accounts and invoices to find every firm the entity used. It then seeks direct communication with each external lawyer through a **letter of audit inquiry**. Management prepares the letter on its letterhead, because the privilege belongs to the client; under AU-C 501 the auditor sends it, and the lawyer replies **directly to the auditor**. (Under PCAOB AS 2505 the auditor asks management to send it.)\n\n**Timing.** The response should be effective close to the report date. A response that is weeks old leaves a gap, so the auditor asks for an update.\n\n**Limits that are fine and limits that are not.** A lawyer may limit the reply to matters given substantive attention, or to matters above a materiality limit that management and the auditor have agreed on and that management has communicated to the lawyer. A lawyer may also say an outcome cannot be predicted, which is an inherent uncertainty to evaluate for disclosure. A **refusal** to furnish information, in writing or orally, is different: it is a scope limitation if the auditor cannot get the evidence another way. Management's refusal to let the auditor contact the lawyer is a scope limitation imposed by management.\n\n**Effect on the report.** A scope limitation with possible effects that are material but not pervasive leads to a qualified opinion; material and pervasive, to a disclaimer. A material misstatement that management will not correct leads to a qualified opinion if not pervasive, or adverse if pervasive. Uncorrected misstatements are evaluated in the aggregate, so a $170,000 litigation shortfall and a $110,000 overstatement elsewhere combine.\n\n**Proposing the entry.** The auditor proposes the adjustment; management records it. The entry debits a loss account and credits the liability, with no effect on cash until settlement.",
+      "followups": [
+        "Why does management prepare the letter of audit inquiry rather than the auditor?",
+        "How is an unasserted claim handled in the letter of audit inquiry?",
+        "When would a lawsuit lead to a going concern paragraph instead?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-AUD-00068.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **\"Expected report date: March 12, Year 3\"** (Status exhibit). Makes March 2 timely and January 23 stale.\n- **\"Replied directly to us\"** (items 1, 2 and 4). Satisfies the direct-response requirement.\n- **\"Declined to respond, in writing or orally\"; \"no in-house counsel\"; \"no other source of evidence\"** (item 3). Every element of a scope limitation that alternative procedures cannot cure.\n- **\"The materiality limit that Durward's management and our engagement partner agreed on and stated in the inquiry letter\"** (item 4). A limit agreed between management and the auditor and communicated in management's letter, so not a limitation on the audit.\n- **\"Send Linacre & Fenchurch the request for an updated response from Durward's office and to forward the reply to us\"** (item 5). Breaks the auditor's control of the letter and the direct reply.\n- **\"Four Year 2 payments to Mottram Environmental Law PLLC\"; \"Mottram is not on management's schedule\"** (item 6). A missing lawyer, and doubt about the CFO's completeness representation.\n- **\"Probable,\" \"$420,000 and $960,000,\" \"no amount within that range is a better estimate\"** (item 1). Accrue $420,000; disclose $540,000.\n- **\"Recorded a $250,000 liability, the amount it offered in settlement\"** (schedule). The starting point for the $170,000 adjustment.\n- **\"Insurer has denied coverage\"** (item 1). No insurance receivable offsets the loss.\n- **Materiality of $250,000** and the **$110,000** other misstatement (Part 3). Together with $170,000 they exceed materiality.\n\n**Facts that change nothing**\n\n- **\"Damages sought $3,200,000\"** (Lockridge). The amount sought is not the measure of loss; the problem is the missing evidence.\n- **The EEOC matter's evaluation, reasonably possible.** Disclosed, not accrued, and it does not change the update request.\n- **Quigg & Peverell's collection suits as gain contingencies.** Not recognized, and the agreed threshold excludes them from the response anyway.\n- **\"Durward's Year 2 fieldwork ran long.\"** Explains why the response is stale; it does not excuse the update.",
+      "followups": [
+        "What if Durward's insurer had agreed to cover half the loss?",
+        "Would a response dated March 11 need updating?",
+        "Why doesn't the $3,200,000 sought affect the accrual?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-AUD-00068.tbs-walkthrough": 1,
+    "TBS-AUD-00068.tbs-concepts": 1,
+    "TBS-AUD-00068.tbs-key-facts": 1
+  }
+}

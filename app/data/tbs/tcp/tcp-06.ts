@@ -769,7 +769,7 @@ const trustTypes: TbsQuestion = {
   kind: "tbs",
   id: "TBS-TCP-00055",
   title: "Types of trusts: grantor trust powers, simple and complex trusts, a simple trust's DNI and the Form 1041 filing test",
-  blueprint: "II-D-1",
+  blueprint: "II-D-2",
   skill: "Application",
   reference: `${compliance}/trusts`,
   directions: SCROLL,

@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00063",
+  "hash": "16493b0b2bd8",
+  "answers": [
+    {
+      "id": "TBS-FAR-00063.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Three exhibits feed three different rules: the **Hosting Arrangement and Implementation Costs** for the cloud computing arrangement, the **Software Purchase Documents** for the Forecaster package, and the **Intangible Asset Register** for the customer list and trademark.\n\n**Part 1**\n\n1. **Implementation costs capitalized: 168,000.** Haverline cannot take possession of the software, so the arrangement is a service contract, but its implementation costs follow the internal-use software stages. Capitalize application development costs: configuration and integration $96,000 + the analysts' payroll for that work $48,000 + testing $24,000 = $168,000. Expense the vendor comparison (preliminary stage, $24,000), data conversion ($15,000), training ($11,000) and allocated overhead ($9,000).\n2. **Amortization for Year 2: 18,000.** Straight-line over the term plus the reasonably certain first renewal, starting when the platform was ready, July 1, Year 2, and ending February 28, Year 7: 56 months. $168,000 × 6/56 = $18,000.\n3. **Forecaster software capitalized: 142,000.** Allocate the $150,000 by relative separate prices: $150,000 × $144,000 ÷ $180,000 = $120,000 for the license. Add the $22,000 installation: $142,000.\n4. **Forecaster amortization: 8,875.** Ready October 1, Year 2; four-year life: $142,000 ÷ 4 × 3/12 = $8,875.\n5. **Customer list impairment: 72,000.** Year 2 amortization $300,000 ÷ 6 = $50,000 brings the carrying amount to $300,000 - $100,000 = $200,000. Undiscounted cash flows of $170,000 are less, so the asset is impaired, and the loss is measured to fair value: $200,000 - $128,000 = $72,000.\n6. **Trademark carrying amount: 250,000.** Indefinite-lived, not amortized, no impairment.\n\n**Part 2.** Choose **In the same line as prepaid hosting fees**. Capitalized implementation costs of a service contract are not an intangible asset.\n\n**Part 3**\n\n1. **Forecaster invoice, October 1:**\n\n| Account | Debit | Credit |\n| --- | --- | --- |\n| Software | 120,000 | |\n| Prepaid maintenance | 20,000 | |\n| Training expense | 10,000 | |\n| Cash | | 150,000 |\n\nMaintenance $24,000 × 150/180 = $20,000; training $12,000 × 150/180 = $10,000.\n\n2. **Implementation cost amortization:**\n\n| Account | Debit | Credit |\n| --- | --- | --- |\n| Hosting service expense | 18,000 | |\n| Capitalized implementation costs | | 18,000 |",
+      "followups": [
+        "What would the implementation cost amortization be if neither renewal were reasonably certain?",
+        "How would the customer list be amortized in Year 3 after the impairment?",
+        "Why is the data conversion cost expensed even though it happened before go-live?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00063.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Cloud computing arrangements.** A hosting arrangement is internal-use software only if the customer may take possession of the software without significant penalty and run it itself. Otherwise it is a service contract: the fees are expensed as the service is received. Its **implementation costs**, however, are treated like internal-use software development costs: preliminary project stage costs are expensed, application development stage costs are capitalized, and post-implementation costs are expensed. Training and data conversion are expensed whenever they occur, even before go-live. Payroll of employees working directly on the project is capitalized; general overhead is not.\n\n**Amortizing implementation costs.** Capitalized implementation costs are amortized straight-line over the term of the hosting arrangement, which includes renewal periods the customer is reasonably certain to exercise, beginning when the module is ready for its intended use. They are presented with prepaid hosting fees on the balance sheet, and the amortization in the same income statement line as the hosting fees. Implementation costs are not an intangible asset because the customer owns no software.\n\n**Purchased software.** Software the entity buys and runs itself is internal-use software. Its cost includes external costs of getting it ready for use, such as installation. When a package bundles a license with maintenance and training, the price is allocated to the elements by relative standalone price; maintenance becomes a prepaid expense, and training is expensed. Amortization starts when the software is ready for use.\n\n**Finite-lived intangibles.** A customer list bought from another company is amortized over its useful life. It is tested for impairment under ASC 360 when events suggest the carrying amount may not be recoverable, such as losing major customers: first compare the carrying amount with undiscounted future cash flows; if it is not recoverable, recognize a loss equal to the excess of carrying amount over fair value. The written-down amount becomes the new cost basis, amortized over the remaining life.\n\n**Indefinite-lived intangibles.** A trademark that can be renewed at little cost, with no factor limiting its life, is indefinite-lived and is not amortized. It is reviewed each period for whether its life is still indefinite and tested for impairment annually.\n\n**Current standards.** The stage-based rules for internal-use software apply on the 2027 exam. ASU 2025-06, which replaces the stages, is not yet testable.",
+      "followups": [
+        "How would the Tavistock costs be treated if Haverline could take the software in-house?",
+        "What happens to an ASC 360 impairment loss if the customer list's fair value later recovers?",
+        "Which events would trigger a reassessment of the trademark's indefinite life?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00063.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **\"Haverline has no right to take possession of it\"** (Hosting exhibit): the arrangement is a service contract, so implementation costs are a prepaid asset, not software.\n- **The cost ledger dates and descriptions** (Hosting exhibit): the January comparison before Tavistock was chosen is preliminary stage; configuration, integration, the analysts' payroll and testing are application development ($168,000); data conversion, training and overhead are expensed.\n- **\"Ready for its intended use: July 1, Year 2\"** and **first renewal reasonably certain, second not** (Hosting exhibit): amortization runs 56 months, July 1, Year 2, to February 28, Year 7.\n- **Separate prices of $144,000, $24,000 and $12,000, total $180,000** (Software Purchase Documents): the basis for allocating the $150,000 price.\n- **Installation by an outside consultant for $22,000** and **ready October 1, Year 2, four-year life**: capitalized, and three months of amortization.\n- **Customer list cost $300,000, 6 years, $50,000 accumulated, Year 2 amortization not recorded** (Register): carrying amount $200,000 before the impairment test.\n- **Undiscounted cash flows $170,000, fair value $128,000** (controller's notes): the list fails recoverability, and the loss is measured to fair value.\n- **Trademark renewable at little cost, no limiting factor, no impairment**: indefinite-lived, kept at $250,000.\n\n**Facts that are only there to distract**\n\n- **The contract's own $130,000 price for the license**: allocation uses separate prices, not the stated contract prices.\n- **The $6,000 monthly hosting fee**: it is expensed as incurred and does not enter the implementation cost asset.\n- **The $640,000 paid to data scientists**: their work produces models sold to clients, not this platform.\n- **The second renewal to February 28, Year 9**: not reasonably certain, so it is not part of the term.",
+      "followups": [
+        "Why is the analysts' payroll capitalized but the IT overhead allocation expensed?",
+        "Would there be an impairment loss if the undiscounted cash flows were $210,000?",
+        "Does the July 1 ready date or the March 1 hosting start date begin amortization?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00063.tbs-walkthrough": 1,
+    "TBS-FAR-00063.tbs-concepts": 1,
+    "TBS-FAR-00063.tbs-key-facts": 1
+  }
+}
