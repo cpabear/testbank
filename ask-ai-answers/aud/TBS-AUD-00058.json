@@ -1,0 +1,47 @@
+{
+  "question": "TBS-AUD-00058",
+  "hash": "0c392667e03f",
+  "answers": [
+    {
+      "id": "TBS-AUD-00058.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Check each underlined passage against the *Physical Inventory Instructions*, the *Observation Notes* and the *Rollforward Data*. The count was on October 31, two months before year end, and the perpetual records are reliable.\n\n1. **Gap between count and year end.** Reliable perpetual records are what make an early count acceptable, but AU-C 501 still requires evidence that changes between the count date and year end were properly recorded. Answer: **we will obtain evidence that changes in inventory between the count and December 31 were properly recorded**. A second full count is not required.\n2. **Floor to tag.** Starting with goods and finding them on tags tests whether everything on hand was recorded. Answer: **original text** (completeness).\n3. **Tag to floor.** Starting with recorded tags and finding the goods tests that what was recorded exists. Tags carry quantities, not prices. Answer: **to test the existence of the inventory recorded**.\n4. **Cutoff.** Inventory cutoff turns on when goods physically moved, so the auditor records the last receiving report and shipping document used before the count. Answer: **we recorded the last receiving report (RR-8841) and the last shipping document (BL-22917)**. The sales invoice number is the wrong document, recording nothing because cutoff is \"tested only at year end\" ignores that the count date needs a cutoff too, and the rollforward data confirm that purchases afterward start at RR-8842.\n5. **Verdant pottery.** Goods held for a consignor belong to the consignor, wherever they sit. The notes confirm they were segregated and not counted. Answer: **properly excluded, because they belong to Verdant Pottery, the consignor**.\n6. **Pinecrest goods.** Goods out on consignment still belong to Alder Creek, and the instructions add $210,000 from the records. The team did not see them, so it needs outside evidence. Answer: **included in inventory; confirm quantities and condition with Pinecrest Nursery**.\n7. **Fertilizer.** Discontinued bags stamped \"Best by June, Year 2\" are a valuation question. Answer: **inquire of management and evaluate whether to write them down to net realizable value**. Alder Creek still owns them, so they are not simply excluded or written off before that evaluation.\n8. **Expected inventory.** Cost of goods sold = $2,300,000 × (1 - 30%) = $1,610,000. $3,860,000 + $1,420,000 - $1,610,000 = **$3,670,000**. Answer: **original text**. Deducting sales at selling price gives $2,980,000; deducting only the margin gives $4,590,000.\n9. **Difference.** $3,742,000 - $3,670,000 = $72,000, more than the $30,000 the audit plan allows without investigation. Answer: **investigate the difference before accepting the December 31 balance**. Performance materiality is the wrong test, and proposing a $72,000 adjustment before finding the cause is premature, because the rollforward is only an expectation built on an average margin.\n10. **Conclusion.** An October 31 observation cannot support \"fairly stated at December 31\" while valuation, the consigned goods and the difference are open. Every version overstates it. Answer: **delete**.\n\n| Passage | Answer |\n|---|---|\n| Gap, tag to floor, cutoff, Verdant, Pinecrest, fertilizer, difference | Revise |\n| Floor to tag, expected amount | Original text |\n| Conclusion | Delete |",
+      "followups": [
+        "What procedures would explain the $72,000 rollforward difference?",
+        "How would the memo change if the count had been on December 31?",
+        "When would an auditor test the cutoff documents recorded at the count?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-AUD-00058.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Observation under AU-C 501.** When inventory is material, the auditor attends the physical count, unless impracticable, to evaluate management's instructions, observe the count procedures, inspect the inventory and perform test counts. The auditor also performs procedures on the final inventory records to see that they reflect the count.\n\n**Directional testing.** Test counts run both ways:\n\n- **Floor to tag (or record)**: starting from physical goods tests **completeness**, whether everything on hand was recorded.\n- **Tag (or record) to floor**: starting from what was recorded tests **existence**, whether the recorded items are really there.\n\nNeither tests pricing; valuation needs cost and net realizable value evidence.\n\n**Counts before year end.** If the count is not at the balance sheet date, the auditor performs procedures to obtain evidence that changes between the count and year end were properly recorded. Reliable perpetual records make an early count acceptable; they do not remove this requirement. A **rollforward** builds an expectation: count + purchases - cost of goods sold. With a stable margin, cost of goods sold = sales × (1 - gross margin %). Differences between the expectation and the records above the threshold the auditor set are investigated before the balance is accepted.\n\n**Cutoff information.** At the count, the auditor records the last receiving and shipping documents used, so that later tests can check that purchases and sales were recorded in the right period. A sales invoice is not the document that shows when goods moved.\n\n**Consignments.** Ownership, not location, decides inclusion. Goods the entity holds for a consignor are excluded, and should be segregated and marked. Goods the entity has shipped out on consignment are included, and because the auditor cannot see them at the count, the auditor usually confirms them with the consignee or observes them there.\n\n**Condition and valuation.** The auditor watches for damaged, obsolete or expired goods. Counting them proves only existence; the auditor then inquires and evaluates whether they must be written down to net realizable value.\n\n**Limits of a conclusion.** Observation gives evidence about existence and condition at the count date. It does not by itself support a conclusion about year-end inventory as a whole.",
+      "followups": [
+        "What should the auditor do if observing the count is impracticable?",
+        "How do test counts differ from the auditor's review of count instructions?",
+        "How is a gross margin rollforward different from a full count rollforward?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-AUD-00058.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **\"took its physical inventory on October 31, Year 2\"** and **perpetual records \"the team has found reliable\"** (body). An early count is acceptable, but the period to December 31 needs evidence.\n- **\"25 items selected on the floor and traced to tags; 25 tags selected and the items located on the floor\"** (*Observation Notes*). Set up the completeness and existence passages.\n- **\"Last receiving report used before the count: RR-8841. Last shipping document: BL-22917\"** (*Observation Notes*). The cutoff information the memo should record.\n- **\"Pottery held for Verdant Pottery Co. on consignment... Do not count it\"** (*Instructions*, item 3) and **\"segregated with orange tags; not counted\"** (*Notes*). Correct exclusion.\n- **\"Goods held on consignment by Pinecrest Nursery... added... from the consignment records ($210,000 at cost)\"** (*Instructions*, item 5). Alder Creek's goods, seen by no one, so confirm with Pinecrest.\n- **\"60 pallets of Grow-Rite fertilizer, a discontinued product... 'Best by June, Year 2'\"** (*Notes*). A net realizable value question.\n- **$3,860,000, $1,420,000, $2,300,000 and 30%** (*Rollforward Data*). Give $3,670,000.\n- **Perpetual records $3,742,000 and the $30,000 investigation threshold** (*Rollforward Data*). The $72,000 difference must be investigated.\n\nFacts that only distract:\n\n- **\"Last sales invoice issued: 77120\"** (*Notes*). The draft uses it, but it is not cutoff evidence for inventory.\n- **\"Performance materiality for the audit is $150,000\"** (*Rollforward Data*). The draft compares the difference with it; the plan's $30,000 threshold is the right test.\n- **\"The warehouse's fire suppression system was inspected\"** (*Notes*). Irrelevant to the count.\n- **The two corrected test count differences and the tag control (4001 to 4812 used, all accounted for).** Show the count went well; they change no passage.\n- **\"no damage noted on the tags\"** (*Notes*). Tempts \"no further work\" on the fertilizer, but the date stamp is what matters.",
+      "followups": [
+        "Would the difference need investigation if the plan's threshold were $80,000?",
+        "What if the Pinecrest goods had been counted by the team at Pinecrest?",
+        "Why does the last sales invoice number not support inventory cutoff?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-AUD-00058.tbs-walkthrough": 1,
+    "TBS-AUD-00058.tbs-concepts": 1,
+    "TBS-AUD-00058.tbs-key-facts": 1
+  }
+}

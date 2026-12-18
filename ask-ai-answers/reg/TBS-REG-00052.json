@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00052",
+  "hash": "1ffca1d85705",
+  "answers": [
+    {
+      "id": "TBS-REG-00052.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The **Revenue Agent's Proposed Adjustments** list the five items and their tax, the **Return Filing History** gives the dates for Part 3, and the **Email from Odile Marchetti** contains her arguments, most of which the rules reject. The body says she has no reasonable cause defense, so the only question for the penalty is whether an exception applies.\n\n**Part 1: adjustments**\n\n1. **Car, $9,600: disallowed; 20% penalty.** A car is listed property, and §274(d) requires adequate records of business use. An estimate of 85% fails, so nothing survives. Not keeping records is negligence, and Form 8275 does not protect an item the taxpayer failed to substantiate.\n2. **Church, $1,800: allowed in full.** The written acknowledgment rule applies to a single contribution of $250 or more. Each $150 check is a separate gift, and a canceled check substantiates it.\n3. **Food bank, $2,000: disallowed; 20% penalty.** One $2,000 gift needs a contemporaneous written acknowledgment; a canceled check is not enough.\n4. **Armoire, $6,800: disallowed; 20% penalty.** Noncash property claimed at over $5,000 needs a qualified appraisal. Odile's own estimate does not count, and without an appraisal the whole deduction is lost.\n5. **Settlement, $12,000: disallowed; no penalty.** She concedes the deduction, but a position disclosed on Form 8275 with a reasonable basis is excluded from the substantial understatement penalty, and the agent found no negligence.\n\n**Part 2: penalty**\n\n20% × ($2,765 + $480 + $1,630) = 20% × $4,875 = **$975**. The agent's figure, 20% × $9,147 = $1,829, wrongly includes the church and the settlement.\n\n**Part 3: assessment periods**\n\n- **2021: no limit.** No return was filed, so the period never started. Counting from the April 18, 2022 due date is the trap, and a substitute return the IRS prepares would not start the period either.\n- **2023: April 15, 2027.** The omitted $70,000 is 28.7% of the $244,000 of gross income stated ($240,000 + $4,000), above 25%, but it was disclosed on an attached statement, so the 3-year period applies. An early return is treated as filed on April 15, 2024.\n- **2024: October 6, 2028.** Overstated deductions are not omitted income, so 3 years run from the actual filing date, which was after the April 15 due date.\n- **2025: June 11, 2029.** A late return starts the 3 years on the day it is filed.",
+      "followups": [
+        "Could Odile still get the food bank deduction by obtaining a letter from the charity now?",
+        "What would change if the omitted retainer had not been disclosed on the 2023 return?",
+        "How long does the IRS have to collect the 2024 tax once it is assessed?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00052.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "Three groups of rules drive this simulation.\n\n**1. Substantiation**\n\n- **Listed property (§274(d)).** Car expenses need adequate records or sufficient corroborating evidence of business use: mileage, dates and purpose. An estimate, however honest, is not enough, so the whole deduction falls.\n- **Cash gifts.** Every cash gift needs a bank record or written communication from the charity. A single gift of $250 or more also needs a contemporaneous written acknowledgment. Separate gifts are tested one at a time, so twelve $150 checks pass where one $2,000 check fails.\n- **Noncash gifts over $5,000.** A qualified appraisal by a qualified appraiser is required (and Form 8283, Section B). The taxpayer's own expertise does not substitute, and failure denies the entire deduction, not just the excess over $5,000.\n\n**2. The accuracy-related penalty (§6662)**\n\nThe 20% penalty applies to the part of an underpayment caused by negligence or a substantial understatement. Two exceptions matter:\n\n- **Adequate disclosure.** A position disclosed on Form 8275 that has a reasonable basis is removed from the understatement, and disclosure also defeats a disregard-of-rules penalty. Disclosure does **not** help when the taxpayer failed to keep adequate records or substantiate the item, which is why it saves the settlement but not the car.\n- **Reasonable cause and good faith.** Ruled out here by the facts.\n\n**3. Statute of limitations on assessment (§6501)**\n\n| Situation | Period |\n|---|---|\n| Normal rule | 3 years from the later of filing or the due date |\n| Gross income omitted exceeds 25% of gross income stated | 6 years |\n| No return, or a fraudulent return | Unlimited |\n\nAn early return is treated as filed on its due date; a late or extended return starts the clock on the date actually filed. Amounts disclosed on the return in a way that tells the IRS their nature and amount are not counted as omitted. For a business, gross income means gross receipts. The 10-year period is for collection after assessment and is a distractor here.",
+      "followups": [
+        "Does disclosing a position on Form 8275 also protect against the substantial understatement test?",
+        "What counts as a contemporaneous written acknowledgment for a charitable gift?",
+        "Why does the 6-year rule use gross receipts rather than net profit for a business?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00052.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Agent's report, item 1:** no mileage log, an 85% estimate, and a Form 8275. The missing records decide both the disallowance and the penalty; the form does not cure missing substantiation.\n- **Item 2:** twelve separate $150 checks with canceled checks. Each gift is under $250, so no acknowledgment is needed.\n- **Item 3:** one $2,000 check and no acknowledgment, which fails the $250 rule.\n- **Item 4:** $6,800 claimed, Odile's own valuation, no appraisal. Over $5,000 means a qualified appraisal is mandatory.\n- **Item 5:** disclosed on Form 8275 with a reasonable basis and no negligence, so it leaves the penalty base. Her email concedes the adjustment itself.\n- **Body:** no reasonable cause defense, so every other disallowed item carries the 20% penalty.\n- **Filing history, 2021:** not filed, so assessment is unlimited.\n- **2023 row:** $240,000 of receipts plus $4,000 of interest stated, $70,000 left out but described on an attached statement, filed early on February 26, 2024.\n- **2024 row:** extended to October 15 but filed October 6, 2025; the agent proposes no income change, so only deductions are at issue.\n- **2025 row:** filed late on June 11, 2026.\n- **Note below the table:** no fraud and no extension agreements, which rules out the other unlimited and extended periods.\n\n**Facts there only to distract**\n\n- **Odile's expertise as a designer.** It does not replace a qualified appraisal.\n- **Her honest belief that she used the car for business.** Credibility is not a record.\n- **The $38,000 of 2021 profit.** The amount does not affect the unlimited period.\n- **The balance paid with the 2025 return and her LLC plans.** Neither affects any answer.\n- **The agent's $9,147 total.** It is the base for a penalty that is partly wrong.",
+      "followups": [
+        "Would the 2023 answer change if the retainer statement had not given the amount?",
+        "If Odile files her 2021 return next month, when would the assessment period end?",
+        "Why is the extended due date irrelevant to the 2024 period?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00052.tbs-walkthrough": 1,
+    "TBS-REG-00052.tbs-concepts": 1,
+    "TBS-REG-00052.tbs-key-facts": 1
+  }
+}

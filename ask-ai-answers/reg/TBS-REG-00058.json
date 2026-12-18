@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00058",
+  "hash": "0fa0c53352bc",
+  "answers": [
+    {
+      "id": "TBS-REG-00058.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The **Operations by State** memo describes what Brightwater does in each state, the **Factor and Income Data** exhibit gives the numbers, and **Statutes and State Rules** supplies P.L. 86-272, the nexus thresholds and State A's formula.\n\n**Part 1: net income tax nexus**\n\n- **State B: not taxable, protected by P.L. 86-272.** Sales of $2,000,000 exceed the $500,000 threshold, so B has nexus, but the representative only solicits orders for pumps, and every order is approved in State A and shipped from State A. The federal statute still bars the tax.\n- **State C: taxable, activities go beyond soliciting orders.** Collecting past-due accounts and repairing pumps from a rented shop are listed unprotected activities.\n- **State D: not taxable, protected by P.L. 86-272.** Ridgeline is an independent contractor (commissions, five principals). Under subsection (c), its solicitation and even its office in State D are not Brightwater's activities, and orders are approved and filled from State A.\n- **State E: taxable, P.L. 86-272 does not cover what is sold.** Design services are not tangible personal property, and the $800,000 of receipts exceed the threshold.\n\n**Part 2: State B sales tax**\n\n**Must register and collect.** Under *Wayfair*, B can require a remote seller with over $100,000 of sales to collect. P.L. 86-272 covers only net income taxes, and the customers use the pumps in their plants, so the sales are not for resale.\n\n**Part 3: State A amounts**\n\n- **Property factor: 96.00.** The shop's rent × 8 = $240,000. The investment land produces nonbusiness income and is excluded. $7,680,000 ÷ ($7,760,000 + $240,000) = $7,680,000 ÷ $8,000,000 = **96.00%**.\n- **Sales factor: 60.00.** Everywhere: $13,200,000 + $800,000 = $14,000,000. State A: its own $5,000,000 plus the pumps shipped from State A into B ($2,000,000) and D ($1,400,000), where Brightwater is not taxable, which are thrown back: $8,400,000 ÷ $14,000,000 = **60.00%**. Services go to State E under market-based sourcing.\n- **Apportionment: 76.50.** Payroll is $3,600,000 ÷ $4,000,000 = 90%; Ridgeline's commissions are not employee compensation. (25% × 96%) + (25% × 90%) + (50% × 60%) = 24.00% + 22.50% + 30.00% = **76.50%**.\n- **Apportioned business income: 3,672,000.** Business income: $5,010,000 - $150,000 bond interest - $60,000 land rent = $4,800,000. × 76.5% = **$3,672,000**.\n- **State A taxable income: 3,822,000.** Add the $150,000 of nonbusiness interest, allocated to the commercial domicile; the land rent goes to State C.",
+      "followups": [
+        "How would the sales factor change if State A had no throwback rule?",
+        "Would Brightwater lose protection in State D if Ridgeline worked only for Brightwater?",
+        "How would State C tax the $60,000 of rent from the investment land?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00058.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Nexus for net income taxes**\n\nA state may tax a corporation's income only if it has nexus. Physical presence (property, employees) creates nexus, and many states now also use **economic or factor-presence nexus**, such as more than $500,000 of sales.\n\n**Public Law 86-272** then limits what a state can do even when it has nexus. It bars a **net income tax** if the company's only activity in the state is **soliciting orders for tangible personal property**, with orders sent outside the state for approval and filled by shipment from outside the state. Key points:\n\n- Activities beyond solicitation, such as collecting accounts, repairs, installation, approving credit, or keeping inventory or an office, remove the protection.\n- **Independent contractors** may solicit, sell and even keep an office in the state without costing the principal its protection. An independent contractor represents more than one principal and holds itself out as such.\n- The statute does **not** cover services, intangibles or real property, and it does not limit sales taxes or gross receipts taxes.\n\n**Sales tax nexus**\n\nSince *South Dakota v. Wayfair* (2018), states may require remote sellers to collect sales tax once their sales exceed an economic threshold, commonly $100,000. P.L. 86-272 offers no help.\n\n**Allocation and apportionment (UDITPA)**\n\n- **Nonbusiness income** is allocated: interest and dividends to the commercial domicile, rent to the state where the property is.\n- **Business income** is apportioned by a formula. State A weights property 25%, payroll 25% and sales 50%.\n- **Property factor:** owned property at original cost, rented property at 8 × annual rent, only property used to produce business income.\n- **Payroll factor:** compensation to employees only.\n- **Sales factor:** goods are sourced to the state of delivery; services, under market-based sourcing, to where the customer receives the benefit. A **throwback rule** returns sales shipped from the state into a state where the taxpayer is not taxable to the numerator of the origin state, so the income does not escape tax.\n\nState taxable income = apportioned business income + nonbusiness income allocated to the state.",
+      "followups": [
+        "What activities did the Supreme Court treat as de minimis in Wisconsin v. Wrigley?",
+        "How does a throwout rule differ from a throwback rule?",
+        "Why do many states now use a single sales factor formula?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00058.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Memo, first paragraph:** Brightwater is incorporated in State A. Subsection (b) denies the protection only in the state of incorporation, so it remains available in States B and D.\n- **Memo, State B:** solicitation only, no authority to approve, no property; orders approved and shipped from State A. Protected.\n- **Memo, State C:** representatives collect past-due accounts, and a technician repairs pumps from a rented shop. Unprotected.\n- **Memo, State D:** Ridgeline is paid commissions, represents four other manufacturers, and keeps its own office. That makes it an independent contractor under subsection (c).\n- **Memo, State E:** design services only, delivered from State A. Not tangible personal property.\n- **Nexus standards:** $500,000 income tax threshold and $100,000 sales tax threshold; B does not exempt sales of equipment used in plants.\n- **Factor data:** $30,000 of annual rent (× 8), $300,000 of investment land (excluded), $84,000 of commissions (excluded from payroll), and sales by state of delivery.\n- **State A rules:** 25/25/50 weighting, throwback for goods shipped from State A, market-based sourcing for services, and the allocation rules for interest and rent.\n- **Income paragraph:** $150,000 of bond interest and $60,000 of land rent are nonbusiness.\n\n**Facts there only to distract**\n\n- **Federal income tax of $1,052,100.** Not part of State A's computation here.\n- **Plans for a State B sales office next year.** That would end the protection in 2027, not 2026.\n- **The B representative living in State A.** Her pay is in State A's payroll either way.\n- **Sales above the $500,000 threshold in B and D.** Economic nexus does not override P.L. 86-272.\n- **The $80,000 of owned property in State C.** Included in the property factor, but C is taxable for other reasons.",
+      "followups": [
+        "If Brightwater opened the State B sales office in 2026, how would the sales factor change?",
+        "Why are Ridgeline's commissions excluded from the payroll factor?",
+        "Would shipping the State D pumps from a State D warehouse change the answers?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00058.tbs-walkthrough": 1,
+    "TBS-REG-00058.tbs-concepts": 1,
+    "TBS-REG-00058.tbs-key-facts": 1
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00057",
+  "hash": "1227ee5a01ff",
+  "answers": [
+    {
+      "id": "TBS-BAR-00057.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Review each underlined passage against two sets of rules: governmental funds use the current financial resources focus and record no long-term debt, while the government-wide statements use the economic resources focus and report every long-term liability.\n\n**Governmental funds**\n\n1. **Fund issue.** The capital projects fund records no liability. The face amount and premium are other financing sources ($8,000,000 + $160,000 = $8,160,000) and the $90,000 withheld by the underwriter is an expenditure: $8,160,000 - $90,000 = the $8,070,000 received. Choose the revision with **other financing sources of $8,160,000 and an expenditure of $90,000**.\n2. **Fund interest.** Debt service is normally an expenditure when due, but Wyckham provided resources in December for interest due January 1, within one month, and its policy is to report it then. Six months of interest is $8,000,000 × 4% × 6/12 = $160,000. Keep the **[Original text]**.\n\n**Government-wide statements**\n\n3. **Interest expense.** Accrue six months of interest and amortize the premium for six months: $160,000 - ($8,000 × 6/12) = **$156,000**.\n4. **Issuance costs.** Under GASB, issuance costs other than prepaid insurance are **expensed in Year 2**, not deferred or netted against the premium.\n5. **Carrying amount.** Face plus unamortized premium: $8,000,000 + ($160,000 - $4,000) = **$8,156,000**.\n\n**Other long-term liabilities** (from the **Schedule of Long-Term Obligations**)\n\n6. **Water plant bonds.** The activity that will repay a debt decides its category. Water charges repay these bonds, so they belong in the **water utility fund and business-type activities**, despite the city's full faith and credit.\n7. **Net pension liability.** A general long-term liability, reported **only government-wide**, not in any governmental fund.\n8. **Compensated absences.** None of the leave had matured, so the fund reports nothing; the $1,400,000 is reported **only government-wide**.\n9. **Debt service fund cash.** Resources set aside to repay debt are assets and never reduce the liability. No alternative is a correct statement, so choose **[Delete Text]**.\n\n**Summary**\n\n10. **Total and current portion.** Keep the **[Original text]**:\n\n| Liability | Amount | Due within one year |\n| --- | --- | --- |\n| New bonds | $8,156,000 | $400,000 |\n| Library bonds, $3,000,000 - $45,000 | 2,955,000 | 300,000 |\n| Compensated absences | 1,400,000 | 500,000 |\n| Net pension liability, governmental share | 6,200,000 | |\n| **Total** | **$18,711,000** | **$1,200,000** |\n\nThe water plant bonds, revenue bonds and the utility's pension share are business-type. Accrued interest of $160,000 is a separate liability, not part of the current portion.\n\n**Exam technique:** for each sentence, ask first which statement it describes, fund or government-wide, then apply that measurement focus.",
+      "followups": [
+        "How would a bond discount be reported in the capital projects fund?",
+        "What if the city had not provided resources for the January 1 payment?",
+        "How is the reconciliation of fund balance to net position affected by the new bonds?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00057.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests **general long-term liabilities**: how a government's long-term debt and other obligations are reported in its governmental funds and in its government-wide statements.\n\n**General versus proprietary.** General long-term liabilities belong to governmental activities: general obligation bonds repaid from taxes, compensated absences of general employees, the governmental share of the net pension liability, and similar items. Proprietary long-term liabilities belong to business-type activities and are reported in the enterprise fund as well as government-wide. The deciding question is which activity will repay the debt, not how it is secured. General obligation bonds backed by the city's taxing power but repaid from water charges are proprietary.\n\n**Governmental funds: current financial resources.** A governmental fund reports a long-term liability only when an amount matures, that is, becomes due and payable. So:\n\n- bond proceeds and premiums are **other financing sources**, a discount is an other financing use, and issuance costs are **expenditures**;\n- principal and interest are **expenditures when due**, with one option: if the government has provided resources to the debt service fund during the year for debt service due early in the next year, no more than one month after year-end, it may report the expenditure and a liability in the year it provided the resources;\n- compensated absences are a fund liability only when matured, such as payouts owed to employees who have left.\n\n**Government-wide: economic resources.** Every long-term liability is reported. Bonds are carried at face plus unamortized premium (or less unamortized discount); interest is accrued as incurred, and premium amortization reduces interest expense. Issuance costs other than prepaid insurance are **expensed** when incurred, unlike in business accounting, where they reduce the carrying amount of the debt.\n\n**Due within one year.** Long-term liabilities are split between amounts due within one year and amounts due later. For bonds the current portion is the principal due next year; for compensated absences it is the amount expected to be used or paid. Accrued interest is a separate liability.\n\n**Assets set aside for debt** are reported as assets, often restricted, and never deducted from the debt they will repay.",
+      "followups": [
+        "How do GASB and FASB treat bond issuance costs differently?",
+        "Which liabilities are included in total indebtedness government-wide?",
+        "When is a compensated absences liability reported in a governmental fund?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00057.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **Issued at 102, $90,000 of issuance costs withheld, $8,070,000 received** (Bond Issue Summary). These give the $8,160,000 of other financing sources and the $90,000 expenditure in the fund, and the $160,000 premium government-wide.\n- **\"None is for bond insurance.\"** Without prepaid insurance, all the issuance costs are expensed government-wide.\n- **Interest paid January 1 and July 1, and the bonds issued July 1.** Six months of interest, $160,000, and six months of premium amortization, $4,000.\n- **Premium amortized at $8,000 a year, straight-line.** It sets the $4,000 for Year 2 and the $8,156,000 carrying amount.\n- **The December 20 transfer and the city's policy.** Both conditions of the one-month option are met, so the debt service fund reports the $160,000 in Year 2.\n- **Principal of $400,000 each July 1 from Year 3, and $300,000 of library principal due June 1, Year 3.** Both are due within one year.\n- **Water plant bonds \"to be repaid from water charges\"** (Schedule). They are proprietary despite being general obligation bonds.\n- **Compensated absences: \"none has matured, and $500,000 is expected to be used or paid in Year 3.\"** Nothing in the fund; $500,000 current government-wide.\n- **Pension shares of $6,200,000 and $900,000.** Only the governmental share counts toward governmental activities.\n\nFacts that are there to distract:\n\n- **The $700,000 of cash in the debt service fund.** It is an asset and never reduces the bonds.\n- **Revenue bonds of $5,000,000.** They belong to the water utility.\n- **\"Public safety building.\"** The purpose of the bonds does not change how they are reported.",
+      "followups": [
+        "How would the answers change if the bonds were issued at 98?",
+        "Why do the water plant bonds count as business-type debt?",
+        "What would the debt service fund report if no resources were provided in December?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00057.tbs-walkthrough": 1,
+    "TBS-BAR-00057.tbs-concepts": 1,
+    "TBS-BAR-00057.tbs-key-facts": 1
+  }
+}

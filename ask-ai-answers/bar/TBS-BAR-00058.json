@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00058",
+  "hash": "19e10d0fce85",
+  "answers": [
+    {
+      "id": "TBS-BAR-00058.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "GASB 34 sorts interfund activity into **loans**, **services provided and used**, **transfers**, and **reimbursements**. Then the government-wide treatment depends on whether both sides are in the same column, governmental or business-type.\n\n**Part 1: Classification and government-wide treatment** (from the **Interfund Activity Log** and **List of Funds**)\n\n| Item | Kind | Government-wide |\n| --- | --- | --- |\n| 1. $400,000 of the advance still to be repaid | **Interfund loan** | General Fund to an enterprise fund, so **internal balances** |\n| 2. Water billed at standard rates | **Services provided and used** | Real cost to the departments, so **not eliminated: revenue and expense** |\n| 3. Fleet Services billings | **Services provided and used** | Internal service fund billings to governmental departments are **eliminated** |\n| 5. Utility's $250,000 to balance the budget | **Interfund transfer** | Crosses columns, so **transfers line** |\n\nTwo options are near misses. GASB 34 dropped the old residual equity transfer category, which covered nonroutine transfers of a fund's equity, not a budgeted payment. And a transfer is not a general revenue, even though it is shown just below general revenues in the statement of activities, because it comes from inside the primary government.\n\n**Part 2: Journal entries**\n\n1. **General Fund, October 20.** The part of a loan not expected to be repaid becomes a transfer:\n\n| Account | Debit | Credit |\n| --- | --- | --- |\n| Transfer Out to Water Utility Fund | $200,000 | |\n| Advance to Water Utility Fund | | $200,000 |\n\n2. **General Fund, August 31.** A reimbursement reduces the expenditure the General Fund recorded for the Library Fund's custodial salaries:\n\n| Account | Debit | Credit |\n| --- | --- | --- |\n| Cash | $36,000 | |\n| Expenditures | | $36,000 |\n\n3. **Water Utility Fund, summary of the year.** Water sold to the General Fund at standard rates is charges for services; $84,000 - $70,000 = $14,000 is still owed:\n\n| Account | Debit | Credit |\n| --- | --- | --- |\n| Cash | $70,000 | |\n| Due from General Fund | 14,000 | |\n| Charges for Services | | $84,000 |\n\n**Part 3: Government-wide amounts for governmental activities**\n\n- **Internal balances:** the remaining advance of $600,000 - $200,000 = $400,000, less the $14,000 the General Fund owes the utility = **$386,000**. Balances among governmental funds, including Fleet Services, are eliminated.\n- **Transfers:** $250,000 in from the utility less the $200,000 out from the forgiven advance = **$50,000**. The $950,000 to the Debt Service Fund and $300,000 to the Parks Capital Projects Fund stay inside governmental activities and are eliminated.\n\n**Exam technique:** classify the activity first, then ask whether it crosses the governmental and business-type columns.",
+      "followups": [
+        "How would the Water Utility Fund record the forgiven part of the advance?",
+        "How does the General Fund's nonspendable fund balance change after October 20?",
+        "How is the Fleet Services Fund's profit allocated back to the functions it billed?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00058.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests **interfund activity**: how flows between a government's funds are classified, recorded in the funds, and treated when the funds are combined into the government-wide statements.\n\n**Four kinds of interfund activity (GASB 34).**\n\n| Kind | Definition | Fund reporting |\n| --- | --- | --- |\n| **Loans** | Amounts provided with a requirement for repayment | Due from and due to other funds; advances if long-term |\n| **Services provided and used** | Sales and purchases at prices like those charged to outsiders | Revenue of the seller, expenditure or expense of the buyer |\n| **Transfers** | Flows with nothing equivalent in return and no repayment required | Transfers in and out; other financing sources and uses in governmental funds |\n| **Reimbursements** | Repayments to the fund that paid a cost belonging to another fund | Not interfund activity: the paying fund reduces its expenditure |\n\nTwo rules need care. A loan that will not be repaid within a reasonable time is not really a loan: the part not expected to be repaid is reclassified as a **transfer**. And a reimbursement corrects which fund bears a cost, while a transfer is a deliberate shift of resources, such as a utility's payment set to balance the General Fund's budget.\n\n**Advances and fund balance.** An advance is a long-term receivable of the lending governmental fund, so an equal amount of its fund balance is nonspendable unless the repayments are already restricted, committed, or assigned.\n\n**Government-wide treatment.** The government-wide statements have a governmental activities column and a business-type activities column.\n\n- **Loans and transfers within one column** are eliminated.\n- **Loans between the columns** are reported as **internal balances**, and **transfers between the columns** on the **transfers** line; both offset in the total column.\n- **Services between functions** at external prices are **not eliminated**, because the buying function really incurs the cost and the seller really earns the revenue.\n- **Internal service fund billings** are the exception: because the internal service fund is folded into governmental activities, its billings to governmental departments are eliminated and its profit or loss is allocated back to the functions billed, so costs are not counted twice.\n- **Reimbursements** were already removed at the fund level.\n\n**In proprietary funds under GASB 103,** a transfer is reported as a noncapital subsidy, or with other nonoperating revenues if restricted for capital assets.",
+      "followups": [
+        "When is a payment in lieu of taxes an interfund service rather than a transfer?",
+        "How are internal service fund balances reported in the government-wide statements?",
+        "Why are interfund services between functions not eliminated?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00058.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **\"Internal service fund; almost all of its customers are governmental departments\"** (List of Funds). Fleet Services is part of governmental activities, so its billings to police and public works are eliminated.\n- **Item 1: an advance with no interest, repayable in installments.** A requirement for repayment makes it a loan, and its long term makes it an advance.\n- **Item 7: \"$200,000 of the January 15 advance will not be repaid.\"** That part becomes a transfer out of the General Fund; the remaining $400,000 is still a loan.\n- **Item 2: \"at the standard rates charged to all customers\" and $70,000 paid of $84,000.** Interfund services, with $14,000 still owed at year-end.\n- **Item 5: \"set in the budget to help balance the General Fund's budget and is not related to services.\"** A transfer, not a payment for services.\n- **Item 6: the Library Fund repaid custodial salaries that the General Fund \"had paid and recorded as expenditures.\"** A reimbursement reduces those expenditures.\n- **The Water Utility Fund is an enterprise fund.** Every item between it and the General Fund crosses the columns.\n\nFacts that are there to distract:\n\n- **Item 4: $950,000 to the Debt Service Fund.** A transfer between governmental funds, eliminated government-wide.\n- **Item 8: $300,000 to the Parks Capital Projects Fund.** Also eliminated within governmental activities.\n- **\"The advance bears no interest.\"** It does not change the classification.\n- **The pump station purpose.** What the utility spends the advance on does not affect the General Fund's entry.",
+      "followups": [
+        "What if the utility's $250,000 were reasonably equivalent to the services it receives?",
+        "How would internal balances change if the General Fund had paid all its water bills?",
+        "How would the Library Fund record the $36,000 repayment?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00058.tbs-walkthrough": 1,
+    "TBS-BAR-00058.tbs-concepts": 1,
+    "TBS-BAR-00058.tbs-key-facts": 1
+  }
+}

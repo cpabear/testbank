@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00053",
+  "hash": "11f0324fc3c9",
+  "answers": [
+    {
+      "id": "TBS-TCP-00053.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Take the facts from the **Shareholder Loan Documents** (the note, the guarantee and the repayment) and the **Schedule K-1 Summary**, then correct the **Draft Basis Schedule** line by line.\n\n**2025.** Stock basis is adjusted in a fixed order: income, then distributions, then nondeductible expenses, then losses.\n\n| Step | Stock basis |\n|---|---:|\n| January 1, 2025 | $14,000 |\n| Tax-exempt interest | 2,000 |\n| Distribution, tax-free | (6,000) |\n| Penalties | (1,000) |\n| Available for the loss (line 2) | 9,000 |\n\n- **Line 2: $9,000.** The draft took the loss before the distribution.\n- **Line 3: $0.** The distribution is measured against $16,000 of basis, and there is no E&P.\n- **Line 4: $24,000.** Only the direct loan gives debt basis. A guarantee adds nothing until Talia pays the bank.\n- **Line 5: $30,000.** $9,000 from stock and $21,000 from debt. The total is right even though the draft's pieces are not.\n- **Line 6: $3,000.** $24,000 - $21,000.\n\n**2026.**\n\n- **Line 7: $13,500.** Net increase = $12,600 + $900 = $13,500. It restores debt basis first, up to the $21,000 of reductions, and since the note was repaid during the year, the restoration applies immediately before the repayment. Debt basis becomes $16,500.\n- **Line 8: $0.** Nothing is left for stock basis.\n- **Line 9: $3,750.** The repayment recovers basis in proportion: $12,000 × $16,500 ÷ $24,000 = $8,250, so the gain is $12,000 - $8,250.\n- **Line 10: $8,250.** $16,500 - $8,250, against $12,000 still owed.\n\n**Part 2, character.** The loan is evidenced by a note, so repayment is treated as an exchange of a capital asset. Talia has held it since February 3, 2024, more than a year: **long-term capital gain**. In the what-if, an advance with no written instrument is open account debt while the total is $25,000 or less at year-end. Its repayment is not a sale or exchange, so the $3,750 would be **ordinary income**.",
+      "followups": [
+        "How would the gain change if Ravelstone had repaid the whole $24,000?",
+        "What happens if Talia has to pay the bank under her guarantee?",
+        "How would an election to deduct losses before nondeductible expenses change 2025?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00053.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Stock basis and its ordering.** An S shareholder's stock basis rises with income items (including tax-exempt income) and falls with distributions, nondeductible expenses and losses, in that order. Because distributions come before losses, a year with both a loss and a distribution protects the distribution from becoming gain; the loss is limited instead. A shareholder may elect to take losses before nondeductible expenses, but Talia has not.\n\n**Debt basis.** Once stock basis is zero, losses reduce the basis of loans the shareholder has made directly to the corporation. The loan must be a bona fide debt the corporation owes to the shareholder. A guarantee of a bank loan does not create debt basis, because the shareholder has made no economic outlay; basis arises only when the shareholder actually pays under the guarantee. Losses beyond both bases are suspended until basis returns.\n\n**Restoring debt basis.** In a later year, a net increase in basis (income items exceeding distributions, nondeductible expenses and losses) first restores debt basis, up to the total previous reductions, and only then increases stock basis. If the debt is repaid during the year, the restoration is applied immediately before the repayment.\n\n**Repayment of reduced-basis debt.** When a loan is repaid while its basis is below its face, part of each dollar repaid is income: the fraction (face - basis) ÷ face. A shareholder who gets back exactly what she lent can therefore recognize gain, because the earlier losses she deducted reduced the loan's basis.\n\n**Character of the gain.** If the loan is evidenced by a note or other written instrument, its retirement is treated as an exchange, so the gain is capital, long-term or short-term by how long the note was held. If it is open account debt, a shareholder's advances without separate written instruments, treated as one debt while the total at year-end is $25,000 or less, the repayment is not an exchange and the gain is ordinary income.\n\n**Interest on the loan.** Interest the corporation pays on a shareholder loan is deductible by the corporation (reducing its ordinary income) and interest income to the shareholder. It is not a distribution and does not affect basis separately.",
+      "followups": [
+        "Why does a guarantee not give the same basis as a direct loan?",
+        "When does open account debt become a separate note?",
+        "How would a distribution in 2026 have changed the restoration of debt basis?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00053.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the task:\n\n- **The $24,000 note dated February 3, 2024** (Shareholder Loan Documents). It is a direct loan, so it gives debt basis, and its written form makes the repayment gain capital. The date sets a long-term holding period.\n- **The guarantee of the $75,000 bank line, with nothing paid** (Shareholder Loan Documents). It adds no basis, which knocks out most of the draft's debt figures.\n- **The $12,000 repayment on December 14, 2026** (Shareholder Loan Documents). Because it falls in a year with net income, the income restores debt basis before the repayment.\n- **Stock basis of $14,000 on January 1, 2025** (K-1 Summary). The starting point.\n- **2025: tax-exempt interest $2,000, distribution $6,000, penalties $1,000, loss $30,000** (K-1 Summary). In the required order they leave $9,000 of stock basis for the loss.\n- **No accumulated E&P** (K-1 Summary). The distribution is tax-free up to stock basis.\n- **\"Has never elected to apply losses before nondeductible expenses\"** (K-1 Summary). The default ordering applies.\n- **2026: ordinary income $12,600 and tax-exempt interest $900, no distributions** (K-1 Summary). Their $13,500 sum is the net increase that restores debt basis.\n\nFacts that change nothing:\n\n- **The 6% rate and the $1,440 of interest each year.** The interest is deducted by the corporation and reported by Talia, but it has no separate effect on basis.\n- **The 2029 maturity and the right to prepay.** They explain why a partial repayment could happen, but the computation does not depend on them.\n- **Ravelstone has never missed a bank payment.** It confirms that Talia has paid nothing under the guarantee.\n- **\"An S corporation since 2021.\"** No built-in gains or C corporation E&P issues arise.",
+      "followups": [
+        "What if the note had been dated March 2026 instead?",
+        "Would the $1,440 of interest ever affect Talia's basis?",
+        "How would a $12,000 distribution in 2026 change the answers?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00053.tbs-walkthrough": 1,
+    "TBS-TCP-00053.tbs-concepts": 1,
+    "TBS-TCP-00053.tbs-key-facts": 1
+  }
+}

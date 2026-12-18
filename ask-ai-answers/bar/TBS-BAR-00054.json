@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00054",
+  "hash": "179baa721459",
+  "answers": [
+    {
+      "id": "TBS-BAR-00054.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The **Notes for Remeasurement** settle the method first: Verrano do Brasil's functional currency is the U.S. dollar and Brazil is not highly inflationary, so the books are **remeasured** under the temporal method. Monetary items use the current rate; nonmonetary items and the related expenses use historical rates.\n\n**Part 1: Rates**\n\n| Item | Monetary? | Rate |\n| --- | --- | --- |\n| Prepaid rent | No, it will be used up as rent | **Historical** ($0.182, December 15) |\n| Note payable to Banco Paulista | Yes, a fixed number of reais | **Current** ($0.180) |\n| Sales | Revenue earned evenly | **Weighted average** ($0.190) |\n| Depreciation expense | Follows the equipment | **Historical** ($0.220 and $0.188) |\n\nPrepaid rent was paid on December 15, so it uses that day's rate, not the fourth-quarter rate at which the ending inventory was bought. Common stock, which Part 1 does not ask about, is also at its historical rate, $0.220 from Year 1; you need it in Part 2.\n\n**Part 2: Amounts**\n\n**Inventory:** BRL 1,200,000 × $0.184 = **$220,800**. Net realizable value of BRL 1,500,000 exceeds cost, so no write-down.\n\n**Equipment, net:**\n\n| Equipment | Net BRL | Rate | Dollars |\n| --- | --- | --- | --- |\n| Original: 5,000,000 - (3 × 500,000) | 3,500,000 | $0.220 | $770,000 |\n| New: 1,200,000 - 60,000 | 1,140,000 | $0.188 | $214,320 |\n| **Total** | | | **$984,320** |\n\nThe original equipment has three years of depreciation, Year 1 through Year 3; the trial balance's BRL 1,560,000 of accumulated depreciation confirms it.\n\n**Cost of goods sold:** beginning inventory 1,000,000 × $0.205 = $205,000, plus purchases 6,200,000 × $0.190 = $1,178,000, less ending inventory $220,800 = **$1,162,200**.\n\n**Depreciation:** 500,000 × $0.220 = $110,000 + 60,000 × $0.188 = $11,280 = **$121,280**.\n\n**Remeasurement gain or loss:** work out net income from the balance sheet, then compare it with income before the gain or loss.\n\n| Balance sheet | Dollars |\n| --- | --- |\n| Cash 350,000 × $0.180 | $63,000 |\n| Receivables 800,000 × $0.180 | 144,000 |\n| Inventory | 220,800 |\n| Prepaid rent 150,000 × $0.182 | 27,300 |\n| Equipment, net | 984,320 |\n| **Total assets** | **$1,439,420** |\n| Payables 700,000 × $0.180 | (126,000) |\n| Note 2,000,000 × $0.180 | (360,000) |\n| Common stock 2,500,000 × $0.220 | (550,000) |\n| **Ending retained earnings** | **$403,420** |\n\nNet income = $403,420 - $235,000 = $168,420 (no dividends). Income before the remeasurement item = sales $1,710,000 - COGS $1,162,200 - operating expenses $247,000 - interest $38,000 - depreciation $121,280 = $141,520. The difference, **$26,900**, is a gain: the subsidiary has more monetary liabilities than monetary assets, and the real fell from $0.200 to $0.180.\n\n**Part 3:** the gain is reported **in net income, because the functional currency is the U.S. dollar**.\n\n**Exam technique:** remeasure the balance sheet first; the gain or loss is the plug that makes retained earnings agree.",
+      "followups": [
+        "How would the answers change if the real were the functional currency?",
+        "How can the remeasurement gain be checked from the net monetary position?",
+        "Why is cost of goods sold not simply remeasured at the average rate?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00054.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests **remeasurement**, the step from a subsidiary's local currency (the currency of its books) to its functional currency.\n\n**Functional currency decides the method.** The functional currency is the currency of the primary economic environment in which the entity operates, judged from indicators such as the currency of its sales prices, costs, and financing, and how closely it is tied to the parent. A subsidiary that buys from the parent, prices in dollars, and is financed by the parent is an extension of the parent's dollar business. Its books are kept in reais, but its functional currency is the dollar, so it is remeasured. A subsidiary whose functional currency is its local currency is instead **translated** under the current rate method.\n\n**The temporal method.** Remeasurement aims to produce the amounts that would have been recorded had the books been kept in dollars from the start.\n\n- **Monetary items**, amounts to be received or paid in a fixed number of currency units (cash, receivables, payables, notes), use the **current rate**.\n- **Nonmonetary items**, such as inventory at cost, prepaid expenses, equipment, and equity, use **historical rates**, the rates when each was acquired or issued.\n- **Revenues and expenses** use the rates when they occurred, with a weighted average as a practical stand-in for items that occur evenly, except expenses that come from nonmonetary assets: cost of goods sold and depreciation follow the historical rates of the inventory and equipment they come from.\n\n**Where the gain or loss goes.** Because the subsidiary is part of the parent's dollar business, its local-currency monetary balances behave like the parent's own foreign currency receivables and payables. Their gains and losses go to **net income**, unlike the translation adjustment of the current rate method, which goes to other comprehensive income. A subsidiary with net monetary liabilities gains when the local currency weakens and loses when it strengthens.\n\n**Highly inflationary economies.** A subsidiary in an economy with cumulative three-year inflation of about 100% or more is remeasured as if its functional currency were the reporting currency, whatever the indicators say. Brazil's 15% is far below that, so the rule plays no part here; the indicators alone decide.\n\n**Lower of cost and net realizable value.** Under remeasurement, the inventory test is applied in the functional currency. Here net realizable value is well above cost, so no write-down arises.",
+      "followups": [
+        "What indicators point to the dollar as Verrano do Brasil's functional currency?",
+        "How is a remeasured subsidiary later translated if its functional currency differs from the parent's?",
+        "When is a foreign economy considered highly inflationary?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00054.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **Functional currency is the U.S. dollar** (Notes, item 1). This makes the task remeasurement under the temporal method, with the gain or loss in net income.\n- **The rate table.** Each balance needs a specific date: Year 1 for the original equipment and common stock, fourth quarter Year 2 for beginning inventory, July 1 for new equipment, fourth quarter Year 3 for ending inventory, December 15 for prepaid rent, December 31 for monetary items, and the Year 3 average for even flows.\n- **Beginning inventory of BRL 1,000,000, purchases of BRL 6,200,000 made evenly, ending inventory of BRL 1,200,000** (item 3). These build cost of goods sold in pieces.\n- **Original equipment of BRL 5,000,000 depreciated BRL 500,000 a year since Year 1, and BRL 1,200,000 of new equipment with BRL 60,000 of depreciation** (item 4). They give the net equipment and depreciation at two historical rates.\n- **Rent prepaid on December 15** (item 5). It makes prepaid rent nonmonetary at $0.182.\n- **Retained earnings of $235,000 at January 1 and no dividends** (item 6). These let you turn ending retained earnings into net income and find the gain.\n- **Monetary items: cash, receivables, payables and the note.** Only these use the current rate, and the net liability position explains why the result is a gain.\n\nFacts that are there to distract:\n\n- **Net realizable value of BRL 1,500,000.** It is above cost, so it confirms no write-down but changes no amount.\n- **The rate at January 1, Year 3.** No item in this task is remeasured at $0.200.\n- **Three-year inflation of about 15%.** It rules out the highly inflationary rule but does not change the method, which the functional currency already decides.\n- **The 10% interest rate on the note.** Interest expense is already in the trial balance; the rate itself is not needed.",
+      "followups": [
+        "Which items would use the current rate under translation instead?",
+        "Why does the prepaid rent use the December 15 rate?",
+        "How would a write-down to net realizable value be remeasured?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00054.tbs-walkthrough": 1,
+    "TBS-BAR-00054.tbs-concepts": 1,
+    "TBS-BAR-00054.tbs-key-facts": 1
+  }
+}

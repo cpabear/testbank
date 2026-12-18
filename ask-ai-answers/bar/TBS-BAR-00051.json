@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00051",
+  "hash": "1fe08c5d5607",
+  "answers": [
+    {
+      "id": "TBS-BAR-00051.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Kelderwick evaluates its divisions as investment centers on **operating income** and **average operating assets**, so start by setting aside the allocated interest and income taxes in the **Division Performance Report**: the division managers do not control them.\n\n**Part 1: Margin and turnover for Components**\n\n| Measure | Computation | Answer |\n| --- | --- | --- |\n| Average operating assets | ($7,400,000 + $8,600,000) ÷ 2 | $8,000,000 |\n| Operating margin | $1,800,000 ÷ $12,000,000 | **15.0** |\n| Asset turnover | $12,000,000 ÷ $8,000,000 | **1.50** |\n\nUsing net income after allocations ($1,125,000) would give a 9.4% margin, and using year-end assets would give a turnover of 1.40.\n\n**Part 2: ROI and residual income**\n\n| Division | Average assets | ROI | Residual income |\n| --- | --- | --- | --- |\n| Components | $8,000,000 | $1,800,000 ÷ $8,000,000 = **22.5** | $1,800,000 - (12% × $8,000,000) = **$840,000** |\n| Systems | $20,000,000 | $2,800,000 ÷ $20,000,000 = **14.0** | $2,800,000 - (12% × $20,000,000) = **$400,000** |\n\nROI is margin × turnover: 15.0% × 1.50 = 22.5% for Components, and 8.0% × 1.75 = 14.0% for Systems.\n\n**Part 3: The test line**\n\nThe line earns $300,000 ÷ $2,000,000 = 15%. With it, Components' ROI would be ($1,800,000 + $300,000) ÷ ($8,000,000 + $2,000,000) = 21.0%, down from 22.5%. Residual income would rise by $300,000 - (12% × $2,000,000) = $60,000. So the answer is the statement that ROI falls to 21.0% but residual income rises by $60,000, and that the ROI bonus discouraged the project. A $300,000 increase in residual income forgets the capital charge.\n\n**Part 4: Transfer prices**\n\nFrom the **Memo on the SM-40 Module**: variable cost $38.00, commission $4.00 on outside sales only, price $80.00, capacity 100,000, outside demand 85,000.\n\n- **Idle capacity:** minimum = variable cost = **$38.00**. No outside sale is lost, the commission is not paid on internal sales, and fixed overhead does not change.\n- **Replacing an outside sale:** minimum = $38.00 + lost contribution margin ($80.00 - $38.00 - $4.00 = $38.00) = **$76.00**.\n- **Maximum Systems should pay:** Pommery's price, **$74.00**, from the **Email from Systems Division Manager**.\n- **Change in company income if all 20,000 are bought inside:** idle capacity is 15,000 modules, so 5,000 would displace outside sales.\n\n| Item | Amount |\n| --- | --- |\n| Payments to Pommery avoided, 20,000 × $74.00 | $1,480,000 |\n| Variable cost, 20,000 × $38.00 | (760,000) |\n| Lost contribution margin, 5,000 × $38.00 | (190,000) |\n| **Increase in operating income** | **$530,000** |\n\nThe full-cost-plus price of $57.20 does not enter any answer: it only moves profit between divisions.\n\n**Exam technique:** compute average assets once and reuse it; for transfer prices, always ask first whether the seller has idle capacity.",
+      "followups": [
+        "Why is buying only 15,000 modules inside better for Kelderwick than buying 20,000?",
+        "How would the minimum transfer price change if Components had no idle capacity at all?",
+        "Why does residual income avoid the problem that ROI creates for the test line?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00051.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests **responsibility accounting for investment centers**: how to measure a division that controls revenues, costs and the assets it uses, and how to price goods that one division sells to another.\n\n**Measure what the manager controls.** An investment center is judged on the income and assets it controls. Allocated corporate interest and taxes are decided elsewhere, so Kelderwick uses operating income. Using average operating assets, not year-end assets, matches a full year of income with the assets used to earn it.\n\n**ROI and the DuPont split.** Return on investment = operating income ÷ average operating assets, which equals **margin** (income ÷ sales) × **turnover** (sales ÷ assets). The split shows why two divisions differ: Components earns a 15.0% margin and turns its assets 1.50 times, while Systems earns only 8.0% on sales but turns its assets 1.75 times.\n\n**Residual income.** Residual income = operating income - (required return × average operating assets). It is a dollar measure of the income earned above the cost of the capital tied up. Its key advantage is **goal congruence**: any project that earns more than the required return raises residual income, even if it earns less than the division's current ROI.\n\n**Why ROI can mislead.** A manager paid on ROI rejects any project whose return is below the division's existing ROI, because it pulls the average down. Components' test line earns 15%, above Kelderwick's 12% minimum required return, so it adds value to the company, yet it lowers Components' ROI from 22.5% to 21.0%. Residual income would rise by $60,000, which is why companies pair ROI with residual income or replace it.\n\n**Transfer pricing.** The general rule for the selling division's minimum price is:\n\n> Minimum transfer price = variable cost per unit + opportunity cost per unit\n\n- With **idle capacity**, the opportunity cost is zero, so the minimum is the variable cost of making the unit, less any costs avoided on internal sales (here the $4.00 commission).\n- With **no idle capacity**, each internal unit displaces an outside sale, so the opportunity cost is the contribution margin given up.\n- The buying division's **maximum** is what it would pay an outside supplier for the same item.\n\nA transfer helps the company whenever the seller's minimum is below the buyer's maximum. Here $38.00 is below $74.00 for the 15,000 idle units, but $76.00 is above $74.00 for the 5,000 units that would replace outside sales, so the company is better off buying those from Pommery. Full cost plus a markup, like Components' $57.20, includes fixed costs that do not change with the decision and can lead to the wrong choice.",
+      "followups": [
+        "When would a division manager prefer residual income to ROI as a measure?",
+        "How does a negotiated transfer price differ from a cost-based one?",
+        "What are the drawbacks of using year-end assets to compute ROI?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00051.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **\"Interest and income taxes are allocated... division managers do not control them\"** (Division Performance Report). This sends you to operating income, not division net income, for the margin, ROI and residual income.\n- **Operating assets at January 1 and December 31, Year 2.** Both are needed for average operating assets, $8,000,000 for Components and $20,000,000 for Systems.\n- **The 12% minimum required return.** It is the capital charge in residual income and the hurdle for the test line.\n- **The test line: $2,000,000 of assets, $300,000 more operating income** (Email from Systems Division Manager). Its 15% return falls between 12% and 22.5%, the exact range where ROI and residual income disagree.\n- **\"Components' manager earns a bonus based on the division's ROI.\"** It explains why the line was turned down.\n- **Capacity of 100,000 and outside demand of 85,000** (Memo on the SM-40 Module). They give 15,000 idle modules and 5,000 that would displace outside sales.\n- **Variable cost of $38.00 and the $4.00 commission paid only on outside sales.** These set the two minimum transfer prices, $38.00 and $76.00.\n- **Pommery's price of $74.00, with no change in Systems' other costs.** This is the maximum Systems should pay.\n\nFacts that are there to distract:\n\n- **Allocated interest, taxes and division net income.** They are outside the managers' control and outside every measure the task asks for.\n- **The Field Services Division.** Its figures are not needed for any answer.\n- **Fixed overhead of $14.00 a module and the $57.20 full-cost-plus price.** Fixed overhead does not change with the transfer, so it is not part of the minimum price or the change in company income.\n- **Sales figures for Systems and Field Services.** Only Components' sales are needed for margin and turnover, though Systems' sales confirm its 14.0% ROI.",
+      "followups": [
+        "Why does the commission lower the minimum price for internal sales?",
+        "What would change if Pommery raised its price to $78.00?",
+        "Why are allocated income taxes left out of division ROI?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00051.tbs-walkthrough": 1,
+    "TBS-BAR-00051.tbs-concepts": 1,
+    "TBS-BAR-00051.tbs-key-facts": 1
+  }
+}

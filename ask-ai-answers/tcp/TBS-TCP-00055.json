@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00055",
+  "hash": "12910bb48173",
+  "answers": [
+    {
+      "id": "TBS-TCP-00055.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Use the **Summary of Trust Instruments** for Part 1, the **Maren Fairweather Trust: 2026 Activity** for Part 2, and the **Corriveau email** for Part 3.\n\n**Part 1, treatment of each trust.**\n\n- **Living Trust: grantor trust, §676.** Eleanor may revoke it.\n- **Everett Support Trust: grantor trust, §677.** Income may be paid to or held for Eleanor's spouse by a nonadverse trustee.\n- **Maren Fairweather Trust: simple trust.** Eleanor has no power or interest; the trust must distribute all income currently and in 2026 made no charitable gift and distributed no corpus.\n- **Fairweather Family Trust: grantor trust, §674.** Eleanor, as trustee, decides which nieces and nephews benefit.\n- **Fairweather Education Trust: complex trust.** The sprinkling power belongs to an independent trustee, so §674 does not reach Eleanor, and the power to add income to corpus means it need not distribute all income.\n\n**Part 2, the Maren trust.**\n\n| Item | Computation | Amount |\n|---|---|---:|\n| Accounting income | $42,000 + $18,000 + $12,000 - $3,600 fee charged to income | $68,400 |\n| DNI | $60,000 + ($12,000 - $1,200) - ($7,200 - $1,200) | $64,800 |\n| Income distribution deduction | $64,800 - $10,800 net tax-exempt interest | $54,000 |\n| Taxable income | $80,000 - $6,000 - $54,000 - $300 | $19,700 |\n\nThe trust distributed all $68,400 of accounting income, more than DNI, so DNI caps the deduction, and the tax-exempt part of DNI is never deductible. The whole $6,000 deductible fee reduces DNI, including the half charged to corpus. The $20,000 gain stays in corpus, so it is out of DNI and taxed to the trust; the $300 exemption of a simple trust leaves $19,700.\n\n**Part 3, filing.** A trust files Form 1041 if it has any taxable income, gross income of $600 or more, or a nonresident alien beneficiary.\n\n- **Actual facts:** gross income $560, under $600, but taxable income is $560 - $420 - $100 = $40. **Required: the trust has taxable income.**\n- **What-if:** $640 distributed in full leaves no taxable income, but gross income is $640. **Required: the trust has gross income of $600 or more.**",
+      "followups": [
+        "What would DNI be if the trust instrument allocated capital gains to income?",
+        "How much of each kind of income does Maren report from the trust?",
+        "Would the Maren trust's exemption change if it distributed $5,000 of corpus?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00055.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Grantor trusts.** When the grantor keeps enough power or benefit, the Code ignores the trust for income tax and taxes the grantor on its income. The powers tested here:\n\n- **§673:** a reversionary interest worth more than 5% of the trust.\n- **§674:** a power to control beneficial enjoyment, such as deciding who receives income or corpus. Exceptions protect such powers held by independent trustees, which is why the same power in Corriveau's hands does not make the Education Trust a grantor trust.\n- **§676:** a power to revoke.\n- **§677:** income that is or may be paid to, or accumulated for, the grantor or the grantor's spouse without an adverse party's consent.\n\n**Simple and complex trusts.** A non-grantor trust is simple for a year if its instrument requires all accounting income to be distributed currently, and it makes no charitable contributions and distributes no corpus that year. Every other trust is complex. The exemption is $300 for a simple trust and $100 for a complex trust; neither is indexed.\n\n**Accounting income** is set by the trust instrument or state law. Capital gains usually belong to corpus, and fees are charged between income and corpus as the instrument says.\n\n**DNI** starts from taxable income before the distribution deduction, adds back the exemption and the tax-exempt interest net of the expenses allocable to it, and removes capital gains allocated to corpus. Every deductible expense reduces DNI, whichever account it is charged to. The part of an expense allocable to tax-exempt income is not deductible, but it reduces the tax-exempt income in DNI. Trustee fees that arise only because property is held in trust are deductible under §67(e).\n\n**The distribution deduction** is the lesser of the amount distributed (for a simple trust, the income required to be distributed) or DNI, minus the tax-exempt income included in DNI. The trust is taxed on what is left, usually its retained capital gains less the exemption.\n\n**Form 1041** is required for any trust with taxable income, gross income of $600 or more, or a nonresident alien beneficiary. A grantor trust reports its items to the grantor rather than paying tax itself.",
+      "followups": [
+        "Why does the fee charged to corpus still reduce DNI?",
+        "How does the 65-day election help a complex trust?",
+        "What makes a party adverse under the grantor trust rules?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00055.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the task:\n\n- **Eleanor \"may amend or revoke\" the Living Trust** (Summary of Trust Instruments). That alone makes it a §676 grantor trust.\n- **Corriveau may pay the income to Everett or add it to the trust for later distribution to him** (Summary of Trust Instruments). Income for the grantor's spouse, at the discretion of a nonadverse trustee, is §677.\n- **The Maren trust \"must pay all of the trust's accounting income\"; no charitable contribution; no corpus distributed.** All three conditions for a simple trust.\n- **Eleanor is trustee of the Family Trust and decides who benefits.** The §674 power is in the grantor's hands, even though she cannot benefit.\n- **Corriveau \"is not related or subordinate,\" and Eleanor \"cannot remove or replace the trustee.\"** These keep the Education Trust's sprinkling power outside §674.\n- **\"No reversionary interest.\"** Rules out §673 for all of the irrevocable trusts.\n- **Interest $42,000, dividends $18,000, tax-exempt interest $12,000, gain $20,000, fee $7,200** (Maren 2026 Activity). The inputs for accounting income, DNI and taxable income.\n- **Capital gains to corpus; fee half to income and half to corpus.** These decide accounting income ($68,400) and keep the gain out of DNI.\n- **$1,200 of the fee allocable to tax-exempt interest.** It is not deductible and reduces net tax-exempt income to $10,800.\n- **Education Trust: $560 of interest, $420 distributed, no fee** (email). Taxable income of $40 requires a return.\n\nFacts that change nothing:\n\n- **The years the trusts were created.** No rule here depends on them.\n- **The remainder beneficiaries (Maren after Everett, Maren's children).** They do not affect who is taxed on current income.\n- **\"No beneficiary is a nonresident alien.\"** It removes the third filing trigger; it does not create one.\n- **Maren's distributions \"at least quarterly.\"** Timing within the year does not change the deduction.",
+      "followups": [
+        "Would the Family Trust still be a grantor trust if Corriveau were trustee?",
+        "What if the Education Trust had kept all $560 of its interest?",
+        "Why does the timing of Maren's payments not matter?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00055.tbs-walkthrough": 1,
+    "TBS-TCP-00055.tbs-concepts": 1,
+    "TBS-TCP-00055.tbs-key-facts": 1
+  }
+}

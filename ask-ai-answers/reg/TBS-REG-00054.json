@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00054",
+  "hash": "165be219b23a",
+  "answers": [
+    {
+      "id": "TBS-REG-00054.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Read the draft letter against three exhibits: **Teresa's email** (her questions and her written request), the **Board Minutes** (how the Copper Creek decision was made and what Lyle learned), and the **Entity Records** (the LLC's management and the partnership's debts).\n\n1. **Business judgment rule: keep the original.** The minutes show two meetings, a due diligence report, an independent valuation and no interested director. An informed, good-faith, unconflicted decision is protected even though it lost about $1,200,000. Shareholder approval is not a condition, and unpaid directors owe the same duties.\n2. **Lyle and the building: revise to a breach of the duty of loyalty.** At the May 13 meeting Lyle heard that Juniper Ridge urgently needed cold storage and that 40 Mill Road would be sold. Buying it through his own company without first offering it to the corporation is taking a corporate opportunity. A fair price to the seller is irrelevant, and the business judgment rule never protects an interested director.\n3. **Inspection: revise to say she is entitled.** Teresa asked in writing on October 12, stated a proper purpose (possible mismanagement) and asked only for related records. The right does not depend on owning a certain percentage, but it is not unconditional either, so the \"any records at any time\" option overstates it.\n4. **Six-month holding period: delete.** The RMBCA imposes no holding period and no board or shareholder approval. Both alternatives add conditions that do not exist, so the sentence goes.\n5. **Demand and 90 days: keep the original.** A derivative suit requires a written demand and a 90-day wait unless the demand is rejected or waiting would cause irreparable injury. Teresa has held shares since 2018, so she also meets the contemporaneous ownership rule.\n6. **Who gets the recovery: revise to Juniper Ridge.** The claim belongs to the corporation, so the recovery does too; the court may award Teresa her reasonable expenses, including attorney's fees.\n7. **Unpaid dividend: revise to a direct suit.** Once declared, the dividend is a debt to each shareholder, and only Teresa was not paid. A personal injury is a direct claim, with no demand.\n8. **Tomas's contract: revise to not bound.** Section 3.1 makes the LLC manager-managed with Elena Vasquez and Grant Whitfield as the only managers, and 3.2 says Tomas is not a manager. A non-manager member has no authority to bind the LLC, and signing does not make him liable for all its debts.\n9. **Ben and the 2024 loan: revise to not personally liable.** The loan dates from May 2024; Ben joined March 1, 2026. A new partner risks only his contribution, $50,000, for earlier debts.\n10. **Orchard Supply debt: keep the original.** The July 2026 debt arose after Ben joined, so all three partners are jointly and severally liable once partnership assets are exhausted.",
+      "followups": [
+        "What could Juniper Ridge recover from Lyle if the corporate opportunity claim succeeds?",
+        "Could Lyle have kept the building if he had disclosed it and the board declined?",
+        "Could Redline Freight still enforce the contract if the managers later ratified it?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00054.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "The letter tests four groups of business-law rules.\n\n**Directors' fiduciary duties**\n\n- **Duty of care** and the **business judgment rule.** Courts do not second-guess a decision made in good faith, on an informed basis, with a rational business purpose and without a conflict of interest. A bad result is not a breach. The rule is a presumption that a shareholder must overcome.\n- **Duty of loyalty.** A director must put the corporation's interests ahead of his own. The **corporate opportunity doctrine** bars a director from taking a business opportunity the corporation needs or is pursuing, especially one learned of in his role as director, unless he first offers it to the corporation and it declines. An interested director gets no business judgment protection.\n\n**Shareholder rights under the RMBCA**\n\n- **Inspection.** Any shareholder may inspect basic records on written notice, and the minutes and accounting records if the demand is made in good faith for a proper purpose and the records are directly connected with it. No minimum percentage or holding period applies.\n- **Derivative suits.** A shareholder sues on the corporation's behalf for a wrong done to the corporation. The shareholder must have owned shares when the wrong occurred, must make a written demand, and must wait 90 days unless the demand is rejected or irreparable injury would result. Recovery goes to the corporation; the court may award the plaintiff expenses.\n- **Direct suits.** When the injury is to the shareholder personally, such as nonpayment of a declared dividend, she sues in her own name without a demand.\n\n**LLC agency**\n\nIn a **member-managed** LLC, each member is an agent who can bind the LLC. In a **manager-managed** LLC, only managers can; a member has no authority merely by being a member. Members are not personally liable for the LLC's debts.\n\n**General partner liability under RUPA**\n\nPartners are jointly and severally liable for partnership obligations, but a creditor generally must exhaust partnership assets first. A newly admitted partner is not personally liable for obligations incurred before admission; only his contribution is exposed. For later debts he is liable like every other partner.",
+      "followups": [
+        "How does the RMBCA define a proper purpose for inspecting records?",
+        "When can a board dismiss a derivative suit after a shareholder demand?",
+        "Does a member of a member-managed LLC become personally liable by signing a contract for it?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00054.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Minutes, April 8 and 22, 2025:** two meetings, the Harrow due diligence report, an independent valuation, questioning of management, no director interest, a 5 to 0 vote. Together these satisfy the business judgment rule.\n- **Minutes, May 13 and July 15, 2025:** Lyle was present when the need for cold storage and the coming sale were discussed, then bought through Benning Holdings without telling the board. Learning of the opportunity as a director is what makes it the corporation's.\n- **Email, inspection bullet:** a written request on October 12 with a stated purpose, limited to the Copper Creek records. The CEO's refusal was based on share count, which is not a valid ground.\n- **Email, first line:** Teresa has owned 3% since 2018, so she owned shares when both wrongs occurred and can bring a derivative suit.\n- **Email, dividend bullet:** declared in June and paid to everyone but Teresa. Declaration creates the right.\n- **Entity records 3.1 and 3.2:** manager-managed; Tomas is a 20% member and not a manager.\n- **Partnership facts:** First Valley loan made May 2024, Ben admitted March 1, 2026 with $50,000, Orchard Supply debt incurred July 2026. The dates on either side of Ben's admission decide the last two passages.\n\n**Facts there only to distract**\n\n- **The $1,200,000 loss.** Size of loss does not defeat the business judgment rule.\n- **Fair price paid by Lyle and his renting to Fresh Valley.** The competitor tenancy aggravates the harm but the breach is taking the opportunity.\n- **42 shareholders and the RMBCA state.** The RMBCA matters; the shareholder count does not.\n- **Equal profit sharing in the partnership.** Profit shares do not limit a partner's liability to a creditor.\n- **Teresa being abroad until January.** It explains the letter but changes no answer.",
+      "followups": [
+        "Would Ben be liable for the bank loan if the partnership refinanced it after he joined?",
+        "What if the board minutes had shown a director owned part of Copper Creek?",
+        "Why is the minority shareholder's 3% stake irrelevant to the inspection right?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00054.tbs-walkthrough": 1,
+    "TBS-REG-00054.tbs-concepts": 1,
+    "TBS-REG-00054.tbs-key-facts": 1
+  }
+}

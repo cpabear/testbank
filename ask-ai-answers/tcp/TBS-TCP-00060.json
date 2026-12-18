@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00060",
+  "hash": "100f4e41fbcb",
+  "answers": [
+    {
+      "id": "TBS-TCP-00060.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Use the **Family Loans** exhibit for Part 1 and **Sale to Brisbane Millwork** for Parts 2 and 3. The AFR is 4%, with no compounding.\n\n**Part 1, the loans.**\n\n| Borrower | Loans | Forgone interest | Interest income | Gift |\n|---|---:|---:|---:|---:|\n| Calvin | $98,000 | $3,920 | $0 | $3,920 |\n| Petronella | 9,500 | 380 | 380 | 380 |\n| Lucan | 150,000 | 6,000 | 6,000 | 6,000 |\n\n- **Calvin.** His two loans are aggregated: $98,000, over $10,000 but not over $100,000. For income tax, imputed interest is limited to his net investment income, and because his $800 is $1,000 or less, it is treated as zero. For gift tax the full $3,920 is still a gift.\n- **Petronella.** Her $9,500 is under $10,000, but the de minimis exception does not apply to a loan used to buy income-producing assets, and she bought stock. Her $1,400 of net investment income is more than $1,000 and more than $380, so Walter reports all $380.\n- **Lucan.** Over $100,000, so no limit: $150,000 × 4% = $6,000 of interest income and a $6,000 gift.\n\n**Part 2, the sale.** Walter owns 30% of Brisbane Millwork and is treated as owning Calvin's 25%: 55%, more than 50%, so the corporation is his controlled entity under §1239.\n\n| Asset | Gain | Ordinary | §1231 |\n|---|---:|---:|---:|\n| Building: $420,000 - ($400,000 - $130,000) | $150,000 | $150,000 | $0 |\n| Land: $110,000 - $80,000 | 30,000 | 0 | 30,000 |\n| Equipment: $50,000 - $0 | 50,000 | 50,000 | 0 |\n\nThe building is depreciable in the buyer's hands, so §1239 makes the whole gain ordinary, not just the depreciation. Land is not depreciable, so §1239 does not reach it, and its gain is §1231 gain. The equipment gain is less than the $90,000 of depreciation, so §1245 makes it ordinary anyway.\n\n**Part 3.** Walter and the corporation are related because he owns 30% directly and Calvin's 25% by attribution. The building gain is **all ordinary income under §1239**. In the what-if, Walter would own only 30%, so §1239 would not apply. An individual's straight-line building has no §1250 recapture, so the gain would be **§1231 gain, of which $130,000 is unrecaptured §1250 gain**.",
+      "followups": [
+        "How would the answers change if Calvin's net investment income were $1,200?",
+        "Does Calvin get an interest deduction for the deemed interest on his home loan?",
+        "How would an installment sale to Brisbane Millwork change the timing?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00060.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Below-market loans (§7872).** When a loan charges less than the applicable federal rate, §7872 treats the lender as charging the AFR and transferring the forgone interest to the borrower. The nature of the deemed transfer follows the relationship: a gift in a family loan, compensation for an employee, a dividend or contribution for a shareholder. The borrower is then treated as paying the forgone interest back, so the lender has interest income. For a demand loan, forgone interest is computed each year at the short-term AFR.\n\n**Gift loan exceptions.**\n\n- **$10,000 de minimis.** No interest is imputed on gift loans between individuals while the total outstanding between them is $10,000 or less, unless the loan is used to buy or carry income-producing assets.\n- **$100,000 net investment income cap.** While gift loans between two individuals total $100,000 or less, the interest imputed for income tax is limited to the borrower's net investment income for the year, and treated as zero if that income is $1,000 or less. The cap does not apply if tax avoidance is a principal purpose. It affects only income tax: the gift is always the full forgone interest.\n- Above $100,000, all forgone interest is imputed for both income and gift tax.\n\nLoans are aggregated per borrower, so two smaller loans to the same child can push the total past a threshold.\n\n**Section 1239.** When property is sold between related persons and is depreciable in the buyer's hands, all of the seller's gain is ordinary income. The rule stops an owner from selling appreciated property to a controlled entity at capital gain rates and letting the entity depreciate the stepped-up basis against ordinary income. Related persons include a person and an entity more than 50% owned by that person, counting constructive ownership under §267(c) (family members' shares, but not partners'), and two entities controlled by the same person. Land and other nondepreciable property fall outside §1239.\n\n**Depreciation recapture without §1239.** Section 1245 makes gain on equipment ordinary up to the depreciation taken. For buildings, an individual's straight-line depreciation is not recaptured as ordinary income; the gain is §1231 gain, and the part equal to depreciation is unrecaptured §1250 gain, taxed at up to 25% if it is treated as long-term capital gain.",
+      "followups": [
+        "Why does §1239 apply to a corporation but not to a direct sale to a child?",
+        "How is a gift term loan treated differently from a demand loan?",
+        "Do the forgone interest gifts use Walter's annual exclusions?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00060.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the task:\n\n- **Calvin's two loans of $8,000 and $90,000** (Family Loans). Together $98,000: over the $10,000 de minimis but within the $100,000 cap.\n- **Calvin's net investment income of $800.** At $1,000 or less, imputed interest for income tax is zero.\n- **Petronella's $9,500 used to buy dividend-paying stock.** Income-producing assets take the loan out of the $10,000 exception.\n- **Petronella's $1,400 of net investment income.** Over $1,000 and over the $380 of forgone interest, so all $380 is imputed.\n- **Lucan's $150,000.** Over $100,000, so the cap does not apply.\n- **\"Tax avoidance was not a principal purpose\" and \"no other loans.\"** Keep the cap available and the aggregation simple.\n- **The 4% short-term AFR with no compounding.** The rate for every demand loan.\n- **Ownership of Brisbane Millwork: Walter 30%, his son Calvin 25%** (Sale exhibit). Family attribution brings Walter to 55%, so §1239 applies.\n- **\"Brisbane Millwork will use all of the property in its business.\"** The building and equipment are depreciable in its hands; the land is not.\n- **Building cost $400,000, depreciation $130,000, price $420,000.** A $150,000 gain, all ordinary.\n- **Equipment fully depreciated and sold for $50,000.** A $50,000 gain, ordinary under §1245 as well.\n\nFacts that change nothing:\n\n- **Lucan's $2,500 of net investment income.** The cap does not apply above $100,000, so it is irrelevant.\n- **The uses of Calvin's loans (car and home).** The aggregate amount and his investment income decide; use matters only for the income-producing asset exception.\n- **The 45% held by unrelated investors.** Only Walter's direct and attributed shares count.\n- **Walter is a widower.** It means no gift splitting, but the task asks only for the amounts of the gifts.\n- **The October 1, 2026, sale date.** The gains are all in 2026 either way.",
+      "followups": [
+        "Would a nephew's shares be attributed to Walter under §267(c)?",
+        "What if Petronella had used her loan to pay tuition instead?",
+        "How would the land gain be taxed if it were Walter's only §1231 item?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00060.tbs-walkthrough": 1,
+    "TBS-TCP-00060.tbs-concepts": 1,
+    "TBS-TCP-00060.tbs-key-facts": 1
+  }
+}

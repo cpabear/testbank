@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00053",
+  "hash": "0c45d1e62214",
+  "answers": [
+    {
+      "id": "TBS-FAR-00053.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Classify every net asset first; then the amounts fall out of the totals.\n\n**Sort the items**\n\n| Item | Class | Amount |\n|---|---|---|\n| Ferris fund (perpetual) | With donor restrictions | $684,000 |\n| Lindqvist fund (perpetual, underwater) | With donor restrictions | $371,000 |\n| Pruitt gift (permanent endowment, uninvested) | With donor restrictions | $100,000 |\n| Abernathy gift, unspent | With donor restrictions | $45,000 |\n| Corwin pledge, due June, Year 3 | With donor restrictions (time) | $60,000 |\n| Board reserve fund | Without, board-designated | $268,000 |\n| Everything else | Without, undesignated | the remainder |\n\n**Part 1**\n\n- **Cash and cash equivalents: $318,000.** The Pruitt cash is restricted by the donor to a permanent endowment, a long-term purpose, so it is shown apart from cash available for operations: $418,000 - $100,000. The $45,000 left from Abernathy stays in cash; it is restricted to a current program, not a long-term purpose.\n- **Net assets with donor restrictions: $1,260,000.** $684,000 + $371,000 + $100,000 + $45,000 + $60,000.\n- **Board-designated: $268,000**, the reserve fund's fair value. The board can undo its own designation, so this is still without donor restrictions.\n- **Undesignated: $766,000.** Total net assets are $2,558,000 - $264,000 = $2,294,000. Less $1,260,000 and $268,000 leaves $766,000.\n- **Underwater amount for the notes: $29,000.** Lindqvist's $371,000 is below the $400,000 gift the donor requires to be held. Ferris is above its gift, and the board fund is not donor-restricted.\n\n**Part 2**\n\n- **Ferris excess of $84,000: with donor restrictions.** Endowment return stays restricted until the board appropriates it.\n- **Lindqvist deficiency of $29,000: with donor restrictions.** Under current GAAP, underwater losses reduce net assets with donor restrictions.\n- **Merriam $40,000 advance: liability.** The promise has a barrier (the matching requirement) and a right of release, so it is conditional, and cash received is a refundable advance.\n- **Merriam $60,000 not advanced: not recognized; disclosed in the notes.** A conditional promise is recognized only when the barrier is overcome; $35,000 of $150,000 has been raised. The notes disclose the amount promised and the matching condition, so \"not recognized and not disclosed\" is wrong.\n- **Van gift: without donor restrictions, undesignated.** A restriction to buy a long-lived asset expires when the asset is placed in service, absent donor stipulation on how long it must be used.\n- **Corwin pledge: with donor restrictions.** An unconditional promise due in a later period carries an implied time restriction. \"Temporarily restricted net assets\" is the class name used before ASU 2016-14 and no longer exists.",
+      "followups": [
+        "How would the Pruitt cash be presented on the statement of financial position?",
+        "When will the Corwin pledge be released from restriction?",
+        "How did the old rule account for underwater endowment losses?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00053.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Two classes of net assets.** Since ASU 2016-14 replaced the three old classes (unrestricted, temporarily restricted and permanently restricted), a not-for-profit's statement of financial position shows **net assets without donor restrictions** and **net assets with donor restrictions**. Only a donor can impose a restriction. The governing board's own choices, such as setting aside a reserve or a quasi-endowment, are **board designations**: they can be shown separately, but they stay without donor restrictions because the board can reverse them.\n\n**Endowments.** A donor-restricted endowment is held with donor restrictions in full: the original gift that must be maintained in perpetuity and the accumulated return not yet appropriated for spending. Under UPMIFA, appropriation by the board, and spending for the stated purpose, releases the return. A **board-designated (quasi-) endowment** is without donor restrictions.\n\n**Underwater endowments.** When a donor-restricted fund's fair value falls below the original gift or the amount the donor requires to be held, the fund is underwater. Current GAAP keeps the whole fund, including the losses, in net assets with donor restrictions. The notes disclose the fair value of underwater funds, the original gift or required level, and the aggregate deficiency, plus the policy on spending from them. Under the old rule, the deficiency was charged to net assets without donor restrictions.\n\n**Contributions and promises.** An **unconditional** promise to give is recognized when made, as a receivable and contribution revenue. If it is payable in a later period, it carries an **implied time restriction** until due, even with no restriction on use. A **conditional** promise has both a barrier and a right of return or release; it is not recognized until the barrier is overcome, but the notes disclose the amounts promised and the conditions. Cash advanced in the meantime is a **refundable advance**, a liability.\n\n**Releases.** A purpose restriction is released when the organization incurs expenses that meet it. A restriction to acquire a long-lived asset is released when the asset is placed in service, unless the donor says how long it must be used.\n\n**Cash limited to long-term purposes.** Cash that donors have restricted to long-term purposes, such as a permanent endowment or the purchase of buildings, is reported apart from cash available for current operations.",
+      "followups": [
+        "What makes a promise to give conditional rather than restricted?",
+        "Can a board-designated fund ever become donor-restricted?",
+        "What must be disclosed about underwater endowment funds?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00053.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Ferris and Lindqvist gifts \"held in perpetuity\"** (Endowment Report): donor-restricted endowments, with donor restrictions at fair value, $684,000 and $371,000.\n- **Lindqvist fair value $371,000 against a $400,000 gift** (Endowment Report): underwater by $29,000, and the loss stays with donor restrictions.\n- **Board reserve fund that the board \"may spend ... by majority vote\"** (Endowment Report): board-designated, so without donor restrictions, $268,000.\n- **Pruitt cash still in the operating account** (Development Office Notes): restricted to a permanent endowment, so it is pulled out of cash and added to net assets with donor restrictions.\n- **Abernathy: $120,000 received, $75,000 spent** (Development Office Notes): $45,000 still restricted.\n- **Corwin pledge payable June, Year 3** (Development Office Notes): time-restricted at year-end.\n- **Merriam: match required, release if not met, $40,000 refundable** (Development Office Notes): conditional; the advance is a liability and the rest is unrecognized but disclosed in the notes.\n- **Van placed in service in May, Year 2; donor silent on use period** (Development Office Notes): the $50,000 restriction has expired.\n\n**Facts that change nothing**\n\n- **Board's $30,000 Ferris appropriation**: already spent and already out of the fund's fair value.\n- **Lindqvist fund return \"may be spent for any purpose\"**: the purpose of the return does not change the classification of the endowment itself.\n- **Van cost of $58,000 versus the $50,000 gift**: the restriction is still met.\n- **$35,000 of matching gifts raised**: not enough to overcome the barrier.\n- **2,400 volunteer hours reading with children**: they create no asset or net asset.\n- **Operating investments and prepaid expenses**: without donor restrictions, part of the undesignated remainder.\n\n**Traps**\n\n- Charging the Lindqvist deficiency to net assets without donor restrictions, the superseded rule.\n- Treating the Corwin pledge as unrestricted because its use is unrestricted.",
+      "followups": [
+        "Would the van gift stay restricted if the donor required 5 years of use?",
+        "How would the Merriam grant be recorded once the match is met?",
+        "Why is the Abernathy balance left in cash and cash equivalents?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00053.tbs-walkthrough": 1,
+    "TBS-FAR-00053.tbs-concepts": 1,
+    "TBS-FAR-00053.tbs-key-facts": 1
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00054",
+  "hash": "09377728515a",
+  "answers": [
+    {
+      "id": "TBS-TCP-00054.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Use the **Quillmont Ownership Summary** for Part 1, the **Costs Paid Before Opening** for Part 2, and the second half of the **Email from Dunmere's Tax Director** for Parts 3 and 4.\n\n**Part 1, required tax year.** First the majority interest test: no group of partners with the same year owns more than 50% (December members 35%, Dunmere 35%, Corbray 30%). Next the principal partners test: the 5% partners (Dunmere, Corbray, Elena) have three different years. So the least aggregate deferral test decides:\n\n| Year tested | Dunmere 35% | Corbray 30% | December 35% | Total |\n|---|---:|---:|---:|---:|\n| December 31 | 3 × 35% = 1.05 | 9 × 30% = 2.70 | 0 | **3.75** |\n| September 30 | 6 × 35% = 2.10 | 0 | 3 × 35% = 1.05 | 3.15 |\n| March 31 | 0 | 6 × 30% = 1.80 | 9 × 35% = 3.15 | 4.95 |\n\nEnter **3.75**, and the required year is **September 30, under the least aggregate deferral test**.\n\n**Part 2, costs.** The first year runs to September 30, 2026, and business began April 1: six months of amortization.\n\n- **Organization costs:** $16,500 + $1,200 + $5,300 = $23,000. Under $50,000, so $5,000 now plus $18,000 × 6 ÷ 180 = $600: **$5,600**. The $4,000 offering memorandum is a syndication cost, never deducted.\n- **Start-up costs:** $18,000 + $21,400 + $13,000 = $52,400. The $5,000 is reduced by the $2,400 excess over $50,000 to $2,600, plus $49,800 × 6 ÷ 180 = $1,660: **$4,260**. The equipment is depreciable property, not a start-up cost.\n\n**Part 3, the Ashby Creek distribution.**\n\n- **Gain: $15,000.** Cash of $55,000 exceeds Dunmere's $40,000 outside basis. No hot assets and no contributed property, so nothing else applies.\n- **Basis in Parcel C: $0.** Property takes the lesser of the partnership's $30,000 basis or the outside basis left after cash, which is zero.\n- **Section 734(b) increase: $45,000.** The $15,000 gain plus the $30,000 of basis that disappeared from Parcel C.\n\n**Part 4.** Both pieces of the adjustment go to the remaining **land parcels**: the gain piece to capital gain property, and the basis piece to property of the same class as Parcel C. Who elects: **the partnership** makes the §754 election and the choice about organization costs; **each partner separately** chooses whether to deduct or credit foreign taxes.",
+      "followups": [
+        "How would the required year change if the employees owned 20% instead of 5%?",
+        "What would Dunmere's basis in Parcel C be if the cash had been $25,000?",
+        "When is a §734(b) adjustment mandatory without a §754 election?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00054.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Required tax year of a partnership (§706).** A partnership cannot simply pick its year. It works down three tests:\n\n1. **Majority interest:** the year of the partners who together own more than 50% of profits and capital, if they share one.\n2. **Principal partners:** the year of all partners owning 5% or more, if they all share one.\n3. **Least aggregate deferral:** for each partner's year, multiply each partner's months of deferral (from the tested year-end to the partner's year-end) by the partner's profits share, and add. The year with the smallest total wins.\n\nA business purpose year or a §444 election can override the result, but Quillmont has neither.\n\n**Organization and syndication costs (§709).** Costs of creating the partnership, such as legal fees for the agreement, accounting fees incident to the organization and state filing fees, are organization costs: up to $5,000 is deducted in the year business begins, reduced dollar for dollar by the amount over $50,000, and the rest is amortized over 180 months from the month business begins. Costs of selling interests, such as an offering memorandum or commissions, are syndication costs and are never deducted.\n\n**Start-up costs (§195)** follow the same $5,000, $50,000 and 180-month structure. They are costs of investigating or preparing to operate a business, such as market studies, training before opening and pre-opening advertising. Assets that are depreciated are not start-up costs.\n\n**Distributions (§731 and §732).** In a current distribution, a partner recognizes gain only when money exceeds outside basis. Property then takes the partnership's basis, limited to the outside basis left after the money.\n\n**The §754 election and §734(b).** When a distribution causes gain or shrinks the basis of distributed property, the partnership's inside basis no longer matches. With a §754 election, the partnership increases the basis of its remaining property by the distributee's gain plus the basis lost on distributed property. Section 755 sends the gain piece to capital gain property and the basis piece to property of the same class. The adjustment belongs to the partnership as a whole, unlike a §743(b) adjustment.\n\n**Who elects (§703(b)).** Most elections that affect partnership income are made by the partnership. A few stay with each partner, among them the choice to deduct or credit foreign taxes.",
+      "followups": [
+        "Why does a §734(b) adjustment help all partners while §743(b) helps one?",
+        "How do syndication costs affect partners' capital accounts?",
+        "What would happen if Quillmont wanted a calendar year anyway?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00054.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the task:\n\n- **Profit shares and year-ends: Dunmere 35% March 31, Corbray 30% September 30, Elena 30% and five employees 1% each December 31** (Ownership Summary). No majority year and no common principal partner year, so least aggregate deferral decides. Elena and the employees together are the 35% December group.\n- **No natural business year and no §444 election** (Ownership Summary). Nothing overrides the required year.\n- **Organized January 12, 2026, and began business April 1, 2026** (Ownership Summary). Amortization starts in April, and the first year ends September 30: six months.\n- **Legal fees $16,500, filing fee $1,200, accounting fees $5,300** (Costs Paid). Organization costs totaling $23,000, under $50,000.\n- **The $4,000 offering memorandum** (Costs Paid). A syndication cost, so it is excluded.\n- **Study $18,000, training wages $21,400, advertising $13,000** (Costs Paid). Start-up costs totaling $52,400, over $50,000, which cuts the immediate deduction to $2,600.\n- **Dunmere's outside basis of $40,000 and the $55,000 of cash** (email). Cash over basis is $15,000 of gain.\n- **Parcel C's $30,000 basis** (email). It becomes $0 in Dunmere's hands, and the $30,000 lost is part of the §734(b) increase.\n- **No liabilities, receivables or inventory, and no contributions since 2012** (email). No hot assets, no §751(b), no §737 or §704(c)(1)(B) issues.\n\nFacts that change nothing:\n\n- **The $1,150,000 of refrigeration equipment.** It is depreciated under the usual rules and has nothing to do with §195.\n- **Parcel C's $70,000 value.** A distribution uses basis, not value, for both gain and the property's basis.\n- **The drop from 25% to 15%.** Dunmere remains a partner, so this is a current, not liquidating, distribution; the percentages themselves enter no computation.\n- **Parcel C bought in 2018.** It confirms that the parcel was not contributed property.",
+      "followups": [
+        "How would a liquidating distribution change Dunmere's basis in Parcel C?",
+        "Would the answers change if Corbray owned 51%?",
+        "What if Quillmont had begun business on July 1 instead?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00054.tbs-walkthrough": 1,
+    "TBS-TCP-00054.tbs-concepts": 1,
+    "TBS-TCP-00054.tbs-key-facts": 1
+  }
+}

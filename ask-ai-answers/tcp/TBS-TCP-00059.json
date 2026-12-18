@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00059",
+  "hash": "07353c5a86ba",
+  "answers": [
+    {
+      "id": "TBS-TCP-00059.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Use the **Closely Held Stock** notes for each investment and the **Other 2026 Capital Items** for the rest of the netting. The Rautios file jointly, so the §1244 limit is $100,000 and the capital loss deduction limit is $3,000.\n\n**Part 1, each stock.**\n\n| Stock | Ordinary loss | Capital loss | Why |\n|---|---:|---:|---|\n| Tidepool | $100,000 | $20,000 | §1244 stock; $120,000 loss, ordinary up to the joint limit |\n| Brightfern | 0 | 13,000 | Issued for services, so not §1244; $15,000 basis - $2,000 |\n| Cobble Hill | 0 | 30,000 | Bought from the founder, so not §1244; worthless |\n| Gullwing | 0 | 0 | Still has value and was not sold |\n\nTidepool qualifies because Oskar bought newly issued shares for cash, Tidepool had received no more than $1,000,000 for its stock, and more than half of its receipts came from sales. Sunniva's Brightfern basis is the $15,000 she included in income.\n\n**Part 2, Cobble Hill's holding period.** **Long-term.** Stock that becomes worthless during the year is treated as sold on the last day of that year. Oskar bought on November 10, 2025, and is deemed to sell on December 31, 2026, more than one year later.\n\n**Part 3, netting.**\n\n| Item | Short-term | Long-term |\n|---|---:|---:|\n| Listed stock held five months | $12,000 | |\n| Carryover from 2025 | (2,000) | |\n| Mutual fund sale | | $9,000 |\n| Capital gain distributions | | 4,000 |\n| Tidepool excess over §1244 | | (20,000) |\n| Brightfern | | (13,000) |\n| Cobble Hill | | (30,000) |\n| **Net** | **10,000** | **(50,000)** |\n\n- **Net short-term: $10,000.**\n- **Net long-term: -$50,000.**\n- **Deducted against ordinary income: $3,000.** The two groups net to a $40,000 loss, and a joint return deducts up to $3,000.\n- **Long-term carryover: $37,000.** The $10,000 short-term gain absorbs that much of the long-term loss, leaving $40,000; the $3,000 deducted comes out of it.\n\nThe $100,000 §1244 loss is ordinary, deducted in full and outside the $3,000 limit.",
+      "followups": [
+        "Would the §1244 limit change if Oskar and Sunniva filed separately?",
+        "How would the netting change if Gullwing became worthless in 2027?",
+        "What if Tidepool had received $1,200,000 for its stock?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00059.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Section 1244 stock.** A loss on small business stock is ordinary rather than capital, up to $50,000 a year ($100,000 on a joint return); any excess is a capital loss. To qualify:\n\n- The stock must be issued by a domestic corporation to the person claiming the loss, for money or other property. Stock bought from another shareholder, or received for services, does not qualify.\n- The corporation must have received $1,000,000 or less for its stock when the shares were issued.\n- For the five years before the loss, more than half of its gross receipts must have come from operating sources rather than rents, royalties, dividends, interest, annuities and gains on securities.\n\nThe ordinary loss offsets wages and other income immediately, which is far more valuable than a capital loss limited to $3,000 a year.\n\n**Worthless securities.** Stock that becomes completely worthless is treated as sold for nothing on the last day of the tax year in which it becomes worthless. The deemed date sets the holding period, so stock bought less than a year before it fails can still give a long-term loss. A decline in value, however steep, is not deductible while the stock still trades; the loss waits for a sale or total worthlessness.\n\n**Basis of stock received for services.** The amount included in income becomes the basis, so a later sale for less produces a capital loss.\n\n**Netting capital gains and losses.** Short-term items are netted together and long-term items together. If one group shows a gain and the other a loss, they are netted against each other. An individual with a net capital loss deducts up to $3,000 ($1,500 if married filing separately) against ordinary income and carries the rest forward indefinitely. The carryover keeps its character: a net short-term loss is used first against the $3,000 deduction, and whatever long-term loss remains after the short-term gain absorbs its share is carried forward as long-term. Capital gain distributions from mutual funds are long-term regardless of how long the fund shares were held.\n\n**Carryovers into the year.** A short-term carryover from the prior year enters the short-term group, a long-term carryover the long-term group.",
+      "followups": [
+        "Why does stock received for services fail the §1244 test?",
+        "How long does a taxpayer have to claim a worthless securities loss?",
+        "What is the difference between §1244 and §1202 stock?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00059.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the task:\n\n- **Tidepool: newly issued shares bought for $120,000 cash; $750,000 total received for stock; sales receipts** (Closely Held Stock). Every §1244 requirement is met, so the loss is ordinary up to $100,000.\n- **Tidepool shares bought in March 2021.** The $20,000 excess is long-term.\n- **Brightfern: issued \"for consulting services,\" with $15,000 included in income.** Services rule out §1244, and the $15,000 is the basis. The note that Brightfern otherwise qualified makes clear that the services are the only problem.\n- **Brightfern held from June 2023 to April 2026.** Long-term.\n- **Cobble Hill: bought \"from Cobble Hill's founder\" on November 10, 2025, and worthless in February 2026.** Not an original holder, so no §1244; the deemed December 31, 2026, sale makes the loss long-term.\n- **Gullwing: \"still traded, and Oskar still owns them.\"** No loss for 2026 despite the $22,000 decline.\n- **Short-term gain of $12,000 and $2,000 short-term carryover** (Other 2026 Capital Items). They net to $10,000.\n- **$9,000 gain on fund shares bought in 2019, and $4,000 of capital gain distributions.** Both are long-term (the shares were held more than a year, and distributions are long-term regardless), so they offset part of the long-term losses.\n- **\"They file a joint return\"; no long-term carryover.** Sets the $100,000 and $3,000 limits and the starting point.\n\nFacts that change nothing:\n\n- **Gullwing's 2022 cost and $3,000 value.** They would matter only on a sale or total worthlessness.\n- **The month Tidepool failed (August).** Worthless stock is treated as sold on December 31 in any case, and the shares were long-term either way.\n- **Lender foreclosure versus creditors taking assets.** Both simply establish complete worthlessness in 2026.",
+      "followups": [
+        "Would Sunniva get §1244 treatment if she had paid cash for her Brightfern shares?",
+        "What if the $2,000 carryover had been long-term?",
+        "How would a partial sale of Gullwing affect 2026?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00059.tbs-walkthrough": 1,
+    "TBS-TCP-00059.tbs-concepts": 1,
+    "TBS-TCP-00059.tbs-key-facts": 1
+  }
+}

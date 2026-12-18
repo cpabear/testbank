@@ -1,0 +1,47 @@
+{
+  "question": "TBS-AUD-00053",
+  "hash": "07e8c65988cc",
+  "answers": [
+    {
+      "id": "TBS-AUD-00053.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Read the memo passage by passage against the CFO's email and the evidence table. For each underlined passage ask two questions: does it match the facts, and does it show skepticism without tipping into presumed dishonesty?\n\n1. **Change in method.** The draft accepts the CFO's explanation because management has been honest before. Skepticism assumes neither honesty nor dishonesty. Cutting the reserve from 100% to 50% while every external signal on Series R demand worsened is an indicator of possible management bias. Answer: **treat it as an indicator of possible bias and evaluate whether the evidence supports it**. The alternative that presumes the explanation is false overshoots.\n2. **Sources of evidence.** Interviewing the sales managers is right: people outside accounting surfaced the customers' switch to single-use instruments. Answer: **original text**.\n3. **Ridgeline letter.** The letter is unsigned, not binding and has no quantities or prices. Answer: **it provides little evidence that the older sets will sell at or above cost**. Confirming that Ridgeline sent it would prove only that it exists.\n4. **Subsequent sales.** January and February sales at 40% below cost ($210,000 of sales on $350,000 of cost) reflect demand that was already falling in Year 2. Answer: **they are evidence about net realizable value at December 31, Year 2, and contradict management's assumption**. They are not a new condition or a nonrecognized event.\n5. **Inconsistency.** The draft says the team will document how it addressed evidence inconsistent with its conclusion, which the standards require. Answer: **original text**.\n6. **Bonus.** Compute EBITDA under the old method. Old reserve $1,240,000 less recorded $620,000 = $620,000 more expense. $9,240,000 - $620,000 = **$8,620,000**, below the $9,000,000 threshold. Answer: **the former method gives $8,620,000, below the threshold, which increases the risk of bias**. Adding instead of subtracting gives the $9,860,000 trap.\n7. **Data used.** The tool ran on a file the controller emailed, never compared with the perpetual records. Answer: **agree the file to the perpetual records, including item count and total cost, and test last-sale dates for a sample**. Trusting the output because the tool is approved is automation bias.\n8. **Misstatement.** Bias indicators are not misstatements. Answer: **develop the team's own point estimate or range, using post-year-end prices, to measure any misstatement**. A representation letter cannot outweigh contrary evidence.\n9. **CFO tenure.** A long, cooperative relationship is a familiarity threat, not evidence. All three versions lean on it. Answer: **delete**.\n10. **Hindsight.** Judgment is evaluated against the facts known up to the report date, not later results, and documentation shows what was known. Answer: **evaluated against facts known up to the report date, so document the evidence and how it was weighed**.\n\n| Passage | Answer |\n|---|---|\n| Method, Ridgeline, subsequent sales, bonus, tool, misstatement, hindsight | Revise |\n| Sources, inconsistency | Original text |\n| CFO tenure | Delete |",
+      "followups": [
+        "How would the team develop its own range for the Series R reserve?",
+        "Would the answer to the bonus passage change if EBITDA were $9,800,000?",
+        "Why is the Ridgeline letter weak even if Ridgeline confirms sending it?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-AUD-00053.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Professional skepticism.** It is an attitude: a questioning mind, alertness to conditions that may point to misstatement, and a critical assessment of evidence. Two failures are tested. The first is too little: accepting explanations because management has been honest before, or because the relationship is long and friendly (a familiarity threat). The second is too much: presuming management is lying. The auditor neither assumes honesty nor dishonesty; the evidence decides.\n\n**Judgment traps.** Several biases work against skepticism:\n\n- **Confirmation bias**: favoring evidence that supports management, or discarding the trade report because it conflicts.\n- **Anchoring**: starting from management's 50% and adjusting too little.\n- **Automation bias**: trusting a tool's output without asking what data it used.\n- **Overconfidence and familiarity**: relying on six years of history.\n\n**Information produced by the entity.** Before relying on data the client supplied, the auditor obtains evidence that it is complete and accurate. A file emailed by the controller and never compared with the perpetual records has not been tested, however good the tool that reads it.\n\n**Indicators of management bias in estimates.** Changing a method when circumstances have not changed in a way that justifies it, choosing assumptions that contradict observable data, and an incentive tied to the result are all indicators. They raise the risk and must be evaluated, but they are **not misstatements** by themselves. A misstatement is measured by comparing management's estimate with the auditor's own point estimate or range.\n\n**Evidence after year end.** Events up to the report date can give evidence about a year-end estimate when they reflect conditions that existed at year end. Low selling prices in January and February, when demand had already fallen in Year 2, are evidence of net realizable value at December 31.\n\n**Inconsistent evidence.** If the auditor finds information that contradicts the final conclusion on a significant matter, the documentation must show how the inconsistency was addressed. Removing or ignoring it is not allowed.\n\n**Professional judgment.** It is judged on whether the auditor competently applied the standards to the facts known up to the report date, not with hindsight. Reviewers, inspectors and regulators can still question it, which is why the reasoning is documented.",
+      "followups": [
+        "What other indicators of management bias should an auditor look for?",
+        "How does automation bias differ from confirmation bias in an audit?",
+        "When is an event after year end not evidence about a year-end estimate?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-AUD-00053.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **\"Instead of reserving 100%... we now reserve 50%\"** (*CFO email*, first paragraph). A change that lowers the reserve is the bias indicator in the method passage.\n- **\"$1,240,000 had no sales in the last 12 months, so the reserve is $620,000. Under the old method it would have been $1,240,000\"** (*CFO email*). Gives the $620,000 effect for the bonus computation.\n- **\"Unsigned letter of intent... It states no quantities or prices and says it is not binding\"** (*Evidence*, Ridgeline row). Little evidence of sales at full price.\n- **\"sold at an average of 40% below cost\"** (*Evidence*, sales register row). Contradicts the full-price assumption and bears on net realizable value at year end.\n- **\"switched to single-use instruments in the fourth quarter\"** and **\"Demand... fell 18% in Year 2\"** (*Evidence*, interviews and trade report). Show the condition existed at year end and confirm the interviews were worth doing.\n- **\"bonus of 40% of salary if Year 2 EBITDA is $9,000,000 or more... $9,240,000\"** (*Evidence*, compensation minutes). $9,240,000 - $620,000 = $8,620,000, under the threshold.\n- **\"run on a file emailed by the controller... has not compared the file with the perpetual inventory records\"** (*Evidence*, tool row). The data are untested.\n- **\"The auditor's report is expected to be dated March 20, Year 3\"** (body). The date up to which facts count in judging the team's work.\n\nFacts that only distract:\n\n- **\"You have audited us for six years and know that our estimates have always been conservative\"** (*CFO email*). An appeal to familiarity; it is not evidence.\n- **\"The reserve was $1,140,000 at December 31, Year 1\"** (*CFO email*). Using it gives a year-over-year change, not the effect of the method change.\n- **The count observation with no exceptions and overall materiality of $450,000.** Support existence and give scale, but decide no passage.\n- **$2,480,000 total cost of Series R sets.** Only the $1,240,000 of slow-moving cost drives the reserve.\n- **The CFO's twelve years at Glasswing** (memo). Tenure and cooperation do not reduce risk, so the sentence goes.",
+      "followups": [
+        "What if the Ridgeline agreement had been signed with fixed prices?",
+        "Why is the prior-year reserve of $1,140,000 the wrong base for EBITDA?",
+        "Would the analytics output be reliable if IT had produced the file directly?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-AUD-00053.tbs-walkthrough": 1,
+    "TBS-AUD-00053.tbs-concepts": 1,
+    "TBS-AUD-00053.tbs-key-facts": 1
+  }
+}

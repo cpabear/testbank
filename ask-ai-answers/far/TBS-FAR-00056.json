@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00056",
+  "hash": "0f98d5ad9009",
+  "answers": [
+    {
+      "id": "TBS-FAR-00056.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Divide income in three layers: salaries, interest, then the remainder, positive or negative.\n\n**Part 1: dividing Year 2 income**\n\n| | Halloway | Ibarra | Quist | Total |\n|---|---|---|---|---|\n| Salary allowances | $60,000 | $48,000 | $36,000 | $144,000 |\n| Interest, 8% of January 1 capital | 19,200 | 12,800 | 8,000 | 40,000 |\n| Remainder, 50:30:20 | (17,000) | (10,200) | (6,800) | (34,000) |\n| **Share of net income** | **62,200** | **50,600** | **37,200** | **150,000** |\n\nThe allowances total $184,000, $34,000 more than income, so the remainder is a loss shared 50:30:20. Ibarra's $40,000 loan is a liability: it earns no capital interest allowance, and its $2,000 of interest is already deducted in net income.\n\n**Capital at December 31, Year 2**\n\n- Halloway: $240,000 + $62,200 - $50,000 = **$252,200**\n- Ibarra: $160,000 + $50,600 - $40,000 = **$170,600**\n- Quist: $100,000 + $37,200 - $30,000 = **$107,200**\n\n**Part 2: entries**\n\n**1. Quist retires, paid $123,200**\n\n| Account | Debit | Credit |\n|---|---|---|\n| Quist, capital | 107,200 | |\n| Halloway, capital | 10,000 | |\n| Ibarra, capital | 6,000 | |\n| Cash | | 123,200 |\n\nQuist receives $16,000 more than the capital balance. Under the bonus method the remaining partners absorb it in their 50:30 ratio: 5/8 and 3/8.\n\n**2. Serrano invests $150,000 for 25%**\n\nCapital after the retirement is $242,200 + $164,600 = $406,800. With the investment, total capital is $556,800, and 25% is $139,200.\n\n| Account | Debit | Credit |\n|---|---|---|\n| Cash | 150,000 | |\n| Serrano, capital | | 139,200 |\n| Halloway, capital | | 6,750 |\n| Ibarra, capital | | 4,050 |\n\nThe $10,800 excess is a bonus to the existing partners, again 5/8 and 3/8. The new 40:30:30 ratio applies only to later income.\n\n**Part 3**\n\nHalloway: $252,200 - $10,000 + $6,750 = **$248,950**.",
+      "followups": [
+        "How would the entries differ under the goodwill method?",
+        "What if Serrano had invested $120,000 for a 25% interest?",
+        "Why do partner salary allowances not appear as an expense?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00056.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Dividing partnership income.** Partnership income is divided as the partnership agreement says; with no agreement, it is shared equally. Agreements often allow salaries and interest on capital first, then share the remainder in a fixed ratio. These allowances are a way of **dividing** income, not expenses of the partnership, so they do not reduce net income. When the allowances exceed income, they are still given in full, and the shortfall is shared as a loss in the remainder ratio unless the agreement says otherwise. A partner's share can therefore differ a lot from the partner's salary allowance.\n\n**Partner loans versus capital.** A loan from a partner is a liability of the partnership, and interest on it is an expense in arriving at net income. It is not part of the partner's capital and earns no interest allowance on capital.\n\n**Retirement under the bonus method.** When a retiring partner is paid more than the capital balance, the excess is a bonus to the retiring partner, charged to the remaining partners' capital in their income-sharing ratio. Paid less, the difference is a bonus to the remaining partners. Total capital falls by exactly the cash paid. The alternative, the **goodwill method**, records the implied goodwill instead; this agreement rules it out.\n\n**Admission under the bonus method.** When a new partner invests in the partnership, total capital becomes old capital plus the investment. The new partner's capital is the agreed share of that total. If the investment exceeds that capital, the excess is a bonus to the existing partners, credited in their income-sharing ratio before the admission; if less, the existing partners give a bonus to the new partner. No assets are revalued and no goodwill is recorded.\n\n**Ratios for bonuses.** A bonus is shared by the partners who were partners immediately before the change, in their ratio at that time, because it adjusts what they built up under the old arrangement. A new partner's ratio affects only income earned after admission.",
+      "followups": [
+        "When would interest on capital be computed on average capital instead?",
+        "How is a bonus to a new partner recorded?",
+        "Why does a partner's loan not count toward capital for interest allowances?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00056.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Salaries $60,000, $48,000 and $36,000; interest 8% on beginning capital; remainder 50:30:20, \"income or loss\"** (Partnership Agreement Excerpts): allowances total $184,000 and the $34,000 remainder is a loss.\n- **January 1 capital $240,000, $160,000, $100,000** (Capital Account Data): the base for the 8% interest.\n- **Drawings $50,000, $40,000, $30,000** (Capital Account Data): reduce capital at year-end, not the income division.\n- **Net income $150,000, before allowances, after $2,000 of loan interest** (Capital Account Data): the amount divided, with no further adjustment for the loan.\n- **Loans \"not capital\"** (Partnership Agreement Excerpts): Ibarra's $40,000 earns no interest allowance.\n- **Bonus method; bonus shared by the partners before the change in their prior remainder ratios** (Partnership Agreement Excerpts): Quist's $16,000 bonus and Serrano's $10,800 bonus both split 5:3 between Halloway and Ibarra.\n- **Quist paid $123,200 after Year 2 was closed** (Memo on Partner Changes): the comparison is with Quist's December 31 capital of $107,200.\n- **Serrano: $150,000 for 25% of capital** (Memo on Partner Changes): total capital $556,800, Serrano's capital $139,200.\n\n**Facts that change nothing**\n\n- **New Year 3 ratio of 40:30:30**: applies to later income, not to the admission bonus.\n- **\"Net assets approximate fair values\"**: no revaluation entry before the changes.\n- **Ibarra's 5% loan rate**: already reflected in net income.\n- **Goodwill account on the list**: the agreement records no goodwill.\n\n**Traps**\n\n- Stopping at the allowances when income runs out, instead of allocating them in full and sharing the shortfall.\n- Using 40:30 for the Serrano bonus, which gives $6,171 to Halloway instead of $6,750.",
+      "followups": [
+        "What would Quist's share be if income were $200,000?",
+        "How would the retirement entry change if Quist were paid $100,000?",
+        "Does a partner's drawing account affect the income allocation?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00056.tbs-walkthrough": 1,
+    "TBS-FAR-00056.tbs-concepts": 1,
+    "TBS-FAR-00056.tbs-key-facts": 1
+  }
+}

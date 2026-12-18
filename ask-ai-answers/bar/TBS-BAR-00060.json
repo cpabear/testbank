@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00060",
+  "hash": "10922b744dff",
+  "answers": [
+    {
+      "id": "TBS-BAR-00060.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "GASB 54 sorts fund balance into five classifications, from most to least constrained: **nonspendable, restricted, committed, assigned, unassigned**. Classify each fact in the exhibits, then make unassigned the residual.\n\n**Part 1: General Fund** (total fund balance $9,000,000, from the **General Fund Balance Sheet**)\n\n| Classification | Items | Amount |\n| --- | --- | --- |\n| Nonspendable | Inventory $180,000 + prepaid insurance $45,000 + advance to Golf Course Fund $400,000 | **$625,000** |\n| Restricted | Unspent state public health grant cash | **$620,000** |\n| Committed | Fire station ordinance, November 12, Year 2 | **$1,500,000** |\n| Assigned | Software $350,000 + supplies encumbrances $90,000 + Year 3 budget deficit $800,000 | **$1,240,000** |\n| Unassigned | $9,000,000 - $625,000 - $620,000 - $1,500,000 - $1,240,000 | **$5,015,000** |\n\nJudgment points from the **City Council Actions** and the **Memo from Finance Director**:\n\n- The advance is a long-term receivable with unconstrained repayments, so it is **nonspendable**.\n- The $60,000 clinic equipment encumbrance is paid from restricted grant money, so it stays inside the **restricted** $620,000.\n- The library roof ordinance came on January 14, Year 3. Formal action must come before year-end, so it is **unassigned**.\n- The $2,000,000 stabilization amount may be used whenever budgeted revenues fall short, a routine circumstance, so it is not committed and cannot be assigned: **unassigned**.\n- The minimum fund balance policy moves nothing; it is disclosed.\n\n**Street Maintenance Fund** (total $2,300,000)\n\n| Classification | Amount | Why |\n| --- | --- | --- |\n| Nonspendable | **$140,000** | Road salt inventory |\n| Restricted | **$1,710,000** | Motor fuel tax restricted by state law |\n| Committed | **0** | No ordinance |\n| Assigned | **$450,000** | Positive residual in a fund other than the General Fund |\n| Unassigned | **0** | Only the General Fund reports positive unassigned |\n\n**Part 2: Entries**\n\n1. November 12 ordinance:\n\n| Account | Debit | Credit |\n| --- | --- | --- |\n| Fund Balance (Unassigned) | $1,500,000 | |\n| Fund Balance (Committed) | | $1,500,000 |\n\n2. Stabilization ordinance: **No Entry Required**. The amount stays in unassigned fund balance, so there is nothing to reclassify; the arrangement is disclosed in the notes.\n\n**Exam technique:** work from the top classification down and leave unassigned for last as the plug.",
+      "followups": [
+        "What would make the stabilization amount committed fund balance?",
+        "How would a deficit in the Street Maintenance Fund be reported?",
+        "Why is the advance to the Golf Course Fund nonspendable?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00060.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests **GASB Statement No. 54** fund balance classifications in governmental funds.\n\n**The five classifications.**\n\n| Classification | Constraint | Examples |\n| --- | --- | --- |\n| **Nonspendable** | Not in spendable form, or must be kept intact | Inventory, prepaid items, long-term receivables such as advances, endowment principal |\n| **Restricted** | Imposed by outside parties (creditors, grantors, other governments' laws) or by constitution or enabling legislation | Grant money for a purpose, state-restricted motor fuel tax |\n| **Committed** | Formal action (ordinance or resolution) of the highest level of decision-making authority, taken before year-end | Council ordinance for a fire station |\n| **Assigned** | Intent of the governing body or an official it authorizes | Finance director's earmark, encumbrances of general resources, fund balance used to balance next year's budget |\n| **Unassigned** | The residual of the General Fund; negative residuals elsewhere | Everything left |\n\n**Key rules.**\n\n- A long-term receivable is nonspendable **unless** the proceeds are already restricted, committed, or assigned, in which case it takes that classification.\n- A commitment requires formal action **before year-end**, although the amount may be determined later. A post-year-end ordinance changes nothing at year-end.\n- Assigned amounts need an authorized body or official. A policy delegating that authority to the finance director makes that official's earmarks assigned.\n- Fund balance appropriated to cover a deficit in next year's budget is **assigned**, up to the projected deficit.\n- **Encumbrances** are not a classification of their own. They are reported within whatever classification already applies to the resources: restricted if the money is restricted, otherwise usually assigned.\n- **Stabilization amounts** are committed only if formally set aside for specific circumstances that are **not expected to occur routinely**. A revenue shortfall is routine, so such an amount stays **unassigned**; it may not be reported as assigned.\n- A **minimum fund balance policy** sets a floor and creates no classification.\n- In a fund other than the General Fund, a **positive** residual is **assigned** to the fund's purpose; only the General Fund reports positive unassigned fund balance.\n\n**Entries.** Reclassifications move amounts between fund balance accounts, for example Dr Fund Balance (Unassigned), Cr Fund Balance (Committed). They never involve revenues, expenditures or budgetary accounts, and they do not change total fund balance.",
+      "followups": [
+        "How do restricted and committed fund balances differ in who can remove the constraint?",
+        "What notes does GASB 54 require about committed and assigned amounts?",
+        "In what order does a government spend restricted and unrestricted resources?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00060.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **Supplies inventory $180,000, prepaid insurance $45,000, advance $400,000** (General Fund Balance Sheet). Together, $625,000 nonspendable.\n- **\"The repayments are not restricted, committed, or assigned.\"** It keeps the advance nonspendable.\n- **\"Cash restricted under the state public health grant\" of $620,000 with no liabilities payable from it.** The grantor's restriction sets restricted fund balance.\n- **November 12, Year 2 ordinance for the fire station** (City Council Actions). Formal action before year-end: committed.\n- **January 14, Year 3 ordinance for the library roof.** After year-end, so not committed at December 31, Year 2.\n- **Stabilization usable \"in any year in which budgeted revenues fall short.\"** A routine condition, so unassigned.\n- **The resolution authorizing the finance director to assign.** It makes the $350,000 software earmark assigned.\n- **Encumbrances: $90,000 of general resources and $60,000 from the grant** (Memo from Finance Director). The first is assigned; the second stays inside restricted.\n- **Year 3 budget with an $800,000 deficit from fund balance.** Assigned.\n- **Street Maintenance Fund: road salt $140,000, motor fuel tax $1,710,000, transfers $450,000.** Nonspendable, restricted, and assigned as the positive residual.\n\nFacts that are there to distract:\n\n- **The minimum fund balance of about $4,100,000.** A policy floor, not a classification.\n- **Property taxes receivable, due from other funds and deferred inflows.** They affect total fund balance but not its classification.\n- **\"The council has not committed\" the street fund's transfers.** It rules out committed, leaving assigned as the residual.",
+      "followups": [
+        "Would the advance be committed if the council had committed its repayments?",
+        "How would the answers change if the library roof ordinance passed in December?",
+        "Why can't the stabilization amount be reported as assigned?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00060.tbs-walkthrough": 1,
+    "TBS-BAR-00060.tbs-concepts": 1,
+    "TBS-BAR-00060.tbs-key-facts": 1
+  }
+}

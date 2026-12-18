@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00052",
+  "hash": "03bfb1217d7c",
+  "answers": [
+    {
+      "id": "TBS-TCP-00052.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Use the **Time Records Summary** for hours, the **2026 Activity Results** for amounts, and compare each line of the **Draft Classification Worksheet**.\n\n**Part 1, classification.**\n\n- **Rental houses: nonpassive, real estate professional who materially participates.** Brigitte owns 100% of her brokerage, so her employee hours count: 1,400 + 300 rental hours = 1,700 hours in real property businesses, more than 750 and about 97% of her 1,760 hours of work. The 2021 election makes the houses one activity, and for material participation the spouses' hours are combined: 400 + 300 = 700, more than 500. The draft's $25,000 allowance never comes into it.\n- **Coppergate: nonpassive, test 1.** A limited partner can qualify under tests 1, 5 and 6. Anselm's 520 hours exceed 500.\n- **Saffron Wheel: nonpassive, test 3.** Anselm's 140 hours exceed 100 and are not less than anyone else's (cook 120, co-owner 90).\n- **Harbor Lane: nonpassive, test 5.** The 10 preceding years are 2016 through 2025. Brigitte worked full time in 2016 through 2020, five years, while she owned her 30% interest.\n- **Tamarisk Bend: passive.** Sixty hours meet no test, she has owned the interest only since 2024 and did no work there before 2026, and her professional status matters only for rental real estate.\n- **Driftpine: passive.** Anselm spent no time there. The classification is right; the effect of the sale is not.\n\n**Part 2.** **Brigitte only.** The 750-hour and more-than-half tests are applied to each spouse alone. Anselm's 400 rental hours fail both.\n\n**Part 3, amounts.**\n\n| Item | Computation | Amount |\n|---|---|---:|\n| Rental loss deducted | Nonpassive, so all of it | $62,000 |\n| Driftpine net reduction of AGI | $5,000 + $40,000 - $18,000 gain | $27,000 |\n| Passive loss suspended | Tamarisk Bend's loss | $22,000 |\n\nA fully taxable sale of the entire interest to an unrelated buyer releases all of Driftpine's losses. They first offset the $18,000 gain, and because no other passive activity has net income, the remaining $27,000 is nonpassive. Tamarisk Bend's $22,000 has no passive income to absorb it: Coppergate's $14,000 and Harbor Lane's $20,000 are nonpassive.\n\n**Part 4.** A sale to a brother is a disposition to a related person. Under §469(g)(1)(B) the losses are **not released**; they stay suspended and can offset only passive income, such as the gain on the sale, until the brother sells the interest to someone unrelated.",
+      "followups": [
+        "Why can a limited partner use test 1 but not test 3?",
+        "Would Brigitte still qualify if her brokerage were a C corporation she owned 4% of?",
+        "What happens to Tamarisk Bend's $22,000 if the vineyard is sold next year?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00052.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Material participation.** An activity is nonpassive if the taxpayer materially participates. The regulations give seven tests; the ones this task uses are:\n\n- **Test 1:** more than 500 hours during the year.\n- **Test 3:** more than 100 hours, and not less than any other individual, owner or not.\n- **Test 5:** material participation in any 5 of the 10 immediately preceding years.\n- **Test 6:** for a personal service activity, material participation in any 3 preceding years.\n\nA spouse's work counts as the taxpayer's for these tests, even on separate returns. Work counts as participation only if the individual owns an interest in the activity when the work is done. A **limited partner** can qualify only under tests 1, 5 and 6, because the law presumes a limited partner is not involved in operations. Test 5 means a taxpayer who has stepped back from a business can stay nonpassive for years.\n\n**Rental activities and real estate professionals.** A rental activity is passive regardless of participation, unless the taxpayer is a real estate professional. To qualify for the year, one spouse alone must perform more than 750 hours in real property businesses in which he or she materially participates, and those hours must be more than half of all of that spouse's personal services. Hours as an employee count only if the employee owns more than 5% of the employer. A qualifying professional still has to materially participate in the rentals, and an election to treat all rental real estate as one activity makes that easier. The $25,000 allowance for active participation is relevant only when rentals remain passive.\n\n**Dispositions.** When a taxpayer disposes of the entire interest in a passive activity in a fully taxable transaction with an unrelated party, all current and suspended losses of that activity are freed. They first offset income and gain from that activity, then net income from other passive activities, and any remainder is nonpassive. A disposition to a related party does not free the losses: they stay suspended until the related buyer disposes of the interest to an unrelated person. A gift adds them to the donee's basis instead, and death frees them to the extent they exceed the basis step-up.\n\n**Suspended losses** carry forward indefinitely, allocated to the activities that produced them.",
+      "followups": [
+        "How does an installment sale change the release of suspended losses?",
+        "Why is a spouse's work counted for material participation but not for the 750 hours?",
+        "What are the other material participation tests not used here?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00052.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the task:\n\n- **Brigitte owns 100% of Vandermeer Realty Group Inc.** (Time Records Summary). Owning more than 5% lets her employee hours count toward the real estate professional tests.\n- **Brigitte's 1,400 brokerage hours, 300 rental hours and 60 vineyard hours.** They give 1,700 real property hours out of 1,760, so she qualifies.\n- **Anselm's 1,900 hours as an employee of a company he does not own.** They make his 400 rental hours far less than half his work, so he does not qualify.\n- **The 2021 election to treat the rentals as one activity** (Time Records Summary). It lets the couple's combined 700 hours count toward material participation in all three houses.\n- **Anselm's 520 hours in Coppergate.** Over 500, which works even for a limited partner.\n- **Saffron Wheel's hours: Anselm 140, cook 120, co-owner 90.** Test 3 turns on the comparison with every individual, including the cook.\n- **Brigitte's full-time bakery work from March 2014 through 2020, while she owned her 30% interest.** Five of the years 2016 to 2025, so test 5 applies.\n- **Brigitte bought her vineyard interest in 2024 and did no work there before 2026.** With only 60 hours and no history, no test is met.\n- **The sale of Driftpine to Cardenal Freight Inc., which is not related, for cash** (2026 Activity Results). A fully taxable disposition to an unrelated party frees the $40,000 of suspended losses.\n- **\"No suspended losses from any other activity.\"** Only Driftpine has carryovers, and Tamarisk Bend's $22,000 is the only passive loss left.\n\nFacts that change nothing:\n\n- **Anselm's $180,000 of wages and Brigitte's $60,000 salary and $95,000 share.** Modified AGI matters only for the $25,000 allowance, which does not apply.\n- **The manager's 1,900 hours at Coppergate.** Test 1 does not compare hours with anyone.\n- **The $96,000 sale price.** Only the $18,000 gain enters the computation.\n- **The draft's comment on Driftpine being passive.** It is correct; its error is in the sale's effect.",
+      "followups": [
+        "Would the rentals be passive if the couple had not made the 2021 election?",
+        "Does test 5 work if the five years were not consecutive?",
+        "What if Brigitte had done 300 hours of work at the vineyard?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00052.tbs-walkthrough": 1,
+    "TBS-TCP-00052.tbs-concepts": 1,
+    "TBS-TCP-00052.tbs-key-facts": 1
+  }
+}

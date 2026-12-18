@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00059",
+  "hash": "0339e5631aec",
+  "answers": [
+    {
+      "id": "TBS-BAR-00059.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "GASB 33 sets when each class of nonexchange revenue is recognized on the accrual basis; the general fund adds the **availability** test, here collection within 60 days after year-end.\n\n**Part 1: Classes**\n\n| Item | Class | Why |\n| --- | --- | --- |\n| Sales tax | **Derived tax revenue** | Imposed on exchanges between retailers and customers |\n| Court fines | **Imposed nonexchange revenue** | Imposed on individuals by the government |\n| Juvenile diversion payments | **Government-mandated** | State law requires the program and the state provides the resources |\n| Federal workforce grant | **Voluntary** | The county applied for it willingly |\n| Donated land | **Voluntary** | Given willingly, nothing of equal value in return |\n\nNone of the items is an exchange or exchange-like transaction. A fine, for example, gives the offender nothing of value in return, unlike a license or permit fee.\n\n**Part 2: Revenue** (from the **Tax Revenue Schedule** and **Other Revenue Sources**)\n\n| Revenue | General fund | Government-wide |\n| --- | --- | --- |\n| Property taxes | $18,700,000 + $600,000 = **$19,300,000** | $20,000,000 - 2% = **$19,600,000** |\n| Sales tax | $7,200,000 + $700,000 = **$7,900,000** | + $150,000 = **$8,050,000** |\n| Federal workforce grant | **$500,000** | **$500,000** |\n\n- **Property taxes:** revenue of Year 2, the year levied for. Government-wide, the whole net levy; in the fund, only what is collected by February 28, Year 3. The $300,000 expected in the summer is unavailable. The $250,000 paid toward the Year 3 levy is not Year 2 revenue.\n- **Sales tax:** recognized with the underlying Year 2 sales. The $150,000 received April 30 is past 60 days, so the fund defers it. The $40,000 prepaid for January sales is a liability.\n- **Federal grant:** a reimbursement grant is earned only as allowable costs are incurred, $500,000. The unspent $300,000 of the $800,000 advance is a liability in both.\n\n**Part 3: Deferred inflows of resources**\n\n| Item | General fund | Government-wide |\n| --- | --- | --- |\n| Unavailable property taxes | $300,000 | |\n| Year 3 levy collected in advance | 250,000 | $250,000 |\n| Unavailable sales tax | 150,000 | |\n| Juvenile program, paid April 20, Year 3 | 300,000 | |\n| Library grant usable only in Year 3 | 400,000 | 400,000 |\n| **Total** | **$1,400,000** | **$650,000** |\n\nGovernment-wide, only time requirements create deferred inflows; availability does not apply. Liabilities (the $40,000 sales tax prepayment and the $300,000 grant advance) are never deferred inflows.\n\n**Exam technique:** for each receipt, ask whether the only thing missing is time or availability (deferred inflow) or something else, such as incurring costs or the underlying sale (liability).",
+      "followups": [
+        "How would the donated land appear in the government-wide statements?",
+        "Why is the advance on the federal grant a liability and not a deferred inflow?",
+        "What journal entry records the Year 2 property tax levy in the general fund?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00059.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests **GASB Statement No. 33** on nonexchange transactions and the extra **availability** test of the modified accrual basis.\n\n**Four classes.**\n\n| Class | Examples | Accrual recognition |\n| --- | --- | --- |\n| **Derived tax revenues** | Sales and income taxes | When the underlying exchange (the sale, the earning of income) occurs |\n| **Imposed nonexchange revenues** | Property taxes, fines | Property taxes in the period for which levied; others when the claim is enforceable |\n| **Government-mandated** | A program another government requires, with resources provided | When all eligibility requirements are met |\n| **Voluntary** | Grants applied for, donations | When all eligibility requirements are met |\n\n**Eligibility requirements** include required characteristics of the recipient, **time requirements**, **reimbursement requirements** (allowable costs must be incurred), and contingencies. A reimbursement grant is earned only as allowable costs are incurred.\n\n**Resources received early.** What is missing decides the reporting:\n\n- only a **time requirement**, or property taxes received before the year for which levied: **deferred inflow of resources**;\n- **another eligibility requirement**, such as incurring allowable costs: **liability**;\n- a derived tax received before the underlying sale: **liability**.\n\n**Modified accrual adds availability.** A governmental fund recognizes revenue only when it is also **available**, collected within the period or soon enough afterward to pay the period's liabilities. For property taxes this means within 60 days after year-end, and Marrick applies 60 days to everything. An amount that meets the accrual rules but not availability is a **deferred inflow (unavailable revenue)** in the fund, while the government-wide statements report it as revenue.\n\n**Capital donations.** Donated capital assets are recorded government-wide at **acquisition value** (an entry price), not the donor's cost, as program revenue (capital grants and contributions). A governmental fund records nothing, because no current financial resources are received.\n\n**Net of uncollectibles.** Property tax revenue is reported net of the estimated uncollectible amount; the allowance is not an expense.",
+      "followups": [
+        "How is income tax revenue recognized under GASB 33?",
+        "What eligibility requirements can a voluntary grant impose?",
+        "Why is donated land recorded at acquisition value rather than at cost?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00059.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **The Year 2 levy of $20,000,000, 2% uncollectible** (Tax Revenue Schedule). It gives government-wide property tax revenue of $19,600,000.\n- **$18,700,000 collected in Year 2 and $600,000 through February 28, Year 3.** Both are available, so the fund reports $19,300,000; the $300,000 expected in summer is unavailable.\n- **The Year 3 levy, with $250,000 paid in December, Year 2.** Taxes received before the year for which levied are a deferred inflow in both statements.\n- **Sales tax remitted on January 20 and April 30.** January is within 60 days; April is not.\n- **\"Prepaid $40,000... for sales they will make in January, Year 3.\"** No underlying sale yet, so a liability.\n- **\"State law requires every county to run a juvenile diversion program.\"** Government-mandated; the $300,000 paid April 20, Year 3, is unavailable in the fund.\n- **\"Applied for and received\" and \"reimburses allowable costs as they are incurred\"** (federal grant). Voluntary, and revenue equals costs incurred, $500,000.\n- **\"May be used only in Year 3\"** (library grant). A time requirement: deferred inflow in both statements.\n- **\"For all revenues, the county treats resources collected within 60 days after year-end as available.\"** It applies one availability period to every item.\n\nFacts that are there to distract:\n\n- **The lien dates and the November 14 adoption date.** Property tax revenue follows the year for which the levy is made, not the adoption or lien date.\n- **The developer's $650,000 cost.** Donated land is recorded at its $900,000 acquisition value, and only government-wide; no answer asks for it.\n- **The $2,000,000 total federal award.** Only the costs incurred matter.\n- **Court fines of $380,000.** They are classified but not part of any amount asked.",
+      "followups": [
+        "What if the April 30 sales tax had arrived on February 15?",
+        "How would the library grant be reported if it had no time requirement?",
+        "Why is the juvenile program revenue deferred only in the general fund?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00059.tbs-walkthrough": 1,
+    "TBS-BAR-00059.tbs-concepts": 1,
+    "TBS-BAR-00059.tbs-key-facts": 1
+  }
+}
