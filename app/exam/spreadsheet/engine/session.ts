@@ -7,7 +7,6 @@ import type { CellRef, Range } from "./address";
 import {
   addSheet,
   expandToMerges,
-  getCell,
   mapSheet,
   mergeAt,
   moveSheet,
@@ -307,11 +306,6 @@ export function hideSheet(session: Session, index: number, hidden: boolean): Ses
 
 // ---- Moving around ------------------------------------------------------
 
-function isFilled(sheet: Sheet, row: number, col: number): boolean {
-  const cell = getCell(sheet, row, col);
-  return !!cell && (cell.value !== undefined || cell.formula !== undefined);
-}
-
 function visible(sheet: Sheet, cell: CellRef): boolean {
   return !rowHidden(sheet, cell.row) && !colHidden(sheet, cell.col);
 }
@@ -337,32 +331,32 @@ function stepFrom(sheet: Sheet, from: CellRef, rows: number, cols: number): Cell
   }
 }
 
-/** The far end of a run of filled cells, or the next filled cell, or the edge. */
-function jumpFrom(sheet: Sheet, from: CellRef, rows: number, cols: number): CellRef {
-  const inside = (cell: CellRef) =>
-    cell.row >= 0 && cell.col >= 0 && cell.row < sheet.rows && cell.col < sheet.cols;
-  const ahead = (cell: CellRef): CellRef => ({ row: cell.row + rows, col: cell.col + cols });
-  let at = from;
-  const next = ahead(at);
-  if (!inside(next)) return from;
-  if (isFilled(sheet, at.row, at.col) && isFilled(sheet, next.row, next.col)) {
-    while (inside(ahead(at)) && isFilled(sheet, ahead(at).row, ahead(at).col)) at = ahead(at);
-    return at;
+/**
+ * The edge of the sheet in a direction: the last row or column that shows.
+ * The exam's Ctrl+arrow goes there whatever the data, as its sheet ends at
+ * row 200 and column T.
+ */
+function edgeFrom(sheet: Sheet, from: CellRef, rows: number, cols: number): CellRef {
+  let at: CellRef = {
+    row: rows > 0 ? sheet.rows - 1 : rows < 0 ? 0 : from.row,
+    col: cols > 0 ? sheet.cols - 1 : cols < 0 ? 0 : from.col,
+  };
+  // Hidden lines at the edge are skipped, back toward where the move began.
+  while (!visible(sheet, at) && (at.row !== from.row || at.col !== from.col)) {
+    at = { row: at.row - rows, col: at.col - cols };
   }
-  at = next;
-  while (inside(ahead(at)) && !isFilled(sheet, at.row, at.col)) at = ahead(at);
   return at;
 }
 
 /**
  * Moves the active cell, or with `extend` the far corner of the selection.
- * `jump` goes to the edge of the data instead of one cell over.
+ * `jump` (Ctrl) goes to the edge of the sheet instead of one cell over.
  */
 export function move(session: Session, rows: number, cols: number, extend = false, jump = false): Session {
   const sheet = activeSheet(session);
   const { anchor, focus } = selectionOf(session);
   const from = extend ? focus : anchor;
-  const to = jump ? jumpFrom(sheet, from, rows, cols) : stepFrom(sheet, from, rows, cols);
+  const to = jump ? edgeFrom(sheet, from, rows, cols) : stepFrom(sheet, from, rows, cols);
   return extend ? select(session, anchor, to) : select(session, to);
 }
 

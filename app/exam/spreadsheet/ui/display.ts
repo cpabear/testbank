@@ -4,7 +4,7 @@
  */
 import type { Calc } from "../engine/evaluate";
 import { formatValue, isGeneral } from "../engine/format";
-import { CellError } from "../engine/values";
+import { CellError, fifteen } from "../engine/values";
 import type { Scalar } from "../engine/values";
 import { getCell, mergeAt } from "../engine/workbook";
 import type { CellStyle, Sheet } from "../engine/workbook";
@@ -100,6 +100,22 @@ export function shownText(sheet: Sheet, sheetIndex: number, calc: Calc, row: num
   if (!cell || (cell.value === undefined && cell.formula === undefined)) return "";
   const value = calc.value(sheetIndex, row, col);
   return formatValue(value, cell.style?.format)?.text.trim() ?? "";
+}
+
+/**
+ * The text a copied cell puts on the clipboard: what it shows, except that a
+ * number in General keeps up to fifteen significant digits (333.333333333333),
+ * as the exam copies it.
+ */
+export function copiedText(sheet: Sheet, sheetIndex: number, calc: Calc, row: number, col: number): string {
+  const cell = getCell(sheet, row, col);
+  const value = cell ? calc.value(sheetIndex, row, col) : null;
+  if (typeof value === "number" && isGeneral(cell?.style?.format)) {
+    const exact = String(fifteen(value));
+    // Very large and very small numbers keep the shown form, as 1.23E+20.
+    if (!/e/i.test(exact)) return exact;
+  }
+  return shownText(sheet, sheetIndex, calc, row, col);
 }
 
 /** How wide a cell's text is, for sizing a column to its contents. */

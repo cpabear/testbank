@@ -24,6 +24,7 @@ import {
   selectRange,
   scrollOf,
   selectedRange,
+  selectedRanges,
   selectionOf,
   setView,
   showSheet,
@@ -51,23 +52,19 @@ import {
   usedRange,
 } from "../engine/workbook";
 import { visibleSheets } from "../engine/names";
-import type { DialogName, SheetApi } from "./api";
+import type { DialogName, RangePicker, SheetApi } from "./api";
 import { SelectionPane } from "./namedialogs";
 import { Palette } from "./Palette";
 import {
   autofit,
   clear,
-  fill,
   hide,
   insertLines,
   deleteLines,
   isOneCell,
   lastCell,
-  selectAll,
   setNote,
   sort,
-  toggleStyle,
-  toggleUnderline,
 } from "./commands";
 import type { Command } from "./commands";
 import { AllDialogs } from "./AllDialogs";
@@ -77,8 +74,8 @@ import type { FilterTarget } from "./FilterPanel";
 import { filterByCell, tableTotalCell } from "./tables";
 import { TOTAL_FUNCTIONS, expandTables } from "../engine/filters";
 import { LOCKED, canSelect, isLocked, protectionProblem } from "../engine/protection";
-import { CELL_PADDING, shownText } from "./display";
-import { callAt, canPoint, completionAt, cycleAbsolute, formulaRefs, syntaxParts } from "./editing";
+import { CELL_PADDING, copiedText } from "./display";
+import { callAt, canPoint, completionAt, formulaRefs, syntaxParts } from "./editing";
 import { FormulaBar } from "./FormulaBar";
 import { FormulaInput } from "./FormulaInput";
 import { Grid } from "./Grid";
@@ -124,6 +121,9 @@ interface SpreadsheetProps {
 const BAD_FORMULA =
   "This formula cannot be read. Check it for a missing bracket, comma or quotation mark.";
 
+/** Ctrl with these letters does nothing in the exam's spreadsheet (select all, bold, fill down, Replace, Go To and so on). */
+const DISABLED_CTRL_KEYS = ["a", "b", "i", "u", "d", "r", "h", "g"];
+
 function isTyping(target: EventTarget): boolean {
   return target instanceof HTMLElement && target.matches("input, textarea, select");
 }
@@ -162,6 +162,9 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
   );
   const [picked, setPicked] = useState(0);
   const [dragging, setDragging] = useState(false);
+  // A dialog box waiting for a range, and the corner the range picked for it starts from.
+  const [picker, setPicker] = useState<RangePicker | null>(null);
+  const pickStart = useRef<CellRef | null>(null);
   const clipText = useRef<string | null>(null);
 
   // Text is measured in Carlito wherever Calibri is missing; measure again once it has loaded.
@@ -230,7 +233,9 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
       return true;
     }
     const { text, cell, sheetId } = edit;
-    if (text.startsWith("=") && text.length > 1 && normalizeFormula(text.slice(1)) === null) {
+    // An entry left as it was stands, even one that cannot be read, such as
+    // the formula that "-1,234" becomes.
+    if (text !== edit.original && text.startsWith("=") && text.length > 1 && normalizeFormula(text.slice(1)) === null) {
       setNotice(BAD_FORMULA);
       return false;
     }
@@ -287,10 +292,11 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     wasEditing.current = edit !== null;
   }, [edit]);
 
+  // On opening, the window takes the focus, not the cells (see
+  // SpreadsheetWindow): as in the exam, keys do nothing until a cell is
+  // clicked. On closing, an entry in progress is finished.
   useEffect(() => {
-    if (active) {
-      if (!edit) grid.current?.focus();
-    } else if (edit && !leaveEdit()) {
+    if (!active && edit && !leaveEdit()) {
       setNotice(null);
       cancelEdit();
     }
@@ -303,7 +309,15 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     [edit?.text, sheet.rows, sheet.cols],
   );
   const pointing = edit !== null && canPoint(edit.text, edit.selection, edit.point?.end ?? null);
-  const highlights = edit
+  const pickedRefs = useMemo(
+    () => (picker && !edit ? formulaRefs(`=${picker.text}`, { rows: sheet.rows, cols: sheet.cols }) : []),
+    [picker, edit, sheet.rows, sheet.cols],
+  );
+  const highlights = picker && !edit
+    ? pickedRefs
+        .filter((ref) => (ref.sheet === undefined ? picker.sheetId === sheet.id : ref.sheet.toLowerCase() === sheet.name.toLowerCase()))
+        .map((ref) => ({ range: ref.range, color: ref.color, active: true }))
+    : edit
     ? refs
         .filter((ref) =>
           ref.sheet === undefined ? edit.sheetId === sheet.id : ref.sheet.toLowerCase() === sheet.name.toLowerCase(),
@@ -323,13 +337,18 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
   const completion = edit ? completionAt(edit.text, edit.selection) : null;
   const call = edit && !completion ? callAt(edit.text, edit.selection[0]) : null;
 
-  /** Puts a reference to a range into the formula being typed. */
-  const pointAt = (anchor: CellRef, focus: CellRef) => {
+  /** How a formula on the sheet `home` names a range of the sheet in view. */
+  const referenceTo = (anchor: CellRef, focus: CellRef, home: number) => {
     const whole = expandToMerges(sheet, rangeOf(anchor, focus));
     const name = isOneCell(sheet, whole) ? cellName(whole.top, whole.left) : rangeName(whole);
+    return (sheet.id !== home ? sheetPrefix(sheet.name) : "") + name;
+  };
+
+  /** Puts a reference to a range into the formula being typed. */
+  const pointAt = (anchor: CellRef, focus: CellRef) => {
     setEdit((now) => {
       if (!now) return now;
-      const written = (sheet.id !== now.sheetId ? sheetPrefix(sheet.name) : "") + name;
+      const written = referenceTo(anchor, focus, now.sheetId);
       const again = now.point !== null && now.selection[0] === now.point.end && now.selection[1] === now.point.end;
       const [start, end] = again ? [now.point!.start, now.point!.end] : now.selection;
       const caret = start + written.length;
@@ -405,6 +424,11 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     }
     switch (key) {
       case "Enter":
+        // Ctrl+Enter leaves the entry open and enters nothing, as in the exam.
+        if (event.ctrlKey || event.metaKey) {
+          event.preventDefault();
+          return;
+        }
         if (event.altKey) {
           event.preventDefault();
           const [start, end] = edit.selection;
@@ -425,16 +449,12 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
         event.stopPropagation();
         cancelEdit();
         return;
+      // The exam turns F2 and F4 off: F2 does not switch to editing, and F4
+      // does not make a reference absolute.
       case "F2":
+      case "F4":
         event.preventDefault();
-        setEdit({ ...edit, mode: edit.mode === "enter" ? "edit" : "enter" });
         return;
-      case "F4": {
-        event.preventDefault();
-        const cycled = cycleAbsolute(edit.text, edit.selection[0]);
-        if (cycled) setEdit({ ...edit, ...cycled, stamp: edit.stamp + 1, point: null });
-        return;
-      }
     }
   };
 
@@ -594,6 +614,10 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     },
     tell: setNotice,
     reveal,
+    pickRange: (next) => {
+      if (!next) pickStart.current = null;
+      setPicker(next);
+    },
   };
 
   const onGridKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -608,22 +632,20 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     const here = selectionOf(session).focus;
     if (ctrl && !event.altKey) {
       const command: Record<string, () => void> = {
-        a: () => update(selectAll),
         z: () => update((s) => reveal(undo(s))),
         y: () => update((s) => reveal(redo(s))),
-        b: () => update(toggleStyle("bold")),
-        i: () => update(toggleStyle("italic")),
-        u: () => update(toggleUnderline("single")),
-        d: () => update(fill("down")),
-        r: () => update(fill("right")),
         f: () => setDialog({ name: "find" }),
-        h: () => setDialog({ name: "replace" }),
-        g: () => setDialog({ name: "goto" }),
       };
       const chosen = command[key.toLowerCase()];
       if (chosen) {
         event.preventDefault();
         return chosen();
+      }
+      // The exam turns these off, so they do nothing here either: not even
+      // what the browser would do with them, such as selecting the page.
+      if (DISABLED_CTRL_KEYS.includes(key.toLowerCase())) {
+        event.preventDefault();
+        return;
       }
     }
     switch (key) {
@@ -656,8 +678,9 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
         event.preventDefault();
         return startEdit({ text: "", mode: "enter" });
       case "F2":
+        // Turned off in the exam: double-click a cell to edit it.
         event.preventDefault();
-        return shiftKey ? writeNote() : startEdit({ mode: "edit" });
+        return;
       case " ":
         if (getCell(sheet, here.row, here.col)?.control?.kind === "checkbox") {
           event.preventDefault();
@@ -689,7 +712,7 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     const lines: string[] = [];
     for (let row = range.top; row <= bottom; row += 1) {
       const cells: string[] = [];
-      for (let col = range.left; col <= right; col += 1) cells.push(shownText(sheet, session.active, calc, row, col));
+      for (let col = range.left; col <= right; col += 1) cells.push(copiedText(sheet, session.active, calc, row, col));
       lines.push(cells.join("\t"));
     }
     const text = lines.join("\n");
@@ -835,14 +858,17 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
 
   const at = activeCell(session);
   const selected = selectedRange(session);
+  const selection = selectionOf(session);
   const totals = useMemo(() => {
-    if (isOneCell(sheet, selected)) return null;
+    // Ranges picked with Ctrl+click are added in; a cell in two of them counts once.
+    const ranges = selectedRanges(session);
+    if (ranges.length === 1 && isOneCell(sheet, selected)) return null;
     let count = 0;
     let numbers = 0;
     let sum = 0;
     for (const key of Object.keys(sheet.cells)) {
       const { row, col } = parseKey(key);
-      if (!rangeContains(selected, row, col)) continue;
+      if (!ranges.some((range) => rangeContains(range, row, col))) continue;
       const value = calc.value(session.active, row, col);
       if (value === null || value === "") continue;
       count += 1;
@@ -862,7 +888,7 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     };
     return { count, average: numbers > 0 ? show(sum / numbers) : null, sum: numbers > 0 ? show(sum) : null };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sheet, calc, selected.top, selected.left, selected.bottom, selected.right, at.row, at.col]);
+  }, [sheet, calc, selection, selected.top, selected.left, selected.bottom, selected.right, at.row, at.col]);
 
   const editingHere = edit && edit.sheetId === sheet.id ? edit.cell : null;
   const shownEntry = inputText(getCell(sheet, at.row, at.col));
@@ -958,15 +984,24 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
         update={update}
         editing={editingHere}
         renderEditor={renderEditor}
-        pointing={pointing}
+        pointing={pointing || (picker !== null && !edit)}
         onPoint={(anchor, focus, extend) => {
+          if (picker && !edit) {
+            // A dialog box takes the range: Shift stretches the one picked last.
+            const start = extend && pickStart.current ? pickStart.current : anchor;
+            pickStart.current = start;
+            picker.onPick(referenceTo(start, focus, picker.sheetId));
+            return;
+          }
           // Shift with a click stretches the reference just pointed at.
           const last = edit?.point;
           const stretch = extend && last && last.sheetId === sheet.id && edit!.selection[0] === last.end && edit!.selection[1] === last.end;
           pointAt(stretch ? last.anchor : anchor, focus);
         }}
         onLeaveEdit={() => leaveEdit()}
-        onStartEdit={() => startEdit({ mode: "edit" })}
+        onStartEdit={() => {
+          if (!picker) startEdit({ mode: "edit" });
+        }}
         onMenu={openMenu}
         onAutofit={(axis, index) => update(autofit(axis, calc, index))}
         onControl={pressControl}

@@ -68,6 +68,7 @@ import {
   Sigma,
   Snowflake,
   Split,
+  SquareDashedMousePointer,
   SquareFunction,
   SquareMinus,
   SquarePlus,
@@ -247,6 +248,7 @@ export const chrome = {
   launcher: mark(ArrowDownRight),
   close: mark(X),
   warning: mark(TriangleAlert),
+  pickRange: mark(SquareDashedMousePointer),
 };
 
 /** A square showing which edges a border command draws. */

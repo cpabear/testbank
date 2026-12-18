@@ -55,6 +55,8 @@ import { fillCss, hasFill } from "./paint";
 import { fontCss, fontOf, lineOf, runCss, textWidth } from "./measure";
 
 export const ROW_HEADER_WIDTH = 40;
+/** How soon a second press must follow the first to make a double-click. */
+const DOUBLE_CLICK_MS = 500;
 export const COL_HEADER_HEIGHT = 20;
 
 export type Update = (change: (session: Session) => Session) => void;
@@ -830,6 +832,10 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
   const vertical = useRef<HTMLDivElement>(null);
   const horizontal = useRef<HTMLDivElement>(null);
   const drag = useRef<Drag | null>(null);
+  /** The heading edge pressed last, and when: a second press soon after on the same edge is a double-click. */
+  const lastGrip = useRef<{ axis: "row" | "col"; index: number; time: number } | null>(null);
+  /** Whether a heading is being pressed with the left button. */
+  const headPressed = useRef(false);
   const [size, setSize] = useState({ width: 600, height: 400 });
   const [fillTo, setFillTo] = useState<Range | null>(null);
   const [guide, setGuide] = useState<{ axis: "row" | "col"; at: number } | null>(null);
@@ -1089,8 +1095,19 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     const grip = (event.target as HTMLElement).dataset.resize;
     if (!props.onLeaveEdit()) return;
     event.currentTarget.setPointerCapture(event.pointerId);
+    headPressed.current = true;
     if (grip !== undefined) {
       const index = Number(grip);
+      // The strip holds the pointer, so the edge itself never hears a
+      // double-click: two presses on it in quick succession fit the line.
+      const before = lastGrip.current;
+      if (before && before.axis === axis && before.index === index && event.timeStamp - before.time < DOUBLE_CLICK_MS) {
+        lastGrip.current = null;
+        drag.current = null;
+        props.onAutofit(axis, index);
+        return;
+      }
+      lastGrip.current = { axis, index, time: event.timeStamp };
       const sizeNow = axis === "col" ? colOff[index + 1] - colOff[index] : rowOff[index + 1] - rowOff[index];
       drag.current = { kind: "resize", axis, index, start: axis === "col" ? event.clientX : event.clientY, size: sizeNow };
       return;
@@ -1126,6 +1143,9 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     const held = drag.current;
     drag.current = null;
     setGuide(null);
+    // The keyboard goes back to the cells, so that Ctrl+Z can undo a resize at once.
+    if (headPressed.current) viewport.current?.focus({ preventScroll: true });
+    headPressed.current = false;
     if (held?.kind !== "resize") return;
     const moved = (axis === "col" ? event.clientX : event.clientY) - held.start;
     if (moved === 0) return;
@@ -1192,7 +1212,7 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
               index <= block.rows.right &&
               length >= 20 && <FilterButton key={block.owner} block={block} col={index} style={{ right: 1, bottom: 1 }} />,
           )}
-          <span className="ss-head__grip" data-resize={index} onDoubleClick={() => props.onAutofit(axis, index)} />
+          <span className="ss-head__grip" data-resize={index} />
         </div>,
       );
     };

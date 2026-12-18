@@ -17,9 +17,9 @@ export interface ParsedInput {
 const PLAIN = /^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/;
 const GROUPED = /^\d{1,3}(?:,\d{3})+(?:\.\d*)?$/;
 
-/** The exam's currency formats: red, bracketed negatives. */
-export const CURRENCY_WHOLE = "$#,##0;[Red]($#,##0)";
-export const CURRENCY_CENTS = "$#,##0.00;[Red]($#,##0.00)";
+/** The exam's currency formats: bracketed negatives, in black. */
+export const CURRENCY_WHOLE = "$#,##0;($#,##0)";
+export const CURRENCY_CENTS = "$#,##0.00;($#,##0.00)";
 
 interface Digits {
   value: number;
@@ -48,12 +48,18 @@ function signed(text: string): Digits | null {
 }
 
 function parseNumber(text: string): ParsedInput | null {
-  // A bracketed amount is negative and takes no format: "(500)", "($500)", "(5%)".
+  // A bracketed amount is negative: "(500)", "($500)", "(5%)". It takes no
+  // format, except that thousands separators are kept: "(1,234)" and
+  // "($1,234)" show as -1,234.
   const bracketed = /^\((.+)\)$/.exec(text);
   if (bracketed) {
-    const inner = parseNumber(bracketed[1].trim());
-    if (!inner || typeof inner.value !== "number" || /^\(/.test(bracketed[1].trim())) return null;
-    return { value: -Math.abs(inner.value) };
+    const inside = bracketed[1].trim();
+    const inner = parseNumber(inside);
+    if (!inner || typeof inner.value !== "number" || /^\(/.test(inside)) return null;
+    const value = -Math.abs(inner.value);
+    const grouped = /^\$?\s*\d{1,3}(?:,\d{3})+(?:\.\d*)?$/.exec(inside);
+    if (!grouped) return { value };
+    return { value, format: /\.\d/.test(inside) ? "#,##0.00" : "#,##0" };
   }
 
   if (text.startsWith("$")) {
@@ -99,6 +105,13 @@ function parseDate(text: string, thisYear: number): ParsedInput | null {
   let match = /^(\d{1,2})([/-])(\d{1,2})\2(\d{2}|\d{4})$/.exec(text);
   if (match) {
     const serial = dateSerial(fullYear(match[4]), Number(match[1]), Number(match[3]));
+    return serial === null ? null : { value: serial, format: "m/d/yyyy" };
+  }
+  // Day, short month and two-digit year: 15-Mar-26 is 3/15/2026. With all
+  // four digits of the year, "15-Mar-2026" stays text, as in the exam.
+  match = /^(\d{1,2})-([A-Za-z]{3})-(\d{2})$/.exec(text);
+  if (match && shortMonth(match[2])) {
+    const serial = dateSerial(fullYear(match[3]), shortMonth(match[2]), Number(match[1]));
     return serial === null ? null : { value: serial, format: "m/d/yyyy" };
   }
   // Year first: 2026/1/2, 2026-01-02.
@@ -177,7 +190,7 @@ export function parseInput(text: string, thisYear = new Date().getFullYear()): P
 /**
  * Whether a typed entry is taken as a formula though it has no "=": the exam
  * reads a leading sign that is not part of a plain number that way, so "-A1"
- * is a reference and "-abc" a name.
+ * is a reference, "-abc" a name and "-1,234" an error.
  */
 export function signedFormula(text: string): boolean {
   return /^[+-]./.test(text) && typeof parseInput(text).value !== "number";

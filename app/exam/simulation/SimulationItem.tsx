@@ -58,9 +58,10 @@ interface SimulationItemProps {
   active: boolean;
   responses: Responses | undefined;
   onRespond: (questionId: string, changes: ResponseChanges) => void;
-  /** Whether exhibits lie over the tool windows or under them. */
-  exhibitsFront: boolean;
-  onActivateExhibits: () => void;
+  /** Where an exhibit's window lies among all the floating windows, the tools' included. */
+  exhibitZ: (exhibitId: string) => number;
+  /** Brings these exhibits to the front, the last frontmost. */
+  onRaiseExhibits: (exhibitIds: string[]) => void;
   /** Set under the task, at the end of what scrolls. */
   footer: ReactNode;
 }
@@ -71,7 +72,7 @@ interface SimulationItemProps {
  * are as they were left when the candidate comes back to it.
  */
 export function SimulationItem(props: SimulationItemProps) {
-  const { question, active, onActivateExhibits } = props;
+  const { question, active, onRaiseExhibits } = props;
   const responses = props.responses ?? NO_RESPONSES;
   const { onRespond } = props;
   const respond = useCallback(
@@ -128,7 +129,7 @@ export function SimulationItem(props: SimulationItemProps) {
   );
 
   const openExhibit = (id: string) => {
-    onActivateExhibits();
+    onRaiseExhibits([id]);
     setWindows((now) => {
       const open = now.find((w) => w.id === id);
       if (open) return [...now.filter((w) => w !== open), open];
@@ -147,7 +148,7 @@ export function SimulationItem(props: SimulationItemProps) {
   };
 
   const raise = (id: string) => {
-    onActivateExhibits();
+    onRaiseExhibits([id]);
     setWindows((now) => {
       const index = now.findIndex((w) => w.id === id);
       if (index < 0 || index === now.length - 1) return now;
@@ -156,7 +157,8 @@ export function SimulationItem(props: SimulationItemProps) {
   };
 
   const arrange = (place: (index: number, count: number) => Rect) => {
-    onActivateExhibits();
+    // Every open exhibit comes in front of the tools, in the order they were.
+    onRaiseExhibits(windows.map((w) => w.id));
     setWindows((now) => now.map((w, i) => ({ ...w, rect: place(i, now.length) })));
   };
 
@@ -241,7 +243,7 @@ export function SimulationItem(props: SimulationItemProps) {
               key={link.id}
               title={exhibit ? exhibit.title : "Correct Answer"}
               rect={windows[depth].rect}
-              zIndex={(props.exhibitsFront ? 32 : 20) + depth}
+              zIndex={props.exhibitZ(link.id)}
               onChange={(rect) =>
                 setWindows((now) => now.map((w) => (w.id === link.id ? { ...w, rect } : w)))
               }

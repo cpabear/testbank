@@ -76,7 +76,15 @@ export type Node =
   | { type: "binary"; op: BinaryOperator; left: Node; right: Node }
   | { type: "call"; name: string; args: Node[] };
 
-export class FormulaSyntaxError extends Error {}
+export class FormulaSyntaxError extends Error {
+  /** `list` marks values listed with commas where one value belongs, as in "1,234". */
+  constructor(
+    message: string,
+    readonly list = false,
+  ) {
+    super(message);
+  }
+}
 
 // ---- Tokens -------------------------------------------------------------
 
@@ -223,9 +231,8 @@ class Parser {
   parse(): Node {
     if (this.tokens.length === 0) throw new FormulaSyntaxError("Empty formula");
     const node = this.comparison();
-    if (this.index < this.tokens.length) {
-      throw new FormulaSyntaxError(`Unexpected "${this.tokens[this.index].text}"`);
-    }
+    const left = this.tokens[this.index];
+    if (left) throw new FormulaSyntaxError(`Unexpected "${left.text}"`, left.type === "comma");
     return node;
   }
 
@@ -295,6 +302,7 @@ class Parser {
         return { type: "call", name: token.text.toUpperCase(), args: this.args() };
       case "open": {
         const inner = this.comparison();
+        if (this.peek()?.type === "comma") throw new FormulaSyntaxError('Unexpected ","', true);
         this.expect("close");
         return { type: "group", inner };
       }

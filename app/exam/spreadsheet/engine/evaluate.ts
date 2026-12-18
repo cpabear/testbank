@@ -2,7 +2,7 @@
  * Working out what a formula comes to. `evaluate` walks a parsed formula;
  * `Calc` does that for the cells of a workbook, each one at most once.
  */
-import { parseFormula } from "./formula";
+import { FormulaSyntaxError, parseFormula } from "./formula";
 import type { BinaryOperator, Corner, Node } from "./formula";
 import { FUNCTIONS, call, plainly } from "./functions";
 import { serialOfLocal } from "./dates";
@@ -212,8 +212,11 @@ function settled(formula: string, scope: Scope): Scalar {
   let tree: Node;
   try {
     tree = parseFormula(formula);
-  } catch {
-    return ERR.NAME;
+  } catch (error) {
+    // A cell holds a formula that cannot be read only when an entry began
+    // with a minus sign. As in the exam, numbers listed with commas ("-1,234")
+    // come to #VALUE!, and anything else ("-$1,234") to #NAME?.
+    return error instanceof FormulaSyntaxError && error.list ? ERR.VALUE : ERR.NAME;
   }
   const value = single(evaluate(tree, scope), scope);
   // A formula that points at an empty cell shows 0.

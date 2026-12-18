@@ -764,6 +764,26 @@
   right: calc(100% + 6px);
 }
 
+.exam-numeric--right {
+  left: calc(100% + 6px);
+}
+
+/* Above or below the cell, centered on it. */
+.exam-numeric--top,
+.exam-numeric--bottom {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.exam-numeric--top {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+
+.exam-numeric--bottom {
+  top: calc(100% + 6px);
+}
+
 .exam-numeric__arrow {
   position: absolute;
   top: 50%;
@@ -774,6 +794,28 @@
 .exam-numeric--left .exam-numeric__arrow {
   left: calc(100% + 5px);
   border-left-color: var(--exam-teal);
+}
+
+.exam-numeric--right .exam-numeric__arrow {
+  right: calc(100% + 5px);
+  border-right-color: var(--exam-teal);
+}
+
+.exam-numeric--top .exam-numeric__arrow,
+.exam-numeric--bottom .exam-numeric__arrow {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.exam-numeric--top .exam-numeric__arrow {
+  top: calc(100% + 5px);
+  border-top-color: var(--exam-teal);
+}
+
+.exam-numeric--bottom .exam-numeric__arrow {
+  top: auto;
+  bottom: calc(100% + 5px);
+  border-bottom-color: var(--exam-teal);
 }
 
 .exam-numeric__input {

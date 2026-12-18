@@ -6,7 +6,7 @@
  */
 import { daysInMonth, isLeapYear, partsOf, serialOf } from "./dates";
 import { formatAsText } from "./format";
-import { parseInput } from "./input";
+import { numberFromText, parseInput } from "./input";
 import { columnName, parseRangeName } from "./address";
 import { ERROR_CODES, sheetPrefix } from "./formula";
 import {
@@ -414,7 +414,11 @@ function selected(values: Arg, criteria: Arg[], read: Reading = strictly): numbe
 
 category = "Math and Trigonometry";
 
-define("SUM(number1, [number2], ...)", "Adds its arguments.", (args) => sum(numbers(args)));
+// Text given straight to SUM that is not a number is left out, as the exam's
+// spreadsheet has it: SUM(A1:A4,"x") is the sum of A1:A4.
+define("SUM(number1, [number2], ...)", "Adds its arguments.", (args) =>
+  sum(numbers(args.filter((arg) => typeof arg !== "string" || numberFromText(arg) !== null))),
+);
 define(
   "SUMIF(range, criteria, [sum_range])",
   "Adds the cells that meet a condition, such as \">100\".",
@@ -3497,7 +3501,12 @@ define(
 define(
   "PMT(rate, nper, pv, [fv], [type])",
   "The equal payment that pays off a loan, or builds up a future amount, at a fixed rate.",
-  (args) => finite(payment(num(args[0]), num(args[1]), num(args[2]), numOr(args[3], 0), due(args[4]))),
+  (args) => {
+    const periods = num(args[1]);
+    // No periods to pay in is a division by zero, as in the exam.
+    if (periods === 0) throw ERR.DIV0;
+    return finite(payment(num(args[0]), periods, num(args[2]), numOr(args[3], 0), due(args[4])));
+  },
 );
 define(
   "NPER(rate, pmt, pv, [fv], [type])",
