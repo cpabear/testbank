@@ -1,0 +1,47 @@
+{
+  "question": "TBS-ISC-00067",
+  "hash": "0ae6be8fae60",
+  "answers": [
+    {
+      "id": "TBS-ISC-00067.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Review each underlined passage of the draft *Member Data Handling Procedure* against the *Data Protection Standard* and the *Data Inventory Notes*. Six passages need a revision, two stay as written, and two come out.\n\n**1. Collect**\n\n1. **Date of birth: revise** to \"The sign-up form asks the new member to confirm being at least 18, and the profile keeps only that confirmation.\" Note 1 says the date is used only to confirm age and nothing uses it afterward, so collecting and keeping it is more than the purpose needs. Encrypting it protects data that should not be kept, and adding an ID number collects Restricted data for nothing.\n\n**2. Process**\n\n2. **Card numbers: revise** to the Paygrove hosted form with Strideline keeping only tokens. Section 2 requires it. An encrypted card number is still card data, because the key recovers it, and a number masked to 4 digits or hashed cannot be charged.\n3. **Health answers: revise** to \"Only the personal trainer assigned to a member can view that member's health questionnaire answers.\" Health information is Restricted, and note 2 says only the assigned trainer needs it. Logging agents' views, or training them, still gives access to people who never need it.\n\n**3. Store**\n\n4. **Encryption keys: revise** to keys generated and held in the cloud key management service that the information security team administers (section 3). Keys must be apart from the data, and the database administrators should not control the keys to the database they run. Moving the keys while the administrators still control them keeps the separation problem.\n5. **Test data: revise** to synthetic member records built to the production layout. Note 3 says developers need realistic records but no real member's data. Encryption or access logging still exposes 210,000 members' data to 20 developers and contractors.\n\n**4. Transmit**\n\n6. **Pennant Mail Services: keep the original.** Names and email addresses are Confidential, section 4 allows SFTP, and the welcome emails need nothing more. An emailed spreadsheet is not an approved method, and health answers are Restricted data Pennant has no use for.\n7. **TLS sentence: delete.** TLS protects data only in transit; stored data needs its own encryption, which section 3 already covers. Each alternative still credits TLS with protecting stored data.\n8. **Analytics member ID: keep the original.** Replacing names and member numbers with an ID and keeping the linking table with the membership system team is pseudonymization, matching note 4. Sending the table with the data, or sending names, undoes it.\n9. **\"Anonymized\" sentence: delete.** The linking table exists, so the data is pseudonymized, not anonymized, and stays personal data under the 24-month schedule. Section 5 also requires deletion from analytics stores. Calling it Public or giving it 7 years is just as wrong.\n\n**5. Delete**\n\n10. **Retention: revise** to \"Member profiles, visit histories, and health answers are deleted 24 months after a membership ends unless under a legal hold; dues payment history is kept 7 years.\" The schedule sets those periods, and a legal hold overrides deletion. Keeping everything 7 years keeps personal data too long; deleting held records would destroy evidence.",
+      "followups": [
+        "Why can't Strideline keep the card number encrypted instead of tokenized?",
+        "Would statically masked production data be acceptable for testing?",
+        "What should happen to a former member's records when a legal hold is released?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-ISC-00067.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Controls across the data life cycle.** The blueprint asks for controls to collect, process, store, transmit, and delete confidential and personal data. Classification comes first, because protection depends on how sensitive the data is; Strideline's standard ranks health information and card numbers as Restricted.\n\n| Activity | Controls tested in this draft |\n|---|---|\n| Collect | Collect only what the purpose needs (the age confirmation) |\n| Process | Least privilege and need to know (trainers, not agents, see health answers); tokenized card handling |\n| Store | Encryption at rest with keys held apart and administered separately; no real data in test environments |\n| Transmit | Approved channels such as SFTP; send only the data the recipient needs |\n| Delete | Retention schedule by record type, legal holds, deletion from every store |\n\n**Ways to protect data, and whether they can be reversed.**\n\n- **Encryption** is reversible with the key. An encrypted card number is still card data.\n- **Tokenization** replaces a value with a random token; only the vault can map it back. A system that holds only tokens holds no card data, which is why Strideline routes cards to Paygrove's hosted form.\n- **Masking** hides characters. Static masking changes the stored value for good, so a masked card number cannot be charged.\n- **Hashing** is one-way, right for passwords, wrong for data that must be read back.\n- **Pseudonymization** replaces identifiers but keeps the link elsewhere, so the data is still personal data. **Anonymization** removes the link for good.\n- **Synthetic data** looks real but belongs to no one, which makes it the safe choice for testing.\n\n**Key management.** Keys belong apart from the data, in a key management service or hardware security module, and the people who run a database should not also control its keys. That separation of duties stops one person from reading everything unseen.\n\n**TLS.** TLS protects data while it crosses a network. The receiving server decrypts it, so data at rest needs its own encryption.\n\n**Retention and legal holds.** A schedule keeps each class of record long enough for legal and business needs and no longer: data kept past its purpose adds risk. A legal hold issued by counsel suspends deletion for the relevant records until it is released; deleting them is spoliation of evidence.",
+      "followups": [
+        "How does pseudonymized data differ from anonymized data under privacy rules?",
+        "Why should database administrators not manage the encryption keys?",
+        "How does crypto-shredding help delete data held in the cloud?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-ISC-00067.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **\"asks for a date of birth only to confirm that a new member is at least 18 ... No report or process uses the date afterward\"** (*Data Inventory Notes*, note 1). Collect only the confirmation.\n- **Section 2: \"Card numbers are entered only in Paygrove's hosted payment form ... Strideline's systems keep only tokens\"** (*Data Protection Standard*). The card passage must change.\n- **\"Only the personal trainer assigned to a member needs the answers. Customer service agents ... never need them\"** (note 2), with health information classed as **Restricted** (section 1).\n- **Section 3: keys \"generated and held in the cloud key management service, which the information security team administers\"**. Not the database administrators.\n- **\"They need realistic records but no real member's data\"** and **\"14 developers and 6 contractors\"** (note 3). Synthetic test data.\n- **Section 4: \"only by SFTP or by an API protected by TLS\"**, with Pennant's contract limited to welcome emails (note 5). The Pennant passage stands.\n- **\"The table that links the IDs back to members is held by the membership system team\"** (note 4). Pseudonymized, so the analytics passage stands and the \"anonymized\" claim goes.\n- **The retention table and section 5**: 24 months for profiles, visits, and health answers; 7 years for dues payment history; legal holds override; deletion from analytics stores too.\n\n**Facts that only distract**\n\n- **\"Strideline has 210,000 active members at 48 clubs\"** (note 6). Scale makes the risks real but changes no passage.\n- **The Internal and Public classes** (section 1). No passage involves club schedules or prices, though one wrong alternative tries to call analytics data Public.\n- **\"Backups expire 35 days after they are taken\"** (section 5). True and relevant to deletion generally, but no passage turns on it.\n- **\"as its insurer requires\"** (note 1). The reason for the age check does not change what should be collected.",
+      "followups": [
+        "Which note decides that the analytics data is not anonymized?",
+        "Why does the Pennant passage stay as written?",
+        "Which retention period applies to dues payment history and why?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-ISC-00067.tbs-walkthrough": 1,
+    "TBS-ISC-00067.tbs-concepts": 1,
+    "TBS-ISC-00067.tbs-key-facts": 1
+  }
+}

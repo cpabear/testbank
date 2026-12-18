@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00061",
+  "hash": "0ee0f8b97c80",
+  "answers": [
+    {
+      "id": "TBS-FAR-00061.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Work from the **Comparative Balance Sheets** and the **Income Statement and Ledger Notes**, and treat the **Draft Statement of Cash Flows** as something to test, not to trust. The preparer's own note gives the target: cash rose from $317,500 to $412,000, an increase of $94,500, while the draft shows a $61,500 decrease.\n\n**Part 1: the operating section**\n\n1. **Gain on sale of equipment: -22,000.** Ledger note 2: proceeds $64,000 less carrying amount $160,000 - $118,000 = $42,000 gives a $22,000 gain. The whole $64,000 is an investing inflow, so the gain is subtracted from net income. The draft added it.\n2. **Amortization of discount on bonds payable: 4,000.** Note 4. A discount makes interest expense exceed the cash paid, so the amortization is added back. The discount account fell from $30,000 to $26,000, which confirms it. Subtracting is the rule for a premium.\n3. **Change in inventory: 43,000.** Inventory fell from $745,000 to $702,000. A decrease is added. The draft used the sign of an increase.\n4. **Change in customer deposits: 12,000.** Deposits rose from $15,000 to $27,000, cash collected before revenue is earned. The draft left it out.\n5. **Change in dividends payable: 0.** Dividends are financing, so the line does not belong in operating activities.\n6. **Net cash provided by operating activities: 613,500.** $367,500 + $214,000 - $22,000 + $4,000 + $12,000 - $45,000 + $43,000 + $6,000 + $22,000 - $8,000 + $8,000 + $12,000 = $613,500.\n\n**Part 2: classification**\n\n- $64,000 proceeds: **Investing activities**, at the cash received, not the $42,000 carrying amount.\n- Packaging machine bought with a $90,000 note to Kentmore Equipment: **Disclosed as a noncash investing and financing activity**.\n- $18,000 of principal paid on that note: **Financing activities**.\n- Land for 5,000 shares: **Disclosed as a noncash investing and financing activity**, at its $150,000 fair value.\n- Interest paid: **Operating activities** under U.S. GAAP.\n\n**Part 3: totals**\n\n- **Investing: -246,000.** $64,000 - $310,000 paid in cash for forklifts and racking. The draft's $400,000 purchase line included the $90,000 machine.\n- **Financing: -273,000.** -$100,000 bank note - $18,000 Kentmore principal - $110,000 dividends paid ($120,000 declared - $10,000 increase in dividends payable) - $45,000 treasury stock.\n\nCheck: $613,500 - $246,000 - $273,000 = $94,500, which agrees with the change in cash on the balance sheets.",
+      "followups": [
+        "How would the operating section change if the equipment had been sold at a loss?",
+        "Why is the $12,000 of deferred tax expense added back to net income?",
+        "How would Ollerton present operating cash flows under the direct method?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00061.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**The indirect method.** The operating section starts with net income and removes everything in it that did not move cash in the period: noncash expenses such as depreciation and discount amortization, gains and losses that belong to investing or financing, and changes in the operating working-capital accounts. The result is the same net cash from operations the direct method would show.\n\n**Gains and losses on disposals.** Proceeds from selling equipment are an investing inflow, reported in full. Because the gain is already inside net income, it is subtracted in the operating section; a loss is added. Reporting the carrying amount as the inflow, as the draft did, loses the gain from the statement altogether.\n\n**Premium and discount amortization.** Interest paid is an operating cash flow, but interest expense differs from it by the amortization. Discount amortization increases expense without cash, so it is added back; premium amortization reduces expense, so it is subtracted.\n\n**Working-capital changes.** An increase in an operating asset (receivables, inventory, prepaids) used cash and is subtracted; a decrease is added. An increase in an operating liability (payables, accrued wages, taxes payable, customer deposits) means cash was kept or received early and is added. Dividends payable is not an operating liability: dividends are distributions to owners, a financing item.\n\n**Classification.** Under U.S. GAAP, interest paid, interest received and dividends received are operating; dividends paid, principal repayments, borrowings and treasury stock purchases are financing; buying and selling long-lived assets is investing. Principal paid on a note given to an equipment seller after the purchase is financing, because the note was a borrowing.\n\n**Noncash investing and financing activities.** Transactions that change long-term assets, debt or equity without cash, such as buying a machine with a note or land with stock, are left out of the statement and disclosed, at the amounts recorded. A later appraisal does not change the amount disclosed.\n\n**Reconciliation as a control.** The three sections must add to the change in cash on the balance sheets. When a draft does not reconcile, the differences usually come from signs, omitted working-capital accounts, noncash items treated as cash, and financing flows left out.",
+      "followups": [
+        "Is interest paid ever classified as financing under U.S. GAAP?",
+        "Where would a cash payment to settle an asset retirement obligation go?",
+        "How is a bank overdraft treated in the statement of cash flows?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00061.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Cash of $317,500 and $412,000** (Comparative Balance Sheets): the corrected statement must show an increase of $94,500. The draft's $61,500 decrease signals errors.\n- **Equipment cost $160,000, accumulated depreciation $118,000, sold for $64,000** (ledger note 2): a $22,000 gain to subtract and a $64,000 investing inflow.\n- **Discount on bonds payable, $30,000 to $26,000, and $4,000 of amortization** (balance sheets, note 4): an add-back, not a deduction.\n- **Inventory, $745,000 to $702,000**: a $43,000 decrease, added.\n- **Customer deposits, $15,000 to $27,000** (balance sheets, note 7): a $12,000 operating inflow the draft left out.\n- **$310,000 paid in cash, and a $90,000 machine bought with a note to Kentmore Equipment** (note 3): only $310,000 is an investing outflow; the machine is disclosed as noncash.\n- **$18,000 of principal paid on the Kentmore note** (note 3; the note fell from $90,000 to $72,000): a financing outflow.\n- **Dividends declared $120,000 and dividends payable up $10,000** (note 8, balance sheets): $110,000 paid, a financing outflow, and nothing in operating activities.\n- **Bank note repaid $100,000 and treasury stock bought for $45,000** (note 8): financing outflows.\n- **5,000 shares issued for land with a fair value of $150,000** (note 6): disclosed as noncash at $150,000.\n\n**Facts that are only there to distract**\n\n- **The $165,000 appraisal in December** (note 6): the land was recorded at $150,000, so the appraisal changes neither the statement nor the disclosure.\n- **The $500,000 line of credit approved in January, Year 3** (note 9): nothing was drawn, and it is after year-end, so it has no cash flow effect in Year 2.\n- **The split of income tax expense into $110,500 current and $12,000 deferred** (note 5): the $12,000 deferred amount is already correct in the draft; the split only confirms it.",
+      "followups": [
+        "Which draft lines were already correct and needed no change?",
+        "How can I tell from the balance sheets alone that the Kentmore note was a noncash purchase?",
+        "Why does the increase in dividends payable reduce dividends paid rather than increase them?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00061.tbs-walkthrough": 1,
+    "TBS-FAR-00061.tbs-concepts": 1,
+    "TBS-FAR-00061.tbs-key-facts": 1
+  }
+}

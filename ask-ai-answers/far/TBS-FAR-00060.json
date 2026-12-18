@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00060",
+  "hash": "0f5367384305",
+  "answers": [
+    {
+      "id": "TBS-FAR-00060.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Two rules carry this task: index-based payments are fixed at the commencement index until the liability is remeasured for another reason, and a change in lease term triggers a remeasurement with an updated rate.\n\n**Part 1: the warehouse**\n\n- **Right-of-use asset at commencement: $1,339,532.** Five payments of $300,000 in advance (the index is 120.0 at commencement), 6%: $300,000 × 4.465106. Renewal years are out; renewal was not reasonably certain. No initial direct costs or incentives, so the asset equals the liability.\n- **Liability after the first payment: $1,039,532.** $300,000 × 3.465106 for the four remaining payments, which is also $1,339,532 - $300,000.\n- **Year 2 lease cost: $309,000.** Straight-line fixed cost: $1,500,000 ÷ 5 = $300,000. The Year 2 rent is $300,000 × 123.6 ÷ 120.0 = $309,000; the $9,000 above the commencement amount is a variable payment, expensed as incurred.\n- **Liability before remeasurement: $850,018.** Three payments remain, still at $300,000 because an index change alone does not remeasure: $300,000 × 2.833393. An amortization schedule gives the same amount: $1,039,532 + 6% interest of $62,372 = $1,101,904; less the $300,000 paid January 1, Year 2, = $801,904; + 6% interest of $48,114 = $850,018.\n- **Liability after remeasurement: $1,621,863.** The freezers make renewal reasonably certain, so the term now runs through Year 8: six payments in advance from January 1, Year 3. The rate updates to 7%, and the payments reset to the current index, 127.2 as of December 1, Year 2: $300,000 × 127.2 ÷ 120.0 = $318,000. $318,000 × 5.100197 = $1,621,863.\n\n**Part 2: the entry**\n\n| Account | Debit | Credit |\n|---|---|---|\n| Right-of-use asset | 771,845 | |\n| Lease liability | | 771,845 |\n\n$1,621,863 - $850,018 = $771,845. The asset absorbs the change; no gain or loss.\n\n**Part 3: equipment**\n\n- **Forklifts: short-term, with lease cost straight-line.** 11 months, extension not reasonably certain, class elected. Charging each month's rent as paid would leave the free month with no cost.\n- **Trailers: recognize.** The reasonably certain renewal makes the term 15 months.\n- **Copiers: recognize.** 12 months qualifies, but office equipment was not elected.\n- **Forklift Year 1 cost: $10,909.** Total payments 10 × $4,000 = $40,000 over 11 months, straight-line: $40,000 ÷ 11 × 3.\n\n| Item | Amount |\n|---|---|\n| Right-of-use asset, January 1, Year 1 | $1,339,532 |\n| Liability after first payment | $1,039,532 |\n| Year 2 lease cost | $309,000 |\n| Liability before remeasurement | $850,018 |\n| Liability after remeasurement | $1,621,863 |",
+      "followups": [
+        "What is the single lease cost for Year 3 after the remeasurement?",
+        "Why is the 6% rate not used for the remeasured liability?",
+        "How would the forklift lease be recorded if the class were not elected?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00060.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Lease payments tied to an index or rate.** Variable payments that depend on an index, such as a price index, are included in the lease liability, measured using the index **at commencement**. Later changes in the index do not remeasure the liability on their own. The difference between the payment made and the amount in the liability is a **variable lease payment**, recognized in the period incurred. Payments that depend on performance or usage are left out of the liability entirely.\n\n**Lease term.** The noncancelable period plus periods covered by renewal options the lessee is reasonably certain to exercise (and termination options it is reasonably certain not to exercise). The lessee reassesses the term when a **significant event or change in circumstances within its control** directly affects whether it is reasonably certain to exercise an option. Building significant leasehold improvements that will still have value when the option comes up is the classic example.\n\n**Remeasurement for a change in lease term.** When the term changes, the lessee:\n\n- remeasures the lease liability with the revised payments, using a discount rate **updated** to the remeasurement date;\n- resets index-based payments to the index at the remeasurement date;\n- adjusts the right-of-use asset by the same amount (with any excess over a zero asset recognized in income);\n- reassesses lease classification.\n\n**Operating lease cost.** A lessee's operating lease produces a single lease cost, normally straight-line over the term, measured on the fixed payments in the liability. Variable payments are added in the period they are incurred.\n\n**Short-term lease exemption.** A lease with a term of 12 months or less at commencement and no purchase option the lessee is reasonably certain to exercise may be kept off the balance sheet. The election is made **by class of underlying asset**. The lease term for this test includes renewal periods that are reasonably certain. Payments are expensed straight-line over the term, and variable payments as incurred.",
+      "followups": [
+        "What counts as a significant event within the lessee's control?",
+        "Does a CPI change ever trigger a lease remeasurement on its own?",
+        "How does a lessee account for a short-term lease that is later extended?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00060.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Rent of $300,000 × index ÷ 120.0, paid in advance** (Warehouse Lease Summary): payments in the liability are $300,000 each until a remeasurement; each is due at the start of the year.\n- **Renewal \"not reasonably certain\" at commencement; IBR 6% for five years** (Lease Accounting Memo): the initial term is 5 years at 6%.\n- **Index 123.6 on December 1, Year 1** (Warehouse Lease Summary): $9,000 of variable payment in Year 2.\n- **$1,400,000 of freezers, 10-year life, hard to remove; renewal now reasonably certain** (Lease Accounting Memo): the term extends to Year 8 at December 31, Year 2.\n- **IBR 7% for six years at December 31, Year 2** (Lease Accounting Memo): the updated discount rate.\n- **Index 127.2 on December 1, Year 2, published once a year** (Warehouse Lease Summary): the index at the remeasurement date, so payments reset to $318,000.\n- **Factors for 3, 4, 5 and 6 periods** (Present Value Factors): 4.465106, 3.465106, 2.833393 and 5.100197 are the ones used.\n- **Forklifts: 11 months, first month free, extension not reasonably certain, class elected** (Equipment Lease Schedule): short-term, $40,000 over 11 months.\n- **Trailers: 6-month renewal reasonably certain** (Equipment Lease Schedule): a 15-month term.\n- **Copiers: class \"Not elected\"** (Equipment Lease Schedule): on the balance sheet despite a 12-month term.\n\n**Facts that change nothing**\n\n- **Warehouse fair value $9,500,000, 40-year life**: classification stays operating.\n- **Lease remains operating after reassessment**: no change to the cost model.\n- **Ordinary annuity at 7% and the 6% annuity due for 4 or 6 periods**: not needed.\n- **Trailer and copier payment amounts**: the task asks only how they are accounted for.\n- **No purchase options**: confirms the short-term test for the forklifts.\n\n**Traps**\n\n- Remeasuring at 6% ($1,657,532) or with $300,000 payments ($1,530,059).\n- Using the $8,000 of cash paid for the forklifts in Year 1.",
+      "followups": [
+        "What would the remeasured liability be if the rate stayed at 6%?",
+        "Why do the trailers fail the short-term test when the class was elected?",
+        "How does the variable $9,000 get recorded in Year 2?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00060.tbs-walkthrough": 1,
+    "TBS-FAR-00060.tbs-concepts": 1,
+    "TBS-FAR-00060.tbs-key-facts": 1
+  }
+}

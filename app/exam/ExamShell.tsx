@@ -30,8 +30,14 @@ import "./exam.css";
 /** Loaded on first use: most questions are answered without it. */
 const SpreadsheetWindow = lazy(() => import("./spreadsheet/ui/SpreadsheetWindow"));
 
-/** What can lie in front: one of the tools, or a simulation's exhibits as a group. */
-type FrontWindow = "calculator" | "spreadsheet" | "help" | "exhibits";
+/** A floating window: one of the tools, or an exhibit of a simulation. */
+type WindowKey = "calculator" | "spreadsheet" | "help" | `exhibit ${string}`;
+
+const exhibitKey = (questionId: string, exhibitId: string): WindowKey =>
+  `exhibit ${questionId} ${exhibitId}`;
+
+/** The z-index of the hindmost floating window. The dialogs that block the page lie above them all. */
+const WINDOW_Z = 20;
 
 /**
  * Counts down against a fixed deadline rather than by subtracting a second per
@@ -67,7 +73,19 @@ export function ExamShell({ exam }: { exam: Exam }) {
   const [helpOpen, setHelpOpen] = useState(false);
   // The spreadsheet stays mounted once opened, so that closing it keeps its contents.
   const [spreadsheet, setSpreadsheet] = useState<"unused" | "open" | "closed">("unused");
-  const [frontWindow, setFrontWindow] = useState<FrontWindow>("calculator");
+  // The floating windows, from back to front. As in the exam, tools and exhibits
+  // each have a place of their own: the one pressed comes to the front, and the
+  // others keep their order.
+  const [stack, setStack] = useState<WindowKey[]>([]);
+  const raise = useCallback(
+    (keys: WindowKey[]) =>
+      setStack((now) => {
+        const next = [...now.filter((key) => !keys.includes(key)), ...keys];
+        // Unchanged, so that a press in the window already in front renders nothing.
+        return next.every((key, i) => key === now[i]) ? now : next;
+      }),
+    [],
+  );
   const [dialog, setDialog] = useState<Dialog>(null);
 
   const remaining = useCountdown(exam.durationSeconds, !session.finished);
@@ -87,14 +105,27 @@ export function ExamShell({ exam }: { exam: Exam }) {
   const hasReminder = question.id in progress.reminders;
   const revealed = question.id in session.revealed;
 
-  const goTo = (itemIndex: number) => dispatch({ type: "goTo", itemIndex });
+  const goTo = (itemIndex: number) => {
+    // As in the exam, the calculator closes when the candidate moves to another
+    // question. It keeps its numbers, and shows them again when it is reopened.
+    if (itemIndex !== session.itemIndex) setCalculatorOpen(false);
+    dispatch({ type: "goTo", itemIndex });
+  };
   const skipped = testlet.questions.flatMap((q, i) => (isAttempted(progress, q) ? [] : [i]));
   const respond = useCallback(
     (questionId: string, changes: ResponseChanges) =>
       dispatch({ type: "respond", questionId, changes }),
     [],
   );
-  const showExhibits = useCallback(() => setFrontWindow("exhibits"), []);
+  // Only the windows that can show are counted, the tools and this question's
+  // exhibits, so that every window stays under the dialogs.
+  const shown = stack.filter(
+    (key) => !key.startsWith("exhibit ") || key.startsWith(exhibitKey(question.id, "")),
+  );
+  const zIndex = (key: WindowKey) => {
+    const index = shown.indexOf(key);
+    return WINDOW_Z + (index < 0 ? shown.length : index);
+  };
   // The tools are put away when a testlet is submitted. The calculator and the
   // spreadsheet are keyed by testlet, so each testlet starts with them cleared.
   const toolsKey = String(session.testletIndex);
@@ -102,6 +133,7 @@ export function ExamShell({ exam }: { exam: Exam }) {
     setCalculatorOpen(false);
     setHelpOpen(false);
     setSpreadsheet("unused");
+    setStack([]);
   };
 
   const itemArrows = (placement: "top" | "bottom") => (
@@ -159,16 +191,16 @@ export function ExamShell({ exam }: { exam: Exam }) {
         helpOpen={helpOpen}
         onToggleCalculator={() => {
           setCalculatorOpen((open) => !open);
-          setFrontWindow("calculator");
+          raise(["calculator"]);
         }}
         onToggleSpreadsheet={() => {
           setSpreadsheet((now) => (now === "open" ? "closed" : "open"));
-          setFrontWindow("spreadsheet");
+          raise(["spreadsheet"]);
         }}
         onOpenOverview={() => setDialog("overview")}
         onToggleHelp={() => {
           setHelpOpen((open) => !open);
-          setFrontWindow("help");
+          raise(["help"]);
         }}
         onSubmit={() => setDialog("submit")}
       />
@@ -196,8 +228,10 @@ export function ExamShell({ exam }: { exam: Exam }) {
                     active={i === session.itemIndex}
                     responses={progress.responses[q.id]}
                     onRespond={respond}
-                    exhibitsFront={frontWindow === "exhibits"}
-                    onActivateExhibits={showExhibits}
+                    exhibitZ={(exhibitId) => zIndex(exhibitKey(q.id, exhibitId))}
+                    onRaiseExhibits={(exhibitIds) =>
+                      raise(exhibitIds.map((exhibitId) => exhibitKey(q.id, exhibitId)))
+                    }
                     footer={itemArrows("bottom")}
                   />
                 ),
@@ -236,29 +270,32 @@ export function ExamShell({ exam }: { exam: Exam }) {
       <CalculatorWindow
         key={toolsKey}
         open={calculatorOpen}
-        front={frontWindow === "calculator"}
-        onActivate={() => setFrontWindow("calculator")}
+        zIndex={zIndex("calculator")}
+        onActivate={() => raise(["calculator"])}
         onClose={() => setCalculatorOpen(false)}
       />
 
       {spreadsheet !== "unused" && (
-        <Suspense fallback={null}>
-          <SpreadsheetWindow
-            key={toolsKey}
-            open={spreadsheet === "open"}
-            front={frontWindow === "spreadsheet"}
-            onActivate={() => setFrontWindow("spreadsheet")}
-            onClose={() => setSpreadsheet("closed")}
-          />
-        </Suspense>
+        // The spreadsheet's window sets its own z-index; this layer gives it its place among the others.
+        <div className="exam-layer" style={{ zIndex: zIndex("spreadsheet") }}>
+          <Suspense fallback={null}>
+            <SpreadsheetWindow
+              key={toolsKey}
+              open={spreadsheet === "open"}
+              front={shown[shown.length - 1] === "spreadsheet"}
+              onActivate={() => raise(["spreadsheet"])}
+              onClose={() => setSpreadsheet("closed")}
+            />
+          </Suspense>
+        </div>
       )}
 
       <FloatingWindow
         title="Help"
         className="exam-window--help"
         open={helpOpen}
-        front={frontWindow === "help"}
-        onActivate={() => setFrontWindow("help")}
+        zIndex={zIndex("help")}
+        onActivate={() => raise(["help"])}
         onClose={() => setHelpOpen(false)}
       >
         <HelpWindow />

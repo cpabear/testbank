@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00053",
+  "hash": "078718d23461",
+  "answers": [
+    {
+      "id": "TBS-REG-00053.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The **Worker Profiles** exhibit decides Part 1, the **Internal Audit Memo** decides Parts 2 and 3, and the Part 1 instructions give the 2026 Form 1099-NEC threshold of $2,000.\n\n**Part 1: workers**\n\n- **Marisol Ortega: employee; withhold income tax and FICA; Form W-2.** Kestrel sets her shift, trained her, supplies the scanners and forklifts, pays by the hour, and the arrangement has no end date. Under the common law control test that is an employee, whatever the signed agreement calls her.\n- **Devin Albright: independent contractor; no Form 1099-NEC.** Own studio and equipment, his own creative choices, many other clients, one job. He was paid $1,500, below the $2,000 threshold for payments made after 2025.\n- **Harper Quinlan: independent contractor; Form 1099-NEC.** Fixed fee for a defined project, her own office, schedule and expenses, other clients. $18,000 is at least $2,000, so Kestrel files Form 1099-NEC.\n- **Rafael Benitez: statutory employee; withhold FICA but not income tax; Form W-2.** Kestrel does not control his methods, so he is not a common law employee. But he is a full-time traveling salesperson taking orders from retailers for goods they resell, works personally, has no investment beyond his car, and has a continuing relationship. Those are the statutory employee tests.\n- **Tanya Brooks: statutory nonemployee; Form 1099-NEC.** A direct seller paid on sales under a written contract saying she is not an employee is self-employed by statute. Her $9,400 goes on Form 1099-NEC.\n\n**Part 2: FCPA**\n\n1. **$60 customs clerk: facilitating payment.** It speeds a routine, nondiscretionary act for a shipment that already qualified for release.\n2. **$25,000 to Petrovia's procurement director: violates.** A state-owned oil company is a government instrumentality, so its employee is a foreign official. Routing the money through an agent does not help when the manager knew it would be passed on.\n3. **$8,000 to Alpenhaus's manager: outside the provisions.** A private company's employee is not a foreign official.\n4. **Ministry engineers' trip: promotional expenditure defense.** Reasonable, bona fide travel directly related to demonstrating products.\n5. **$4,000 Country V license: violates.** The official chooses, with discretion, which competing applicants get the few licenses, so the payment buys preferential treatment, not a routine action. Custom is not written law.\n\n**Part 3: accounting provisions**\n\n**No, because they apply only to issuers.** Kestrel's securities are not registered with or reported to the SEC.",
+      "followups": [
+        "What penalties can Kestrel face for misclassifying Marisol as a contractor?",
+        "Would the $60 payment become a bribe if the shipment had failed an import requirement?",
+        "Who must Kestrel file Form 1099-NEC with, and by what date?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00053.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Worker classification for employment taxes**\n\nThe starting point is the **common law control test**: a worker is an employee if the business has the right to control not only the result but how the work is done. The IRS groups the evidence into behavioral control (instructions, training), financial control (who invests, who bears expenses, how pay is set) and the relationship (benefits, permanence, whether the work is a key activity). A contract label never decides the question.\n\nTwo statutory categories override the common law answer:\n\n- **Statutory employees.** Certain workers who are not common law employees are treated as employees for FICA (and sometimes FUTA), but not for income tax withholding: full-time traveling or city salespeople who take orders from retailers or similar businesses for resale or supplies, agent or commission drivers, full-time life insurance agents and certain home workers. Each must do the work personally, have no substantial investment other than transportation, and have a continuing relationship. The W-2 box 13 statutory employee box is checked.\n- **Statutory nonemployees.** Direct sellers and licensed real estate agents are self-employed if substantially all pay is tied to sales or output and a written contract says they are not employees.\n\nInformation reporting then follows: Form W-2 for employees, Form 1099-NEC for nonemployee compensation, with the threshold raised from $600 to **$2,000 for payments made after 2025** under the One Big Beautiful Bill Act.\n\n**The Foreign Corrupt Practices Act**\n\n- **Anti-bribery provisions** apply to issuers, domestic concerns (any U.S. business, public or private) and others acting in the United States. They prohibit corruptly giving anything of value to a **foreign official**, party or candidate to obtain or retain business, directly or through a third party the payer knows will pass it on. Employees of state-owned enterprises are foreign officials.\n- **Exception:** facilitating or expediting payments for routine governmental action.\n- **Affirmative defenses:** the payment was lawful under the written laws of the foreign country, or it was a reasonable and bona fide expenditure directly related to promoting or demonstrating products or performing a contract.\n- **Accounting provisions** (books and records, internal controls) apply only to issuers.",
+      "followups": [
+        "How does the IRS's Section 530 relief help a business that misclassified workers?",
+        "What is the difference between a domestic concern and an issuer under the FCPA?",
+        "Can a statutory employee deduct business expenses on Schedule C?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00053.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Marisol:** set shift, training, Kestrel's equipment, hourly pay, no end date. Every factor shows control.\n- **Devin's and Harper's pay:** $1,500 and $18,000, compared with the $2,000 threshold stated in the Part 1 instructions. Their independence is clear; the amounts decide the 1099-NEC column.\n- **Rafael:** full time for Kestrel only, takes orders from retailers who resell, works personally, only his car as investment, since 2019. These match the statutory employee tests, and Kestrel's lack of control over his methods is why he is not a common law employee.\n- **Tanya:** home-party direct seller, pay based only on sales, written contract. All three statutory nonemployee conditions are met.\n- **Memo, payment 1:** the shipment met every requirement, so the clerk's act is routine.\n- **Payment 2:** Petrovia is owned and controlled by the government, and the manager knew the agent would pass the money on.\n- **Payment 3:** Alpenhaus is privately owned.\n- **Payment 4:** economy fares, a product demonstration, no side trips, family or cash.\n- **Payment 5:** a discretionary award of one of a few licenses over competing applicants, and no written law permits the payment.\n- **Memo opening:** Kestrel is privately held with no SEC-registered securities, so it is a domestic concern but not an issuer.\n\n**Facts there only to distract**\n\n- **Marisol's \"independent contractor agreement.\"** A label does not override control.\n- **Rafael's freedom to set his routes.** It defeats common law status but not statutory status.\n- **Local counsel's view that payments are customary in Country V.** Only written law supports the defense.\n- **The $3,200,000 of international sales and the 14% share.** Size does not matter under the FCPA.\n- **Kestrel being a Delaware corporation.** It confirms domestic concern status but adds nothing else.",
+      "followups": [
+        "Would Rafael be a statutory employee if he sold mainly to consumers rather than retailers?",
+        "Does the facilitating payment exception have a dollar limit?",
+        "What would make Kestrel an issuer subject to the accounting provisions?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00053.tbs-walkthrough": 1,
+    "TBS-REG-00053.tbs-concepts": 1,
+    "TBS-REG-00053.tbs-key-facts": 1
+  }
+}

@@ -27,21 +27,21 @@
       "written": "2026-12-11"
     },
     {
-      "id": "TBS-REG-00002.tbs-key-facts.v1",
+      "id": "TBS-REG-00002.tbs-key-facts.v2",
       "preset": "tbs-key-facts",
-      "text": "**Facts that decide the answers**\n\n- **The fees: $3,600, $7,000, $1,500, and $4,000.** The §6694 penalties are measured by the income the preparer derived from the return. The fee is what makes finding 1 $1,800 rather than $1,000, and the fee is what keeps finding 3 at the $1,000 floor.\n- **Disclosure on Form 8275 with a reasonable basis (finding 2).** This alone turns a possible penalty into zero.\n- **\"Willfully added fictitious deductions\" and the $2,000 already paid (finding 4).** Willfulness brings §6694(b), and the payment reduces it to $3,000.\n- **540 returns without a PTIN (finding 5).** The count times $65 exceeds the $33,000 cap, so the cap is the answer.\n- **Three checks (finding 6).** The count of checks sets the penalty.\n- **The four covered items and no Form 8867 or records (finding 7).** Head of household, the earned income credit, the child tax credit, and the American opportunity credit each draw a penalty.\n- **Nine unsigned client returns and the sister's free return (finding 8).** Only the nine count.\n- **The penalty amounts exhibit.** It gives the $65, $33,000, and $665 figures you are not expected to memorize.\n\n**Facts there only to distract**\n\n- **The understatements: $14,200, $9,800, and $2,300.** No preparer penalty is figured on the client's understatement. They only confirm that an understatement exists.\n- **Brandt's 780 returns in total.** Only the returns with the failure count.\n- **The $11,460 total of the refund checks.** The penalty is per check, not a share of the amount.\n- **The child and dependent care credit.** It is outside the due diligence rules.\n- **The §6695(a), (d), and (e) rows of the table.** No finding involves a copy to the taxpayer, record retention, or information about employed preparers.\n- **Credentials (CPA, EA).** The penalties apply to any paid preparer, whatever the credential.",
+      "text": "**Facts that decide the answers**\n\n- **The fees: $3,600, $7,000, $1,500, and $4,000.** The §6694 penalties are measured by the income the preparer derived from the return. The fee is what makes finding 1 $1,800 rather than $1,000, and the fee is what keeps finding 3 at the $1,000 floor.\n- **Disclosure on Form 8275 with a reasonable basis (finding 2).** This alone turns a possible penalty into zero.\n- **\"Willfully added fictitious deductions\" and the $2,000 already paid (finding 4).** Willfulness brings §6694(b), and the payment reduces it to $3,000.\n- **540 returns without a PTIN (finding 5).** The count times $65 exceeds the $33,000 cap, so the cap is the answer.\n- **Three checks (finding 6).** The count of checks sets the penalty.\n- **The four covered items and no Form 8867 or records (finding 7).** Head of household, the earned income credit, the child tax credit, and the American opportunity credit each draw a penalty.\n- **Nine unsigned client returns and the sister's free return (finding 8).** Only the nine count.\n- **The penalty amounts exhibit.** It gives the $65, $33,000, and $665 figures you are not expected to memorize.\n\n**Facts there only to distract**\n\n- **The understatements: $14,200, $9,800, and $2,300.** No preparer penalty is figured on the client's understatement. They only confirm that an understatement exists.\n- **Brandt's 780 returns in total.** Only the returns with the failure count.\n- **The $11,460 total of the refund checks.** The penalty is per check, not a share of the amount.\n- **The child and dependent care credit.** It is outside the due diligence rules.\n- **The §6695(a) and (d) rows of the table.** No finding involves a copy to the taxpayer or record retention.\n- **Credentials (CPA, EA).** The penalties apply to any paid preparer, whatever the credential.",
       "followups": [
         "Would the answer to finding 5 change if Brandt had worked for a firm rather than on her own?",
         "Why does the understatement amount matter for the client but not for the preparer?",
         "If finding 2's position had no reasonable basis, what would Navarro's penalty be?"
       ],
       "model": "claude-code",
-      "written": "2026-12-11"
+      "written": "2026-12-18"
     }
   ],
   "versions": {
     "TBS-REG-00002.tbs-walkthrough": 1,
     "TBS-REG-00002.tbs-concepts": 1,
-    "TBS-REG-00002.tbs-key-facts": 1
+    "TBS-REG-00002.tbs-key-facts": 2
   }
 }

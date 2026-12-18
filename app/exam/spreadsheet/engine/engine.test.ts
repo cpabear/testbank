@@ -32,6 +32,7 @@ import {
   renameSheet,
   replaceInCells,
   setCellInput,
+  setHidden,
   setStyle,
   shiftCells,
   sortRange,
@@ -233,6 +234,9 @@ describe("functions", () => {
   it("adds and counts", () => {
     expect(calc("=SUM(A1:A6)", cells)).toBe(10);
     expect(calc('=SUM(1,"2",TRUE)', cells)).toBe(4);
+    // Text given straight to SUM that is not a number is left out, as in the exam.
+    expect(calc('=SUM(A1:A4,"x")', cells)).toBe(10);
+    expect(calc('=SUM("x")', cells)).toBe(0);
     expect(calc("=AVERAGE(A1:A6)", cells)).toBe(2.5);
     expect(calc("=COUNT(A1:A6)", cells)).toBe(4);
     expect(calc("=COUNTA(A1:A7)", cells)).toBe(6);
@@ -362,6 +366,9 @@ describe("functions", () => {
   it("does the time value of money", () => {
     expect(calc("=PMT(0.05/12,60,10000)")).toBeCloseTo(-188.7123, 3);
     expect(calc("=PMT(0,10,1000)")).toBe(-100);
+    // No periods is a division by zero, as in the exam.
+    expect(calc("=PMT(0.05,0,100)")).toBe("#DIV/0!");
+    expect(calc("=PMT(0,0,100)")).toBe("#DIV/0!");
     expect(calc("=PV(0.05,10,-100)")).toBeCloseTo(772.1735, 3);
     expect(calc("=PV(0.08,5,0,-1000)")).toBeCloseTo(680.5832, 3);
     expect(calc("=FV(0.05,10,-100)")).toBeCloseTo(1257.7893, 3);
@@ -455,13 +462,16 @@ describe("typed entries", () => {
     expect(parseInput(".5%")).toEqual({ value: 0.005, format: "0.00%" });
   });
 
-  it("reads currency with red, bracketed negatives", () => {
-    expect(parseInput("$1,234.50")).toEqual({ value: 1234.5, format: "$#,##0.00;[Red]($#,##0.00)" });
-    expect(parseInput("$.5")).toEqual({ value: 0.5, format: "$#,##0.00;[Red]($#,##0.00)" });
-    expect(parseInput("$5")).toEqual({ value: 5, format: "$#,##0;[Red]($#,##0)" });
-    expect(parseInput("$ 5")).toEqual({ value: 5, format: "$#,##0;[Red]($#,##0)" });
-    expect(parseInput("$1e3")).toEqual({ value: 1000, format: "$#,##0;[Red]($#,##0)" });
-    expect(parseInput("$-5")).toEqual({ value: -5, format: "$#,##0;[Red]($#,##0)" });
+  it("reads currency with bracketed negatives in black", () => {
+    expect(parseInput("$1,234.50")).toEqual({ value: 1234.5, format: "$#,##0.00;($#,##0.00)" });
+    expect(parseInput("$.5")).toEqual({ value: 0.5, format: "$#,##0.00;($#,##0.00)" });
+    expect(parseInput("$5")).toEqual({ value: 5, format: "$#,##0;($#,##0)" });
+    expect(parseInput("$ 5")).toEqual({ value: 5, format: "$#,##0;($#,##0)" });
+    expect(parseInput("$1e3")).toEqual({ value: 1000, format: "$#,##0;($#,##0)" });
+    expect(parseInput("$-5")).toEqual({ value: -5, format: "$#,##0;($#,##0)" });
+    // $-1,234 shows as ($1,234), not in red.
+    const typed = parseInput("$-1,234");
+    expect(formatValue(typed.value as number, typed.format)).toEqual({ text: "($1,234)" });
     expect(parseInput("$(5)")).toEqual({ value: "$(5)" });
     expect(parseInput("5$")).toEqual({ value: "5$" });
   });
@@ -474,6 +484,13 @@ describe("typed entries", () => {
     expect(parseInput("((5))")).toEqual({ value: "((5))" });
   });
 
+  it("keeps the thousands separators of a bracketed amount, as the exam does", () => {
+    expect(parseInput("(1,234)")).toEqual({ value: -1234, format: "#,##0" });
+    expect(parseInput("($1,234)")).toEqual({ value: -1234, format: "#,##0" });
+    expect(parseInput("(1,234.50)")).toEqual({ value: -1234.5, format: "#,##0.00" });
+    expect(formatValue(-1234, "#,##0")?.text).toBe("-1,234");
+  });
+
   it("reads dates", () => {
     expect(parseInput("1/2/2024")).toEqual({ value: 45293, format: "m/d/yyyy" });
     expect(parseInput("1/2/24")).toEqual({ value: 45293, format: "m/d/yyyy" });
@@ -483,6 +500,9 @@ describe("typed entries", () => {
     expect(parseInput("1/2/29").value).toBe(parseInput("1/2/2029").value);
     expect(parseInput("1/2/30").value).toBe(parseInput("1/2/1930").value);
     expect(parseInput("Jan 2026")).toEqual({ value: parseInput("1/1/2026").value, format: "mmm yyyy" });
+    expect(parseInput("15-Mar-26")).toEqual({ value: parseInput("3/15/2026").value, format: "m/d/yyyy" });
+    expect(parseInput("1-jan-99")).toEqual({ value: parseInput("1/1/1999").value, format: "m/d/yyyy" });
+    expect(parseInput("31-Feb-26")).toEqual({ value: "31-Feb-26" });
   });
 
   it("reads a short month and day as an unformatted day of this year", () => {
@@ -534,8 +554,21 @@ describe("typed entries", () => {
     expect(formula(workbook, "B1")).toBe("-A1");
     expect(read(workbook, "B1")).toBe(-4);
     expect(read(workbook, "C1")).toBe(-0.5);
-    expect(read(workbook, "D1")).toBe("-hello world");
+    expect(read(workbook, "D1")).toBe("#NAME?");
     expect(read(workbook, "E1")).toBe("#NAME?");
+  });
+
+  it("reads an entry after a minus sign as a formula even when it cannot be read", () => {
+    const workbook = book({ A1: "-1,234", B1: "-$1,234", C1: "-(1,234)", D1: "+1,234", E1: "-1,234.5" });
+    expect(read(workbook, "A1")).toBe("#VALUE!");
+    expect(read(workbook, "B1")).toBe("#NAME?");
+    expect(read(workbook, "C1")).toBe("#VALUE!");
+    expect(read(workbook, "E1")).toBe("#VALUE!");
+    expect(inputText(getCell(workbook.sheets[0], 0, 0))).toBe("=-1,234");
+    // Only a minus sign does so: "+1,234" stays text.
+    expect(read(workbook, "D1")).toBe("+1,234");
+    // A formula typed with "=" is still checked before it is entered.
+    expect(isValidFormula("-1,234")).toBe(false);
   });
 });
 
@@ -1003,17 +1036,27 @@ describe("the session", () => {
     expect(activeCell(session)).toEqual({ row: 1, col: 19 });
   });
 
-  it("jumps along a run of data", () => {
+  it("jumps to the edge of the sheet, whatever the data, as the exam does", () => {
     let session = type("A1", "1")(newSession());
     session = type("A2", "2")(session);
     session = type("A3", "3")(session);
     session = type("A7", "9")(session);
     session = move(select(session, { row: 0, col: 0 }), 1, 0, false, true);
-    expect(activeCell(session)).toEqual({ row: 2, col: 0 });
-    session = move(session, 1, 0, false, true);
-    expect(activeCell(session)).toEqual({ row: 6, col: 0 });
-    session = move(session, 1, 0, false, true);
     expect(activeCell(session)).toEqual({ row: 199, col: 0 });
+    session = move(session, -1, 0, false, true);
+    expect(activeCell(session)).toEqual({ row: 0, col: 0 });
+    session = move(select(session, { row: 4, col: 3 }), 0, -1, false, true);
+    expect(activeCell(session)).toEqual({ row: 4, col: 0 });
+    session = move(session, 0, 1, false, true);
+    expect(activeCell(session)).toEqual({ row: 4, col: 19 });
+    // With Shift it selects to the edge: A1 to A200.
+    session = move(select(session, { row: 0, col: 0 }), 1, 0, true, true);
+    expect(selectedRange(session)).toEqual({ top: 0, left: 0, bottom: 199, right: 0 });
+  });
+
+  it("stops a jump at the last row that shows", () => {
+    const session = select(change(newSession(), (sheet) => setHidden(sheet, "row", 198, 199, true)), { row: 3, col: 1 });
+    expect(activeCell(move(session, 1, 0, false, true))).toEqual({ row: 197, col: 1 });
   });
 
   it("treats a merged cell as one", () => {

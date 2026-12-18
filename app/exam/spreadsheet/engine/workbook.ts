@@ -645,6 +645,10 @@ export function setCellInput(sheet: Sheet, row: number, col: number, text: strin
   } else if (signedFormula(text) && normalizeFormula(text) !== null) {
     // A leading sign makes a formula of what follows: "-A1", "+B2*2".
     next = { formula: normalizeFormula(text) as string };
+  } else if (signedFormula(text) && text.startsWith("-")) {
+    // A minus sign does so even when what follows cannot be read, as in the
+    // exam: "-1,234" comes to #VALUE! and "-$1,234" to #NAME?.
+    next = { formula: text };
   } else {
     const parsed = parseInput(text);
     let value = parsed.value ?? undefined;

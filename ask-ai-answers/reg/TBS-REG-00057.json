@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00057",
+  "hash": "1710242c15a4",
+  "answers": [
+    {
+      "id": "TBS-REG-00057.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Compare the **Draft Return Summaries** with the **Okafor** and **Silva Source Documents**, using the **Reviewer's Reference** for the 2026 amounts. Each client's AGI is already correct, so the work is all in the deductions.\n\n**Part 1: Okafor (joint, AGI and MAGI $585,000)**\n\n- **Taxes: 16,400.** Taxes paid in 2026: $31,000 withheld + $14,600 main home + $5,400 lake cabin = $51,000. The fourth-quarter estimate paid January 14, 2027 belongs to 2027, and federal income tax is never deductible. Because MAGI exceeds $505,000, the $40,400 cap phases down: $40,400 - 30% × ($585,000 - $505,000) = $40,400 - $24,000 = **$16,400**, still above the $10,000 floor. The draft ignored the phase-down.\n- **Interest: 35,200.** The $1,000,000 loan was taken out on June 10, 2016 to buy the main home, before December 16, 2017, so the grandfathered $1,000,000 limit applies. The $880,000 average balance is under it, so all **$35,200** is deductible. The draft's proration by $750,000 ÷ $880,000 applies only to newer debt.\n- **Total itemized: 58,675.** $16,400 + $35,200 + $7,075 of gifts, which the draft got right ($10,000 - 0.5% × $585,000) = **$58,675**. This beats the $32,200 standard deduction. The 2/37 overall limit looks at taxable income before itemized deductions, $585,000 here, which is below the $768,700 where the 37% bracket starts, so it does not apply.\n\n**Part 2: Silva (single, AGI $64,000)**\n\n- **Medical: 2,400.** Elevator: $24,000 - $19,500 increase in value = $4,500. Lodging: $50 × 2 people × 3 nights = $300, not the $480 paid; meals do not count. Plus $2,000 hospital and surgeon and $400 prescriptions: $7,200. Less 7.5% × $64,000 = $4,800: **$2,400**.\n- **Interest: 6,100.** From 2026 mortgage insurance premiums on acquisition debt are again qualified residence interest, and her AGI is below the $100,000 phase-out start: $5,200 + $900 = **$6,100**.\n- **Gifts: 1,180.** $1,500 - 0.5% × $64,000 ($320) = **$1,180**.\n- **Total itemized: 15,680.** $2,400 + $6,000 taxes (correct in the draft) + $6,100 + $1,180.\n- **Deduction claimed: 16,100.** The corrected itemized total is below the $16,100 standard deduction.\n- **Non-itemizer charitable deduction: 1,000.** A single taxpayer who does not itemize may deduct up to $1,000 of cash gifts to public charities; she gave $1,500.\n- **Taxable income: 46,900.** $64,000 - $16,100 - $1,000. Itemizing would leave $48,320.",
+      "followups": [
+        "At what MAGI would the Okafors' SALT deduction reach the $10,000 floor?",
+        "Would refinancing the Okafors' mortgage in 2026 change the grandfathered limit?",
+        "How would Marta's answer change if her itemized deductions were $16,500?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00057.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This is an **Analysis** task: you must spot where a reasonable-looking draft departs from the 2026 rules, then rebuild each figure.\n\n**State and local taxes (OBBBA)**\n\nFor 2026 the SALT cap is $40,400 ($20,200 married filing separately). If modified AGI exceeds $505,000, the cap is reduced by 30% of the excess, but never below $10,000. Only taxes **paid** during the year count, so a January estimate belongs to the next year, and federal income tax is never deductible. Property taxes on a second home count toward the cap.\n\n**Qualified residence interest**\n\nInterest on acquisition debt is deductible up to $750,000 of debt, but debt incurred on or before December 15, 2017 keeps the $1,000,000 limit. Proration applies only when the average balance exceeds the applicable limit. From 2026, mortgage insurance premiums on acquisition debt are again treated as interest, reduced by 10% for each $1,000 (or part of $1,000) of AGI over $100,000, so none is deductible once AGI exceeds $109,000.\n\n**Medical expenses**\n\nOnly the excess over 7.5% of AGI is deductible. Two special rules matter here:\n\n- A **capital improvement** for medical care counts only to the extent its cost exceeds the increase in the home's value.\n- **Lodging** away from home for medical care in a hospital or similar facility counts up to $50 per night for each person, including a person who must go with the patient. Meals do not count.\n\n**Charitable contributions (OBBBA)**\n\nFrom 2026 an itemizer deducts gifts only above 0.5% of AGI. A taxpayer who takes the standard deduction may still deduct up to $1,000 ($2,000 joint) of cash gifts to public charities, below the line.\n\n**Standard versus itemized**\n\nA taxpayer chooses the larger of the standard deduction or itemized deductions. The non-itemizer charitable deduction makes the standard deduction even more attractive when itemized deductions are close. For very high earners, the 2/37 limit on itemized deductions applies only when taxable income, counted before itemized deductions, reaches the 37% bracket.",
+      "followups": [
+        "Why is MAGI used for the SALT phase-down instead of taxable income?",
+        "Can an elevator installed for medical reasons ever be fully deductible?",
+        "Does the $1,000 non-itemizer deduction apply to gifts to a donor-advised fund?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00057.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Okafor AGI of $585,000, equal to MAGI:** $80,000 above the $505,000 threshold, so the SALT cap drops by $24,000 to $16,400.\n- **Okafor tax items:** $31,000 withheld and two property tax bills paid in 2026 total $51,000, far above the cap either way.\n- **Form 1098 details:** loan made June 10, 2016 to buy the main home, never refinanced, average balance $880,000. The date keeps the $1,000,000 limit.\n- **Silva elevator note:** the appraiser's $19,500 increase in value leaves $4,500 deductible.\n- **Silva lodging note:** her cardiologist required a companion, so the $50 limit applies to two people, for $300 over three nights.\n- **Silva mortgage insurance:** $900 on a 2021 acquisition loan, with AGI of $64,000, well below $100,000.\n- **Reviewer's Reference:** the 2026 standard deductions, SALT cap and phase-down, 0.5% floor, $1,000 non-itemizer limit and 37% bracket threshold.\n\n**Errors and distractors in the drafts**\n\n- **Staff note on Okafor taxes:** used the $40,400 cap without the phase-down.\n- **Staff note on Okafor interest:** prorated by $750,000 although the debt is grandfathered.\n- **Staff note on Silva medical:** took every receipt, $27,090, including the full elevator, the full hotel bill and meals.\n- **Staff note on Silva interest:** treated the mortgage insurance deduction as expired; it returned in 2026.\n- **The January 14, 2027 state estimate:** a 2027 payment.\n- **Federal income tax withheld of $118,000:** never deductible.\n- **Okafor gifts of $7,075:** already correct, so leave them alone.\n- **The 37% bracket threshold:** the Okafors are below it.",
+      "followups": [
+        "Would the Okafors' January 2027 estimate change their 2027 SALT deduction?",
+        "What if the Okafors had refinanced to $1,100,000 in 2016?",
+        "Why can Marta not deduct the meals during her trip?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00057.tbs-walkthrough": 1,
+    "TBS-REG-00057.tbs-concepts": 1,
+    "TBS-REG-00057.tbs-key-facts": 1
+  }
+}

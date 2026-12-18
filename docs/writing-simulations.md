@@ -1,7 +1,7 @@
 # Writing task-based simulations
 
 The bank of task-based simulations (TBSs) lives in `app/data/tbs/<section>/`:
-50 for each of the six sections, numbered `TBS-FAR-00001` and so on. They are
+70 for each of the six sections, numbered `TBS-FAR-00001` and so on. They are
 practice for the CPA Exam's simulations, outside the textbook, and they run in
 this repository's exam screen. `app/data/exams.ts` makes practice sets of them:
 for each blueprint area of a section, sets of up to six, two to a testlet.
@@ -51,8 +51,8 @@ export const simulations: TbsQuestion[] = [
 
 - **ID.** `TBS-<SECTION>-<five digits>`, from the range you were given. Never reuse one.
 - **title.** A few words on what the task is about: "Lessee accounting: finance lease schedule". It is not shown on the exam screen; it names the task in lists and for Ask AI.
-- **blueprint.** The area, group and topic code from the section's research note, such as `II-B` or `I-A-5`. Practice sets are made by area, so the area must be right.
-- **skill.** `Application` or `Analysis` (AUD may use `Evaluation` where its blueprint has it). Simulations test the higher skill levels.
+- **blueprint.** The area, group and topic code from the section's research note, such as `II-B` or `I-A-5`, for the topic that most of the scored responses test. Where the Blueprint has topics under a group, use the topic: a group code is right only for a group with no topics. Practice sets are made by area, so the area must be right.
+- **skill.** `Application` or `Analysis` (AUD may use `Evaluation`), and one the Blueprint lists for the code: the skill of the representative task that most of the points test. Simulations test the higher skill levels, so a topic whose tasks are all Remembering and Understanding is not one to write for while another topic covers the content. `app/data/tbs/blueprint-skills.ts` holds the skills each code lists, and `npm run check-tbs` fails on a code it does not have or a skill the code does not list. The few simulations kept on a Remembering and Understanding topic that no other topic covers are listed there, each with its reason, in `SKILL_EXCEPTIONS`.
 - **reference.** The textbook chapter that teaches the topic: its path under `/home/user/cpabear/docs`, without the extension, such as `/far/assets/inventory` for `docs/far/assets/inventory.md`. Check that the file exists.
 - **directions.** `SCROLL` when the task runs past one screen, as most do.
 - **exhibits.** One to five documents the candidate opens beside the task, usually two to four. Each has a short id and a title in title case ("Bank Statement", "Email from Controller").
@@ -64,7 +64,7 @@ Each scored response is one cell, one document review segment, or one journal en
 
 - **Option lists** (`pick`, or `picker` for a list that a column shares). Three to twelve options. Wrong options come from real mistakes: the neighboring classification, the rule from a related topic, the wrong period. When a column shares a list, say "An option may be selected once, more than once, or not at all" (`ANY_TIMES`). Options are plain text, without markup.
 - **Numbers** (`num`). Keyed to an exact value. The column heading carries the unit, "Amount ($)", and the instructions say how to enter: "Enter whole numbers", "Round to the nearest dollar", and for a value that may be negative, "Enter a decrease (or an overstatement) as a negative number, using a leading minus sign", or "If the item has no effect, enter a zero". Use `decimals(2)` only when the task asks for cents or a rate.
-- **Journal entries** (`journal`, `dr`, `cr`). The account list holds every account the entry needs and four to eight plausible others, in alphabetical order. Give six lines unless the entry needs more. When no entry is required, the answer is `"none"` and the instructions mention the No Entry Required box. Amounts are positive and debits equal credits. Use one journal block per entry, each after a numbered paragraph that describes the event, as in the sample.
+- **Journal entries** (`journal`, `dr`, `cr`). The account list holds every account the entry needs and four to eight plausible others, in alphabetical order. When a task's entries share one list, as they usually do, it holds every account any of them needs, so each entry sees more than eight others; that is fine. Give six lines unless the entry needs more. When no entry is required, the answer is `"none"` and the instructions mention the No Entry Required box. Amounts are positive and debits equal credits. Use one journal block per entry, each after a numbered paragraph that describes the event, as in the sample.
 - **Document review** (`review`, `segment`, `rp`, `rul`, `rfields`). A memo, letter, report, policy, or note with six to ten underlined passages. Each has two to four alternatives; the key is an alternative, `"original"` when the passage is already right, or `"delete"` when it does not belong. Mix the three, so that keeping or deleting is right for some. The instructions say: "To revise the document, select a passage of underlined text and choose the best revision from the list. If the passage is best left as it is, choose [Original text]. If the passage should be removed altogether, choose [Delete Text]."
 
 Every response has a `why`: one to three sentences on the rule and the facts that decide it, with the arithmetic for a number ("$48,000 × 9/12 = $36,000"). A journal entry's `why` is a list of such sentences. The candidate sees these only after answering, as the answer key.

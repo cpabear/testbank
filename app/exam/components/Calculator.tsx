@@ -23,6 +23,9 @@ import { FloatingWindow } from "./FloatingWindow";
 interface CalculatorProps {
   state: CalcState;
   press: Dispatch<CalcAction>;
+  /** Whether the tape shows beside the keys. */
+  tapeOpen: boolean;
+  onToggleTape: () => void;
 }
 
 interface KeyDef {
@@ -73,16 +76,13 @@ const KEYS: KeyDef[] = [
   operator("+", "Add"),
 ];
 
-export function Calculator({ state, press }: CalculatorProps) {
-  const [tapeOpen, setTapeOpen] = useState(true);
+export function Calculator({ state, press, tapeOpen, onToggleTape }: CalculatorProps) {
   const tipId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const tapeRef = useRef<HTMLDivElement>(null);
 
   // The calculator takes the keyboard whenever focus is anywhere in its window,
-  // title bar included, from the moment it opens. Listening on the document is
-  // what lets it also take a paste, which the browser sends to the page as a
-  // whole rather than to the button that has focus.
+  // title bar included, from the moment it opens.
   useEffect(() => {
     const root = rootRef.current!;
     const host = root.closest<HTMLElement>('[role="dialog"]') ?? root;
@@ -90,8 +90,8 @@ export function Calculator({ state, press }: CalculatorProps) {
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (!focused() || event.altKey || event.defaultPrevented) return;
-      // Ctrl+C is left to the browser, as in the exam: it copies whatever text
-      // is selected, on the display or the tape, and nothing otherwise.
+      // Ctrl+A, Ctrl+C and Ctrl+V are left to the browser and the display, as
+      // in the exam: Ctrl+C copies whatever text is selected, and nothing otherwise.
       if (event.ctrlKey || event.metaKey) return;
       const key = keyFromKeyboard(event.key, event.code);
       if (!key) return;
@@ -100,18 +100,8 @@ export function Calculator({ state, press }: CalculatorProps) {
       press(key);
     };
 
-    const onPaste = (event: ClipboardEvent) => {
-      if (!focused()) return;
-      event.preventDefault();
-      press({ paste: event.clipboardData?.getData("text/plain") ?? "" });
-    };
-
     document.addEventListener("keydown", onKeyDown);
-    document.addEventListener("paste", onPaste);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("paste", onPaste);
-    };
+    return () => document.removeEventListener("keydown", onKeyDown);
   }, [press]);
 
   // Keep the newest line of the tape in view, as a paper roll would.
@@ -130,7 +120,7 @@ export function Calculator({ state, press }: CalculatorProps) {
               className="exam-calc__tapebutton exam-calc__tapebutton--toggle"
               aria-pressed={tapeOpen}
               aria-describedby={tipId}
-              onClick={() => setTapeOpen((open) => !open)}
+              onClick={onToggleTape}
             >
               Tape
             </button>
@@ -149,9 +139,27 @@ export function Calculator({ state, press }: CalculatorProps) {
             Clear Tape
           </button>
         </div>
-        <output className="exam-calc__display" aria-label="Calculator display">
-          {state.display}
-        </output>
+        {/*
+          As in the exam, the display is a box of its own: click it, and Ctrl+A
+          selects its number alone, ready for Ctrl+C. A paste goes in only while
+          it has focus; anywhere else in the window, Ctrl+V does nothing.
+        */}
+        <input
+          type="text"
+          readOnly
+          className="exam-calc__display"
+          aria-label="Calculator display"
+          value={state.display}
+          onPaste={(event) => {
+            event.preventDefault();
+            // The browser sends a paste to where the selection is, which can be
+            // the display after focus has moved elsewhere in the window.
+            if (document.activeElement !== event.currentTarget) return;
+            press({ paste: event.clipboardData.getData("text/plain") });
+          }}
+        />
+        {/* Read out as it changes, which the box itself is not. */}
+        <output className="exam-sr-only">{state.display}</output>
         <div className="exam-calc__keys">
           {KEYS.map(({ key, label, name, tip, className }) => (
             <button
@@ -196,22 +204,29 @@ export function Calculator({ state, press }: CalculatorProps) {
 
 interface CalculatorWindowProps {
   open: boolean;
-  front: boolean;
+  zIndex: number;
   onActivate: () => void;
   onClose: () => void;
 }
 
 /**
  * The calculator in its window. It keeps its display, memory and tape while it
- * is closed; a new key, given at each testlet, starts it again from zero.
+ * is closed, and whether the tape is hidden; a new key, given at each testlet,
+ * starts it again from zero.
  */
 export function CalculatorWindow(props: CalculatorWindowProps) {
   const [state, press] = useReducer(pressKey, initialCalcState);
+  const [tapeOpen, setTapeOpen] = useState(true);
   return (
     // Like the exam's, it opens in its usual place each time and can be dragged
     // anywhere, off the screen included.
     <FloatingWindow title="Calculator" className="exam-window--calculator" freeDrag reopenInPlace {...props}>
-      <Calculator state={state} press={press} />
+      <Calculator
+        state={state}
+        press={press}
+        tapeOpen={tapeOpen}
+        onToggleTape={() => setTapeOpen((open) => !open)}
+      />
     </FloatingWindow>
   );
 }

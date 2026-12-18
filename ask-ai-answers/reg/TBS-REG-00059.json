@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00059",
+  "hash": "19c82c93662d",
+  "answers": [
+    {
+      "id": "TBS-REG-00059.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The **Entity Chart** gives each LLC's members and elections, the **Classification Rules** summarize the regulations and form instructions, and **Corrine's email** poses the Part 2 questions.\n\n**Part 1: classification**\n\n- **Delacroix Ceramics LLC: disregarded; Schedule C.** One member, no election. Its owner is Corrine, an individual, so its $148,000 profit goes on her Schedule C.\n- **Kiln Supply LLC: disregarded; owner's Form 1120.** One member, no election, but the member is Delacroix Holdings, Inc., a C corporation. The income goes on Holdings' Form 1120, not Corrine's return.\n- **Glaze & Fire Studios LLC: S corporation; Form 1120-S.** A timely Form 2553 by an eligible LLC is treated as also electing association status, so no Form 8832 was needed. Both members are U.S. citizens and there is one class of interests.\n- **Tidewater Kilns LLC: C corporation; Form 1120.** It elected corporate status effective March 1, 2023. Only default classification follows the number of members, so Corrine's July 1, 2026 buyout does not make it disregarded.\n- **Harborview Pottery LLC: C corporation; Form 1120.** The Form 8832 filed August 10, 2026 took effect June 1, 2026, 70 days earlier and within the 75-day limit, so it has been a corporation since formation.\n- **Saltgrass Glassworks LLC: partnership; Form 1065.** Two members and no election.\n\n**Part 2: Corrine's questions**\n\n- **Earliest effective date for Tidewater to become disregarded: March 1, 2028.** After an elected change effective March 1, 2023, no new election may take effect for 60 months. The buyout does not restart or end the period, and the IRS exception is unavailable because Corrine owned 50% when the first election was made.\n- **Tax effect of the change: treated as a liquidation, with possible gain for both.** An association that elects to be disregarded is treated as distributing all its assets and liabilities to its owner. Tidewater recognizes gain on appreciated assets, and Corrine recognizes gain or loss on her interest.\n- **Harborview and the 60-month limit: no.** An election effective on the formation date is not a change, so the 60 months never started. The limit applies to single-member LLCs too, so the last option is wrong.\n- **Saltgrass and Form 2553: no, Henrik is a nonresident alien.** Each member is treated as a shareholder, and a nonresident alien may not hold S stock. Filing Form 8832 first would not help.",
+      "followups": [
+        "Could Corrine avoid the liquidation tax by selling Tidewater's assets instead?",
+        "What return does Tidewater file for 2028 if its election takes effect March 1, 2028?",
+        "Could Saltgrass elect S status if Henrik moved to the United States and became a resident?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00059.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**The check-the-box regulations**\n\nAn eligible entity, one that is not a per se corporation, chooses how it is taxed. A **domestic LLC's default classification** depends only on its number of members:\n\n| Members | Default | Return |\n|---|---|---|\n| One | Disregarded entity | On the owner's return: Schedule C, E or F for an individual; Form 1120 or 1120-S for a corporation; Form 1065 for a partnership |\n| Two or more | Partnership | Form 1065 |\n\nDefault classification changes automatically when the number of members changes. An **elected** classification does not: an LLC that has elected corporate status stays a corporation with any number of members.\n\n**Elections**\n\n- **Form 8832** elects association (corporate) status or changes a classification. It may take effect up to 75 days before filing and up to 12 months after.\n- **Form 2553** by an eligible LLC elects S status and is deemed to elect association status at the same time. S eligibility requires a domestic entity, no more than 100 shareholders, one class of stock, and shareholders who are individuals who are U.S. citizens or residents, estates, or certain trusts and exempt organizations. A nonresident alien member, or a corporate or partnership member, makes the LLC ineligible.\n\n**The 60-month limit**\n\nAfter an entity changes its classification by election, it generally cannot change again for 60 months from the effective date. An election that is effective on the date the entity is formed is not a change. The IRS may allow an earlier change by letter ruling if more than 50% of the interests are owned by persons who owned none at the time of the earlier election.\n\n**Tax consequences of elected changes**\n\n- **Partnership to association:** treated as a contribution of assets to the corporation for stock, then a distribution of the stock to partners, generally tax-free under §351 and §731.\n- **Association to disregarded entity or partnership:** treated as a liquidation of the corporation. Under §336 the corporation recognizes gain on appreciated assets, and under §331 the shareholders recognize gain or loss, so leaving corporate status can be costly.",
+      "followups": [
+        "Why might an LLC elect C corporation status after the 21% corporate rate became permanent?",
+        "How does the 75-day rule work if an LLC files Form 8832 late?",
+        "What relief is available for a late Form 2553 election?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00059.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Entity chart, members column:** one member for Delacroix Ceramics, Kiln Supply and Harborview (and Tidewater since July 1, 2026); two for Glaze & Fire and Saltgrass. Who the member is matters too: Kiln Supply's member is a C corporation.\n- **Elections column:** none for Delacroix Ceramics, Kiln Supply and Saltgrass (defaults apply); Form 2553 for Glaze & Fire; Form 8832 for Tidewater, effective March 1, 2023, and for Harborview, effective on its June 1, 2026 formation date.\n- **Harborview dates:** formed June 1, filed August 10, 70 days apart, within the 75-day window.\n- **Chart note:** Corrine and Paul each owned 50% of Tidewater from its formation, so Corrine owned an interest when the corporate election was made, which rules out the IRS exception.\n- **Saltgrass member:** Henrik is a citizen and resident of Denmark who has never lived in the United States, a nonresident alien.\n- **Opening paragraph:** every LLC has a single class of interests, so Glaze & Fire's S election is valid.\n- **Rules exhibit, effect of an elected change:** the liquidation rule for an association that becomes disregarded.\n\n**Facts there only to distract**\n\n- **Delacroix Ceramics' $148,000 and Kiln Supply's $92,000 of profit.** Amounts do not affect classification.\n- **Corrine owning all of Delacroix Holdings.** She is not Kiln Supply's member.\n- **Corrine becoming Tidewater's only member.** Tempting, because default classification would make it disregarded, but its classification is elected.\n- **The 12-month forward window.** It limits how far ahead an election can take effect but does not shorten the 60 months.\n- **Corrine's wish to avoid double tax at Saltgrass.** A partnership already avoids it; only the S election itself is barred.",
+      "followups": [
+        "Would Kiln Supply's income go on Form 1120-S if Delacroix Holdings were an S corporation?",
+        "Does Glaze & Fire's S election require Corrine to take a reasonable salary?",
+        "What would Tidewater's classification be if Paul had kept 1% of his interest?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00059.tbs-walkthrough": 1,
+    "TBS-REG-00059.tbs-concepts": 1,
+    "TBS-REG-00059.tbs-key-facts": 1
+  }
+}

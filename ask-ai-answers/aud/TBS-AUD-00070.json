@@ -1,0 +1,47 @@
+{
+  "question": "TBS-AUD-00070",
+  "hash": "1acd68ab7c17",
+  "answers": [
+    {
+      "id": "TBS-AUD-00070.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "First sort the annual comprehensive financial report using the *Engagement Memo*: the **basic financial statements** (audited, unmodified opinion), **required supplementary information** (MD&A and the net pension liability schedule presented; the schedule of contributions omitted), **supplementary information** the firm is engaged to report on (schedule of operating expenses by department), and **other information** (introductory and statistical sections). Each section of the draft follows a different standard.\n\n**Required Supplementary Information (AU-C 730)**\n\n1. **rsi-list.** The paragraph names the RSI that is presented and was subjected to limited procedures. The schedule of contributions was omitted; the expense schedule is not RSI. Choose **\"the management's discussion and analysis and the schedule of the Authority's proportionate share of the net pension liability\"**.\n2. **rsi-controls.** Limited procedures are inquiry, comparison and written representations; the auditor neither tests controls over RSI nor audits it. **[Delete Text]**.\n3. **rsi-assurance.** Limited procedures support no opinion or assurance. The \"in relation to\" wording is AU-C 725's, and \"not aware of any material modifications\" is review language. Choose **\"We do not express an opinion or provide any assurance on the information because the limited procedures do not provide us with sufficient evidence to express an opinion or provide any assurance.\"**\n4. **rsi-omitted.** Omitted RSI is described in the paragraph and never affects the opinion. Choose **\"Our opinion on the basic financial statements is not affected by this missing information.\"**\n\n**Supplementary Information (AU-C 725)**\n\n5. **si-required.** GASB does not require the schedule, so it is \"presented for purposes of additional analysis\" and **\"is not a required part of the basic financial statements.\"**\n6. **si-materiality.** The auditor uses the same materiality as the audit ($600,000) and need not audit the schedule on its own. **[Delete Text]**.\n7. **si-opinion.** The opinion on the basic statements is unmodified and the procedures are complete, so the \"in relation to\" opinion stands. **[Original text]**.\n\n**Other Information (AU-C 720)**\n\n8. **oi-cover.** The opinion does not cover other information, and no assurance of any form is given. Choose **\"Our opinion on the basic financial statements does not cover the other information, and we do not express an opinion or any form of assurance thereon.\"**\n9. **oi-describe.** Management and the board declined to correct the letter of transmittal, and the partner concluded the misstatement is material without withdrawing. AU-C 720 then requires describing it. Choose **\"As described below, we have concluded that an uncorrected material misstatement of the other information exists.\"**\n10. **oi-detail.** The description is accurate: the letter claims 14% growth; the audited statements show $38.4 million against $36.9 million, a $1.5 million increase, and $1.5 million ÷ $36.9 million = about 4%. **[Original text]**.\n\nTally: six revisions, two deletions, two passages kept. The opinion on the basic financial statements stays unmodified throughout.",
+      "followups": [
+        "How would the RSI paragraph change if management refused to answer inquiries about the pension schedule?",
+        "What if the opinion on the basic statements were a disclaimer?",
+        "Would the Other Information section be needed if the annual report arrived after the auditor's report date?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-AUD-00070.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Three kinds of accompanying information, three standards.**\n\n| Information | Standard | Auditor's work | What the report says |\n|---|---|---|---|\n| Required supplementary information | AU-C 730 | Limited procedures: inquiry, comparison, written representations | Separate Required Supplementary Information section; no opinion or assurance |\n| Supplementary information the auditor is engaged to report on | AU-C 725 | Procedures in addition to the audit, at the audit's materiality | Opinion that it is fairly stated in relation to the financial statements as a whole |\n| Other information in the annual report | AU-C 720 | Read and consider for material inconsistency or misstatement | Other Information section; no opinion or assurance |\n\n**RSI.** A designated standard setter (the GASB for governments) requires it to accompany the basic statements, but it is not part of them. Whenever a designated standard setter requires RSI, the auditor's report includes a separate Required Supplementary Information section, even if the RSI is omitted. It is expanded when RSI is omitted, departs materially from the guidelines, could not be subjected to the limited procedures, or leaves unresolved doubts. None of these affects the opinion on the basic statements. The required sentence for an omission ends: our opinion on the basic financial statements is not affected by this missing information.\n\n**Supplementary information.** It is presented for additional analysis and is not a required part of the statements. The auditor reconciles it to the records or the statements, uses the same materiality as the audit, and gives an \"in relation to\" opinion unless the opinion on the statements is adverse or a disclaimer. Audit-level procedures on each line are not required.\n\n**Other information.** The section identifies it, states management's responsibility, says the opinion does not cover it and that no opinion or any form of assurance is expressed, describes the auditor's duty to read and consider it, and describes any uncorrected material misstatement. When management and those charged with governance refuse to correct a material misstatement of other information, the usual response is to describe it in the report; withdrawing or withholding the report are options in more serious cases. Because the basic statements are right, the opinion on them is not modified.\n\n**Why this is a form-and-content task.** Each sentence in these sections is prescribed. Errors usually come from borrowing language from the wrong standard, such as giving RSI an \"in relation to\" opinion or giving other information negative assurance.",
+      "followups": [
+        "What limited procedures does AU-C 730 require?",
+        "When may an auditor not give an in-relation-to opinion on supplementary information?",
+        "How does PCAOB AS 2710 treat misstated other information?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-AUD-00070.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **\"Management has omitted the schedule of contributions\"** (memo item 4). Removes it from the list of presented RSI and triggers the omission paragraph, without affecting the opinion.\n- **\"We applied our limited procedures to the other two without exception and have no unresolved doubts\"** (item 4). No other expansion of the RSI paragraph is needed.\n- **\"GASB standards do not require the schedule\"** of operating expenses (item 5). Makes it supplementary information, not RSI.\n- **\"The engagement letter asks us to report on the schedule of operating expenses by department in relation to the basic financial statements as a whole\"** (item 5). Supports the \"in relation to\" opinion.\n- **\"Materiality for the basic financial statements as a whole is $600,000\"** (item 2). The same materiality applies to the schedule, so the lower-materiality sentence goes.\n- **\"The engagement partner will express an unmodified opinion\"** (item 2). Allows the \"in relation to\" opinion and rules out every qualified-opinion alternative.\n- **\"We obtained the whole report before the report date\"** (item 3). The Other Information section is required.\n- **The 14% claim against $38.4 million and $36.9 million; management and the board declined to correct; \"uncorrected material misstatement\"; \"withdrawal is not necessary\"** (item 6). Require describing the misstatement in the Other Information section.\n\n**Facts that change nothing**\n\n- **\"Not subject to Government Auditing Standards\"** (item 1). Removes the GAGAS reporting paragraph from consideration; nothing in the draft depends on it.\n- **\"Saying it is not worth the cost to prepare\"** (item 4). Management's reason for the omission does not change the wording.\n- **The organization chart and statistical section.** Part of the other information but not misstated.\n- **The expected report date, October 14, Year 2.** Timing only.",
+      "followups": [
+        "What if the letter of transmittal had been corrected before the report date?",
+        "Would a schedule required by GASB but presented after the notes still be RSI?",
+        "Why doesn't the omitted schedule lead to a qualified opinion?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-AUD-00070.tbs-walkthrough": 1,
+    "TBS-AUD-00070.tbs-concepts": 1,
+    "TBS-AUD-00070.tbs-key-facts": 1
+  }
+}

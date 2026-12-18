@@ -1660,7 +1660,7 @@ export const simulations: TbsQuestion[] = [
     kind: "tbs",
     id: "TBS-REG-00020",
     title: "Business structures: choice of entity, owners' liability and authority, and winding up",
-    blueprint: "II-E",
+    blueprint: "II-E-2",
     skill: "Application",
     reference: "/reg/business-law/business-structures",
     directions: SCROLL,

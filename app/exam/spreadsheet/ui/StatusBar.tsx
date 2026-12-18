@@ -31,11 +31,12 @@ export function StatusBar({ mode, totals, zoom, onZoom }: StatusBarProps) {
     <div className="ss-status">
       <span className="ss-status__mode">{mode}</span>
       <span className="ss-status__totals" aria-live="polite">
+        {/* In the exam's order, left to right: Average, Count, Sum. */}
         {totals && (
           <>
-            {totals.sum !== null && <span>Sum: {totals.sum}</span>}
-            <span>Count: {totals.count}</span>
             {totals.average !== null && <span>Average: {totals.average}</span>}
+            <span>Count: {totals.count}</span>
+            {totals.sum !== null && <span>Sum: {totals.sum}</span>}
           </>
         )}
       </span>

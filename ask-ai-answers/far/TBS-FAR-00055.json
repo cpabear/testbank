@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00055",
+  "hash": "116fe9f7e73e",
+  "answers": [
+    {
+      "id": "TBS-FAR-00055.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Keep two balances for each bond in mind: amortized cost, which drives interest, credit losses and realized gains, and fair value, which is the carrying amount.\n\n**Part 1: Year 1**\n\n- **Brookhurst interest income: $19,134.** $382,682 × 5% effective rate. The $16,000 coupon is cash; the $3,134 difference amortizes the discount, so amortized cost becomes $385,816.\n- **Brookhurst unrealized gain in OCI: $5,184.** $391,000 fair value - $385,816 amortized cost.\n- **Tasman credit loss expense: $58,000.** Expected credit loss is $800,000 - $730,000 = $70,000, but an AFS allowance is limited to the amount by which fair value is below amortized cost: $800,000 - $742,000 = $58,000.\n\n**Part 2: entries**\n\n**1. Tasman, December 31, Year 1**\n\n| Account | Debit | Credit |\n|---|---|---|\n| Credit loss expense | 58,000 | |\n| Allowance for credit losses | | 58,000 |\n\nThe whole decline is credit-related up to the cap, so nothing goes to OCI.\n\n**2. Brookhurst sale, January 2, Year 2**\n\n| Account | Debit | Credit |\n|---|---|---|\n| Cash | 393,500 | |\n| Unrealized holding gain or loss (OCI) | 5,184 | |\n| Available-for-sale debt securities | | 391,000 |\n| Gain on sale of investments | | 7,684 |\n\nRealized gain = proceeds less amortized cost: $393,500 - $385,816 = $7,684. The $5,184 already in AOCI is reclassified out.\n\n**3. Tasman, December 31, Year 2**\n\n| Account | Debit | Credit |\n|---|---|---|\n| Allowance for credit losses | 33,000 | |\n| Unrealized holding gain or loss (OCI) | 15,000 | |\n| Credit loss expense | | 33,000 |\n| Available-for-sale debt securities | | 15,000 |\n\nExpected loss is now $800,000 - $775,000 = $25,000, within the $40,000 gap between amortized cost and the $760,000 fair value. The allowance falls from $58,000 to $25,000, a $33,000 recovery in net income. The remaining $15,000 of the decline is from rates and goes to OCI. Net carrying amount: $800,000 - $15,000 - $25,000 = $760,000.\n\n**Part 3: Year 2**\n\n- **OCI: -$20,184.** Reclassification of the Brookhurst gain (-$5,184) plus the Tasman noncredit loss (-$15,000).\n- **AOCI at December 31, Year 2: -$15,000.** $5,184 - $20,184. Only the Tasman unrealized loss remains.",
+      "followups": [
+        "What entry records the Year 1 Brookhurst interest and discount amortization?",
+        "Why is the Year 1 Tasman allowance not $70,000?",
+        "How would the Tasman bonds be reported if Corrigan intended to sell them?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00055.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**AFS debt securities at a glance.** Available-for-sale debt securities are carried at fair value. Interest income, including amortization of any premium or discount by the effective interest method, goes to net income and is measured on amortized cost, exactly as for a held-to-maturity bond. The difference between fair value and amortized cost is an unrealized holding gain or loss, reported in other comprehensive income and accumulated in AOCI.\n\n**Credit losses on AFS securities.** When fair value falls below amortized cost, the entity asks first whether it intends to sell, or more likely than not will be required to sell, before recovery. If so, the whole decline is written off to net income. If not, it splits the decline:\n\n- The **credit loss** part, measured by comparing amortized cost with the present value of cash flows expected to be collected, is recognized in net income through an **allowance for credit losses**.\n- The allowance is **capped** at the amount by which fair value is below amortized cost, because the holder could always sell for fair value.\n- The rest of the decline is a noncredit loss in OCI.\n\nThe allowance is reassessed each period; decreases are **recoveries** of credit loss expense through net income. There is no allowance at all when fair value is at or above amortized cost.\n\n**Sales and reclassification.** When an AFS security is sold, the realized gain or loss is proceeds less amortized cost (net of any allowance), and it goes to net income. Any unrealized gain or loss sitting in AOCI for that security is reclassified out of OCI at the same time. Without the reclassification, the gain would be counted in comprehensive income twice: once as an unrealized holding gain and again when realized.\n\n**Why OCI moves with interest rates.** A fixed-rate bond's fair value falls when market rates rise and rises when they fall. Those changes are noncredit and reverse as the bond approaches maturity, which is why they stay out of net income while the bond is held.",
+      "followups": [
+        "How is a credit loss on a held-to-maturity bond measured differently?",
+        "What happens to the allowance if Tasman's fair value rises above par?",
+        "Why is interest income measured on amortized cost rather than fair value?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00055.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Brookhurst cost $382,682, 4% stated, 5% effective** (Investment Register): interest income at 5% on amortized cost, $19,134, with $3,134 of discount amortization.\n- **Brookhurst fair value $391,000 at December 31, Year 1** (Investment Register): the unrealized gain is measured from amortized cost $385,816, not cost.\n- **Tasman fair value $742,000 and expected cash flows worth $730,000 at Year 1** (Investment Register, Credit Review Results): the fair value floor caps the allowance at $58,000.\n- **No intent to sell and not more likely than not required to sell** (Credit Review Results): keeps the split between credit loss and OCI.\n- **Tasman fair value $760,000 and expected cash flows $775,000 at Year 2** (Investment Register, Credit Review Results): allowance $25,000 and $15,000 to OCI.\n- **Price 98.375%, proceeds $393,500, no accrued interest** (Broker Trade Confirmation): gain on sale is $7,684, and amortized cost has not moved since December 31.\n\n**Facts that change nothing**\n\n- **Treasury bills bought the same day**: cash equivalents, not part of the AFS accounting.\n- **Rates fell in Year 1 and rose in Year 2** (Credit Review Results): explains the noncredit changes but adds no numbers of its own.\n- **Coupons paid on time**: does not stop the credit loss; the expected cash flows already capture it.\n- **Brookhurst due Year 5 and Tasman due Year 8**: maturity does not change any keyed amount.\n- **No fair value option**: confirms AFS treatment, but no amount depends on it.\n\n**Traps**\n\n- Measuring the Brookhurst unrealized gain from the $382,682 cost ($8,318), which double-counts amortization.\n- Recording the full $70,000 expected loss.\n- Crediting the Brookhurst gain without reclassifying the $5,184 out of AOCI.",
+      "followups": [
+        "What if Corrigan were more likely than not required to sell Tasman bonds?",
+        "How would the Year 1 Tasman entry change if fair value were $780,000?",
+        "Where does the reclassified $5,184 appear in the statement of comprehensive income?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00055.tbs-walkthrough": 1,
+    "TBS-FAR-00055.tbs-concepts": 1,
+    "TBS-FAR-00055.tbs-key-facts": 1
+  }
+}

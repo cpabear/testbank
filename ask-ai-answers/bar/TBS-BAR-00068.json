@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00068",
+  "hash": "141bbeaa4fe3",
+  "answers": [
+    {
+      "id": "TBS-BAR-00068.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "**Part 1: how each item is accounted for**\n\n| Item | Accounting | Reason |\n| --- | --- | --- |\n| Growth chambers | Capitalize; depreciate as R&D expense | Alternative future use in other research projects |\n| Test rig | R&D expense in Year 2 | Built for one project, no other use |\n| Advance to Ulverston | Asset; R&D expense as performed | Nonrefundable advance for R&D services to come |\n| Research project from Ostlin | R&D expense in Year 2 | In-process R&D bought in an asset acquisition, no alternative future use |\n| Zennor's funding | Liability; costs stay R&D | Related-party funder, so repayment is presumed |\n| Market testing | Expense, not R&D | Market testing is excluded from R&D |\n\n**Part 2: amounts**\n\n*Ostlin purchase* (**Agreements**, item 2). The assets are not a business, so this is an asset acquisition: total cost $1,150,000 + $50,000 of legal fees = $1,200,000, allocated by relative fair value ($300,000 + $1,200,000 = $1,500,000):\n\n- In-process R&D: $1,200,000 × $1,200,000 ÷ $1,500,000 = **$960,000**, expensed at once\n- Equipment: $1,200,000 × $300,000 ÷ $1,500,000 = $240,000; depreciation for July-December $240,000 ÷ 4 × 6/12 = $30,000; carrying amount **$210,000**\n\n*Ulverston advance:* $480,000 - $160,000 performed = **$320,000** asset.\n\n*Total R&D expense:*\n\n| Cost | Amount |\n| --- | --- |\n| Salaries | $1,180,000 |\n| Growth chamber depreciation, $600,000 ÷ 5 × 9/12 | 90,000 |\n| Test rig | 210,000 |\n| Materials used (not bought) | 255,000 |\n| Laboratory building costs | 150,000 |\n| Ulverston trials performed | 160,000 |\n| Ostlin in-process R&D | 960,000 |\n| Ostlin equipment depreciation | 30,000 |\n| **Total** | **$3,035,000** |\n\nLeft out: the $95,000 of general corporate overhead (not clearly related to R&D), the $130,000 of engineering follow-through in commercial production, the $70,000 of market testing, and the $45,000 of patent application fees. Zennor's $1,000,000 is a liability and does not reduce R&D expense.\n\nCommon wrong totals: expensing the chambers in full gives $3,545,000; expensing the whole Ulverston advance gives $3,355,000; using materials bought gives $3,120,000; expensing the Ostlin project at its $1,200,000 fair value gives $3,275,000.",
+      "followups": [
+        "Why are the Ostlin legal fees added to the cost of the assets?",
+        "What is the carrying amount of the growth chambers at year-end?",
+        "How would Solvane account for the funding if Zennor were unrelated?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00068.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**What R&D is (ASC 730).** Research is planned search aimed at new knowledge; development turns that knowledge into a plan or design for a new or improved product or process. R&D costs are expensed as incurred. ASC 730 excludes activities such as **engineering follow-through in an early phase of commercial production**, **market research and market testing**, routine changes to existing products, and **legal work on patent applications**. Those are expensed (or capitalized) under other guidance, but they are not R&D.\n\n**Elements of R&D cost.**\n\n- **Materials, equipment and facilities.** If acquired or built for R&D and they have **alternative future uses**, in other R&D projects or otherwise, they are capitalized, and their depreciation or consumption while used in R&D is R&D expense. If they have no alternative future use, their whole cost is R&D expense when incurred. So the growth chambers are depreciated, the single-use rig is expensed, and only the materials consumed are expensed.\n- **Personnel:** salaries of people doing R&D.\n- **Contract services:** R&D performed by others on the entity's behalf is R&D expense. A **nonrefundable advance** for goods or services to be used in future R&D is deferred and expensed as the goods are delivered or the services performed.\n- **Indirect costs:** a reasonable allocation of overhead clearly related to R&D is included; general and administrative costs not clearly related are not.\n\n**In-process R&D bought outside a business combination.** In an asset acquisition, the cost (including transaction costs) is allocated to the assets by relative fair value. Acquired in-process R&D with no alternative future use is then expensed at once. Only in a **business combination** is in-process R&D capitalized as an indefinite-lived intangible asset until the project is completed or abandoned.\n\n**R&D funded by others (ASC 730-20).** If the entity must repay the funding regardless of the outcome, it records a liability and keeps expensing its R&D costs. If repayment depends solely on the R&D's success, the arrangement is R&D performed for others. But certain conditions create a **presumption of repayment**, among them a significant related-party relationship between the entity and the funder when the arrangement is made. Zennor is controlled by Solvane's CEO, so Solvane records a liability and its costs remain R&D expense.",
+      "followups": [
+        "Why is in-process R&D capitalized in a business combination but not here?",
+        "What does alternative future use mean for R&D equipment?",
+        "Which activities does ASC 730 exclude from R&D?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00068.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **\"The growth chambers will be used in this program and in future research projects\"** (note to **Seed Coating Program Costs**). Alternative future use means capitalize and depreciate; bought April 1 with a five-year life, depreciated by month: nine months.\n- **\"Test rig ... with no use after this project.\"** No alternative future use, so its full $210,000 is R&D.\n- **$255,000 of materials used, the rest kept for other research.** Only what is consumed is expensed.\n- **Laboratory building costs \"used only for research\"** versus **general corporate overhead.** The first is clearly related to R&D; the second is not.\n- **Ulverston's progress reports: $160,000 of $480,000 performed** (**Agreements**, item 1). This splits the advance between expense and asset.\n- **Ostlin: not a business, $1,150,000 + $50,000 of legal fees, fair values of $300,000 and $1,200,000, no alternative future use for the project, four-year equipment life with no salvage value, used in the program from the July 1 purchase** (item 2). Together they give $960,000 of in-process R&D expense and $210,000 of equipment.\n- **Zennor is controlled by Solvane's CEO** (item 3). The related-party relationship creates the presumption of repayment that makes the funding a liability.\n- **\"Straight-line by month of use.\"** It sets nine months for the chambers and six for the Ostlin equipment.\n\nFacts that change nothing:\n\n- **Engineering follow-through ($130,000), market testing ($70,000) and patent application fees ($45,000).** None is R&D, so none enters the total.\n- **Materials bought ($340,000).** Only the $255,000 used is expensed; the rest is an asset.\n- **Repayment only if a coating is sold.** On its own this would point to R&D for others, but the related-party fact overrides it.\n- **The dates of the Ulverston advance (September 1) and the Zennor funding (February 1).** The progress reports and the related-party fact decide those items, not the dates.",
+      "followups": [
+        "Why does the related-party relationship override the repayment terms?",
+        "Why is only the materials used included in R&D expense?",
+        "What makes the laboratory building costs R&D but not the corporate overhead?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00068.tbs-walkthrough": 1,
+    "TBS-BAR-00068.tbs-concepts": 1,
+    "TBS-BAR-00068.tbs-key-facts": 1
+  }
+}

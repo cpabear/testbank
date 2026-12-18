@@ -5,8 +5,8 @@ interface FloatingWindowProps {
   open: boolean;
   onClose: () => void;
   className?: string;
-  /** Raises this window above the other floating one. */
-  front: boolean;
+  /** Its place in the stack of windows, tools and exhibits alike. */
+  zIndex: number;
   /** Lets the window be dragged anywhere, even past the screen's edges. */
   freeDrag?: boolean;
   /** Opens the window where the stylesheet puts it, not where it was left. */
@@ -16,9 +16,22 @@ interface FloatingWindowProps {
 }
 
 /**
+ * Clears a selection of text that lies outside the window. In the exam each
+ * tool is a frame of its own, with its own selection, so text still selected
+ * in an exhibit cannot be what Ctrl+C copies while a tool is in use.
+ */
+function clearSelectionOutside(host: HTMLElement) {
+  const selection = document.getSelection();
+  if (!selection || selection.rangeCount === 0) return;
+  if (!host.contains(selection.getRangeAt(0).commonAncestorContainer)) {
+    selection.removeAllRanges();
+  }
+}
+
+/**
  * A draggable tool window (the calculator, help). It does not block the page:
- * the question stays usable behind it, and it stays open across questions.
- * Only its close button closes it: not Escape, and not a click elsewhere.
+ * the question stays usable behind it. Only its close button closes it: not
+ * Escape, and not a click elsewhere.
  */
 export function FloatingWindow(props: FloatingWindowProps) {
   const { open, onClose } = props;
@@ -28,8 +41,11 @@ export function FloatingWindow(props: FloatingWindowProps) {
   const [position, setPosition] = useState<{ left: number; top: number } | null>(null);
 
   useEffect(() => {
-    if (open) windowRef.current?.focus({ preventScroll: true });
-    else if (props.reopenInPlace) setPosition(null);
+    const host = windowRef.current;
+    if (open && host) {
+      host.focus({ preventScroll: true });
+      clearSelectionOutside(host);
+    } else if (!open && props.reopenInPlace) setPosition(null);
   }, [open, props.reopenInPlace]);
 
   if (!open) return null;
@@ -69,9 +85,12 @@ export function FloatingWindow(props: FloatingWindowProps) {
       role="dialog"
       aria-label={props.title}
       tabIndex={-1}
-      className={`exam-window${props.front ? " exam-window--front" : ""} ${props.className ?? ""}`}
-      style={position ? { ...position, right: "auto" } : undefined}
-      onPointerDownCapture={props.onActivate}
+      className={`exam-window ${props.className ?? ""}`}
+      style={{ ...(position && { ...position, right: "auto" }), zIndex: props.zIndex }}
+      onPointerDownCapture={(event) => {
+        props.onActivate();
+        clearSelectionOutside(event.currentTarget);
+      }}
     >
       <div
         className="exam-window__titlebar"

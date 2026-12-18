@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00062",
+  "hash": "125df4be2286",
+  "answers": [
+    {
+      "id": "TBS-BAR-00062.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "All dollar amounts are in thousands, as in the exhibits.\n\n**Part 1: the measures**\n\n- **EBITDA.** Net income $13,650 + income tax expense $4,550 + interest expense $2,900 + depreciation and amortization ($6,100 + $4,900 + $3,800 = $14,800) = **$35,900**. The **Financial Data** shows the three D&A lines separately; the draft reconciliation combines them. Check: operating income $21,100 + $14,800 = $35,900.\n- **Adjusted EBITDA, as the credit agreement defines it** (the note at the end of **Financial Data**): EBITDA excluding stock-based compensation, restructuring, impairment, and gains and losses on product line sales. $35,900 + $13,800 + $3,400 + $2,700 - $5,200 = **$50,600**. The $2,600 of sales office costs is not in the definition, so it stays in, and the $5,200 gain comes out.\n- **Free cash flow,** under the release's own definition: net cash from operations $48,300 - purchases of property and equipment $7,400 - capitalized software $6,800 = **$34,100**. The $9,000 of sale proceeds is not in the definition.\n- **Customer retention rate.** Customers at year-end who were also customers at the start: 2,608 - 520 new = 2,088 (or 2,400 - 312 lost). 2,088 ÷ 2,400 = **87.0%**.\n- **Net revenue retention.** Year-end ARR from the January 1 customers ÷ their January 1 ARR: $186,480 ÷ $168,000 = **111.0%**. Total year-end ARR of $203,000 includes new customers and would overstate it (120.8%).\n\n**Part 2: the draft release**\n\n| Item | Conclusion | Why |\n| --- | --- | --- |\n| Excluding $13.8 million of stock-based compensation | Acceptable | A common adjustment that no rule prohibits; the draft reconciles it and explains why the measure is useful. The staff's concern about normal, recurring expenses is with cash expenses, and this cost is settled in shares |\n| Excluding $2.6 million of sales office opening costs | Normal, recurring, cash operating expenses | Offices opened in Years 1 and 2 and planned for Year 3: a recurring cost of growth |\n| Adding back impairment and restructuring but keeping the $5.2 million gain | Charges excluded but not gains | One-sided adjustments inflate the measure |\n| Adjusted revenue recognized when billed | Individually tailored recognition method | GAAP recognizes subscription revenue over the term |\n| Headline and first paragraph show only non-GAAP measures | Undue prominence | GAAP revenue and net income first appear in the fourth paragraph |\n| Free cash flow per share | Liquidity measure per share | Non-GAAP liquidity measures may not be shown per share |\n\n**Part 3: retention**\n\n87.0% customer retention means 13% of the starting customers left. Yet the starting customers' ARR, counting zero for those who left, grew 11%. The customers who stayed therefore increased their spending by more than enough to replace what was lost. New customers are in neither measure.",
+      "followups": [
+        "Why does the $5,200 gain reduce Adjusted EBITDA under the credit agreement?",
+        "How would free cash flow change if the sale proceeds were included?",
+        "Why is year-end ARR of $203,000 not used for net revenue retention?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00062.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Non-GAAP financial measures.** A non-GAAP measure adjusts a GAAP amount to highlight what management sees as ongoing performance or cash generation. **EBITDA** adds interest, income taxes, depreciation and amortization back to net income and must be calculated exactly as its name says. Any further adjustment needs a different title, such as **Adjusted EBITDA**. **Free cash flow** is a liquidity measure, usually operating cash flow less capital spending; each company defines it, so use the definition given.\n\n**The SEC's rules.** Regulation G applies to any public disclosure of a non-GAAP measure by an issuer: the measure must be reconciled to the most directly comparable GAAP measure and must not be misleading. An earnings release furnished under Item 2.02 of Form 8-K must also meet parts of Item 10(e) of Regulation S-K: the GAAP measure must have equal or greater prominence, and the release must say why management finds the measure useful.\n\n**SEC staff positions (Compliance and Disclosure Interpretations).** The staff has explained when a measure can mislead even without a prohibited adjustment:\n\n- Excluding **normal, recurring, cash operating expenses** needed to run the business. Costs to open sales offices every year are such costs.\n- **One-sided adjustments:** removing nonrecurring charges but leaving in nonrecurring gains.\n- **Individually tailored accounting:** replacing a GAAP recognition or measurement method with one of the company's own, such as recognizing ratable subscription revenue when billed.\n- **Prominence:** leading a release or its headline with non-GAAP measures, ahead of or without the GAAP ones.\n- **Per-share liquidity measures** are not permitted, so free cash flow per share is out.\n\nExcluding stock-based compensation is a common, accepted adjustment when it is reconciled and explained; no rule or staff position forbids it. The staff position on normal, recurring expenses is about **cash** operating expenses, and stock-based compensation is paid in shares, so that position does not reach it.\n\n**Customer metrics.** These are non-financial or operating measures that companies define themselves. **Customer retention** counts customers kept from the start of the period, so new customers must be excluded. **Net revenue retention** follows the revenue of a starting cohort: expansion by customers who stay raises it, and customers who leave count as zero. Read together, they separate losing customers from losing revenue. A rate below 100% for customers with a rate above 100% for revenue means the remaining customers grew enough to offset the churn.",
+      "followups": [
+        "Which Item 10(e) requirements apply to an earnings release furnished on Form 8-K?",
+        "Why may free cash flow not be presented per share?",
+        "When is excluding stock-based compensation from Adjusted EBITDA acceptable?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00062.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **The income statement lines in the Financial Data**, especially the three separate D&A lines ($6,100, $4,900 and $3,800), interest expense of $2,900 and tax of $4,550. EBITDA is built from these.\n- **The credit agreement's definition of Adjusted EBITDA** (the note at the end of **Financial Data**). It lists exactly four exclusions, which keeps the $2,600 of office costs in and takes the $5,200 gain out.\n- **The free cash flow definition** at the end of the **Draft Earnings Release**: operating cash flow less purchases of property and equipment and capitalized software. Both deductions are in the cash flow data.\n- **The customer and ARR counts and the definitions** in **Customer Metrics**. The 520 new customers must be removed from the year-end count, and the $186,480 (not $203,000) is the cohort's year-end ARR.\n- **Paragraph 3 of the draft release:** offices opened in Year 1 and Year 2, with five more planned. This is what makes the opening costs recurring.\n- **Paragraph 2:** adjusted revenue adds the $7.5 million increase in deferred revenue, i.e. it recognizes revenue when billed.\n- **The draft headline and paragraph 4:** GAAP revenue and net income appear only after the non-GAAP measures.\n- **Item 2.02 of Form 8-K and the staff positions** in the counsel's email. They set the tests that apply to a furnished earnings release.\n\nFacts that change nothing:\n\n- **The $9,000 of proceeds from the product line sale.** An investing inflow, outside the free cash flow definition.\n- **The $12,000 of share repurchases.** A financing outflow, also outside it.\n- **\"Adjusted EBITDA rose 24%.\"** No prior-year figure is needed for any answer.\n- **The split of revenue between subscription and services,** and **the 1,140 employees.**\n- **Stock-based compensation by line** ($5,200, $4,700 and $3,900). Only the $13,800 total matters, and it is already in operating expenses, so it does not change EBITDA.",
+      "followups": [
+        "What makes the sales office costs normal and recurring?",
+        "How does adjusted revenue differ from GAAP subscription revenue?",
+        "Why do the share repurchases not affect free cash flow here?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00062.tbs-walkthrough": 1,
+    "TBS-BAR-00062.tbs-concepts": 1,
+    "TBS-BAR-00062.tbs-key-facts": 1
+  }
+}

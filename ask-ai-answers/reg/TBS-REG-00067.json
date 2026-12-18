@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00067",
+  "hash": "158b784bdfca",
+  "answers": [
+    {
+      "id": "TBS-REG-00067.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The task gives the 2026 thresholds: $250,000 for both the Additional Medicare Tax and the net investment income tax on a joint return.\n\n**Part 1: Other taxes for 2026**\n\n**1. Additional Medicare Tax on wages: 0.** On a joint return, the 0.9% applies to the couple's combined wages over $250,000. From **Wage and Business Income**, only Soren has wages, $215,000. Under the threshold, so nothing is due on wages.\n\n**2. Additional Medicare Tax on self-employment income: $184.** The $250,000 threshold for self-employment income is first reduced by wages: $250,000 - $215,000 = $35,000. Apply 0.9% to Ottilie's net earnings from self-employment over that: 0.9% × ($55,410 - $35,000) = 0.9% × $20,410 = $183.69, or $184. Use net earnings ($55,410), not the $60,000 Schedule C profit.\n\n**3. Additional Medicare Tax withheld: $135.** An employer must withhold 0.9% on wages over $200,000 paid to one employee, whatever the employee's filing status. Box 6 shows $3,252.50; regular Medicare is 1.45% × $215,000 = $3,117.50, leaving $135 = 0.9% × $15,000. It is credited as a payment, so it covers most of the $184 due.\n\n**4. Net investment income: $45,880.** From **Investment Income**:\n\n| Item | Amount |\n| --- | --- |\n| Taxable interest | $3,880 |\n| Qualified dividends | $9,000 |\n| Long-term capital gain | $22,000 |\n| Passive rental income (duplex) | $11,000 |\n| Total | $45,880 |\n\nMunicipal interest is tax-exempt, so it is not NII. Ottilie's architecture income is from an active business, so it is not NII either.\n\n**5. NIIT: $1,743.** The 3.8% tax applies to the lesser of NII ($45,880) or MAGI over $250,000 ($316,641 - $250,000 = $66,641): 3.8% × $45,880 = $1,743.44, or $1,743.\n\n**Part 2: 2027 estimates**\n\n**6. Basis: 110% of the 2026 tax.** The required annual payment is the lesser of 90% of the current year's tax or 100% of the prior year's tax, and 110% replaces 100% because 2026 AGI exceeded $150,000. From **2027 Planning Notes**: 90% × $76,000 = $68,400; 110% × $58,400 = $64,240. The smaller is $64,240.\n\n**7. Required annual payment: $64,240.**\n\n**8. Each quarterly payment: $8,560.** Withholding counts and is treated as paid evenly through the year. $64,240 - $30,000 = $34,240; $34,240 ÷ 4 = $8,560.",
+      "followups": [
+        "What if Ottilie also had $40,000 of wages from a part-time job?",
+        "How would the NIIT change if the couple materially participated in the duplex?",
+        "Why can't the couple use 100% of the 2026 tax as their safe harbor?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00067.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Additional Medicare Tax (0.9%).** Since 2013, high earners pay an extra 0.9% Medicare tax on wages and self-employment income over a threshold: $250,000 for a joint return, $125,000 for married filing separately, and $200,000 for others. Key points:\n\n- On a joint return, the couple's combined wages and self-employment income are measured against one $250,000 threshold.\n- For self-employment income, the threshold is reduced (not below zero) by the taxpayer's wages, so wages use the threshold first.\n- The tax applies to net earnings from self-employment, which is 92.35% of Schedule C profit.\n- Employers must withhold 0.9% on wages over $200,000 paid to any employee, without regard to filing status. That withholding can be too much or too little; the employee settles up on Form 8959 and claims the withholding as a payment.\n- There is no employer match, and no deduction for half of it.\n\n**Net investment income tax (3.8%).** A separate tax on individuals with modified AGI over the same thresholds. It applies to the lesser of:\n\n1. net investment income, or\n2. MAGI over the threshold.\n\nNet investment income includes interest, dividends, annuities, rents and royalties not from an active business, passive activity income, and net gains from property not used in an active business. It excludes tax-exempt interest, wages, self-employment income, distributions from retirement plans, and active business income. A rental the taxpayers do not materially participate in, and are not real estate professionals for, produces NII.\n\n**Estimated tax safe harbors.** To avoid the underpayment penalty, an individual must pay, through withholding and estimates, the required annual payment, the smaller of:\n\n- 90% of the current year's tax, or\n- 100% of the prior year's tax (110% if prior-year AGI exceeded $150,000, or $75,000 married filing separately), if the prior year was a full 12 months and a return was filed.\n\n\"Tax\" here includes self-employment tax, Additional Medicare Tax and NIIT, not just income tax. Withholding is treated as paid in equal parts on the four due dates unless the taxpayer shows the actual dates, so the estimates only need to cover what withholding does not.\n\n**How it applies here.** Soren's wages alone stay under $250,000, but Ottilie's self-employment income pushes the couple over by $20,410. Their NII is smaller than their MAGI excess, so NII is the base for the 3.8% tax. For 2027, rising income makes the prior-year safe harbor the cheaper choice, and 110% applies because of their AGI.",
+      "followups": [
+        "Is the Additional Medicare Tax included in the estimated tax safe harbor?",
+        "What makes rental income escape the net investment income tax?",
+        "How does the annualized income installment method help uneven earners?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00067.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Wage and Business Income:** Soren's $215,000 of wages, under the $250,000 joint threshold, so no tax on wages; but it uses up $215,000 of the threshold before Ottilie's earnings are counted.\n- **Ottilie's net earnings of $55,410:** the base for her 0.9% tax, not the $60,000 profit.\n- **Box 6 of $3,252.50 and the note on the employer's withholding policy:** the $135 above regular Medicare tax is Additional Medicare Tax withheld on the $15,000 over $200,000.\n- **Investment Income table:** interest $3,880, dividends $9,000, gain $22,000 and duplex rent $11,000 are NII.\n- **\"Do not materially participate\" and \"neither spouse is a real estate professional\":** make the rental passive, so it is NII.\n- **AGI of $316,641 and no foreign income:** MAGI equals AGI, and the $66,641 excess is larger than NII, so NII is the base.\n- **2027 Planning Notes:** 2026 total tax of $58,400 (the prior-year base), projected 2027 tax of $76,000, and $30,000 of even withholding.\n- **AGI over $150,000:** switches the prior-year safe harbor from 100% to 110%.\n- **\"Smallest estimated tax that avoids any penalty\":** tells you to choose the lesser required annual payment.\n\n**Facts there only to distract**\n\n- **Municipal bond interest of $3,500.** Tax-exempt and not NII. Adding it gives $49,380 and a wrong NIIT.\n- **Ottilie's $8,478 of self-employment tax.** Its deductible half is already reflected in AGI, and it is not part of these computations.\n- **The 1.45% regular Medicare withholding.** Only used to isolate the $135.\n- **Ottilie's planned solo 401(k).** It may lower 2027 tax, but the projected $76,000 is what you use.\n- **The large new contract.** It explains why 2027 tax is higher but does not change the safe harbor test.",
+      "followups": [
+        "What if the couple's 2026 AGI had been $148,000?",
+        "Would municipal bond interest ever affect the NIIT computation?",
+        "What changes if Soren's withholding came mostly in December?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00067.tbs-walkthrough": 1,
+    "TBS-REG-00067.tbs-concepts": 1,
+    "TBS-REG-00067.tbs-key-facts": 1
+  }
+}

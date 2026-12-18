@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00058",
+  "hash": "1e9337dc32ef",
+  "answers": [
+    {
+      "id": "TBS-TCP-00058.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Use the **Partnership Agreement Summary** for the partners' roles and the capital account provisions, **Ione's email** for the three proposals, and the **Research Notes** for the §704(b) tests.\n\n**Part 1, the two plans.**\n\n| Item | Computation | Amount |\n|---|---|---:|\n| Plan A: Ione's self-employment earnings | $120,000 + 20% × ($300,000 - $120,000) | $156,000 |\n| Plan A: Bertrand's distributive share | 80% × $180,000 | $144,000 |\n| Plan A: Bertrand's self-employment earnings | Limited partner with no guaranteed payment | $0 |\n| Plan B: Ione's self-employment earnings | 50% × $300,000 | $150,000 |\n| Plan A, $80,000 year: Bertrand's share | 80% × ($80,000 - $120,000) | -$32,000 |\n| Plan A, $80,000 year: Ione's ordinary income | $120,000 - 20% × $40,000 | $112,000 |\n\nA general partner's self-employment earnings include both her guaranteed payment and her distributive share. A limited partner's include only guaranteed payments for services, and Bertrand has none. The guaranteed payment is fixed without regard to income, so in the bad year Lumenfold still deducts $120,000 and has a $40,000 loss, which the partners share 20/80.\n\n**Part 2, allocations.**\n\n- **QBI: Plan B.** Guaranteed payments are not qualified business income. Under Plan A only Ione's $36,000 share qualifies; under Plan B all $150,000 does.\n- **Interest proposal: not respected.** Under the 20/80 split Bertrand would get $16,000 of tax-exempt and $16,000 of taxable interest, $32,000, and Ione $8,000. Under the proposal Bertrand still gets $32,000 and Ione $8,000, and the amounts are fixed by the bonds. The capital accounts end up the same while the partners' total tax falls: a shifting allocation, without substantial economic effect. The interest is allocated 20/80.\n- **Qualified income offset:** if an unexpected adjustment, allocation or distribution creates a deficit in Bertrand's capital account, he must be allocated income and gain as quickly as possible to eliminate it. It is not an obligation to contribute cash.\n- **Depreciation: $210,000.** Bertrand has no deficit restoration obligation, but the agreement keeps capital accounts properly, liquidates by positive balances and has a qualified income offset, so the alternate test applies. The allocation has economic effect only to the extent it does not create a deficit: his $210,000 projected capital account. The other $30,000 is reallocated by the partners' interests in the partnership.",
+      "followups": [
+        "Who would most likely receive the $30,000 of depreciation that is reallocated?",
+        "How would a gain chargeback affect the depreciation allocation?",
+        "What would Ione's self-employment tax be under Plan A?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00058.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Guaranteed payment or bigger share.** A service partner can be paid with a guaranteed payment, fixed without regard to partnership income, or with a larger share of profits. The difference matters:\n\n- A guaranteed payment is deductible by the partnership and ordinary income to the partner, even in a year when the partnership loses money. It is not qualified business income.\n- A distributive share rises and falls with results and is generally qualified business income.\n\n**Self-employment income.** A general partner's net earnings from self-employment include guaranteed payments for services and the distributive share of trade or business income. A limited partner's include only guaranteed payments for services; the distributive share is excluded. A passive limited partner like Bertrand has no self-employment income from the partnership.\n\n**Section 704(b) and substantial economic effect.** Partners may allocate items as they agree, but the allocation is respected only if it has substantial economic effect. Otherwise the item is allocated according to the partners' interests in the partnership.\n\n**Economic effect** means the allocation follows the money. The basic test has three parts: capital accounts kept under the regulations, liquidating distributions by positive capital accounts, and an unconditional obligation to restore a deficit. The **alternate test** helps a partner without a restoration obligation, such as a limited partner: if the first two parts are met and the agreement has a **qualified income offset**, an allocation has economic effect to the extent it does not create or increase a deficit in that partner's adjusted capital account. Beyond that point, someone else bears the economic loss, so the tax loss goes with it.\n\n**Substantiality** asks whether the allocation changes the partners' economic positions or only their taxes. A **shifting allocation** within one year changes the character of items allocated (tax-exempt versus taxable, for instance) while leaving capital accounts about where they would have been, and reduces total tax. It is not substantial. A **transitory allocation** does the same over several years with offsetting allocations.\n\n**Why tax brackets matter.** Allocating tax-exempt income to the high-bracket partner saves tax only if the economic shares stay the same. That is exactly what the substantiality test catches.",
+      "followups": [
+        "What is a transitory allocation and how is it tested?",
+        "Why can a guaranteed payment create a partnership loss?",
+        "How does a limited partner who works in the business fit the self-employment rules?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00058.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the task:\n\n- **Ione is the general partner and works full time; Bertrand is a limited partner with no services** (Partnership Agreement Summary). That decides the self-employment answers: all of Ione's income from Lumenfold, none of Bertrand's.\n- **\"Not a specified service trade or business.\"** Qualified business income turns only on the guaranteed payment exclusion.\n- **Capital accounts under the regulations, liquidation by positive balances, a restoration obligation for Ione, and a qualified income offset for Bertrand.** These make the alternate test available for allocations to Bertrand.\n- **$300,000 of income before payments; a $120,000 guaranteed payment \"fixed without regard to Lumenfold's income\"** (email). The guaranteed payment is deducted first, and remains payable in the $80,000 year.\n- **Plan B's 50/50 split with no guaranteed payment.** Gives Ione $150,000, all of it both self-employment income and qualified business income.\n- **$20,000 of tax-exempt and $20,000 of taxable interest, \"fixed by the bonds we hold.\"** Certainty is what makes the proposed allocation a shifting allocation.\n- **\"Bertrand is in the top bracket and I am not.\"** Shows that the proposal reduces total tax.\n- **$240,000 of depreciation and Bertrand's projected $210,000 capital account \"after every adjustment the regulations require.\"** The difference, $30,000, cannot have economic effect for him.\n- **Equipment bought for cash; no distributions planned.** No nonrecourse deductions and no expected distributions reduce the capital account further.\n\nFacts that change nothing:\n\n- **What Lumenfold makes.** Beyond confirming that it is not a specified service business, the lighting business itself changes no answer.\n- **That Bertrand \"contributed most of the capital.\"** The allocation tests use capital accounts, not the history of contributions.\n- **The email's date and the planned 2028 purchase year.** The rules applied are those in effect for 2026.",
+      "followups": [
+        "Would the interest allocation be respected if the amounts were uncertain?",
+        "How would a deficit restoration obligation for Bertrand change the depreciation answer?",
+        "Does Plan B change Bertrand's self-employment income?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00058.tbs-walkthrough": 1,
+    "TBS-TCP-00058.tbs-concepts": 1,
+    "TBS-TCP-00058.tbs-key-facts": 1
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00057",
+  "hash": "0528d627302f",
+  "answers": [
+    {
+      "id": "TBS-TCP-00057.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Use the **Kestner Ridge Fabrication** exhibit for Parts 1 and 2, the **Kestner Investment Holdings** exhibit for Part 3, and the **Research Notes** for the formulas and rates.\n\n**Part 1, reasonable needs.**\n\n- **Product liability reserve: counts.** Reasonably anticipated product liability losses are a listed need, and these suits are pending.\n- **Equipment loan repayment: counts.** Retiring bona fide business debt.\n- **Loan to Martin for a vacation home: does not count.** Loans to shareholders for personal purposes point to an unreasonable accumulation.\n- **Public utility stocks: do not count.** Investments unrelated to the business.\n- **Fund to buy a competitor someday: does not count.** A vague plan, with no target and no plan.\n\n**Part 2, accumulated earnings tax.**\n\n| Item | Amount |\n|---|---:|\n| Building under signed agreement | $900,000 |\n| Working capital (Bardahl) | 650,000 |\n| Loan repayment | 250,000 |\n| Product liability reserve | 260,000 |\n| Reasonable needs | 2,060,000 |\n| Less accumulated E&P, January 1, 2026 | (1,900,000) |\n| **Credit** | **160,000** |\n\nThe limit, current E&P minus dividends paid ($636,200 - $120,000 = $516,200), does not bind, and the $250,000 minimum credit gives nothing because accumulated E&P already exceeds $250,000.\n\nAccumulated taxable income = $780,000 + $20,000 DRD - $163,800 tax - $120,000 dividends paid - $160,000 credit = **$356,200**. Tax = 20% × $356,200 = **$71,240**.\n\n**Part 3, personal holding company.**\n\n- **Stock test: met.** Martin 40%, Paul 20% and three of the 5% holders own 75%, more than 50%.\n- **Income test:** gross income $180,000 + $60,000 + $90,000 + $70,000 = $400,000. Ordinary gross income removes the $70,000 gain: $330,000. Personal holding company income is the dividends and interest, $240,000. $240,000 ÷ $330,000 = **72.73**%, at least 60%.\n- **Undistributed income:** the tax on the net capital gain is $56,700 - 21% × $200,000 = $14,700, so the gain adjustment is $70,000 - $14,700 = $55,300.\n\n| Item | Amount |\n|---|---:|\n| Taxable income | $270,000 |\n| Add dividends received deduction | 90,000 |\n| Less federal income tax | (56,700) |\n| Less net capital gain after its tax | (55,300) |\n| Less dividends paid | (30,000) |\n| **UPHCI** | **218,000** |\n\n- **Tax:** 20% × $218,000 = **$43,600**. A personal holding company is not also subject to the accumulated earnings tax.",
+      "followups": [
+        "How would a consent dividend reduce Holdings' personal holding company tax?",
+        "What if the building agreement were only a verbal plan?",
+        "How is the Bardahl working capital computation done?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00057.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Why these taxes exist.** Corporate income is taxed again when it is paid as a dividend. A corporation that keeps its earnings instead of paying them out can defer or avoid that second tax. Two penalty taxes, each at 20%, push closely held corporations to distribute.\n\n**Accumulated earnings tax.** It reaches a corporation formed or availed of to avoid shareholder tax by accumulating earnings beyond the reasonable needs of its business. The base is accumulated taxable income: taxable income, plus the dividends received deduction, minus federal income tax, dividends paid and the accumulated earnings credit. The credit is what protects legitimate retention: for an operating company, it is the reasonable needs of the business at year-end minus the accumulated E&P at the start of the year (limited to current E&P retained after dividends), or, if greater, the $250,000 minimum credit minus beginning accumulated E&P ($150,000 for certain service corporations).\n\n**Reasonable needs.** The regulations accept specific, definite and feasible plans: buying or expanding business property, working capital for an operating cycle (often measured with the Bardahl formula), retiring business debt, and reserves for reasonably anticipated product liability losses. They treat as signs of unreasonable accumulation loans to shareholders, spending for shareholders' personal benefit, investments unrelated to the business, and vague or uncertain plans.\n\n**Personal holding company tax.** It applies mechanically, with no intent test, to corporations that meet both tests:\n\n- **Stock ownership:** more than 50% in value owned, directly or indirectly, by five or fewer individuals at any time in the last half of the year.\n- **Income:** at least 60% of adjusted ordinary gross income is personal holding company income, such as dividends, interest and royalties. Ordinary gross income excludes capital gains and §1231 gains, so selling stock at a gain does not dilute the passive percentage.\n\nThe tax is 20% of undistributed personal holding company income: taxable income plus the dividends received deduction, minus federal income tax, net capital gain after its tax, and the dividends paid deduction. Net capital gain is removed because the tax targets ordinary investment income.\n\n**Interaction.** A corporation that is a personal holding company is not subject to the accumulated earnings tax for that year. Both taxes are reduced by dividends paid, including consent dividends, and the personal holding company tax also allows a deficiency dividend paid after the tax is determined.",
+      "followups": [
+        "Why does the personal holding company test exclude capital gains?",
+        "What is the minimum accumulated earnings credit for a service corporation?",
+        "Can the accumulated earnings tax apply to a publicly held corporation?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00057.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the task:\n\n- **Uses of retained earnings** (Kestner Ridge exhibit). The building agreement ($900,000), the Bardahl working capital ($650,000), the loan maturing in June 2027 ($250,000) and the pending-suit reserve ($260,000) count. The loan to Martin, the utility stocks and the vague acquisition fund do not.\n- **\"Signed agreement closing in March 2027\"** versus **\"no company has been identified and no plan has been made.\"** Specificity is what separates a reasonable need from a vague one.\n- **Accumulated E&P of $1,900,000 on January 1, 2026.** It is subtracted from needs for the credit and makes the $250,000 minimum credit worthless.\n- **Current E&P of $636,200 and dividends of $120,000.** Their difference, $516,200, is the ceiling on the credit; it does not bind.\n- **Taxable income $780,000, DRD $20,000, tax $163,800.** The inputs to accumulated taxable income.\n- **Holdings' owners: Martin 40%, Paul 20%, eight others at 5%** (Holdings exhibit). Five individuals easily exceed 50%.\n- **Dividends $180,000 and interest $60,000 against store gross profit $90,000.** Passive income is 72.73% of ordinary gross income.\n- **The $70,000 long-term capital gain.** Excluded from ordinary gross income and removed, after its $14,700 of tax, from UPHCI.\n- **Dividends paid $30,000 and the $90,000 DRD.** The dividends reduce UPHCI; the DRD is added back.\n\nFacts that change nothing:\n\n- **Ruth Kestner-Ng's 40% of Kestner Ridge.** Ridge's ownership matters for neither computation once it is assumed subject to the tax.\n- **Paul is Martin's son.** Attribution would only strengthen a stock test that is already met.\n- **Holdings' operating expenses of $40,000.** Already reflected in its $270,000 of taxable income.\n- **The 21% corporate rate on its own.** It matters only through the tax attributable to the capital gain.",
+      "followups": [
+        "Would the loan to Martin be acceptable if it were a loan to a key supplier?",
+        "How would the PHC answers change if the store's gross profit were $200,000?",
+        "Why is the dividends received deduction added back in both taxes?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00057.tbs-walkthrough": 1,
+    "TBS-TCP-00057.tbs-concepts": 1,
+    "TBS-TCP-00057.tbs-key-facts": 1
+  }
+}

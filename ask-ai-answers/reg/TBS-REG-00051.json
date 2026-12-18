@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00051",
+  "hash": "150319032eb7",
+  "answers": [
+    {
+      "id": "TBS-REG-00051.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The **Regulatory Matters Log** describes each problem, the **Licensing and Membership Records** say who holds which license and membership, and the **Email from Managing Partner** poses the two Part 2 questions. For each action, ask who granted the thing being taken away.\n\n**Part 1**\n\n1. **Revoke Lena's license: State M Board of Accountancy.** The records show Lena is licensed only in State M. Only the issuing board can suspend or revoke a license, and a felony conviction (log item 1) is a ground for discipline after notice and a hearing.\n2. **Disbar Lena from IRS practice: IRS Office of Professional Responsibility.** She represents clients in examinations, so she practices before the IRS under Circular 230. A criminal conviction under the federal tax laws is disreputable conduct, and OPR administers Circular 230 sanctions.\n3. **Discipline Tomas: Both the State M and State N boards.** Log item 2 says he served a State N client under State N's practice privilege. Using the privilege subjects him to the State N board, and his home board in State M can discipline its own licensee for gross negligence anywhere.\n4. **Bar Ana from SEC practice: SEC.** Log item 3 is an issuer audit under SEC investigation. Rule 102(e) lets the SEC suspend or bar an accountant from appearing or practicing before it.\n5. **Revoke the firm's registration: PCAOB.** The records say the firm is registered with the PCAOB because it audits issuers, and only the PCAOB can revoke that registration. The State M board controls only the firm permit.\n6. **Stop Owen using the CPA title: State M Board of Accountancy.** Log item 4: he passed the exam but lacks the experience, so he holds no license. A board can still seek an injunction against anyone who uses the title without a license.\n7. **Refuse to renew Priya's license: State M Board of Accountancy.** Log item 5: 52 of 80 required CPE hours. The board that sets CPE rules renews the license.\n8. **Expel Kenji: AICPA.** Log item 6 is an AICPA ethics referral, and the records show Kenji is an AICPA member but not a State M Society member. Only the body he belongs to can expel him.\n\n**Part 2**\n\n- **Ana's move: obtain a State N license, usually by reciprocity, without retaking the exam.** The practice privilege covers states other than the one where a CPA's principal place of business is. Once her principal place of business is in State N, the privilege does not cover her there.\n- **Kenji's license after expulsion: it continues, but the State M board could open its own investigation.** The AICPA is a voluntary association with no power over licenses; the board may act on the same conduct under its own rules.",
+      "followups": [
+        "Could Lena keep practicing before the IRS while her sentencing is pending?",
+        "What would the State N board need to do to discipline Tomas under the practice privilege?",
+        "Can the PCAOB sanction Ana personally as well as the firm?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00051.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This simulation tests one idea: **each regulator can take away only what it grants or governs.** The CPA profession has several layers, and they overlap without merging.\n\n**State boards of accountancy (licensing).** A state board issues the CPA license and the firm permit, sets education, exam, experience and CPE requirements, renews licenses, and disciplines licensees after notice and a hearing, up to revocation. Because the law reserves the title \"CPA\" to licensees, a board can also go to court against someone who uses the title without a license. That is why the State M board is the answer for Lena's license, Owen's title and Priya's renewal.\n\n**Mobility and the practice privilege.** Under the Uniform Accountancy Act, a CPA whose principal place of business is in one state may practice in another without a second license. The price is consent to the other state's board's jurisdiction. So Tomas answers to both boards. The privilege does not cover the state where the CPA's principal place of business is, so Ana needs a State N license when she moves there, which boards grant by reciprocity rather than a new exam.\n\n**Professional associations (membership).** The AICPA and state societies are voluntary. Their codes bind members, and their strongest sanction is expulsion. They cannot touch a license, although a board may investigate the same conduct. Kenji belongs to the AICPA, not the State M Society, so only the AICPA can expel him.\n\n**Federal practice rights.**\n\n- **IRS Office of Professional Responsibility:** administers Circular 230 for everyone who practices before the IRS; sanctions include censure, suspension and disbarment.\n- **SEC:** under Rule 102(e) it may deny an accountant the privilege of appearing or practicing before it, which covers auditing issuers.\n- **PCAOB:** registers, inspects and disciplines firms that audit issuers, and sets auditing standards for those audits; it can revoke a firm's registration.\n\nA common mistake is to pick the body with the closest subject-matter link (the PCAOB for Ana's audit) rather than the one that controls the specific privilege at stake (the SEC for practice before the SEC).",
+      "followups": [
+        "What sanctions can the IRS Office of Professional Responsibility impose under Circular 230?",
+        "How does substantial equivalency differ from reciprocity for a CPA who moves?",
+        "Does a state board have to follow the AICPA Code of Professional Conduct?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00051.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Licensing records, license column:** every person except Owen is licensed only in State M. That makes the State M board the licensing authority for Lena, Tomas, Priya and Kenji, and leaves Owen with no license at all.\n- **Log item 1:** Lena's felony is a federal tax crime, and she represents clients before the IRS. The first fact supports license discipline; the second brings in Circular 230 and OPR.\n- **Log item 2 and the records note:** Tomas worked in State N under its practice privilege and meets its conditions. Practice under the privilege is what gives the State N board jurisdiction alongside State M.\n- **Log item 3:** the client is an issuer and the SEC staff is investigating, which points to Rule 102(e) for Ana personally.\n- **Records note:** the firm is registered with the PCAOB, the only body that can revoke that registration.\n- **Log item 4:** Owen passed the exam but lacks the required experience, so he uses the title without a license.\n- **Log item 5:** 52 of 80 CPE hours and a renewal pending.\n- **Membership columns:** Kenji is an AICPA member but not a State M Society member, so the Society option is wrong for him.\n- **Managing partner's email:** Ana's new office will be her principal place of business, which takes her outside the practice privilege.\n\n**Facts there only to distract**\n\n- **The $1,400,000 audit fee and the January 2027 sentencing date.** Neither changes who has authority.\n- **The firm's 2025 peer review rating of pass.** Peer review is a licensing requirement for the firm, but it has nothing to do with these actions.\n- **Lena's and Priya's State M Society memberships.** A society can end a membership but cannot revoke or refuse to renew a license.\n- **The PCAOB inspection finding on Ana's audit.** It tempts you to choose the PCAOB for the SEC practice bar, but practice before the SEC is the SEC's privilege to deny.",
+      "followups": [
+        "Would the answer for Tomas change if he had obtained a State N license instead?",
+        "Why can the State M board act against Owen when he has no license?",
+        "Which body would act if Kenji's independence violation involved an issuer audit?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00051.tbs-walkthrough": 1,
+    "TBS-REG-00051.tbs-concepts": 1,
+    "TBS-REG-00051.tbs-key-facts": 1
+  }
+}

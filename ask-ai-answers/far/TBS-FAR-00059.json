@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00059",
+  "hash": "0c6ffdc9ad54",
+  "answers": [
+    {
+      "id": "TBS-FAR-00059.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Build the provision from taxable income, then layer on the deferred taxes, the allowance and the uncertain position. The note review follows.\n\n**Part 1**\n\n- **Taxes payable on the return: $735,000.** $3,000,000 + $200,000 of fines (never deductible) + $400,000 capital loss (no capital gains to absorb it) - $250,000 of extra tax depreciation + $150,000 of warranties not yet deductible = $3,500,000 × 21%.\n- **Valuation allowance: $52,500.** The capital loss gives an $84,000 deferred tax asset, usable only against capital gains. Selling the land would produce a $150,000 gain, a prudent and feasible tax-planning strategy, so $250,000 of the loss remains unusable: $250,000 × 21%.\n- **Unrecognized tax benefit: $42,000.** Counsel says the position is more likely than not to be sustained, so measure it. Cumulative probabilities: $126,000 at 30%, $84,000 at 55%. The largest amount over 50% is $84,000, leaving $126,000 - $84,000 unrecognized.\n- **Total tax expense: $766,500.**\n\n| Component | Amount |\n|---|---|\n| Current per return | $735,000 |\n| Unrecognized tax benefit | 42,000 |\n| Deferred: depreciation liability | 52,500 |\n| Deferred: warranty asset | (31,500) |\n| Deferred: capital loss asset | (84,000) |\n| Valuation allowance | 52,500 |\n| **Total** | **$766,500** |\n\nCheck by rate reconciliation: $630,000 at 21% + $42,000 fines + $52,500 allowance + $42,000 unrecognized benefit = $766,500.\n\n- **Effective rate: 25.55.** $766,500 ÷ $3,000,000.\n\n**Part 2: Note 9**\n\n1. **Rate reconciliation (tabular, percentages and amounts): Original text.** Required of public business entities.\n2. **Warranty asset, no allowance: Original text.** Ordinary income and reversing depreciation support it.\n3. **Capital loss: replace** with the version that limits the allowance to the part the land sale cannot absorb.\n4. **Deferred tax asset for fines: Delete Text.** A permanent difference creates no deferred tax.\n5. **Measurement: replace** with the largest amount more than 50% likely.\n6. **Interest classification: replace** with Ellery's policy, interest expense and other expense.\n7. **IRS ruling: replace** with recognition in Year 3. New information after the balance sheet date is recognized when obtained.\n8. **Classification: replace** with all noncurrent, netted in one jurisdiction.\n9. **18% bill: Delete Text.** Not enacted, so nothing is remeasured.",
+      "followups": [
+        "What journal entry records Ellery's Year 2 income tax provision?",
+        "How would the allowance change if the land were worth $1,400,000?",
+        "When will Ellery reduce the unrecognized tax benefit liability?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00059.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Current and deferred taxes.** Income tax expense is the current tax for the year plus the change in deferred tax assets and liabilities. **Temporary differences**, such as accelerated tax depreciation or warranties accrued before they are deductible, reverse and create deferred taxes at the enacted rate. **Permanent differences**, such as government fines, never reverse; they create no deferred tax and show up in the rate reconciliation.\n\n**Valuation allowance.** A deferred tax asset is reduced by a valuation allowance if it is more likely than not (over 50%) that some or all of it will not be realized. Realization needs taxable income of the right **character** within the carryforward period, from four sources: reversing taxable temporary differences, future taxable income, taxable income in carryback years, and **tax-planning strategies** that are prudent and feasible and that management would use to keep a carryforward from expiring. A capital loss can be used only against capital gains, so ordinary income, however strong, does not support it.\n\n**Uncertain tax positions.** A two-step test. **Recognition:** a benefit is recognized only if the position is more likely than not to be sustained on its technical merits, assuming examination with full knowledge. **Measurement:** the benefit recognized is the largest amount that is more than 50% likely to be realized on settlement, found from cumulative probabilities. The difference between the benefit claimed and the benefit recognized is a liability for unrecognized tax benefits. Positions are judged on information available at the balance sheet date; information obtained later, even before the statements are issued, is recognized in the period it is obtained.\n\n**Interest and penalties.** Accrued on unrecognized benefits. Classification is a policy choice, applied consistently: interest as income tax expense or interest expense, penalties as income tax expense or another expense.\n\n**Enacted rates only.** Deferred taxes are measured at rates enacted at the balance sheet date. A bill that has not been enacted is ignored; the effect of a change is recognized in the period that includes the enactment date.\n\n**Presentation and disclosure.** All deferred tax assets and liabilities are noncurrent, and within one tax-paying component and jurisdiction they are offset into one amount. Public business entities present a tabular rate reconciliation in percentages and amounts, using specified categories, with further detail for items at least 5% of the statutory amount; other entities describe significant reconciling items.",
+      "followups": [
+        "How does a tax-planning strategy differ from projected future income?",
+        "Why are cumulative probabilities used to measure an uncertain tax position?",
+        "What rate reconciliation disclosure do private companies give?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00059.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Fines not deductible** (Tax Provision Data): a permanent difference, $42,000 in the rate reconciliation, and no deferred tax.\n- **Capital loss of $400,000; no capital gains in the carryback period** (Tax Provision Data): an $84,000 deferred tax asset that needs capital gains.\n- **Land with fair value $1,150,000 and tax basis $1,000,000; sale \"prudent and feasible\"** (Valuation Allowance Assessment): a tax-planning strategy that covers $150,000 of the loss.\n- **\"No other capital gains in the next five years\"** (Valuation Allowance Assessment): the other $250,000 needs an allowance of $52,500.\n- **Depreciation and warranty differences of $250,000 and $150,000** (Tax Provision Data): deferred tax liability $52,500, deferred tax asset $31,500.\n- **\"More likely than not to be sustained\"** and the outcome table (Memo from Tax Counsel): passes recognition; cumulative 55% at $84,000 sets the measurement.\n- **Policy: interest expense and other expense** (Memo from Tax Counsel): decides the interest segment.\n- **January 28, Year 3, ruling** (Email from Tax Director): new information, recognized in Year 3.\n- **Bill passed one house only** (Email from Tax Director): not enacted.\n- **Issuer, one jurisdiction** (task, Tax Provision Data): tabular reconciliation; deferred taxes netted into one noncurrent amount.\n\n**Facts that change nothing**\n\n- **Cumulative pretax income of $8,400,000 and the $4,000,000 backlog**: ordinary income, irrelevant to a capital loss, though they support the warranty asset.\n- **Expected value of $71,400**: not the measure; using it gives a $54,600 liability.\n- **No interest accrued yet**: the policy still belongs in the note.\n- **Statements issued February 26, Year 3**: does not pull the ruling into Year 2.\n\n**Traps**\n\n- A full allowance on the capital loss ($84,000), ignoring the land.\n- No allowance at all, because of cumulative income.\n- Reducing the Year 2 liability for the January ruling.",
+      "followups": [
+        "How would the effective rate change with no valuation allowance?",
+        "Would the ruling change Year 2 if it came out on December 30?",
+        "Why do fines appear in the rate reconciliation but not in deferred taxes?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00059.tbs-walkthrough": 1,
+    "TBS-FAR-00059.tbs-concepts": 1,
+    "TBS-FAR-00059.tbs-key-facts": 1
+  }
+}

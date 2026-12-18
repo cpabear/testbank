@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00067",
+  "hash": "040c53ad6814",
+  "answers": [
+    {
+      "id": "TBS-BAR-00067.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "**Part 1: classification** (**Award Terms**)\n\n- **Manager SARs: liability, remeasured at fair value.** They can be settled only in cash. Veltrin is a public business entity, so it cannot use intrinsic value.\n- **Executive RSUs: equity, measured once at grant-date fair value.** They settle in shares, and withholding shares for taxes up to the maximum statutory rate does not make them a liability.\n- **Director SARs: equity, measured once at grant-date fair value.** Veltrin chooses how to settle, has always used shares, and intends to keep doing so, so there is no substantive cash obligation. Awards to directors for board service are treated like employee awards.\n\n**Part 2: amounts**\n\n*Manager SARs* are remeasured at fair value at each year-end, for the SARs expected to vest, times the part of the two-year service period completed (**Fair Values and Forfeiture Estimates**):\n\n| Date | Computation | SAR liability |\n| --- | --- | --- |\n| Dec. 31, Year 1 | 50,000 × 90% × $7.20 × 1/2 | **$162,000** |\n| Dec. 31, Year 2 | 45,400 vested × $10.50 | **$476,700** |\n| Dec. 31, Year 3 | 30,400 outstanding × $14.00 | **$425,600** |\n\nThe 6% forfeiture estimate at grant was revised to 10% by the end of Year 1, so 90% is used then. At the end of Year 2, the actual 45,400 vested SARs replace the estimate. Year 2 expense is $476,700 - $162,000 = $314,700.\n\n**Year 3 expense** = cash paid + ending liability - beginning liability. The 15,000 SARs exercised were paid 15,000 × ($53 - $40) = $195,000 (**Year 3 Activity**). $195,000 + $425,600 - $476,700 = **$143,900**.\n\n*Executive RSUs* are measured once, at the $40 grant-date price, for the awards expected to vest, over three years:\n\n- Year 1: 18,000 × 95% × $40 × 1/3 = $228,000\n- Through Year 2: 18,000 × 90% × $40 × 2/3 = $432,000, so **Year 2 expense = $204,000**\n- Through Year 3: 16,000 vested × $40 = $640,000, so **Year 3 expense = $208,000**\n\n**Part 3: entries**\n\n1. **SAR exercise:** debit SAR liability $195,000; credit Cash $195,000. After remeasurement, the liability for the exercised SARs equals the cash paid.\n2. **RSU settlement:** debit Additional paid-in capital, RSUs $640,000; credit Common stock $1,600 (16,000 × $0.10); credit Additional paid-in capital $638,400. The executives paid their own withholding taxes, so all 16,000 shares were issued and no cash was paid.",
+      "followups": [
+        "Why is the 10% forfeiture estimate used for the SAR liability at the end of Year 1?",
+        "How would Year 3 SAR expense change if no SARs had been exercised?",
+        "What entry records the RSU compensation expense for Year 3?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00067.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Liability or equity (ASC 718).** A share-based award is a liability if the employer can be required to settle it in cash or other assets. Cash-only SARs are liabilities. When the **employer** chooses between cash and shares, the award is equity unless the employer's practice or intent creates a substantive liability, for example by usually settling in cash. Veltrin has always settled director SARs in shares, so they are equity. Withholding shares to pay employees' taxes does not create a liability, as long as the shares withheld do not exceed the maximum statutory tax rate in the employees' jurisdictions.\n\n**Measuring equity awards.** An equity award is measured once, at its grant-date fair value. Compensation cost is recognized over the requisite service period for the number of awards expected to vest (under an estimate policy) and trued up to the number that actually vest. Each year's expense is the cumulative cost to date less the cost already recognized. Later changes in the share price do not matter.\n\n**Measuring liability awards.** A liability award is remeasured at fair value at each reporting date until it is settled. The liability is the current fair value of the awards expected to vest times the portion of the service period completed. After vesting, the full fair value of the outstanding awards is the liability, and changes in it are still compensation cost. When an award is settled, the cash paid equals its intrinsic value, and after remeasurement that equals the liability removed. A public entity must use fair value; a nonpublic entity could elect intrinsic value.\n\n**Forfeitures.** An entity makes an entity-wide policy election to estimate forfeitures or to account for them as they occur. Veltrin estimates. A change in the estimate is a change in estimate: the cumulative cost is recalculated with the new rate in the period of the change, which is why the RSUs' Year 2 expense ($204,000) is lower than Year 1's ($228,000).\n\n**Settling equity awards.** When RSUs vest and shares are issued, the paid-in capital built up during vesting is transferred to common stock at par and to additional paid-in capital. No new expense arises and the share price at vesting does not change the entry.",
+      "followups": [
+        "When does withholding shares for taxes make an award a liability?",
+        "How does a change in forfeiture estimate affect expense in the year of change?",
+        "Why can a nonpublic entity measure liability awards at intrinsic value?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00067.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **Settlement terms** (**Award Terms**): manager SARs in cash only; RSUs in shares with withholding up to the maximum statutory rate; director SARs in cash or shares at Veltrin's option, always settled in shares. These decide the classifications.\n- **Public business entity** (the task). Liability awards are measured at fair value, not intrinsic value.\n- **Two-year cliff vesting for the SARs and three-year cliff vesting for the RSUs.** They set the service fractions.\n- **Fair value per SAR at each year-end** ($7.20, $10.50, $14.00) (**Fair Values and Forfeiture Estimates**). These, not the grant-date $6.00 or the share prices, measure the SAR liability.\n- **Forfeiture estimates:** SARs 6% revised to 10% at the end of Year 1; RSUs 5% revised to 10% at the end of Year 2. **Actual vesting:** 45,400 SARs and 16,000 RSUs.\n- **The $40 grant-date price** for the RSUs and the **$0.10 par value.** They measure the RSU cost and split the settlement entry.\n- **15,000 SARs exercised on December 31, Year 3, at $53, paid that day** (**Year 3 Activity**). This sets the cash paid, $195,000, and leaves 30,400 SARs in the liability.\n- **The executives paid their taxes in cash.** All 16,000 shares were issued, so the entry has no cash or withholding line.\n\nFacts that change nothing:\n\n- **The $6.00 grant-date fair value of the SARs.** A liability award is remeasured, so it never enters a computation.\n- **The share prices of $45 and $49.** Only the $53 price on the exercise date is used.\n- **The exercise window through Year 6** and **the 125 managers and six executives.**\n- **The director SARs' 12,000 units.** No amount is asked for them; only their classification.",
+      "followups": [
+        "Why is the grant-date fair value of the SARs never used?",
+        "What fact makes the director SARs equity rather than a liability?",
+        "How do the actual vesting counts replace the forfeiture estimates?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00067.tbs-walkthrough": 1,
+    "TBS-BAR-00067.tbs-concepts": 1,
+    "TBS-BAR-00067.tbs-key-facts": 1
+  }
+}

@@ -3,6 +3,7 @@ import { Dialogs } from "./dialogs";
 import type { CustomFilterArg, TopFilterArg } from "./FilterPanel";
 import { FormatCellsDialog } from "./FormatCells";
 import type { FormatTab } from "./FormatCells";
+import { FunctionArgumentsDialog } from "./FunctionArguments";
 import { CellTypeDialog, CommentDialog, GoToSpecialDialog, HeadersDialog, ProtectDialog } from "./moredialogs";
 import { GroupDialog, OutlineSettingsDialog, SeriesDialog, SubtotalDialog, TextToColumnsDialog, ValidationDialog } from "./datadialogs";
 import { MoveOrCopyDialog, NameManagerDialog, NewNameDialog, RichTextDialog, TagDialog, UnhideSheetDialog } from "./namedialogs";
@@ -20,6 +21,8 @@ export function AllDialogs({ name, arg, api }: { name: DialogName | null; arg?: 
     case "createTable":
     case "resizeTable":
       return <TableRangeDialog key={name} api={api} resizing={name === "resizeTable"} />;
+    case "functionArgs":
+      return <FunctionArgumentsDialog key={String(arg)} api={api} name={String(arg)} />;
     case "formatCells":
       return <FormatCellsDialog api={api} arg={arg as FormatTab | undefined} />;
     case "moreColors": {

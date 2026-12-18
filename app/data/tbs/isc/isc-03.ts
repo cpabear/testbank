@@ -21,11 +21,11 @@ import {
 
 /**
  * ISC task-based simulations TBS-ISC-00021 to TBS-ISC-00030: Area II,
- * security, from regulations and frameworks through threats, mitigation and
+ * security, from handling regulated data through threats, mitigation and
  * security testing.
  */
 
-/* ---- TBS-ISC-00021: HIPAA, GDPR, PCI DSS and the NIST CSF ---------------- */
+/* ---- TBS-ISC-00021: data handling under HIPAA, GDPR and PCI DSS ---------- */
 
 const ROLES = [
   "Covered entity",
@@ -38,9 +38,6 @@ const ROLES = [
   "Third-party service provider",
 ];
 const role = picker(ROLES);
-
-const CSF_FUNCTIONS = ["Govern", "Identify", "Protect", "Detect", "Respond", "Recover"];
-const csfFunction = picker(CSF_FUNCTIONS);
 
 /* ---- TBS-ISC-00022: threat agents and attack types ----------------------- */
 
@@ -163,10 +160,10 @@ export const simulations: TbsQuestion[] = [
   {
     kind: "tbs",
     id: "TBS-ISC-00021",
-    title: "HIPAA, GDPR, PCI DSS and NIST CSF 2.0: roles and Functions",
-    blueprint: "II-A",
+    title: "HIPAA, GDPR and PCI DSS: practices for handling patient, personal and card data",
+    blueprint: "II-C",
     skill: "Application",
-    reference: "/isc/regulations-standards-and-frameworks/regulations-standards-and-frameworks",
+    reference: "/isc/confidentiality-privacy-and-incident-response/confidentiality-and-privacy",
     directions: SCROLL,
     exhibits: [
       exhibit(
@@ -175,15 +172,15 @@ export const simulations: TbsQuestion[] = [
         fields(
           ["From:", "Renata Holloway, Practice Administrator, Wrenfield Dermatology Group"],
           ["To:", "Engagement team"],
-          ["Date:", "September 8, Year 2"],
-          ["Subject:", "Background for the compliance and security review"],
+          ["Date:", "September 16, Year 2"],
+          ["Subject:", "Background for the data handling review"],
         ),
         p("Thank you for helping us prepare for next year. Some background on how we operate:"),
         ul(
           "We are a physician group with four clinics in central Ohio and 46 physicians and physician assistants. We bill health insurers and Medicare electronically through our practice management system.",
           "Since March, Year 1, we have offered video second-opinion consultations to patients in the Netherlands. The service is marketed on a Dutch-language page of our website and priced in euros, and about 300 Dutch patients have used it. We have no office, staff, or other establishment in the EU, but our lawyers have confirmed that the GDPR applies to our processing of the Dutch patients' data.",
-          "We sell our own line of skin care products on our website. Customers pay by credit card on a checkout page that Paywell Checkout LLC hosts. Card numbers typed on that page go straight to Paywell and never touch our systems.",
-          "The partners want next year's security plan organized around the NIST Cybersecurity Framework (CSF) 2.0, even though none of our contracts or regulators require us to use it.",
+          "We sell our own line of skin care products on our website. Customers pay by credit card on a checkout page that Paywell Checkout LLC hosts, and those card numbers go straight to Paywell. At the clinics, front desk staff take card payments in person and by phone through Paywell's virtual terminal, a web page that sends each payment to Paywell for authorization.",
+          "Our compliance working group has listed the open items in the attached review. For each one, we would like to know what practice we should adopt.",
         ),
         p("Renata"),
       ),
@@ -209,64 +206,89 @@ export const simulations: TbsQuestion[] = [
             [
               "Medilink Video Inc.",
               "Runs the video platform for the Netherlands consultations. Records each session and stores the recordings and visit notes, on Wrenfield's documented instructions and for no other purpose.",
-              "Dutch patients' names, contact details, recordings, and visit notes",
+              "Dutch patients' names, contact details, bookings, recordings, and visit notes",
             ],
             [
               "Paywell Checkout LLC",
-              "Hosts the checkout page of the online store and processes the card payments.",
+              "Hosts the checkout page of the online store, provides the virtual terminal the front desks use, and processes the card payments.",
               "Card numbers, expiration dates, and security codes",
+            ],
+            [
+              "Corbel Pathology Associates",
+              "Examines skin biopsies taken at the clinics and reports the results to the treating physician.",
+              "Patients' names, dates of birth, clinical history, and biopsy results",
             ],
             [
               "Ledgerwood & Pike LLP",
               "Audits Wrenfield's annual financial statements. Has no access to patient records.",
               "General ledger and payroll records",
             ],
-            [
-              "Brightline Facility Services",
-              "Cleans the clinics after hours. Has no access to any system.",
-              "None",
-            ],
           ],
           { widths: [170, null, 220] },
         ),
       ),
       exhibit(
-        "security-plan",
-        "Security Program Plan",
+        "review",
+        "Data Handling Review",
         p(
-          "**Wrenfield Dermatology Group**\n**Draft security program plan for Year 3**\n**Prepared by the IT manager, September 15, Year 2**",
+          "**Wrenfield Dermatology Group**\n**Data handling review: open items**\n**Prepared by the compliance working group, September 15, Year 2**",
         ),
         table(
-          ["Item", "Planned activity"],
+          ["Item", "Rule set", "Current practice or proposal"],
           [
             [
               "1",
-              "Before signing with any new vendor that will handle patient or card data, assess the vendor's security practices, and write Wrenfield's security requirements into the contract.",
+              "PCI DSS",
+              "For cosmetic procedures, which insurers do not cover, front desk staff take card payments by phone. They write the card number, expiration date, and three-digit security code on a paper card authorization form, enter the payment in Paywell's virtual terminal, and file the form in a locked cabinet for two years in case a charge must be refunded or repeated. The virtual terminal can refund or repeat any past charge from its Paywell transaction number, without the card number.",
             ],
             [
               "2",
-              "Maintain an inventory of every laptop, tablet, imaging device, and server that connects to the clinic networks.",
+              "PCI DSS",
+              "Patients may keep a card on file to pay the balance left after their insurer pays. The practice management system stores each full card number in a text field that every front desk user sees on the patient's account screen. To charge a balance, staff copy the number into the virtual terminal. Paywell has offered to keep the card numbers in its vault and give Wrenfield a token for each card, which the virtual terminal accepts in place of the card number.",
             ],
             [
               "3",
-              "Encrypt the drives of all laptops, and require multi-factor authentication for remote access to the EHR system.",
+              "GDPR",
+              "The intake form for the Netherlands consultations asks each patient to upload a scan of his or her passport \"for our records.\" Patients are identified at each video visit by a one-time code sent to their phones, and no one at Wrenfield or Medilink uses the scans. About 300 scans are stored with the patients' records.",
             ],
             [
               "4",
-              "Have a managed security service monitor sign-in and endpoint alerts around the clock and flag possible attacks to the IT manager.",
+              "GDPR",
+              "On Wrenfield's instructions, Medilink keeps every session recording indefinitely. Physicians use a recording only to complete the visit notes, which they sign within seven days of the visit. Counsel has confirmed that the signed visit notes are the medical record the law requires Wrenfield to keep and that the recordings are not part of it.",
             ],
             [
               "5",
-              "After a disruption, restore the scheduling system from backups in the order set by the recovery plan, and tell patients when online booking is available again.",
+              "GDPR",
+              "On September 2, a Dutch woman who had booked a consultation and then canceled it asked Wrenfield to erase all of her personal data. No consultation took place, no fee was charged, and no medical record was created. Her booking is in Wrenfield's scheduling system and on Medilink's platform, and she is on Wrenfield's newsletter list.",
+            ],
+            [
+              "6",
+              "GDPR",
+              "Medilink has told Wrenfield that from November 1 it will store the recordings and visit notes with Ostia Cloud, a hosting company, rather than in its own data center. Wrenfield's contract with Medilink gives no general authorization to engage other processors.",
+            ],
+            [
+              "7",
+              "HIPAA",
+              "Front desk staff schedule visits, check patients in, and verify insurance. Every front desk user has the EHR's clinical role, which shows full visit notes, biopsy results, and photographs of skin lesions.",
+            ],
+            [
+              "8",
+              "HIPAA",
+              "Six physicians chart from home on Wrenfield laptops that hold copies of patient records. The laptops' built-in full-disk encryption, which costs nothing extra to use, is turned off, and Wrenfield's Year 2 risk analysis rated laptop theft as a high risk. The IT manager notes that encryption is an addressable implementation specification under the Security Rule and proposes to leave it off.",
+            ],
+            [
+              "9",
+              "HIPAA",
+              "Physicians send biopsy requisitions, which give the patient's name, date of birth, and clinical history, to Corbel Pathology Associates by ordinary email over the internet. Corbel's email system supports encrypted delivery, and Corbel also offers a secure web portal for requisitions.",
             ],
           ],
-          { widths: [60, null] },
+          { widths: [50, 90, null] },
         ),
       ),
     ],
     body: [
       p(
-        "Wrenfield Dermatology Group, a physician group in Ohio, has engaged your firm to help it prepare for a review of its privacy and security obligations and to organize its Year 3 security program. You are assigned to the regulatory and framework parts of the work.",
+        "Wrenfield Dermatology Group, a physician group in Ohio, has engaged your firm to help it prepare for a review of how it handles patient, personal, and card data. You are assigned to recommend the practices Wrenfield should adopt.",
       ),
       p(
         "**Part 1.** Using the information in the exhibits above, select in column C the role that each party in column A has under the source named in column B. " +
@@ -279,23 +301,7 @@ export const simulations: TbsQuestion[] = [
           cell("HIPAA"),
           role(
             "Business associate",
-            "A business associate creates, receives, maintains, or transmits PHI on behalf of a covered entity. Strata Vault maintains Wrenfield's electronic PHI, so it is a business associate even though the backups are encrypted and it has no key: HHS reasons that a host that stores ePHI still affects its integrity and availability. Wrenfield needs a business associate agreement with it.",
-          ),
-        ],
-        [
-          cell("Northgate Fiber"),
-          cell("HIPAA"),
-          role(
-            "Neither a covered entity nor a business associate",
-            "An internet service provider that only carries data and keeps it no longer than transmission requires is a mere conduit, not a business associate. It is not a covered entity either, since it is not a health plan, a clearinghouse, or a health care provider.",
-          ),
-        ],
-        [
-          cell("Wrenfield, for the Netherlands consultations"),
-          cell("GDPR"),
-          role(
-            "Controller",
-            "Under Article 4, the controller is the party that determines the purposes and means of processing personal data. Wrenfield decides why and how the Dutch patients' data is processed, so it is the controller; the patients are the data subjects, and the Dutch data protection authority is the supervisory authority.",
+            "A business associate creates, receives, maintains, or transmits PHI on behalf of a covered entity, and Wrenfield, a health care provider that bills electronically, is a covered entity. Strata Vault maintains Wrenfield's electronic PHI, so it is a business associate even though the backups are encrypted and it has no key: HHS reasons that a host that stores ePHI still affects its integrity and availability. Wrenfield needs a business associate agreement with it.",
           ),
         ],
         [
@@ -303,7 +309,7 @@ export const simulations: TbsQuestion[] = [
           cell("GDPR"),
           role(
             "Processor",
-            "Medilink processes the Dutch patients' personal data on Wrenfield's behalf, on its documented instructions and for no purpose of its own, so it is a processor, bound by the contract that Article 28 requires.",
+            "Medilink processes the Dutch patients' personal data on Wrenfield's behalf, on its documented instructions and for no purpose of its own, so it is a processor, bound by the contract that Article 28 requires. Wrenfield, which decides why and how the data is processed, is the controller.",
           ),
         ],
         [
@@ -311,49 +317,130 @@ export const simulations: TbsQuestion[] = [
           cell("PCI DSS"),
           role(
             "Third-party service provider",
-            "Paywell receives and processes the card data on Wrenfield's behalf, which makes it a third-party service provider. Wrenfield, which accepts the cards, is the merchant, and it must still manage Paywell under Requirement 12.8, because outsourcing the payment page does not outsource Wrenfield's responsibility.",
+            "Paywell processes the card data on Wrenfield's behalf, which makes it a third-party service provider. Wrenfield, which accepts the cards, is the merchant, and it must still manage Paywell under Requirement 12.8, because outsourcing payment processing does not outsource Wrenfield's responsibility.",
           ),
         ],
       ]),
       p(
-        "**Part 2.** The IT manager has drafted the plan in the *Security Program Plan* exhibit. For each planned activity in column A, select in column B the NIST CSF 2.0 Function under which the activity falls. " +
-          ANY_TIMES,
+        "**Part 2.** For each open item in the *Data Handling Review* exhibit, select in column B the practice Wrenfield should adopt to meet the rule set named for the item.",
       ),
-      grid("csf-functions", [580, 250], [
-        [head("Planned activity"), head("CSF 2.0 Function")],
+      grid("practices", [300, 530], [
+        [head("Open item"), head("Practice Wrenfield should adopt")],
         [
-          cell("1. Assess each new vendor's security practices before signing, and write security requirements into the contract"),
-          csfFunction(
-            "Govern",
-            "CSF 2.0 places cybersecurity supply chain risk management, including due diligence before entering a supplier relationship and security requirements in supplier contracts, under Govern. CSF 1.1 had it under Identify, which is the tempting wrong answer.",
+          cell("1. Card authorization forms for phone payments"),
+          pick(
+            [
+              "Keep filing the forms in the locked cabinet for two years",
+              "Black out the security code and keep the forms two years",
+              "Scan each form to an encrypted share, then shred the paper",
+              "Cross-cut shred each form once the payment is authorized",
+            ],
+            "Cross-cut shred each form once the payment is authorized",
+            "The security code is sensitive authentication data, which PCI DSS Requirements 3.3.1 and 3.3.1.2 forbid keeping after authorization, even encrypted, so neither the locked cabinet nor an encrypted scan is allowed. Blacking out the code would still keep card numbers for two years with no business need, since Paywell can refund or repeat a charge from its transaction number, and Requirement 3.2.1 limits stored account data to what a business need requires. Cross-cut shredding, which Requirement 9.4.6 names, destroys the form so the data cannot be reconstructed.",
           ),
         ],
         [
-          cell("2. Maintain an inventory of every device that connects to the clinic networks"),
-          csfFunction(
-            "Identify",
-            "Asset management, knowing what hardware, software, and data the organization has, is a Category of Identify, the Function through which the organization understands its current cybersecurity risks.",
+          cell("2. Cards on file in the practice management system"),
+          pick(
+            [
+              "Replace each stored card number with a Paywell token",
+              "Replace each stored card number with a keyed hash of it",
+              "Keep only the first six and last four digits of each card",
+              "Mask the number on screen but keep storing it in full",
+            ],
+            "Replace each stored card number with a Paywell token",
+            "Wrenfield must still charge these cards, so it needs a stored value that can be charged without keeping the card number. The virtual terminal accepts a Paywell token in place of the card number, the numbers move to Paywell's vault, and index tokens are one of the methods Requirement 3.5.1 accepts for rendering stored PAN unreadable. A keyed hash or truncation also renders the number unreadable, but neither can be turned back into a card number to charge. Masking the screen meets Requirement 3.4.1 for display but leaves the full number stored in clear text, which Requirement 3.5.1 forbids.",
           ),
         ],
         [
-          cell("3. Encrypt laptop drives, and require multi-factor authentication for remote access to the EHR system"),
-          csfFunction(
-            "Protect",
-            "Encrypting data at rest and requiring multi-factor authentication are safeguards that manage risk before an attack, so both fall under Protect (data security; identity management, authentication, and access control).",
+          cell("3. Passport scans collected at intake"),
+          pick(
+            [
+              "Keep collecting passport scans, but encrypt them at rest",
+              "Stop collecting new passport scans but keep the 300 already held",
+              "Keep collecting passport scans, with each patient's consent",
+              "Stop collecting passport scans and delete those already held",
+            ],
+            "Stop collecting passport scans and delete those already held",
+            "Data minimization (GDPR Article 5(1)(c)) limits personal data to what is adequate, relevant, and necessary for the purpose. Patients are identified by a one-time code and no one uses the scans, so collecting them serves no purpose, and storage limitation (Article 5(1)(e)) means the 300 scans already held must be deleted too, so stopping new collection alone is not enough. Encryption protects data that should not be held at all, and consent does not make unnecessary data necessary: the principles apply whatever the lawful basis.",
           ),
         ],
         [
-          cell("4. Monitor sign-in and endpoint alerts around the clock and flag possible attacks"),
-          csfFunction(
-            "Detect",
-            "Finding and analyzing possible attacks and compromises through continuous monitoring is the Detect Function. Respond begins once an incident is confirmed, with actions to manage and contain it.",
+          cell("4. Session recordings kept by Medilink"),
+          pick(
+            [
+              "Keep each recording for as long as the visit notes are kept",
+              "Have Medilink delete each recording once the notes are signed",
+              "Pseudonymize the recordings and keep them indefinitely",
+              "Have Medilink delete each recording 12 months after the visit",
+            ],
+            "Have Medilink delete each recording once the notes are signed",
+            "Storage limitation (GDPR Article 5(1)(e)) allows personal data to be kept in identifiable form only as long as its purpose needs. A recording's only purpose is completing the visit notes, which ends when the physician signs them, and the law's retention requirement attaches to the notes, not the recordings. As controller, Wrenfield sets the retention period and instructs its processor, Medilink, to delete. Keeping the recordings as long as the notes, or for a fixed 12 months, holds them long after the notes are signed, and pseudonymized data is still personal data.",
           ),
         ],
         [
-          cell("5. Restore the scheduling system from backups under the recovery plan, and tell patients when online booking is available again"),
-          csfFunction(
-            "Recover",
-            "Restoring assets and operations under the recovery plan, and telling stakeholders that operations are restored, are outcomes of Recover. Respond covers managing and containing the incident itself, not bringing the system back.",
+          cell("5. The canceled patient's request for erasure"),
+          pick(
+            [
+              "Erase her data at Wrenfield and have Medilink erase its copy",
+              "Erase her data at Wrenfield and refer her to Medilink for the rest",
+              "Remove her from the newsletter list and keep her booking record",
+              "Pseudonymize her booking record and keep it for reporting",
+            ],
+            "Erase her data at Wrenfield and have Medilink erase its copy",
+            "Under GDPR Article 17, a controller must erase personal data without undue delay when it is no longer needed for its purpose or the data subject withdraws consent and no exception applies. The consultation was canceled, no medical record or fee exists, and nothing suggests a legal claim, so no Article 17(3) exception applies. Wrenfield is the controller, so it must have its processor, Medilink, erase its copy as well (Articles 19 and 28(3)) rather than send her to Medilink, and it must reply within one month (Article 12(3)). Pseudonymized data is still personal data.",
+          ),
+        ],
+        [
+          cell("6. Medilink's move to Ostia Cloud"),
+          pick(
+            [
+              "Take no action, as Medilink answers for its own vendors",
+              "Accept the change once Ostia sends Wrenfield its SOC 2 report",
+              "Authorize it in writing if Medilink binds Ostia to the same terms",
+              "Refuse the change, as a processor may never use another one",
+            ],
+            "Authorize it in writing if Medilink binds Ostia to the same terms",
+            "Ostia would process the patients' data for Medilink, which makes it a sub-processor. Under GDPR Article 28(2), a processor may engage another processor only with the controller's prior written authorization, and Wrenfield's contract gives no general authorization. Article 28(4) requires Medilink to impose the same data protection obligations on Ostia by contract, and Medilink stays fully liable to Wrenfield. Doing nothing ignores the authorization rule, a SOC 2 report gives assurance but no authorization or contract, and a processor may use another processor once authorized.",
+          ),
+        ],
+        [
+          cell("7. Front desk access to the EHR"),
+          pick(
+            [
+              "Keep the clinical role, as their work is health care operations",
+              "Keep the clinical role, but log each view of a visit note",
+              "Assign a front desk role limited to the data their duties need",
+              "Ask each patient to authorize front desk access to the record",
+            ],
+            "Assign a front desk role limited to the data their duties need",
+            "HIPAA's minimum necessary standard applies to a covered entity's own uses of PHI for payment and health care operations: Wrenfield must identify the classes of its workforce who need access and the categories of PHI each needs, and limit access to them (45 CFR 164.514(d)(2)). Scheduling, check-in, and insurance checks do not need visit notes, biopsy results, or photographs. Being a permitted use does not lift the standard, logging views only detects access the staff should not have, and no authorization is needed for these uses.",
+          ),
+        ],
+        [
+          cell("8. Laptops used for charting at home"),
+          pick(
+            [
+              "Turn on the encryption once the Year 3 risk analysis is done",
+              "Leave encryption off and require strong passwords",
+              "Leave it off and document why in the risk analysis",
+              "Turn on the built-in full-disk encryption on each laptop",
+            ],
+            "Turn on the built-in full-disk encryption on each laptop",
+            "An addressable implementation specification is not optional. The covered entity must assess it and implement it if it is reasonable and appropriate; only if it is not may the entity document why and adopt an equivalent alternative measure, where that is reasonable and appropriate (45 CFR 164.306(d)(3)). Encryption that costs nothing extra, for a risk the risk analysis rates high, is reasonable and appropriate now, so documenting a decision to skip it does not comply, and waiting for the Year 3 risk analysis leaves a risk already rated high unaddressed. Passwords do not make the data unreadable on a stolen laptop, while encryption meeting HHS's guidance would mean a lost laptop is not a breach of unsecured PHI.",
+          ),
+        ],
+        [
+          cell("9. Biopsy requisitions sent to Corbel"),
+          pick(
+            [
+              "Sign a business associate agreement with Corbel before sending",
+              "Send requisitions only by encrypted email or Corbel's portal",
+              "Remove the clinical history before sending each requisition",
+              "Obtain each patient's written authorization before sending",
+            ],
+            "Send requisitions only by encrypted email or Corbel's portal",
+            "Sending PHI over the internet by ordinary email risks interception, and the Security Rule's transmission security standard calls for guarding ePHI in transit; encryption is addressable and plainly reasonable here, since Corbel supports encrypted email and a portal. Corbel receives the PHI to treat the patient, so it is not a business associate and needs no agreement, and the minimum necessary standard does not apply to disclosures to a provider for treatment, so the pathologist may receive the clinical history. Disclosures for treatment need no authorization.",
           ),
         ],
       ]),

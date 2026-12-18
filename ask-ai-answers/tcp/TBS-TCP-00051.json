@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00051",
+  "hash": "1c36bcbd612c",
+  "answers": [
+    {
+      "id": "TBS-TCP-00051.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Work from the **Cabin Use Summary** first, then the **Cabin Expenses for 2026**, and finish with **Lena's email**, which holds the facts for the itemized deductions and her question about the $25,000 allowance.\n\n**Part 1, days.** Personal use is any day the owners or a member of their family use the cabin, whatever they pay. Margit is Lena's sister, so her 12 free days count with the family's 28: **40** days. Bastian's 6 days of full-time repair work on the deck and dock are not personal use, and the 159 vacant days are not use of any kind. The rental share is 160 ÷ (160 + 40) = **80**%.\n\n**Part 2, amounts.** Because the cabin is a residence (Part 3), the $22,000 of rent absorbs the rental share of the expenses in a fixed order:\n\n| Step | Rental share | Allowed | Rent left |\n|---|---:|---:|---:|\n| Interest and taxes: 80% × $15,000 | $12,000 | $12,000 | $10,000 |\n| Utilities, insurance, repairs: 80% × $10,000 | 8,000 | 8,000 | 2,000 |\n| Depreciation: 80% × $12,500 | 10,000 | 2,000 | 0 |\n\n- Interest and taxes deducted as rental expenses: **$12,000**.\n- Operating expenses deducted: **$8,000**.\n- Depreciation deducted: **$2,000**, all the rent that is left.\n- Carried forward to 2027: $10,000 - $2,000 = **$8,000** of depreciation.\n- Itemized deductions: the personal 20% of the interest, $2,000, is qualified residence interest, because the cabin is a residence and the $310,000 + $205,000 = $515,000 of acquisition debt is under $750,000. The personal 20% of the taxes, $1,000, joins $9,600 + $6,200 of other state and local taxes, $16,800 in all, under the $40,400 cap that applies because modified AGI of $214,000 is under $505,000. Total **$3,000**.\n\n**Part 3, treatment under §280A.** A home is used as a residence when personal use is more than the greater of 14 days or 10% of the days rented at a fair rental, here 16 days. Forty days is more than 16, and the cabin was rented 15 days or more, so the rent is taxable and the rental expenses are deductible only up to it, with the excess carried forward. In the what-if, 16 days of personal use is not more than 16, so the cabin would not be a residence: the rental share of the expenses would be deductible in full, and a loss would go through the passive activity rules.\n\n**The $25,000 question.** Section 469(j)(10) keeps the passive activity rules away from a dwelling unit used as a residence during the year, because §280A(c)(5) already limits its deductions. So the passive rules do not apply; §280A alone limits the deductions, and the excess carries forward. The allowance, the 4.2-night average stay and the modified AGI change nothing.",
+      "followups": [
+        "How would the Bolton method change the allocation of interest and taxes?",
+        "What happens to the $8,000 carryforward if the cabin is sold in 2027?",
+        "Would Margit's days count as personal use if she had paid a fair rent?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00051.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Three kinds of vacation home.** Section 280A sorts a home that is both used personally and rented into three groups:\n\n- **Rented fewer than 15 days.** The rent is excluded from income, and no rental expenses are deducted. Interest and taxes stay deductible as itemized deductions.\n- **Used as a residence and rented 15 days or more.** The rent is taxable, but rental expenses are deductible only up to the rental income. The excess carries forward to the next year, under the same limit.\n- **Not used as a residence.** The home is a rental property with some personal use. The rental share of the expenses is deductible in full, and a loss is subject to the passive activity rules.\n\n**What counts as personal use.** A day is personal use if the owner, a member of the owner's family (spouse, siblings, ancestors and lineal descendants), anyone under a reciprocal arrangement, or anyone paying less than a fair rent uses the home. Days spent working substantially full time on repairs and maintenance are not personal use, even if the owner is there. Vacant days do not count at all.\n\n**The residence test.** The home is a residence if personal use exceeds the greater of 14 days or 10% of the days rented at a fair rental. The test is \"more than\", so exactly 16 days against 160 rental days does not make the home a residence.\n\n**Allocation.** Expenses are split by rental days ÷ total days of use (rental plus personal). Vacant days are left out of both numbers, so a home that sits empty most of the year can still have a high rental share.\n\n**Order of deduction.** When the income limit applies, the rental share of expenses is deducted in this order: interest and taxes first (deductible anyway), then operating expenses, then depreciation and other basis adjustments last. Because depreciation comes last, the amount the limit disallows and carries forward is depreciation, not interest, taxes or operating costs.\n\n**The personal share.** The personal share of mortgage interest on a second home is qualified residence interest, within the $750,000 acquisition debt limit for both homes together. The personal share of real estate taxes joins the other state and local taxes under the 2026 cap of $40,400 (reduced only when modified AGI exceeds $505,000).\n\n**Coordination with §469.** Section 469(j)(10) says the passive activity rules do not apply to a dwelling unit for a year in which §280A(c)(5) limits it. The two limits never stack.",
+      "followups": [
+        "Why is depreciation deducted last when the income limit applies?",
+        "How does the 7-day average stay rule work for a home that is not a residence?",
+        "What changes if the cabin is rented for only 14 days?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00051.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the task:\n\n- **160 days rented at a fair rental** (Cabin Use Summary). It sets the residence threshold, the greater of 14 days or 10% of 160 (16 days), and is the numerator of the 80% ratio.\n- **Margit is Lena's sister and paid nothing** (Cabin Use Summary). A sibling's use is personal use whatever she pays, so the 12 days join the family's 28 for 40 days of personal use.\n- **6 days of full-time repair work with no one else staying** (Cabin Use Summary). They are not personal use, so they are left out of the ratio.\n- **159 vacant days.** Left out entirely; counting them would wrongly shrink the rental share.\n- **$22,000 of rent, all received by the owners** (Cabin Use Summary). It is the ceiling on rental deductions.\n- **The expense list** (Cabin Expenses for 2026): $10,000 of interest and $5,000 of taxes, $10,000 of operating expenses and $12,500 of depreciation, each multiplied by 80%.\n- **Nothing carried over from earlier years** (email). The rent covered the rental expenses each year from 2023 through 2025, so no carryforward is added to 2026's expenses.\n- **Mortgage balances of $310,000 and $205,000** (email). Together they are under $750,000, so the personal share of the cabin interest is fully deductible.\n- **$9,600 and $6,200 of other state and local taxes and modified AGI of about $214,000** (email). With the cabin's $1,000 they total $16,800, under the $40,400 cap.\n\nFacts that change nothing:\n\n- **The 4.2-night average stay.** It would matter under §469 only if the cabin were not a residence, and §469 does not apply here.\n- **\"We approve every booking ourselves.\"** That is active participation, the test for the $25,000 allowance, which never comes into play for a residence.\n- **The $412,500 purchase price, the $68,750 for land and the $560,000 estimate.** Depreciation is already computed, and value does not enter the §280A limit.\n- **Lakeside Stays' service fee.** The guests pay it, so the owners' rent is the full $22,000.",
+      "followups": [
+        "Would the answers change if the repair days had been mostly fishing?",
+        "Why does the vacant time not lower the rental percentage?",
+        "What if Margit had rented the cabin at the going nightly rate?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00051.tbs-walkthrough": 1,
+    "TBS-TCP-00051.tbs-concepts": 1,
+    "TBS-TCP-00051.tbs-key-facts": 1
+  }
+}

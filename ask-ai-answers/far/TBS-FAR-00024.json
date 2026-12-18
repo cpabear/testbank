@@ -27,21 +27,21 @@
       "written": "2026-12-11"
     },
     {
-      "id": "TBS-FAR-00024.tbs-key-facts.v1",
+      "id": "TBS-FAR-00024.tbs-key-facts.v2",
       "preset": "tbs-key-facts",
-      "text": "The facts that decide the answers:\n\n- **The $600 of freight on the December 4 lot** (CFO's email). With FOB shipping point it is part of inventory cost, raising the lot from $15,400 to $16,000, or $40.00 a unit. It changes every answer except periodic LIFO's ending inventory, which holds no December units.\n- **Freight included in the March and August unit prices.** Nothing is added to those lots.\n- **The dates of the sales and purchases** in the Inventory Activity exhibit. They matter only for the perpetual methods: the May sale follows only the March purchase, and the October sale follows the August purchase. The December lot arrives after the last sale, so under the perpetual methods it stays in ending inventory.\n- **Beginning inventory of 400 units at $30,** the same under every method, as the CFO notes.\n- **The count of 900 units,** which agrees with the records, so there is no shrinkage to account for.\n\nThe facts that change nothing:\n\n- **Selling prices of $58 and $60.** They set revenue, not inventory or cost of goods sold.\n- **Sales commissions of 5% and showroom rent of $4,200.** Both are period expenses, not inventory costs.\n- **The LIFO conformity rule.** It bears on the choice of method, not on any amount.\n- **The purchase of beginning inventory in December, Year 1.** It explains the $30 layer but adds nothing.\n- **\"Its only product in this line.\"** It confirms that all units are interchangeable K-50s, which the methods already assume.",
+      "text": "The facts that decide the answers:\n\n- **The $600 of freight on the December 4 lot** (CFO's email). With FOB shipping point it is part of inventory cost, raising the lot from $15,400 to $16,000, or $40.00 a unit. It changes every amount that holds December units: ending inventory under FIFO, moving average and perpetual LIFO, both weighted average amounts, and periodic LIFO's cost of goods sold. It leaves periodic LIFO's ending inventory and cost of goods sold under FIFO, moving average and perpetual LIFO unchanged, because none of them holds a December unit.\n- **Freight included in the March and August unit prices.** Nothing is added to those lots.\n- **The dates of the sales and purchases** in the Inventory Activity exhibit. They matter only for the perpetual methods: the May sale follows only the March purchase, and the October sale follows the August purchase. The December lot arrives after the last sale, so under the perpetual methods it stays in ending inventory.\n- **Beginning inventory of 400 units at $30,** the same under every method, as the CFO notes.\n- **The count of 900 units,** which agrees with the records, so there is no shrinkage to account for.\n\nThe facts that change nothing:\n\n- **Selling prices of $58 and $60.** They set revenue, not inventory or cost of goods sold.\n- **Sales commissions of 5% and showroom rent of $4,200.** Both are period expenses, not inventory costs.\n- **The LIFO conformity rule.** It bears on the choice of method, not on any amount.\n- **The purchase of beginning inventory in December, Year 1.** It explains the $30 layer but adds nothing.\n- **\"Its only product in this line.\"** It confirms that all units are interchangeable K-50s, which the methods already assume.",
       "followups": [
         "What if the December lot had been shipped FOB destination instead?",
         "Could the $4,200 of showroom rent ever be included in inventory?",
         "How would perpetual LIFO change if the December lot arrived before October 15?"
       ],
       "model": "claude-code",
-      "written": "2026-12-11"
+      "written": "2026-12-18"
     }
   ],
   "versions": {
     "TBS-FAR-00024.tbs-walkthrough": 1,
     "TBS-FAR-00024.tbs-concepts": 1,
-    "TBS-FAR-00024.tbs-key-facts": 1
+    "TBS-FAR-00024.tbs-key-facts": 2
   }
 }

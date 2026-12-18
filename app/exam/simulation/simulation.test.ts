@@ -6,6 +6,7 @@ import {
   WORKSPACE_TOP,
   cascadeRect,
   clampPosition,
+  popoverSide,
   resizeBox,
   tileRects,
   workspace,
@@ -226,6 +227,33 @@ describe("exhibit window layout", () => {
     expect(resizeBox(box, "n", 0, 2000, hd)).toEqual({ ...box, top: 665, height: 150 });
     expect(resizeBox(box, "n", 0, -500, hd)).toEqual({ ...box, top: 0, height: 815 });
     expect(resizeBox(box, "s", 0, 2000, hd).height).toBe(1080 - 115);
+  });
+});
+
+describe("numeric entry box placement", () => {
+  const room = { top: 300, right: 400, bottom: 300, left: 400 };
+
+  it("opens on the right of a cell with room there, as the exam does", () => {
+    expect(popoverSide(room)).toBe("right");
+    // The amount column of a grid: the row labels are on the left, and stay in sight.
+    expect(popoverSide({ top: 456, right: 474, bottom: 400, left: 240 })).toBe("right");
+  });
+
+  it("opens on the left of a cell near the right edge of the response area", () => {
+    expect(popoverSide({ ...room, right: 235 })).toBe("left");
+    expect(popoverSide({ ...room, right: 236 })).toBe("right");
+  });
+
+  it("opens above or below a cell near the top or bottom edge", () => {
+    expect(popoverSide({ ...room, top: 40 })).toBe("bottom");
+    expect(popoverSide({ ...room, top: 41 })).toBe("right");
+    expect(popoverSide({ ...room, bottom: 40 })).toBe("top");
+    expect(popoverSide({ ...room, right: 100, left: 100 })).toBe("top");
+    expect(popoverSide({ top: 115, right: 100, bottom: 116, left: 100 })).toBe("bottom");
+  });
+
+  it("falls back to the left with no room anywhere", () => {
+    expect(popoverSide({ top: 100, right: 100, bottom: 100, left: 100 })).toBe("left");
   });
 });
 

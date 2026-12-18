@@ -438,14 +438,25 @@ const goingConcern: TbsQuestion = {
   ],
 };
 
-/* ---- TBS-AUD-00033: written representations ------------------------------ */
+/* ---- TBS-AUD-00033: written representations and the auditor's report ------- */
+
+const REPRESENTATION_EFFECT = [
+  "Unmodified opinion, with the letter dated as of the report date",
+  "Qualified opinion, because the statements are materially misstated",
+  "Qualified opinion, because of an inability to obtain evidence",
+  "Adverse opinion, because the representations are not reliable",
+  "Disclaimer of opinion, or withdrawal from the engagement",
+  "Unmodified opinion, with an emphasis-of-matter paragraph",
+  "Qualified opinion, because management's integrity is in serious doubt",
+];
+const representationEffect = picker(REPRESENTATION_EFFECT);
 
 const representationLetter: TbsQuestion = {
   kind: "tbs",
   id: "TBS-AUD-00033",
-  title: "Written representations: reviewing a draft representation letter",
-  blueprint: "III-G",
-  skill: "Analysis",
+  title: "Written representations: problems with the letter and their effect on the auditor's report",
+  blueprint: "IV-A",
+  skill: "Application",
   reference: "/aud/completing-the-audit-and-reporting/written-representations",
   directions: SCROLL,
   exhibits: [
@@ -459,15 +470,14 @@ const representationLetter: TbsQuestion = {
         ["Subject:", "Fenwick representation letter"],
       ),
       p(
-        "Morgan Lyle, Fenwick's controller, has sent the draft representation letter below. Please review it before it goes to management for signature. Some facts you will need:",
+        "Morgan Lyle, Fenwick's controller, has sent the draft representation letter below. Please review it before it goes to management for signature, and think through how problems with the letter would affect our report. Some facts you will need:",
       ),
       ul(
         "Our report covers Fenwick's comparative financial statements as of and for the years ended December 31, Year 2 and Year 1; we audited both years. Fieldwork on site ended February 27, Year 3. We expect to date the report March 12, Year 3, and to release it to Fenwick on March 19, Year 3.",
         "Dana Whitcombe, chief executive officer, and Ravi Okafor, chief financial officer, are responsible for the financial statements.",
         "We agreed with management that, for the letter, items over $50,000 are material, along with smaller items whose omission or misstatement would influence users.",
-        "In January, Year 3, Fenwick's customer Ashby Orthodontics filed for bankruptcy, and management increased the December 31, Year 2, allowance for credit losses by $65,000.",
         "Management declined to correct the three misstatements on the attached summary. It says item 3 is not a misstatement because its warranty estimate is reasonable. We disagree, and the item stays on the summary.",
-        "The board of directors met on February 20, Year 3. The minutes have not yet been prepared; the corporate secretary can give us a summary of the actions taken.",
+        "Fenwick holds corporate bonds that it classifies as held to maturity and carries at amortized cost of $1,240,000. Their fair value at December 31, Year 2, was $860,000. We will ask management to represent that it intends to hold the bonds to maturity and is able to do so.",
         "Fenwick leases its laboratory from a partnership owned by Dana Whitcombe. The lease is disclosed in Note 9, and we found no other related parties.",
         "Our letter of audit inquiry went to Kerr Abbott LLP, Fenwick's outside counsel, on February 16; we expect the reply by March 10.",
       ),
@@ -491,23 +501,15 @@ const representationLetter: TbsQuestion = {
   ],
   body: [
     p(
-      "Your firm, Lark & Pruett LLP, is auditing the financial statements of Fenwick Dental Laboratories Inc., a nonissuer, for the year ended December 31, Year 2. The engagement partner has asked you to review the draft management representation letter below against the facts in the exhibits.",
+      "Your firm, Lark & Pruett LLP, is auditing the financial statements of Fenwick Dental Laboratories Inc., a nonissuer, for the year ended December 31, Year 2. The engagement partner has asked you to review the controller's draft management representation letter and to work out how problems with the representations would affect the firm's report.",
     ),
     p(
-      "To revise the document, select a passage of underlined text and choose the best revision from the list. If the passage is best left as it is, choose [Original text]. If the passage should be removed altogether, choose [Delete Text].",
+      "**Part 1.** Review the draft letter against the facts in the exhibits. To revise the document, select a passage of underlined text and choose the best revision from the list. If the passage is best left as it is, choose [Original text]. If the passage should be removed altogether, choose [Delete Text].",
     ),
     review(
       "letter",
       rfields(["Letterhead:", "Fenwick Dental Laboratories Inc."], ["Status:", "DRAFT prepared by the controller"]),
-      rp(
-        segment(
-          "date",
-          "December 31, Year 2",
-          ["February 27, Year 3", "March 12, Year 3", "March 19, Year 3"],
-          "March 12, Year 3",
-          "Written representations are dated as of the date of the auditor's report, March 12, Year 3, so that they reach as far as the auditor's subsequent events procedures. The balance sheet date leaves a gap of more than two months; February 27 is when fieldwork on site ended, and March 19 is the release date, not the report date.",
-        ),
-      ),
+      rp("March 12, Year 3"),
       rp("Lark & Pruett LLP"),
       rp(
         "This representation letter is provided in connection with your audit of the financial statements of Fenwick Dental Laboratories Inc., ",
@@ -521,7 +523,7 @@ const representationLetter: TbsQuestion = {
           "which comprise the balance sheets as of December 31, Year 2 and Year 1, and the related statements of income, changes in stockholders' equity, and cash flows for the years then ended",
           "The representations cover all the financial statements and periods referred to in the auditor's report. The report covers the comparative Year 2 and Year 1 statements, both audited by the firm, so the letter must cover both years. Interim periods after year end are not part of the statements reported on.",
         ),
-        ", for the purpose of expressing an opinion on whether the financial statements are presented fairly, in all material respects, in accordance with accounting principles generally accepted in the United States of America (U.S. GAAP).",
+        ", and the related notes, for the purpose of expressing an opinion on whether the financial statements are presented fairly, in all material respects, in accordance with accounting principles generally accepted in the United States of America (U.S. GAAP).",
       ),
       rp(
         "Certain representations in this letter are described as being limited to matters that are material. For this purpose, an item is material if it exceeds $50,000, or if, regardless of its size, it involves an omission or misstatement that would probably change or influence the judgment of a reasonable person relying on the financial statements.",
@@ -533,30 +535,19 @@ const representationLetter: TbsQuestion = {
           "to the best of our knowledge and belief, having made such inquiries as we considered necessary to inform ourselves appropriately,",
           [
             "based solely on the records and schedules the controller prepared for us,",
-            "without responsibility for any matter we did not observe personally,",
+            "to the best of our knowledge and belief, except for matters handled by the controller, for which we rely entirely on the controller's assurances to us,",
           ],
           "original",
-          "Management may give its representations to the best of its knowledge and belief, after making the inquiries it considers necessary, and the auditor may accept that wording from the members of management responsible for the financial statements. Each alternative would limit management's responsibility for matters it is required to represent.",
+          "Management may give its representations to the best of its knowledge and belief, after making the inquiries it considers necessary, and the auditor may accept that wording from the members of management responsible for the financial statements. Each alternative would carve out matters that management is required to represent on its own responsibility.",
         ),
         " the following representations made to you during your audit.",
       ),
       rul(
         [
-          "We have fulfilled our responsibilities, as set out in the terms of the audit engagement letter dated June 2, Year 2, for the preparation and fair presentation of the financial statements in accordance with U.S. GAAP.",
+          "We have fulfilled our responsibilities, as set out in the terms of the audit engagement letter dated June 2, Year 2, for the preparation and fair presentation of the financial statements in accordance with U.S. GAAP, and for the design, implementation, and maintenance of internal control relevant to their preparation and fair presentation.",
         ],
         [
-          "We have provided you with access to all information of which we are aware that is relevant to the preparation and fair presentation of the financial statements, with additional information that you have requested for the purpose of the audit, and with ",
-          segment(
-            "minutes",
-            "minutes of the meetings of the board of directors held during Year 2.",
-            [
-              "minutes of the meetings of stockholders, directors, and committees of directors held through the date of this letter, or summaries of actions of recent meetings for which minutes have not yet been prepared.",
-              "minutes of the meetings of the board of directors that management has approved for release to you.",
-              "minutes of the meetings of the board of directors held through December 31, Year 2, and of no later meeting.",
-            ],
-            "minutes of the meetings of stockholders, directors, and committees of directors held through the date of this letter, or summaries of actions of recent meetings for which minutes have not yet been prepared.",
-            "Management represents that it has provided minutes of meetings held through the date of the letter, or summaries of actions of recent meetings whose minutes are not yet prepared. The February 20, Year 3, board meeting falls after year end but before the report date, and its minutes are not ready, so a summary of its actions is needed.",
-          ),
+          "We have provided you with access to all information of which we are aware that is relevant to the preparation and fair presentation of the financial statements, with additional information that you have requested, with unrestricted access to persons within the Company, and with minutes of the meetings of stockholders, directors, and committees of directors held through the date of this letter.",
         ],
         ["All transactions have been recorded in the accounting records and are reflected in the financial statements."],
         [
@@ -565,11 +556,11 @@ const representationLetter: TbsQuestion = {
             "We have no knowledge of any fraud or suspected fraud exceeding $50,000 that involves management or employees who have significant roles in internal control.",
             [
               "We have no knowledge of any fraud or suspected fraud that affects the Company and involves management, employees who have significant roles in internal control, or others where the fraud could have a material effect on the financial statements.",
-              "We have no knowledge of any fraud or suspected fraud exceeding $50,000, other than fraud by employees who do not have significant roles in internal control.",
-              "We are not responsible for preventing or detecting fraud, which is the purpose of your audit.",
+              "We have no knowledge of any fraud or suspected fraud exceeding $50,000 that affects the Company and involves management, employees who have significant roles in internal control, or others where the fraud could have a material effect on the financial statements.",
+              "We have no knowledge of any fraud or suspected fraud that affects the Company and involves management or others where the fraud could have a material effect on the financial statements, which your audit is designed to detect.",
             ],
             "We have no knowledge of any fraud or suspected fraud that affects the Company and involves management, employees who have significant roles in internal control, or others where the fraud could have a material effect on the financial statements.",
-            "Materiality may limit many representations, but not those about fraud involving management or employees with significant roles in internal control, which matters to the audit whatever its size. The $50,000 threshold must come out, and management acknowledges, rather than disclaims, its responsibility for controls to prevent and detect fraud.",
+            "Materiality may limit many representations, but not those about fraud involving management or employees with significant roles in internal control, which matters to the audit whatever its size. The $50,000 threshold must come out, employees with significant roles in internal control must stay in, and management may not suggest that detecting fraud is the auditor's job.",
           ),
         ],
         [
@@ -578,23 +569,11 @@ const representationLetter: TbsQuestion = {
             "The attached summary of uncorrected misstatements leaves out the $38,000 warranty item, which we do not consider a misstatement. We believe the effects of the misstatements that remain on the summary are immaterial, individually and in the aggregate, to the financial statements as a whole.",
             [
               "We believe the effects of the uncorrected misstatements summarized in the attached schedule are immaterial, individually and in the aggregate, to the financial statements as a whole. We do not agree that item 3, the $38,000 understatement of the warranty liability, is a misstatement, because we believe our estimate is reasonable.",
-              "We have corrected all misstatements that you brought to our attention, and none remain uncorrected.",
-              "We believe the effects of the uncorrected misstatements summarized in the attached schedule are immaterial individually, although they may be material in the aggregate.",
+              "We believe the effects of the uncorrected misstatements summarized in the attached schedule are immaterial to the financial statements individually, and we have not considered their effect in the aggregate. We do not agree that item 3, the $38,000 understatement of the warranty liability, is a misstatement, because we believe our estimate is reasonable.",
+              "We have recorded every adjustment that you proposed, so no uncorrected misstatements remain, and no summary of uncorrected misstatements is attached to this letter.",
             ],
             "We believe the effects of the uncorrected misstatements summarized in the attached schedule are immaterial, individually and in the aggregate, to the financial statements as a whole. We do not agree that item 3, the $38,000 understatement of the warranty liability, is a misstatement, because we believe our estimate is reasonable.",
-            "The summary attached to the letter lists every uncorrected misstatement the auditor accumulated, including item 3, which the auditor still considers a misstatement. Management may add its reasons for disagreeing, but it may not drop the item, and it represents that the uncorrected misstatements are immaterial both individually and in the aggregate.",
-          ),
-        ],
-        [
-          segment(
-            "related-parties",
-            "We have disclosed to you the identity of the Company's related parties and all the related party relationships and transactions of which we are aware, and they have been appropriately accounted for and disclosed in accordance with U.S. GAAP.",
-            [
-              "We have disclosed to you the related party transactions that were not on arm's-length terms; transactions on market terms need not be disclosed to you.",
-              "Related party matters are not addressed in this letter, because the board of directors approved each related party transaction.",
-            ],
-            "original",
-            "This is the representation the auditor must request about related parties. The laboratory lease from the CEO's partnership is disclosed in Note 9, and nothing in the exhibits contradicts the representation. The alternatives would narrow it to some transactions or drop it.",
+            "The summary attached to the letter lists every uncorrected misstatement the auditor accumulated, including item 3, which the auditor still considers a misstatement. Management may add its reasons for disagreeing, but it may not drop the item, and it represents that the uncorrected misstatements are immaterial both individually and in the aggregate. Management declined to correct the three items, so the statement that none remain is untrue.",
           ),
         ],
         [
@@ -611,34 +590,113 @@ const representationLetter: TbsQuestion = {
           ),
         ],
         [
-          segment(
-            "subsequent-events",
-            "No events have occurred after December 31, Year 2, that would require adjustment to or disclosure in the financial statements.",
-            [
-              "All events after the date of the financial statements for which U.S. GAAP requires adjustment or disclosure have been adjusted or disclosed.",
-              "No events have occurred after December 31, Year 2, other than those you identified in your audit procedures.",
-              "Events after December 31, Year 2, are the auditor's responsibility and are not addressed in this letter.",
-            ],
-            "All events after the date of the financial statements for which U.S. GAAP requires adjustment or disclosure have been adjusted or disclosed.",
-            "Management represents that all subsequent events requiring adjustment or disclosure have been adjusted or disclosed. The draft's statement that no such events occurred is untrue: Ashby's bankruptcy in January, Year 3, led management to increase the December 31, Year 2, allowance.",
-          ),
+          "We have disclosed to you the identity of the Company's related parties and all the related party relationships and transactions of which we are aware, and they have been appropriately accounted for and disclosed in accordance with U.S. GAAP.",
+        ],
+        [
+          "All events after the date of the financial statements for which U.S. GAAP requires adjustment or disclosure have been adjusted or disclosed.",
         ],
       ),
       rp(
         "Signed: ",
         segment(
           "signers",
-          "Morgan Lyle, Controller",
+          "Dana Whitcombe, Chief Executive Officer, and Ravi Okafor, Chief Financial Officer",
           [
-            "Dana Whitcombe, Chief Executive Officer, and Ravi Okafor, Chief Financial Officer",
+            "Morgan Lyle, Controller",
             "Morgan Lyle, Controller, on behalf of the chief executive officer and chief financial officer",
             "The chair of the board of directors, in place of management",
           ],
-          "Dana Whitcombe, Chief Executive Officer, and Ravi Okafor, Chief Financial Officer",
-          "Representations come from members of management with appropriate responsibility for the financial statements and knowledge of the matters, normally the chief executive officer and chief financial officer, who sign themselves. The controller who drafted the letter may help them prepare it but cannot sign in their place.",
+          "original",
+          "Representations come from the members of management with appropriate responsibility for the financial statements and knowledge of the matters, here the chief executive officer and chief financial officer, as the partner's email says, and they sign themselves. The controller who drafted the letter may help prepare it but cannot sign in their place, and the board chair is not the responsible party.",
         ),
       ),
     ),
+    p(
+      "**Part 2.** Consider each situation in column A on its own, as if it were the only matter still open when the team is ready to date its report on March 12, Year 3. Apart from that matter, the team has obtained sufficient appropriate evidence, and the financial statements are free of material misstatement. Select in column B the effect on the firm's report on the Year 2 and Year 1 financial statements. " +
+        ANY_TIMES,
+    ),
+    grid("situations", [430, 400], [
+      [head("Situation"), head("Effect on the auditor's report")],
+      [
+        cell(
+          "1. The CEO and CFO will sign every representation in the letter except two: that they have fulfilled their responsibility for the preparation and fair presentation of the financial statements, and that they have provided all relevant information and access.",
+        ),
+        representationEffect(
+          "Disclaimer of opinion, or withdrawal from the engagement",
+          "The representations about management's responsibilities for the financial statements and for providing information and access are the foundation of the audit, and other evidence cannot take their place. When management does not provide them, the possible effects are pervasive, and the auditor disclaims an opinion or withdraws. A qualified opinion is not enough.",
+        ),
+      ],
+      [
+        cell(
+          "2. The team finds that the CFO prepared false shipping documents to support $180,000 of December, Year 2, sales that the team had questioned. The board decides to take no action, and the CFO will sign the letter, including the representation that management knows of no fraud.",
+        ),
+        representationEffect(
+          "Disclaimer of opinion, or withdrawal from the engagement",
+          "A representation contradicted by the evidence, from a CFO who fabricated documents for the auditor and whom the board will not act against, leaves sufficient doubt about management's integrity that the representations about its responsibilities are not reliable. The auditor then disclaims an opinion or withdraws. The $180,000 is below materiality, but the integrity problem, not the amount, decides the matter.",
+        ),
+      ],
+      [
+        cell(
+          "3. Management will not sign the representation that it intends to hold the corporate bonds to maturity and is able to do so, and gives no reason. The team has no other evidence about management's intent. After discussing the refusal, the team has no other concern about management's integrity or the reliability of its other representations.",
+        ),
+        representationEffect(
+          "Qualified opinion, because of an inability to obtain evidence",
+          "A refusal of a representation other than those about management's responsibilities is a scope limitation whose effect the auditor judges. Without evidence of intent, the team cannot support the held-to-maturity classification; at fair value the bonds would be carried at $860,000, $380,000 less than $1,240,000, which exceeds the $310,000 materiality but is confined to one investment. Possible effects that are material but not pervasive call for a qualified opinion. The bonds are not known to be misstated, so the qualification is not for a misstatement.",
+        ),
+      ],
+      [
+        cell(
+          "4. The CEO and CFO sign the letter, but word the representation on fair presentation to say that the statements are fairly presented in accordance with U.S. GAAP \"except that inventory is carried at standard costs, which exceed actual costs by $420,000.\" The team agrees with the amount, and its effect is confined to inventory and cost of sales.",
+        ),
+        representationEffect(
+          "Qualified opinion, because the statements are materially misstated",
+          "A representation modified for a stated departure from GAAP is still a reliable representation, so the rule requiring a disclaimer or withdrawal does not apply. The auditor instead evaluates the departure itself: $420,000 exceeds the $310,000 materiality, and the effect is confined to inventory and cost of sales, so it is material but not pervasive, which calls for a qualified opinion for the misstatement.",
+        ),
+      ],
+      [
+        cell(
+          "5. The CEO and CFO sign the letter, as revised, on March 11, Year 3, but date it December 31, Year 2, the date of the balance sheet. Both will be in the office through March 13, Year 3.",
+        ),
+        representationEffect(
+          "Unmodified opinion, with the letter dated as of the report date",
+          "Written representations are dated as of the date of the auditor's report, so that they reach as far as the auditor's subsequent events procedures. A letter dated December 31, Year 2, leaves a gap of more than two months, so the team obtains a letter dated as of the report date before dating the report. Nothing else is wrong, so the opinion is unmodified.",
+        ),
+      ],
+      [
+        cell(
+          "6. The CEO and CFO are traveling until March 16, Year 3, and cannot review or sign the final letter before then. On their return they will sign it without changes.",
+        ),
+        representationEffect(
+          "Unmodified opinion, with the letter dated as of the report date",
+          "Written representations are necessary evidence, so the report cannot be dated before them. The CEO and CFO cannot even confirm the final letter orally before March 16, so the report is dated when they sign, and the team extends its subsequent events procedures to that date. Nothing else is wrong, so the opinion is unmodified.",
+        ),
+      ],
+    ]),
+    p("**Part 3.** For each question in column A, select the best answer in column B."),
+    grid("report", [300, 530], [
+      [head("Question"), head("Answer")],
+      [
+        cell("For situation 3, how should the opinion paragraph of the report begin?"),
+        pick(
+          [
+            "\"In our opinion, except for the effects of the matter described in the Basis for Qualified Opinion section of our report, the accompanying financial statements present fairly ...\"",
+            "\"In our opinion, except for the possible effects of the matter described in the Basis for Qualified Opinion section of our report, the accompanying financial statements present fairly ...\"",
+            "\"In our opinion, subject to management's decision on whether to hold the corporate bonds to maturity, the accompanying financial statements present fairly ...\"",
+            "\"We do not express an opinion on the accompanying financial statements. Because of the significance of the matter described in the Basis for Disclaimer of Opinion section of our report, ...\"",
+          ],
+          "\"In our opinion, except for the possible effects of the matter described in the Basis for Qualified Opinion section of our report, the accompanying financial statements present fairly ...\"",
+          "A qualified opinion for a scope limitation refers to the possible effects of the matter, because the auditor does not know whether the bonds are misstated. \"Except for the effects\" is the wording for a known misstatement, as in situation 4. \"Subject to\" wording is not used, and a disclaimer would overstate a limitation that is not pervasive.",
+        ),
+      ],
+      [
+        cell("For situation 6, what date should the auditor's report bear?"),
+        pick(
+          ["February 27, Year 3", "March 12, Year 3", "March 16, Year 3", "March 19, Year 3"],
+          "March 16, Year 3",
+          "The report cannot be dated before the written representations, which will be dated March 16, Year 3, when the CEO and CFO sign. February 27 is the end of fieldwork, March 12 the date planned before the delay, and March 19 the release date, which comes after the report date.",
+        ),
+      ],
+    ]),
   ],
 };
 
@@ -848,7 +906,7 @@ const litigation: TbsQuestion = {
   id: "TBS-AUD-00035",
   title: "Litigation, claims and assessments: evaluating a lawyer's response",
   blueprint: "III-E-4",
-  skill: "Analysis",
+  skill: "Application",
   reference: "/aud/auditing-specific-accounts-and-transactions/litigation-claims-and-assessments",
   directions: SCROLL,
   exhibits: [

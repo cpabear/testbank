@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00057",
+  "hash": "0b56433d5398",
+  "answers": [
+    {
+      "id": "TBS-FAR-00057.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Each part turns on one classification, and the revenue follows from it.\n\n**Part 1: licenses**\n\n- **FieldSense timing: at a point in time.** Software that works on its own, with no updates, is functional intellectual property: a right to use it as it exists. Revenue is recognized when Hollin can first use and benefit from it, January 1, Year 2.\n- **FieldSense revenue: $360,000.** All in Year 2.\n- **GreenRow fixed fee: over time.** A brand is symbolic intellectual property whose value depends on Corbett's ongoing support: a right to access, recognized evenly over the five years.\n- **GreenRow royalty: as the licensee's sales occur.** The sales-based royalty exception.\n- **GreenRow revenue: $92,000.** $250,000 ÷ 5 = $50,000, plus 3% × $1,400,000 = $42,000. The fourth-quarter royalty, $11,400, is Year 2 revenue because the sales happened in Year 2.\n\n**Part 2: warranties**\n\n- **Standard warranty: assurance-type, accrue at sale.** It only promises the product works as specified.\n- **ProCare: service-type, a separate performance obligation, recognized over the coverage period.** It is sold separately and covers damage from any cause plus recalibration. Its revenue is earned as the service is provided, not all when the controllers are sold.\n- **Warranty liability: $20,900.** 600 × $40 = $24,000 accrued, less $3,100 paid.\n- **ProCare revenue: $7,500.** 200 × $450 = $90,000 over 36 months; 3 months in Year 2: $90,000 × 3/36.\n\n**Part 3: modifications**\n\n| Customer | Accounting | Year 2 revenue |\n|---|---|---|\n| Weller | Separate contract | $234,000 |\n| Ashby | Prospective | $112,800 |\n| Delacroix | Cumulative catch-up | $400,000 |\n\n- **Weller:** the south orchard is distinct and priced at standalone selling price. $15,000 × 12 + $9,000 × 6 = $180,000 + $54,000.\n- **Ashby:** the added months are distinct but discounted ($7,000 against $10,000), so not a separate contract. The remaining months are distinct from those already provided, so spread what is left: 18 × $10,000 + 12 × $7,000 = $264,000 over 30 months = $8,800. Year 2: 6 × $10,000 + 6 × $8,800 = $112,800.\n- **Delacroix:** the pump station is not distinct, so it joins the single obligation already in progress. The mixed treatment (prospective for distinct services, catch-up for the rest) applies only when the remaining services are partly distinct, which is true of none of the three contracts. New price $900,000; progress $544,000 ÷ $680,000 = 80%; cumulative revenue $720,000. Year 1 recognized 40% × $800,000 = $320,000, so Year 2 is $400,000.",
+      "followups": [
+        "What if the FieldSense license included updates that change the software?",
+        "How would Ashby's revenue change if the extension were priced at $10,000?",
+        "What entry records the ProCare sale on October 1, Year 2?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00057.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Licenses of intellectual property.** A license that is distinct is either:\n\n- **A right to use** (functional IP, such as software, a film or a drug formula, that has significant standalone functionality): the customer gets the IP as it exists when granted. Revenue is recognized at the **point in time** the customer can first use and benefit from it, unless the licensor's ongoing activities are expected to change that functionality.\n- **A right to access** (symbolic IP, such as a brand, logo or franchise right): the IP's value depends on the licensor's continuing activities to support it. Revenue is recognized **over time**, across the license period.\n\n**Sales-based and usage-based royalties.** For a license of IP, royalties based on the licensee's sales or usage are not estimated up front. They are recognized when the later of two events happens: the sale or usage occurs, or the performance obligation is satisfied. When the licensee reports or pays does not matter.\n\n**Warranties.** An **assurance-type** warranty only assures that the product meets agreed specifications. It is not a separate performance obligation; the expected cost is accrued as an expense and liability when the product is sold. A **service-type** warranty provides a service beyond that assurance, such as coverage for damage the customer causes or extra maintenance, or the customer can buy it separately. It is a separate performance obligation, and its share of the price is recognized as revenue over the coverage period.\n\n**Contract modifications.** A change in scope or price is accounted for in one of three ways:\n\n- **Separate contract:** the added goods or services are distinct **and** priced at their standalone selling prices. The original contract is untouched.\n- **Termination and new contract (prospective):** not a separate contract, but the remaining goods or services are distinct from those already transferred. The unrecognized consideration plus the new consideration is allocated to the remaining performance obligations.\n- **Part of the existing contract (cumulative catch-up):** the remaining goods or services are not distinct, typically one obligation partly satisfied over time. The transaction price and measure of progress are updated, and the effect on revenue to date is recognized at the modification date.",
+      "followups": [
+        "How does a franchise license with upfront fees get recognized?",
+        "Can a warranty be partly assurance-type and partly service-type?",
+        "Why does a catch-up adjustment hit revenue immediately at modification?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00057.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **FieldSense \"as it exists,\" \"works on its own,\" no updates** (License Agreements): functional IP, a right to use, point in time.\n- **GreenRow: Corbett \"continues to advertise\" and support the brand** (License Agreements): symbolic IP, a right to access, over time.\n- **3% royalty on Pomeroy's sales; $1,400,000 of Year 2 sales** (License Agreements): $42,000 in Year 2, including the quarter reported in Year 3.\n- **Standard warranty \"promises only that the controller is free of manufacturing defects and works as specified\"** (Controller Sales and Warranties): assurance-type.\n- **ProCare sold separately, covers damage from any cause, recalibration** (Controller Sales and Warranties): service-type.\n- **$40 expected cost per controller; $3,100 paid** (Controller Sales and Warranties): liability $20,900.\n- **ProCare starts at sale, three years, services provided evenly** (Controller Sales and Warranties): 3/36 of $90,000 in Year 2.\n- **Weller's $9,000 is the standalone selling price** (Contract Modifications): separate contract.\n- **Ashby's $7,000 a month is a discount from $10,000; each month is distinct** (Contract Modifications): prospective treatment.\n- **Pump station \"not distinct\"; estimated costs rise to $680,000; $544,000 incurred** (Contract Modifications): cumulative catch-up at 80%.\n- **Delacroix Year 1 costs of $240,000 against $600,000 estimated** (Contract Modifications): Year 1 revenue of 40% × $800,000 = $320,000, which is subtracted from the $720,000 cumulative revenue.\n\n**Facts that change nothing**\n\n- **Pomeroy's February 10, Year 3, report and payment**: timing of cash, not of revenue.\n- **FieldSense's four-year term**: a right to use is recognized at once, whatever the term.\n- **Competitors give the same warranty**: confirms assurance-type but adds nothing to the numbers.\n- **$2,400 controller price**: not needed for the warranty amounts.\n\n**Traps**\n\n- Spreading the FieldSense fee over four years ($90,000).\n- Leaving out the fourth-quarter royalty ($80,600), or choosing \"when the licensee reports the related sales and pays the royalty\" for its timing.\n- Treating Delacroix prospectively ($400,727).",
+      "followups": [
+        "Would GreenRow be point in time if Corbett stopped supporting the brand?",
+        "What if ProCare coverage began only after the standard warranty ended?",
+        "How would Weller be treated if the south orchard were priced at $6,000?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00057.tbs-walkthrough": 1,
+    "TBS-FAR-00057.tbs-concepts": 1,
+    "TBS-FAR-00057.tbs-key-facts": 1
+  }
+}

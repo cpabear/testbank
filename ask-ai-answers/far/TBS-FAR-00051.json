@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00051",
+  "hash": "0561bb6c0f51",
+  "answers": [
+    {
+      "id": "TBS-FAR-00051.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The task asks for the net change to each draft line, so work item by item, then add the effects up by line. Each correction has two sides, and the column must still balance at the end.\n\n**Shipments to customers** (Receiving and Shipping Log)\n\n- **Fairhaven, FOB destination, delivered January 3:** still Ashgrove's at year-end, but the sale was recorded December 30. Reverse it: accounts receivable down $31,000, inventory up $19,500, Year 2 income down $11,500.\n- **Halvard, FOB shipping point, shipped December 31:** the customer's at year-end, but the sale was recorded January 2. Record it in Year 2: receivable up $24,000, inventory down $15,000, income up $9,000.\n- **Ridley:** shipped and recorded December 29. No change.\n\n**Receipts from vendors**\n\n- **Pelletier, FOB shipping point, shipped December 29:** Ashgrove owned the goods at year-end. Inventory and accounts payable up $22,600.\n- **Brannock, FOB destination, arrived January 4:** not yet Ashgrove's, but recorded December 30. Inventory and accounts payable down $15,800.\n- **Varden** is right, and **Corvel** shipped January 2, so it is Year 3.\n\n**January invoices and accruals**\n\n- **Henley & Marsh, $9,400** for December legal work: accounts payable up, expense up.\n- **Tri-County Power, $3,850:** the invoice replaces the $3,500 estimate. Accounts payable up $3,850, accrued liabilities down $3,500, expense up $350.\n- **Wages:** 7 of 10 workdays fell in Year 2, so the accrual should be $42,000 × 7/10 = $29,400, not $21,000. Accrued liabilities up $8,400.\n- **Forklift** (delivered January 12) and **February rent**: Year 3. No change.\n- **Bolton repair:** no invoice, so the $12,450 estimate stays.\n\n**Insurance** (Insurance Policy Declarations): four of twelve months expired, $36,000 × 4/12 = $12,000. Prepaid expenses down $12,000, expense up.\n\n**The column**\n\n| Line | Adjustment |\n|---|---|\n| Cash | 0 |\n| Accounts receivable | -$31,000 + $24,000 = -7,000 |\n| Inventory | $22,600 - $15,800 + $19,500 - $15,000 = 11,300 |\n| Prepaid expenses | -12,000 |\n| Property and equipment | 0 |\n| Accounts payable | $22,600 + $9,400 + $3,850 - $15,800 = 20,050 |\n| Accrued liabilities | $8,400 - $3,500 = 4,900 |\n| Note payable, common stock | 0 |\n| Retained earnings | -32,650 |\n\nRetained earnings is the sum of the income effects: -$11,500 + $9,000 - $9,400 - $350 - $8,400 - $12,000 = -$32,650. Check: assets fall $7,700, liabilities rise $24,950, and -$7,700 = $24,950 - $32,650.",
+      "followups": [
+        "Why does the Pelletier invoice go to accounts payable when the goods arrived in January?",
+        "How would the Fairhaven entry differ under a periodic inventory system?",
+        "What entry records the insurance adjustment at December 31, Year 2?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00051.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Cutoff follows ownership.** Goods belong to whoever holds title. Under **FOB shipping point**, title passes to the buyer when the seller ships; under **FOB destination**, when the goods arrive. So a buyer includes goods in transit under FOB shipping point, and a seller keeps goods in transit under FOB destination. Revenue and cost of goods sold follow the same transfer of control, so a sale recorded before delivery under FOB destination is reversed, and one shipped FOB shipping point by December 31 belongs to that year even if it was recorded later.\n\n**A perpetual system moves inventory with the entries.** Because Ashgrove adds goods when it records the purchase and removes their cost when it records the sale, a cutoff error in an entry is also an error in the inventory balance. Fixing the entry fixes both the receivable or payable and the inventory. Purchases that are only timing errors do not touch income, because the asset and the liability move together; sales cutoff errors do, through gross profit.\n\n**Accounts payable versus accrued liabilities.** Both are liabilities for goods and services received. The difference is evidence: a vendor invoice in hand supports accounts payable, while an accrual is an estimate made without one. When the invoice arrives, the estimate is replaced, and any difference is an adjustment to expense. Ashgrove's stated policy makes the split explicit, which is why the Tri-County invoice moves out of accruals and the Bolton estimate stays put.\n\n**Accrual basis for services.** Wages, legal work and electricity used in December are December expenses, whatever the invoice date or payment date. An order (the forklift) or a future service (February rent) is an executory contract: nothing is recorded until one side performs.\n\n**Prepaid expenses expire with time.** A premium paid in advance is an asset that becomes expense as coverage is used up, month by month.\n\n**The balance sheet must still balance.** Every adjustment that changes income flows to retained earnings, so the net change in assets equals the net change in liabilities plus the change in retained earnings. Use that as the final check on the column.",
+      "followups": [
+        "How do you tell an executory contract from a liability at year-end?",
+        "Why do purchase cutoff errors not change net income in a perpetual system?",
+        "When would an accrued expense estimate be left in place after year-end?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00051.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **FOB terms and dates for each shipment** (Receiving and Shipping Log): Pelletier (FOB shipping point, shipped December 29) and Halvard (FOB shipping point, shipped December 31) belong to Year 2; Brannock and Fairhaven (FOB destination, arrived in January) belong to Year 3.\n- **\"Recorded\" column** (Receiving and Shipping Log): shows which of those were booked in the wrong year. Ridley, Varden and Corvel were recorded in the right year.\n- **Perpetual records updated when the entry is made** (Receiving and Shipping Log note): each cutoff entry also moved inventory, so inventory is corrected along with the receivable or payable.\n- **Tri-County invoice for December electricity, $3,850, not posted** (January Vendor Invoices): goes to accounts payable and replaces the $3,500 estimate.\n- **Henley & Marsh, services in December** (January Vendor Invoices): a Year 2 payable of $9,400.\n- **Payroll of 10 workdays, 7 in Year 2, $42,000** (Accrued Liabilities Detail): the accrual should be $29,400, not the $21,000 \"standard estimate\".\n- **Policy period September 1 to August 31, no entry since payment** (Insurance Policy Declarations): $12,000 expired in Year 2.\n- **Policy on invoices versus estimates** (task): fixes which liability line each item lands in.\n\n**Facts that change nothing**\n\n- **Forklift ordered December 15, delivered January 12**: an order is not a liability; Year 3.\n- **February rent invoice**: a Year 3 cost.\n- **Corvel shipment, shipped January 2**: Year 3, even though it is in the log.\n- **Bolton repair estimate, no invoice**: stays an accrual at $12,450.\n- **Accrued interest $9,000, property taxes $31,300, vacation $19,000**: already right.\n- **$5,600 software subscription for Year 3**: still prepaid.\n- **Policy limits and deductible**: no accounting effect.\n\n**Traps**\n\n- Adjusting accrued liabilities for the Bolton repair just because a January invoice list exists.\n- Moving the Pelletier goods but forgetting the matching payable, which leaves the column unbalanced.",
+      "followups": [
+        "What if the Halvard goods had been shipped FOB destination?",
+        "Why does the Bolton repair stay in accrued liabilities?",
+        "How would the column change if the wage accrual were already $29,400?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00051.tbs-walkthrough": 1,
+    "TBS-FAR-00051.tbs-concepts": 1,
+    "TBS-FAR-00051.tbs-key-facts": 1
+  }
+}

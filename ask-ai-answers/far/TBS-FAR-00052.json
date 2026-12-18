@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00052",
+  "hash": "11f738e26598",
+  "answers": [
+    {
+      "id": "TBS-FAR-00052.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Settle filer status first, because the deadlines and the attestation answer depend on it.\n\n**Part 1**\n\n- **Public float: $639,000,000.** Public float is the market value of common equity held by nonaffiliates, measured on the last business day of the second fiscal quarter. Leave out the 6,500,000 shares held by directors, officers and entities they control: 35,500,000 × $18.00 = $639,000,000. The December price ($24.50) is the wrong date, and counting all 42,000,000 shares is the wrong population.\n- **Filer category: Accelerated filer.** Public float of at least $75 million and below $700 million. The revenue test uses the most recent fiscal year with audited statements at June 30, Year 3, which is Year 2: $188 million, above $100 million (Year 3's $212 million is too), so Tessaly is not a smaller reporting company and cannot fall back to non-accelerated status. It has also reported for more than a year and filed an annual report.\n- **10-K deadline: 75 days.** Large accelerated 60, accelerated 75, everyone else 90.\n- **10-Q deadline: 40 days.** Large accelerated and accelerated filers 40, others 45.\n- **Auditor's attestation on internal control: Required.** Accelerated and large accelerated filers that are not emerging growth companies include it. Management's own report is required of everyone, but it does not replace the auditor's.\n- **Years of audited income statements: 3.** Balance sheets for two year-ends and the other statements for three years (two for a smaller reporting company).\n- **Cyber 8-K: Wednesday, March 18, Year 4.** The clock starts when management determines the incident is material, Thursday, March 12, not at discovery. Count four business days: Friday the 13th, Monday the 16th, Tuesday the 17th, Wednesday the 18th.\n\n**Part 2**\n\n| Item | Where |\n|---|---|\n| Venlo acquisition completed | Form 8-K (current report), within four business days |\n| CFO resignation | Form 8-K (current report), within four business days |\n| Regional sales director hired | No SEC filing required |\n| Audited cash flow statements and auditor's report | 10-K Part II, Item 8 |\n| MD&A on liquidity and critical estimates | 10-K Part II, Item 7 |\n| Interest-rate sensitivity table | 10-K Part II, Item 7A |\n| Condensed balance sheets, March 31 and December 31 | 10-Q Part I, Item 1 |\n| Explanation of changes since the 10-K | 10-Q Part I, Item 2 |\n\nThe sales director is not a director or principal officer, so the hiring triggers nothing. Two options are near misses: Item 3 of Part I of the 10-Q is the quarterly market risk update, not the annual table, and Item 9A of the 10-K holds management's report on internal control, not the audited statements. The share price drop on April 6 is not asked about and is not an 8-K event either.",
+      "followups": [
+        "How would the deadlines change if Tessaly were a large accelerated filer?",
+        "Why is the December 31 share price not used for public float?",
+        "What other events require a Form 8-K within four business days?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00052.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Public float and filer status.** An issuer's SEC deadlines depend on its filer category, which turns on **public float**: the market value of voting and nonvoting common equity held by nonaffiliates, measured on the last business day of the most recently completed second fiscal quarter. Affiliates, meaning directors, executive officers, large controlling holders and entities they control, are excluded. A **large accelerated filer** has public float of $700 million or more; an **accelerated filer** at least $75 million but less than $700 million. Both must have been reporting for at least 12 months and filed one annual report. A company that qualifies as a **smaller reporting company** under the revenue test (annual revenue under $100 million and public float under $700 million) is a non-accelerated filer even if its float is $75 million or more.\n\n**Deadlines.** Form 10-K: 60 days after year-end for large accelerated filers, 75 for accelerated, 90 for others. Form 10-Q: 40 days after quarter-end for large accelerated and accelerated filers, 45 for others. Only three 10-Qs are filed; the fourth quarter is covered by the 10-K.\n\n**Internal control.** Every filer after its first annual report includes management's report on internal control over financial reporting. Accelerated and large accelerated filers, other than emerging growth companies, also include the auditor's attestation report.\n\n**What the 10-K holds.** Part II, Item 7 is MD&A (results, liquidity and capital resources, critical accounting estimates); Item 7A is quantitative and qualitative disclosures about market risk, which smaller reporting companies may omit; Item 8 is the audited financial statements with the notes and auditor's report. Regulation S-X calls for balance sheets at the two most recent year-ends and the other statements for three years, two for a smaller reporting company.\n\n**What the 10-Q holds.** Part I, Item 1 is the condensed interim statements, with the balance sheet compared to the prior fiscal year-end; Item 2 is interim MD&A, focused on material changes.\n\n**Form 8-K.** A current report generally due within four business days of a listed event, such as completing a significant acquisition or the departure or appointment of a director or principal officer. A material cybersecurity incident is reported within four business days after the company determines it is material, a determination it must make without unreasonable delay after discovery.",
+      "followups": [
+        "What makes someone an affiliate for public float purposes?",
+        "Why can a smaller reporting company omit Item 7A?",
+        "How does the cybersecurity 8-K rule differ from other 8-K triggers?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00052.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **35,500,000 nonaffiliate shares at June 30 and $18.00 price that day** (Shareholder and Market Data): public float $639,000,000, inside the accelerated band.\n- **Year 2 revenue of $188,000,000** (Shareholder and Market Data): the revenue test uses the most recent fiscal year with audited statements at June 30, Year 3, which is Year 2. It is over $100 million, so the smaller reporting company revenue test fails and accelerated status stands.\n- **Reporting for more than ten years; not an emerging growth company** (Shareholder and Market Data): meets the seasoning condition and keeps the auditor's attestation requirement.\n- **Variable-rate bank debt** (Shareholder and Market Data): explains why an interest rate sensitivity table exists, an Item 7A disclosure.\n- **Materiality concluded Thursday, March 12; no holidays in March** (Calendar of Events): the four business days end Wednesday, March 18.\n- **Significant acquisition completed; CFO resigned** (Calendar of Events): both 8-K events.\n- **Regional sales director** (Calendar of Events): not a principal officer, so no filing.\n\n**Facts that change nothing**\n\n- **December 31 price of $24.50**: wrong measurement date; it would push float to $869,750,000.\n- **Total shares of 42,000,000**: includes affiliates; $756,000,000 would wrongly make Tessaly large accelerated.\n- **Year 3 revenue of $212,000,000**: not yet audited at June 30, Year 3, so it is not the test year, and it is over $100 million anyway.\n- **Monday, March 2, discovery date**: the clock starts at the materiality determination.\n- **Audit committee meeting February 24, ERP go-live July 1** (email): scheduling details with no filing consequence.\n- **April 6 share price drop after a competitor's announcement**: not an 8-K event and not asked.\n\n**Traps**\n\n- Choosing \"Not required, because management's report is sufficient\": management's report is required of all filers, but it does not replace the auditor's attestation for accelerated filers.\n- Putting the March 31 balance sheets in a 10-K item; interim statements go in 10-Q Part I, Item 1.",
+      "followups": [
+        "Would Tessaly be a non-accelerated filer if its revenue were $90 million?",
+        "When does the cybersecurity 8-K clock start if materiality takes weeks to assess?",
+        "Why does the 10-Q compare the balance sheet with the prior year-end?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00052.tbs-walkthrough": 1,
+    "TBS-FAR-00052.tbs-concepts": 1,
+    "TBS-FAR-00052.tbs-key-facts": 1
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00055",
+  "hash": "0d752b9a46e4",
+  "answers": [
+    {
+      "id": "TBS-REG-00055.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Use the **Vehicle Records** for cost, weight and 2025 history, the **2026 Mileage Logs** for business use, and the **Depreciation Limits and Rates** exhibit for the caps and percentages. Start every vehicle with its business-use percentage, because the 50% test decides the method.\n\n**Part 1**\n\n- **Vehicle A, business use: 35.** 3,500 business miles ÷ 10,000 total. The spouse's errands are personal.\n- **Vehicle A, depreciation: 2,520.** Business use has fallen to 50% or less, so from 2026 Vehicle A must use ADS straight-line. 2026 is year 2 of its recovery period: $36,000 × 35% × 20% = $2,520, below the second-year cap for a 2025 vehicle of $19,600 × 35% = $6,860.\n- **Vehicle B, business use: 70.** Only the 12,600 miles from the studio count; the 2,700 commuting miles are personal. 12,600 ÷ 18,000 = 70%. Counting commuting gives 85%.\n- **Vehicle B, depreciation: 14,210.** At more than 50%, 100% bonus depreciation applies to the business basis, $52,000 × 70% = $36,400. A 4,700-pound sedan is a passenger automobile, so the 2026 first-year cap with bonus applies: $20,300 × 70% = **$14,210**.\n- **Vehicle C, business use: 46.** 4,600 ÷ 10,000. Including the 1,400 commuting miles would give 60%, the trap that makes it look eligible for bonus.\n- **Vehicle C, depreciation: 2,760.** At 7,200 pounds the SUV escapes the dollar caps but is still listed property. With 46% business use it gets no bonus and no Section 179 and must use ADS: $60,000 × 46% × 10% (half-year, year 1) = **$2,760**.\n\n**Part 2**\n\n- **Recapture: 13,280.** Depreciation claimed in 2025 was $16,160 (the $20,200 cap × 80%). ADS for 2025 would have been $36,000 × 80% × 10% = $2,880. Excess: $16,160 - $2,880 = **$13,280**.\n- **Character: ordinary income.** It is included in 2026, the first year business use is 50% or less, as other income on Schedule C, and added to Vehicle A's basis. Nothing was sold, so it is not §1231 or capital gain.\n- **Method for Vehicle C: ADS straight-line.** Listed property used 50% or less must use ADS from the start.",
+      "followups": [
+        "If Vehicle A's business use rises above 50% in 2027, can Wren switch back to MACRS?",
+        "How much of Vehicle B's basis remains to be recovered after 2026?",
+        "Would Vehicle C qualify for the $32,000 Section 179 deduction at 60% business use?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00055.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Listed property and the more-than-50% test (§280F)**\n\nPassenger automobiles and other vehicles are **listed property**. To use regular MACRS, bonus depreciation or Section 179, the property's **qualified business use must exceed 50%**. If it does not, ADS straight-line is mandatory. Business use is measured in miles from adequate records. Commuting between home and a regular place of business is personal, and a family member's errands are personal.\n\n**Passenger automobile caps**\n\nA passenger automobile (rated at 6,000 pounds or less) has an annual depreciation cap, including bonus and Section 179, set by the year it is placed in service (Rev. Proc. 2025-16 for 2025, Rev. Proc. 2026-15 for 2026). The cap is multiplied by the business-use percentage, and basis the cap blocks is recovered in later years. The first-year cap is higher when bonus is claimed: $20,300 versus $12,300 for 2026.\n\n**Heavy SUVs**\n\nA vehicle rated above 6,000 pounds is not a passenger automobile, so the dollar caps do not apply, and a heavy SUV's Section 179 deduction is limited to $32,000 for 2026. It is still listed property, so the 50% test still controls. Escaping the caps does not escape the method rules.\n\n**Bonus depreciation**\n\nUnder the One Big Beautiful Bill Act, bonus is 100% for property acquired after January 19, 2025, unless the taxpayer elects out.\n\n**Recapture when business use drops (§280F(b)(2))**\n\nIf listed property passes the 50% test when placed in service but later falls to 50% or less, then in that year:\n\n1. The excess of depreciation claimed in earlier years over what ADS would have allowed is included in income as **ordinary income** and added to basis.\n2. The property switches to ADS straight-line for that year and every later year, even if business use rises again.\n\n**Half-year convention**\n\nAll three vehicles use the half-year rates in the exhibit: under ADS, 10% in year 1 and 20% in year 2, applied to the business portion of cost.",
+      "followups": [
+        "Why is commuting not business use even when the vehicle carries work tools?",
+        "How is the 50% test applied when an employee drives the vehicle?",
+        "Where is the listed property recapture computed on the tax forms?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00055.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Mileage logs, business column:** 3,500, 12,600 and 4,600 business miles. Every percentage is business miles over total miles.\n- **Commuting column:** 2,700 miles for B and 1,400 for C. They are personal, and counting them would push Vehicle C over 50%.\n- **Vehicle Records, 2025 row for A:** 80% business use and $16,160 claimed, the base for recapture.\n- **Gross vehicle weight:** 4,300 and 4,700 pounds make A and B passenger automobiles subject to the caps; 7,200 pounds takes C outside the caps but not outside listed property.\n- **Placed-in-service dates:** A, placed in service in 2025, uses the Rev. Proc. 2025-16 column in its second year; B and C use the 2026 columns.\n- **Note below the vehicle table:** no Section 179 election and no election out of bonus, so Vehicle B takes 100% bonus, limited by the cap.\n- **Rates table:** ADS 10% in year 1 and 20% in year 2. The GDS rates are there to tempt, not to use.\n\n**Facts there only to distract**\n\n- **Interest on the loan for Vehicle C.** Interest is a separate business expense, not part of depreciable basis.\n- **Purchase from unrelated dealers.** It matters only for bonus eligibility, which C fails anyway on business use.\n- **The $32,000 SUV Section 179 limit.** It never applies, because C fails the 50% test and no election was made.\n- **The later-year caps of $11,900 and $7,160.** They matter only in later years.\n- **Vehicle B's 2,700 personal miles.** They are already outside business use and change nothing beyond the percentage.",
+      "followups": [
+        "What would Vehicle B's depreciation be if Wren had elected out of bonus depreciation?",
+        "Why does the spouse's use of Vehicle A count against Wren's business use?",
+        "How would the answers change if Vehicle C had been placed in service in November?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00055.tbs-walkthrough": 1,
+    "TBS-REG-00055.tbs-concepts": 1,
+    "TBS-REG-00055.tbs-key-facts": 1
+  }
+}

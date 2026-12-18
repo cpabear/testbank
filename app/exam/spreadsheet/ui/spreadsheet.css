@@ -40,18 +40,82 @@
   background: var(--exam-orange-deep);
 }
 
+/*
+ * The window is resized from any edge or corner, as in the exam. The edges
+ * are thin strips over the border; the lower right corner keeps its marks.
+ */
 .exam-window__sizer {
   position: absolute;
+  z-index: 5;
+  touch-action: none;
+}
+
+.exam-window__sizer--n,
+.exam-window__sizer--s {
+  right: 8px;
+  left: 8px;
+  height: 6px;
+  cursor: ns-resize;
+}
+
+.exam-window__sizer--e,
+.exam-window__sizer--w {
+  top: 8px;
+  bottom: 8px;
+  width: 6px;
+  cursor: ew-resize;
+}
+
+.exam-window__sizer--n {
+  top: -3px;
+}
+
+.exam-window__sizer--s {
+  bottom: -3px;
+}
+
+.exam-window__sizer--e {
+  right: -3px;
+}
+
+.exam-window__sizer--w {
+  left: -3px;
+}
+
+.exam-window__sizer--ne,
+.exam-window__sizer--nw,
+.exam-window__sizer--sw {
+  width: 11px;
+  height: 11px;
+}
+
+.exam-window__sizer--ne {
+  top: -3px;
+  right: -3px;
+  cursor: nesw-resize;
+}
+
+.exam-window__sizer--nw {
+  top: -3px;
+  left: -3px;
+  cursor: nwse-resize;
+}
+
+.exam-window__sizer--sw {
+  bottom: -3px;
+  left: -3px;
+  cursor: nesw-resize;
+}
+
+.exam-window__sizer--se {
   right: 0;
   bottom: 0;
-  z-index: 5;
   width: 16px;
   height: 16px;
   background:
     linear-gradient(135deg, transparent 0 50%, rgb(255 255 255 / 0.55) 50% 58%, transparent 58% 66%,
       rgb(255 255 255 / 0.55) 66% 74%, transparent 74% 82%, rgb(255 255 255 / 0.55) 82% 90%, transparent 90%);
   cursor: nwse-resize;
-  touch-action: none;
 }
 
 /* ---- The spreadsheet -------------------------------------------------- */
@@ -1659,6 +1723,97 @@
   min-height: 48px;
   margin: 0;
   line-height: 1.4;
+}
+
+/*
+ * Function Arguments. It floats, so that the cells behind it can be clicked
+ * to pick ranges; shrunk to one box, it leaves most of the sheet in view.
+ */
+.ss-dialog--args {
+  top: 60px;
+  right: auto;
+  left: 50%;
+  width: 440px;
+  max-height: calc(100% - 70px);
+  transform: translateX(-50%);
+}
+
+.ss-dialog--args-collapsed {
+  width: 360px;
+}
+
+.ss-dialog--args-collapsed .ss-dialog__body {
+  padding-bottom: 6px;
+}
+
+.ss-args__name {
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+
+.ss-args__none {
+  margin: 0 0 10px;
+  color: #555;
+}
+
+.ss-args__boxes {
+  max-height: 190px;
+  overflow-y: auto;
+}
+
+.ss-args__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+
+.ss-form .ss-args__row label {
+  flex: none;
+  width: 110px;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The arguments a function cannot do without. */
+.ss-form .ss-args__row .ss-args__required {
+  font-weight: 700;
+}
+
+.ss .ss-args__pick {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--ss-field);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--ss-ink);
+}
+
+.ss .ss-args__pick:hover {
+  background: var(--ss-hover);
+}
+
+.ss .ss-args__pick .ss-ci {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.75;
+}
+
+.ss-args__about {
+  min-height: 36px;
+  margin: 8px 0 6px;
+  line-height: 1.4;
+}
+
+.ss-args__result {
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .ss-sort__level {

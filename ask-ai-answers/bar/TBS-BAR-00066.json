@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00066",
+  "hash": "1a7fb46d3111",
+  "answers": [
+    {
+      "id": "TBS-BAR-00066.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "**Part 1: the Fairholt Route Planner (software to be sold)**\n\n1. **Year 1 R&D expense.** Costs before technological feasibility are R&D. Oxlade uses the working model approach, and the working model was completed on May 31 (**Product Development Log**): $130,000 of planning and design + $240,000 for the working model = **$370,000**. The $60,000 launch campaign is a selling expense.\n2. **Capitalized cost at December 31, Year 1.** From feasibility until release, the costs of producing the product master are capitalized, including its documentation and training materials: $410,000 + $95,000 + $45,000 = **$550,000**.\n3. **Year 2 amortization** is the greater of the revenue ratio and straight-line (**Fairholt Revenue and Estimates**): $550,000 × $480,000 ÷ $2,400,000 = $110,000, or $550,000 ÷ 4 = $137,500. **$137,500.**\n4. **Year 3 amortization.** Unamortized cost is $550,000 - $137,500 = $412,500. Revenue ratio with the revised estimate: $412,500 × $540,000 ÷ ($540,000 + $360,000) = $247,500. Straight-line over the three years left (Years 3 to 5): $137,500. **$247,500.**\n5. **Carrying amount at December 31, Year 3.** After amortization, $412,500 - $247,500 = $165,000. Net realizable value = future gross revenue $360,000 - maintenance and support $150,000 - selling and distribution $60,000 = $150,000. The $15,000 excess is written off, leaving **$150,000**.\n\n**Part 2: the warehouse system (internal-use)**\n\nCapitalized in the application development stage, after funding was committed on March 1:\n\n| Module | Costs | Total |\n| --- | --- | --- |\n| Receiving | $330,000 consultants + $96,000 payroll + $24,000 conversion software | $450,000 |\n| Slotting | $210,000 consultants + $72,000 payroll | $282,000 |\n\nSlotting finished testing April 1 but works only with Receiving, so its amortization starts with Receiving's on July 1. Year 2 amortization: $732,000 ÷ 5 × 6/12 = **$73,200**.\n\n**Part 3: entries**\n\n1. **Write-down:** debit Loss on write-down of software $15,000; credit Capitalized software development costs $15,000.\n2. **Year 2 warehouse costs:** debit Internal-use software $732,000; debit Software project expense $180,000; credit Cash $912,000. The expensed $180,000 is the preliminary stage $70,000 + manual data conversion $31,000 + overhead $38,000 + training $27,000 + maintenance $14,000.",
+      "followups": [
+        "What would Year 4 amortization of Fairholt be after the write-down?",
+        "Why does the Slotting module start amortizing on July 1, not April 1?",
+        "Why is the data conversion software capitalized but staff conversion time expensed?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00066.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Two different standards.** Software to be sold, leased or marketed follows **ASC 985-20**; software for the company's own use follows **ASC 350-40**. They use different milestones for when capitalization starts.\n\n**Software to be sold (ASC 985-20).**\n\n- Costs until **technological feasibility** are R&D expense. Feasibility is established on completion of a detailed program design or, where the process has none, as at Oxlade, of a **working model**.\n- From feasibility until the product is **available for general release**, the costs of producing the **product master** are capitalized: coding, testing, and the documentation and training materials that are part of the master. Advertising is never capitalized.\n- **Amortization** starts at release and each year is the **greater** of (a) the revenue ratio, current gross revenue ÷ (current + estimated future gross revenue) × unamortized cost, and (b) straight-line over the remaining estimated life. When the revenue estimate is revised, the new estimate is used from that year on.\n- At each balance sheet date, unamortized cost is compared with **net realizable value**: estimated future gross revenue less the costs of completing and disposing of the product, including maintenance and customer support. Any excess is written off, and the written-down amount becomes the new cost basis. The write-down is not reversed.\n\n**Internal-use software (ASC 350-40), as tested through 2027.**\n\n- **Preliminary project stage** (evaluating alternatives, selecting a vendor): expense.\n- **Application development stage**, which begins once the preliminary stage is complete and management commits to funding: capitalize external direct costs, payroll of employees working directly on the project, and interest. General and administrative costs and overhead, training, and data conversion are expensed, except software bought or built to convert old data, which is capitalized.\n- **Post-implementation stage:** training and maintenance are expensed.\n- **Amortization** is straight-line from the date each module is ready for its intended use. A module that depends entirely on another module starts when both are ready.\n\nASU 2025-06 removes the project stages from ASC 350-40, but it is not effective until annual periods beginning after December 15, 2027, and Oxlade has not adopted it early, so the stage model applies.",
+      "followups": [
+        "How does technological feasibility differ from the internal-use capitalization point?",
+        "Why is amortization the greater of the revenue ratio and straight-line?",
+        "What will ASU 2025-06 change about internal-use software costs?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00066.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **Oxlade's process has no detailed program design, so it establishes technological feasibility on completion of a working model,** and the working model was done on May 31 (**Product Development Log**). Costs through May are R&D; June through December are capitalized.\n- **\"Documentation and training materials for the product master.\"** They are part of the product master and are capitalized.\n- **Release on January 1, Year 2.** Amortization starts then and covers four years.\n- **Revenue and estimates** (**Fairholt Revenue and Estimates**): $2,400,000 total estimate, $480,000 in Year 2, $540,000 in Year 3, and the revised $360,000 of future revenue. The revised estimate drives the Year 3 revenue ratio and the net realizable value.\n- **Future support costs of $150,000 and selling costs of $60,000.** They reduce net realizable value to $150,000.\n- **Management's funding commitment on March 1** (**Warehouse System Project Costs**). The January-February vendor selection is preliminary stage.\n- **Which costs qualify:** consultants, direct payroll and the conversion software are capitalized; staff data conversion, overhead, training and maintenance are expensed.\n- **The module dates:** Slotting ready April 1 but dependent on Receiving, which was ready July 1. Both amortize from July 1.\n- **Five-year straight-line life and no early adoption of ASU 2025-06.**\n\nFacts that change nothing:\n\n- **The $60,000 launch advertising.** A selling expense, in neither R&D nor capitalized cost.\n- **The cause of the revision** (a competitor's free product). Only the revised amounts matter.\n- **\"Paid in cash.\"** It sets the credit in the entry, but not any amount.\n- **The two-year remaining life after Year 3.** It would set Year 4 amortization, which is not asked.",
+      "followups": [
+        "Which facts set the start of capitalization for each project?",
+        "How do the support and selling costs affect net realizable value?",
+        "Why is the launch advertising excluded from both R&D and capitalized cost?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00066.tbs-walkthrough": 1,
+    "TBS-BAR-00066.tbs-concepts": 1,
+    "TBS-BAR-00066.tbs-key-facts": 1
+  }
+}

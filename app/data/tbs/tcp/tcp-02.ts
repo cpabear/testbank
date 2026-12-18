@@ -220,7 +220,7 @@ const pruett: TbsQuestion = {
   id: "TBS-TCP-00012",
   title: "Gift planning: basis of gifted property and choosing the asset to give",
   blueprint: "I-C",
-  skill: "Analysis",
+  skill: "Application",
   reference: "/tcp/gift-taxation/gift-taxation",
   directions: SCROLL,
   exhibits: [
@@ -394,7 +394,7 @@ const lindqvist: TbsQuestion = {
   id: "TBS-TCP-00013",
   title: "Gifts to trusts and 529 plans: present and future interests",
   blueprint: "I-C",
-  skill: "Analysis",
+  skill: "Application",
   reference: "/tcp/gift-taxation/gift-taxation",
   directions: SCROLL,
   exhibits: [
@@ -790,7 +790,7 @@ const fennimore: TbsQuestion = {
   id: "TBS-TCP-00015",
   title: "C corporation: NOL and capital loss carryovers in a draft return",
   blueprint: "II-A-1",
-  skill: "Analysis",
+  skill: "Application",
   reference: "/tcp/entity-tax-compliance/c-corporations",
   directions: SCROLL,
   exhibits: [

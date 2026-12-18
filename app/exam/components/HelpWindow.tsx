@@ -221,9 +221,10 @@ const TOPICS: Topic[] = [
     body: (
       <>
         <p>
-          Select Calc. to open the calculator. Drag it by its title bar to move it. It stays open,
-          and keeps its numbers, as you move between questions. Submitting a testlet closes it and
-          clears it, memory and tape included.
+          Select Calc. to open the calculator. Drag it by its title bar to move it. It closes when
+          you move to another question, but keeps its numbers: open it again and the display,
+          memory and tape are as you left them. Submitting a testlet closes it and clears it,
+          memory and tape included.
         </p>
         <ul>
           <li>
@@ -258,9 +259,19 @@ const TOPICS: Topic[] = [
         <p>
           While the calculator is open and selected you can also type: digits, the point, + - * /
           and %, Enter or = for =, and Backspace. Delete clears the display but keeps the operation
-          you chose. Ctrl+V pastes a number into the display, ignoring any commas; anything that
-          is not a number shows Paste Error. Ctrl+C copies the display. Close the calculator with
-          its × button or the Calculator button: Escape does not close it.
+          you chose. Close the calculator with its × button or the Calc. button: Escape does not
+          close it.
+        </p>
+        <p>
+          To paste a number, click the display first, then press Ctrl+V. Commas are ignored, and
+          anything that is not a number shows Paste Error. With the display not selected, Ctrl+V
+          does nothing.
+        </p>
+        <p>
+          To copy the number on the display, select it first: click the display and press Ctrl+A,
+          or double-click the number (a double-click leaves out a minus sign). Then press Ctrl+C.
+          Ctrl+C copies only text you have selected; with nothing selected, it leaves what you
+          copied before.
         </p>
       </>
     ),
@@ -271,9 +282,14 @@ const TOPICS: Topic[] = [
       <>
         <p>
           Select Spreadsheet to open a blank workbook for your own calculations. Nothing in it is
-          graded. Drag it by its title bar to move it, and by its lower right corner to resize it.
-          Save &amp; Close puts it away with its contents, which stay until you submit the testlet:
-          each testlet starts with a blank workbook.
+          graded. Drag it by its title bar to move it, and by any edge or corner to resize it. It
+          stays open as you move between questions, and one workbook serves every task in the
+          testlet. Save &amp; Close puts it away with its contents, which stay until you submit the
+          testlet: each testlet starts with a blank workbook.
+        </p>
+        <p>
+          As in the exam, some hotkeys have been disabled, F2 and F4 among them. Use the ways
+          described here instead.
         </p>
         <ul>
           <li>
@@ -282,18 +298,36 @@ const TOPICS: Topic[] = [
             them to it.
           </li>
           <li>
-            Press F2, or double-click, to edit a cell. Esc abandons the change. F4 switches a
-            reference between relative and absolute, as in $B$2.
+            Double-click a cell to edit it. Esc abandons the change. For an absolute reference,
+            type the $ signs yourself, as in $B$2.
           </li>
           <li>
-            Drag the small square at the corner of the selection to fill neighboring cells. Ctrl+C,
-            Ctrl+X and Ctrl+V copy, cut and paste; Ctrl+Z and Ctrl+Y undo and redo.
+            Drag the small square at the corner of the selection to fill neighboring cells, or use
+            Fill on the Home tab. Ctrl+C, Ctrl+X and Ctrl+V copy, cut and paste; Ctrl+Z and Ctrl+Y
+            undo and redo.
+          </li>
+          <li>
+            When you paste from an exhibit, check that everything you selected has come across. If
+            anything is missing, select less at a time, and copy a table apart from the text around
+            it.
+          </li>
+          <li>
+            The sheet runs from A1 to T200. Ctrl+End and Ctrl+arrow go to the edge of the sheet, not
+            to the end of your data, so select a column of numbers with the mouse or Shift+arrow.
+          </li>
+          <li>
+            Insert Function, beside the formula bar or on the Formulas tab, lists the functions.
+            Choose one, and the Function Arguments dialog asks for each of its arguments.
+          </li>
+          <li>
+            Select cells holding numbers to see their Average, Count and Sum in the status bar at
+            the bottom of the window.
           </li>
           <li>
             The tabs along the top hold the commands: Home for formatting, conditional formats,
-            tables and filters; Formulas for functions and defined names; Data for sorting,
-            validation, Text to Columns, grouping and subtotals; View for zoom and frozen panes.
-            Right-click a cell, a row or column heading, or a sheet tab for more.
+            table styles and filters; Insert for tables; Formulas for functions and defined names;
+            Data for sorting, validation, Text to Columns, grouping and subtotals; View for zoom and
+            frozen panes. Right-click a cell, a row or column heading, or a sheet tab for more.
           </li>
           <li>
             To name a range, select it, right-click and choose Define Name. Use the name in a

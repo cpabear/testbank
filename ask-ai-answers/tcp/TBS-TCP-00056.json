@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00056",
+  "hash": "0c73c1f52463",
+  "answers": [
+    {
+      "id": "TBS-TCP-00056.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Read the memo once, then take the passages in order. The **Client Facts** give each organization's receipts, assets and dates, the **Kettle River Support** schedule drives the percentage, the **Hollander** exhibit drives the excise tax, and the **Filing Thresholds and Rates** state every limit you need.\n\n**Passage 1, Meadowsweet.** **Original text.** Form 1023-EZ needs projected gross receipts of $50,000 or less in each of the current and next two years and assets of $250,000 or less. Meadowsweet's largest year is $46,000 and its assets are $12,000. The test is year by year, not the three-year total.\n\n**Passage 2, Ospreyfield's form.** Choose **\"must use the full Form 1023, because its projected gross receipts exceed $50,000 in 2027 and 2028.\"** The 2026 projection qualifies, but $68,000 and $95,000 do not.\n\n**Passage 3, deadline.** Choose **May 31, 2028.** The 27 months run from the end of the month of formation, February 28, 2026, not from February 9.\n\n**Passage 4, Kettle River's return.** Choose **Form 990, because its year-end assets were $500,000 or more.** Form 990-EZ requires both receipts under $200,000 and assets under $500,000; the $540,000 of assets fails.\n\n**Passage 5, public support.** Choose **41.50%.**\n\n| Item | Total support | Public support |\n|---|---:|---:|\n| Founder | $300,000 | $16,000 |\n| Hollander (private foundation) | 150,000 | 16,000 |\n| Ashwin County | 90,000 | 90,000 |\n| Individuals (each under $16,000) | 210,000 | 210,000 |\n| Interest and dividends | 50,000 | 0 |\n| Total | 800,000 | 332,000 |\n\nThe 2% limit is 2% × $800,000 = $16,000. The $60,000 gain is left out of total support. $332,000 ÷ $800,000 = 41.50%. The draft's 58.25% counted the foundation grants in full.\n\n**Passage 6, status.** **Original text.** 41.50% is at least 33⅓%, so Kettle River is publicly supported.\n\n**Passage 7, Wilder Commons.** Choose **Form 990-N**, because ($38,000 + $52,000 + $44,000) ÷ 3 = $44,667 is $50,000 or less. One year over $50,000 does not matter.\n\n**Passage 8, excise tax.** Choose **$1,668.** Net investment income = $90,000 + $28,000 + ($30,000 - $10,000) - $18,000 = $120,000, and 1.39% of that is $1,668. The draft's $1,918 left out the fees.\n\n**Passage 9, Kettle River and the tax.** **Delete.** The excise tax falls only on private foundations' own investment income. A grant is not taxable to a public charity, and grants are not deductible by the foundation.",
+      "followups": [
+        "What would Kettle River's percentage be if the Hollander grants were unusual grants?",
+        "When would Ospreyfield's exemption start if it filed in July 2028?",
+        "How would the answer for Wilder Commons change if 2026 receipts were $62,000?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00056.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Applying for exemption.** A §501(c)(3) organization must apply to be recognized. The full **Form 1023** is always available. The streamlined **Form 1023-EZ** is for small organizations: actual gross receipts of $50,000 or less in each of the past three years, projected gross receipts of $50,000 or less in each of the current and next two years, and total assets of $250,000 or less. Each year is tested separately.\n\n**The 27-month rule.** An application filed within 27 months after the end of the month in which the organization was formed is effective back to the date of formation. Count from the last day of the formation month.\n\n**Annual returns.** The return depends on size:\n\n- **Form 990-N**, the e-postcard, if gross receipts are normally $50,000 or less. For an organization at least three years old, \"normally\" means the average of the return year and the two before it.\n- **Form 990-EZ** if gross receipts are under $200,000 and year-end assets are under $500,000. Both tests must be met.\n- **Form 990** otherwise.\n- **Form 990-PF** for every private foundation, whatever its size.\n\n**Public charity or private foundation.** A §501(c)(3) organization is a private foundation unless it qualifies as a public charity. Under the public support test, it must normally receive at least 33⅓% of its total support from the public, over a five-year computation period. Support from governmental units and other publicly supported charities counts in full. Contributions from any other person, including individuals, companies and private foundations, count only up to 2% of total support. Investment income is in total support but is not public support, and gains from selling capital assets are left out entirely. So a few large donors can be accommodated, but they count only up to the 2% cap.\n\n**The excise tax on net investment income.** A private foundation pays 1.39% of its net investment income: interest, dividends, rents and royalties, plus net capital gains (a net capital loss is not deductible and does not carry over), less the expenses of earning that income. Contributions received are not investment income, and grants paid are not deductions. Public charities do not pay this tax.",
+      "followups": [
+        "Why are private foundation grants capped at 2% while government grants count in full?",
+        "What is the 10% facts and circumstances test?",
+        "What penalties apply if an organization fails to file for three years?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00056.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the memo:\n\n- **Meadowsweet's projections of $18,000, $34,000 and $46,000 and assets of $12,000** (Client Facts). Every year is within $50,000, so Form 1023-EZ is available.\n- **Ospreyfield's projections of $68,000 for 2027 and $95,000 for 2028.** Either one rules out Form 1023-EZ.\n- **Ospreyfield formed February 9, 2026.** The 27 months run from February 28, 2026, to May 31, 2028.\n- **Kettle River's $540,000 of assets on December 31, 2026.** The asset test, not the $186,000 of receipts, sends it to Form 990.\n- **Kettle River's support schedule** (Kettle River Support): the founder's $300,000 and Hollander's $150,000 are each capped at $16,000; the county's $90,000 and the individuals' $210,000 count in full; the $50,000 of investment income is only in the denominator.\n- **\"None of whom gave more than $6,000.\"** Every individual gift is under the $16,000 cap, so all $210,000 counts.\n- **The $60,000 gain on donated stock.** Left out of total support altogether; including it gives the 38.88% distractor.\n- **Wilder Commons' receipts of $38,000, $52,000 and $44,000.** Their $44,667 average makes it a 990-N filer.\n- **Hollander's dividends, interest, $30,000 gain, $10,000 loss and $18,000 of fees** (Hollander exhibit). They give $120,000 of net investment income.\n- **The 1.39% rate and the 2% and 33⅓% thresholds** (Filing Thresholds and Rates).\n\nFacts that change nothing:\n\n- **Hollander's $400,000 of contributions received.** Not investment income; adding them gives the $7,228 distractor.\n- **Hollander's $150,000 of grants paid.** Not deductible in computing net investment income, and not taxable to Kettle River.\n- **Wilder Commons' $70,000 of assets.** Form 990-N has no asset test.\n- **Kettle River's 2018 recognition date.** Its status is tested on the five-year period, not on when it was recognized.",
+      "followups": [
+        "Would Kettle River still pass if the founder had given $500,000?",
+        "Why is the $10,000 loss deductible against the $30,000 gain here?",
+        "Does Meadowsweet's August formation date affect its 27-month deadline?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00056.tbs-walkthrough": 1,
+    "TBS-TCP-00056.tbs-concepts": 1,
+    "TBS-TCP-00056.tbs-key-facts": 1
+  }
+}

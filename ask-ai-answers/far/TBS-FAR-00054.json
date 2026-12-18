@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00054",
+  "hash": "10ec82e93567",
+  "answers": [
+    {
+      "id": "TBS-FAR-00054.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Start from the physical count, $684,300, and ask of each item: is it Ardley's at December 31, and was it counted?\n\n**Part 1**\n\n- **Pavia tile in bay 13: -$41,600.** Ardley is the consignee; Pavia keeps title until the tile is sold. It was counted, so remove it.\n- **Lakeshore boxes: +$17,600.** Ardley is the consignor and still owns the 500 - 180 = 320 unsold boxes. Freight to put them where they will be sold is part of their cost: $1,500 ÷ 500 = $3 a box. 320 × ($52 + $3) = $17,600.\n- **Durango (RR-6107): +$36,800.** FOB shipping point, shipped December 28: Ardley's in transit, not counted.\n- **Ostrava (RR-6108): 0.** FOB destination, arrived January 3: still the supplier's, and not counted. The early purchase entry is a purchases error, not a count error.\n- **Fairmont (BL-3391): +$27,400.** FOB destination, delivered January 2: still Ardley's at year-end but already out of the warehouse.\n- **Kittredge (BL-3394): 0.** FOB shipping point, shipped December 31: the customer's.\n- **Inventory: $724,500.** $684,300 - $41,600 + $17,600 + $36,800 + $27,400.\n- **Cost of goods sold: $4,211,000.** Correct purchases first: $4,215,600 + $36,800 - $18,900 = $4,233,500. Then $702,000 + $4,233,500 - $724,500 = $4,211,000.\n\n**Part 2: the Marchetti commitment**\n\nSplit the 40,000 square feet. The 10,000 sold to Brightline at $9.40 (less $0.60 of other costs, $8.80) are protected by a firm sales contract above the $6.50 cost, so no loss. The other 30,000 are exposed.\n\n**Entry 1, December 31, Year 2**\n\n| Account | Debit | Credit |\n|---|---|---|\n| Loss on purchase commitment | 27,000 | |\n| Estimated liability on purchase commitment | | 27,000 |\n\n30,000 × ($6.50 - $5.60) = $27,000, at the balance sheet date price. The February price is not used.\n\n**Entry 2, March 10, Year 3**\n\n| Account | Debit | Credit |\n|---|---|---|\n| Inventory | 227,000 | |\n| Estimated liability on purchase commitment | 27,000 | |\n| Loss on purchase commitment | 6,000 | |\n| Cash | | 260,000 |\n\nCash is 40,000 × $6.50 = $260,000. Inventory: 10,000 × $6.50 = $65,000 for the protected tile plus 30,000 × $5.40 = $162,000 for the rest. The liability is used up, and the further $0.20 decline on 30,000 square feet is a Year 3 loss.",
+      "followups": [
+        "Why is the Lakeshore freight included in inventory cost?",
+        "What would the December 31 loss be if no firm sales contract existed?",
+        "How would the Durango error affect Year 2 net income if left uncorrected?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00054.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**What belongs in ending inventory.** Inventory is the goods the entity owns, wherever they are. That reaches goods in transit to it under **FOB shipping point** (title passed at shipment) and goods it shipped under **FOB destination** that have not arrived. It excludes goods held for others, such as consigned goods on its premises.\n\n**Consignments.** The **consignor** keeps title until the consignee sells to a third party, so it keeps consigned goods in its inventory, at cost plus the costs of getting them to the point of sale, such as freight to the consignee. The **consignee** never records the goods as inventory; it earns a commission when it sells them.\n\n**Periodic system arithmetic.** Under a periodic system, cost of goods sold is beginning inventory plus net purchases (including freight-in) less ending inventory. Two different errors hide in a cutoff problem: errors in the **count** (goods owned but not counted, or counted but not owned) and errors in **recorded purchases** (purchases booked in the wrong year). Both change cost of goods sold, so fix each one separately.\n\n**Losses on purchase commitments.** A noncancelable commitment to buy at a fixed price is an executory contract, but when the market price falls below the contract price, a loss is recognized in the period of the decline, with an estimated liability. The loss is measured at the balance sheet date. It is not recognized for quantities protected by firm, noncancelable sales contracts at prices that recover the cost, since no loss will be realized on them. When the goods are received, the protected part goes into inventory at the contract price; the unprotected part is recorded at the current market price, the liability is cancelled, and any further decline is a loss in the period it occurs. A recovery after a loss has been recognized is recorded as a gain only up to the loss previously recognized.\n\n**Why the balance sheet date price.** The commitment is measured like inventory on hand: at the reporting date. A later price is information about later periods, not a condition that existed at year-end.",
+      "followups": [
+        "When is a recovery on a purchase commitment recognized as a gain?",
+        "How does a consignee report sales of consigned goods?",
+        "Why does a count error affect two years of income?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00054.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Pavia keeps title \"until Ardley sells the tile\"; 1,600 cartons in bay 13** (Consignment Arrangements): Ardley is the consignee, so $41,600 comes out of the count.\n- **500 Lakeshore boxes, 180 sold, $52 cost, $1,500 freight** (Consignment Arrangements): 320 boxes at $55 belong in Ardley's inventory.\n- **FOB terms and dates** (Shipments in Transit): Durango (FOB shipping point, shipped December 28) and Fairmont (FOB destination, delivered January 2) are Ardley's at year-end; Ostrava and Kittredge are not.\n- **\"Goods that had left the warehouse before the count, and goods that had not yet arrived, were not counted\"** (Physical Count and Ledger Data): so Durango and Fairmont are added, and nothing in transit was double-counted.\n- **\"Purchase recorded Dec. 30, Year 2\"** for Ostrava and **\"Jan. 4, Year 3\"** for Durango (Shipments in Transit): the purchases figure needs both corrections for cost of goods sold.\n- **Contract 40,000 sq ft at $6.50; December 31 price $5.60** (Memo on Purchase Commitment): sets the Year 2 loss.\n- **Firm sale of 10,000 sq ft at $9.40, $0.60 other costs** (Memo on Purchase Commitment): those 10,000 are protected.\n- **March 10 price $5.40** (task): sets the Year 3 loss and the inventory cost of the unprotected part.\n\n**Facts that change nothing**\n\n- **February 4 price of $5.50**: after the balance sheet date, so it does not measure the Year 2 loss.\n- **Kittredge sale recorded December 31**: correct, and the goods were rightly not counted.\n- **Commission rates of 20% and 15%**: affect the sales, not inventory.\n- **Statements issued February 12**: frames the period but does not pull the February price into Year 2.\n\n**Traps**\n\n- Leaving the $3 a box of freight out of the Lakeshore goods ($16,640).\n- Applying the decline to all 40,000 square feet ($36,000).",
+      "followups": [
+        "How would Ostrava's early purchase entry affect Year 2 cost of goods sold?",
+        "What if the Brightline sale price were below Ardley's cost plus other costs?",
+        "Would the answer change if Ardley used a perpetual system?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00054.tbs-walkthrough": 1,
+    "TBS-FAR-00054.tbs-concepts": 1,
+    "TBS-FAR-00054.tbs-key-facts": 1
+  }
+}

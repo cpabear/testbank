@@ -1,0 +1,47 @@
+{
+  "question": "TBS-AUD-00069",
+  "hash": "0b47a7b04c27",
+  "answers": [
+    {
+      "id": "TBS-AUD-00069.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Set up the evaluation from the *Materiality and Firm Policy* exhibit: materiality **$200,000**, clearly trivial **$10,000**, and a policy that tests both the **Year 2 income effect** and the **cumulative effect on net assets**. Then take each finding in the *Audit Findings* exhibit.\n\n**Part 1**\n\n- **M1, unrecorded freight:** known from invoices. **Factual misstatement.** Overstates income and net assets $38,000.\n- **M2, inventory pricing:** an estimate of errors in the untested items. **Projected misstatement.**\n- **M3, allowance:** management's $310,000 is outside the $360,000 to $430,000 range. **Judgmental misstatement.**\n- **M4, warehouse wages in SG&A:** a wrong line, known with certainty. **Factual misstatement** (classification), which changes no total and is judged qualitatively.\n- **M5, $3,000 subscription:** below $10,000. **Clearly trivial; not accumulated.**\n- **P1 and P2:** both **Uncorrected prior-period misstatement that still affects Year 2.** P1 hits Year 2 income; P2 still sits in the balance sheet. P1's balance sheet effect is gone by year end, but its income effect is not, so the \"no remaining effect\" option does not fit it.\n\n**Part 2**\n\n1. **M2:** $12,000 ÷ $480,000 = 2.5%; $3,840,000 × 2.5% = $96,000; less the $12,000 corrected = **$84,000**.\n2. **M3:** nearest end of the range, $360,000 less $310,000 = **$50,000**.\n3. **Year 2 income:** M1 $38,000 + M2 $84,000 + M3 $50,000 less P1 $70,000 = **$102,000** overstatement. P1 is subtracted because the Year 1 bonuses landed in Year 2 expense.\n4. **Net assets at December 31, Year 2:** $38,000 + $84,000 + $50,000 + P2 $45,000 = **$217,000**. P1 has reversed and is excluded.\n\n**Part 3**\n\n- **Material?** $217,000 exceeds $200,000, so yes under the policy, even though $102,000 does not. Answer: **Material, because the cumulative effect on net assets exceeds materiality, though the income effect does not.**\n- **Inventory pricing:** for a projected misstatement, the auditor may ask management to examine the population and correct what it finds, then performs further procedures to see whether misstatements remain. Answer: **Ask management to examine the pricing of the inventory population and correct the misstatements found.**\n- **Those charged with governance:** Answer: **The uncorrected misstatements, including the Year 1 effects, their effect on the opinion, and a request to correct them.**\n- **Opinion if nothing is corrected:** material, confined to a few accounts and only modestly above materiality. Answer: **Qualified opinion, because the misstatements are material but not pervasive.**\n\n**Part 4** (*Control Deficiencies*)\n\n1. **Freight accrual:** no control, potential $420,000 above materiality. **Material weakness.** This year's $38,000 does not lower severity.\n2. **Standard costs:** material misstatement not reasonably possible, but worth the board's attention. **Significant deficiency.**\n3. **Deposit log:** an effective bank reconciliation compensates, and any error would be small. **Deficiency that is neither a significant deficiency nor a material weakness.**",
+      "followups": [
+        "What if management corrected the freight misstatement only?",
+        "How would the answer change if P2's obsolete items had been sold in Year 2?",
+        "Why is the allowance misstatement not measured to the midpoint of the range?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-AUD-00069.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Kinds of misstatements (AU-C 450).** A **factual** misstatement is certain. A **judgmental** misstatement comes from a difference in judgment about an estimate; when the auditor has a range, it is measured from management's amount to the nearest end of the range, because any amount inside the range is reasonable. A **projected** misstatement is the auditor's best estimate of errors in a population, extrapolated from a sample. Misstatements below the clearly trivial threshold are not accumulated.\n\n**Projecting a sample.** With the ratio method, the error rate in the sample is applied to the population. If management corrects the errors found in the sample, the uncorrected projection is the total projection less what was corrected. The auditor may then ask management to examine the population and correct what it finds, rather than book the projection as if it were a known amount, and then performs further procedures to see whether misstatements remain.\n\n**Prior-period misstatements.** Uncorrected misstatements from earlier years affect the current evaluation. Some reverse in the current year and distort current income (an understated accrual becomes current expense); others stay in the balance sheet until corrected (an understated reserve for items still on hand). Firms commonly evaluate both the income effect and the cumulative balance sheet effect, and treat the misstatements as material if either measure is material. AU-C 450 requires the auditor to consider prior-period effects, and AU-C 260 requires communicating them to those charged with governance.\n\n**Classification misstatements.** Moving an amount between lines does not change income or net assets, so it is not added to those totals. It is judged qualitatively: covenants, key ratios, trends and subtotals.\n\n**Communicating.** The auditor asks management to correct all accumulated misstatements, communicates uncorrected ones to those charged with governance with their effect on the opinion (material ones individually) and asks for correction, and obtains a written representation that management believes the uncorrected misstatements are immaterial, with the summary attached. If they are material and remain uncorrected, the opinion is qualified or adverse depending on pervasiveness.\n\n**Control deficiencies (AU-C 265).** Severity depends on the **likelihood** and **magnitude** of the misstatement that **could** occur, not on whether one did. A material weakness is a reasonable possibility of a material misstatement not being prevented or detected on time; a significant deficiency is less severe but merits the attention of those charged with governance. Compensating controls can lower severity. Both are communicated in writing.",
+      "followups": [
+        "What is the difference between the rollover and iron curtain approaches?",
+        "When can a classification misstatement above materiality be immaterial?",
+        "What must the AU-C 265 written communication include?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-AUD-00069.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Materiality $200,000 and clearly trivial $10,000** (Materiality and Firm Policy). The two thresholds; M5's $3,000 drops out.\n- **\"If the total is material under either measure\"** (firm policy). The reason $217,000 controls even though $102,000 does not.\n- **\"The uncorrected projected misstatement is the projection less any misstatements in the sample that management has corrected\"** (policy). Gives $96,000 less $12,000.\n- **Population $3,840,000, sample $480,000, errors $12,000** (M2). The projection inputs.\n- **Range of $360,000 to $430,000 against $310,000** (M3). Nearest end gives $50,000.\n- **\"Gross margin is 31.2% as reported and 30.6% if corrected. No covenant, bonus or other agreement refers to gross margin\"** (M4). Keeps M4 out of the totals and supports judging it immaterial.\n- **\"Charged to Year 2 expense\"** (P1). Understates Year 2 income by $70,000, with no year-end balance effect.\n- **\"The same obsolete items are still on hand, and the reserve has not been changed\"** (P2). Keeps $45,000 in net assets with no Year 2 income effect.\n- **\"Freight unbilled at a busy year end could reach $420,000\"** (deficiency 1). Potential above materiality, so a material weakness.\n- **\"The team does not consider a material misstatement of inventory reasonably possible\" and \"important enough to merit the attention\"** (deficiency 2). The definition of a significant deficiency.\n- **\"The monthly bank reconciliation, which the team tested and found effective\"** (deficiency 3). A compensating control.\n\n**Facts that change nothing**\n\n- **Performance materiality of $150,000.** Used in planning; the evaluation compares totals with overall materiality.\n- **$260,000 exceeding $200,000** (M4). Size alone does not make a classification error material.\n- **\"Ignore income taxes.\"** Simplifies the arithmetic; no answer depends on it.\n- **The $38,000 actual freight misstatement** for deficiency 1. Severity rests on what could happen.",
+      "followups": [
+        "What if the bank reconciliation had not been tested?",
+        "Would the conclusion change if materiality were $220,000?",
+        "Does a material weakness change the opinion on the financial statements?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-AUD-00069.tbs-walkthrough": 1,
+    "TBS-AUD-00069.tbs-concepts": 1,
+    "TBS-AUD-00069.tbs-key-facts": 1
+  }
+}

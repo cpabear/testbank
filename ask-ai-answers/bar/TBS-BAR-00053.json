@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00053",
+  "hash": "0e194d58b58e",
+  "answers": [
+    {
+      "id": "TBS-BAR-00053.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Work each part with COSO's 2017 framework, *Enterprise Risk Management: Integrating with Strategy and Performance*: five components, twenty principles, five risk responses, and a short list of terms.\n\n**Part 1: Components** (from the **Notes on ERM Activities**)\n\n| Activity | Principle | Component |\n| --- | --- | --- |\n| 1. Audit committee charter amended for ERM oversight | Board risk oversight (1) | **Governance and Culture** |\n| 2. Meal kits compared with two other strategies against appetite | Evaluating alternative strategies (8) | **Strategy and Objective-Setting** |\n| 3. Heat map and ranking of risks | Assessing severity, prioritizing (11, 12) | **Performance** |\n| 4. Effect of the dairy acquisition assessed | Assessing substantial change (15) | **Review and Revision** |\n| 5. Risk system and dashboard | Leveraging information and technology (18) | **Information, Communication, and Reporting** |\n| 6. Food safety hiring criteria and certification | Attracting, developing, and retaining capable individuals (5) | **Governance and Culture** |\n\nActivity 6 is the trap: training sounds like a response to a risk, but building a capable workforce is a Governance and Culture principle. Control Environment and Monitoring Activities are components of COSO's internal control framework, not of ERM, so they are never correct here; they are the near misses for activities 1 and 4.\n\n**Part 2: Risk responses** (from the **Risk Register**)\n\n- **R-1, diesel futures on 70% of fuel:** hedging passes the price risk to a counterparty, so **Share**.\n- **R-3, Canadian dollar at 3% of purchases:** no action, within the 10% limit, so **Accept**.\n- **R-4, stopped distributing tobacco:** exiting the activity, so **Avoid**.\n- **R-5, $12,000,000 meal-kit launch within appetite:** taking on more risk for better performance, so **Pursue**.\n\n**Reduce** is the one response not used. The register's R-2 (backups, multifactor authentication and training) and R-6 (a second distribution center) are reductions, because they lower likelihood or impact inside the company, but Part 2 does not ask about them.\n\n**Part 3: Terms** (from the **Risk Appetite Statement and Limits** and the register)\n\n| Item | Term | Why |\n| --- | --- | --- |\n| Board's moderate risk for 6% to 9% growth | **Risk appetite** | Broad, entity-wide, set by the board |\n| Fuel cost per mile within 8% of plan | **Tolerance** | Specific, measurable range set by management |\n| About $45,000,000 of losses Ashby could absorb | **Risk capacity** | The most risk the entity can bear |\n| Ransomware rated after the action taken | **Residual risk** | What remains after the response |\n\nThe ransomware rating before any action would be the inherent risk, the one option not used.\n\n**Exam technique:** for responses, ask \"did the company stop, act, transfer, do nothing, or take on more?\" For components, match the activity to its principle number first.",
+      "followups": [
+        "How would buying cyber insurance for the ransomware risk be classified?",
+        "Which principles belong to the Review and Revision component?",
+        "How does risk capacity limit the board's risk appetite?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00053.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests COSO's 2017 enterprise risk management framework, which treats risk as part of setting and carrying out strategy rather than a separate compliance exercise.\n\n**The five components and twenty principles.**\n\n| Component | Principles | What it covers |\n| --- | --- | --- |\n| Governance and Culture | 1-5 | Board risk oversight, operating structures, desired culture, core values, capable individuals |\n| Strategy and Objective-Setting | 6-9 | Business context, risk appetite, alternative strategies, business objectives |\n| Performance | 10-14 | Identifying, assessing, and prioritizing risk, responses, portfolio view |\n| Review and Revision | 15-17 | Substantial change, reviewing risk and performance, improvement |\n| Information, Communication, and Reporting | 18-20 | Information and technology, communicating risk, reporting |\n\nClassifying an activity is easiest through its principle. Board oversight and people are governance; choosing among strategies is strategy-setting; heat maps and responses are performance; reacting to a major change is review; data systems and reports are information.\n\nDo not mix up COSO's two frameworks. The 2013 internal control framework has different components: control environment, risk assessment, control activities, information and communication, and monitoring activities. In the ERM framework the nearest counterparts are Governance and Culture and Review and Revision, but the internal control names are not ERM components.\n\n**The five risk responses.**\n\n- **Accept:** take no action because the risk is within appetite.\n- **Avoid:** exit the activity that creates the risk.\n- **Pursue:** accept more risk to achieve better performance.\n- **Reduce:** act to lower the likelihood or impact.\n- **Share:** transfer part of the risk to another party, by insurance, hedging, or outsourcing.\n\nTwo pairs are often confused. Hedging is **share**, not reduce, because a counterparty takes on the price risk. And **pursue** differs from accept: accepting leaves an existing exposure alone, while pursuing deliberately takes on more risk for more reward.\n\n**Appetite, tolerance, and capacity.** Risk appetite is the board's broad statement of the types and amount of risk the entity will accept in pursuit of value. Management translates it into **tolerances**, specific measurable ranges of acceptable variation around individual objectives, such as a limit on fuel cost per mile or on foreign-currency purchases. Risk capacity is the most risk the entity could absorb before abandoning its strategy, the outer boundary for both.\n\n**Inherent and residual risk.** Inherent risk is the risk before management acts; residual risk is what remains after the response. A response succeeds when residual risk falls within tolerance at a sensible cost, as Ashby's ransomware controls bring the rating from high and high to low and medium.",
+      "followups": [
+        "Why is hedging classified as sharing a risk rather than reducing it?",
+        "How should management choose between reducing and sharing a risk?",
+        "What is the portfolio view of risk in the Performance component?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00053.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **The audit committee charter amendment and quarterly meetings** (Notes, item 1). Board oversight is principle 1, Governance and Culture.\n- **\"Compared it with two other strategies... and judged how each would fit the board's appetite\"** (item 2). Evaluating alternative strategies is Strategy and Objective-Setting.\n- **\"Rated for likelihood and impact and plotted on a heat map\"** (item 3). Assessing severity is Performance.\n- **\"After Ashby bought a dairy distributor... we assessed whether the acquisition had changed the company's risk profile\"** (item 4). A substantial change triggers Review and Revision.\n- **The dashboard pulling in fuel, supplier and system data** (item 5). Information and technology belong to Information, Communication, and Reporting.\n- **Hiring criteria and a certification program** (item 6). Developing and retaining capable people is a Governance and Culture principle.\n- **The \"Action taken\" column of the Risk Register.** Futures (share), none (accept), stopped distributing (avoid), approved launch (pursue).\n- **\"The board concluded that the added risk is within its appetite\"** (R-5). It marks the launch as pursue, not accept.\n- **Board statement versus management limits.** The board's statement is the appetite; the 8% fuel limit is a tolerance.\n- **\"Rated low likelihood and medium impact after the action taken\"** (R-2). That rating is the residual risk.\n\nFacts that are there to distract:\n\n- **The \"no appetite for food safety risk\" sentence.** It helps define appetite but no row asks about it.\n- **The 24-hour downtime limit.** It is another tolerance, not one the task asks you to classify.\n- **Fuel at 9% of operating costs.** It describes the size of the risk, not the type of response.\n- **R-6, the Dayton distribution center.** Its second center is a reduction, but no row asks about it; R-2's controls matter only for the residual risk in Part 3.",
+      "followups": [
+        "Would dropping the meal-kit plan entirely be avoid or accept?",
+        "Is the 10% foreign-currency limit an appetite or a tolerance?",
+        "How would outsourcing deliveries to a logistics firm be classified?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00053.tbs-walkthrough": 1,
+    "TBS-BAR-00053.tbs-concepts": 1,
+    "TBS-BAR-00053.tbs-key-facts": 1
+  }
+}

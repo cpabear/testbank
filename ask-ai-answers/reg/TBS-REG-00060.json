@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00060",
+  "hash": "124ed677bb20",
+  "answers": [
+    {
+      "id": "TBS-REG-00060.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The **Client Organizations** exhibit decides each type of exemption, the **2026 Financial Data** and **Annual Return Requirements** decide the return, and the foundation's activity table and the **Orsini Payments** exhibit drive Part 2.\n\n**Part 1: type and annual return**\n\n- **Larkhaven Literacy Project: (c)(3) public charity; Form 990-EZ.** Educational, supported by about 900 donors and a county grant. Gross receipts $164,000 < $200,000 and assets $410,000 < $500,000. Too large for Form 990-N.\n- **Orsini Family Foundation: (c)(3) private foundation; Form 990-PF.** Funded and controlled by one family, makes grants. Every private foundation files Form 990-PF, so its small size ($116,500 receipts, $460,000 assets) does not matter.\n- **Bayside Neighbors Alliance: (c)(4) social welfare organization; Form 990-N.** Its main activity is lobbying, which a (c)(3) cannot do substantially but a (c)(4) can do without limit. It does not support candidates, so it is not a §527 organization. Receipts were $57,000 in 2026, but the three-year average is ($38,000 + $44,000 + $57,000) ÷ 3 = $46,333, which is $50,000 or less.\n- **Tri-County Roofing Contractors Association: (c)(6) business league; Form 990.** A trade association; $640,000 of receipts rules out Form 990-EZ.\n- **Pinecrest Racquet Club: (c)(7) social club; Form 990.** Receipts of $185,000 pass the $200,000 test, but $1,900,000 of assets fails the $500,000 test.\n- **Grace Fellowship Church: (c)(3) public charity; no annual return required.** Churches are public charities by definition and are excused from filing.\n\n**Part 2: amounts**\n\n- **Foundation excise tax: 278.** Net investment income: $7,500 interest + $11,000 dividends + $4,500 net capital gain - $3,000 investment fees = $20,000. × 1.39% = **$278**. The $60,000 of contributions received, the $38,000 of gross proceeds and the $41,000 of grants are not part of the base.\n- **Orsinis' charitable deduction: 63,820.** Count $60,000 to the foundation, $5,000 to Larkhaven, the dinner tickets less their value, $500 - $180 = $320, and $3,000 to the church: $68,320. Exclude club dues (personal), the Bayside gift (a (c)(4) is not a charity), the Tri-County dues (a business expense on Schedule C) and Gina's tutoring time (services are never deductible). Neither the 30% limit for the foundation gift ($270,000) nor the 60% limit is reached. Less the floor, 0.5% × $900,000 = $4,500: **$63,820**.",
+      "followups": [
+        "When is Pinecrest Racquet Club's Form 990-T due, and what does it report?",
+        "How much of Dante's Tri-County dues is deductible on Schedule C?",
+        "What would happen if Larkhaven's total assets rose to $520,000?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00060.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Types of exempt organizations**\n\n| Section | Type | Donor deduction? |\n|---|---|---|\n| 501(c)(3) | Charitable, educational, religious | Yes |\n| 501(c)(4) | Social welfare; may lobby without limit | No |\n| 501(c)(6) | Business leagues, trade associations | No, but dues may be a business expense, less the lobbying share |\n| 501(c)(7) | Social and recreational clubs | No |\n| 527 | Political organizations | No |\n\n**Public charity or private foundation**\n\nEvery (c)(3) organization is presumed a private foundation unless it qualifies as a public charity. Churches, schools and hospitals qualify by their nature; others qualify through broad public support. A foundation funded and controlled by one family is a private foundation and pays a **1.39% excise tax on net investment income**: interest, dividends and net capital gains, less the expenses of producing them. Contributions received and grants paid do not enter the base.\n\n**The Form 990 series**\n\n| Return | Who files |\n|---|---|\n| Form 990-N | Gross receipts normally $50,000 or less (three-year average, including the current year) |\n| Form 990-EZ | Gross receipts under $200,000 **and** total assets under $500,000 |\n| Form 990 | Every other non-foundation exempt organization |\n| Form 990-PF | Every private foundation |\n| None | Churches and their integrated auxiliaries |\n\nForm 990-T is separate: it reports unrelated business income of $1,000 or more. Returns are due on the 15th day of the 5th month after year-end.\n\n**Donors' deductions in 2026**\n\n- Cash to public charities is deductible up to 60% of AGI; cash to private nonoperating foundations up to 30%.\n- A quid pro quo payment counts only to the extent it exceeds the value received.\n- The value of services is never deductible.\n- From 2026 an itemizer deducts gifts only above **0.5% of AGI** under the One Big Beautiful Bill Act.",
+      "followups": [
+        "What public support test must a charity meet to avoid private foundation status?",
+        "Why are a social club's nonmember rentals unrelated business income?",
+        "Can a private foundation become a public charity later?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00060.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Purpose and support columns:** Larkhaven's 900 donors and county grant (public charity); the Orsini family's funding and grant-making (private foundation); Bayside's lobbying as its main activity ((c)(4)); the roofing trade association ((c)(6)); the members' tennis club ((c)(7)); the church.\n- **Larkhaven financials:** $164,000 of receipts and $410,000 of assets, both under the 990-EZ limits.\n- **Bayside receipts by year:** $38,000, $44,000, $57,000. Only the three-year average keeps it under $50,000.\n- **Pinecrest assets of $1,900,000:** the asset test alone forces Form 990.\n- **Foundation activity table:** interest, dividends, net capital gain and investment fees make up net investment income.\n- **Orsini payments:** $60,000, $5,000 and $3,000 to (c)(3) organizations, plus $500 of dinner tickets worth $90 a person.\n- **Orsini AGI of $900,000:** sets the floor at $4,500 and the limits at $270,000 and $540,000.\n\n**Facts there only to distract**\n\n- **Foundation gross receipts and assets.** They would qualify a public charity for Form 990-EZ, but not a foundation.\n- **Grace Fellowship's $410,000 of receipts.** Churches do not file, whatever their size.\n- **Tri-County's 20% lobbying share.** It affects members' business deductions, not the association's return or the Orsinis' charitable total.\n- **Gross proceeds of $38,000 and grants of $41,000.** Neither enters net investment income.\n- **Pinecrest dues, the Bayside gift and the roofing dues.** Payments to non-(c)(3) organizations are not charitable contributions.\n- **Gina's 120 hours of tutoring at $50.** The value of services is not deductible.",
+      "followups": [
+        "Could Gina deduct her mileage driving to Larkhaven to tutor?",
+        "What if Bayside's 2026 receipts had been $80,000 instead of $57,000?",
+        "Why does the 30% limit apply to the Orsinis' gift to their foundation?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00060.tbs-walkthrough": 1,
+    "TBS-REG-00060.tbs-concepts": 1,
+    "TBS-REG-00060.tbs-key-facts": 1
+  }
+}

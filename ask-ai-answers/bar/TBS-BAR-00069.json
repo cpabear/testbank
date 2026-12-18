@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00069",
+  "hash": "07c4f7a52996",
+  "answers": [
+    {
+      "id": "TBS-BAR-00069.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "**Part 1: amounts at March 1, Year 2, and at year-end**\n\n1. **Consideration transferred** (**Acquisition Terms**): cash $13,300,000 + 140,000 Wexmoor shares × $70 = $9,800,000 + the earn-out at its acquisition-date fair value, $1,100,000 = **$24,200,000**. The $420,000 of fees and the $60,000 of registration costs are not consideration.\n2. **Noncontrolling interest.** Ambrell has 1,000,000 shares; Wexmoor now owns 250,000 + 550,000 = 800,000, so 200,000 belong to others. At the $36 quoted price: **$7,200,000**. The $42 paid included a control premium that the minority shares do not have.\n3. **Gain on the previously held interest.** Remeasure the 250,000 shares to fair value: 250,000 × $36 = $9,000,000, less the $7,400,000 equity-method carrying amount = **$1,600,000** gain in earnings.\n4. **Provisional goodwill:**\n\n| Component | Amount |\n| --- | --- |\n| Consideration transferred | $24,200,000 |\n| Noncontrolling interest | 7,200,000 |\n| Fair value of previously held interest | 9,000,000 |\n| Total | 40,400,000 |\n| Less identifiable net assets (**Provisional Purchase Price Allocation**) | (30,000,000) |\n| **Goodwill** | **$10,400,000** |\n\n5. **Goodwill at December 31, Year 2.** Two items in the **Controller's Notes** are measurement period adjustments: the technology appraisal (+$600,000 of assets) and the lawsuit based on facts at the acquisition date (+$350,000 of liabilities). Net assets rise by $250,000, so goodwill falls to **$10,150,000**. The earn-out's increase does not touch goodwill.\n\n**Part 2: other items**\n\n- **$420,000 of fees:** acquisition costs are expensed: **earnings**.\n- **$60,000 of registration costs:** costs of issuing equity **reduce additional paid-in capital**.\n- **The final technology appraisal:** received within the measurement period and about facts at March 1, so it is a **measurement period adjustment** of the acquisition-date amounts and goodwill.\n- **The $300,000 rise in the earn-out's fair value:** caused by results after the acquisition. A cash earn-out is a liability remeasured at fair value through **earnings**.\n\n**Part 3: entries**\n\n1. Debit Investment in Ambrell $1,600,000; credit Gain on remeasurement of investment $1,600,000.\n2. Debit Developed technology $600,000; credit Litigation liability $350,000; credit Goodwill $250,000.",
+      "followups": [
+        "Why is the previously held interest remeasured at $36 rather than $42?",
+        "What entry records the $300,000 increase in the earn-out?",
+        "How much of the goodwill belongs to the noncontrolling interest?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00069.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**The acquisition method (ASC 805).** When an acquirer obtains control of a business, it recognizes the identifiable assets acquired and liabilities assumed at fair value, measures any noncontrolling interest at fair value, and recognizes goodwill as the excess of (a) the consideration transferred, plus (b) the fair value of the noncontrolling interest, plus (c) the fair value of any interest held before, over the identifiable net assets.\n\n**Consideration transferred** includes cash, equity issued at its fair value, and **contingent consideration** at its acquisition-date fair value. **Acquisition-related costs** (legal, advisory, valuation fees) are not consideration; they are expensed as incurred. **Costs to issue equity** follow other GAAP and reduce additional paid-in capital.\n\n**Business combinations achieved in stages.** If the acquirer held an equity interest before obtaining control, it remeasures that interest to acquisition-date fair value and recognizes the difference from its carrying amount as a gain or loss in earnings. Gaining control is treated as giving up the old investment and buying the whole business.\n\n**Noncontrolling interest at fair value.** U.S. GAAP requires the NCI to be measured at fair value, based on quoted prices for the shares not acquired where they trade in an active market. The price the acquirer paid for a controlling block usually includes a control premium the minority shares do not carry, so it is not used for the NCI.\n\n**Measurement period.** If the initial accounting is incomplete, provisional amounts are used. For up to one year after the acquisition date, the acquirer adjusts them for new information about **facts and circumstances that existed at the acquisition date**, with the offset to goodwill. Since ASU 2015-16, the adjustments are recorded in the period they are determined, without restating prior periods (with any effect on depreciation or amortization since the acquisition recorded in the same period). Events after the acquisition date are not measurement period adjustments.\n\n**Contingent consideration after the acquisition date.** Changes in fair value that result from events after the acquisition, such as meeting earnings targets, are not measurement period adjustments. A contingent consideration liability is remeasured at fair value each reporting date with changes in earnings; one classified as equity is not remeasured.",
+      "followups": [
+        "Why is gaining control treated as selling the old investment?",
+        "How did ASU 2015-16 change the recording of measurement period adjustments?",
+        "Why is a share-settled earn-out not remeasured each period?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00069.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **Share counts** (**Acquisition Terms**): 1,000,000 outstanding, 250,000 held before, 550,000 bought. Wexmoor ends with 80%; the NCI is 200,000 shares.\n- **The $36 quoted price on March 1.** It measures both the NCI and the previously held interest. The **$42 price paid** includes a control premium and applies only to the 550,000 shares bought.\n- **The $7,400,000 equity-method carrying amount.** Against $9,000,000 of fair value, it gives the $1,600,000 gain.\n- **The consideration:** $13,300,000 of cash, 140,000 shares at $70 fair value, and the earn-out at its $1,100,000 acquisition-date fair value.\n- **$30,000,000 of identifiable net assets** (**Provisional Purchase Price Allocation**), the base for goodwill.\n- **The final appraisal of $4,100,000, received November 20, Year 2,** about the technology as of March 1 (**Controller's Notes**, item 1). Within the one-year measurement period.\n- **The lawsuit loss of $350,000 \"based on facts that existed on March 1\"** (item 2). A measurement period adjustment, because the facts existed at the acquisition date.\n- **The earn-out's rise to $1,400,000 because of orders after the acquisition** (item 3). Post-acquisition performance means earnings, not goodwill.\n- **Cash settlement of the earn-out.** It makes the earn-out a liability, which is remeasured.\n\nFacts that change nothing:\n\n- **Ambrell's own carrying amount of net assets, $13,750,000.** The acquirer uses fair values.\n- **The $3,000,000 maximum earn-out and the $9,000,000 EBITDA target.** The fair values given already reflect them.\n- **The $1 par value of Wexmoor's shares.** It would split the share issue between common stock and paid-in capital, but no answer asks for that split.\n- **\"Ignore income taxes.\"** No deferred taxes enter goodwill here.",
+      "followups": [
+        "What makes the lawsuit a measurement period adjustment?",
+        "Why is Ambrell's own book value of net assets irrelevant?",
+        "Which fact keeps the earn-out increase out of goodwill?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00069.tbs-walkthrough": 1,
+    "TBS-BAR-00069.tbs-concepts": 1,
+    "TBS-BAR-00069.tbs-key-facts": 1
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "question": "TBS-BAR-00052",
+  "hash": "1a8fee347397",
+  "answers": [
+    {
+      "id": "TBS-BAR-00052.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The budgets chain together: sales drive production, production drives materials needs, and each month's desired ending inventory is the next month's beginning inventory.\n\n**Part 1: The second-quarter budgets**\n\n**Sales revenue.** The **Sales Forecast** shows a price increase on June 1.\n\n| Month | Units | Price | Revenue |\n| --- | --- | --- | --- |\n| April | 10,000 | $45 | $450,000 |\n| May | 12,000 | $45 | $540,000 |\n| June | 15,000 | $48 | $720,000 |\n| **Total** | | | **$1,710,000** |\n\n**Production.** Production = sales + desired ending finished goods (20% of next month's sales) - beginning finished goods.\n\n| | April | May | June |\n| --- | --- | --- | --- |\n| Sales | 10,000 | 12,000 | 15,000 |\n| Desired ending inventory | 2,400 | 3,000 | 2,800 |\n| Less beginning inventory | (2,000) | (2,400) | (3,000) |\n| **Production** | **10,400** | **12,600** | 14,800 |\n\nJune's ending inventory uses July's forecast of 14,000. You need June's production for May's clay purchases.\n\n**Clay purchases.** Purchases = production needs + desired ending clay (25% of next month's needs) - beginning clay.\n\n| Pounds | April | May |\n| --- | --- | --- |\n| Needed for production (× 6) | 62,400 | 75,600 |\n| Desired ending clay | 18,900 | 22,200 |\n| Less beginning clay | (14,000) | (18,900) |\n| **Purchases** | **67,300** | 78,900 |\n\nMay's cost is 78,900 × $1.50 = **$118,350**. April's beginning clay is the 14,000 pounds actually expected because of the late delivery, not the 15,600 the policy would call for.\n\n**Part 2: Flexible budget for February**\n\nVariable cost per planter: clay 6 × $1.50 = $9.00, labor 0.5 × $24 = $12.00, variable overhead $3.00, total $24.00. Check: 8,000 × $24 = $192,000 matches the static budget's variable lines.\n\n| Item | Computation | Answer |\n| --- | --- | --- |\n| Utilities | $4,000 + ($0.50 × 9,200) | **$8,600** |\n| Total costs | (9,200 × $24) + $8,600 + $18,000 + $15,000 | **$262,400** |\n| Flexible budget variance | $262,400 - $266,940 | **-4,540** (unfavorable) |\n\n**Part 3: Conclusion**\n\nThe $33,940 overrun against the static budget mixes two things: $262,400 - $233,000 = $29,400 is the cost the 1,200 extra planters should have caused, and only $4,540 is spending above what that volume allows. The correct conclusion says exactly that. Fixed costs were over by only $500, and calling the result favorable misreads the sign.\n\n**Exam technique:** lay out a column per month and carry each ending inventory forward as the next beginning inventory.",
+      "followups": [
+        "How would the cash payments for clay in May be computed from these budgets?",
+        "Why does the flexible budget for utilities not rise in proportion to volume?",
+        "How would a sales volume variance be computed for February?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00052.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests the **master budget's operating budgets** and the **flexible budget** used to evaluate performance.\n\n**The sequence of operating budgets.** A master budget starts with the sales forecast, because almost everything else depends on it:\n\n1. **Sales budget:** units × expected price, with any price change applied to the right months.\n2. **Production budget:** units to make = budgeted sales + desired ending finished goods - beginning finished goods.\n3. **Direct materials purchases budget:** materials to buy = materials needed for production + desired ending materials - beginning materials, then × cost per unit.\n4. Labor and overhead budgets follow from production, and the cash budget from all of them.\n\n**Inventory policies link the months.** When ending inventory is a percentage of next month's sales or production, each month's budget needs the following month's figures. That is why the forecast reaches into July: June's desired ending finished goods depend on July's sales, and May's desired ending clay depends on June's production. A month's desired ending inventory is always the next month's beginning inventory, but the very first beginning balance is whatever is actually expected, which may differ from the policy (here 14,000 pounds instead of 15,600).\n\n**Static versus flexible budgets.** A **static budget** is prepared for one planned level of activity. Comparing it with actual results at a different level mixes the effect of volume with the effect of spending. A **flexible budget** restates the budget for the actual level of activity:\n\n- Variable costs = variable rate × actual units.\n- Fixed costs stay at the budgeted amount.\n- Mixed costs keep their fixed part and flex only the variable part.\n\n**Splitting the static budget variance.** Actual costs - static budget = (flexible budget - static budget) + (actual - flexible budget). The first piece is the **volume** effect, $29,400 here, which reflects making more product, not cost control. The second is the **flexible budget variance**, $4,540 unfavorable here, which measures spending at the volume achieved. Only the second judges how well the plant controlled its costs.\n\n**What is not tested here.** The payment terms for clay belong in the cash budget, not the purchases budget, and the labor rate matters only through the flexible budget. Purchases are budgeted in pounds first and then priced; costing them requires the price per pound, not the timing of payment.",
+      "followups": [
+        "How would the cash budget use the 40% and 60% payment pattern?",
+        "What is the difference between a flexible budget and a rolling budget?",
+        "Why can a static budget variance look unfavorable when cost control was good?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-BAR-00052.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the answers:\n\n- **Monthly unit forecasts for April through July** (Sales Forecast). April through June drive revenue; May through July set ending finished goods; June's production sets May's ending clay.\n- **The price increase to $48 on June 1.** It changes June's revenue only.\n- **Ending finished goods equal to 20% of next month's sales, and 2,000 planters on March 31** (Memo on Budget Assumptions). These give production of 10,400 in April and 12,600 in May.\n- **6 pounds of clay at $1.50, ending clay equal to 25% of next month's production needs.** They drive the purchases budget.\n- **Only 14,000 pounds of clay on March 31, because of a late delivery.** The actual beginning balance, not the policy amount, is used for April.\n- **Utilities of $4,000 a month plus $0.50 a planter.** The mixed cost flexes only in its variable part.\n- **8,000 planters in the static budget and 9,200 made in February** (February Cost Report). The flexible budget uses 9,200.\n- **Actual total costs of $266,940.** Compared with the $262,400 flexible budget, they give the $4,540 unfavorable variance.\n\nFacts that are there to distract:\n\n- **The August forecast of 11,000.** No budget in the task reaches August.\n- **The payment pattern of 40% and 60%.** It belongs in the cash budget; the task asks for the cost of clay purchased, not cash paid.\n- **The plant manager's 14.6%.** It is the static budget comparison the task asks you to look past.\n- **The statement that the price increase will not change the unit forecast.** It confirms you should use the forecast as given.",
+      "followups": [
+        "What would April's clay purchases be if 15,600 pounds were on hand?",
+        "How would the answers change if ending finished goods were 25% of next month's sales?",
+        "Why does supervision stay at $18,000 in the flexible budget?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-BAR-00052.tbs-walkthrough": 1,
+    "TBS-BAR-00052.tbs-concepts": 1,
+    "TBS-BAR-00052.tbs-key-facts": 1
+  }
+}

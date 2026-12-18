@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00058",
+  "hash": "06a57c3be37f",
+  "answers": [
+    {
+      "id": "TBS-FAR-00058.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "For each contract, decide first who is financing whom, then use the matching rate and factor.\n\n**Part 1**\n\n**Quinlan**\n\n- **Adjust: Ravensworth is financing the customer.** Quinlan got the system two years before paying. Silence on interest does not matter.\n- **Revenue on January 1, Year 1: $500,000.** Discount the payment at the rate in a financing transaction with Quinlan, 8%, for two periods: $583,200 × 0.857339 = $500,000.\n- **Interest income for Year 1: $40,000.** $500,000 × 8%. The receivable reaches $540,000 at December 31, Year 1, and $583,200 a year later.\n\n**Bellweather**\n\n- **Adjust: the customer is financing Ravensworth.** Bellweather paid two years ahead, and the timing serves only to fund construction. An advance payment can contain a financing component; it does not when the timing serves another purpose, which is not the case here.\n- **Contract liability at December 31, Year 1: $265,000.** Interest accrues at Ravensworth's own 6% borrowing rate: $250,000 × 1.06. Interest expense is $15,000.\n- **Revenue on December 31, Year 2: $280,900.** $250,000 × 1.1236, the liability at delivery.\n\n**Tamsin**\n\n- **No adjustment: one year or less.** Payment is 10 months after transfer, and Ravensworth elected the practical expedient.\n- **Year 1 revenue: $180,000** on October 1.\n\n**Part 2**\n\n- **Kesterson revenue: $144,000.** Noncash consideration is measured at fair value at contract inception: 8,000 × $24.00 = $192,000. Service is provided evenly, 9 of 12 months in Year 1: $192,000 × 9/12. The December price ($27.00) is ignored for revenue, and the $210,000 standalone selling price is used only if the shares' fair value cannot be estimated.\n- **Harlan net revenue: $843,000.** The slotting fee buys nothing distinct, so all $45,000 reduces revenue. The advertising payment buys a distinct service worth $18,000, so only the $12,000 excess reduces revenue. $900,000 - $45,000 - $12,000.\n- **Advertising expense: $18,000.** The fair value of the distinct service.\n\n| Contract | Who finances | Rate | Key number |\n|---|---|---|---|\n| Quinlan | Ravensworth | 8% (customer's credit) | Revenue $500,000 |\n| Bellweather | Customer | 6% (Ravensworth's credit) | Revenue $280,900 |\n| Tamsin | Not adjusted | n/a | Revenue $180,000 |",
+      "followups": [
+        "What entries record the Bellweather contract in Year 1?",
+        "How would Quinlan revenue change if payment were due in 11 months?",
+        "What happens to the gain on the Kesterson shares after April 1?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00058.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Significant financing component.** When the timing of payment gives either party a significant benefit of financing, the transaction price is adjusted for the time value of money, so that revenue reflects the cash selling price. The financing runs either way:\n\n- **Customer pays after transfer:** the entity is lending to the customer. Revenue is the present value of the payment, and the entity recognizes **interest income** as the receivable accretes.\n- **Customer pays before transfer:** the customer is lending to the entity. The entity recognizes **interest expense** on the contract liability, and revenue at transfer includes the accreted interest.\n\nThe discount rate is the one that would be used in a separate financing transaction between the two parties at contract inception, reflecting the credit of the party receiving the financing: the customer's credit when the entity finances, the entity's own when the customer does.\n\n**When not to adjust.** As a practical expedient, an entity need not adjust if, at contract inception, it expects one year or less between transfer and payment. There is also no significant financing component when an advance payment serves another purpose, such as securing supply, or when the difference arises for reasons other than financing.\n\n**Noncash consideration.** Shares, goods or other noncash consideration are measured at **fair value at contract inception**. Later changes in fair value that come from the form of the consideration, such as a share price moving, are not revenue; they are accounted for under the guidance for that asset. Only if fair value cannot be reasonably estimated does the entity measure the consideration indirectly, by the standalone selling price of what it promised.\n\n**Consideration payable to a customer.** Cash, credits or other amounts paid to a customer reduce the transaction price, and so revenue, unless the payment is for a **distinct good or service** the customer provides. If it is, the entity accounts for the purchase as it would from any supplier, up to the fair value of what it receives; any excess reduces revenue. If fair value cannot be estimated, the whole payment reduces revenue. Slotting fees and similar payments for product placement usually buy nothing distinct.",
+      "followups": [
+        "Why does revenue include interest when the customer prepays?",
+        "When would an advance payment not create a financing component?",
+        "How is consideration payable to a customer recorded when fair value is unknown?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00058.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Quinlan obtained control January 1, Year 1; pays $583,200 on December 31, Year 2** (Contracts with Unusual Payment Terms): two years of financing by Ravensworth.\n- **8% rate \"reflecting Quinlan's credit standing\"** (same exhibit): the discount rate for Quinlan.\n- **Bellweather paid $250,000 two years before delivery; timing \"serves no other purpose\"** (same exhibit): a financing component where the customer finances Ravensworth.\n- **Ravensworth's incremental borrowing rate is 6%** (same exhibit): the accretion rate for the Bellweather liability.\n- **Tamsin: delivered October 1, pays July 31; practical expedient elected** (same exhibit): 10 months, so no adjustment.\n- **8,000 Kesterson shares at $24.00 on April 1; service evenly over 12 months** (Other Customer Arrangements): $192,000 consideration, 9/12 in Year 1.\n- **Slotting fee \"not a good or service distinct\"** (Other Customer Arrangements): the full $45,000 reduces revenue.\n- **Advertising is distinct; comparable cost $18,000** (Other Customer Arrangements): $18,000 expense, $12,000 excess against revenue.\n- **Two-period factors at 8% and 6%** (Present and Future Value Factors): 0.857339 for Quinlan, 1.06 and 1.1236 for Bellweather.\n\n**Facts that change nothing**\n\n- **\"The contract states no interest\"** for Quinlan: does not prevent an adjustment.\n- **8% rate for Tamsin**: never used, because of the expedient.\n- **Kesterson's $27.00 December price**: a change from the form of consideration, not revenue.\n- **$210,000 standalone selling price for the maintenance**: used only if the shares could not be valued.\n- **One-period factors**: needed only to check the Year 1 balances.\n\n**Traps**\n\n- Discounting Quinlan at 6%, Ravensworth's rate ($519,046).\n- Recognizing only $250,000 of revenue from Bellweather.\n- Expensing the whole $30,000 advertising payment.",
+      "followups": [
+        "Would Bellweather have a financing component if it prepaid to secure supply?",
+        "What rate applies if Quinlan's credit worsens after inception?",
+        "Why is the Kesterson share price at inception used for revenue?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00058.tbs-walkthrough": 1,
+    "TBS-FAR-00058.tbs-concepts": 1,
+    "TBS-FAR-00058.tbs-key-facts": 1
+  }
+}

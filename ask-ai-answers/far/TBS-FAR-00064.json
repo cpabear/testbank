@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00064",
+  "hash": "0683a0d67ad7",
+  "answers": [
+    {
+      "id": "TBS-FAR-00064.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Use the **Bond Indenture Summary** and the **Present Value Factors** for Part 1, and the **Term Loan Amendment** for Part 2. The debentures pay 8% semiannually and yield 6%, so every period is a half-year at 3%.\n\n**Part 1: the debentures**\n\n1. **Proceeds: 4,595,100.** $4,000,000 × 0.553676 = $2,214,704, plus the $160,000 coupon × 14.877475 = $2,380,396. Total $4,595,100, a $595,100 premium.\n2. **Interest expense, first half of Year 1: 137,853.** $4,595,100 × 3%. Premium amortized: $160,000 - $137,853 = $22,147.\n3. **Carrying amount, December 31, Year 1: 4,550,142.** June 30: $4,572,953. Second half: $4,572,953 × 3% = $137,189; amortization $22,811; $4,550,142.\n4. **Carrying amount, June 30, Year 3: 4,477,518.**\n\n| Period ended | Interest expense | Premium amortized | Carrying amount |\n| --- | --- | --- | --- |\n| June 30, Year 2 | 136,504 | 23,496 | 4,526,646 |\n| Dec. 31, Year 2 | 135,799 | 24,201 | 4,502,445 |\n| June 30, Year 3 | 135,073 | 24,927 | 4,477,518 |\n\n5. **Gain on the call: 198,759.** Half the issue was called, so remove half the carrying amount, $2,238,759, against the $2,040,000 paid (102% of $2,000,000).\n\n**Part 2: the Harmon loan**\n\n1. **PV of the amended cash flows: 4,573,345.** Discount at the original 7% over the 6 years to December 31, Year 8: $250,000 × 4.766540 = $1,191,635, plus $5,000,000 × 0.666342 = $3,331,710, plus the $50,000 fee paid to the lender. The $20,000 to counsel is excluded.\n2. **Carrying amount after the amendment: 4,950,000.** $5,000,000 less the $50,000 lender fee, treated like a discount.\n3. **Treatment:** the old loan's remaining cash flows at 7% are worth its $5,000,000 carrying amount. ($5,000,000 - $4,573,345) ÷ $5,000,000 = 8.5%, under 10%, so choose **Modification: continue the old loan and apply a new effective rate**.\n\n**Part 3: entries**\n\n| July 1, Year 3 | Debit | Credit |\n| --- | --- | --- |\n| Bonds payable | 2,000,000 | |\n| Premium on bonds payable | 238,759 | |\n| Cash | | 2,040,000 |\n| Gain on extinguishment of debt | | 198,759 |\n\nThe premium removed is half of $477,518.\n\n| January 1, Year 3 | Debit | Credit |\n| --- | --- | --- |\n| Discount on note payable | 50,000 | |\n| Professional fees expense | 20,000 | |\n| Cash | | 70,000 |",
+      "followups": [
+        "What would the gain on the call be if Cresswell had bought the debentures in the market at 104?",
+        "How would the amendment be recorded if the 10% test had been failed?",
+        "What effective rate will Cresswell use for the Harmon loan after the amendment?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00064.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Bond pricing.** A bond's price is the present value of its principal and interest at the market yield on the issue date. When the coupon rate exceeds the yield, investors pay more than face, and the issuer records a premium. Semiannual coupons mean half the annual rates and twice the years.\n\n**Effective interest method.** Each period's interest expense is the carrying amount at the start of the period times the market rate per period. The difference between the expense and the cash coupon amortizes the premium or discount, so the carrying amount moves toward face value by maturity. With a premium, expense is below the coupon and the carrying amount falls each period.\n\n**Early extinguishment.** When debt is retired before maturity, the gain or loss is the difference between the reacquisition price and the net carrying amount of the debt retired, including its share of unamortized premium, discount and issue costs. It is recognized in income in the period, not deferred. In a partial call, the carrying amount and premium are prorated by face amount. Market price matters only if the issuer actually pays it.\n\n**Modification or extinguishment (ASC 470-50).** When a borrower that is not in financial difficulty changes terms with the same lender, it compares the present value of the new cash flows with the present value of the remaining old cash flows, both discounted at the original effective rate. Fees paid to the lender count as cash flows of the new terms. A change of at least 10% makes the terms substantially different, and the old debt is extinguished: the new debt is recorded at fair value, and a gain or loss is recognized. Under 10% it is a modification: no gain or loss, the lender fee adjusts the carrying amount, and a new effective rate is computed from the revised cash flows.\n\n**Fees in each case.** In a modification, fees paid to the lender are deferred and amortized as interest, and third-party costs are expensed. In an extinguishment, fees paid to the lender go into the gain or loss, and third-party costs are capitalized as issue costs of the new debt.\n\n**Troubled debt restructurings.** A different model, ASC 470-60, applies when the creditor grants a concession to a debtor in financial difficulty. Cresswell is profitable and could borrow at 5% elsewhere, so it does not apply.",
+      "followups": [
+        "How are unamortized debt issue costs treated when bonds are called?",
+        "Why are both sets of cash flows discounted at the original rate in the 10% test?",
+        "How would a troubled debt restructuring of the Harmon loan be accounted for?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00064.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **8% stated rate, paid semiannually; 6% market yield; 10 years** (Bond Indenture Summary): 20 periods at 3%, with a $160,000 coupon, so the factors to use are the 3%, 20-period ones.\n- **Effective interest method, rounded each period** (summary and Part 1 instructions): the carrying amount must be carried forward one half-year at a time.\n- **Called $2,000,000 face on July 1, Year 3, at 102, after the June 30 interest was recorded**: half of the June 30 carrying amount is removed, and $2,040,000 is paid.\n- **Loan carrying amount $5,000,000, borrowed at par, 7%** (Term Loan Amendment): the original effective rate is 7%, and the old cash flows are worth $5,000,000.\n- **New terms of 5% to December 31, Year 8** (amendment table): six annual payments of $250,000 and $5,000,000 at the end, discounted with the 7%, 6-period factors.\n- **$50,000 fee paid to Harmon** (amendment): a cash flow of the new terms in the 10% test, and a reduction of the carrying amount in a modification.\n- **$20,000 paid to outside counsel**: a third-party cost, out of the test, expensed in a modification.\n- **\"We are profitable, we meet every covenant\"** (amendment): no financial difficulty, so the troubled debt restructuring model does not apply.\n\n**Facts that are only there to distract**\n\n- **The debentures traded at 104 on July 1** (summary): Cresswell paid the call price of 102.\n- **The 4%, 20-period factors**: 4% is the coupon rate per half-year, not the yield.\n- **The 5%, 6-period factors**: 5% is the new stated rate and the market rate, but the 10% test discounts at the original 7%.\n- **\"No debt issue costs\"**: it simply rules out a third amount to prorate.",
+      "followups": [
+        "Why is the 5% market rate not used to discount the new cash flows in the test?",
+        "Which line of the schedule gives the premium removed in the call entry?",
+        "Would the answer change if the $50,000 fee had been paid to a broker instead of to Harmon?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00064.tbs-walkthrough": 1,
+    "TBS-FAR-00064.tbs-concepts": 1,
+    "TBS-FAR-00064.tbs-key-facts": 1
+  }
+}

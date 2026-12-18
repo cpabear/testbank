@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00070",
+  "hash": "08047504964a",
+  "answers": [
+    {
+      "id": "TBS-TCP-00070.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Read the memo once, then check each passage against the three exhibits. Ten passages: keep two, delete two, revise six.\n\n**Passage 1, realized gain.** **Original text** ($330,000). Amount realized: $560,000 + $10,000 + $20,000 + $250,000 relieved - $200,000 assumed = $640,000; less $310,000 basis.\n\n**Passage 2, recognized gain.** Choose the **$80,000** revision.\n\n| Boot | Amount |\n|---|---:|\n| Mortgage relieved | $250,000 |\n| Less mortgage assumed | (200,000) |\n| Net liability relief | 50,000 |\n| Cash | 10,000 |\n| Van (not like-kind since 2018) | 20,000 |\n| Total boot, recognized | 80,000 |\n\n**Passage 3, character.** Choose **unrecaptured section 1250 gain**. Straight-line depreciation on a building creates no ordinary recapture, and the $80,000 is within the $190,000 of depreciation.\n\n**Passage 4, building basis.** Choose **$310,000**: $560,000 - $250,000 of deferred gain. (The sentence that follows, giving the van a $20,000 basis, is correct: boot property takes its value as basis.)\n\n**Passage 5, related party rule.** **Delete.** The two-year holding rule applies only to exchanges between related persons; Craddock is unrelated.\n\n**Passage 6, fire gain.** **Original text.** Gain of $270,000 is realized; all $450,000 was reinvested in a $520,000 warehouse, so none need be recognized under §1033.\n\n**Passage 7, replacement basis.** Choose **$250,000**: cost $520,000 less the $270,000 gain not recognized.\n\n**Passage 8, replacement standard and period.** Choose the **similar or related in service or use, December 31, 2028** revision. The like-kind test and three-year period are only for condemned business or investment real property; a fire gets two years after the end of 2026.\n\n**Passage 9, home exclusion.** Choose the **$200,000 excluded, $200,000 taxable** revision. Five of ten years were nonqualified use after 2008: $400,000 × 5 ÷ 10 = $200,000 is not excludable, and the other $200,000 fits under the $250,000 limit.\n\n**Passage 10, recapture on the house.** **Delete.** A vacation home that was never rented was never depreciated.\n\nThe deletes are the two passages that state rules that do not apply at all; every alternative offered for them repeats the same mistake.",
+      "followups": [
+        "How would the boot change if Iolanthe had paid $50,000 of cash instead of receiving $10,000?",
+        "What would the replacement basis be if the warehouse cost only $400,000?",
+        "How would renting the vacation home for two years change the §121 exclusion?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00070.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Like-kind exchanges (§1031).** Since 2018, only real property held for business or investment qualifies, and any such real property is like kind to any other. Gain realized is recognized only to the extent of boot: cash, other property (such as a vehicle) and net relief from liabilities. Liabilities the taxpayer gives up are netted against liabilities the taxpayer takes on, but a liability taken on never offsets cash received. The new property's basis is its value less the deferred gain, which equals old basis plus gain recognized plus liabilities assumed less liabilities relieved, cash and boot property received. Boot property takes a value basis. The two-year holding requirement of §1031(f) applies only to exchanges between related persons.\n\n**Character of recognized gain on a building.** Buildings are §1250 property. Straight-line depreciation produces no ordinary recapture, but gain up to the depreciation taken is unrecaptured §1250 gain, taxed at no more than 25%.\n\n**Involuntary conversions (§1033).** When property is destroyed, stolen or condemned and the owner receives money, the owner may elect to recognize gain only to the extent the proceeds exceed the cost of qualified replacement property. For an owner-user the replacement must be similar or related in service or use. The replacement period ends two years after the close of the first tax year in which any gain is realized; for condemned real property held for business or investment, the period is three years and the like-kind standard applies. The replacement's basis is its cost less the gain not recognized.\n\n**Exclusion on the sale of a home (§121).** A taxpayer who owned and used a home as a principal residence for two of the five years before the sale may exclude up to $250,000 of gain ($500,000 joint). Gain allocated to periods of nonqualified use after 2008, such as years as a vacation home or rental before the home became the principal residence, is not excludable. The allocation is by time: nonqualified use divided by total ownership. Use after the last day as a principal residence is not nonqualified use. Depreciation after May 6, 1997 is taxed separately and never excluded.",
+      "followups": [
+        "Why does a liability the taxpayer assumes not offset cash received in an exchange?",
+        "When does the three-year replacement period apply instead of two years?",
+        "Why is use after the last day as a principal residence not nonqualified use?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00070.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the task:\n\n- **Values of $640,000 and $560,000, mortgages of $250,000 and $200,000, cash of $10,000 and a $20,000 van** (closing summary). They give $330,000 realized and $80,000 of boot.\n- **Basis of $310,000 after $190,000 of straight-line depreciation** (closing summary). Realized gain, new basis, and the character of the recognized gain.\n- **Craddock is unrelated** (closing summary). The two-year holding rule does not apply.\n- **Both properties held for rent** (closing summary). The exchange qualifies.\n- **Fire, not condemnation; basis $180,000; insurance $450,000 received in October 2026; replacement costing $520,000 in March 2027** (fire file). Full deferral, $250,000 basis, and a deadline of December 31, 2028.\n- **The warehouse was used in her own business** (fire file). The similar-or-related-use test applies.\n- **Vacation use from 2017 through 2021, principal residence from 2022 through 2026** (house notes). Half the ownership period is nonqualified use.\n- **Gain of $400,000, single filer, no other exclusion** (house notes). $200,000 excluded, $200,000 taxable.\n- **Never rented and never depreciated** (house notes). Nothing to recapture.\n\nFacts that change nothing:\n\n- **The duplex's $500,000 original cost.** It matters only through the adjusted basis and the depreciation.\n- **Closing costs paid by Craddock.** They do not reduce Iolanthe's amount realized.\n- **The bakery's $4,000 monthly rent.** It shows the building is held for rent, nothing more.\n- **The bank loan for the replacement warehouse.** Borrowed money counts toward the cost of the replacement.\n\nWhere candidates slip:\n\n- Netting the cash received against the mortgage Iolanthe took on.\n- Applying the like-kind standard or the three-year period to a fire loss.\n- Excluding the full $250,000 on the house without the nonqualified use rule.",
+      "followups": [
+        "Would the answers change if Craddock were Iolanthe's brother's company?",
+        "What if the insurer had paid in January 2027 instead of October 2026?",
+        "How would the §121 answer change if Iolanthe were married filing jointly?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00070.tbs-walkthrough": 1,
+    "TBS-TCP-00070.tbs-concepts": 1,
+    "TBS-TCP-00070.tbs-key-facts": 1
+  }
+}

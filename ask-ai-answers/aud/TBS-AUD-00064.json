@@ -1,0 +1,47 @@
+{
+  "question": "TBS-AUD-00064",
+  "hash": "08dcaf1b34a1",
+  "answers": [
+    {
+      "id": "TBS-AUD-00064.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The *Firm Methodology Excerpt* gives you the procedure, so follow it literally: compute each range width, compare it with performance materiality ($112,500) and overall materiality ($150,000), then choose a response under step 3.\n\n**Part 1**\n\n1. **Year 1 warranty shortfall** (*Retrospective Review*). Claims paid on engines under warranty at the end of Year 1 were $331,000; the reserve was $268,000. $331,000 less $268,000 = **$63,000**, about 23.5% short.\n2. **Warranty range width (E-1).** Apply the low and high claim rate for each line to its units and the $1,200 average claim:\n   - Low: 7,500 × 2.2% × $1,200 = $198,000; 5,200 × 1.0% × $1,200 = $62,400; total $260,400.\n   - High: 7,500 × 2.6% × $1,200 = $234,000; 5,200 × 4.0% × $1,200 = $249,600; total $483,600.\n   - Width: $483,600 less $260,400 = **$223,200**.\n3. **Allowance range width (E-2).**\n   - Low: $3,200,000 × 0.5% = $16,000; $900,000 × 3% = $27,000; $480,000 × 20% = $96,000; total $139,000.\n   - High: $3,200,000 × 1.0% = $32,000; $900,000 × 5% = $45,000; $480,000 × 40% = $192,000; total $269,000.\n   - Width: **$130,000**.\n\n**Part 2**\n\n| Estimate | Width | Compared with | Placement |\n|---|---|---|---|\n| E-1 Warranty | $223,200 | Above $150,000 | **Significant risk** |\n| E-2 Allowance | $130,000 | Above $112,500, not above $150,000 | **Higher, not significant** |\n| E-3 Rebates | $450,000 less $410,000 = $40,000 | Below $112,500 | **Lower end** |\n| E-4 Depreciation | About $30,000 | Below $112,500 | **Lower end** |\n\nNo override is documented, so the methodology's result stands. Placement is part of risk assessment and does not wait for the team's own estimate, which rules out the \"not yet placeable\" option. All four items, depreciation included, are accounting estimates, so the \"not an accounting estimate\" option does not apply either.\n\n**Part 3** (step 3 of the methodology)\n\n- **E-3 first**, because the events test comes first: rebates are paid February 15, Year 3, before the March 12 report date. Answer: **Obtain evidence from events occurring up to the date of the auditor's report.**\n- **E-1.** The CFO declined to consider the Series 9 field claims (management has not addressed estimation uncertainty) and the retrospective review shows a $63,000 shortfall (possible bias). Answer: **Develop an auditor's point estimate or range and evaluate management's amount against it.**\n- **E-2.** Five years of history, a tested billing system, and a Year 1 allowance of $188,000 close to the $179,000 outcome. Answer: **Test how management made the estimate: its method, significant assumptions and data.**\n\nRepresentations, retrospective review alone, and confirmation are not primary responses to these estimates under the methodology.",
+      "followups": [
+        "What if the Series 9 high case were 2.5% instead of 4.0%?",
+        "Why is the rebate accrual tested with events after year end rather than recalculated?",
+        "How would the team use the field claims in its own warranty range?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-AUD-00064.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Estimates under SAS 143.** AU-C 540, as revised by SAS 143, has the auditor assess inherent risk for each estimate by looking at three factors: **estimation uncertainty** (how wide the possible outcomes are), **complexity** (of the method or data), and **subjectivity** (how much judgment the assumptions need). Inherent risk is placed on a **spectrum**; at the upper end sit significant risks, which need special audit consideration.\n\n**Measuring uncertainty.** One practical way to see estimation uncertainty is the range of reasonably possible outcomes: apply the low and high ends of each significant assumption and see how far apart the results are. A range wider than materiality means a reasonable change in assumptions could produce a material difference. The firm's methodology turns that idea into thresholds tied to performance materiality and overall materiality. Real firms use judgment as well; here the excerpt tells you to follow the thresholds unless an override is documented.\n\n**Sources of high risk in this case.** The Series 9 warranty has no claims history, management chose an engineering projection over early field data, and the low and high cases differ by a factor of four. That is uncertainty and subjectivity together. Rebates computed from contract tiers and actual purchases, and straight-line depreciation over unchanged lives, have little of either.\n\n**The retrospective review.** The auditor compares prior-period estimates with their outcomes. Its purpose is not to fault last year's judgment but to learn whether management's process is reliable and whether there are signs of bias. A reserve 23.5% short, followed by a refusal to consider contrary evidence, is a warning; an allowance that came within $9,000 of its outcome supports relying on the process.\n\n**Three responses.** SAS 143 lets the auditor (1) obtain evidence from events occurring up to the report date, (2) test how management made the estimate (method, significant assumptions, data), or (3) develop an auditor's point estimate or range. Events up to the report date are strongest when the estimate settles before the report. Developing the auditor's own range suits estimates where management has not appropriately addressed uncertainty or bias is suspected. Testing management's process suits reliable methods and data.\n\n**What does not work.** A written representation about assumptions is required but is never sufficient evidence for a significant estimate. Confirmation does not apply to estimates such as warranties, whose outcome is not yet known to any outside party.",
+      "followups": [
+        "What are the inherent risk factors for accounting estimates under SAS 143?",
+        "What does a retrospective review tell the auditor about bias?",
+        "When is developing an auditor's range better than testing management's method?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-AUD-00064.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Overall materiality $150,000 and performance materiality $112,500** (Significant Estimates heading). The two thresholds in methodology step 2.\n- **Units, claim rates and the $1,200 average claim** (E-1 table). Every input for the warranty range. Both product lines count; using Series 9 alone gives $187,200 and the wrong placement logic.\n- **\"1.0% (engineering low case) to 4.0%\"** for Series 9. Drives most of the width.\n- **The aging amounts and reasonably possible loss rates** (E-2 table). Inputs for the $130,000 width.\n- **\"$410,000 to $450,000\"** and **\"pays them on February 15, Year 3\"** against **\"Expected report date: March 12, Year 3.\"** Give the $40,000 width and make events up to the report date the response.\n- **\"The CFO declined to change the 1.5% rate.\"** Management has not addressed estimation uncertainty, so the team develops its own range.\n- **$268,000 against $331,000** and **$188,000 against $179,000** (Retrospective Review). Possible bias in warranties; none in the allowance.\n- **\"IT general controls the team tested last year without exception and will test again\"** (E-2). Supports testing management's data and method.\n- **\"The engagement partner may override the result only with documented reasons\"** (methodology). None is documented, so the computed placements stand.\n\n**Facts that change nothing**\n\n- **Management's recorded amounts** ($309,600, $204,000, $430,000, $1,850,000). Placement depends on the width of possible outcomes, not on the size of the balance. The $1,850,000 depreciation is the largest number but the lowest risk.\n- **\"Vickery's sales grew 9%\" and \"its engine plant runs one shift\"** (Retrospective Review). Background only.\n- **\"Six years of claims history\"** for legacy models. Explains the narrow legacy range; it does not narrow the Series 9 range.\n- **The engineering projection being \"more reliable\"** (CFO's view). That is management's assertion, not evidence, and it is the reason the team develops its own estimate.",
+      "followups": [
+        "What if the rebates were paid after the report date?",
+        "Would a documented override change the warranty placement?",
+        "Why doesn't the size of depreciation expense raise its risk?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-AUD-00064.tbs-walkthrough": 1,
+    "TBS-AUD-00064.tbs-concepts": 1,
+    "TBS-AUD-00064.tbs-key-facts": 1
+  }
+}

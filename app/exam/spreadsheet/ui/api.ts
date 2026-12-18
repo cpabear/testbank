@@ -7,6 +7,7 @@ export type DialogName =
   | "replace"
   | "goto"
   | "function"
+  | "functionArgs"
   | "zoom"
   | "rowHeight"
   | "colWidth"
@@ -57,4 +58,16 @@ export interface SheetApi {
   tell: (message: string) => void;
   /** Scrolls so that the active cell can be seen. */
   reveal: Command;
+  /** Lets clicks and drags on the cells pick a range for a box in a dialog; null ends it. */
+  pickRange: (picker: RangePicker | null) => void;
+}
+
+/** A box in a dialog waiting for a range to be picked on the sheet. */
+export interface RangePicker {
+  /** The sheet the box belongs to: a range on any other is named with its sheet. */
+  sheetId: number;
+  /** What the box holds, so that the ranges it names can be outlined. */
+  text: string;
+  /** Takes the reference to the range picked, such as B2:B6. */
+  onPick: (reference: string) => void;
 }

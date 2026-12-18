@@ -1379,7 +1379,7 @@ export const simulations: TbsQuestion[] = [
     id: "TBS-REG-00039",
     title: "C corporation distributions: current and accumulated E&P and the shareholders' tax treatment",
     blueprint: "V-B-1",
-    skill: "Analysis",
+    skill: "Application",
     reference: "/reg/taxation-of-entities/c-corporation",
     directions: SCROLL,
     exhibits: [

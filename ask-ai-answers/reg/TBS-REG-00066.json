@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00066",
+  "hash": "1b095ad3334f",
+  "answers": [
+    {
+      "id": "TBS-REG-00066.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The task's opening paragraph gives the 2026 credit amounts and phase-out rule; the three household exhibits give the facts.\n\n**Part 1: Filing status**\n\n- **Barnaby Farrow: head of household.** From the **Farrow Household Notes**: he is unmarried, owns the house and paid all its costs, and his grandchildren lived there all year. Rafe and Posy are qualifying children of both Lucinda and Barnaby. Their parent is not claiming them, so Barnaby may, but only because his AGI ($96,000) is higher than Lucinda's ($41,000), the tie-breaker for a non-parent. With a qualifying child he supports a home for, he is head of household. He cannot be a qualifying surviving spouse: his wife died in 2019, and that status requires a dependent child of the taxpayer and lasts only two years after the death.\n- **Lucinda Farrow: single.** She is unmarried with children, but head of household requires paying more than half the cost of keeping up the home. Barnaby paid all of it, so she files as single.\n- **Hester Oyelowo: head of household.** From the **Oyelowo Household Notes**: her husband died in 2023. She properly filed jointly for 2023 and as a qualifying surviving spouse for 2024 and 2025, the two years after the death. In 2026 that status has expired; she is unmarried and keeps up a home for Jude, so head of household.\n\n**Part 2: Credit for each Quintero child**\n\nFrom the **Quintero Household Notes**:\n\n- **Nico: child tax credit of $2,200.** Under 17, a Social Security number valid for employment, and on a joint return at least one spouse (Marco) has one. Beatriz's ITIN does not block the credit.\n- **Sofia: credit for other dependents of $500.** She has only an ITIN, and the child tax credit requires the child's SSN. A dependent who is a U.S. resident with an ITIN still qualifies for the $500 credit.\n- **Luca: credit for other dependents of $500.** He is 17 at year-end, too old for the child tax credit.\n\n**Part 3: Amounts**\n\n- **Barnaby's child tax credit: $4,400.** Barnaby, like both children, has a Social Security number valid for employment, as the credit requires of the taxpayer. 2 × $2,200 = $4,400. AGI of $96,000 is far below the $200,000 threshold.\n- **Quintero total after the phase-out: $2,550.**\n\n| Step | Amount |\n| --- | --- |\n| Credits before phase-out: $2,200 + $500 + $500 | $3,200 |\n| MAGI over $400,000: $412,500 - $400,000 | $12,500 |\n| Increments of $1,000 (a fraction counts as one) | 13 |\n| Reduction: 13 × $50 | $(650) |\n| Credit | $2,550 |\n\nWatch for two traps: 12 increments instead of 13 gives $2,600, and treating all three children as child tax credit children gives $5,950.",
+      "followups": [
+        "Could Lucinda claim the children if Barnaby's AGI were lower than hers?",
+        "What if Marco also had only an ITIN?",
+        "Does the phase-out reduce the refundable part of the child tax credit first?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00066.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "This task tests two linked topics: filing status and the credits for children and other dependents.\n\n**Filing status.** Status is set on the last day of the year (except for a spouse's death).\n\n- **Married filing jointly or separately** applies to anyone married at year-end.\n- **Qualifying surviving spouse** lets a widow or widower use joint rates for the **two years after** the year of the spouse's death, if they maintain a home for a dependent child or stepchild and have not remarried. In the year of death itself, a joint return is usually filed.\n- **Head of household** requires being unmarried (or considered unmarried) at year-end, paying **more than half the cost of keeping up a home**, and having a qualifying person live there more than half the year (a dependent parent may live elsewhere).\n- **Single** applies to anyone unmarried who does not qualify for anything better.\n\nLiving in a home is not enough for head of household; paying for it is the test. That is why a grandparent who pays all the costs can be head of household while the parent living in the same house is single.\n\n**Tie-breaker rules for a qualifying child.** A child can be the qualifying child of more than one person. If the parent does not claim the child, another eligible person may, but only if that person's AGI is higher than the highest AGI of either parent who could claim the child. Barnaby passes that test.\n\n**Child tax credit (as amended by H.R. 1).** For 2026 it is $2,200 per qualifying child under 17, with up to $1,700 refundable. The child must have a Social Security number valid for employment, and the taxpayer (or at least one spouse on a joint return) must also have one.\n\n**Credit for other dependents.** A $500 nonrefundable credit for each dependent who does not qualify for the child tax credit, such as a child 17 or older, a qualifying relative, or a child with an ITIN, provided the dependent is a U.S. citizen, national or resident.\n\n**Phase-out.** The two credits are combined and reduced by $50 for each $1,000, or fraction of $1,000, by which modified AGI exceeds $400,000 on a joint return or $200,000 for anyone else. The \"or fraction\" wording means you always round the excess up to the next $1,000.\n\n**How it applies here.** Barnaby's status and credit follow from the tie-breaker and from his paying for the home. Hester's qualifying surviving spouse years have run out. The Quintero children split three ways by age and identification number, and the phase-out removes $650.",
+      "followups": [
+        "How is the refundable $1,700 portion of the child tax credit computed?",
+        "Can a dependent parent who lives elsewhere qualify someone for head of household?",
+        "What happens to the credit if a child's SSN is issued after the return is filed?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00066.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Farrow notes, first bullet:** Barnaby is unmarried, paid all the home's costs, and has AGI of $96,000. Paying the costs gives him head of household; the AGI is what lets him win the tie-breaker.\n- **Second bullet:** Lucinda's $41,000 AGI and the fact that she paid no rent. She lived in the house but did not keep it up, so she is single.\n- **Third bullet:** both children are under 17 with valid SSNs, and Barnaby has one too, which the credit requires of the taxpayer. Each child is worth $2,200 to whoever claims them.\n- **Fourth bullet:** Lucinda agreed Barnaby may claim the children, which brings the higher-AGI rule into play rather than a dispute.\n- **Barnaby's wife died in 2019:** far too long ago for qualifying surviving spouse status, which also requires a dependent child of the taxpayer.\n- **Quintero table:** ages and identification numbers. Nico, 4 with an SSN; Sofia, 9 with only an ITIN; Luca, 17. Marco's SSN satisfies the parent requirement on the joint return.\n- **Quintero notes:** MAGI of $412,500, which is $12,500 over the threshold, giving 13 increments; all children are U.S. residents, which the credit for other dependents requires.\n- **Oyelowo notes:** death in June 2023, qualifying surviving spouse already used for 2024 and 2025, and Jude as her dependent. 2026 is the third year after the death.\n- **Task instructions:** tax liability is large enough, so no nonrefundable limit cuts any credit.\n\n**Facts there only to distract**\n\n- **Barnaby's age (68) and pension.** They matter for his standard deduction, not his status or credit.\n- **Lucinda's new $31,000 car.** No bearing on filing status.\n- **Beatriz's ITIN.** Looks like a problem but is not: one SSN on a joint return is enough.\n- **Marco's $5,000 dependent care assistance.** Relevant to the dependent care credit, not to these credits.\n- **Luca's SSN.** He has one, but age alone disqualifies him from the child tax credit.",
+      "followups": [
+        "Would Barnaby still be head of household if Lucinda paid half the household costs?",
+        "What if Hester had remarried in December 2026?",
+        "Why doesn't Beatriz's ITIN prevent the child tax credit for Nico?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00066.tbs-walkthrough": 1,
+    "TBS-REG-00066.tbs-concepts": 1,
+    "TBS-REG-00066.tbs-key-facts": 1
+  }
+}

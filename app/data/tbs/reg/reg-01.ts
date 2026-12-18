@@ -30,7 +30,7 @@ const C230 = [
 ];
 const c230 = picker(C230);
 
-/* ---- TBS-REG-00005: Authoritative hierarchy ------------------------------ */
+/* ---- TBS-REG-00005: Return positions and disclosure ---------------------- */
 
 const SOURCES = [
   "Internal Revenue Code section",
@@ -46,8 +46,21 @@ const SOURCES = [
 ];
 const source = picker(SOURCES);
 
-const RANKS = ["1 (most weight)", "2", "3", "4 (least weight)"];
-const rank = picker(RANKS);
+const SUPPORT = [
+  "Substantial authority",
+  "Reasonable basis, but not substantial authority",
+  "Neither substantial authority nor a reasonable basis",
+];
+const support = picker(SUPPORT);
+
+const DISCLOSURE = [
+  "No disclosure is needed",
+  "Disclose on Form 8275",
+  "Disclose on Form 8275-R",
+  "Disclose on Form 8886",
+  "Disclosure will not help",
+];
+const disclosure = picker(DISCLOSURE);
 
 /* ---- TBS-REG-00006: Liability to third parties ---------------------------- */
 
@@ -681,17 +694,36 @@ export const simulations: TbsQuestion[] = [
   {
     kind: "tbs",
     id: "TBS-REG-00005",
-    title: "Authoritative hierarchy: weighing sources of tax authority",
-    blueprint: "I-C-4",
+    title: "Return positions: substantial authority, reasonable basis and Form 8275 disclosure",
+    blueprint: "I-C-2",
     skill: "Application",
     reference: "/reg/ethics-and-federal-tax-procedures/federal-tax-procedures",
     directions: SCROLL,
     exhibits: [
       exhibit(
+        "manager-memo",
+        "Memo from Tax Manager",
+        fields(
+          ["To:", "Tax senior"],
+          ["From:", "Tax manager"],
+          ["Date:", "March 8, 2027"],
+          ["Subject:", "Larchmont Ceramics: uncertain positions on the 2026 return"],
+        ),
+        p(
+          "The draft 2026 Form 1120 takes the four positions below. Please give me your view of each, and of any disclosure we should attach, before the return is filed on April 15.",
+        ),
+        ol(
+          "**Kiln decommissioning payment, $2,300,000 deducted.** The staff's research notes list the sources found.",
+          "**City of Dallas payment, $1,150,000 excluded from income.** Under a 2025 agreement, the city paid Larchmont $1,150,000 in cash in 2026, and Larchmont promised to keep its plant and 400 jobs in Dallas through 2033. The CFO wants to exclude the payment as a contribution to capital. Two Tax Court decisions from the 1990s held that similar payments from cities were contributions to capital, but both applied the Code before Congress amended it in 2017; the Code now provides that a contribution by a governmental entity is not a contribution to capital. A 2019 article in a national tax journal argues that payments like this one should still be excluded, and Larchmont's outside counsel has written an opinion letter agreeing.",
+          "**Glaze-line certification fee, $450,000 deducted.** Larchmont paid an industry body $450,000 to certify its new glaze line. A final Treasury regulation issued in 2021 requires costs of this kind to be capitalized; Larchmont will deduct the fee and challenge the regulation's validity. In 2025, the U.S. District Court for the District of Colorado held the regulation invalid because it conflicts with the Code, and the government has appealed to the Tenth Circuit. In 2023, the Tax Court upheld the regulation in a regular opinion. No court in the Fifth Circuit has ruled.",
+          "**Kiln relining, $620,000 deducted as a repair.** Larchmont replaced the refractory brick lining of its two tunnel kilns in 2026. A 2023 revenue ruling, on facts substantially the same as Larchmont's, holds that relining costs must be capitalized as an improvement, and a 2022 Tax Court regular opinion reached the same result. A 2024 decision of the U.S. District Court for the District of Arizona allowed a current deduction on similar facts, and the government did not appeal. The position is contrary to the revenue ruling but not to any Treasury regulation.",
+        ),
+      ),
+      exhibit(
         "research-notes",
         "Research Notes",
         p(
-          "**Larchmont Ceramics, Inc.**\n**Deductibility of the 2026 kiln decommissioning payment: sources found**\nPrepared by the tax staff, May 4, 2027",
+          "**Larchmont Ceramics, Inc.**\n**Deductibility of the 2026 kiln decommissioning payment: sources found**\nPrepared by the tax staff, March 3, 2027",
         ),
         table(
           ["Ref.", "Source", "What it says"],
@@ -718,17 +750,18 @@ export const simulations: TbsQuestion[] = [
         ul(
           "Calendar-year C corporation that manufactures industrial ceramics; 2026 gross receipts of $48,600,000.",
           "Principal place of business and only plant: Dallas, Texas, which is in the Fifth Circuit. The Ninth Circuit covers Alaska, Arizona, California, Hawaii, Idaho, Montana, Nevada, Oregon, and Washington.",
-          "In 2026, Larchmont paid $2,300,000 to a contractor to decommission an old kiln and plans to deduct it on its 2026 return without disclosure.",
-          "If the IRS disallows the deduction, Larchmont would petition the U.S. Tax Court.",
+          "Draft 2026 Form 1120, taking all four positions in the tax manager's memo: taxable income $6,400,000; tax $1,344,000 (21% of taxable income; Larchmont claims no credits).",
+          "None of the four positions involves a tax shelter or a reportable transaction, and Larchmont has complete records for every item.",
+          "If the IRS disallows any of the positions, Larchmont would petition the U.S. Tax Court.",
         ),
       ),
     ],
     body: [
       p(
-        "You are a tax senior at the CPA firm that prepares the federal income tax return of Larchmont Ceramics, Inc. The partner wants to know whether Larchmont's planned deduction has substantial authority and how a court would weigh the sources the staff found. The facts are in the exhibits above.",
+        "You are a tax senior at the CPA firm that prepares the federal income tax return of Larchmont Ceramics, Inc. Before the 2026 return is filed, the tax manager wants your view of four uncertain positions it takes: how strongly each is supported, and what Larchmont must disclose to protect itself from the 20% accuracy-related penalty for a substantial understatement of income tax if the IRS later disallows it. The facts are in the exhibits above.",
       ),
       p(
-        "**Part 1.** For each description in column A, select in column B the source in the research notes that it describes. " +
+        "**Part 1.** For each description in column A, select in column B the source in the research notes on the kiln decommissioning payment that it describes. " +
           ANY_TIMES,
       ),
       grid("source-descriptions", [470, 345], [
@@ -737,76 +770,85 @@ export const simulations: TbsQuestion[] = [
           cell("The court decision that binds the Tax Court in Larchmont's case, even over the Tax Court's own earlier opinions"),
           source(
             "Fifth Circuit Court of Appeals decision",
-            "The Tax Court follows the decisions of the court of appeals to which its decision in the case would be appealed (the Golsen rule), even where its own earlier opinions held otherwise. A corporation's appeal goes to the circuit of its principal place of business, Texas, in the Fifth Circuit.",
+            "The Tax Court follows the decisions of the court of appeals to which its decision in the case would be appealed (the Golsen rule). A corporation appeals to the circuit of its principal place of business, Texas, in the Fifth Circuit. The Ninth Circuit's decision binds only the trial courts in its own circuit.",
           ),
         ],
         [
-          cell("A court of appeals decision that binds no trial court in which Larchmont could litigate"),
+          cell("Counts as authority against the deduction, although it binds neither the IRS nor any taxpayer"),
           source(
-            "Ninth Circuit Court of Appeals decision",
-            "A court of appeals decision binds only the trial courts in its circuit. Larchmont would litigate in the Tax Court (bound by the Fifth Circuit for its case), a district court in Texas, or the Court of Federal Claims (whose appeals go to the Federal Circuit), so the Ninth Circuit's decision is persuasive at most.",
-          ),
-        ],
-        [
-          cell("Is not precedent for any other case, and could not have been appealed"),
-          source(
-            "Tax Court summary opinion",
-            "A decision in a small tax case is not reviewed by any other court and is not treated as precedent for any other case. Regular and memorandum opinions may be cited, though a memorandum opinion carries less weight.",
-          ),
-        ],
-        [
-          cell("Is secondary authority, whose conclusions may not be taken into account in determining whether Larchmont's position has substantial authority"),
-          source(
-            "Tax journal article",
-            "A journal article explains the law but is not law, so it is secondary authority. The regulations list the authorities weighed for substantial authority and exclude conclusions in treatises, legal periodicals, and opinions of tax professionals, however well reasoned. Every other source in the notes, the summary opinion included, is a court case, a statute, or an IRS or Treasury pronouncement on the list.",
-          ),
-        ],
-        [
-          cell("Remains authority, but the IRS has announced that it will not follow it in other taxpayers' cases"),
-          source(
-            "Tax Court regular opinion",
-            "A nonacquiescence announces that the IRS disagrees with a decision and will not follow it for other taxpayers. The decision keeps its weight as authority, but Larchmont should expect the IRS to challenge the same position.",
-          ),
-        ],
-        [
-          cell("Binds the IRS only for the taxpayer that requested it, but still counts in the substantial authority analysis"),
-          source(
-            "Private letter ruling issued to another taxpayer",
-            "A private letter ruling binds the IRS only for the taxpayer that requested it and may not be used or cited as precedent by anyone else, but the regulations list private letter rulings among the authorities weighed for substantial authority. A revenue ruling, by contrast, binds the IRS for every taxpayer with substantially the same facts.",
+            "Proposed Treasury regulation",
+            "A proposed regulation binds no one until it is adopted, but the substantial authority regulations list proposed, temporary and final regulations among the authorities weighed, so it counts against the deduction. The journal article also argues against the deduction, but an article is not authority at all; the Ninth Circuit's decision binds the trial courts in its circuit.",
           ),
         ],
       ]),
       p(
-        "**Part 2.** Rank the four sources in column A by the weight each carries as authority for Larchmont's position, from 1 (most weight) to 4 (least weight). Use each rank once.",
+        "**Part 2.** For each position in column A, select in column B the support it has, and select in column C the disclosure, if any, that Larchmont must make on its 2026 return so that, if the IRS later disallows the position, it is left out of the understatement for the substantial understatement penalty. " +
+          ANY_TIMES,
       ),
-      grid("ranking", [470, 345], [
-        [head("Source"), head("Rank")],
+      grid("positions", [270, 275, 270], [
+        [head("Position"), head("Support"), head("Disclosure needed")],
         [
-          cell("Revenue ruling (D)"),
-          rank(
-            "3",
-            "A revenue ruling is the IRS's official position on a set of facts. It binds the IRS and may be relied on by any taxpayer with substantially the same facts, but it carries less weight than a regulation, and the substantial authority regulations give it more weight than a private letter ruling.",
+          cell("1. Kiln decommissioning payment, $2,300,000 deducted"),
+          support(
+            "Substantial authority",
+            "The Fifth Circuit, to which Larchmont would appeal, allows the deduction, and controlling precedent of the taxpayer's own court of appeals is substantial authority by itself. The revenue ruling on substantially the same facts, the final regulation and the Tax Court regular opinion support it too; the proposed regulation and the Ninth Circuit decision against it do not change the result.",
+          ),
+          disclosure(
+            "No disclosure is needed",
+            "An item with substantial authority is left out of the understatement whether or not it is disclosed, so Larchmont may deduct the $2,300,000 without Form 8275. Disclosure is needed only to protect a position that falls short of substantial authority.",
           ),
         ],
         [
-          cell("Internal Revenue Code section (A)"),
-          rank(
-            "1 (most weight)",
-            "The statute is the highest authority of the four. A regulation or ruling that conflicts with the Code gives way to it.",
+          cell("2. City of Dallas payment, $1,150,000 excluded from income"),
+          support(
+            "Neither substantial authority nor a reasonable basis",
+            "Since the 2017 amendment, the Code says that a contribution by a governmental entity is not a contribution to capital, so the payment is income. The 1990s Tax Court decisions applied the earlier law, and an authority stops counting to the extent a body with the power to do so, here Congress, has overruled or modified it. The journal article and counsel's opinion letter are not authority, so nothing supports the position, and a position that is merely arguable has no reasonable basis.",
+          ),
+          disclosure(
+            "Disclosure will not help",
+            "Disclosure keeps a position out of the understatement only if the position has at least a reasonable basis. This one does not, so attaching Form 8275 would not keep it out of the understatement. The fix is to include the $1,150,000 in income.",
           ),
         ],
         [
-          cell("Private letter ruling issued to another taxpayer (E)"),
-          rank(
-            "4 (least weight)",
-            "A private letter ruling applies only to the taxpayer that requested it and cannot be cited as precedent. It counts for substantial authority, but with less weight than a revenue ruling on the same issue.",
+          cell("3. Glaze-line certification fee, $450,000 deducted"),
+          support(
+            "Reasonable basis, but not substantial authority",
+            "The district court decision holding the regulation invalid is authority, so the position is reasonably based on an authority and is a good faith challenge to the regulation. But the final regulation and the Tax Court's regular opinion upholding it, in the court where Larchmont would litigate, outweigh one district court decision now on appeal, so the support is not substantial in relation to the authority against it.",
+          ),
+          disclosure(
+            "Disclose on Form 8275-R",
+            "A position with a reasonable basis but not substantial authority is protected only if it is adequately disclosed. Because this position is contrary to a Treasury regulation, the disclosure must be made on Form 8275-R, the regulation disclosure statement, not Form 8275. Form 8275-R, with a good faith challenge to the regulation, also protects against the penalty for disregarding regulations.",
           ),
         ],
         [
-          cell("Final Treasury regulation (B)"),
-          rank(
-            "2",
-            "A final regulation interprets the Code and binds the IRS and taxpayers, so it outranks any IRS ruling. Since Loper Bright (2024), courts decide for themselves what an ambiguous statute means, but a regulation still gives way only to the Code.",
+          cell("4. Kiln relining, $620,000 deducted as a repair"),
+          support(
+            "Reasonable basis, but not substantial authority",
+            "The Arizona district court decision, which stands because it was not appealed, supports the deduction, so the position is reasonably based on an authority. Against it are a revenue ruling on substantially the same facts and a Tax Court regular opinion, which together outweigh a single district court decision, so the position lacks substantial authority.",
+          ),
+          disclosure(
+            "Disclose on Form 8275",
+            "Without substantial authority, the position needs adequate disclosure and a reasonable basis. It is contrary to a revenue ruling, not to a regulation, so Form 8275 is the right statement, identifying the ruling; Form 8275-R is only for positions contrary to Treasury regulations. Form 8886 is for reportable transactions, and none is involved.",
+          ),
+        ],
+      ]),
+      p(
+        "**Part 3.** Assume instead that Larchmont files its 2026 return as drafted, attaching no Form 8275 or Form 8275-R, and that the IRS later disallows all four positions in full. Enter in column B each amount for Larchmont's 2026 substantial understatement test. Enter whole numbers, and ignore interest.",
+      ),
+      grid("understatement", [560, 260], [
+        [head("Item"), head("Amount ($)")],
+        [
+          cell("Understatement taken into account in testing for a substantial understatement"),
+          num(
+            466200,
+            "The correct tax is 21% × ($6,400,000 + $2,300,000 + $1,150,000 + $450,000 + $620,000) = 21% × $10,920,000 = $2,293,200, so the understatement is $2,293,200 - $1,344,000 = $949,200. The kiln deduction has substantial authority, so its $483,000 (21% × $2,300,000) is left out even though it was not disclosed: $949,200 - $483,000 = $466,200. Without disclosure, the relining and certification positions, with only a reasonable basis, stay in.",
+          ),
+        ],
+        [
+          cell("Amount the understatement must exceed to be substantial"),
+          num(
+            229320,
+            "For a C corporation, an understatement is substantial if it exceeds the lesser of (1) 10% of the tax required to be shown, or $10,000 if greater, or (2) $10,000,000. 10% × $2,293,200 = $229,320, which is more than $10,000 and less than $10,000,000. The $466,200 understatement exceeds it, so the 20% penalty applies to all of it: $93,240. The test uses the correct tax, not the $1,344,000 shown, which would give $134,400.",
           ),
         ],
       ]),

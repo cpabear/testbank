@@ -1,0 +1,47 @@
+{
+  "question": "TBS-AUD-00066",
+  "hash": "186ec7f7dac6",
+  "answers": [
+    {
+      "id": "TBS-AUD-00066.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The task follows the analytic from request to preparation. Keep the *Analytic Plan* in view: every choice should give the team a complete, unaltered population of Year 2 payments that joins cleanly to the HR master.\n\n**Part 1: the data request**\n\n- **Source.** The system of record, extracted by IT with documented parameters, so the team can check what the query included. A payroll manager's spreadsheet is exposed to bias; scanned registers and tax filings are not usable payment data. Answer: **An extract run by Yelverton's IT staff from the payroll system, with the query parameters documented.**\n- **Records.** The plan looks for payments to former and fictitious employees, so nothing that could hold them may be filtered out. Answer: **Every payment record with a pay date in Year 2, including off-cycle runs, voided payments and reversals.**\n- **Tables and fields.** Each flag compares a payment with the HR record (ID, termination date, bank account). Answer: **Payroll register and the HR employee master, joined by employee ID, with status dates and bank accounts.**\n- **Format.** Identifiers must stay text so leading zeros survive, and a data dictionary explains each field. Answer: **Delimited text file, with employee ID and bank account defined as text fields, plus a data dictionary.**\n- **Completeness.** Control totals from the source system for the same parameters. Answer: **The payroll system's own record count and gross pay total, run with the same query parameters.**\n\n**Part 2: reconciliation** (*Extraction Log*)\n\n1. **Records:** 41,318 lines less 26 header lines (one per pay run) = **41,292**, which agrees with the control report.\n2. **Gross pay implied by the ledger.** Expense = gross pay paid in Year 2 less the Year 1 accrual (reversed January 1 and paid in the January 9, Year 2 pay run) plus the Year 2 accrual. So pay = $30,869,500 less $1,011,400 plus $948,200 = **$30,806,300**.\n3. **Difference:** $30,806,300 less $30,746,300 = **$60,000**. The file agrees with the payroll system, so $60,000 of wages expense was paid outside the payroll module.\n\n**Part 3: preparing the data** (*Data Profile Notes*)\n\n- **26 header lines:** **Remove the rows, document the step, and agree the remaining records to the control totals.**\n- **Note 1, IDs without leading zeros:** **Convert or reformat the field.** Without it, ID 4215 fails to match 004215 and real employees look like unknown IDs.\n- **Note 2, two date formats stored as text:** **Convert or reformat the field**, to one date type, so pay dates compare correctly with termination dates.\n- **Note 3, 214 reversals:** **Keep the records and flag them.** They are part of the control totals, and deleting them hides void and reissue patterns.\n- **Note 4, blank termination dates:** **Leave the values as they are.** A blank means still employed.\n- **Note 5, trailing spaces in bank accounts:** **Convert or reformat the field** (trim), or matching accounts look different.\n- **Note 6, manual checks:** **Obtain the missing payments from Yelverton and add them to the population before running the analytic.** They explain the $60,000 and carry higher risk.\n\nThroughout, the team changes its own copy and documents every step; it never asks the client to edit the data.",
+      "followups": [
+        "What if the file had 41,290 records but the same dollar total?",
+        "How would the team test the manual checks once it receives them?",
+        "Why reverse the accruals in reconciling the file to the ledger?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-AUD-00066.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**The data analytics process.** An audit data analytic follows a sequence: plan the objective and the population, **access and prepare the data**, consider its relevance and reliability, perform the analytic, and evaluate the results. This task sits in the second and third steps, which the blueprint calls requesting, extracting, transforming and loading data.\n\n**A good data request.** It names the source system and tables, the fields and their data types, the period, the file format, and the **control totals** (record counts and dollar totals) that should come with the file. Getting data from the system of record through a documented query limits management bias; a spreadsheet maintained by a person who could benefit from hiding something does not. A data dictionary prevents misreading fields.\n\n**Population, not convenience.** An analytic that tests every payment is only as good as the population. Filters such as \"active employees only\" or a dollar threshold remove exactly the records a fraud test is looking for.\n\n**Reconciling to the source and to the ledger.** The team agrees the file to the system's record count and total, which shows the extraction is complete relative to the system. It then reconciles the system to the general ledger, adjusting for timing items such as accruals. A difference that remains means payments recorded outside the system, which must be added before the file counts as the full population.\n\n**Transformation (the T in ETL).** Raw files need cleaning: removing header or footer lines, converting data types (dates stored as text, identifiers stored as numbers), standardizing formats, and trimming spaces. Two disciplines apply. First, **document every step and re-agree to the control totals afterward**, because cleaning can silently drop records. Second, **do not alter meaningful data**: reversals stay in and are flagged, and blanks that carry meaning (no termination date means still employed) are not filled in.\n\n**Joins and keys.** A join needs a key that is unique and formatted the same way in both tables. Identifiers belong in text fields; a number format strips leading zeros and turns valid matches into false exceptions. Names are poor keys because they are not unique and vary in spelling.\n\n**Who changes the data.** The auditor transforms its own copy. Asking client staff to \"fix\" the file would undermine its reliability and could hide the very items the test targets.",
+      "followups": [
+        "What is a hash total and when would it help here?",
+        "How does the auditor validate a client's query parameters?",
+        "Why are text fields better than number fields for identifiers?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-AUD-00066.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **The three flags in the Analytic Plan** (unknown IDs, pay after termination, shared bank accounts). They explain why the request needs the HR master, IDs, termination dates and bank accounts, and why no active-only or dollar filter is acceptable.\n- **\"41,318 lines\"** and **\"each pay run begins with one header line\"** across **26** pay runs (Extraction Log). Give 41,292 records.\n- **Control report: 41,292 records, $30,746,300**, equal to the file. Shows the extraction is complete relative to the system.\n- **$30,869,500 wages expense, $948,200 Year 1 accrual, $1,011,400 Year 2 accrual**, and the sentence explaining the reversal (Extraction Log). Give $30,806,300 paid and the $60,000 difference.\n- **\"All wages are charged to account 6100.\"** Confirms nothing else explains the difference.\n- **Note 1: \"ID 004215 appears as 4215.\"** Text IDs are needed to join.\n- **Note 2: two formats, \"both are stored as text.\"** Conversion to a date type is needed.\n- **Note 3: \"Each one reverses a voided payment that is also in the file.\"** Real records to keep and flag.\n- **Note 4: blank for \"the employees still employed.\"** The blank has meaning.\n- **Note 6: manual checks \"recorded in account 6100 by journal entry rather than through the payroll module.\"** The cause of the $60,000 and records to add.\n\n**Facts that change nothing**\n\n- **\"Pipe-delimited text.\"** Already a usable format; the issue was the number format on IDs.\n- **\"Yelverton IT, January 14, Year 3\"** (who ran it and when). Useful documentation, but not evidence of completeness.\n- **The 1,912 employee records in the HR master.** Context only; nothing is computed from it.\n- **Any comparison with materiality** (the last option in Part 3). No materiality amount is given and none is needed: the test looks for individual improper payments in a complete population, so the $60,000 gap is pursued regardless of size.",
+      "followups": [
+        "What if the controller could not explain the $60,000 difference?",
+        "Would a voided check with no reissue be flagged differently?",
+        "Does agreeing to the payroll system prove every payment was valid?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-AUD-00066.tbs-walkthrough": 1,
+    "TBS-AUD-00066.tbs-concepts": 1,
+    "TBS-AUD-00066.tbs-key-facts": 1
+  }
+}

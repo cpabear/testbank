@@ -171,7 +171,7 @@ export const audArea1: McqQuestion[] = [
     ),
     answer: "C",
     explanation:
-      "Under 29 CFR 2509.75-9, an accountant is not independent if the accountant or the firm maintains financial records for the plan. The bulletin states that services by an actuary associated with the accountant do not impair independence, and auditing the sponsor or having the sponsor pay the fee is common and permitted.",
+      "Under the DOL's interpretive bulletin on accountant independence, 29 CFR 2509.2022-01, an accountant is not independent if the accountant or the firm maintains financial records for the plan. The bulletin states that services by an actuary associated with the accountant do not impair independence, and auditing the sponsor or having the sponsor pay the fee is common and permitted.",
   },
   {
     id: "aud-gagas-management-responsibility",

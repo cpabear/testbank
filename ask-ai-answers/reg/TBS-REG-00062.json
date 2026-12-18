@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00062",
+  "hash": "037fcb5487af",
+  "answers": [
+    {
+      "id": "TBS-REG-00062.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "**Part 1: Cyprian Wexler (Filing and Payment Record)**\n\nStart with the months. The return was due April 15, 2027 with no extension and filed November 9, 2027. Count from the due date: May 15 is one month, and so on to October 15 at six; the extra 25 days count as a seventh month. So both penalties run for **7 months**.\n\nNext, the base. Both penalties are figured on the tax unpaid at the due date, not the tax shown: $54,000 - $18,000 withheld = **$36,000**.\n\n- **Failure-to-pay:** 0.5% × 7 × $36,000 = **$1,260**.\n- **Failure-to-file:** 5% a month, but only for 5 months (the 25% maximum), and reduced by the failure-to-pay penalty for each month both apply: (5% - 0.5%) × 5 × $36,000 = **$8,100**.\n\nTogether the penalties are $9,360: a combined 5% a month for five months, then 0.5% for two. Common mistakes: $9,000 (no reduction), $11,340 (no 25% cap), and $1,890 (0.5% on the full $54,000).\n\n**Part 2: Henrike Moravec (Examination Report Summary)**\n\nClassify each adjustment first:\n\n| Item | Treatment | Tax |\n| --- | --- | --- |\n| (a) Omitted land gain | Subject to the 20% penalty | $14,000 |\n| (b) Home office, Form 8275, reasonable basis | Out of the understatement | $5,000 |\n| (c) Legal fees, Tax Court case on point | Out of the understatement (substantial authority) | $3,000 |\n| (d) Settlement, reliance on a competent CPA | No penalty: reasonable cause | $5,000 |\n\nThen the threshold. She did not claim the QBI deduction, so the test is the greater of 10% of the correct tax or $5,000: 10% × $91,000 = **$9,100**.\n\nThe understatement is $91,000 - $64,000 = $27,000, reduced for substantial authority and adequate disclosure: $27,000 - $3,000 - $5,000 = $19,000, more than $9,100, so it is substantial. Reasonable cause does not shrink the understatement; it removes the penalty from that portion. The penalty is 20% × ($19,000 - $5,000) = **$2,800**. Note that the 20% applies to the whole penalized portion, not just the amount over $9,100.\n\n**Part 3: Estimated tax (Notes on Estimated Tax)**\n\n- **Wilmer Ostergaard:** $9,800 - $8,810 = $990 owed. Under $1,000, so **no penalty**. Neither safe harbor would have worked: 90% of $9,800 is $8,820 and 100% of 2025 is $9,600, both above his withholding.\n- **Saoirse Gallard:** a citizen whose 2025 return covered a full 12-month year with no tax liability. **No penalty**, despite owing $6,400 with nothing paid.",
+      "followups": [
+        "How would the penalties change if Cyprian had filed an extension but paid nothing?",
+        "Why does the reasonable cause item still count toward the substantial understatement test?",
+        "What would Wilmer's penalty be based on if he had owed $1,200?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00062.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Failure to file and failure to pay (§6651).** These are two separate penalties for two separate failures.\n\n- Failure to file is 5% of the net unpaid tax for each month or part of a month the return is late, up to 25%. For any month in which both penalties apply, it is reduced by the failure-to-pay amount, so the combined rate is 5%.\n- Failure to pay is 0.5% a month on the unpaid tax, up to 25%. It keeps running after the 5 months that exhaust the filing penalty.\n- Both are computed on the tax shown less withholding, estimated payments and credits, because those are treated as paid on time.\n- A return filed more than 60 days late carries a minimum filing penalty, but here the computed penalty is far larger, so the minimum does not matter.\n\nIn this task, the filing penalty is capped at 5 months and reduced by 0.5% each month, while the payment penalty runs all 7 months.\n\n**Accuracy-related penalty (§6662).** A 20% penalty applies to the portion of an underpayment caused by negligence or a substantial understatement of income tax. For an individual, an understatement is substantial if it exceeds the greater of $5,000 or 10% of the tax required to be shown (5% if the taxpayer claims the QBI deduction).\n\nThe understatement is reduced for:\n\n- items with **substantial authority**, such as a court case on nearly identical facts, even one the IRS does not follow and even without disclosure; and\n- items **adequately disclosed** (Form 8275) that have a **reasonable basis**.\n\nSeparately, under §6664(c), no penalty applies to any portion for which the taxpayer shows **reasonable cause and good faith**, such as reliance on a competent adviser given all the facts. This defense removes the penalty but does not reduce the understatement used in the threshold test.\n\nThe 75% civil fraud penalty replaces the 20% penalty only for underpayments due to fraud, which the IRS must prove by clear and convincing evidence; forgetfulness is not fraud.\n\n**Estimated tax (§6654).** Individuals must pay tax during the year through withholding or estimates. No penalty applies if the tax shown less withholding is under $1,000, or if the prior year was a full 12-month year with no liability and the taxpayer was a citizen or resident throughout. Otherwise the safe harbors are 90% of current-year tax or 100% of prior-year tax (110% when prior AGI exceeded $150,000), paid in four installments.",
+      "followups": [
+        "Does the failure-to-pay rate change after the IRS sends a notice of intent to levy?",
+        "What counts as substantial authority besides a court decision?",
+        "Can a taxpayer avoid the estimated tax penalty for a casualty or disaster?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00062.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Filing and Payment Record:** due April 15, 2027, no extension, filed November 9, 2027. These dates give 7 months, which sets the 25% cap on the filing penalty (5 months) and 7 months of the payment penalty.\n- **Same exhibit:** $54,000 of tax and $18,000 withheld. Only the $36,000 net amount is penalized. Using $54,000 is the most common error.\n- **\"Too busy with a home renovation\":** not reasonable cause, so neither penalty is excused.\n- **Examination Report Summary, item (a):** no disclosure, no authority, and \"forgot\": the penalized item.\n- **Item (b):** Form 8275 plus reasonable basis, which removes it from the understatement even without substantial authority.\n- **Item (c):** a Tax Court decision on nearly identical facts is substantial authority, which needs no disclosure; the IRS's refusal to follow it does not matter.\n- **Item (d):** reliance on a competent CPA with all the facts, conceded by the agent: reasonable cause, so no penalty on $5,000.\n- **\"Did not claim the qualified business income deduction\":** keeps the threshold at 10%, giving $9,100, not 5%.\n- **Correct tax of $91,000:** the base for the 10% test, not the $64,000 shown.\n- **Notes on Estimated Tax, Wilmer:** $9,800 less $8,810 = $990, which is under $1,000.\n- **Saoirse:** U.S. citizen, full calendar-year 2025 return, no liability.\n\n**Facts there only to distract**\n\n- **Cyprian's $212,000 AGI.** It would matter for estimated tax safe harbors, not for these penalties.\n- **No levy notice and no installment agreement.** A levy notice would raise the payment penalty to 1% a month, and an installment agreement can lower it to 0.25% for a timely filed return; neither applies here.\n- **Henrike's $384,000 AGI.** The substantial understatement test uses tax, not income.\n- **\"No tax shelter, no fraud asserted.\"** These confirm that the 20% rate applies and the special shelter rules do not.\n- **Wilmer's 2025 tax and AGI.** They show the safe harbors fail, but the $1,000 rule decides the answer.",
+      "followups": [
+        "Would Saoirse's answer change if her 2025 return covered only part of the year?",
+        "What if Henrike had claimed the QBI deduction on her return?",
+        "How do the penalties change if Cyprian files on time but pays in November?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00062.tbs-walkthrough": 1,
+    "TBS-REG-00062.tbs-concepts": 1,
+    "TBS-REG-00062.tbs-key-facts": 1
+  }
+}

@@ -22,30 +22,34 @@ import {
 } from "../build";
 
 /**
- * ISC task-based simulations, TBS-ISC-00001 to TBS-ISC-00010: Area I-A,
- * information systems (cloud responsibility, processes, availability and
- * change management).
+ * ISC task-based simulations, TBS-ISC-00001 to TBS-ISC-00010: the
+ * customer's security controls over its cloud systems (II-B-2), then Area
+ * I-A, information systems (processes, availability and change management).
  */
 
 const DRS =
   "To revise the document, select a passage of underlined text and choose the best revision from the list. If the passage is best left as it is, choose [Original text]. If the passage should be removed altogether, choose [Delete Text].";
 
-/* ---- TBS-ISC-00001: cloud shared responsibility ------------------------- */
+/* ---- TBS-ISC-00001: the customer's controls over its cloud systems ------- */
 
-const MODELS = [
-  "Infrastructure as a service (IaaS)",
-  "Platform as a service (PaaS)",
-  "Software as a service (SaaS)",
+const CLOUD_CONTROLS = [
+  "Apply the vendor's security patch to the operating system",
+  "Ask the provider to patch the operating system",
+  "Harden the servers to a secure configuration baseline",
+  "Correct the flaw in the application's code",
+  "Ask the provider to fix the flaw in the application",
+  "Turn on multi-factor authentication for the users",
+  "Feed the system's logs into a SIEM with alert rules",
+  "Review a bank account change report before each payroll",
+  "Place an intrusion prevention system in front of the system",
+  "Quarantine infected files with anti-malware software",
+  "Restore the system from backups kept in a separate account",
+  "Rely on the provider's SOC 2 report for the system",
 ];
-const model = picker(MODELS);
+const cloudControl = picker(CLOUD_CONTROLS);
 
-const WHO = [
-  "Ostrander, under every cloud service model",
-  "Ostrander, because of the service model chosen for the system",
-  "The provider, under every cloud service model",
-  "The provider, because of the service model chosen for the system",
-];
-const who = picker(WHO);
+const TIMING = ["Preventive", "Detective", "Corrective"];
+const timing = picker(TIMING);
 
 /* ---- TBS-ISC-00003: RPA and outsourcing --------------------------------- */
 
@@ -151,10 +155,10 @@ export const simulations: TbsQuestion[] = [
   {
     kind: "tbs",
     id: "TBS-ISC-00001",
-    title: "Cloud shared responsibility: assigning control duties by service model",
-    blueprint: "I-A-1",
+    title: "Cloud systems: the customer's preventive, detective and corrective controls by service model",
+    blueprint: "II-B-2",
     skill: "Application",
-    reference: "/isc/information-systems/it-infrastructure",
+    reference: "/isc/security/mitigation",
     directions: SCROLL,
     exhibits: [
       exhibit(
@@ -162,28 +166,77 @@ export const simulations: TbsQuestion[] = [
         "Cloud Migration Plan",
         p("**Ostrander Valve Co.**\n**Cloud migration plan, approved by the IT steering committee on February 10, Year 2**"),
         table(
-          ["System", "Provider", "Arrangement"],
+          ["System", "Provider", "Service model", "Arrangement"],
           [
             [
               "Payroll",
               "Brindmoor Payroll Online",
-              "Ostrander's payroll staff sign in through a web browser to Brindmoor's payroll application, which Brindmoor develops, hosts, and maintains. Ostrander enters employees, pay rates, and hours, and sets up its own users and their permissions.",
+              "Software as a service (SaaS)",
+              "Ostrander's payroll staff sign in through a web browser to Brindmoor's payroll application, which Brindmoor develops, hosts, and maintains. Ostrander enters employees, pay rates, bank accounts, and hours, and sets up its own users and their permissions.",
             ],
             [
               "Quoting",
               "Quenby Cloud Platform",
-              "Ostrander's two developers write the code of its custom quoting application and deploy it to Quenby's platform, which supplies the servers, operating systems, database engine, and development tools.",
+              "Platform as a service (PaaS)",
+              "Ostrander's two developers write the code of its custom quoting application and deploy it to Quenby's platform, which supplies the servers, operating systems, database engine, and development tools. Customers may not install network devices or security software on the platform.",
             ],
             [
               "Cost accounting",
               "Sablecrest Compute",
-              "Ostrander rents virtual servers, storage, and networking. Its IT staff install the operating system, a database product that Ostrander already licenses, and the legacy cost accounting software, and they set up the storage that holds the system's backup files.",
+              "Infrastructure as a service (IaaS)",
+              "Ostrander rents two virtual servers, storage, and networking. Its IT staff install the operating system, a database product that Ostrander already licenses, and the legacy cost accounting software, and they set up the storage that holds the system's backup files.",
             ],
           ],
-          { widths: [120, 170, null] },
+          { widths: [100, 140, 130, null] },
         ),
         p(
           "All three providers run public clouds from their own data centers. Each contract runs for three years, and each provider commits to 99.9% monthly availability. Go-live for all three systems is planned for June 1, Year 2.",
+        ),
+      ),
+      exhibit(
+        "findings",
+        "Security Assessment Findings",
+        p(
+          "**Harwick Lane Security LLC**\n**Security assessment of Ostrander Valve Co.'s cloud systems: findings**\n**Fieldwork September 8 to 19, Year 2; report dated September 26, Year 2**",
+        ),
+        table(
+          ["Finding", "System", "Observation"],
+          [
+            [
+              "F-1",
+              "Cost accounting",
+              "On September 10, Ostrander's intrusion detection system alerted its IT staff that an outside address was using a critical, remotely exploitable flaw in the operating system to run commands on one cost accounting server. The staff ended the session within the hour and found no change to programs or data. The September 15 vulnerability scan found that both servers still lack the vendor's security patch for the flaw, which the vendor released on July 30. Ostrander's patch standard requires critical patches to be applied within 30 days of release.",
+            ],
+            [
+              "F-2",
+              "Cost accounting",
+              "Both servers were built from the operating system vendor's default image. Remote desktop and file-sharing services are running, and the image's default administrator account is enabled with its default password. The cost accounting software uses none of them.",
+            ],
+            [
+              "F-3",
+              "Quoting",
+              "A penetration test found that the quoting application builds its database queries directly from the text users type in the quote request form, so a crafted entry can read or change the quote database (SQL injection). The platform's logs show that on August 22 someone used the flaw to read the full list of customer quotes. No quote was changed.",
+            ],
+            [
+              "F-4",
+              "Quoting",
+              "The platform logs every sign-in to the quoting application and every change to its code and settings, and Ostrander can export the logs at any time. No one at Ostrander reviews them, so an attack on the application could go unnoticed until it caused visible harm. Sign-ins to the platform already require multi-factor authentication.",
+            ],
+            [
+              "F-5",
+              "Payroll",
+              "In August a phishing email led two payroll clerks to enter their passwords on a fake Brindmoor sign-in page. Three days later someone signed in to one clerk's account from another country with the password alone. Brindmoor's application offers multi-factor authentication as a setting that each customer controls, and Ostrander has not turned it on.",
+            ],
+            [
+              "F-6",
+              "Payroll",
+              "Any of Ostrander's four payroll clerks can change an employee's direct deposit bank account. Brindmoor's application cannot require a second person to approve the change, but it produces a report of every bank account change and the user who made it. No one at Ostrander reviews the report.",
+            ],
+          ],
+          { widths: [70, 120, null] },
+        ),
+        p(
+          "Note: Sablecrest's SOC 2 Type 2 report for the year ended June 30, Year 2, covers its data centers, network, and virtualization layer and reports no exceptions. Brindmoor's and Quenby's reports are due in November.",
         ),
       ),
       exhibit(
@@ -192,116 +245,97 @@ export const simulations: TbsQuestion[] = [
         fields(
           ["From:", "Renata Szabo, Controller"],
           ["To:", "IT audit senior"],
-          ["Sent:", "March 3, Year 2"],
-          ["Subject:", "Who does what after the move"],
+          ["Sent:", "October 1, Year 2"],
+          ["Subject:", "Responding to the security assessment"],
         ),
         p(
-          "Before go-live, the audit committee wants a responsibility matrix for the three systems in the migration plan. For each control duty it should show whether Ostrander or the provider performs it, and whether that answer depends on the service model we chose for the system.",
+          "Harwick Lane's findings came in last week. Before the audit committee meets on October 20, I need a response plan that names, for each finding, the control Ostrander itself will put in place and whether that control is preventive, detective, or corrective.",
         ),
         p(
-          "Our IT director's view is that once we move, each provider takes over every control for its system, including user access and our data, so we can drop those duties from our own control list. Please check that before the matrix goes to the committee.",
+          "Our IT director's view is that security is the providers' job now that the systems are in the cloud. The director suggests that we forward the findings to Brindmoor, Quenby, and Sablecrest and rely on their SOC 2 reports. Please check that view before the plan goes to the committee.",
         ),
         p("Renata"),
       ),
     ],
     body: [
       p(
-        "Ostrander Valve Co., a manufacturer of industrial valves, is moving three of its systems to the cloud during Year 2. You are the IT audit senior in Ostrander's internal audit department, and the controller has asked you to help prepare a responsibility matrix under the shared responsibility model.",
+        "Ostrander Valve Co., a manufacturer of industrial valves, moved three of its systems to the cloud on June 1, Year 2. You are the IT audit senior in Ostrander's internal audit department. The controller has asked you to help prepare Ostrander's response to an outside firm's security assessment of the three systems.",
       ),
       p(
-        "**Part 1.** Using the *Cloud Migration Plan* exhibit, select in column B the cloud service model that Ostrander is using for each system in column A. " +
+        "Using the information in the exhibits above, select in column B the control that Ostrander itself should put in place to address each finding in column A, and in column C whether that control is primarily preventive, detective, or corrective. " +
           ANY_TIMES,
       ),
-      grid("models", [400, 415], [
-        [head("System"), head("Cloud service model")],
+      grid("controls", [220, 420, 180], [
+        [head("Finding"), head("Control Ostrander should put in place"), head("Classification")],
         [
-          cell("Payroll"),
-          model(
-            "Software as a service (SaaS)",
-            "Brindmoor develops, hosts, and maintains the payroll application, and Ostrander only uses it through a browser and manages its users and data. A complete application delivered by the provider is SaaS.",
+          cell("F-1: Missing operating system patch on the cost accounting servers"),
+          cloudControl(
+            "Apply the vendor's security patch to the operating system",
+            "Cost accounting runs on IaaS: Ostrander's IT staff installed the operating system on servers rented from Sablecrest, so patching it is Ostrander's job, and the 30-day deadline in its patch standard passed on August 29. Sablecrest's responsibility stops at the virtualization layer, so asking it to patch leaves the flaw open. An intrusion prevention system might block some attempts to exploit the flaw, but the flaw would remain, and with no change to programs or data there is nothing to restore or quarantine.",
+          ),
+          timing(
+            "Corrective",
+            "The patch removes the flaw that the attacker used on September 10, a known weakness in software already in use. Acting after the event to fix its cause makes it a corrective control, as patches, virus quarantining, and restoring from backups are.",
           ),
         ],
         [
-          cell("Quoting"),
-          model(
-            "Platform as a service (PaaS)",
-            "Quenby supplies everything up to and including the platform (servers, operating systems, database engine, and development tools), and Ostrander builds and deploys its own application on it. That is PaaS.",
+          cell("F-2: Default services and administrator account on the cost accounting servers"),
+          cloudControl(
+            "Harden the servers to a secure configuration baseline",
+            "Turning off services the system does not use, disabling the default administrator account, and changing default passwords is system hardening, done against a secure configuration baseline such as a CIS Benchmark. Under IaaS the configuration of the virtual servers is Ostrander's, not Sablecrest's.",
+          ),
+          timing(
+            "Preventive",
+            "Hardening removes ways in before an attack can use them, shrinking the attack surface, so it is a preventive control.",
           ),
         ],
         [
-          cell("Cost accounting"),
-          model(
-            "Infrastructure as a service (IaaS)",
-            "Sablecrest supplies only virtual servers, storage, and networking, and Ostrander installs the operating system, the database product, and the application itself. Renting infrastructure and running everything above it is IaaS.",
+          cell("F-3: Database queries built from user input in the quoting application"),
+          cloudControl(
+            "Correct the flaw in the application's code",
+            "Under PaaS, Quenby runs the servers, operating systems, and database engine, but Ostrander's developers wrote the quoting code, so they must correct it, for example by passing user input to the database only as data. Quenby has no part in Ostrander's code. An intrusion prevention system is ruled out: customers may not install network devices on Quenby's platform, and the flaw would remain in any case. No quote was changed, so there is nothing to restore.",
           ),
-        ],
-      ]),
-      p(
-        "**Part 2.** For each control duty in column A, select in column B who is responsible for it under the shared responsibility model, and whether that depends on the service model Ostrander chose for the system. " +
-          ANY_TIMES,
-      ),
-      grid("duties", [430, 385], [
-        [head("Control duty"), head("Responsible party")],
-        [
-          cell("Restrict physical entry to the data centers that house the cost accounting system's virtual servers"),
-          who(
-            "The provider, under every cloud service model",
-            "Physical security of the data centers is security of the cloud, which the provider performs under IaaS, PaaS, and SaaS alike. Ostrander would perform it only for servers it kept on its own premises.",
+          timing(
+            "Corrective",
+            "Correcting the code removes the flaw that was used on August 22 in software already in production. Like a patch, it acts after the event to fix its cause, so it is a corrective control.",
           ),
         ],
         [
-          cell("Apply security patches to the operating system that runs the cost accounting system"),
-          who(
-            "Ostrander, because of the service model chosen for the system",
-            "Ostrander installed the operating system on servers rented from Sablecrest (IaaS), and under IaaS the provider's responsibility stops at the virtualization layer. Patching the operating system is Ostrander's only because it chose IaaS; under PaaS or SaaS the provider would patch it.",
+          cell("F-4: Quoting platform logs that no one reviews"),
+          cloudControl(
+            "Feed the system's logs into a SIEM with alert rules",
+            "A log detects nothing until someone, or something, reviews it. Sending the exported logs to a security information and event management (SIEM) system, with rules that alert on unusual sign-ins and changes, turns them into log analysis. Quenby produces the logs, but watching them for attacks on Ostrander's own application is Ostrander's job. Multi-factor authentication is already in place, so the gap the finding describes is detection.",
+          ),
+          timing(
+            "Detective",
+            "Log analysis discovers an attack while it is under way or after it has happened, so it is a detective control.",
           ),
         ],
         [
-          cell("Apply security patches to the operating systems that run the quoting application"),
-          who(
-            "The provider, because of the service model chosen for the system",
-            "Quenby supplies the operating systems as part of its platform (PaaS), so Quenby patches them. The duty moved to the provider because Ostrander chose PaaS; under IaaS it would have stayed with Ostrander.",
+          cell("F-5: Sign-in to the payroll application with a captured password"),
+          cloudControl(
+            "Turn on multi-factor authentication for the users",
+            "The attacker needed only the captured password. With multi-factor authentication, a sign-in also needs a second factor the attacker does not have. Brindmoor offers it as a setting each customer controls, and identity and access management stays with the customer even under SaaS, so turning it on is Ostrander's job, not Brindmoor's.",
+          ),
+          timing(
+            "Preventive",
+            "Multi-factor authentication is an access control that stops each unauthorized sign-in before the attacker gets in, so its primary purpose is preventive, even though Ostrander turns it on after the August sign-in.",
           ),
         ],
         [
-          cell("Correct a security flaw found in the code of the quoting application"),
-          who(
-            "Ostrander, because of the service model chosen for the system",
-            "Under PaaS the customer manages the applications it builds. Ostrander's developers wrote the quoting code, so they fix it. Application security moves to the provider only under SaaS, where the provider writes the application.",
+          cell("F-6: Bank account changes by payroll clerks"),
+          cloudControl(
+            "Review a bank account change report before each payroll",
+            "The application cannot require a second approver, so Ostrander cannot stop a clerk's change in the system. It can find an unauthorized change before money is paid by having someone other than the clerks review the change report before each payroll is released. Multi-factor authentication would not help, because the risk is clerks using their own valid accounts.",
           ),
-        ],
-        [
-          cell("Correct a security flaw found in the code of the payroll application"),
-          who(
-            "The provider, because of the service model chosen for the system",
-            "Brindmoor develops and maintains the payroll application (SaaS), so securing its code is Brindmoor's job. Had Ostrander run its own payroll software on IaaS or PaaS, the duty would be Ostrander's.",
-          ),
-        ],
-        [
-          cell("Decide which payroll employees may approve pay rate changes in the payroll application"),
-          who(
-            "Ostrander, under every cloud service model",
-            "Identity and access management stays with the customer under every service model, SaaS included. Brindmoor runs the application, but only Ostrander knows who should approve pay rate changes, and the migration plan says Ostrander sets up its own users and permissions. The IT director's view that the provider takes over user access is the misconception the model corrects.",
-          ),
-        ],
-        [
-          cell("Classify the cost accounting system's data by how sensitive it is and decide how each class must be protected"),
-          who(
-            "Ostrander, under every cloud service model",
-            "Data classification and protection is security in the cloud, which stays with the customer under every model. Sablecrest runs the storage hardware, but only Ostrander knows which of its cost and margin data is confidential and how it must be protected, and that would be just as true under PaaS or SaaS.",
-          ),
-        ],
-        [
-          cell("Notify Ostrander promptly of a security incident that affects its payroll data"),
-          who(
-            "The provider, under every cloud service model",
-            "Whatever the service model, a provider's responsibilities include notifying customers promptly of incidents and outages that affect them, since the provider runs the layers where it can detect them. Ostrander should confirm that its contract with Brindmoor sets out this duty.",
+          timing(
+            "Detective",
+            "Reviewing changes that have already been made discovers unauthorized ones after the fact, in time to stop the payment, so the review is a detective control.",
           ),
         ],
       ]),
     ],
   },
-
   /* ---------------------------------------------------------------------- */
   {
     kind: "tbs",

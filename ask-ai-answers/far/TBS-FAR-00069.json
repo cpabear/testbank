@@ -1,0 +1,47 @@
+{
+  "question": "TBS-FAR-00069",
+  "hash": "1720ef0717cc",
+  "answers": [
+    {
+      "id": "TBS-FAR-00069.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Use the **Excavator Sale Memo** for the held-for-sale excavators, the **Pellow Acquisition Notes** for the rig, the yard and the contingent consideration, and **Other Fair Value Measurements** for the hierarchy.\n\n**Part 1: markets and highest and best use**\n\n1. **Excavators: Kendal Auction House, the principal market for used model 330s.** Most of the trading in used model 330s in Tarragon's region goes through Kendal. When a principal market exists, it is used even if another market pays more.\n\n| Per excavator | Kendal | Ironbid | Westmarch |\n| --- | --- | --- | --- |\n| Price less transport | 204,000 | 215,000 | 208,000 |\n| Price less transport and transaction costs | 188,000 | 190,000 | 194,000 |\n\nIronbid has the highest price after transport and Westmarch the best net amount, but neither matters with a principal market.\n\n2. **Rig: Steelyard, the most advantageous market after all costs.** No market has the greatest volume, so compare the net amounts after both kinds of cost: Steelyard $1,450,000 - $60,000 - $40,000 = $1,350,000; Gravesend $1,520,000 - $95,000 - $85,000 = $1,340,000.\n3. **Yard: A cleared site for a logistics warehouse, after demolition and grading.** Housing is not legally permissible, and market participants do not expect rezoning. The warehouse site is worth $3,150,000 - $260,000 = $2,890,000, more than the $2,600,000 current use.\n\n**Part 2: amounts**\n\n1. **Fair value of one excavator: 204,000.** $210,000 - $6,000 transport. Transaction costs are not part of fair value.\n2. **Carrying amount after held-for-sale classification: 2,256,000.** Lower of the $195,000 carrying amount and fair value less costs to sell, $204,000 - $16,000 commission = $188,000. 12 × $188,000.\n3. **Loss: 84,000.** ($195,000 - $188,000) × 12.\n4. **Fair value of the rig: 1,410,000.** Steelyard's price less transport only: $1,450,000 - $40,000.\n5. **Fair value of the yard: 2,890,000.** At its highest and best use.\n\n**Part 3: hierarchy**\n\n| Measurement | Level |\n| --- | --- |\n| Skelmore Mining shares, NYSE closing price | Level 1 |\n| Money market fund units at the daily published NAV | Level 1 |\n| Dunholt Freight bonds, priced from similar bonds | Level 2 |\n| Interest rate swap, model on the observable SOFR curve | Level 2 |\n| Contingent consideration, Tarragon's own forecasts | Level 3 |",
+      "followups": [
+        "What would the excavators' fair value be if Tarragon had no principal market for them?",
+        "How would the held-for-sale excavators be measured if their fair value later rose?",
+        "Would the yard's fair value change if market participants expected the city to rezone it?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00069.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Fair value (ASC 820).** Fair value is the price that would be received to sell an asset in an orderly transaction between market participants at the measurement date: an exit price, from the market's point of view, not the entity's.\n\n**Which market.** Fair value is measured in the **principal market**, the market with the greatest volume and level of activity for the asset, even if a better price is available elsewhere. Only when there is no principal market is the **most advantageous market** used: the one that maximizes the amount received after **both** transaction costs and transport costs. The entity must have access to the market.\n\n**Transport and transaction costs.** Transport costs are deducted from the price, because location is a characteristic of the asset. Transaction costs are not, because they belong to the transaction, not the asset. So transaction costs help choose the most advantageous market but are left out of the fair value measured there.\n\n**Held for sale.** A long-lived asset classified as held for sale is measured at the lower of its carrying amount and fair value less costs to sell, with a loss for any write-down. Costs to sell are the incremental direct costs, such as commissions. Transport is already in fair value and is not deducted twice. The asset is not depreciated while held for sale.\n\n**Highest and best use.** For a nonfinancial asset, fair value assumes the use by market participants that is **physically possible, legally permissible and financially feasible** and that maximizes value. Legal permissibility takes into account restrictions market participants would consider, such as zoning and the likelihood of rezoning. Costs to convert the asset, such as demolition, are deducted. The entity's own intended use does not matter.\n\n**The hierarchy.**\n- **Level 1:** unadjusted quoted prices in active markets for identical assets or liabilities, including units of funds that publish a daily NAV at which they transact.\n- **Level 2:** other observable inputs, such as quoted prices for similar assets, or models whose significant inputs, such as interest rate curves, are observable.\n- **Level 3:** significant unobservable inputs, such as the entity's own forecasts.\n\nA measurement is categorized by the lowest level input that is significant to it.",
+      "followups": [
+        "What valuation approach is used for the contingent consideration liability?",
+        "How does the market approach differ from the income approach in ASC 820?",
+        "What fair value disclosures are required for Level 3 recurring measurements?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-FAR-00069.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **\"Most of the used equipment we have sold, and most of the trading in used model 330s in our region, has gone through the Kendal Auction House\"** (Excavator Sale Memo): Kendal is the principal market.\n- **Kendal price $210,000, transport $6,000, commission $16,000** (memo table): fair value $204,000; fair value less costs to sell $188,000.\n- **Carrying amount of $195,000 each; 12 excavators held for sale on December 31, Year 2** (memo): a write-down to $188,000 and an $84,000 loss.\n- **\"no market has the greatest volume or level of activity\"** for the rig (Pellow Acquisition Notes): the most advantageous market decides.\n- **Steelyard $1,450,000 less $60,000 and $40,000; Gravesend $1,520,000 less $95,000 and $85,000**: Steelyard nets $10,000 more, and its price less transport is $1,410,000.\n- **Housing prohibited, rezoning rejected, no change expected; warehouse permitted at $3,150,000 less $260,000** (notes): highest and best use is the warehouse site, $2,890,000.\n- **Valuation methods** (Other Fair Value Measurements): an exchange closing price and a daily redeemable NAV are Level 1; prices of similar bonds and an observable swap curve are Level 2; Tarragon's own revenue forecasts are Level 3.\n\n**Facts that are only there to distract**\n\n- **Ironbid's and Westmarch's prices**: irrelevant once Kendal is the principal market, though they are the tempting wrong answers.\n- **Insured replacement cost of $240,000**: an entry price, not an exit price.\n- **Pellow's $2,100,000 cost for the rig**: historical cost is not fair value.\n- **\"Tarragon plans to keep using the land as an equipment yard\"**: the entity's intended use is ignored.\n- **The $3,900,000 residential price**: not legally permissible.",
+      "followups": [
+        "Why does Gravesend lose even though its price after transport is higher?",
+        "Which phrase in the memo makes Kendal the principal market?",
+        "Would the swap be Level 3 if the SOFR curve were unobservable for its later years?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-FAR-00069.tbs-walkthrough": 1,
+    "TBS-FAR-00069.tbs-concepts": 1,
+    "TBS-FAR-00069.tbs-key-facts": 1
+  }
+}

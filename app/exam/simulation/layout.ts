@@ -1,6 +1,7 @@
 /**
  * Where exhibit windows go. The simulation fills a fixed column on the left;
- * the rest of the screen, the workspace, is where exhibits open.
+ * the rest of the screen, the workspace, is where exhibits open. Also which
+ * side of its cell a numeric entry box opens on.
  */
 
 /** A place on the screen, in px from its top left corner. */
@@ -141,4 +142,31 @@ export function resizeBox(box: Box, edge: Edge, dx: number, dy: number, viewport
     height = bottom - top;
   }
   return { left, top, width, height };
+}
+
+/** The room around a response cell, in px, to each edge of the area that scrolls it. */
+export interface Room {
+  top: number;
+  right: number;
+  bottom: number;
+  left: number;
+}
+
+/** The side of its cell a numeric entry box opens on. */
+export type PopoverSide = "right" | "left" | "top" | "bottom";
+
+/**
+ * Where a numeric entry box opens, by the exam's rule. It goes on the right of
+ * its cell when there is room for it there, so that the row's label stays in
+ * sight, and the cell is not at the top or bottom edge of the response area.
+ * Failing that it goes on the left, then above, then below; with no room
+ * anywhere, on the left.
+ */
+export function popoverSide(room: Room): PopoverSide {
+  const clearOfEdges = room.top > 40 && room.bottom > 40;
+  if (clearOfEdges && room.right > 235) return "right";
+  if (clearOfEdges && room.left > 235) return "left";
+  if (room.top > 115) return "top";
+  if (room.bottom > 115) return "bottom";
+  return "left";
 }

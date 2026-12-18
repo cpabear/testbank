@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00068",
+  "hash": "0aa2486a0bcd",
+  "answers": [
+    {
+      "id": "TBS-REG-00068.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Start from the **Income Statement Accounts**: net income per books is $868,122. Then use the **Controller's Notes** to decide which accounts differ for tax.\n\n**Part 1: Adjustments to reach taxable income before the charitable deduction**\n\n| Item | Adjustment | Why |\n| --- | --- | --- |\n| Federal income tax expense | +$167,878 | Never deductible; add back current and deferred |\n| Loss on investment securities | +$34,000 | Capital losses offset only capital gains; none in 2026 |\n| Meals | +$18,000 | 50% of $36,000 is nondeductible |\n| Insurance | +$14,000 | Key-person life premiums, company is beneficiary (note 1) |\n| Professional fees and other | +$12,000 | Government fine (note 3) |\n| State income tax | 0 | Deductible for federal tax; no difference |\n| Municipal interest | -$22,000 | Tax-exempt |\n| Life insurance proceeds | -$300,000 | Excluded on the insured's death (note 2) |\n| Depreciation | -$80,000 | Tax $260,000 exceeds book $180,000 (note 6) |\n\nThe interest expense needs no adjustment: note 8 says Fernmoor is below the gross receipts threshold for the business interest limitation. The capital loss carries back three years and forward five, but that does not change 2026.\n\n**Part 2: Charitable deduction and taxable income**\n\nFirst find taxable income before the charitable deduction. Book net income already subtracted the $30,000 of contributions, so add them back with the other adjustments:\n\n$868,122 + $167,878 + $34,000 + $18,000 + $14,000 + $12,000 - $22,000 - $300,000 - $80,000 + $30,000 = **$742,000**.\n\nApply the two corporate limits to that base:\n\n- 1% floor: 1% × $742,000 = $7,420.\n- 10% ceiling: 10% × $742,000 = $74,200.\n\nContributions of $30,000 are under the ceiling, so the deduction is $30,000 - $7,420 = **$22,580**.\n\nTaxable income: $742,000 - $22,580 = **$719,420**.\n\nA quick check: $719,420 × 21% = $151,078 of current tax, and the $80,000 depreciation difference × 21% = $16,800 of deferred tax. Together they equal the $167,878 expense on the books, so the reconciliation hangs together.\n\n**Part 3: The $7,420 under the floor**\n\n**Disallowed permanently; never carried to another year.** Contributions disallowed by the 1% floor carry forward only from a year in which contributions also exceed the 10% limit. Fernmoor's $30,000 is well below $74,200, so the $7,420 is permanently disallowed.",
+      "followups": [
+        "How would the answer change if Fernmoor's contributions had been $90,000?",
+        "Where would the capital loss carryback show up on Fernmoor's returns?",
+        "Why is the deferred tax part of the add-back?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00068.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Book-tax differences.** A corporation keeps its books under GAAP but pays tax on taxable income. Schedule M-1 (or M-3 for larger corporations) reconciles the two, starting from net income per books. Differences are of two kinds:\n\n- **Permanent differences** never reverse: federal income tax, tax-exempt interest, life insurance proceeds, nondeductible fines, the nondeductible part of meals, and premiums on key-person life insurance where the company is the beneficiary.\n- **Temporary differences** reverse over time: depreciation, bad debt allowances, warranty reserves, and capital losses carried to other years.\n\n**The rules behind each adjustment in this task:**\n\n- **Federal income tax** is never deductible, so the whole book expense, current and deferred, is added back.\n- **Capital losses** of a corporation offset only capital gains. A net capital loss is carried back three years and forward five as a short-term capital loss. With no 2026 gains, the whole $34,000 is added back.\n- **Business meals** are 50% deductible.\n- **Life insurance.** Premiums on a policy covering an officer or employee are nondeductible when the corporation is a beneficiary, and the death benefit is excluded from income. For a policy an employer owns on an employee's life, the full exclusion also requires that the employee be told in writing and consent in writing before the policy is issued, and an insured who was an employee within 12 months before death (or a director or highly compensated person when the policy was issued).\n- **Fines and penalties** paid to a government for violating a law are not deductible.\n- **Municipal bond interest** is excluded from gross income.\n- **Depreciation** commonly differs because tax uses MACRS and often bonus depreciation; the excess tax amount is a subtraction.\n- **State income tax** is deductible on the federal return, so it creates no difference.\n\n**The corporate charitable deduction (as amended for 2026).** A C corporation may deduct contributions only to the extent they exceed **1%** of taxable income and only up to **10%** of taxable income. Taxable income for this purpose is computed without the charitable deduction itself, the dividends received deduction, net operating loss carrybacks and capital loss carrybacks.\n\n- Contributions over the 10% ceiling carry forward five years.\n- Contributions disallowed by the 1% floor carry forward **only if** the corporation's contributions also exceeded the 10% ceiling that year. Otherwise the floor amount is lost for good.\n\n**Why the order matters.** Because the charitable limits are based on taxable income, you must finish every other adjustment first. Then compute the floor and ceiling, take the deduction, and arrive at taxable income.\n\n**The check.** Current tax at 21% plus deferred tax on the temporary difference should equal book tax expense when the only temporary difference is depreciation. That gives you a way to confirm your reconciliation.",
+      "followups": [
+        "What would make the life insurance proceeds taxable to Fernmoor?",
+        "Does a corporation get the 50% meals rule for entertainment as well?",
+        "When must a corporation file Schedule M-3 instead of M-1?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00068.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **Income Statement Accounts:** every account amount, the federal income tax expense of $167,878, and net income per books of $868,122.\n- **Controller's note 1:** $14,000 of the $95,000 insurance is key-person life insurance with Fernmoor as beneficiary, so only that part is added back.\n- **Note 2:** the $300,000 is a death benefit on a vice president who was still employed, and Fernmoor met the notice and consent rules for employer-owned policies, so all of it is excluded.\n- **Note 3:** a $12,000 fine is buried in professional fees.\n- **Note 4:** meals with customers, not entertainment, so 50% is deductible.\n- **Note 5:** no capital gains, so the whole $34,000 capital loss is added back.\n- **Note 6:** tax depreciation of $260,000, giving the $80,000 subtraction.\n- **Note 7:** cash gifts to public charities and no carryovers, so only 2026 contributions enter the limits.\n- **Note 8:** gross receipts below the threshold, so interest expense is fully deductible and needs no adjustment.\n- **Task instructions:** no NOL and no dividends received deduction, so taxable income before the charitable deduction is the right base.\n\n**Facts there only to distract**\n\n- **$200,000 of dividends paid (note 9).** Charged to retained earnings, never in net income, and never deductible, so no M-1 adjustment.\n- **Interest income on corporate bonds ($8,000).** Taxable for both, so no difference.\n- **State income tax ($48,000).** Tempting to add back with federal tax, but it is deductible.\n- **The rest of the insurance and professional fees accounts.** Ordinary deductible expenses.\n- **The vice president's death in August.** Only explains the proceeds.\n- **Sales, cost of goods sold, salaries and rent.** Same for book and tax.",
+      "followups": [
+        "Would the state income tax ever be an M-1 adjustment?",
+        "What if the controller said the meals were at a sporting event?",
+        "Why doesn't the $200,000 dividend appear in the reconciliation?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00068.tbs-walkthrough": 1,
+    "TBS-REG-00068.tbs-concepts": 1,
+    "TBS-REG-00068.tbs-key-facts": 1
+  }
+}

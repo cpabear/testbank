@@ -77,10 +77,9 @@ question files use.
 - B. Sufficient appropriate evidence `III-B`
 - C. Sampling techniques `III-C`
 - D. Procedures to obtain sufficient appropriate evidence
-  - 1 Tests of controls `III-D-1`
+  - 1 Test of controls and test of details `III-D-1`
   - 2 Analytical procedures `III-D-2`
   - 3 External confirmations `III-D-3`
-  - Tests of details of balances and transactions are also tested under this group `III-D`
 - E. Specific matters that require special consideration
   - 1 Accounting estimates `III-E-1`
   - 2 Investments in securities `III-E-2`

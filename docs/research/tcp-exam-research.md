@@ -249,9 +249,11 @@ path of the page that teaches its topic. The book teaches current law
   Application and 26 Analysis. Each letter is the key 25 times.
 - Skill labels follow the blueprint's representative task where one fits.
   A few items go past the listed tasks and are labeled for what they ask:
-  the FTC limitation and NCTI calculations in II-A-4, and the UBTI
-  computation in II-E-2, are Application, although the blueprint lists only
-  Remembering and Understanding tasks for those topics.
+  the FTC limitation and NCTI calculations in II-A-4 are Application,
+  although II-A-4's one Application task is calculating U.S. and foreign
+  source income, and the UBTI computation in II-E-2 is Application,
+  although the blueprint lists only Remembering and Understanding tasks for
+  II-E-2.
 - **State the tax year** whenever the answer depends on it, and write under
   the law in force for 2026. Give every indexed amount in the stem.
   Statutory amounts that are not indexed, such as the $100,000 §1244 limit,

@@ -1,0 +1,47 @@
+{
+  "question": "TBS-TCP-00062",
+  "hash": "07960a9265fd",
+  "answers": [
+    {
+      "id": "TBS-TCP-00062.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "Start from the firm's Plan A projection ($26,815 for two years), then build Plans B and C the same way. In every year take the larger of (standard deduction + $2,000 for non-itemizers) and itemized deductions.\n\n**Plan B, 2026 itemized deductions: $40,840.** The 0.5% floor is 0.5% × $132,000 = $660, so the gifts count for $24,000 - $660 = $23,340. Add taxes $9,500 and mortgage interest $8,000: $40,840, more than $34,200.\n\n**Plan B, 2026 taxable income: $91,160.** $132,000 - $40,840. No $2,000 non-itemizer deduction in a year they itemize.\n\n**Plan B, two-year tax: $26,423.**\n\n| Year | Taxable income | Tax |\n|---|---:|---:|\n| 2026 | $91,160 | $2,480 + 12% × $66,360 = $10,443 |\n| 2027 | $162,000 - $32,200 = $129,800 | $2,480 + 12% × $75,000 + 15% × $30,000 = $15,980 |\n\nIn 2027 ordinary income is $99,800, already over the $98,900 top of the 0% range, so all of the gain is taxed at 15%.\n\n**Plan C, 2026 taxable income: $121,310.** AGI is $162,000, so the floor is $810 and the gifts count for $23,190. Itemized deductions are $40,690.\n\n**Plan C, gain at 0%: $7,590.** Ordinary income is $121,310 - $30,000 = $91,310, leaving $98,900 - $91,310 = $7,590 of room at 0%.\n\n**Plan C, 2026 tax: $13,823.** $2,480 + 12% × ($91,310 - $24,800) = $10,461.20, plus 15% × $22,410 = $3,361.50: $13,822.70.\n\n**Plan C, two-year tax: $25,303.** 2027 has neither gift nor gain: $99,800 of taxable income and $11,480 of tax. $13,823 + $11,480 = $25,303.\n\n**Part 2.**\n- Lowest tax: **Plan C, saving $1,512 compared with Plan A** ($26,815 - $25,303). The $4,640 and $4,490 options are extra deductions, not tax.\n- Why C beats B: **the bunched deduction leaves room under $98,900, so $7,590 of the gain is taxed at 0%**. That saves $1,138.50, far more than the $18 cost of the $150 smaller deduction.\n- Donor-advised fund: **$24,000 deductible as an itemized deduction for 2026, and the grants give no further deduction.**\n- $22,000 and $2,000: **higher by $300**. 2026 costs $540 more (12% and 15% on $2,000); 2027 saves $240.",
+      "followups": [
+        "How would Plan C change if the couple's 2027 wages rose by $20,000?",
+        "Would giving appreciated fund shares to the church beat Plan C?",
+        "What if the couple were 65 or older and had the additional standard deduction?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00062.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Bunching.** When itemized deductions are near the standard deduction, paying two years of gifts in one year lets the couple itemize in that year and take the standard deduction in the other. Over two years the deductions exceed what they would get by taking the standard deduction twice.\n\n**What changed for 2026.** Two rules from H.R. 1 apply from 2026:\n- A taxpayer who does not itemize may deduct cash gifts to public charities up to $1,000 ($2,000 joint). Gifts to donor-advised funds and supporting organizations do not count.\n- An individual who itemizes may deduct charitable gifts only to the extent they exceed 0.5% of the contribution base (generally AGI). The floor rises with income, so realizing a gain in the same year slightly reduces the charitable deduction.\n\n**The 0% capital gains range.** Long-term gain and qualified dividends are stacked on top of ordinary income. Gain that fits under the 0% breakpoint ($98,900 of taxable income, joint, for 2026) is taxed at 0%. Large deductions lower ordinary taxable income, so they open room in the 0% range. Putting the gain in the same year as the bunched deduction uses that room; putting it in the standard deduction year, when ordinary income already exceeds the breakpoint, does not.\n\n**Comparing plans.** Compare total tax over the period, not total deductions. Plan C has $150 fewer deductions than Plan B but less tax, because of where the gain lands in the rate structure.\n\n**Donor-advised funds.** A gift to a DAF is complete when made; the sponsoring organization is a public charity, so the gift is deductible in that year as an itemized deduction (subject to the 0.5% floor). Grants the fund later makes are not the donor's gifts. A DAF can serve the bunching strategy while spreading the grants to the church, but it never qualifies for the non-itemizer deduction.\n\n**Marginal analysis.** Shifting $2,000 of gift from the bunched year to the standard deduction year costs the marginal rate in the first year (here 12% on ordinary income plus 15% on gain pushed out of the 0% range) and saves only the 12% non-itemizer deduction in the second.",
+      "followups": [
+        "Why does the 0.5% floor rise when the gain is realized in the same year?",
+        "How do the 2026 limits on itemized deductions for the 37% bracket work?",
+        "When does bunching stop helping a married couple?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-TCP-00062.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "The facts that decide the task:\n\n- **The $24,000 pledge can be paid on any schedule by the end of 2027** (email). That makes bunching possible.\n- **Wages and interest of $132,000, taxes of $9,500 and mortgage interest of $8,000, the same each year** (facts). With $12,000 of gifts a year, itemized deductions fall short of the $34,200 standard-plus-$2,000 every year.\n- **The $30,000 long-term gain, which can be realized in December 2026 or January 2027** (email and facts). Its timing decides how much falls in the 0% range.\n- **The firm's Plan A projection** (exhibit). It gives the baseline of $26,815 and confirms the method.\n- **2026 brackets and the $98,900 top of the 0% range** (2026 amounts). Use them for 2027 too.\n- **The church is a public charity and the gifts are cash** (facts). They qualify for the non-itemizer deduction in a standard deduction year, and the DAF does not.\n- **The 0.5% floor** (2026 amounts). It applies only in a year the couple itemizes.\n\nFacts that change nothing:\n\n- **Yusra's employer's matching gift.** The employer makes that gift, not the couple.\n- **Medical expenses of $1,800.** Far below 7.5% of AGI.\n- **Acquisition debt of $310,000.** Under the $750,000 limit, so all the interest is deductible.\n- **The kitchen remodel.** It only explains why the shares will be sold.\n- **Fernhollow Securities as the custodian.** It matters only to the DAF question, as the fund's sponsor.\n\nWhere candidates slip:\n\n- Comparing deductions instead of tax. Plan B has the most deductions, but Plan C has the least tax.\n- Forgetting that the non-itemizer deduction disappears in a year the couple itemizes, and that it needs an actual cash gift in the standard deduction year.\n- Applying the 0.5% floor in a year the couple takes the standard deduction, or using last year's AGI to compute it.",
+      "followups": [
+        "Would the answer change if the church were a private foundation?",
+        "What if the gain were short-term instead of long-term?",
+        "How would state income tax deductions affect the bunching decision?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-TCP-00062.tbs-walkthrough": 1,
+    "TBS-TCP-00062.tbs-concepts": 1,
+    "TBS-TCP-00062.tbs-key-facts": 1
+  }
+}

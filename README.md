@@ -15,7 +15,7 @@ the spreadsheet's, which are from [Lucide](https://lucide.dev) (ISC; see
 A question bank for each section, written for the 2027 blueprints and tagged by
 blueprint area, skill level and textbook chapter. Each area of a section is a
 practice test on the home page. Each section has 100 multiple-choice questions
-and 50 task-based simulations so far, 300 simulations in all. The simulations of
+and 70 task-based simulations so far, 420 simulations in all. The simulations of
 an area are grouped into practice tests of up to six, two to a testlet.
 
 Each simulation comes with Ask AI's saved answers to its three suggested

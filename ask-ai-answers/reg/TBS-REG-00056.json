@@ -1,0 +1,47 @@
+{
+  "question": "TBS-REG-00056",
+  "hash": "096632e402e2",
+  "answers": [
+    {
+      "id": "TBS-REG-00056.tbs-walkthrough.v1",
+      "preset": "tbs-walkthrough",
+      "text": "The **Schedule K-1** gives the amounts, the **Partner's Instructions** excerpt says where boxes 4a, 12, 14 and 19 go, and the **Notes from Client Meeting** supply Gideon's status, basis, the Section 179 limits and the 2026 wage base.\n\n**Part 1: where each item goes**\n\n- **Box 9a, $5,600 long-term gain: Schedule D.** Capital gains are separately stated so Gideon nets them with his own and gets the preferential rates.\n- **Box 12, $14,000 Section 179: Form 4562, then Schedule E.** The instructions say to complete Form 4562, Part I, then report the allowed amount in column (j) of Schedule E, line 28. The limits apply again at the partner level; with no other Section 179 property and the $2,560,000 limit, all $14,000 is allowed.\n- **Box 13A, $3,000 cash contributions: Schedule A.** The deduction depends on Gideon's own AGI, and he itemizes.\n- **Box 18A, $900 tax-exempt interest: Form 1040, line 2a.** Reported but not taxed; it increases basis.\n- **Box 19A, $70,000 distributions: not reported as income.** A partner is taxed on his share whether or not it is distributed. $70,000 is well below the $205,000 starting basis, so no gain.\n\n**Part 2: amounts**\n\n- **Schedule E income: 142,000.** $96,000 ordinary income + $60,000 guaranteed payments - $14,000 Section 179 = **$142,000**.\n- **Net earnings from self-employment: 131,137.** Box 14A is $156,000 ($96,000 + $60,000). A general partner reduces it by the Section 179 deduction claimed: $156,000 - $14,000 = $142,000. Then $142,000 × 92.35% = **$131,137**.\n- **Self-employment tax: 20,064.** $131,137 is below the $184,500 wage base, so $131,137 × 15.3% = **$20,064** ($16,261 Social Security + $3,803 Medicare).\n- **AGI: 141,800.** $142,000 + $1,832 interest + $2,400 dividends (qualified dividends are included in the $2,400) + $5,600 gain = $151,832, less one-half of SE tax, $10,032 = **$141,800**.\n- **Charitable deduction: 2,291.** From 2026 the itemized deduction is allowed only above 0.5% of AGI: $141,800 × 0.5% = $709, and $3,000 - $709 = **$2,291**.\n\nThe state income tax and mortgage interest in the notes go on Schedule A but are not asked for.",
+      "followups": [
+        "How does the qualified business income deduction apply to Gideon's Tallgrass income?",
+        "What would happen if Tallgrass distributed $250,000 of cash instead of $70,000?",
+        "Why do guaranteed payments count as self-employment income for a general partner?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00056.tbs-concepts.v1",
+      "preset": "tbs-concepts",
+      "text": "**Pass-through and separately stated items**\n\nA partnership pays no income tax. Each partner reports his distributive share of partnership items on his own return, whether or not anything is distributed. Items that could affect partners differently are **separately stated**, so their character and limits are applied at the partner level:\n\n| Item | Why separately stated | Where it goes |\n|---|---|---|\n| Interest and dividends | Portfolio income, qualified dividend rates | Schedule B, Form 1040 |\n| Capital gains | Netting and preferential rates | Schedule D |\n| Section 179 deduction | Dollar and income limits apply to each partner | Form 4562, then Schedule E |\n| Charitable contributions | Depend on the partner's AGI and whether he itemizes | Schedule A |\n| Tax-exempt interest | Keeps its exempt character; raises basis | Form 1040, line 2a |\n\nOrdinary business income and guaranteed payments are nonpassive for a partner who materially participates, and both go on Schedule E, Part II.\n\n**Distributions and basis**\n\nA distribution reduces the partner's outside basis. Cash in excess of basis is gain; anything less is tax-free.\n\n**Self-employment tax for general partners**\n\nA general partner's net earnings from self-employment include his share of ordinary business income and guaranteed payments for services, but not interest, dividends or capital gains. Per the partner instructions, a general partner reduces box 14A by any Section 179 deduction he claims. The result is multiplied by 92.35%. The 12.4% Social Security portion applies up to the 2026 wage base of $184,500, and the 2.9% Medicare portion applies to everything; the 0.9% additional Medicare tax starts at $200,000 for a single filer. One-half of the SE tax is an adjustment to income.\n\n**The charitable floor**\n\nStarting in 2026, the One Big Beautiful Bill Act allows itemized charitable contributions only to the extent they exceed 0.5% of AGI, so AGI must be computed before the deduction.",
+      "followups": [
+        "When would Gideon's Section 179 deduction be limited by his business income?",
+        "Does a limited partner pay self-employment tax on guaranteed payments?",
+        "How are the qualified dividends taxed differently from the rest of the $2,400?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    },
+    {
+      "id": "TBS-REG-00056.tbs-key-facts.v1",
+      "preset": "tbs-key-facts",
+      "text": "**Facts that decide the answers**\n\n- **K-1 heading:** Gideon is a **general** partner, which brings in the instruction to reduce box 14A by the Section 179 deduction and makes his business income self-employment income.\n- **Boxes 1 and 4a:** $96,000 and $60,000, the two parts of Schedule E income and of box 14A's $156,000.\n- **Box 12:** $14,000, deducted on Schedule E after Form 4562 and subtracted from SE earnings.\n- **Boxes 5, 6a and 9a:** $1,832, $2,400 and $5,600 enter AGI but never SE income. Box 6b's $2,000 is part of 6a, not added to it.\n- **Box 13A:** $3,000 of cash contributions, reduced by the 0.5% floor on AGI of $141,800.\n- **Meeting notes:** material participation (nonpassive), no wages (so the whole wage base is available), basis of $205,000 (so the distribution is tax-free), no other Section 179 property, and the $184,500 wage base.\n- **Instructions excerpt:** the routing of box 12 to Form 4562 and Schedule E column (j), and the box 14A reduction.\n\n**Facts there only to distract**\n\n- **Box 6b qualified dividends.** Adding $2,000 to the $2,400 double-counts.\n- **Box 18A tax-exempt interest.** Reported on line 2a, but not in AGI.\n- **Box 19A distributions of $70,000.** Not income; adding them to AGI is a common error.\n- **Box 20Z Section 199A information.** It matters for the QBI deduction, which comes after AGI.\n- **State income tax and mortgage interest.** Schedule A items that do not affect any amount asked.\n- **The possible 2027 sale.** Irrelevant to 2026.\n- **The $2,560,000 limit and $4,090,000 phase-out threshold.** They confirm the full $14,000 is allowed but are nowhere near binding.",
+      "followups": [
+        "Would Gideon's answers change if he were a limited partner who did not work in the business?",
+        "How does tax-exempt interest affect Gideon's basis in Tallgrass?",
+        "What if Gideon also had $150,000 of wages from another employer?"
+      ],
+      "model": "claude-code",
+      "written": "2026-12-18"
+    }
+  ],
+  "versions": {
+    "TBS-REG-00056.tbs-walkthrough": 1,
+    "TBS-REG-00056.tbs-concepts": 1,
+    "TBS-REG-00056.tbs-key-facts": 1
+  }
+}

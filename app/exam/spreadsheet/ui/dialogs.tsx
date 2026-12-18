@@ -239,10 +239,8 @@ function FunctionDialog({ api }: { api: SheetApi }) {
   );
   const [chosen, setChosen] = useState(FUNCTION_NAMES[0]);
   const spec = FUNCTIONS[names.includes(chosen) ? chosen : names[0]];
-  const accept = () => {
-    api.close();
-    api.enter(`=${spec.name}(`);
-  };
+  // As in the exam, OK goes on to the Function Arguments dialog.
+  const accept = () => api.open("functionArgs", spec.name);
   const list = (label: string, values: readonly string[], value: string, pick: (value: string) => void) => (
     <label className="ss-listbox">
       <span>{label}</span>
@@ -252,7 +250,10 @@ function FunctionDialog({ api }: { api: SheetApi }) {
         onChange={(event) => pick(event.currentTarget.value)}
         onDoubleClick={label === "Function List:" ? accept : undefined}
         onKeyDown={(event) => {
-          if (event.key === "Enter") accept();
+          // The Enter goes no further, so the dialog that follows does not take it as its own OK.
+          if (event.key !== "Enter") return;
+          event.preventDefault();
+          accept();
         }}
       >
         {values.map((each) => (
