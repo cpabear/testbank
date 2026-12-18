@@ -1026,7 +1026,7 @@ export const simulations: TbsQuestion[] = [
             ],
             [
               "Kittredge Holdings Inc.",
-              "C corporation from 2001 through 2019, S corporation since 2020. Accumulated earnings and profits from its C corporation years: $410,000.",
+              "C corporation from 2001 through 2019, S corporation since 2020. Accumulated earnings and profits from its C corporation years: $410,000 at the end of each year from 2019 through 2025.",
               "Passive investment income exceeded 25% of gross receipts in each of 2023, 2024 and 2025.",
             ],
             [

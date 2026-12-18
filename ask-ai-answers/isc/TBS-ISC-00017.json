@@ -27,21 +27,21 @@
       "written": "2026-12-11"
     },
     {
-      "id": "TBS-ISC-00017.tbs-key-facts.v1",
+      "id": "TBS-ISC-00017.tbs-key-facts.v2",
       "preset": "tbs-key-facts",
-      "text": "The query library is the same for every question, so the facts that matter are the schema notes and the exact wording of each audit question.\n\n- **\"The database does not enforce this field as a foreign key to Vendors\"** (Payments.VendorID). It makes the orphan-payment question meaningful and explains why Query F can return rows.\n- **TaxID \"is NULL, or blank text (''), when a clerk saves a vendor without one.\"** Both forms must be found, which is why Query E, with = NULL, fails and the answer is None of the queries.\n- **InvoiceNumber \"stored in capital letters with no spaces\"** and **\"different vendors' invoices can share the same number.\"** The first makes exact grouping reliable; the second is why Query B groups by vendor as well.\n- **\"Vendors are deactivated, never deleted\"** and Status values of 'Active' and 'Inactive'. A payment to an inactive vendor still joins to its record, so Query I can find it.\n- **FiscalYear holds 1 or 2.** Every Year 2 question needs FiscalYear = 2 in the right clause.\n- **The wording of each question:** \"in total\" (D) against \"individual\" (G); \"in any year\" (F has no year test); \"showing zero\" (J, not K); \"whether NULL or blank\" (no query qualifies).\n\nFacts that change nothing:\n\n- **1,140 vendors and 26,300 payments**, and about 1,100 vendors paid. Counts of rows do not change which query is right.\n- **14 hotels.** Background only.\n- **Payments loaded each night from the bank's file.** It suggests how orphans arise, but the unenforced foreign key is the fact that matters.\n- **VendorName is the legal name and Amount is in whole dollars.** No question depends on either.",
+      "text": "The query library is the same for every question, so the facts that matter are the schema notes and the exact wording of each audit question.\n\n- **\"The database does not enforce this field as a foreign key to Vendors\"** (Payments.VendorID). It makes the orphan-payment question meaningful and explains why Query F can return rows.\n- **TaxID \"is NULL, or blank text (''), when a clerk saves a vendor without one.\"** Both forms must be found, which is why Query E, with = NULL, fails and the answer is None of the queries.\n- **InvoiceNumber \"stored in capital letters with no spaces\"** and **\"different vendors' invoices can carry the same number.\"** The first makes exact grouping reliable; the second is why Query B groups by vendor as well.\n- **\"Vendors are deactivated, never deleted\"** and Status values of 'Active' and 'Inactive'. A payment to an inactive vendor still joins to its record, so Query I can find it.\n- **FiscalYear holds 1 or 2.** Every Year 2 question needs FiscalYear = 2 in the right clause.\n- **The wording of each question:** \"in total\" (D) against \"individual\" (G); \"in any year\" (F has no year test); \"showing zero\" (J, not K); \"whether NULL or blank\" (no query qualifies).\n\nFacts that change nothing:\n\n- **1,140 vendors and 26,300 payments**, and about 1,100 vendors paid. Counts of rows do not change which query is right.\n- **14 hotels.** Background only.\n- **Payments loaded each night from the bank's file.** It suggests how orphans arise, but the unenforced foreign key is the fact that matters.\n- **VendorName is the legal name and Amount is in whole dollars.** No question depends on either.",
       "followups": [
         "What would change if the database enforced Payments.VendorID as a foreign key?",
         "Why does Query I use an inner join when Query F needs a left join?",
         "Would Query I also list Year 2 payments made before the vendor was marked Inactive?"
       ],
       "model": "claude-code",
-      "written": "2026-12-11"
+      "written": "2026-12-18"
     }
   ],
   "versions": {
     "TBS-ISC-00017.tbs-walkthrough": 1,
     "TBS-ISC-00017.tbs-concepts": 1,
-    "TBS-ISC-00017.tbs-key-facts": 1
+    "TBS-ISC-00017.tbs-key-facts": 2
   }
 }

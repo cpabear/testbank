@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { formatNumber, parseEntry, storeNumber } from "~/exam/simulation/format";
 import { reviewSegments, scoreSimulation } from "~/exam/simulation/responses";
 import { parseRichText } from "~/exam/simulation/richtext";
 import type { TbsQuestion } from "~/exam/simulation/types";
@@ -95,6 +96,40 @@ describe.each(files)("simulations in %s", (path, load) => {
               expect(segment.alternatives[segment.answer], where).toBeDefined();
             }
           }
+        }
+      }
+    }
+  });
+
+  it("key only amounts a candidate can type into the cell", async () => {
+    // The perfect responses above store each key as it is; a candidate's
+    // entry goes through parseEntry, which rounds to the cell's decimals and
+    // keeps nine digits. A key it cannot produce could never be scored right.
+    const typable = (where: string, value: number, format?: Parameters<typeof parseEntry>[1]) => {
+      for (const typed of [formatNumber(value, format), String(value)]) {
+        const entered = parseEntry(typed, format);
+        expect(entered === null ? null : storeNumber(entered), `${where}: typing "${typed}"`).toBe(
+          storeNumber(value),
+        );
+      }
+    };
+    const { simulations } = await load();
+    for (const s of simulations) {
+      for (const block of s.body) {
+        if (block.kind === "grid") {
+          block.rows.forEach((cells, row) =>
+            cells.forEach((cell, column) => {
+              if (cell.kind !== "number") return;
+              const where = `${s.id} grid ${block.id} row ${row + 1} column ${column + 1}`;
+              typable(where, cell.answer, cell.format);
+            }),
+          );
+        } else if (block.kind === "journal" && block.answer !== "none") {
+          // Journal amounts are whole numbers, as JournalEntry.tsx reads them.
+          block.answer.forEach((line, i) => {
+            const where = `${s.id} journal ${block.id} line ${i + 1}`;
+            typable(where, (line.debit ?? line.credit)!, { style: "number" });
+          });
         }
       }
     }
