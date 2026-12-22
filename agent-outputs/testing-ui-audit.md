@@ -4,7 +4,7 @@
 - **App version:** `6cfd028` (#10)
 - **Compared against:** the AICPA sample test, AUD ([exams.aicpa.org/Driver.Web.V13/#/sample/AUD/](https://exams.aicpa.org/Driver.Web.V13/#/sample/AUD/)). Its spreadsheet is SpreadJS 16.0.0.
 - **Goals:** the calculator should be as close to identical as possible. The spreadsheet should behave the same but deliberately not look the same. The screens before the test starts are out of scope, and the exam shell will be redesigned for practice, so shell differences count only when they change what a candidate does.
-- **Status:** S1 to S5, S7, S8, S16 and S17 are fixed, as described under [Fixed since](#fixed-since). Everything else is still open. The tables below describe the app as it was at `6cfd028`, and their line numbers are from that version.
+- **Status:** S1 to S5, S7, S8, S16, S17 and S19 are fixed, as described under [Fixed since](#fixed-since). Everything else is still open. The tables below describe the app as it was at `6cfd028`, and their line numbers are from that version.
 - **Method:** both apps ran side by side in Chromium at 1920x1080, driven with the same clicks and keys, and their cells, displays and window positions were compared.
 - **No screenshots are included**, because this repository is public.
 
@@ -40,8 +40,11 @@ Earlier passes: [aicpa-sample-audit.md](aicpa-sample-audit.md) (December 10) and
 | S8 | A sort takes just the selected cells, a heading row included. One cell outside a table, or several ranges, sort nothing, and Custom Sort asks for a selection first. Any part of a table sorts the whole table. Hidden rows stay put, and text, errors and TRUE or FALSE come in the exam's order. | 51 of 51 results the same |
 | S16 | Typing over a percent cell adds the %, and only a % divides by 100. "1/2" there is 50%. A format that came from typing gives way to the next entry's, so 7.25 typed over 5% shows 7.25%. | 98 of 98 entries the same, compared key by key. S18 still differs |
 | S17 | Typed into a cell with a chosen number format, (500) stays text. Pasted there, or typed into any other cell, it is -500. Formulas read such text as the exam does: SUM, SUMIF, SUMPRODUCT and MEDIAN count it; AVERAGE, COUNT, MIN, MAX, PRODUCT and SUBTOTAL do not. AutoSum's range stops at it. | 38 of 38 typed entries give the same value, and 15 of 15 pasted or formatted ones are the same. One shows differently: (500) typed over a date or time you typed is 8/17/1898 or 0:00 in the exam and ######## in the app, as in Excel. For formulas, see the note below |
+| S19 | In COUNTIF, SUMIF, AVERAGEIF and the functions ending in IFS, a condition with a number compares words with it by their characters, so a heading is above `">0"`; TRUE is 1 and FALSE 0; an empty cell is neither. A condition with a word compares every cell as text. An empty condition cell means 0. | 134 of 134 formulas over ranges with headings the same, and every kind of cell against 63 conditions, except as noted below |
 
-For S17, SUM and the other everyday functions agree with the exam. These still differ over numbers held as text: IF, AND, OR and NOT on such a cell, the database functions (DSUM and the like), and rarely used array functions such as MMULT, TREND and SERIESSUM, where the app mostly gives `#VALUE!`. So do conditions such as `">0"` over labels (S19).
+For S17, SUM and the other everyday functions agree with the exam. These still differ over numbers held as text: IF, AND, OR and NOT on such a cell, the database functions (DSUM and the like), and rarely used array functions such as MMULT, TREND and SERIESSUM, where the app mostly gives `#VALUE!`.
+
+For S19, a few rare cases still differ: dates compared with a word, where the exam uses the weekday's name; `"1/2"` without a year, which the exam takes for 2001; a wildcard after `<` or `>`; and AVERAGEIF with `<` over errors. The database functions follow another rule in the exam and were left as they are.
 
 Two things in S5 are the exam's oddities, copied on purpose: 12/30, 1/30 goes on to 3/2 before 3/30, and "Item 1" filled upward gives Item 0, then Item 1 again. Fill > Series with AutoFill follows the same rules, so a single 5 now goes on 6, 7, 8 there, as in the exam.
 

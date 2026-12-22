@@ -346,6 +346,11 @@ const TOPICS: Topic[] = [
             does not include it in the range, and AVERAGE, COUNT, MIN, MAX and SUBTOTAL skip it.
           </li>
           <li>
+            Leave the heading out of the range you give COUNTIF, SUMIF and the like. A condition
+            such as &quot;&gt;0&quot; picks words as well as numbers, so a heading adds one to the
+            count.
+          </li>
+          <li>
             Before you sort, select every column of the data but not its heading row. Sorting moves
             only the cells you select: a heading is sorted in with them, and one cell on its own is
             not sorted unless it is in a table.

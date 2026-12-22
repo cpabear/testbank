@@ -97,7 +97,8 @@ outside a table; Percent Style shows two decimals; typing over a percent cell
 adds the %, so "5.5%" typed there ends in two and stays text, while anything
 entered without a % counts as written (5 is 500%); an amount typed in brackets,
 such as (500), stays text in a cell with a number format, where SUM still counts
-it but AVERAGE, COUNT, MIN, MAX and SUBTOTAL do not; the fill handle always
+it but AVERAGE, COUNT, MIN, MAX and SUBTOTAL do not; a condition such as ">0" in
+COUNTIF or SUMIF also picks words, and TRUE as 1; the fill handle always
 copies one selected cell, dates and month names included, and always goes on
 with a series from two or more, even two cells side by side; Fill > Series fills
 the same series with Trend ticked or not, and leaves a single cell alone; each

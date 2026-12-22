@@ -293,10 +293,68 @@ describe("functions", () => {
     expect(calc('=COUNTIF(A1:A2,0)', { A1: '=""', A2: "0" })).toBe(1);
   });
 
+  // Which cells the exam's spreadsheet picks for each condition, one digit a cell.
+  describe("conditions, as the exam's spreadsheet has them", () => {
+    const KINDS = [undefined, '=""', "0", "5", "-3", "TRUE", "FALSE", "abc", "zoo", "B12", "'7", "'(500)", "'TRUE", "=NA()", "' ", "Total 2020", "'10:30"];
+    const entries: Record<string, string> = {};
+    KINDS.forEach((text, index) => {
+      if (text !== undefined) entries[`A${index + 1}`] = text;
+      entries[`B${index + 1}`] = "1";
+    });
+    const picks = (name: string, test: string) =>
+      KINDS.map((_, index) => {
+        const [cell, one] = [`A${index + 1}`, `B${index + 1}`];
+        const args = name.startsWith("COUNT") ? `${cell},${test}` : name === "SUMIF" ? `${cell},${test},${one}` : `${one},${cell},${test}`;
+        return calc(`=${name}(${args})`, entries);
+      }).join("");
+
+    it.each([
+      ['">0"', "00010101111010011"],
+      ['">=0"', "00110111111010011"],
+      ['"<0"', "00001000000100000"],
+      ['"=0"', "00100010000000000"],
+      ['">5"', "00000001111010010"],
+      ['"<5"', "00101110000100001"],
+      ["5", "00010000000000000"],
+      ['">abc"', "00000110110010010"],
+      ['"<abc"', "11111000001100101"],
+      ['"abc"', "00000001000000000"],
+      ['"TRUE"', "00000100000010000"],
+      ['"<TRUE"', "11111011011100111"],
+      ['">"', "00000000000000000"],
+      ['""', "11000000000000000"],
+    ])("%s", (test, expected) => {
+      for (const name of ["COUNTIF", "COUNTIFS", "SUMIF", "SUMIFS"]) expect(picks(name, test), name).toBe(expected);
+    });
+
+    it("reads some conditions more loosely in COUNTIF", () => {
+      const both = (test: string) => [picks("COUNTIF", test), picks("COUNTIFS", test), picks("SUMIF", test)];
+      const alike = (loose: string, strict: string) => [loose, strict, strict];
+      expect(both('"<>0"')).toEqual(alike("11011101111111111", "11011101111110111"));
+      expect(both('"="')).toEqual(alike("11000000000000000", "10000000000000000"));
+      expect(both('"<>"')).toEqual(alike("00111111111111111", "00111111111110011"));
+      expect(both('"<(500)"')).toEqual(alike("11000000000000100", "00000000000000000"));
+      expect(["$5", "(5)"].map((test) => calc(`=COUNTIF(A1:A2,"${test}")`, { A1: "5", A2: "-5" }))).toEqual([0, 0]);
+      expect(["$5", "(5)"].map((test) => calc(`=COUNTIFS(A1:A2,"${test}")`, { A1: "5", A2: "-5" }))).toEqual([1, 1]);
+    });
+
+    it("counts a heading inside the range, and takes an empty condition for 0", () => {
+      const sheet = { A1: "Amount", A2: "100", A3: "250", A4: "-40", A5: "0", B1: "1", B2: "2", B3: "3", B4: "4", B5: "5" };
+      expect(calc('=COUNTIF(A1:A5,">0")', sheet)).toBe(3);
+      expect(calc('=SUMIF(A1:A5,">0")', sheet)).toBe(350);
+      expect(calc('=SUMIF(A1:A5,">0",B1:B5)', sheet)).toBe(6);
+      expect(calc('=AVERAGEIF(A1:A5,">0",B1:B5)', sheet)).toBe(2);
+      expect(calc('=COUNTIF(A2:A5,">0")', sheet)).toBe(2);
+      expect(calc("=COUNTIF(A1:A5,C1)", sheet)).toBe(1);
+      expect(calc("=SUMIFS(B1:B5,A1:A5,C1)", sheet)).toBe(5);
+    });
+  });
+
   it("applies conditions", () => {
     expect(calc('=COUNTIF(A1:A4,">2")', cells)).toBe(2);
     expect(calc("=COUNTIF(A1:A4,2)", cells)).toBe(1);
-    expect(calc('=COUNTIF(A1:A6,"t*")', cells)).toBe(1);
+    // The word "text", and TRUE, as in the exam.
+    expect(calc('=COUNTIF(A1:A6,"t*")', cells)).toBe(2);
     expect(calc('=SUMIF(A1:A4,">=2",B1:B4)', cells)).toBe(90);
     expect(calc('=SUMIF(A1:A4,"<>2")', cells)).toBe(8);
     expect(calc('=SUMIFS(B1:B4,A1:A4,">1",A1:A4,"<4")', cells)).toBe(50);

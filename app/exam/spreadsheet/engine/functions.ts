@@ -348,51 +348,104 @@ function wildcard(pattern: string): RegExp {
   return new RegExp(`^${source}$`, "is");
 }
 
+type Sign = "<=" | ">=" | "<>" | "<" | ">" | "=";
+
+function splitTest(test: string): { sign: Sign | undefined; rest: string } {
+  const match = /^(<=|>=|<>|<|>|=)?(.*)$/s.exec(test)!;
+  return { sign: match[1] as Sign | undefined, rest: match[2] };
+}
+
+/** Whether a sign holds for how two values compare: below 0, 0 or above 0. */
+function holds(sign: Sign, order: number): boolean {
+  if (sign === "=") return order === 0;
+  if (sign === "<>") return order !== 0;
+  if (sign === "<") return order < 0;
+  if (sign === ">") return order > 0;
+  return sign === "<=" ? order <= 0 : order >= 0;
+}
+
+/** Orders two pieces of text by the characters of their capitals, so "_" comes after "Z". */
+function compareText(a: string, b: string): number {
+  const [x, y] = [a.toUpperCase(), b.toUpperCase()];
+  return x < y ? -1 : x > y ? 1 : 0;
+}
+
+/** A cell's number for a condition, where TRUE is 1 and FALSE is 0. */
+const testedNumber = (value: Scalar) => (typeof value === "boolean" ? Number(value) : cellNumber(value));
+
 /**
- * A test for the cells a criterion picks. With `errors`, as COUNTIF and
- * AVERAGEIF have it, an error picks the cells holding that error, and so does
- * its text, such as "#N/A" ("<>#N/A" picks every other cell); otherwise an
- * error is thrown.
+ * A test for the cells that a condition such as ">5" picks in SUMIF, COUNTIF
+ * and the like, as the exam's spreadsheet has it. Next to a number, numbers are
+ * compared as such, and any other text by its characters with the condition as
+ * it is written: "Total" is above ">0". Next to text, every cell is compared as
+ * text. An empty cell is neither above nor below a number.
+ *
+ * `loose` is how COUNTIF and AVERAGEIF do it: "$5", "(500)" and "Jan 2020" are
+ * text rather than numbers, "=" picks empty text as well as empty cells, "<>"
+ * picks errors too, and an error picks the cells holding that error, as does
+ * its text, such as "#N/A". For the others an error is thrown.
  */
-function criterion(test: Scalar, errors = false): (value: Scalar) => boolean {
+function condition(test: Scalar, loose = false): (value: Scalar) => boolean {
   if (test instanceof CellError) {
-    if (!errors) throw test;
+    if (!loose) throw test;
     return (value) => value instanceof CellError && value.code === test.code;
   }
+  // A condition in an empty cell is 0.
+  if (test === null || typeof test === "number") return (value) => testedNumber(value) === (test ?? 0);
+  if (test === "") return (value) => value === null || value === "";
+
+  const { sign = "=", rest } = splitTest(toText(test));
+  const equality = sign === "=" || sign === "<>";
+  /** Sorts out the errors, which only a loose "<>" picks. */
+  const among = (picks: (value: Exclude<Scalar, CellError>) => boolean) => (value: Scalar) =>
+    value instanceof CellError ? loose && sign === "<>" : picks(value);
+
+  const code = loose && equality ? ERROR_CODES.find((each) => each === rest.toUpperCase()) : undefined;
+  if (code) return (value) => holds(sign, value instanceof CellError && value.code === code ? 0 : 1);
+  if (rest === "") {
+    if (sign === "=") return among((value) => value === null || (loose && value === ""));
+    return among((value) => sign === "<>" && (loose ? toText(value) : toText(value).trim()) !== "");
+  }
+
+  const wanted = loose && /^[\s+-]*[$(a-z]/i.test(rest) ? null : cellNumber(rest);
+  if (wanted !== null) {
+    return among((value) => {
+      const number = testedNumber(value);
+      if (equality) return holds(sign, number === wanted ? 0 : 1);
+      if (number !== null) return holds(sign, number - wanted);
+      const text = toText(value);
+      return text.trim() !== "" && holds(sign, compareText(text, rest));
+    });
+  }
+  if (equality) {
+    const pattern = wildcard(rest);
+    return among((value) => holds(sign, typeof value !== "number" && value !== null && pattern.test(toText(value)) ? 0 : 1));
+  }
+  return among((value) => holds(sign, compareText(toText(value), rest)));
+}
+
+/** A test for the records a criterion picks in the database functions, such as DSUM. */
+function criterion(test: Scalar): (value: Scalar) => boolean {
+  if (test instanceof CellError) throw test;
   if (typeof test === "number") return (value) => cellNumber(value) === test;
   if (typeof test === "boolean") return (value) => value === test;
   if (test === null) return (value) => value === null || value === "";
-  const match = /^(<=|>=|<>|<|>|=)?(.*)$/s.exec(test)!;
-  const op = match[1] ?? "=";
-  const code = errors && (op === "=" || op === "<>") ? ERROR_CODES.find((each) => each === match[2].toUpperCase()) : undefined;
-  if (code) return (value) => (value instanceof CellError && value.code === code) === (op === "=");
-  const wanted = parseInput(match[2]).value;
+  const { sign: op = "=", rest: textWanted } = splitTest(test);
+  const wanted = parseInput(textWanted).value;
   if (typeof wanted === "number" || typeof wanted === "boolean") {
     return (cell) => {
       // A number a cell holds as text is compared as that number.
       const value = typeof wanted === "number" ? cellNumber(cell) : cell;
       if (typeof value !== typeof wanted) return op === "<>";
-      const order = compareValues(value, wanted);
-      if (op === "=") return order === 0;
-      if (op === "<>") return order !== 0;
-      if (op === "<") return order < 0;
-      if (op === ">") return order > 0;
-      return op === "<=" ? order <= 0 : order >= 0;
+      return holds(op, compareValues(value, wanted));
     };
   }
-  const textWanted = match[2];
   if (op === "=" || op === "<>") {
     if (textWanted === "") return (value) => (value === null || value === "") === (op === "=");
     const pattern = wildcard(textWanted);
     return (value) => (typeof value === "string" && pattern.test(value)) === (op === "=");
   }
-  return (value) => {
-    if (typeof value !== "string") return false;
-    const order = compareValues(value, textWanted);
-    if (op === "<") return order < 0;
-    if (op === ">") return order > 0;
-    return op === "<=" ? order <= 0 : order >= 0;
-  };
+  return (value) => typeof value === "string" && holds(op, compareValues(value, textWanted));
 }
 
 type Reading = (arg: Arg) => (value: Scalar) => boolean;
@@ -402,12 +455,12 @@ type Reading = (arg: Arg) => (value: Scalar) => boolean;
  * spreadsheet has it: a range gives the cell on the formula's own row, and an
  * error is the answer.
  */
-const strictly: Reading = (arg) => criterion(one(arg));
+const strictly: Reading = (arg) => condition(one(arg));
 
 /** SUMIF's way: the cell on the formula's own row, and an error, or a row the range does not reach, picks nothing. */
 const leniently: Reading = (arg) => {
   const test = one(arg);
-  return test instanceof CellError ? () => false : criterion(test);
+  return test instanceof CellError ? () => false : condition(test);
 };
 
 /**
@@ -415,9 +468,9 @@ const leniently: Reading = (arg) => {
  * formula is, and an error picks the cells holding it.
  */
 const byCorner: Reading = (arg) => {
-  if (!isMatrix(arg) || arg.rows * arg.cols === 1) return criterion(one(arg), true);
+  if (!isMatrix(arg) || arg.rows * arg.cols === 1) return condition(one(arg), true);
   several(arg);
-  return criterion(arg.rows > 0 && arg.cols > 0 ? arg.get(0, 0) : ERR.VALUE, true);
+  return condition(arg.rows > 0 && arg.cols > 0 ? arg.get(0, 0) : ERR.VALUE, true);
 };
 
 /** For each cell position, whether every range/criterion pair accepts it. */
