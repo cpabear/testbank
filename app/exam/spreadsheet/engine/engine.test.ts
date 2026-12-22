@@ -4,7 +4,7 @@ import { parseCellName, parseRangeName, rangeName, rangeOf, columnName, columnIn
 import { Calc } from "./evaluate";
 import { changeDecimals, editText, formatGeneral, formatValue, FORMATS } from "./format";
 import { isValidFormula, parseFormula, formulaText, shiftFormula, referencesIn } from "./formula";
-import { FUNCTIONS, FUNCTION_NAMES } from "./functions";
+import { FUNCTIONS, FUNCTION_NAMES, lacksArguments } from "./functions";
 import { parseInput, signedFormula } from "./input";
 import { CellError } from "./values";
 import type { Scalar } from "./values";
@@ -231,6 +231,12 @@ describe("functions", () => {
       expect(spec.syntax.startsWith(`${name}(`), name).toBe(true);
       expect(spec.min, name).toBeLessThanOrEqual(spec.max);
     }
+  });
+
+  it("knows a function left with empty brackets that needs something in them", () => {
+    const lacks = (text: string) => lacksArguments(parseFormula(text));
+    expect(["SUM()", "1+SUM()", "ROUND(SUM(),2)", "-(ABS())", "IF()"].map(lacks)).toEqual([true, true, true, true, true]);
+    expect(["TODAY()", "SUM(A1)", "PI()*2", "SUM(,)", "ROW()", "NOPE()"].map(lacks)).toEqual([false, false, false, false, false, false]);
   });
 
   it("adds and counts", () => {

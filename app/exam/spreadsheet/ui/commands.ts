@@ -4,7 +4,7 @@
  */
 import { cellName, isSingleCell, rangeCols, rangeContains, rangeName, rangeRows, rangesIntersect } from "../engine/address";
 import type { CellRef, Range } from "../engine/address";
-import type { Calc } from "../engine/evaluate";
+import { Calc } from "../engine/evaluate";
 import { tableBody } from "../engine/filters";
 import { FORMATS, changeDecimals, isGeneral } from "../engine/format";
 import {
@@ -449,59 +449,76 @@ function isNumberAt(sheet: Sheet, calc: Calc, sheetIndex: number, row: number, c
   return typeof calc.value(sheetIndex, row, col) === "number";
 }
 
-/** The run of numbers ending just above or just left of a cell. */
+/**
+ * The cells to add up for a total in one cell, as the exam's spreadsheet picks
+ * them: from the nearest run of numbers above, or to the left, up to the cell
+ * itself. Whatever lies between the two, such as an empty cell or a word, is
+ * taken along, while the run stops at the first cell that is not a number. A
+ * number right above comes first, then one right beside, then any above.
+ */
 function runBefore(session: Session, calc: Calc, at: CellRef): Range | null {
   const sheet = activeSheet(session);
-  const number = (row: number, col: number) => isNumberAt(sheet, calc, session.active, row, col);
-  if (number(at.row - 1, at.col)) {
-    let top = at.row - 1;
-    while (number(top - 1, at.col)) top -= 1;
-    return { top, bottom: at.row - 1, left: at.col, right: at.col };
-  }
-  if (number(at.row, at.col - 1)) {
-    let left = at.col - 1;
-    while (number(at.row, left - 1)) left -= 1;
-    return { top: at.row, bottom: at.row, left, right: at.col - 1 };
-  }
-  return null;
+  const above = (steps: number) => isNumberAt(sheet, calc, session.active, at.row - steps, at.col);
+  const beside = (steps: number) => isNumberAt(sheet, calc, session.active, at.row, at.col - steps);
+  /** How many cells back the run starts, out of so many, or 0 when there are no numbers. */
+  const reach = (number: (steps: number) => boolean, cells: number) => {
+    let steps = 1;
+    while (steps <= cells && !number(steps)) steps += 1;
+    if (steps > cells) return 0;
+    while (number(steps + 1)) steps += 1;
+    return steps;
+  };
+  const up = !above(1) && beside(1) ? 0 : reach(above, at.row);
+  if (up > 0) return { top: at.row - up, bottom: at.row - 1, left: at.col, right: at.col };
+  const back = reach(beside, at.col);
+  return back > 0 ? { top: at.row, bottom: at.row, left: at.col - back, right: at.col - 1 } : null;
 }
 
 /**
- * What the Sum button does. With one cell selected it proposes a formula to
- * type, guessing the numbers above or to the left. With several selected it
- * writes the totals straight in, under each column (or beside a single row).
+ * Writes the totals of a range, as the exam's spreadsheet places them: in its
+ * last row or its last column, or both, where those are empty; otherwise in the
+ * row below, or beside a single row. A range that reaches the end of the sheet,
+ * or takes in whole rows, gets none.
  */
-export function autoSum(
-  session: Session,
-  calc: Calc,
-  name: string,
-): { entry: string; select?: [number, number] } | { session: Session } {
-  const range = selectedRange(session);
-  const sheet = activeSheet(session);
-  if (isOneCell(sheet, range)) {
-    const guess = runBefore(session, calc, activeCell(session));
-    const inside = guess ? rangeName(guess) : "";
-    const entry = `=${name}(${inside})`;
-    return { entry, select: [name.length + 2, name.length + 2 + inside.length] };
+function writeTotals(sheet: Sheet, range: Range, name: string, blank: (row: number, col: number) => boolean): Sheet {
+  const { top, left } = range;
+  let { bottom, right } = range;
+  if (bottom === sheet.rows - 1 || (left === 0 && right === sheet.cols - 1)) return sheet;
+  const lines = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, index) => from + index);
+  let below = bottom > top && lines(left, right).every((col) => blank(bottom, col));
+  let beside = right > left && lines(top, bottom).every((row) => blank(row, right));
+  if (!below && !beside) {
+    if (top === bottom) [beside, right] = [true, right + 1];
+    else [below, bottom] = [true, bottom + 1];
   }
-  const acrossOnly = range.top === range.bottom;
-  const next = change(session, (current) => {
-    let filled = current;
-    if (acrossOnly) {
-      const col = Math.min(range.right + 1, current.cols - 1);
-      if (col > range.right) filled = setCellInput(filled, range.top, col, `=${name}(${rangeName(range)})`);
-    } else {
-      const row = Math.min(range.bottom + 1, current.rows - 1);
-      if (row > range.bottom) {
-        for (let col = range.left; col <= range.right; col += 1) {
-          const above = { top: range.top, bottom: range.bottom, left: col, right: col };
-          filled = setCellInput(filled, row, col, `=${name}(${rangeName(above)})`);
-        }
-      }
-    }
-    return filled;
-  });
-  return { session: next };
+  if (right >= sheet.cols) return sheet;
+
+  let out = sheet;
+  const total = (row: number, col: number, of: Range) => (out = setCellInput(out, row, col, `=${name}(${rangeName(of)})`));
+  if (below) for (const col of lines(left, beside ? right - 1 : right)) total(bottom, col, { top, bottom: bottom - 1, left: col, right: col });
+  // The corner adds up the row of totals.
+  if (beside) for (const row of lines(top, bottom)) total(row, right, { top: row, bottom: row, left, right: right - 1 });
+  return out;
+}
+
+/**
+ * What the Sum button does. Each selected range gets its totals written
+ * straight in, with `totals`. Where the cursor is in a selection of one cell,
+ * `entry` is a formula to start typing there, with the cells it guessed selected.
+ */
+export function autoSum(session: Session, calc: Calc, name: string): { totals?: Command; entry?: { text: string; select: [number, number] } } {
+  const several = (within: Session) => selectedRanges(within).filter((range) => !isOneCell(activeSheet(within), range));
+  const totals: Command = (current) => {
+    const now = current.workbook === session.workbook ? calc : new Calc(current.workbook);
+    const blank = (row: number, col: number) => [null, ""].includes(now.value(current.active, row, col) as null);
+    return change(current, (sheet) => several(current).reduce((out, range) => writeTotals(out, range, name, blank), sheet));
+  };
+  const found = several(session).length > 0 ? { totals } : {};
+  if (!isOneCell(activeSheet(session), selectedRange(session))) return found;
+  const guess = runBefore(session, calc, activeCell(session));
+  const inside = guess ? rangeName(guess) : "";
+  const start = name.length + 2;
+  return { ...found, entry: { text: `=${name}(${inside})`, select: [start, start + inside.length] } };
 }
 
 // ---- Getting about ------------------------------------------------------

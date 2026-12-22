@@ -329,6 +329,10 @@ const TOPICS: Topic[] = [
             the bottom of the window.
           </li>
           <li>
+            To total a table, select its numbers together with the empty row below them, the empty
+            column beside them, or both, and press Sum: the totals go into the empty cells.
+          </li>
+          <li>
             The tabs along the top hold the commands: Home for formatting, conditional formats,
             table styles and filters; Insert for tables; Formulas for functions and defined names;
             Data for sorting, validation, Text to Columns, grouping and subtotals; View for zoom and
@@ -343,7 +347,8 @@ const TOPICS: Topic[] = [
           <li>
             Type a negative amount with a minus sign, as in -500. In a cell that already has a
             number format, such as Accounting, (500) stays text: SUM still counts it, but AutoSum
-            does not include it in the range, and AVERAGE, COUNT, MIN, MAX and SUBTOTAL skip it.
+            may leave it out of the range it suggests, and AVERAGE, COUNT, MIN, MAX and SUBTOTAL
+            skip it.
           </li>
           <li>
             Leave the heading out of the range you give COUNTIF, SUMIF and the like. A condition

@@ -9,6 +9,7 @@ import { formatAsText } from "./format";
 import { numberFromText, parseInput } from "./input";
 import { columnName, parseRangeName } from "./address";
 import { ERROR_CODES, sheetPrefix } from "./formula";
+import type { Node } from "./formula";
 import {
   CellError,
   ERR,
@@ -4511,4 +4512,12 @@ define("SHEETS([reference])", "How many sheets the workbook has, or a reference 
 });
 
 /** The names of the functions, in alphabetical order. */
+/** Whether a formula leaves the brackets of a function empty that needs something in them, as =SUM() does. */
+export function lacksArguments(node: Node): boolean {
+  if (node.type === "call") return (node.args.length === 0 && (FUNCTIONS[node.name]?.min ?? 0) > 0) || node.args.some(lacksArguments);
+  if (node.type === "binary") return lacksArguments(node.left) || lacksArguments(node.right);
+  if (node.type === "unary" || node.type === "percent") return lacksArguments(node.operand);
+  return node.type === "group" && lacksArguments(node.inner);
+}
+
 export const FUNCTION_NAMES = Object.keys(FUNCTIONS).sort();

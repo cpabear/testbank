@@ -46,8 +46,8 @@ export interface SheetApi {
   calc: Calc;
   /** Finishes any entry being typed, then changes the spreadsheet. */
   run: (command: Command) => void;
-  /** Starts an entry in the active cell, optionally with part of it selected. */
-  enter: (text: string, select?: [number, number]) => void;
+  /** Finishes any entry being typed, does `first` if given, and starts an entry in the active cell, optionally with part of it selected. */
+  enter: (text: string, select?: [number, number], first?: Command) => void;
   /** Opens a dialog; some are told what they are about. */
   open: (dialog: DialogName, arg?: unknown) => void;
   close: () => void;

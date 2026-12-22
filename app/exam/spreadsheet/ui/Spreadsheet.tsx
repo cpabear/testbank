@@ -6,7 +6,7 @@ import { cellName, columnName, parseKey, rangeContains, rangeName, rangeOf } fro
 import type { CellRef, Range } from "../engine/address";
 import { Calc } from "../engine/evaluate";
 import { formatGeneral, formatValue, isGeneral, isPercentFormat } from "../engine/format";
-import { sheetPrefix } from "../engine/formula";
+import { parseFormula, sheetPrefix } from "../engine/formula";
 import { fifteen } from "../engine/values";
 import {
   activeCell,
@@ -89,7 +89,7 @@ import type { MenuItem, MenuPlace } from "./Menu";
 import { Ribbon } from "./Ribbon";
 import { SheetTabs } from "./SheetTabs";
 import { StatusBar } from "./StatusBar";
-import { FUNCTIONS } from "../engine/functions";
+import { FUNCTIONS, lacksArguments } from "../engine/functions";
 
 import "@fontsource/carlito/400.css";
 import "@fontsource/carlito/400-italic.css";
@@ -125,6 +125,9 @@ interface SpreadsheetProps {
 
 const BAD_FORMULA =
   "This formula cannot be read. Check it for a missing bracket, comma or quotation mark.";
+
+const EMPTY_BRACKETS =
+  "A function in this formula has nothing in its brackets. Give it cells or numbers to work with, as in =SUM(A1:A3).";
 
 const FILL_CHOICES: { choice: FillChoice; label: string }[] = [
   { choice: "copy", label: "Copy Cells" },
@@ -255,9 +258,12 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     const { text, cell, sheetId } = edit;
     // An entry left as it was stands, even one that cannot be read, such as
     // the formula that "-1,234" becomes.
-    if (text !== edit.original && text.startsWith("=") && text.length > 1 && normalizeFormula(text.slice(1)) === null) {
-      setNotice(BAD_FORMULA);
-      return false;
+    if (text !== edit.original && text.startsWith("=") && text.length > 1) {
+      const formula = normalizeFormula(text.slice(1));
+      if (formula === null || lacksArguments(parseFormula(formula))) {
+        setNotice(formula === null ? BAD_FORMULA : EMPTY_BRACKETS);
+        return false;
+      }
     }
     // An entry that breaks its cell's validation rule is turned away, or let through with a word of warning.
     const home = session.workbook.sheets.findIndex((each) => each.id === sheetId);
@@ -616,8 +622,8 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     run: (command) => {
       leaveEdit(command);
     },
-    enter: (text, picked) => {
-      if (edit && !leaveEdit()) return;
+    enter: (text, picked, first) => {
+      if (!leaveEdit(first)) return;
       startEdit({ text, mode: "enter", select: picked });
     },
     open: (name, arg) => {

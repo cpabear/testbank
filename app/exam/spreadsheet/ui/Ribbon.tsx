@@ -338,14 +338,9 @@ export function Ribbon({ api }: { api: SheetApi }) {
   };
 
   const sum = (name: string) => {
-    const result = autoSum(session, calc, name);
-    if ("entry" in result) api.enter(result.entry, result.select);
-    else {
-      run((s) => {
-        const totaled = autoSum(s, calc, name);
-        return "entry" in totaled ? s : totaled.session;
-      });
-    }
+    const { totals, entry } = autoSum(session, calc, name);
+    if (entry) api.enter(entry.text, entry.select, totals);
+    else if (totals) run(totals);
   };
   const functionItems = (category: Category): MenuItem[] =>
     FUNCTION_NAMES.filter((name) => FUNCTIONS[name].category === category).map((name) => ({

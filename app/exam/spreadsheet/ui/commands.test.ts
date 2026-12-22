@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
 
+import { cellName, parseCellName, parseKey, parseRangeName } from "../engine/address";
 import { Calc } from "../engine/evaluate";
 import { addTable } from "../engine/filters";
 import { activeSheet, change, newSession, select, selectRange, selectRanges, selectedRange, undo } from "../engine/session";
 import type { Session } from "../engine/session";
 import { getCell, setCellInput, setHidden, setStyle } from "../engine/workbook";
 import type { SortKey } from "../engine/workbook";
-import { dragFill, lastFill, refill, sort, sortArea, usualFill } from "./commands";
+import { autoSum, dragFill, lastFill, refill, sort, sortArea, usualFill } from "./commands";
 
 describe("the fill handle", () => {
   it("copies one cell with the fill handle and continues several, unless told otherwise", () => {
@@ -102,5 +103,85 @@ describe("sorting", () => {
     expect(shown(sorted(all))).toEqual(["2", "10", ...text, "false", "true", ""]);
     const down = ["é", "~", "z", "item 10", "Item 1", "b", "B", "_x", "#DIV/0!"];
     expect(shown(sorted(all, "descending"))).toEqual(["true", "false", ...down, "10", "2", ""]);
+  });
+});
+
+// Where the exam's Sum button put its totals for the same cells and selection.
+describe("the Sum button", () => {
+  const sheetOf = (entries: Record<string, string>) =>
+    change(newSession(), (sheet) =>
+      Object.entries(entries).reduce((out, [name, text]) => {
+        const { row, col } = parseCellName(name)!;
+        return setCellInput(out, row, col, text);
+      }, sheet),
+    );
+  const formulas = (session: Session) =>
+    Object.fromEntries(
+      Object.entries(activeSheet(session).cells).flatMap(([key, cell]) => {
+        const { row, col } = parseKey(key);
+        return cell.formula === undefined ? [] : [[cellName(row, col), cell.formula]];
+      }),
+    );
+  const press = (entries: Record<string, string>, ranges: string[], name = "SUM") => {
+    const session = selectRanges(sheetOf(entries), ranges.map((each) => parseRangeName(each)!));
+    const { totals, entry } = autoSum(session, new Calc(session.workbook), name);
+    return { written: totals ? formulas(totals(session)) : {}, entry: entry?.text };
+  };
+
+  const COLUMN = { A1: "1", A2: "2", A3: "3" };
+  const BLOCK = { A1: "1", A2: "2", B1: "3", B2: "4" };
+
+  it.each<[string, Record<string, string>, string, Record<string, string>]>([
+    ["numbers alone", COLUMN, "A1:A3", { A4: "SUM(A1:A3)" }],
+    ["with the empty cell below", COLUMN, "A1:A4", { A4: "SUM(A1:A3)" }],
+    ["with three empty cells", COLUMN, "A1:A6", { A6: "SUM(A1:A5)" }],
+    ["a row", { A1: "1", B1: "2" }, "A1:B1", { C1: "SUM(A1:B1)" }],
+    ["a row with the empty cell beside", { A1: "1", B1: "2" }, "A1:C1", { C1: "SUM(A1:B1)" }],
+    ["a block", BLOCK, "A1:B2", { A3: "SUM(A1:A2)", B3: "SUM(B1:B2)" }],
+    ["a block with an empty row", BLOCK, "A1:B3", { A3: "SUM(A1:A2)", B3: "SUM(B1:B2)" }],
+    ["a block with an empty column", BLOCK, "A1:C2", { C1: "SUM(A1:B1)", C2: "SUM(A2:B2)" }],
+    [
+      "a block with both",
+      BLOCK,
+      "A1:C3",
+      { C1: "SUM(A1:B1)", C2: "SUM(A2:B2)", A3: "SUM(A1:A2)", B3: "SUM(B1:B2)", C3: "SUM(A3:B3)" },
+    ],
+    ["a last row with a word in it", { ...BLOCK, A3: "Total" }, "A1:B3", { A4: "SUM(A1:A3)", B4: "SUM(B1:B3)" }],
+    ["an empty text at the end", { ...COLUMN, A4: '=""' }, "A1:A4", { A4: "SUM(A1:A3)" }],
+    ["a total over what is there", { ...COLUMN, A4: "9" }, "A1:A3", { A4: "SUM(A1:A3)" }],
+    ["just above the last row", { A197: "1", A198: "2", A199: "3" }, "A197:A199", { A200: "SUM(A197:A199)" }],
+    ["down to the last row", { A198: "1", A199: "2" }, "A198:A200", {}],
+    ["up to the last column", { S1: "1" }, "S1:T1", { T1: "SUM(S1)" }],
+    ["past the last column", { S1: "1", T1: "2" }, "S1:T1", {}],
+    ["whole rows", BLOCK, "A1:T3", {}],
+    ["a whole column", COLUMN, "A1:A200", {}],
+  ])("totals %s", (_, entries, range, expected) => {
+    // An empty text is a formula of its own until the total takes its place.
+    expect(press(entries, [range])).toEqual({ written: expected, entry: undefined });
+  });
+
+  it("totals each selected range, and starts a formula where one cell is active", () => {
+    const entries = { ...BLOCK, C1: "3", C2: "4" };
+    expect(press(entries, ["A1:A3", "C1:C2"])).toEqual({ written: { A3: "SUM(A1:A2)", C3: "SUM(C1:C2)" }, entry: undefined });
+    expect(press(entries, ["C3", "A1:A2"])).toEqual({ written: { A3: "SUM(A1:A2)" }, entry: "=SUM(C1:C2)" });
+    expect(press(COLUMN, ["A1:A4"], "AVERAGE").written).toEqual({ A4: "AVERAGE(A1:A3)" });
+  });
+
+  it.each<[string, Record<string, string>, string, string]>([
+    ["right above", COLUMN, "A4", "A1:A3"],
+    ["past empty cells", { A1: "5", A3: "7" }, "A5", "A3:A4"],
+    ["far above", { A1: "5" }, "A12", "A1:A11"],
+    ["past a word", { A1: "5", A2: "x" }, "A3", "A1:A2"],
+    ["up to a word", { A1: "1000", A2: "'(500)", A3: "20" }, "A4", "A3"],
+    ["past an amount in brackets", { A1: "1000", A2: "20", A3: "'(500)" }, "A4", "A1:A3"],
+    ["past TRUE and an error", { A1: "1", A2: "TRUE", A3: "=1/0" }, "A4", "A1:A3"],
+    ["right beside, rather than further up", { D3: "5", C5: "7" }, "D5", "C5"],
+    ["further up, rather than further left", { D2: "5", B5: "7" }, "D5", "D2:D4"],
+    ["above, rather than beside", { B1: "1", B2: "2", A3: "5" }, "B3", "B1:B2"],
+    ["to the left", { A1: "x", B1: "1", C1: "2" }, "E1", "B1:D1"],
+    ["nothing", { A1: "Heading" }, "A4", ""],
+    ["nothing at A1", {}, "A1", ""],
+  ])("guesses the cells for one total: %s", (_, entries, at, guess) => {
+    expect(press(entries, [at])).toEqual({ written: {}, entry: `=SUM(${guess})` });
   });
 });
