@@ -51,11 +51,10 @@ function signed(text: string): Digits | null {
  * What a cell with a percent format of its own makes of an entry before the
  * usual rules, or null when they apply. As in the exam, "1/2" is one half with
  * or without a % after it, going by the whole number that starts each side of
- * the slash (so "2 1/2" is 2 over 2), and an amount in brackets stays text.
+ * the slash (so "2 1/2" is 2 over 2).
  */
-export function parseInPercentCell(text: string): number | string | null {
+export function parseInPercentCell(text: string): number | null {
   const entry = text.trim();
-  if (/^\(.*\)$/.test(entry)) return text;
   const sides = entry.split("/");
   if (sides.length < 2 || !/^\d/.test(entry)) return null;
   const value = parseInt(sides[0], 10) / parseInt(sides[1], 10);

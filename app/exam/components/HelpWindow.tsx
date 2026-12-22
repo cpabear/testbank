@@ -341,6 +341,11 @@ const TOPICS: Topic[] = [
             the % yourself.
           </li>
           <li>
+            Type a negative amount with a minus sign, as in -500. In a cell that already has a
+            number format, such as Accounting, (500) stays text: SUM still counts it, but AutoSum
+            does not include it in the range, and AVERAGE, COUNT, MIN, MAX and SUBTOTAL skip it.
+          </li>
+          <li>
             Before you sort, select every column of the data but not its heading row. Sorting moves
             only the cells you select: a heading is sorted in with them, and one cell on its own is
             not sorted unless it is in a table.

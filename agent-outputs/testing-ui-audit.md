@@ -4,7 +4,7 @@
 - **App version:** `6cfd028` (#10)
 - **Compared against:** the AICPA sample test, AUD ([exams.aicpa.org/Driver.Web.V13/#/sample/AUD/](https://exams.aicpa.org/Driver.Web.V13/#/sample/AUD/)). Its spreadsheet is SpreadJS 16.0.0.
 - **Goals:** the calculator should be as close to identical as possible. The spreadsheet should behave the same but deliberately not look the same. The screens before the test starts are out of scope, and the exam shell will be redesigned for practice, so shell differences count only when they change what a candidate does.
-- **Status:** S1 to S5 are fixed, as described under [Fixed since](#fixed-since). Everything else is still open. The tables below describe the app as it was at `6cfd028`, and their line numbers are from that version.
+- **Status:** S1 to S5, S7, S8, S16 and S17 are fixed, as described under [Fixed since](#fixed-since). Everything else is still open. The tables below describe the app as it was at `6cfd028`, and their line numbers are from that version.
 - **Method:** both apps ran side by side in Chromium at 1920x1080, driven with the same clicks and keys, and their cells, displays and window positions were compared.
 - **No screenshots are included**, because this repository is public.
 
@@ -38,7 +38,10 @@ Earlier passes: [aicpa-sample-audit.md](aicpa-sample-audit.md) (December 10) and
 | S5 | One cell is copied and several go on as a series, each run of like cells on its own. Dates go on by months or years where they fit. Double-click fills down, dragging back clears, Ctrl swaps copy and series, and a button after each fill offers the exam's four choices. | 116 of 116 fills the same |
 | S7 | Percent Style shows two decimals, so 0.256 reads 25.60%. | 7 of 8 cases the same; the eighth was S16, now fixed |
 | S8 | A sort takes just the selected cells, a heading row included. One cell outside a table, or several ranges, sort nothing, and Custom Sort asks for a selection first. Any part of a table sorts the whole table. Hidden rows stay put, and text, errors and TRUE or FALSE come in the exam's order. | 51 of 51 results the same |
-| S16 | Typing over a percent cell adds the %, and only a % divides by 100. "1/2" there is 50%. A format that came from typing gives way to the next entry's, so 7.25 typed over 5% shows 7.25%. | 98 of 98 entries the same, compared key by key. Two rare ones still differ: pasting (5) into a percent cell gives text, not -500%, and S18 |
+| S16 | Typing over a percent cell adds the %, and only a % divides by 100. "1/2" there is 50%. A format that came from typing gives way to the next entry's, so 7.25 typed over 5% shows 7.25%. | 98 of 98 entries the same, compared key by key. S18 still differs |
+| S17 | Typed into a cell with a chosen number format, (500) stays text. Pasted there, or typed into any other cell, it is -500. Formulas read such text as the exam does: SUM, SUMIF, SUMPRODUCT and MEDIAN count it; AVERAGE, COUNT, MIN, MAX, PRODUCT and SUBTOTAL do not. AutoSum's range stops at it. | 38 of 38 typed entries give the same value, and 15 of 15 pasted or formatted ones are the same. One shows differently: (500) typed over a date or time you typed is 8/17/1898 or 0:00 in the exam and ######## in the app, as in Excel. For formulas, see the note below |
+
+For S17, SUM and the other everyday functions agree with the exam. These still differ over numbers held as text: IF, AND, OR and NOT on such a cell, the database functions (DSUM and the like), and rarely used array functions such as MMULT, TREND and SERIESSUM, where the app mostly gives `#VALUE!`. So do conditions such as `">0"` over labels (S19).
 
 Two things in S5 are the exam's oddities, copied on purpose: 12/30, 1/30 goes on to 3/2 before 3/30, and "Item 1" filled upward gives Item 0, then Item 1 again. Fill > Series with AutoFill follows the same rules, so a single 5 now goes on 6, 7, 8 there, as in the exam.
 
@@ -99,8 +102,9 @@ These are wrong whatever the exam does.
 | S14 | Delete... from the right-click menu | "Shift cells left" is preselected | "Shift cells up" is preselected (`dialogs.tsx:413`) |
 | S15 | Add or delete a sheet, then press Ctrl+Z | Cannot be undone | Undone. Keep it, but say so in Help: on exam day a deleted sheet is gone. |
 | S16 | Type 5.5% into a cell that already has Percent Style | The % is added as you type, so typing your own gives the text "5.5%%", which is not a number. Without a %, an entry counts as written: `.5` is 50%. | Divides whatever is typed by 100 |
-| S17 | Type (500) into a cell with a number format, such as Accounting or Number | Stays text, so SUM skips it. Only an unformatted cell reads it as -500. | Reads it as -500 everywhere except percent cells |
+| S17 | Type (500) into a cell with a number format, such as Accounting or Number | Stays text, though SUM still counts it as -500. Only an unformatted cell reads it as a number. | Reads it as -500 everywhere except percent cells |
 | S18 | Type +1,234, with a plus sign and a comma | `#VALUE!` | Text |
+| S19 | `=COUNTIF(A1:A6,">0")`, or SUMIF, COUNTIFS or SUMIFS, over cells that include a label or TRUE | Counts the label and TRUE as greater than any number, so a heading inside the range adds one | Counts only numbers, as Excel does |
 
 For S5, S8 and S9 the app is often the friendlier of the two. I still suggest following the exam, because these are habits a candidate would carry into it.
 

@@ -447,7 +447,9 @@ export function inputText(cell: Cell | undefined): string {
   if (!cell) return "";
   if (cell.formula !== undefined) return `=${cell.formula}`;
   if (typeof cell.value === "string" && !isTextFormat(cell.style?.format)) {
-    // Text that would read as something else is kept as text by an apostrophe.
+    // Text that would read as something else is kept as text by an apostrophe,
+    // unless the cell's format already does so.
+    if (hasOwnFormat(cell.style) && BRACKETED.test(cell.value)) return cell.value;
     const reread = parseInput(cell.value).value;
     return reread === cell.value && !signedFormula(cell.value) ? cell.value : `'${cell.value}`;
   }
@@ -592,8 +594,17 @@ function impliedFormat(formula: string): string | undefined {
   return tree.type === "call" ? DATE_RESULTS[tree.name] : undefined;
 }
 
-/** Puts what was typed into a cell, working out what kind of entry it is. */
-export function setCellInput(sheet: Sheet, row: number, col: number, text: string): Sheet {
+/** Whether a cell has a number format that was given to it, rather than one that came from typing. */
+const hasOwnFormat = (style: CellStyle | undefined) => !isGeneral(style?.format) && !style?.typedFormat;
+
+const BRACKETED = /^\s*\(.*\)\s*$/;
+
+/**
+ * Puts an entry into a cell, working out what kind of entry it is. As in the
+ * exam, an amount `typed` in brackets, such as (500), stays text in a cell with
+ * a number format of its own; pasted there, or typed anywhere else, it is -500.
+ */
+export function setCellInput(sheet: Sheet, row: number, col: number, text: string, typed = false): Sheet {
   if (!inSheet(sheet, row, col)) return sheet;
   const old = getCell(sheet, row, col);
   let style = old?.style;
@@ -603,6 +614,8 @@ export function setCellInput(sheet: Sheet, row: number, col: number, text: strin
   let next: Cell;
   if (isTextFormat(style?.format)) {
     next = { value: text === "" ? undefined : text };
+  } else if (typed && hasOwnFormat(style) && BRACKETED.test(text)) {
+    next = { value: text };
   } else if (text.startsWith("=") && text.length > 1) {
     const formula = normalizeFormula(text.slice(1));
     if (formula === null) next = { value: text };
@@ -620,7 +633,7 @@ export function setCellInput(sheet: Sheet, row: number, col: number, text: strin
   } else {
     // An entry counts as written: only its own % makes it a percentage, even in
     // a percent cell, where typing over the cell adds one (see typePercent).
-    const own = !style?.typedFormat && isPercentFormat(style?.format) ? parseInPercentCell(text) : null;
+    const own = hasOwnFormat(style) && isPercentFormat(style?.format) ? parseInPercentCell(text) : null;
     if (own !== null) next = { value: own };
     else {
       const parsed = parseInput(text);

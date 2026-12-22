@@ -223,24 +223,53 @@ function cells(arg: Arg): Scalar[] {
 }
 
 /**
- * Numbers the way SUM reads them: inside a range only real numbers count, while
- * a value typed straight into the formula is converted (so "3" and TRUE count).
+ * The number a cell adds to a total, or null. As in the exam, text that stands
+ * for a number or a date counts, such as an amount typed as (500) in a cell
+ * with a number format, but not a time or a sign inside brackets.
  */
-function numbers(args: Arg[]): number[] {
+function cellNumber(value: Scalar): number | null {
+  if (typeof value === "number") return value;
+  if (typeof value !== "string") return null;
+  const text = value.trim();
+  if (text === "" || /^\d+:\d|^\(\s*[-+]/.test(text)) return null;
+  // A minus sign may stand before thousands separators, or apart from the digits.
+  const minus = /^-\s*(\d[\d,.]*)$/.exec(text);
+  const number = numberFromText(minus ? minus[1] : text);
+  return minus && number !== null ? -number : number;
+}
+
+/** How the numbers of an argument are read: those held as text count in a range of cells, but not in an array. */
+const readerFor = (arg: Arg) =>
+  isMatrix(arg) && arg.origin ? cellNumber : (value: Scalar) => (typeof value === "number" ? value : null);
+
+/**
+ * The numbers of the arguments, with those that cells hold as text when `text`
+ * says so. A value typed straight into the formula is always converted, so "3"
+ * and TRUE count.
+ */
+function readNumbers(args: Arg[], text: boolean): number[] {
   const out: number[] = [];
   for (const arg of args) {
     if (isMatrix(arg)) {
+      const read = text ? readerFor(arg) : readerFor(null);
       eachCell(arg, (value) => {
         if (value instanceof CellError) throw value;
-        if (typeof value === "number") out.push(value);
+        const number = read(value);
+        if (number !== null) out.push(number);
       });
     } else out.push(toNumber(arg));
   }
   return out;
 }
 
-/** Like `numbers`, but text and TRUE/FALSE in a range count too (as 0, 1 and 0). */
-function numbersA(args: Arg[]): number[] {
+/** Numbers the way SUM and most functions read them: with those that cells hold as text. */
+const numbers = (args: Arg[]) => readNumbers(args, true);
+
+/** Numbers the way AVERAGE, COUNT, MIN, MAX, PRODUCT, STDEV and VAR read them: text in cells is passed over. */
+const plainNumbers = (args: Arg[]) => readNumbers(args, false);
+
+/** Every cell of a range that is not empty, with TRUE as 1 and text as 0, or as the number it stands for when `text` says so. */
+function numbersA(args: Arg[], text = false): number[] {
   const out: number[] = [];
   for (const arg of args) {
     if (!isMatrix(arg)) {
@@ -251,10 +280,23 @@ function numbersA(args: Arg[]): number[] {
       if (value instanceof CellError) throw value;
       if (typeof value === "number") out.push(value);
       else if (typeof value === "boolean") out.push(value ? 1 : 0);
-      else if (typeof value === "string") out.push(0);
+      else if (typeof value === "string") out.push((text ? cellNumber(value) : null) ?? 0);
     });
   }
   return out;
+}
+
+/** A range as SUBTOTAL and AGGREGATE see it: they pass over numbers held as text even where SUM does not. */
+function withoutText(arg: Arg): Arg {
+  if (!isMatrix(arg)) return arg;
+  const range = arg;
+  return {
+    ...range,
+    get: (row, col) => {
+      const value = range.get(row, col);
+      return typeof value === "string" ? null : value;
+    },
+  };
 }
 
 const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
@@ -271,20 +313,22 @@ function variance(values: number[], sample: boolean): number {
   return sum(values.map((value) => (value - center) ** 2)) / count;
 }
 
-/** Two ranges read side by side, keeping only the rows where both are numbers. */
+/** Two ranges read side by side, keeping only the rows where both hold numbers, as text or not. */
 function pairs(a: Arg, b: Arg): [number[], number[]] {
   const left = cells(a);
   const right = cells(b);
   if (left.length !== right.length) throw ERR.NA;
   const xs: number[] = [];
   const ys: number[] = [];
+  const [readX, readY] = [readerFor(a), readerFor(b)];
   left.forEach((value, index) => {
     const other = right[index];
     check(value);
     check(other);
-    if (typeof value === "number" && typeof other === "number") {
-      xs.push(value);
-      ys.push(other);
+    const [x, y] = [readX(value), readY(other)];
+    if (x !== null && y !== null) {
+      xs.push(x);
+      ys.push(y);
     }
   });
   return [xs, ys];
@@ -315,7 +359,7 @@ function criterion(test: Scalar, errors = false): (value: Scalar) => boolean {
     if (!errors) throw test;
     return (value) => value instanceof CellError && value.code === test.code;
   }
-  if (typeof test === "number") return (value) => value === test;
+  if (typeof test === "number") return (value) => cellNumber(value) === test;
   if (typeof test === "boolean") return (value) => value === test;
   if (test === null) return (value) => value === null || value === "";
   const match = /^(<=|>=|<>|<|>|=)?(.*)$/s.exec(test)!;
@@ -324,7 +368,9 @@ function criterion(test: Scalar, errors = false): (value: Scalar) => boolean {
   if (code) return (value) => (value instanceof CellError && value.code === code) === (op === "=");
   const wanted = parseInput(match[2]).value;
   if (typeof wanted === "number" || typeof wanted === "boolean") {
-    return (value) => {
+    return (cell) => {
+      // A number a cell holds as text is compared as that number.
+      const value = typeof wanted === "number" ? cellNumber(cell) : cell;
       if (typeof value !== typeof wanted) return op === "<>";
       const order = compareValues(value, wanted);
       if (op === "=") return order === 0;
@@ -405,7 +451,8 @@ function selected(values: Arg, criteria: Arg[], read: Reading = strictly): numbe
     if (!keep(row, col)) return;
     const value = source.get(row, col);
     if (value instanceof CellError) throw value;
-    if (typeof value === "number") out.push(value);
+    const number = cellNumber(value);
+    if (number !== null) out.push(number);
   });
   return out;
 }
@@ -448,8 +495,7 @@ define(
     eachCell(first, (_, row, col) => {
       let product = 1;
       for (const range of ranges) {
-        const value = check(range.get(row, col));
-        product *= typeof value === "number" ? value : 0;
+        product *= readerFor(range)(check(range.get(row, col))) ?? 0;
       }
       total += product;
     });
@@ -459,9 +505,10 @@ define(
 define("SUMSQ(number1, [number2], ...)", "Adds the squares of its arguments.", (args) =>
   sum(numbers(args).map((value) => value * value)),
 );
-define("PRODUCT(number1, [number2], ...)", "Multiplies its arguments.", (args) =>
-  numbers(args).reduce((total, value) => total * value, 1),
-);
+define("PRODUCT(number1, [number2], ...)", "Multiplies its arguments.", (args) => {
+  const values = plainNumbers(args);
+  return values.length === 0 ? 0 : values.reduce((total, value) => total * value, 1);
+});
 define("QUOTIENT(numerator, denominator)", "The whole-number part of a division.", (args) => {
   const bottom = num(args[1]);
   if (bottom === 0) throw ERR.DIV0;
@@ -607,7 +654,8 @@ define(
     const name = names[(pick > 100 ? pick - 100 : pick) - 1];
     if (!name) throw ERR.VALUE;
     // Other subtotals and filtered rows are left out, and with 101 to 111 rows hidden by hand as well.
-    const seen = args.slice(1).map((arg): Arg => {
+    const seen = args.slice(1).map((ref): Arg => {
+      const arg = name === "COUNTA" ? ref : withoutText(ref);
       const origin = isMatrix(arg) ? arg.origin : undefined;
       const skip = scope.host.passedOver;
       if (!isMatrix(arg) || !origin || !skip) return arg;
@@ -915,9 +963,9 @@ define(
     // 14 to 19 take one array and a second number, such as k for LARGE.
     if (pick >= 14) {
       if (args.length !== 4) throw ERR.VALUE;
-      return FUNCTIONS[name].run([sift(args[2]), args[3]], scope);
+      return FUNCTIONS[name].run([sift(withoutText(args[2])), args[3]], scope);
     }
-    return FUNCTIONS[name].run(args.slice(2).map(sift), scope);
+    return FUNCTIONS[name].run(args.slice(2).map((arg) => sift(name === "COUNTA" ? arg : withoutText(arg))), scope);
   },
 );
 
@@ -1045,7 +1093,7 @@ function roman(value: number, form: number): string {
 category = "Statistical";
 
 define("AVERAGE(number1, [number2], ...)", "The arithmetic mean of its arguments.", (args) =>
-  mean(numbers(args)),
+  mean(plainNumbers(args)),
 );
 define(
   "AVERAGEA(value1, [value2], ...)",
@@ -1095,11 +1143,11 @@ define(
   (args) => countMatching(args),
 );
 define("MAX(number1, [number2], ...)", "The largest of its arguments.", (args) => {
-  const values = numbers(args);
+  const values = plainNumbers(args);
   return values.length === 0 ? 0 : Math.max(...values);
 });
 define("MIN(number1, [number2], ...)", "The smallest of its arguments.", (args) => {
-  const values = numbers(args);
+  const values = plainNumbers(args);
   return values.length === 0 ? 0 : Math.min(...values);
 });
 define(
@@ -1142,25 +1190,25 @@ define(
 define(
   "STDEV(number1, [number2], ...)",
   "The standard deviation of a sample.",
-  (args) => Math.sqrt(variance(numbers(args), true)),
+  (args) => Math.sqrt(variance(plainNumbers(args), true)),
   "STDEV.S",
 );
 define(
   "STDEVP(number1, [number2], ...)",
   "The standard deviation of a whole population.",
-  (args) => Math.sqrt(variance(numbers(args), false)),
+  (args) => Math.sqrt(variance(plainNumbers(args), false)),
   "STDEV.P",
 );
 define(
   "VAR(number1, [number2], ...)",
   "The variance of a sample.",
-  (args) => variance(numbers(args), true),
+  (args) => variance(plainNumbers(args), true),
   "VAR.S",
 );
 define(
   "VARP(number1, [number2], ...)",
   "The variance of a whole population.",
-  (args) => variance(numbers(args), false),
+  (args) => variance(plainNumbers(args), false),
   "VAR.P",
 );
 define("LARGE(array, k)", "The k-th largest value in a range.", (args) => {
@@ -1320,20 +1368,20 @@ define("MINA(value1, [value2], ...)", "The smallest of its arguments, counting t
 define(
   "STDEVA(value1, [value2], ...)",
   "The standard deviation of a sample, counting text as 0 and TRUE as 1.",
-  (args) => Math.sqrt(variance(numbersA(args), true)),
+  (args) => Math.sqrt(variance(numbersA(args, true), true)),
 );
 define(
   "STDEVPA(value1, [value2], ...)",
   "The standard deviation of a whole population, counting text as 0 and TRUE as 1.",
-  (args) => Math.sqrt(variance(numbersA(args), false)),
+  (args) => Math.sqrt(variance(numbersA(args, true), false)),
 );
 define("VARA(value1, [value2], ...)", "The variance of a sample, counting text as 0 and TRUE as 1.", (args) =>
-  variance(numbersA(args), true),
+  variance(numbersA(args, true), true),
 );
 define(
   "VARPA(value1, [value2], ...)",
   "The variance of a whole population, counting text as 0 and TRUE as 1.",
-  (args) => variance(numbersA(args), false),
+  (args) => variance(numbersA(args, true), false),
 );
 define("HARMEAN(number1, [number2], ...)", "The harmonic mean: the count divided by the sum of the reciprocals.", (args) => {
   const values = numbers(args);
@@ -1424,7 +1472,7 @@ define(
   (args) => {
     const quart = whole(args[1]);
     if (quart < 1 || quart > 3) throw ERR.NUM;
-    return percentileExclusive(sorted([args[0]]), quart / 4);
+    return percentileExclusive(sorted([withoutText(args[0])]), quart / 4);
   },
 );
 define(
@@ -2701,7 +2749,12 @@ define("TRIM(text)", "Text without extra spaces: none at the ends, one between w
 define("TEXT(value, format_text)", "A number written out in a format you give, such as \"0.00\".", (args) =>
   formatAsText(check(one(args[0])), str(args[1])),
 );
-define("VALUE(text)", "The number that a piece of text stands for.", (args) => num(args[0]));
+define("VALUE(text)", "The number that a piece of text stands for.", (args) => {
+  const value = one(args[0]);
+  // An amount in brackets has none here, as the exam's spreadsheet has it, though "(500)"*1 is -500.
+  if (typeof value === "string" && /^\s*\(/.test(value)) throw ERR.VALUE;
+  return toNumber(value);
+});
 define(
   "FIND(find_text, within_text, [start_num])",
   "Where one piece of text starts inside another. Capital letters matter.",

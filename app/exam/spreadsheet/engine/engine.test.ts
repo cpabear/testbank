@@ -251,6 +251,48 @@ describe("functions", () => {
     expect(calc("=SUM()", cells)).toBe("#VALUE!");
   });
 
+  // The answers of the exam's spreadsheet over the same cells.
+  it.each<[string, Scalar | string]>([
+    ["=SUM(A1:A5)", 527],
+    ["=SUM(A2)", -500],
+    ["=SUM(A1,A2)", 500],
+    ["=A1+A2", 500],
+    ["=SUMSQ(A1:A5)", 1250449],
+    ["=MEDIAN(A1:A5)", 13.5],
+    ["=SMALL(A1:A5,1)", -500],
+    ["=SUMPRODUCT(A1:A5,B1:B5)", 88],
+    ['=SUMIF(C1:C5,"x",A1:A5)', 507],
+    ['=SUMIF(A1:A5,">0")', 1027],
+    ['=SUMIFS(A1:A5,C1:C5,"x")', 507],
+    ['=AVERAGEIF(C1:C5,"x",A1:A5)', 169],
+    ['=COUNTIF(A1:A5,"<0")', 1],
+    ["=COUNTIF(A1:A5,7)", 1],
+    // These pass over it.
+    ["=COUNT(A1:A5)", 2],
+    ["=AVERAGE(A1:A5)", 510],
+    ["=MIN(A1:A5)", 20],
+    ["=MAX(A4)", 0],
+    ["=PRODUCT(A1:A5)", 20000],
+    ["=PRODUCT(A2)", 0],
+    ["=SUBTOTAL(9,A1:A5)", 1020],
+    ["=SUBTOTAL(109,A1:A5)", 1020],
+    ["=AGGREGATE(9,4,A1:A5)", 1020],
+    ["=ISTEXT(A2)", true],
+    ["=VALUE(A2)", "#VALUE!"],
+    // An array's text does not count, only that of cells.
+    ['=SUM({"6",1})', 1],
+  ])("counts numbers held as text as the exam does: %s", (formula, expected) => {
+    const kept = { A1: "1000", A2: "'(500)", A3: "20", A4: "'7", A5: "abc", B1: "1", B2: "2", B3: "3", B4: "4", B5: "5" };
+    expect(calc(formula, { ...kept, C1: "x", C2: "x", C3: "y", C4: "x", C5: "y" })).toBe(expected);
+  });
+
+  it("takes only text that stands for a number into a total", () => {
+    const total = (text: string) => calc("=SUM(A1,0)", { A1: `'${text}` });
+    expect(["$500", "1,234", "5%", "(5%)", " 7 ", "-1,234", "1e3", "- 7"].map(total)).toEqual([500, 1234, 0.05, -0.05, 7, -1234, 1000, -7]);
+    expect(["abc", "TRUE", "10:30", "(-5)", "5 years", "Item 5", "1,23", "#N/A"].map(total)).toEqual([0, 0, 0, 0, 0, 0, 0, 0]);
+    expect(calc('=COUNTIF(A1:A2,0)', { A1: '=""', A2: "0" })).toBe(1);
+  });
+
   it("applies conditions", () => {
     expect(calc('=COUNTIF(A1:A4,">2")', cells)).toBe(2);
     expect(calc("=COUNTIF(A1:A4,2)", cells)).toBe(1);
@@ -726,7 +768,29 @@ describe("the workbook", () => {
     };
     expect(["5%", "5", ".5", "$5", "1,000", "1,234.5%"].map(typed)).toEqual([0.05, 5, 0.5, 5, 1000, 12.345]);
     expect(["1/2", "1/2%", "2 1/2%", "1/0", "12/x%"].map(typed)).toEqual([0.5, 0.5, 1, "1/0", "12/x%"]);
-    expect(["(5)", "5.5%%", "%", "5a%"].map(typed)).toEqual(["(5)", "5.5%%", "%", "5a%"]);
+    expect(["5.5%%", "%", "5a%"].map(typed)).toEqual(["5.5%%", "%", "5a%"]);
+  });
+
+  it("keeps an amount typed in brackets as text in a cell with a format of its own", () => {
+    const cell = (text: string, format: string | undefined, typed = true) => {
+      const range = { top: 0, left: 0, bottom: 0, right: 0 };
+      const sheet = setStyle(book({}).sheets[0], range, { format });
+      return getCell(setCellInput(sheet, 0, 0, text, typed), 0, 0)!;
+    };
+    for (const format of ["0.00", "0", "#,##0", FORMATS.accounting, "0.00E+00", "m/d/yyyy", "0.00%"]) {
+      for (const text of ["(500)", "($500)", "(1,234.50)", "(5%)", " (500) "]) {
+        expect(cell(text, format).value, `${text} in ${format}`).toBe(text);
+        expect(inputText(cell(text, format))).toBe(text);
+      }
+    }
+    // Anywhere else, and pasted, it is a number.
+    expect(cell("(500)", undefined).value).toBe(-500);
+    expect(getCell(setCellInput(book({ A1: "$5" }).sheets[0], 0, 0, "(500)", true), 0, 0)?.value).toBe(-500);
+    expect(cell("(500)", "0.00", false).value).toBe(-500);
+    expect(["(5)", "(5%)"].map((text) => cell(text, "0.00%", false).value)).toEqual([-5, -0.05]);
+    expect(["-500", "(500"].map((text) => cell(text, "0.00").value)).toEqual([-500, "(500"]);
+    // Without a format of its own, the cell needs an apostrophe to hold it as text.
+    expect(inputText({ value: "(500)" })).toBe("'(500)");
   });
 
   it("lets the next entry's format replace one that came from typing", () => {

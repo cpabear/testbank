@@ -263,7 +263,7 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     const home = session.workbook.sheets.findIndex((each) => each.id === sheetId);
     const rule = home >= 0 && text !== edit.original ? validationAt(session.workbook.sheets[home], cell.row, cell.col) : undefined;
     if (rule?.showError) {
-      const probe = new Calc(mapSheet(session.workbook, home, (each) => setCellInput(each, cell.row, cell.col, text)));
+      const probe = new Calc(mapSheet(session.workbook, home, (each) => setCellInput(each, cell.row, cell.col, text, true)));
       const read = { value: (row: number, col: number) => probe.value(home, row, col), compute: (formula: string, row: number, col: number) => probe.compute(home, row, col, formula) };
       if (!entryAllowed(rule, probe.value(home, cell.row, cell.col), read, cell.row, cell.col)) {
         const message = [rule.errorTitle, rule.errorMessage || DEFAULT_ERROR].filter((part) => part !== "").join(": ");
@@ -280,7 +280,7 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
       let next = s;
       if (text !== edit.original) {
         const workbook = mapSheet(s.workbook, index, (each) => {
-          const typed = setCellInput(each, cell.row, cell.col, text);
+          const typed = setCellInput(each, cell.row, cell.col, text, true);
           // Typing beside a table takes the cell into the table.
           const filled = text === "" ? typed : expandTables(typed, cell.row, cell.col);
           const lines = !text.startsWith("=") && text.includes("\n");
