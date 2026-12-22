@@ -468,6 +468,7 @@ describe("typed entries", () => {
     expect(parseInput("+5%")).toEqual({ value: 0.05, format: "0%" });
     expect(parseInput("1,000%")).toEqual({ value: 10, format: "0%" });
     expect(parseInput(".5%")).toEqual({ value: 0.005, format: "0.00%" });
+    expect(parseInput("-1,000%").value).toBe("-1,000%");
   });
 
   it("reads currency with bracketed negatives in black", () => {
@@ -714,9 +715,33 @@ describe("the workbook", () => {
     expect(getCell(sheet, 4, 0)?.style?.format).toBe("m/d/yyyy");
   });
 
+  // Read off the exam's own spreadsheet.
+  it("takes an entry in a percent cell as written, by its own %", () => {
+    const percent = { top: 0, left: 0, bottom: 0, right: 0 };
+    const typed = (text: string) => {
+      const sheet = setStyle(book({}).sheets[0], percent, { format: "0.00%" });
+      const cell = getCell(setCellInput(sheet, 0, 0, text), 0, 0)!;
+      expect(cell.style).toEqual({ format: "0.00%" });
+      return cell.value;
+    };
+    expect(["5%", "5", ".5", "$5", "1,000", "1,234.5%"].map(typed)).toEqual([0.05, 5, 0.5, 5, 1000, 12.345]);
+    expect(["1/2", "1/2%", "2 1/2%", "1/0", "12/x%"].map(typed)).toEqual([0.5, 0.5, 1, "1/0", "12/x%"]);
+    expect(["(5)", "5.5%%", "%", "5a%"].map(typed)).toEqual(["(5)", "5.5%%", "%", "5a%"]);
+  });
+
+  it("lets the next entry's format replace one that came from typing", () => {
+    const after = (first: string, then: string) => {
+      const cell = getCell(book({ A1: then }, book({ A1: first })).sheets[0], 0, 0)!;
+      return formatValue(cell.value ?? null, cell.style?.format)?.text;
+    };
+    expect(["7%", "7.25%", ".5", "$5"].map((text) => after("5%", text))).toEqual(["7%", "7.25%", "50%", "$5"]);
+    expect(["5.5", "5%", "1,234.56"].map((text) => after("1,000", text))).toEqual(["6", "5%", "1,234.56"]);
+    expect(after("$5", "7.25")).toBe("$7");
+  });
+
   it("keeps a cell's format when its value changes", () => {
     let workbook = book({ A1: "50%" });
-    workbook = book({ A1: "25" }, workbook);
+    workbook = book({ A1: "25%" }, workbook);
     expect(getCell(workbook.sheets[0], 0, 0)).toEqual({ value: 0.25, style: { format: "0%", typedFormat: true } });
     workbook = book({ A1: "" }, workbook);
     expect(getCell(workbook.sheets[0], 0, 0)).toEqual({ style: { format: "0%", typedFormat: true } });

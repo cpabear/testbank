@@ -8,6 +8,18 @@ import { referencesIn, tokenizeLoosely } from "../engine/formula";
 import type { Corner, SheetSize, Token } from "../engine/formula";
 import { FUNCTIONS, FUNCTION_NAMES } from "../engine/functions";
 
+/**
+ * The % that a percent cell adds to an entry typed over it. As in the exam it
+ * comes with the first digit, just after the caret, unless a letter comes
+ * before that digit. `waiting` says whether it may still come.
+ */
+export function typePercent(text: string, caret: number): { text: string; waiting: boolean } {
+  const first = text.search(/\d/);
+  if (first < 0) return { text, waiting: true };
+  if (/[a-z]/i.test(text.slice(0, first))) return { text, waiting: false };
+  return { text: `${text.slice(0, caret)}%${text.slice(caret)}`, waiting: false };
+}
+
 /** One color for each different reference in a formula, in turn, as in the exam. */
 export const REFERENCE_COLORS = [
   "#0000ff",

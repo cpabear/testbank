@@ -5,7 +5,7 @@ import type { CSSProperties, ClipboardEvent, KeyboardEvent } from "react";
 import { cellName, columnName, parseKey, rangeContains, rangeName, rangeOf } from "../engine/address";
 import type { CellRef, Range } from "../engine/address";
 import { Calc } from "../engine/evaluate";
-import { formatGeneral, formatValue, isGeneral } from "../engine/format";
+import { formatGeneral, formatValue, isGeneral, isPercentFormat } from "../engine/format";
 import { sheetPrefix } from "../engine/formula";
 import { fifteen } from "../engine/values";
 import {
@@ -78,7 +78,7 @@ import { filterByCell, tableTotalCell } from "./tables";
 import { TOTAL_FUNCTIONS, expandTables } from "../engine/filters";
 import { LOCKED, canSelect, isLocked, protectionProblem } from "../engine/protection";
 import { CELL_PADDING, copiedText } from "./display";
-import { callAt, canPoint, completionAt, formulaRefs, syntaxParts } from "./editing";
+import { callAt, canPoint, completionAt, formulaRefs, syntaxParts, typePercent } from "./editing";
 import { FormulaBar } from "./FormulaBar";
 import { FormulaInput } from "./FormulaInput";
 import { Grid } from "./Grid";
@@ -110,6 +110,8 @@ interface Edit {
   /** In "enter" the arrow keys leave the cell; in "edit" they move the caret. */
   mode: "enter" | "edit";
   where: "cell" | "bar";
+  /** The cell is to add a % once a digit is typed. */
+  percent: boolean;
   /** The reference last put in by pointing, which pointing again replaces. */
   point: { start: number; end: number; anchor: CellRef; focus: CellRef; sheetId: number } | null;
 }
@@ -210,24 +212,34 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
   const startEdit = (options: {
     text?: string;
     mode: Edit["mode"];
+    /** The text is the first key of an entry typed over the cell. */
+    typed?: boolean;
     where?: Edit["where"];
     select?: [number, number];
     keepCaret?: boolean;
   }) => {
     const cell = activeCell(session);
     if (sheet.protection && isLocked(sheet, cell.row, cell.col)) return setNotice(LOCKED);
-    const original = inputText(getCell(sheet, cell.row, cell.col));
-    const text = options.text ?? original;
+    const held = getCell(sheet, cell.row, cell.col);
+    const original = inputText(held);
+    const inPercent = isPercentFormat(held?.style?.format);
+    // Typed over with a number or a sign, a percent cell adds the % itself.
+    const typed = inPercent && options.typed && /^[-+\d]$/.test(options.text ?? "") ? typePercent(options.text!, 1) : null;
+    const text = typed?.text ?? options.text ?? original;
     const picked = options.select;
+    // The caret goes before the % of a percentage, whether added or there already.
+    const beforePercent = typed ? text !== options.text : options.text === undefined && inPercent && typeof held?.value === "number";
+    const caret = text.length - (beforePercent ? 1 : 0);
     setEdit({
       sheetId: sheet.id,
       cell,
       text,
       original,
-      selection: picked ? [picked[1], picked[1]] : [text.length, text.length],
+      selection: picked ? [picked[1], picked[1]] : [caret, caret],
       stamp: options.keepCaret ? 0 : 1,
       mode: options.mode,
       where: options.where ?? "cell",
+      percent: typed?.waiting ?? false,
       point: picked ? { start: picked[0], end: picked[1], anchor: cell, focus: cell, sheetId: sheet.id } : null,
     });
     setPicked(0);
@@ -481,7 +493,13 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     focused: edit!.where === where,
     colors: refs,
     onChange: (text: string, selection: [number, number]) => {
-      setEdit((now) => now && { ...now, text, selection, point: null });
+      setEdit((now) => {
+        if (!now) return now;
+        const next = { ...now, text, selection, point: null };
+        if (!now.percent) return next;
+        const typed = typePercent(text, selection[1]);
+        return { ...next, text: typed.text, percent: typed.waiting, stamp: typed.text === text ? now.stamp : now.stamp + 1 };
+      });
       setPicked(0);
     },
     onSelect: (selection: [number, number]) =>
@@ -687,7 +705,7 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     }
     if (key.length === 1 && !ctrl && !event.altKey) {
       event.preventDefault();
-      startEdit({ text: key, mode: "enter" });
+      startEdit({ text: key, mode: "enter", typed: true });
     }
   };
 

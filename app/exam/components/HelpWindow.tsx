@@ -335,6 +335,12 @@ const TOPICS: Topic[] = [
             frozen panes. Right-click a cell, a row or column heading, or a sheet tab for more.
           </li>
           <li>
+            In a cell that already shows a percentage, type 5.5 for 5.5%: the % is added as you
+            type, and a second one turns the entry into text. It is not added when you start with a
+            decimal point, double-click the cell first or type in the formula bar, so there you type
+            the % yourself.
+          </li>
+          <li>
             Before you sort, select every column of the data but not its heading row. Sorting moves
             only the cells you select: a heading is sorted in with them, and one cell on its own is
             not sorted unless it is in a table.

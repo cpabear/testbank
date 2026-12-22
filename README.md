@@ -93,7 +93,9 @@ A few do less than the sample's:
 
 Some things follow the sample even where Excel differs: a sort takes just the
 selected cells, a heading row included, and does nothing with a single cell
-outside a table; Percent Style shows two decimals; the fill handle always
+outside a table; Percent Style shows two decimals; typing over a percent cell
+adds the %, so "5.5%" typed there ends in two and stays text, while anything
+entered without a % counts as written (5 is 500%); the fill handle always
 copies one selected cell, dates and month names included, and always goes on
 with a series from two or more, even two cells side by side; Fill > Series fills
 the same series with Trend ticked or not, and leaves a single cell alone; each

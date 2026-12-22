@@ -17,7 +17,7 @@ import {
   shiftFormula,
 } from "./formula";
 import type { BlockMove, Node, StructureEdit } from "./formula";
-import { parseInput, signedFormula } from "./input";
+import { parseInPercentCell, parseInput, signedFormula } from "./input";
 import { CellError } from "./values";
 import type { Scalar } from "./values";
 
@@ -598,7 +598,7 @@ export function setCellInput(sheet: Sheet, row: number, col: number, text: strin
   const old = getCell(sheet, row, col);
   let style = old?.style;
   const adopt = (format: string | undefined) => {
-    if (format && isGeneral(style?.format)) style = { ...style, format, typedFormat: true };
+    if (format) style = { ...style, format, typedFormat: true };
   };
   let next: Cell;
   if (isTextFormat(style?.format)) {
@@ -607,7 +607,7 @@ export function setCellInput(sheet: Sheet, row: number, col: number, text: strin
     const formula = normalizeFormula(text.slice(1));
     if (formula === null) next = { value: text };
     else {
-      adopt(impliedFormat(formula));
+      if (isGeneral(style?.format)) adopt(impliedFormat(formula));
       next = { formula };
     }
   } else if (signedFormula(text) && normalizeFormula(text) !== null) {
@@ -618,12 +618,16 @@ export function setCellInput(sheet: Sheet, row: number, col: number, text: strin
     // exam: "-1,234" comes to #VALUE! and "-$1,234" to #NAME?.
     next = { formula: text };
   } else {
-    const parsed = parseInput(text);
-    let value = parsed.value ?? undefined;
-    // A plain number typed into a percentage cell is that many percent.
-    if (typeof value === "number" && !parsed.format && isPercentFormat(style?.format)) value /= 100;
-    adopt(parsed.format);
-    next = { value };
+    // An entry counts as written: only its own % makes it a percentage, even in
+    // a percent cell, where typing over the cell adds one (see typePercent).
+    const own = !style?.typedFormat && isPercentFormat(style?.format) ? parseInPercentCell(text) : null;
+    if (own !== null) next = { value: own };
+    else {
+      const parsed = parseInput(text);
+      // A format that came from typing gives way to that of the next entry.
+      if (isGeneral(style?.format) || style?.typedFormat) adopt(parsed.format);
+      next = { value: parsed.value ?? undefined };
+    }
   }
   const cells = { ...sheet.cells };
   put(cells, row, col, { ...keepsakes(old), ...next, style });

@@ -47,6 +47,21 @@ function signed(text: string): Digits | null {
   return read && { ...read, value: sign * read.value };
 }
 
+/**
+ * What a cell with a percent format of its own makes of an entry before the
+ * usual rules, or null when they apply. As in the exam, "1/2" is one half with
+ * or without a % after it, going by the whole number that starts each side of
+ * the slash (so "2 1/2" is 2 over 2), and an amount in brackets stays text.
+ */
+export function parseInPercentCell(text: string): number | string | null {
+  const entry = text.trim();
+  if (/^\(.*\)$/.test(entry)) return text;
+  const sides = entry.split("/");
+  if (sides.length < 2 || !/^\d/.test(entry)) return null;
+  const value = parseInt(sides[0], 10) / parseInt(sides[1], 10);
+  return Number.isFinite(value) ? value : null;
+}
+
 function parseNumber(text: string): ParsedInput | null {
   // A bracketed amount is negative: "(500)", "($500)", "(5%)". It takes no
   // format, except that thousands separators are kept: "(1,234)" and
@@ -70,7 +85,8 @@ function parseNumber(text: string): ParsedInput | null {
 
   if (text.endsWith("%")) {
     const read = signed(text.slice(0, -1).trim());
-    if (!read) return null;
+    // As without the %, a sign before thousands separators makes a formula.
+    if (!read || (read.grouped && /^[+-]/.test(text))) return null;
     return { value: read.value / 100, format: read.decimals > 0 ? "0.00%" : "0%" };
   }
 
