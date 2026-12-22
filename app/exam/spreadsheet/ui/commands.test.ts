@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { activeSheet, change, newSession, select, selectedRange, undo } from "../engine/session";
+import { Calc } from "../engine/evaluate";
+import { addTable } from "../engine/filters";
+import { activeSheet, change, newSession, select, selectRange, selectRanges, selectedRange, undo } from "../engine/session";
 import type { Session } from "../engine/session";
-import { getCell, setCellInput, setStyle } from "../engine/workbook";
-import { dragFill, lastFill, refill, usualFill } from "./commands";
+import { getCell, setCellInput, setHidden, setStyle } from "../engine/workbook";
+import type { SortKey } from "../engine/workbook";
+import { dragFill, lastFill, refill, sort, sortArea, usualFill } from "./commands";
 
 describe("the fill handle", () => {
   it("copies one cell with the fill handle and continues several, unless told otherwise", () => {
@@ -38,5 +41,66 @@ describe("the fill handle", () => {
     // Without its formatting, a date still reads as a date.
     const date = dragFill(one, to, "content")(start([[0, "1/31/2026"]]));
     expect(getCell(activeSheet(date), 1, 0)?.style?.format).toBe(getCell(activeSheet(date), 0, 0)?.style?.format);
+  });
+});
+
+// Every result here was read off the exam's own spreadsheet.
+describe("sorting", () => {
+  const book = (rows: string[][]) =>
+    change(newSession(), (sheet) =>
+      rows.reduce((now, row, at) => row.reduce((next, text, col) => (text ? setCellInput(next, at, col, text) : next), now), sheet),
+    );
+  const list = book([["Name", "Amt"], ["c", "10"], ["a", "30"], ["d", "5"], ["b", "20"], ["zz", "1"]]);
+  const area = (top: number, left: number, bottom: number, right: number) => ({ top, left, bottom, right });
+  const sorted = (session: Session, by: SortKey[] | "ascending" | "descending" = "ascending") => sort(new Calc(session.workbook), by)(session);
+  const column = (session: Session, col = 0) =>
+    [0, 1, 2, 3, 4, 5].map((row) => new Calc(session.workbook).value(session.active, row, col));
+
+  it("takes just the selection, a heading row included", () => {
+    expect(column(sorted(selectRange(list, area(1, 0, 4, 1))))).toEqual(["Name", "a", "b", "c", "d", "zz"]);
+    expect(column(sorted(selectRange(list, area(0, 0, 4, 1))))).toEqual(["a", "b", "c", "d", "Name", "zz"]);
+    const alone = sorted(selectRange(list, area(1, 1, 4, 1)));
+    expect(column(alone)).toEqual(column(list));
+    expect(column(alone, 1)).toEqual(["Amt", 5, 10, 20, 30, 1]);
+  });
+
+  it("does nothing with one cell or several ranges", () => {
+    expect(sorted(select(list, { row: 2, col: 0 })).workbook).toBe(list.workbook);
+    expect(sorted(selectRanges(list, [area(1, 0, 4, 0), area(1, 1, 4, 1)])).workbook).toBe(list.workbook);
+  });
+
+  it("sorts all of a table from any part of it, and nothing that runs past it", () => {
+    const table = change(list, (sheet) => addTable(sheet, area(0, 0, 4, 1), 1, "Table1")!);
+    const byAmount = ["Name", "d", "c", "b", "a", "zz"];
+    expect(column(sorted(select(table, { row: 2, col: 1 })))).toEqual(byAmount);
+    expect(column(sorted(select(table, { row: 0, col: 1 })))).toEqual(byAmount);
+    expect(column(sorted(selectRange(table, area(2, 0, 3, 1))))).toEqual(["Name", "a", "b", "c", "d", "zz"]);
+    expect(sorted(selectRange(table, area(2, 0, 5, 1))).workbook).toBe(table.workbook);
+  });
+
+  it("leaves hidden rows where they are", () => {
+    const some = selectRange(change(list, (sheet) => setHidden(sheet, "row", 2, 2, true)), area(1, 0, 4, 1));
+    expect(column(sorted(some))).toEqual(["Name", "b", "a", "c", "d", "zz"]);
+  });
+
+  it("gives Custom Sort the first range, and never one cell", () => {
+    expect(sortArea(select(list, { row: 2, col: 0 }), true)).toBeNull();
+    expect(sortArea(selectRange(list, area(1, 0, 4, 1)), true)).toEqual({ rows: area(1, 0, 4, 1), col: 0 });
+    const down = sorted(selectRange(list, area(0, 0, 4, 1)), [{ col: 1, descending: true }]);
+    expect(column(down, 1)).toEqual(["Amt", 30, 20, 10, 5, 1]);
+  });
+
+  it("puts numbers first, then text, then FALSE and TRUE, then empty cells", () => {
+    const mixed = ["z", "TRUE", "=1/0", "é", "10", "", "_x", "FALSE", "b", "2", "Item 1", "item 10", "B", "~"];
+    const all = selectRange(book(mixed.map((text) => [text])), area(0, 0, mixed.length - 1, 0));
+    const shown = (session: Session) =>
+      mixed.map((_, row) => {
+        const value = new Calc(session.workbook).value(session.active, row, 0);
+        return value === null ? "" : typeof value === "object" ? value.code : String(value);
+      });
+    const text = ["#DIV/0!", "_x", "b", "B", "Item 1", "item 10", "z", "~", "é"];
+    expect(shown(sorted(all))).toEqual(["2", "10", ...text, "false", "true", ""]);
+    const down = ["é", "~", "z", "item 10", "Item 1", "b", "B", "_x", "#DIV/0!"];
+    expect(shown(sorted(all, "descending"))).toEqual(["true", "false", ...down, "10", "2", ""]);
   });
 });

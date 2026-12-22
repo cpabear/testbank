@@ -13,10 +13,10 @@ import {
   selectedRange,
   setView,
 } from "../engine/session";
-import { colWidth, findCells, getCell, hasHeaderRow, inputText, replaceInCells, rowHeight } from "../engine/workbook";
+import { colWidth, findCells, getCell, inputText, replaceInCells, rowHeight } from "../engine/workbook";
 import type { SortKey } from "../engine/workbook";
 import type { DialogName, SheetApi } from "./api";
-import { dataRange, defaultSize, deleteLines, insertLines, shift, sizeLines, sort } from "./commands";
+import { defaultSize, deleteLines, insertLines, shift, sizeLines, sort, sortArea } from "./commands";
 import { shownText } from "./display";
 import { ROW_HEADER_WIDTH } from "./Grid";
 import { chrome } from "./icons";
@@ -448,21 +448,17 @@ function CellsDialog({ api, inserting }: { api: SheetApi; inserting: boolean }) 
 
 function SortDialog({ api }: { api: SheetApi }) {
   const { session, calc } = api;
-  const range = useMemo(() => dataRange(session), [session]);
-  const valueAt = (row: number, col: number) => calc.value(session.active, row, col);
-  const [header, setHeader] = useState(() => hasHeaderRow(range, valueAt));
-  const start = Math.min(Math.max(activeCell(session).col, range.left), range.right);
-  const [keys, setKeys] = useState<SortKey[]>([{ col: start, descending: false }]);
+  const area = useMemo(() => sortArea(session, true), [session]);
+  const [keys, setKeys] = useState<SortKey[]>([{ col: area?.col ?? 0, descending: false }]);
+  if (!area) return null;
+  const range = area.rows;
   const columns: { col: number; label: string }[] = [];
-  for (let col = range.left; col <= range.right; col += 1) {
-    const title = header ? shownText(activeSheet(session), session.active, calc, range.top, col) : "";
-    columns.push({ col, label: title || `Column ${columnName(col)}` });
-  }
+  for (let col = range.left; col <= range.right; col += 1) columns.push({ col, label: `Column ${columnName(col)}` });
   const setKey = (index: number, patch: Partial<SortKey>) =>
     setKeys(keys.map((key, at) => (at === index ? { ...key, ...patch } : key)));
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    api.run(sort(calc, keys, header));
+    api.run(sort(calc, keys));
     api.close();
   };
   return (
@@ -514,10 +510,6 @@ function SortDialog({ api }: { api: SheetApi }) {
           >
             Add Level
           </button>
-          <label className="ss-check">
-            <input type="checkbox" checked={header} onChange={(event) => setHeader(event.currentTarget.checked)} />
-            My data has headers
-          </label>
         </div>
         <Buttons>
           <button type="submit" className="ss-button ss-button--primary">

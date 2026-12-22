@@ -86,10 +86,14 @@ A few do less than the sample's:
 - A Warning or Information validation alert shows its message and keeps the
   entry; it does not ask whether to continue.
 - Subtotal's "Page break between groups" has no effect: nothing prints.
+- Custom Sort sorts rows by the values in up to five columns. It does not sort
+  by color, by a custom list or from left to right.
 - The Selection pane is always empty. It lists shapes, pictures and charts,
   and no command adds one.
 
-Some things follow the sample even where Excel differs: the fill handle always
+Some things follow the sample even where Excel differs: a sort takes just the
+selected cells, a heading row included, and does nothing with a single cell
+outside a table; Percent Style shows two decimals; the fill handle always
 copies one selected cell, dates and month names included, and always goes on
 with a series from two or more, even two cells side by side; Fill > Series fills
 the same series with Trend ticked or not, and leaves a single cell alone; each

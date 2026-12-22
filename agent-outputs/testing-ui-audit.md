@@ -15,7 +15,7 @@ Earlier passes: [aicpa-sample-audit.md](aicpa-sample-audit.md) (December 10) and
 | Area | Verdict |
 |---|---|
 | **Calculator** | **Matches.** About 18,800 random key clicks gave the same display, memory and tape every time. Four small differences remain; the visible one is that the exam greys out keys after an error. |
-| **Spreadsheet, behavior** | **Mostly matches, but has bugs that lose work or give wrong numbers** (S1 to S4). Filling, sorting, percent and some keys also work differently from the exam. |
+| **Spreadsheet, behavior** | **Mostly matches, but has bugs that lose work or give wrong numbers** (S1 to S4). Filling, sorting, percent and some keys also work differently from the exam. What has been fixed since is listed below. |
 | **Spreadsheet, look** | **Colors, icons and dialogs are its own. The layout is still the exam's**, group by group. That was a deliberate choice in the README, so it needs a decision. |
 | **Testing screen** | **Matches.** Exhibits, option lists, amount boxes, highlighting, Overview and submitting all work alike. One real difference, in document review (T1). |
 
@@ -36,6 +36,8 @@ Earlier passes: [aicpa-sample-audit.md](aicpa-sample-audit.md) (December 10) and
 | S3 | Tab goes from box to box, and Shift+Tab back. | Same arguments kept |
 | S4 | `CEILING(-2.1,-1)` is -3 and `FLOOR(-2.1,-1)` is -2. | 15 formulas the same |
 | S5 | One cell is copied and several go on as a series, each run of like cells on its own. Dates go on by months or years where they fit. Double-click fills down, dragging back clears, Ctrl swaps copy and series, and a button after each fill offers the exam's four choices. | 116 of 116 fills the same |
+| S7 | Percent Style shows two decimals, so 0.256 reads 25.60%. | 7 of 8 cases the same; the other is S16 |
+| S8 | A sort takes just the selected cells, a heading row included. One cell outside a table, or several ranges, sort nothing, and Custom Sort asks for a selection first. Any part of a table sorts the whole table. Hidden rows stay put, and text, errors and TRUE or FALSE come in the exam's order. | 51 of 51 results the same |
 
 Two things in S5 are the exam's oddities, copied on purpose: 12/30, 1/30 goes on to 3/2 before 3/30, and "Item 1" filled upward gives Item 0, then Item 1 again. Fill > Series with AutoFill follows the same rules, so a single 5 now goes on 6, 7, 8 there, as in the exam.
 
@@ -95,6 +97,7 @@ These are wrong whatever the exam does.
 | S13 | Select dates and read the status bar | Plain numbers (Sum: 230310) | A meaningless date (Sum: 7/15/2530) |
 | S14 | Delete... from the right-click menu | "Shift cells left" is preselected | "Shift cells up" is preselected (`dialogs.tsx:413`) |
 | S15 | Add or delete a sheet, then press Ctrl+Z | Cannot be undone | Undone. Keep it, but say so in Help: on exam day a deleted sheet is gone. |
+| S16 | Type 5.5% into a cell that already has Percent Style | The % is added as you type, so typing your own gives the text "5.5%%", which is not a number. Type 5.5 instead. | Reads it as 5.50% |
 
 For S5, S8 and S9 the app is often the friendlier of the two. I still suggest following the exam, because these are habits a candidate would carry into it.
 

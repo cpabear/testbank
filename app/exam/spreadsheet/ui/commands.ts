@@ -2,10 +2,10 @@
  * What the ribbon, the menus and the keyboard do to a spreadsheet: each takes
  * the session as it is and returns the session as it should be.
  */
-import { cellName, isSingleCell, rangeCols, rangeName, rangeRows } from "../engine/address";
+import { cellName, isSingleCell, rangeCols, rangeContains, rangeName, rangeRows, rangesIntersect } from "../engine/address";
 import type { CellRef, Range } from "../engine/address";
 import type { Calc } from "../engine/evaluate";
-import { tableAt, tableBody } from "../engine/filters";
+import { tableBody } from "../engine/filters";
 import { FORMATS, changeDecimals, isGeneral } from "../engine/format";
 import {
   activeCell,
@@ -51,6 +51,7 @@ import {
 import type { BorderKind, Cell, CellStyle, FillChoice, Note, Protection, SeriesOptions, Sheet, SortKey, Workbook } from "../engine/workbook";
 import { needing } from "../engine/protection";
 import { DEFAULT_FONT_SIZE, DEFAULT_ROW_HEIGHT } from "../engine/workbook";
+import type { SheetApi } from "./api";
 import { CELL_PADDING, shownWidth } from "./display";
 import { FONT_SIZES, fontOf, fontPixels, wrappedLines } from "./measure";
 
@@ -319,7 +320,7 @@ export function isOneCell(sheet: Sheet, range: Range): boolean {
   return !!over && over.bottom === range.bottom && over.right === range.right && over.top === range.top && over.left === range.left;
 }
 
-/** The cells a sort or a tidy-up works on: the selection, or the data around it. */
+/** The cells a filter, a table or a tidy-up works on: the selection, or the data around it. */
 export function dataRange(session: Session): Range {
   const range = selectedRange(session);
   const sheet = activeSheet(session);
@@ -335,20 +336,45 @@ export function dataRange(session: Session): Range {
   };
 }
 
+/**
+ * What a sort works on: the rows it moves and the column it goes by at first.
+ * As in the exam it takes just the selection, a heading row included, but any
+ * part of a table means all of the table's rows. Null when there is nothing to
+ * sort: one cell outside a table, several ranges, or cells both in a table and
+ * outside it. Custom Sort never takes one cell, and takes the first of several
+ * ranges.
+ */
+export function sortArea(session: Session, custom = false): { rows: Range; col: number } | null {
+  const sheet = activeSheet(session);
+  const [main, ...more] = selectedRanges(session);
+  if (more.length > 0 && !custom) return null;
+  const range = more[0] ?? main;
+  const table = sheet.tables.find((each) => rangesIntersect(each.range, range));
+  if (isOneCell(sheet, range) && (custom || !table)) return null;
+  if (table) {
+    const inside = rangeContains(table.range, range.top, range.left) && rangeContains(table.range, range.bottom, range.right);
+    return inside ? { rows: tableBody(table), col: range.left } : null;
+  }
+  const bottom = Math.min(range.bottom, usedRange(sheet)?.bottom ?? range.top);
+  return { rows: { ...range, bottom: Math.max(range.top, bottom) }, col: range.left };
+}
+
 export const sort =
-  (calc: Calc, keys: SortKey[] | "ascending" | "descending", header?: boolean): Command =>
+  (calc: Calc, by: SortKey[] | "ascending" | "descending"): Command =>
   (session) => {
-    const at = activeCell(session);
-    const table = tableAt(activeSheet(session), at.row, at.col);
-    const range = table ? tableBody(table) : dataRange(session);
+    const custom = typeof by !== "string";
+    const area = sortArea(session, custom);
+    if (!area || area.rows.top > area.rows.bottom) return session;
+    const keys = custom ? by : [{ col: area.col, descending: by === "descending" }];
     const valueAt = (row: number, col: number) => calc.value(session.active, row, col);
-    const skipTop = table ? false : (header ?? hasHeaderRow(range, valueAt));
-    const body = skipTop ? { ...range, top: range.top + 1 } : range;
-    if (body.top > body.bottom) return session;
-    const col = Math.min(Math.max(at.col, range.left), range.right);
-    const by = typeof keys === "string" ? [{ col, descending: keys === "descending" }] : keys;
-    return change(session, (sheet) => needing(sortRange(sheet, body, by, valueAt), "sort"));
+    return change(session, (sheet) => needing(sortRange(sheet, area.rows, keys, valueAt), "sort"));
   };
+
+/** Opens Custom Sort, or says what it needs first. */
+export function openSort(api: SheetApi): void {
+  if (sortArea(api.session, true)) api.open("sort");
+  else api.tell("Select the cells you want to sort, more than one, and then choose Custom Sort.");
+}
 
 /** Removes repeated rows, and reports how many went. */
 export function dropDuplicates(session: Session, calc: Calc): { session: Session; removed: number; kept: number } {

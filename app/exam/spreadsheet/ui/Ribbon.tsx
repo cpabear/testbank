@@ -35,6 +35,7 @@ import {
   insertLines,
   isMerged,
   merge,
+  openSort,
   orient,
   patchStyle,
   setAlign,
@@ -615,7 +616,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
             </Drop>
           </div>
           <div className="ss-row ss-row--apart">
-            <IconButton title="Percent Style" onClick={() => run(setFormat(FORMATS.percentWhole))}>
+            <IconButton title="Percent Style" onClick={() => run(setFormat(FORMATS.percent))}>
               {glyph.percent}
             </IconButton>
             <IconButton title="Comma Style" onClick={() => run(setFormat(FORMATS.comma))}>
@@ -792,7 +793,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
           items={() => [
             { label: "Sort A to Z", icon: icon.sortUp, onPick: () => run(sort(calc, "ascending")) },
             { label: "Sort Z to A", icon: icon.sortDown, onPick: () => run(sort(calc, "descending")) },
-            { label: "Custom Sort...", onPick: () => api.open("sort") },
+            { label: "Custom Sort...", onPick: () => openSort(api) },
             { kind: "separator" },
             ...filterItems,
           ]}
@@ -899,7 +900,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
             </IconButton>
           </div>
         </div>
-        <BigButton title="Custom Sort..." label="Sort" icon={icon.customSort} onClick={() => api.open("sort")} />
+        <BigButton title="Custom Sort..." label="Sort" icon={icon.customSort} onClick={() => openSort(api)} />
         <BigButton title="Filter" label="Filter" icon={icon.filterLarge} pressed={filterOn} onClick={() => run(filterCommand)} />
         <div className="ss-rows">
           <button type="button" className="ss-rb ss-rb--wide" title="Clear Filter" disabled={!filterSet} onClick={() => run(clearFilterCommand)}>

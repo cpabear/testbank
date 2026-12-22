@@ -335,6 +335,11 @@ const TOPICS: Topic[] = [
             frozen panes. Right-click a cell, a row or column heading, or a sheet tab for more.
           </li>
           <li>
+            Before you sort, select every column of the data but not its heading row. Sorting moves
+            only the cells you select: a heading is sorted in with them, and one cell on its own is
+            not sorted unless it is in a table.
+          </li>
+          <li>
             To name a range, select it, right-click and choose Define Name. Use the name in a
             formula, as in =SUM(Sales). Name Manager, on the Formulas tab, lists the names you
             have defined.

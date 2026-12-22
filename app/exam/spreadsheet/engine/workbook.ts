@@ -1150,24 +1150,29 @@ export interface SortKey {
 }
 
 function sortRank(value: Scalar): number {
-  if (value === null || value === "") return 4;
+  if (value === null || value === "") return 3;
   if (typeof value === "number") return 0;
-  if (typeof value === "string") return 1;
-  return typeof value === "boolean" ? 2 : 3;
+  return typeof value === "boolean" ? 2 : 1;
 }
 
-/** Orders two values for sorting. Empty cells go last whichever way it runs. */
+const sortText = (value: Scalar) => (value instanceof CellError ? value.code : String(value).toLowerCase());
+
+/**
+ * Orders two values for sorting as the exam does: numbers, then text, then
+ * FALSE and TRUE. Text goes character by character, capitals or not, and an
+ * error counts as the text it shows. Empty cells go last whichever way it runs.
+ */
 export function sortOrder(a: Scalar, b: Scalar, descending: boolean): number {
   const rankA = sortRank(a);
   const rankB = sortRank(b);
-  if (rankA === 4 || rankB === 4) return rankA - rankB;
+  if (rankA === 3 || rankB === 3) return rankA - rankB;
   let order = rankA - rankB;
   if (order === 0) {
-    if (typeof a === "number") order = a - (b as number);
-    else if (typeof a === "string") {
-      order = a.localeCompare(b as string, "en", { sensitivity: "accent", numeric: false });
-    } else if (typeof a === "boolean") order = Number(a) - Number(b);
-    else order = (a as CellError).code.localeCompare((b as CellError).code);
+    if (rankA === 1) {
+      const textA = sortText(a);
+      const textB = sortText(b);
+      order = textA < textB ? -1 : textA > textB ? 1 : 0;
+    } else order = Number(a) - Number(b);
   }
   return descending ? -order : order;
 }
@@ -1175,7 +1180,8 @@ export function sortOrder(a: Scalar, b: Scalar, descending: boolean): number {
 /**
  * Sorts the rows of a range by one or more of its columns. Formulas move with
  * their rows and are adjusted as if copied. `valueAt` gives a cell's calculated
- * value. A range that cuts through merged cells is left alone.
+ * value. Hidden rows stay where they are, and a range that touches merged cells
+ * is left alone.
  */
 export function sortRange(
   sheet: Sheet,
@@ -1185,26 +1191,26 @@ export function sortRange(
 ): Sheet {
   const range = clampRange(sheet, target);
   if (sheet.merges.some((merge) => rangesIntersect(merge, range))) return sheet;
-  const order: number[] = [];
-  for (let row = range.top; row <= range.bottom; row += 1) order.push(row);
+  const rows: number[] = [];
+  for (let row = range.top; row <= range.bottom; row += 1) if (!rowHidden(sheet, row)) rows.push(row);
   const read = new Map<string, Scalar>();
   const value = (row: number, col: number) => {
     const key = cellKey(row, col);
     if (!read.has(key)) read.set(key, valueAt(row, col));
     return read.get(key)!;
   };
-  order.sort((a, b) => {
+  const order = [...rows].sort((a, b) => {
     for (const key of keys) {
       const by = sortOrder(value(a, key.col), value(b, key.col), key.descending);
       if (by !== 0) return by;
     }
     return a - b;
   });
-  if (order.every((row, index) => row === range.top + index)) return sheet;
+  if (order.every((row, index) => row === rows[index])) return sheet;
   const cells = { ...sheet.cells };
   const size = { rows: sheet.rows, cols: sheet.cols };
   order.forEach((from, index) => {
-    const to = range.top + index;
+    const to = rows[index];
     for (let col = range.left; col <= range.right; col += 1) {
       const cell = sheet.cells[cellKey(from, col)];
       if (cell?.formula !== undefined && from !== to) {

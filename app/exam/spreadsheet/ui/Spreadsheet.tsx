@@ -64,6 +64,7 @@ import {
   isOneCell,
   lastCell,
   lastFill,
+  openSort,
   refill,
   setNote,
   sort,
@@ -737,7 +738,7 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
       submenu: [
         { label: "Sort A to Z", onPick: () => run(sort(calc, "ascending")) },
         { label: "Sort Z to A", onPick: () => run(sort(calc, "descending")) },
-        { label: "Custom Sort...", onPick: () => api.open("sort") },
+        { label: "Custom Sort...", onPick: () => openSort(api) },
       ],
     };
     // The selection may have moved with this very click, so the cell is the one handed in.

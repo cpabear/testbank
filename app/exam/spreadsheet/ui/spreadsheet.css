@@ -1837,12 +1837,7 @@
 .ss-sort__options {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   margin-top: 4px;
-}
-
-.ss-sort__options .ss-check {
-  margin: 0;
 }
 
 /* ---- Filters and tables ------------------------------------------------ */
