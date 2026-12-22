@@ -81,7 +81,9 @@ A few do less than the sample's:
 - The Selection pane is always empty. It lists shapes, pictures and charts,
   and no command adds one.
 
-Some things follow the sample even where Excel differs: Fill > Series fills
+Some things follow the sample even where Excel differs: the fill handle always
+copies one selected cell, dates and month names included, and always goes on
+with a series from two or more, even two cells side by side; Fill > Series fills
 the same series with Trend ticked or not, and leaves a single cell alone; each
 result is kept to 15 significant digits; and a typed mixed number such as
 "5 1/2" stays text.

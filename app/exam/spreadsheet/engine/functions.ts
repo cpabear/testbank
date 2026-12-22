@@ -641,8 +641,8 @@ function roundToward(value: number, digits: number, pick: (value: number) => num
 function toMultiple(value: number, step: number, pick: (value: number) => number): number {
   if (step === 0) return 0;
   if (value > 0 && step < 0) throw ERR.NUM;
-  const size = Math.abs(step);
-  return pick(Number((value / size).toPrecision(15))) * size;
+  // With both negative, rounding "up" is away from zero: the sign stays with the step.
+  return pick(Number((value / step).toPrecision(15))) * step;
 }
 
 function factorial(value: number): number {

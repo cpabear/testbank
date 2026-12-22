@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
+import { Calc } from "../engine/evaluate";
 import { FORMATS } from "../engine/format";
 import { CATEGORIES, FUNCTIONS, FUNCTION_NAMES } from "../engine/functions";
 import type { Category } from "../engine/functions";
@@ -340,7 +341,12 @@ export function Ribbon({ api }: { api: SheetApi }) {
   const sum = (name: string) => {
     const result = autoSum(session, calc, name);
     if ("entry" in result) api.enter(result.entry, result.select);
-    else run(() => result.session);
+    else {
+      run((s) => {
+        const totaled = autoSum(s, calc, name);
+        return "entry" in totaled ? s : totaled.session;
+      });
+    }
   };
   const functionItems = (category: Category): MenuItem[] =>
     FUNCTION_NAMES.filter((name) => FUNCTIONS[name].category === category).map((name) => ({
@@ -940,16 +946,19 @@ export function Ribbon({ api }: { api: SheetApi }) {
           title="Remove Duplicates"
           label="Remove Duplicates"
           icon={icon.duplicates}
-          onClick={() => {
-            const result = dropDuplicates(session, calc);
-            run(() => result.session);
-            const rows = result.removed === 1 ? "row was" : "rows were";
-            api.tell(
-              result.removed === 0
-                ? "No duplicate rows were found."
-                : `${result.removed} duplicate ${rows} removed; ${result.kept} unique rows remain.`,
-            );
-          }}
+          onClick={() =>
+            run((s) => {
+              // The rows are compared as they stand once any entry being typed is in.
+              const result = dropDuplicates(s, new Calc(s.workbook));
+              const rows = result.removed === 1 ? "row was" : "rows were";
+              const message =
+                result.removed === 0
+                  ? "No duplicate rows were found."
+                  : `${result.removed} duplicate ${rows} removed; ${result.kept} unique rows remain.`;
+              queueMicrotask(() => api.tell(message));
+              return result.session;
+            })
+          }
         />
         <BigDrop
           title="Data Validation"

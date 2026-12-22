@@ -53,7 +53,7 @@ export function Dialog(props: DialogProps) {
         if (event.key === "Escape") props.onClose();
         if (event.key !== "Tab") return;
         const stops = [...box.current!.querySelectorAll<HTMLElement>("input, select, button, [tabindex='0']")].filter(
-          (each) => !(each as HTMLButtonElement).disabled,
+          (each) => !(each as HTMLButtonElement).disabled && each.tabIndex >= 0,
         );
         const at = stops.indexOf(document.activeElement as HTMLElement);
         const next = stops[(at + (event.shiftKey ? stops.length - 1 : 1)) % stops.length];

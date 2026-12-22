@@ -1062,32 +1062,11 @@ export function changeLines(workbook: Workbook, sheetIndex: number, axis: Axis, 
   );
 }
 
-/** Moves a block of cells within a sheet, taking the references to it along. */
-function moveBlock(workbook: Workbook, sheetIndex: number, block: Range, rows: number, cols: number): Workbook {
-  const sheet = workbook.sheets[sheetIndex];
-  const cells = { ...sheet.cells };
-  const lifted: [number, number, Cell][] = [];
-  eachInRange(block, (row, col) => {
-    const cell = cells[cellKey(row, col)];
-    if (!cell) return;
-    lifted.push([row, col, cell]);
-    delete cells[cellKey(row, col)];
-  });
-  for (const [row, col, cell] of lifted) {
-    if (inSheet(sheet, row + rows, col + cols)) cells[cellKey(row + rows, col + cols)] = cell;
-  }
-  const changed = { ...sheet, cells };
-  const move: BlockMove = { ...block, rows, cols };
-  const size = { rows: sheet.rows, cols: sheet.cols };
-  return rewriteFormulas(
-    mapSheet(workbook, sheetIndex, () => changed),
-    (formula, home) => relocateFormula(formula, move, pointsAt(changed, home), size),
-  );
-}
-
 /**
  * Makes room for new cells by pushing a range's cells right or down, or closes
- * a range up by pulling the cells beyond it left or up.
+ * a range up by pulling the cells beyond it left or up. References that lie
+ * within the rows or columns that move are rewritten as they are for a whole
+ * row or column: ranges stretch and shrink, and a deleted cell's becomes #REF!.
  */
 export function shiftCells(
   workbook: Workbook,
@@ -1097,21 +1076,35 @@ export function shiftCells(
 ): Workbook {
   const sheet = workbook.sheets[sheetIndex];
   const range = clampRange(sheet, target);
-  const wide = rangeCols(range);
-  const tall = rangeRows(range);
-  const cleared = () => mapSheet(workbook, sheetIndex, (s) => clearRange(s, range, "all"));
-  switch (direction) {
-    case "right":
-      return moveBlock(workbook, sheetIndex, { ...range, right: sheet.cols - 1 }, 0, wide);
-    case "down":
-      return moveBlock(workbook, sheetIndex, { ...range, bottom: sheet.rows - 1 }, tall, 0);
-    case "left":
-      if (range.right === sheet.cols - 1) return cleared();
-      return moveBlock(cleared(), sheetIndex, { ...range, left: range.right + 1, right: sheet.cols - 1 }, 0, -wide);
-    case "up":
-      if (range.bottom === sheet.rows - 1) return cleared();
-      return moveBlock(cleared(), sheetIndex, { ...range, top: range.bottom + 1, bottom: sheet.rows - 1 }, -tall, 0);
+  const down = direction === "down" || direction === "up";
+  const removing = direction === "left" || direction === "up";
+  const length = down ? rangeRows(range) : rangeCols(range);
+  const edit: StructureEdit = {
+    axis: down ? "row" : "col",
+    index: down ? range.top : range.left,
+    count: removing ? -length : length,
+  };
+  const strip: Range = down ? { ...range, top: 0, bottom: sheet.rows - 1 } : { ...range, left: 0, right: sheet.cols - 1 };
+
+  const cells = { ...sheet.cells };
+  const moved: [number, number, Cell][] = [];
+  eachInRange({ ...strip, top: range.top, left: range.left }, (row, col) => {
+    const cell = cells[cellKey(row, col)];
+    if (!cell) return;
+    delete cells[cellKey(row, col)];
+    if (removing && rangeContains(range, row, col)) return;
+    moved.push(down ? [row + edit.count, col, cell] : [row, col + edit.count, cell]);
+  });
+  for (const [row, col, cell] of moved) {
+    if (inSheet(sheet, row, col)) cells[cellKey(row, col)] = cell;
   }
+  const merges = removing ? sheet.merges.filter((merge) => !rangesIntersect(merge, range)) : sheet.merges;
+  const changed = { ...sheet, cells, merges };
+  const size = { rows: sheet.rows, cols: sheet.cols };
+  return rewriteFormulas(
+    mapSheet(workbook, sheetIndex, () => changed),
+    (formula, home) => restructureFormula(formula, edit, pointsAt(changed, home), size, strip),
+  );
 }
 
 export function setLineSizes(sheet: Sheet, axis: Axis, from: number, to: number, size: number | undefined): Sheet {
@@ -1330,84 +1323,133 @@ export function removeDuplicates(
 
 // ---- Filling ------------------------------------------------------------
 
-const LISTS = [MONTH_NAMES, MONTH_NAMES.map((name) => name.slice(0, 3)), DAY_NAMES, DAY_NAMES.map((name) => name.slice(0, 3))];
+const LISTS = [MONTH_NAMES.map((name) => name.slice(0, 3)), MONTH_NAMES, DAY_NAMES.map((name) => name.slice(0, 3)), DAY_NAMES];
 
-function matchCase(model: string, word: string): string {
-  if (model === model.toUpperCase() && model.length > 1) return word.toUpperCase();
-  if (model === model.toLowerCase()) return word.toLowerCase();
-  return word;
+/** What a series holds `step` places after the last of the cells it counts on from. */
+type Series = (step: number) => Cell["value"];
+
+/** The step between neighbors, when it is the same all the way along. */
+function evenStep(numbers: number[]): number | null {
+  const step = numbers[1] - numbers[0];
+  return numbers.every((value, index) => index === 0 || value - numbers[index - 1] === step) ? step : null;
 }
 
-/** What comes `step` places after the last of a run of cells, as a series. */
-function seriesMaker(source: (Cell | undefined)[]): ((step: number) => Cell["value"]) | null {
-  if (source.some((cell) => !cell || cell.formula !== undefined || cell.value === undefined)) return null;
-  const values = source.map((cell) => cell!.value!);
-  const count = values.length;
+/**
+ * Dates that are the same day of each month, or the last day of each, count on
+ * by months. A day past the end of a month runs into the next, as in the exam.
+ */
+function monthSeries(dates: number[]): Series | null {
+  if (!dates.every(Number.isInteger)) return null;
+  const parts = dates.map(partsOf);
+  const step = evenStep(parts.map(({ year, month }) => year * 12 + month));
+  if (!step) return null;
+  const { year, month, day } = parts[parts.length - 1];
+  if (dates.every((date) => partsOf(date + 1).day === 1)) return (count) => serialOf(year, month + step * count + 1, 0);
+  if (parts.every((each) => each.day === day)) return (count) => serialOf(year, month + step * count, day);
+  return null;
+}
 
-  if (values.every((value) => typeof value === "number")) {
-    const numbers = values as number[];
-    if (count === 1) {
-      // One number repeats, except a date, which counts on by days.
-      if (!isDateFormat(source[0]!.style?.format)) return null;
-      return (step) => numbers[0] + step;
-    }
-    // A straight line through the values: for an even run, the usual series.
-    const meanX = (count - 1) / 2;
-    const meanY = numbers.reduce((total, value) => total + value, 0) / count;
-    let top = 0;
-    let bottom = 0;
-    numbers.forEach((value, index) => {
-      top += (index - meanX) * (value - meanY);
-      bottom += (index - meanX) ** 2;
-    });
-    const slope = top / bottom;
-    const start = meanY - slope * meanX;
-    return (step) => Number((start + slope * (count - 1 + step)).toPrecision(15));
-  }
+function numberSeries(numbers: number[], dates: boolean, way: number): Series {
+  const count = numbers.length;
+  if (count === 1) return (step) => Number((numbers[0] + way * step).toPrecision(15));
+  const months = dates ? monthSeries(numbers) : null;
+  if (months) return months;
+  // A straight line through the values: for an even run, the usual series.
+  const meanX = (count - 1) / 2;
+  const meanY = numbers.reduce((total, value) => total + value, 0) / count;
+  let top = 0;
+  let bottom = 0;
+  numbers.forEach((value, index) => {
+    top += (index - meanX) * (value - meanY);
+    bottom += (index - meanX) ** 2;
+  });
+  const slope = top / bottom;
+  const start = meanY - slope * meanX;
+  return (step) => Number((start + slope * (count - 1 + step)).toPrecision(15));
+}
 
-  if (!values.every((value) => typeof value === "string")) return null;
-  const texts = values as string[];
-
+/** Months, weekdays, and text with a number at one end; null for any other text, which repeats. */
+function textSeries(texts: string[], way: number): Series | null {
+  const count = texts.length;
   for (const list of LISTS) {
     const places = texts.map((text) => list.findIndex((name) => name.toLowerCase() === text.toLowerCase()));
     if (places.some((place) => place < 0)) continue;
-    const stride = count > 1 ? places[1] - places[0] : 1;
-    if (places.some((place, index) => index > 0 && (place - places[index - 1] - stride) % list.length !== 0)) continue;
-    const last = places[count - 1];
-    return (step) => {
-      const place = (((last + stride * step) % list.length) + list.length) % list.length;
-      return matchCase(texts[count - 1], list[place]);
-    };
+    const turn = (place: number) => ((place % list.length) + list.length) % list.length;
+    const stride = count > 1 ? places[1] - places[0] : way;
+    if (places.some((place, index) => index > 0 && turn(place - places[index - 1] - stride) !== 0)) return null;
+    return (step) => list[turn(places[count - 1] + stride * step)];
   }
 
-  // "Item 1", "Item 2": text that ends in a number counts on.
-  const parts = texts.map((text) => /^(.*?)(\d+)$/.exec(text));
-  if (parts.some((part) => !part)) return null;
-  const prefix = parts[0]![1];
-  if (parts.some((part) => part![1] !== prefix)) return null;
-  const numbers = parts.map((part) => Number(part![2]));
-  const stride = count > 1 ? numbers[1] - numbers[0] : 1;
-  if (numbers.some((value, index) => index > 0 && value - numbers[index - 1] !== stride)) return null;
-  const width = parts[count - 1]![2].startsWith("0") ? parts[count - 1]![2].length : 0;
-  return (step) => {
-    const value = numbers[count - 1] + stride * step;
-    return value < 0 ? texts[count - 1] : prefix + String(value).padStart(width, "0");
-  };
+  // "Item 1", "Item 2", or "1 unit", "2 units": the number at the end counts, or failing that the one at the start.
+  const parts = texts.map((text) => {
+    const last = /^(.*?)(\d+)$/.exec(text);
+    if (last) return { before: last[1], digits: last[2], after: "" };
+    const first = /^(\d+)(.*)$/.exec(text);
+    return first && { before: "", digits: first[1], after: first[2] };
+  });
+  const model = parts[count - 1];
+  if (!model || parts.some((part) => part?.before !== model.before || part.after !== model.after)) return null;
+  const numbers = parts.map((part) => Number(part!.digits));
+  const stride = count > 1 ? evenStep(numbers) : way;
+  if (stride === null) return null;
+  const width = model.digits.startsWith("0") ? model.digits.length : 0;
+  // Counting down past zero, the exam drops the sign.
+  return (step) => model.before + String(Math.abs(numbers[count - 1] + stride * step)).padStart(width, "0") + model.after;
 }
+
+/**
+ * What each cell of a line counts on to when the line is filled as a series.
+ * As in the exam, every run of like cells is a series of its own, blanks
+ * within it passed over, so 5, x goes on 6, x, 7, x. A run of one counts by
+ * ones. Null for a cell that only repeats: a formula, TRUE, other text.
+ * `way` is -1 when filling up or to the left.
+ */
+function lineSeries(line: (Cell | undefined)[], way: number): (Series | null)[] {
+  const kindOf = (cell: Cell) => {
+    if (cell.formula !== undefined || typeof cell.value === "boolean") return "fixed";
+    if (typeof cell.value === "string") return "text";
+    return isDateFormat(cell.style?.format) ? "date" : "number";
+  };
+  const runs: { kind: string; at: number[] }[] = [];
+  line.forEach((cell, index) => {
+    if (!cell || (cell.formula === undefined && cell.value === undefined)) return;
+    const kind = kindOf(cell);
+    const last = runs[runs.length - 1];
+    if (last?.kind === kind) last.at.push(index);
+    else runs.push({ kind, at: [index] });
+  });
+  const result: (Series | null)[] = line.map(() => null);
+  for (const { kind, at } of runs) {
+    if (kind === "fixed") continue;
+    const values = at.map((index) => line[index]!.value);
+    const next = kind === "text" ? textSeries(values as string[], way) : numberSeries(values as number[], kind === "date", way);
+    if (!next) continue;
+    at.forEach((index, place) => {
+      // The whole line comes round again every `line.length` cells, and each time the run moves on by its own length.
+      result[index] = (round) => next(round * at.length + place + 1);
+    });
+  }
+  return result;
+}
+
+/** What the fill handle can do: the last two bring only the look of the cells, or only what is in them. */
+export type FillChoice = "copy" | "series" | "format" | "content";
 
 /**
  * Fills `target` from `source`, which it contains: the source cells repeat
  * outward, formulas adjusting as they go. With `series`, runs that look like a
  * series (1, 2, 3; Jan, Feb; Item 1) continue instead of repeating.
  */
-export function fillRange(sheet: Sheet, source: Range, target: Range, series: boolean): Sheet {
+export function fillRange(sheet: Sheet, source: Range, target: Range, series: boolean, part: "all" | "format" | "content" = "all"): Sheet {
   const into = clampRange(sheet, target);
   const cells = { ...sheet.cells };
   const size = { rows: sheet.rows, cols: sheet.cols };
   const vertical = into.top < source.top || into.bottom > source.bottom;
   const backward = vertical ? into.top < source.top : into.left < source.left;
+  const way = backward ? -1 : 1;
   const length = vertical ? rangeRows(source) : rangeCols(source);
   const [lineFrom, lineTo] = vertical ? [source.left, source.right] : [source.top, source.bottom];
+  const room = (vertical ? rangeRows(into) : rangeCols(into)) - length;
 
   for (let line = lineFrom; line <= lineTo; line += 1) {
     // The source cells of this row or column, nearest the new cells last.
@@ -1415,31 +1457,91 @@ export function fillRange(sheet: Sheet, source: Range, target: Range, series: bo
       const along = backward ? length - 1 - index : index;
       return vertical ? { row: source.top + along, col: line } : { row: line, col: source.left + along };
     };
-    const run: (Cell | undefined)[] = [];
-    for (let index = 0; index < length; index += 1) run.push(sheet.cells[cellKey(at(index).row, at(index).col)]);
-    const next = series ? seriesMaker(run) : null;
-    const room = vertical
-      ? backward
-        ? source.top - into.top
-        : into.bottom - source.bottom
-      : backward
-        ? source.left - into.left
-        : into.right - source.right;
-    for (let step = 1; step <= room; step += 1) {
-      const row = vertical ? (backward ? source.top - step : source.bottom + step) : line;
-      const col = vertical ? line : backward ? source.left - step : source.right + step;
-      const from = at((step - 1) % length);
-      const model = sheet.cells[cellKey(from.row, from.col)];
-      if (next) put(cells, row, col, { value: next(step), style: model?.style });
+    const models: (Cell | undefined)[] = [];
+    for (let index = 0; index < length; index += 1) models.push(sheet.cells[cellKey(at(index).row, at(index).col)]);
+    const next = series ? lineSeries(models, way) : [];
+    for (let step = 0; step < room; step += 1) {
+      const index = step % length;
+      const round = Math.floor(step / length);
+      const from = at(index);
+      const shift = way * length * (round + 1);
+      const row = vertical ? from.row + shift : line;
+      const col = vertical ? line : from.col + shift;
+      const model = models[index];
+      let cell = model;
+      if (next[index]) cell = { value: next[index](round), style: model?.style };
       else if (model?.formula !== undefined) {
-        put(cells, row, col, {
-          ...model,
-          formula: shiftFormula(model.formula, row - from.row, col - from.col, size),
-        });
-      } else put(cells, row, col, model);
+        cell = { ...model, formula: shiftFormula(model.formula, row - from.row, col - from.col, size) };
+      }
+      const old = sheet.cells[cellKey(row, col)];
+      if (part === "format") cell = { ...old, style: model?.style };
+      if (part === "content" && cell) cell = { ...cell, style: contentStyle(cell, old?.style) };
+      put(cells, row, col, cell ?? (part === "content" ? { style: old?.style } : undefined));
     }
   }
-  return { ...sheet, cells, merges: sheet.merges.filter((merge) => !rangesIntersect(merge, into) || rangesIntersect(merge, source)) };
+  return { ...sheet, cells, merges: part === "content" ? sheet.merges : filledMerges(sheet, source, into, vertical, way * length) };
+}
+
+/** The look a filled cell keeps when only contents are filled: its own, and a date still reads as a date. */
+function contentStyle(cell: Cell, own: CellStyle | undefined): CellStyle | undefined {
+  const format = cell.style?.format;
+  return isDateFormat(format) && isGeneral(own?.format) ? { ...own, format } : own;
+}
+
+/** Merged cells after a fill: those in the way go, and the source's repeat with its cells. */
+function filledMerges(sheet: Sheet, source: Range, into: Range, vertical: boolean, shift: number): Range[] {
+  const merges = sheet.merges.filter((merge) => !rangesIntersect(merge, into) || rangesIntersect(merge, source));
+  for (const merge of merges.slice()) {
+    if (!rangeContains(source, merge.top, merge.left) || !rangeContains(source, merge.bottom, merge.right)) continue;
+    for (let by = shift; ; by += shift) {
+      const copy = vertical
+        ? { ...merge, top: merge.top + by, bottom: merge.bottom + by }
+        : { ...merge, left: merge.left + by, right: merge.right + by };
+      if (!rangeContains(into, copy.top, copy.left) || !rangeContains(into, copy.bottom, copy.right)) break;
+      merges.push(copy);
+    }
+  }
+  return merges;
+}
+
+/**
+ * How far down a double-click on the fill handle fills: as far as the data
+ * beside the source runs, or the data under it if every column has some.
+ * Null when there is nothing to go by.
+ */
+export function fillDownTarget(sheet: Sheet, source: Range): Range | null {
+  const filled = (row: number, col: number) => {
+    const cell = getCell(sheet, row, col);
+    return cell !== undefined && (cell.formula !== undefined || cell.value !== undefined);
+  };
+  /** The last row of the unbroken data that starts just under the source. */
+  const runEnd = (col: number) => {
+    let row = source.bottom;
+    while (col >= 0 && col < sheet.cols && row + 1 < sheet.rows && filled(row + 1, col)) row += 1;
+    return row;
+  };
+  const own: number[] = [];
+  for (let col = source.left; col <= source.right; col += 1) own.push(runEnd(col));
+  let bottom = Math.min(...own);
+  if (bottom === source.bottom && Math.max(...own) === source.bottom) {
+    const beside = Math.max(runEnd(source.left - 1), runEnd(source.right + 1));
+    const free = (row: number) => own.every((_, index) => !filled(row, source.left + index));
+    while (bottom < beside && free(bottom + 1)) bottom += 1;
+  }
+  return bottom > source.bottom ? { ...source, bottom } : null;
+}
+
+/**
+ * Dragging the fill handle back over the selection: the cells it clears and
+ * those left selected. Null when the drag is as far one way as the other.
+ */
+export function fillBackTarget(source: Range, to: CellRef): { cleared: Range; left: Range } | null {
+  const rows = source.bottom - to.row;
+  const cols = source.right - to.col;
+  if (!rangeContains(source, to.row, to.col) || rows === cols) return null;
+  const cleared = rows > cols ? { ...source, top: to.row } : { ...source, left: to.col };
+  if (cleared.top === source.top && cleared.left === source.left) return { cleared, left: source };
+  return { cleared, left: rows > cols ? { ...source, bottom: to.row - 1 } : { ...source, right: to.col - 1 } };
 }
 
 /** Copies the leading row or column of a range through the rest of it. */

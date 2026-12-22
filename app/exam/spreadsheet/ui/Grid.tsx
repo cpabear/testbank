@@ -22,6 +22,7 @@ import {
   scrollTo,
   select,
   selectAlso,
+  selectRange,
   selectedRange,
   selectionOf,
 } from "../engine/session";
@@ -29,10 +30,12 @@ import type { Session } from "../engine/session";
 import { filterBlocks, resizeTable } from "../engine/filters";
 import type { FilterBlock, FilterOwner } from "../engine/filters";
 import {
+  clearRange,
   colHidden,
   colWidth,
   rowHidden,
-  fillRange,
+  fillBackTarget,
+  fillDownTarget,
   getCell,
   mergeAt,
   rowHeight,
@@ -47,6 +50,7 @@ import { foldGroup, showLevel } from "../engine/outline";
 import { invalidCells, validationAt } from "../engine/validation";
 import type { Validation } from "../engine/workbook";
 import { OutlineGutter, OutlineLevels, gutterSize } from "./OutlineGutter";
+import { dragFill, lastFill, usualFill } from "./commands";
 import { CELL_PADDING, shownAt } from "./display";
 import { looksOf } from "./looks";
 import { RuleIcon } from "./ruleicons";
@@ -61,10 +65,11 @@ export const COL_HEADER_HEIGHT = 20;
 
 export type Update = (change: (session: Session) => Session) => void;
 
-/** The buttons that sit on cells: a filter's, and a total cell's list of functions. */
+/** The buttons that sit on cells: a filter's, a total cell's list of functions, and the ways to fill again. */
 export type SheetButton =
   | { kind: "filter"; owner: FilterOwner; col: number }
-  | { kind: "total"; table: number; col: number };
+  | { kind: "total"; table: number; col: number }
+  | { kind: "fill" };
 
 export interface GridHandle {
   focus(): void;
@@ -90,8 +95,11 @@ interface GridProps {
   renderEditor: (place: EditorPlace) => ReactNode;
   /** A click picks a cell for the formula being typed instead of selecting it. */
   pointing: boolean;
-  /** `extend` (Shift held) stretches the range already pointed at to `focus`. */
-  onPoint: (anchor: CellRef, focus: CellRef, extend: boolean) => void;
+  /**
+   * `extend` (Shift held) stretches the range already pointed at to `focus`;
+   * `lines` says that whole rows or columns were picked by their headings.
+   */
+  onPoint: (anchor: CellRef, focus: CellRef, extend: boolean, lines?: "row" | "col") => void;
   /** Ends any edit in progress; false when it could not be ended. */
   onLeaveEdit: () => boolean;
   onStartEdit: () => void;
@@ -252,7 +260,7 @@ interface PaneProps {
   zoom: number;
   session: Session;
   highlights: GridProps["highlights"];
-  fillTo: Range | null;
+  fillTo: Preview | null;
   editing: CellRef | null;
   renderEditor: GridProps["renderEditor"];
   filters: FilterBlock[];
@@ -623,6 +631,16 @@ function Pane(props: PaneProps) {
       );
     }
   }
+  const again = props.editing ? null : lastFill(session)?.target;
+  if (again && again.bottom >= rows[0] && again.bottom <= rows[1] && again.right >= cols[0] && again.right <= cols[1]) {
+    buttons.push(
+      <span key="fillagain" className="ss-filterbtn" data-role="fillagain" title="Fill options" style={{ left: xOf(again.right + 1) + 4, top: yOf(again.bottom + 1) + 4, width: 18, height: 18 }}>
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path fillRule="evenodd" d="M2 2h7v7H2zM3.3 3.3v4.4h4.4V3.3zM10.8 8.6h1.4v2.2h2.2v1.4h-2.2v2.2h-1.4v-2.2H8.6v-1.4h2.2z" />
+        </svg>
+      </span>,
+    );
+  }
   const activeArea = mergeAt(sheet, active.row, active.col) ?? { top: active.row, left: active.col, bottom: active.row, right: active.col };
   const tints: Range[] = [
     { ...selected, bottom: activeArea.top - 1 },
@@ -737,7 +755,7 @@ function Pane(props: PaneProps) {
   if (writing) noteBox(writing, true);
   const frame = rect(selected);
   const clip = session.clip && session.clip.sheetId === sheet.id ? rect(session.clip.range) : null;
-  const preview = props.fillTo ? rect(props.fillTo) : null;
+  const preview = props.fillTo ? rect(props.fillTo.range) : null;
   const editBox = props.editing ? rect(mergeAt(sheet, props.editing.row, props.editing.col) ?? rangeOf(props.editing)) : null;
   const editingHere =
     props.editing !== null &&
@@ -794,7 +812,7 @@ function Pane(props: PaneProps) {
           </>
         )}
         {notes}
-        {preview && <i className="ss-preview" style={{ left: preview.left - 1, top: preview.top - 1, width: preview.width + 3, height: preview.height + 3 }} />}
+        {preview && <i className={`ss-preview${props.fillTo?.left ? " ss-preview--clears" : ""}`} style={{ left: preview.left - 1, top: preview.top - 1, width: preview.width + 3, height: preview.height + 3 }} />}
         {editBox && editingHere && (
           <div className="ss-editor" style={{ left: editBox.left - 1, top: editBox.top - 1 }}>
             {props.renderEditor({
@@ -811,12 +829,19 @@ function Pane(props: PaneProps) {
 
 // ---- The grid -----------------------------------------------------------
 
+/** What a drag would fill if it ended now; or would clear, when it says what stays selected (`left`). */
+interface Preview {
+  range: Range;
+  left?: Range;
+}
+
 type Drag =
   | { kind: "select"; anchor: CellRef; also: boolean }
   | { kind: "point"; anchor: CellRef; extend: boolean }
   | { kind: "fill"; source: Range }
   | { kind: "table"; id: number; from: Range }
   | { kind: "lines"; axis: "row" | "col"; anchor: number }
+  | { kind: "pointlines"; axis: "row" | "col"; anchor: number; extend: boolean }
   | { kind: "resize"; axis: "row" | "col"; index: number; start: number; size: number };
 
 export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) {
@@ -837,7 +862,9 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
   /** Whether a heading is being pressed with the left button. */
   const headPressed = useRef(false);
   const [size, setSize] = useState({ width: 600, height: 400 });
-  const [fillTo, setFillTo] = useState<Range | null>(null);
+  const [fillTo, setFillTo] = useState<Preview | null>(null);
+  /** Whether the left button last went down on the fill handle. */
+  const onHandle = useRef(false);
   const [guide, setGuide] = useState<{ axis: "row" | "col"; at: number } | null>(null);
   const [hover, setHover] = useState<CellRef | null>(null);
   const hasNotes = useMemo(() => Object.values(sheet.cells).some((cell) => cell.note), [sheet]);
@@ -970,21 +997,28 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     });
   };
 
-  const fillTarget = (source: Range, to: CellRef): Range | null => {
+  const fillTarget = (source: Range, to: CellRef): Preview | null => {
     const down = to.row > source.bottom ? to.row - source.bottom : source.top > to.row ? to.row - source.top : 0;
     const across = to.col > source.right ? to.col - source.right : source.left > to.col ? to.col - source.left : 0;
-    if (down === 0 && across === 0) return null;
-    if (Math.abs(down) >= Math.abs(across)) {
-      return down > 0 ? { ...source, bottom: to.row } : { ...source, top: to.row };
+    if (down === 0 && across === 0) {
+      const back = fillBackTarget(source, to);
+      return back && { range: back.cleared, left: back.left };
     }
-    return across > 0 ? { ...source, right: to.col } : { ...source, left: to.col };
+    if (Math.abs(down) >= Math.abs(across)) {
+      return { range: down > 0 ? { ...source, bottom: to.row } : { ...source, top: to.row } };
+    }
+    return { range: across > 0 ? { ...source, right: to.col } : { ...source, left: to.col } };
   };
 
   /** Opens a filter's panel when what was pressed is one of its buttons. */
   const pressFilter = (target: HTMLElement): boolean => {
-    const button = target.closest<HTMLElement>('[data-role="filter"], [data-role="total"]');
+    const button = target.closest<HTMLElement>('[data-role="filter"], [data-role="total"], [data-role="fillagain"]');
     if (!button) return false;
     if (!props.onLeaveEdit()) return true;
+    if (button.dataset.role === "fillagain") {
+      props.onButton({ kind: "fill" }, button.getBoundingClientRect());
+      return true;
+    }
     const col = Number(button.dataset.col);
     const owner = button.dataset.owner === "sheet" ? "sheet" : Number(button.dataset.owner);
     if (button.dataset.role === "total") props.onButton({ kind: "total", table: Number(button.dataset.owner), col }, button.getBoundingClientRect());
@@ -995,6 +1029,7 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.button !== 0) return;
     const target = event.target as HTMLElement;
+    onHandle.current = target.dataset.role === "fill" && !props.pointing;
     if (target.closest(".ss-editor, .ss-note--edit")) return;
     const control = props.pointing ? null : target.closest<HTMLElement>('[data-role="control"]');
     if (control) {
@@ -1011,7 +1046,7 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     if (gripped && !props.pointing) {
       if (!props.onLeaveEdit()) return;
       drag.current = { kind: "table", id: gripped.id, from: gripped.range };
-    } else if (target.dataset.role === "fill" && !props.pointing) {
+    } else if (onHandle.current) {
       if (!props.onLeaveEdit()) return;
       drag.current = { kind: "fill", source: selectedRange(session) };
     } else if (props.pointing) {
@@ -1042,7 +1077,7 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
       const next = getCell(sheet, at.row, at.col)?.note ? at : null;
       if ((next?.row ?? -1) !== (hover?.row ?? -1) || (next?.col ?? -1) !== (hover?.col ?? -1)) setHover(next);
     }
-    if (!held || held.kind === "lines" || held.kind === "resize") return;
+    if (!held || held.kind === "lines" || held.kind === "pointlines" || held.kind === "resize") return;
     nudge(event.clientX, event.clientY);
     const cell = cellAt(event.clientX, event.clientY);
     if (held.kind === "select") {
@@ -1054,45 +1089,67 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     } else if (held.kind === "point") props.onPoint(held.anchor, cell, held.extend);
     else if (held.kind === "table") {
       const least = held.from.top + (sheet.tables.find((each) => each.id === held.id)?.header ? 1 : 0);
-      setFillTo({ ...held.from, bottom: Math.max(cell.row, least), right: Math.max(cell.col, held.from.left) });
+      setFillTo({ range: { ...held.from, bottom: Math.max(cell.row, least), right: Math.max(cell.col, held.from.left) } });
     } else setFillTo(fillTarget(held.source, cell));
   };
 
-  const onPointerUp = () => {
+  const onPointerUp = (event: PointerEvent<HTMLDivElement>) => {
     const held = drag.current;
     drag.current = null;
     if (held?.kind === "select") props.onDragging(false);
     if (held?.kind === "table") {
-      const wanted = fillTo;
+      const wanted = fillTo?.range;
       setFillTo(null);
       if (wanted) update((s) => change(s, (current) => resizeTable(current, held.id, wanted) ?? current));
       return;
     }
     if (held?.kind !== "fill") return;
-    const target = fillTo;
+    const wanted = fillTo;
     setFillTo(null);
-    if (!target) return;
-    update((s) => {
-      const filled = change(s, (current) => fillRange(current, held.source, target, true));
-      return select(filled, { row: target.top, col: target.left }, { row: target.bottom, col: target.right });
-    });
+    if (!wanted) return;
+    const { range, left } = wanted;
+    if (left) update((s) => selectRange(change(s, (current) => clearRange(current, range, "content")), left));
+    else update(dragFill(held.source, range, usualFill(held.source, event.ctrlKey || event.metaKey)));
   };
+
+  /** A double-click on the fill handle fills down beside the data. */
+  const fillDown = () =>
+    update((s) => {
+      const source = selectedRange(s);
+      const target = fillDownTarget(activeSheet(s), source);
+      return target ? dragFill(source, target, usualFill(source))(s) : s;
+    });
 
   // ---- Headers ----------------------------------------------------------
 
   const selected = selectedRange(session);
-  const wholeLines = (axis: "row" | "col", from: number, to: number) =>
+  const lineEnds = (axis: "row" | "col", from: number, to: number): [CellRef, CellRef] =>
     axis === "col"
-      ? select(session, { row: 0, col: from }, { row: sheet.rows - 1, col: to })
-      : select(session, { row: from, col: 0 }, { row: to, col: sheet.cols - 1 });
+      ? [{ row: 0, col: from }, { row: sheet.rows - 1, col: to }]
+      : [{ row: from, col: 0 }, { row: to, col: sheet.cols - 1 }];
+  /** Selects whole rows or columns of `s`, which holds any entry the click has just ended; `session` does not yet. */
+  const wholeLines = (axis: "row" | "col", from: number, to: number) => (s: Session) => select(s, ...lineEnds(axis, from, to));
 
   const headerIndex = (axis: "row" | "col", event: { clientX: number; clientY: number }) =>
     axis === "col" ? cellAt(event.clientX, viewport.current!.getBoundingClientRect().top).col : cellAt(viewport.current!.getBoundingClientRect().left, event.clientY).row;
+
+  /** Keeps the caret in the formula while its cells are being picked. */
+  const keepCaret = (event: React.MouseEvent) => {
+    if (props.pointing) event.preventDefault();
+  };
 
   const onHeaderDown = (axis: "row" | "col") => (event: PointerEvent<HTMLDivElement>) => {
     if (event.button !== 0) return;
     if (pressFilter(event.target as HTMLElement)) return;
     const grip = (event.target as HTMLElement).dataset.resize;
+    if (props.pointing && grip === undefined) {
+      // In the middle of a formula, a heading puts in its whole row or column.
+      const index = headerIndex(axis, event);
+      event.currentTarget.setPointerCapture(event.pointerId);
+      drag.current = { kind: "pointlines", axis, anchor: index, extend: event.shiftKey };
+      props.onPoint(...lineEnds(axis, index, index), event.shiftKey, axis);
+      return;
+    }
     if (!props.onLeaveEdit()) return;
     event.currentTarget.setPointerCapture(event.pointerId);
     headPressed.current = true;
@@ -1116,7 +1173,7 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     const { anchor } = selectionOf(session);
     const from = event.shiftKey ? (axis === "col" ? anchor.col : anchor.row) : index;
     drag.current = { kind: "lines", axis, anchor: from };
-    update(() => wholeLines(axis, from, index));
+    update(wholeLines(axis, from, index));
     viewport.current!.focus({ preventScroll: true });
   };
 
@@ -1132,10 +1189,10 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
       update((s) => {
         const { focus } = selectionOf(s);
         if ((axis === "col" ? focus.col : focus.row) === index) return s;
-        return axis === "col"
-          ? select(s, { row: 0, col: held.anchor }, { row: sheet.rows - 1, col: index })
-          : select(s, { row: held.anchor, col: 0 }, { row: index, col: sheet.cols - 1 });
+        return wholeLines(axis, held.anchor, index)(s);
       });
+    } else if (held.kind === "pointlines") {
+      props.onPoint(...lineEnds(axis, held.anchor, headerIndex(axis, event)), held.extend, axis);
     }
   };
 
@@ -1167,7 +1224,7 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     const index = headerIndex(axis, event);
     const [low, high] = axis === "col" ? [selected.left, selected.right] : [selected.top, selected.bottom];
     const whole = axis === "col" ? selected.top === 0 && selected.bottom === sheet.rows - 1 : selected.left === 0 && selected.right === sheet.cols - 1;
-    if (!whole || index < low || index > high) update(() => wholeLines(axis, index, index));
+    if (!whole || index < low || index > high) update(wholeLines(axis, index, index));
     props.onMenu(axis, event.clientX, event.clientY);
   };
 
@@ -1297,6 +1354,7 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
         className="ss-heads ss-heads--col"
         style={{ font: headerFont }}
         onPointerDown={onHeaderDown("col")}
+        onMouseDown={keepCaret}
         onPointerMove={onHeaderMove("col")}
         onPointerUp={onHeaderUp("col")}
         onContextMenu={onHeaderMenu("col")}
@@ -1307,6 +1365,7 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
         className="ss-heads ss-heads--row"
         style={{ font: headerFont }}
         onPointerDown={onHeaderDown("row")}
+        onMouseDown={keepCaret}
         onPointerMove={onHeaderMove("row")}
         onPointerUp={onHeaderUp("row")}
         onContextMenu={onHeaderMenu("row")}
@@ -1327,12 +1386,11 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
           setHover(null);
           setOver(null);
         }}
-        onMouseDown={(event) => {
-          // Keep the caret in the formula while its cells are being picked.
-          if (props.pointing) event.preventDefault();
-        }}
+        onMouseDown={keepCaret}
         onDoubleClick={(event) => {
-          if (!(event.target as HTMLElement).closest(".ss-editor, .ss-handle, .ss-filterbtn, .ss-tablegrip, .ss-note, .ss-ctl")) props.onStartEdit();
+          // The grid holds the pointer, so it is told of a double-click on the handle.
+          if (onHandle.current) fillDown();
+          else if (!(event.target as HTMLElement).closest(".ss-editor, .ss-handle, .ss-filterbtn, .ss-tablegrip, .ss-note, .ss-ctl")) props.onStartEdit();
         }}
         onContextMenu={(event) => {
           event.preventDefault();

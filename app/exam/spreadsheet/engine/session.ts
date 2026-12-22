@@ -15,7 +15,7 @@ import {
   rowHidden,
   colHidden,
 } from "./workbook";
-import type { Clip, Sheet, Workbook } from "./workbook";
+import type { Clip, FillChoice, Sheet, Workbook } from "./workbook";
 import { copySheet, moveSheetBefore, setSheetHidden, visibleSheets } from "./names";
 
 /**
@@ -46,6 +46,16 @@ export interface ViewOptions {
   selectionPane: boolean;
 }
 
+/** What the fill handle did last, so that it can be done another way. */
+export interface Filled {
+  source: Range;
+  target: Range;
+  choice: FillChoice;
+  /** The workbook and selection it left; its button goes once either has changed. */
+  workbook: Workbook;
+  selection: Selection;
+}
+
 interface Snapshot {
   workbook: Workbook;
   active: number;
@@ -58,6 +68,7 @@ export interface Session extends Snapshot {
   scrolls: Record<number, CellRef>;
   /** What Copy or Cut last picked up. */
   clip: Clip | null;
+  filled?: Filled;
   past: Snapshot[];
   future: Snapshot[];
 }

@@ -4,7 +4,7 @@
 - **App version:** `6cfd028` (#10)
 - **Compared against:** the AICPA sample test, AUD ([exams.aicpa.org/Driver.Web.V13/#/sample/AUD/](https://exams.aicpa.org/Driver.Web.V13/#/sample/AUD/)). Its spreadsheet is SpreadJS 16.0.0.
 - **Goals:** the calculator should be as close to identical as possible. The spreadsheet should behave the same but deliberately not look the same. The screens before the test starts are out of scope, and the exam shell will be redesigned for practice, so shell differences count only when they change what a candidate does.
-- **Status:** findings only. Nothing in the app was changed.
+- **Status:** S1 to S5 are fixed, as described under [Fixed since](#fixed-since). Everything else is still open. The tables below describe the app as it was at `6cfd028`, and their line numbers are from that version.
 - **Method:** both apps ran side by side in Chromium at 1920x1080, driven with the same clicks and keys, and their cells, displays and window positions were compared.
 - **No screenshots are included**, because this repository is public.
 
@@ -26,6 +26,18 @@ Earlier passes: [aicpa-sample-audit.md](aicpa-sample-audit.md) (December 10) and
 3. **S3:** Tab in the Function Arguments dialog drops the next argument you type.
 4. **S4:** `CEILING` and `FLOOR` give each other's answer when both arguments are negative.
 5. **S5:** the fill handle continues a series where the exam copies, and copies where the exam continues.
+
+### Fixed since
+
+| ID | Now | Checked against the exam |
+|---|---|---|
+| S1 | Clicking a heading keeps the entry. In the middle of a formula it adds the whole column or row, as in `=SUM(B:B)`; dragging or Shift+click takes several. Sum and Remove Duplicates include the entry too. | The same after 9 ways of leaving an entry and 8 ways of picking headings |
+| S2 | Ranges stretch and shrink with the cells, and a deleted cell's reference becomes `#REF!`. | 102 of 102 results the same |
+| S3 | Tab goes from box to box, and Shift+Tab back. | Same arguments kept |
+| S4 | `CEILING(-2.1,-1)` is -3 and `FLOOR(-2.1,-1)` is -2. | 15 formulas the same |
+| S5 | One cell is copied and several go on as a series, each run of like cells on its own. Dates go on by months or years where they fit. Double-click fills down, dragging back clears, Ctrl swaps copy and series, and a button after each fill offers the exam's four choices. | 116 of 116 fills the same |
+
+Two things in S5 are the exam's oddities, copied on purpose: 12/30, 1/30 goes on to 3/2 before 3/30, and "Item 1" filled upward gives Item 0, then Item 1 again. Fill > Series with AutoFill follows the same rules, so a single 5 now goes on 6, 7, 8 there, as in the exam.
 
 ---
 
@@ -155,5 +167,5 @@ The exam offers optional breaks between testlets. The app leaves them out on pur
 - Only the AUD sample would load. FAR, REG, BAR, ISC and TCP returned a server error from the AICPA's site.
 - Multiple-choice layout, journal entries and the Help window were not measured again. The earlier audits found them matching, apart from items since fixed.
 - What the exam does when time runs out was not tested.
-- The app's 1,899 unit tests pass, so none of them catches bugs S1 to S4. Each fix should add one.
+- The app's 1,899 unit tests passed at `6cfd028`, so none of them caught bugs S1 to S4. S2, S4 and S5 now have tests. S1 and S3 depend on clicks and focus, which the test suite cannot exercise, so they were checked only in a browser.
 - The AICPA moves to a new exam platform on July 12, 2027. One AICPA presentation lists the on-screen calculator as removed and the spreadsheet as updated ([December 18 audit, section 8](calculator-spreadsheet-audit.md#8-the-2027-platform)). A new sample test is promised for spring 2027, so large investments in matching today's screens may be short-lived.

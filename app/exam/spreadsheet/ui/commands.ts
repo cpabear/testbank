@@ -16,6 +16,8 @@ import {
   selectRange,
   selectedRange,
   selectedRanges,
+  selectionOf,
+  undo,
 } from "../engine/session";
 import type { Session } from "../engine/session";
 import {
@@ -25,6 +27,7 @@ import {
   colHidden,
   colWidth,
   currentRegion,
+  fillRange,
   fillSeries,
   fillWithin,
   getCell,
@@ -45,7 +48,7 @@ import {
   updateStyles,
   usedRange,
 } from "../engine/workbook";
-import type { BorderKind, Cell, CellStyle, Control, Note, Protection, SeriesOptions, Sheet, SortKey, Workbook } from "../engine/workbook";
+import type { BorderKind, Cell, CellStyle, Control, FillChoice, Note, Protection, SeriesOptions, Sheet, SortKey, Workbook } from "../engine/workbook";
 import { needing } from "../engine/protection";
 import { DEFAULT_FONT_SIZE, DEFAULT_ROW_HEIGHT } from "../engine/workbook";
 import { CELL_PADDING, shownWidth } from "./display";
@@ -388,6 +391,36 @@ export const fill =
     if (direction === "left" && range.left === range.right && range.right < sheet.cols - 1) from = { ...range, right: range.right + 1 };
     return change(session, (current) => fillWithin(current, from, direction));
   };
+
+/**
+ * What the fill handle does unless told otherwise: as in the exam, one cell is
+ * always copied, and several always go on as a series. Ctrl swaps the two.
+ */
+export function usualFill(source: Range, swap = false): FillChoice {
+  return isSingleCell(source) === swap ? "series" : "copy";
+}
+
+/** Fills `target` from `source`, which it contains, and selects it. */
+export const dragFill =
+  (source: Range, target: Range, choice: FillChoice): Command =>
+  (session) => {
+    const series = (choice === "content" ? usualFill(source) : choice) === "series";
+    const part = choice === "format" || choice === "content" ? choice : "all";
+    const next = selectRange(change(session, (sheet) => fillRange(sheet, source, target, series, part)), target);
+    return { ...next, filled: { source, target, choice, workbook: next.workbook, selection: selectionOf(next) } };
+  };
+
+/** Does the last drag of the fill handle over again in another way, as one step for Undo. */
+export const refill =
+  (choice: FillChoice): Command =>
+  (session) =>
+    session.filled ? dragFill(session.filled.source, session.filled.target, choice)(undo(session)) : session;
+
+/** The last drag of the fill handle, while nothing has been done since. */
+export function lastFill(session: Session) {
+  const { filled } = session;
+  return filled && filled.workbook === session.workbook && filled.selection === selectionOf(session) ? filled : null;
+}
 
 /** Fill > Series, over the selection. */
 export const series =

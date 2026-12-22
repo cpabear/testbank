@@ -16,6 +16,8 @@ import {
   clearRange,
   copyRange,
   currentRegion,
+  fillBackTarget,
+  fillDownTarget,
   fillRange,
   fillSeries,
   fillWithin,
@@ -275,6 +277,12 @@ describe("functions", () => {
     expect(calc("=MOD(-3,2)")).toBe(1);
     expect(calc("=MOD(5.5,2)")).toBe(1.5);
     expect(calc("=CEILING(2.1,0.5)")).toBe(2.5);
+    // Two negatives round away from zero with CEILING and toward it with FLOOR; one does as it is named.
+    expect(calc("=CEILING(-2.1,-1)")).toBe(-3);
+    expect(calc("=FLOOR(-2.1,-1)")).toBe(-2);
+    expect(calc("=CEILING(-2.5,1)")).toBe(-2);
+    expect(calc("=FLOOR(-2.5,1)")).toBe(-3);
+    expect(calc("=CEILING(5,-1)")).toBe("#NUM!");
     expect(calc("=FLOOR(2.9,0.5)")).toBe(2.5);
     expect(calc("=MROUND(7,5)")).toBe(5);
     expect(calc("=ABS(-3)+SIGN(-9)+POWER(2,10)")).toBe(1026);
@@ -799,9 +807,114 @@ describe("the workbook", () => {
     const sheet = workbook.sheets[0];
     expect([1, 2].map((row) => getCell(sheet, row, 1)?.value)).toEqual(["Feb", "Mar"]);
     expect([1, 2].map((row) => getCell(sheet, row, 2)?.value)).toEqual(["Item 2", "Item 3"]);
-    expect([1, 2].map((row) => getCell(sheet, row, 3)?.value)).toEqual([7, 7]);
+    expect([1, 2].map((row) => getCell(sheet, row, 3)?.value)).toEqual([8, 9]);
     expect([1, 2].map((row) => getCell(sheet, row, 4)?.formula)).toEqual(["A2*2", "A3*2"]);
     expect([1, 2].map((row) => getCell(sheet, row, 5)?.value)).toEqual([45323, 45324]);
+  });
+
+  it("fills each kind of cell as the sample test's fill handle does", () => {
+    // What two or three cells one above the other are followed by, as shown in the exam.
+    const next = (source: string[], room = 4, up = false) => {
+      const first = up ? room : 0;
+      const entries = Object.fromEntries(source.map((text, index) => [`A${first + index + 1}`, text]).filter(([, text]) => text !== ""));
+      const from = { top: first, bottom: first + source.length - 1, left: 0, right: 0 };
+      const sheet = fillRange(book(entries).sheets[0], from, up ? { ...from, top: 0 } : { ...from, bottom: from.bottom + room }, true);
+      const at = up ? 0 : source.length;
+      return Array.from({ length: room }, (_, index) => {
+        const cell = getCell(sheet, at + index, 0);
+        if (cell?.formula !== undefined) return `=${cell.formula}`;
+        const shown = formatValue(cell?.value ?? "", cell?.style?.format);
+        return typeof shown === "string" ? shown : shown!.text;
+      }).join(" ");
+    };
+    // Dates: by months or years where they fit, a short month running over, and otherwise by days.
+    expect(next(["1/31/2026", "2/28/2026"])).toBe("3/31/2026 4/30/2026 5/31/2026 6/30/2026");
+    expect(next(["1/15/2026", "2/15/2026"])).toBe("3/15/2026 4/15/2026 5/15/2026 6/15/2026");
+    expect(next(["12/31/2025", "3/31/2026"])).toBe("6/30/2026 9/30/2026 12/31/2026 3/31/2027");
+    expect(next(["3/31/2026", "2/28/2026"])).toBe("1/31/2026 12/31/2025 11/30/2025 10/31/2025");
+    expect(next(["2/28/2026", "2/28/2027"])).toBe("2/29/2028 2/28/2029 2/28/2030 2/28/2031");
+    expect(next(["12/30/2025", "1/30/2026"])).toBe("3/2/2026 3/30/2026 4/30/2026 5/30/2026");
+    expect(next(["1/30/2026", "2/28/2026"])).toBe("3/29/2026 4/27/2026 5/26/2026 6/24/2026");
+    expect(next(["1/1/2026", "1/8/2026"])).toBe("1/15/2026 1/22/2026 1/29/2026 2/5/2026");
+    expect(next(["1/31/2026", "2/28/2026"], 4, true)).toBe("9/30/2025 10/31/2025 11/30/2025 12/31/2025");
+    // Names and numbered text.
+    expect(next(["Jan", "Mar"])).toBe("May Jul Sep Nov");
+    expect(next(["May"])).toBe("Jun Jul Aug Sep");
+    expect(next(["January"])).toBe("February March April May");
+    expect(next(["Tue", "Mon"])).toBe("Sun Sat Fri Thu");
+    expect(next(["Q3", "Q4"])).toBe("Q5 Q6 Q7 Q8");
+    expect(next(["2 units", "3 units"])).toBe("4 units 5 units 6 units 7 units");
+    expect(next(["A01", "A02"])).toBe("A03 A04 A05 A06");
+    expect(next(["Item 5", "Item 1"])).toBe("Item 3 Item 7 Item 11 Item 15");
+    // These repeat: no even step, or not the same text.
+    expect(next(["Jan", "Feb", "Apr"])).toBe("Jan Feb Apr Jan");
+    expect(next(["Item 1", "Item 2", "Item 4"])).toBe("Item 1 Item 2 Item 4 Item 1");
+    expect(next(["1st", "2nd"])).toBe("1st 2nd 1st 2nd");
+    expect(next(["abc", "def"], 3, true)).toBe("def abc def");
+    // Runs of different kinds go on separately, and a blank stays blank without ending its run.
+    expect(next(["5", "x"])).toBe("6 x 7 x");
+    expect(next(["1", "2", "x"], 6)).toBe("3 4 x 5 6 x");
+    expect(next(["1", "x", "3"], 6)).toBe("2 x 4 3 x 5");
+    expect(next(["1", "", "3"], 6)).toBe("5  7 9  11");
+    expect(next(["1/1/2026", "5"])).toBe("1/2/2026 6 1/3/2026 7");
+    expect(next(["=B1", "1", "2"], 6)).toBe("=B4 3 4 =B7 5 6");
+    expect(next(["TRUE", "5"])).toBe("TRUE 6 TRUE 7");
+    // One cell counts by ones, down as well as up.
+    expect(next(["5"], 3, true)).toBe("2 3 4");
+    expect(next(["Jan"], 3, true)).toBe("Oct Nov Dec");
+    expect(next(["Item 1"], 3, true)).toBe("Item 2 Item 1 Item 0");
+    // Uneven numbers follow the straight line nearest to them.
+    expect(next(["1/1/2026", "1/2/2026", "1/5/2026"])).toBe("1/6/2026 1/8/2026 1/10/2026 1/12/2026");
+    expect(next(["100", "50"])).toBe("0 -50 -100 -150");
+  });
+
+  it("repeats merged cells when filling", () => {
+    const merged = mapSheet(book({ A1: "5" }), 0, (s) => mergeRange(s, { top: 0, left: 0, bottom: 0, right: 1 }, "cells"));
+    const source = { top: 0, left: 0, bottom: 0, right: 1 };
+    const sheet = fillRange(merged.sheets[0], source, { ...source, bottom: 2 }, true);
+    expect(sheet.merges).toEqual([0, 1, 2].map((row) => ({ top: row, left: 0, bottom: row, right: 1 })));
+    expect([0, 1, 2].map((row) => getCell(sheet, row, 0)?.value)).toEqual([5, 6, 7]);
+  });
+
+  it("knows how far a double-click on the fill handle fills", () => {
+    const from = (entries: Record<string, string>, source: string) => {
+      const range = parseRangeName(source.includes(":") ? source : `${source}:${source}`)!;
+      const target = fillDownTarget(book(entries).sheets[0], range);
+      return target && rangeName(target);
+    };
+    const run = (col: string, ...values: string[]) => Object.fromEntries(values.map((value, index) => [`${col}${index + 1}`, value]).filter(([, value]) => value !== ""));
+    // As far as the longer of the two neighbors, which need not start beside the source.
+    expect(from({ ...run("A", "1", "2", "3", "4", "5"), B1: "5" }, "B1")).toBe("B1:B5");
+    expect(from({ ...run("A", "1", "2"), B1: "5", ...run("C", "1", "2", "3", "4") }, "B1")).toBe("B1:B4");
+    expect(from({ ...run("A", "", "2", "3"), B1: "5" }, "B1")).toBe("B1:B3");
+    expect(from({ ...run("A", "1", "2", "3"), B1: "1", B2: "2" }, "B1:B2")).toBe("B1:B3");
+    // It stops at a gap, and before anything in the way.
+    expect(from({ ...run("A", "1", "2", "", "4"), B1: "5" }, "B1")).toBe("B1:B2");
+    expect(from({ ...run("A", "1", "2", "3", "4"), B1: "5", B3: "9" }, "B1")).toBe("B1:B2");
+    // Data right under the source decides instead, if every column has some.
+    expect(from({ ...run("A", "1", "2"), ...run("B", "5", "6", "7", "8") }, "B1")).toBe("B1:B4");
+    expect(from({ ...run("B", "5", "6", "7", "8"), ...run("C", "5", "6", "7") }, "B1:C1")).toBe("B1:C3");
+    expect(from({ ...run("A", "1", "2", "3"), ...run("B", "5", "6"), C1: "5" }, "B1:C1")).toBeNull();
+    // Nothing to go by.
+    expect(from({ B1: "5" }, "B1")).toBeNull();
+    expect(from({ ...run("A", "1", "", "3"), B1: "5" }, "B1")).toBeNull();
+  });
+
+  it("clears cells when the fill handle is dragged back", () => {
+    const back = (source: string, to: string) => {
+      const found = fillBackTarget(parseRangeName(source)!, parseCellName(to)!);
+      return found && [rangeName(found.cleared), rangeName(found.left)];
+    };
+    expect(back("A1:A5", "A3")).toEqual(["A3:A5", "A1:A2"]);
+    expect(back("A1:B5", "B3")).toEqual(["A3:B5", "A1:B2"]);
+    expect(back("A1:D5", "B4")).toEqual(["B1:D5", "A1:A5"]);
+    // Back to the first row or column clears it all, and keeps it selected.
+    expect(back("A1:A5", "A1")).toEqual(["A1:A5", "A1:A5"]);
+    expect(back("A1:B5", "A5")).toEqual(["A1:B5", "A1:B5"]);
+    // As far one way as the other, or not at all: nothing.
+    expect(back("A1:D5", "C4")).toBeNull();
+    expect(back("A1:A5", "A5")).toBeNull();
+    expect(back("A1:A5", "A6")).toBeNull();
   });
 
   it("rolls DATE's days over into the right month in any year", () => {
@@ -858,6 +971,7 @@ describe("the workbook", () => {
     expect(down(run({ A1: "1/31/2026" }, "A1:A3", { type: "date", unit: "year", step: 2 }))).toEqual([46053, 46783, 47514]);
     expect(down(run({ A1: "Item 1" }, "A1:A4", { type: "auto" }))).toEqual(["Item 1", "Item 2", "Item 3", "Item 4"]);
     expect(down(run({ A1: "1", A2: "3" }, "A1:A5", { type: "auto" }))).toEqual([1, 3, 5, 7, 9]);
+    expect(down(run({ A1: "5" }, "A1:A4", { type: "auto" }))).toEqual([5, 6, 7, 8]);
     // Left alone: one cell, even with a stop value, and lines that start with text or nothing.
     expect(down(run({ A1: "1" }, "A1", { stop: 5 }))).toEqual([1]);
     expect(down(run({ A1: "abc" }, "A1:A3", {}))).toEqual(["abc", undefined, undefined]);
@@ -919,6 +1033,37 @@ describe("the workbook", () => {
     workbook = shiftCells(workbook, 0, { top: 0, left: 1, bottom: 0, right: 1 }, "left");
     expect(getCell(workbook.sheets[0], 0, 1)?.value).toBe(2);
     expect(formula(workbook, "A2")).toBe("B1");
+  });
+
+  it("stretches and shrinks ranges when cells are inserted or deleted", () => {
+    const formulas = ["=SUM(A1:A3)", "=SUM(A2:A3)", "=SUM(A3:A5)", "=A2", "=$A$3", "=B2", "=SUM(A1:B3)", "=SUM(A:A)", "=SUM(2:2)", "=SUM(A3,A2,A5)"];
+    const start = book({
+      A1: "10", A2: "20", A3: "30", A4: "999", B1: "1", B2: "2", B3: "3",
+      ...Object.fromEntries(formulas.map((text, index) => [`H${index + 10}`, text])),
+    });
+    const after = (range: string, direction: "down" | "up") => {
+      const moved = shiftCells(start, 0, parseRangeName(range.includes(":") ? range : `${range}:${range}`)!, direction);
+      return { total: read(moved, "H10"), formulas: formulas.map((_, index) => `=${formula(moved, `H${index + 10}`)}`) };
+    };
+    // As in the exam: only what lies wholly within the columns that move is rewritten.
+    expect(after("A2", "down")).toEqual({
+      total: 60,
+      formulas: ["=SUM(A1:A4)", "=SUM(A3:A4)", "=SUM(A4:A6)", "=A3", "=$A$4", "=B2", "=SUM(A1:B3)", "=SUM(A:A)", "=SUM(2:2)", "=SUM(A4,A3,A6)"],
+    });
+    expect(after("A2", "up")).toEqual({
+      total: 40,
+      formulas: ["=SUM(A1:A2)", "=SUM(A2:A2)", "=SUM(A2:A4)", "=#REF!", "=$A$2", "=B2", "=SUM(A1:B3)", "=SUM(A:A)", "=SUM(2:2)", "=SUM(A2,#REF!,A4)"],
+    });
+    expect(after("A2:A3", "up").formulas.slice(0, 5)).toEqual(["=SUM(A1:A1)", "=SUM(#REF!)", "=SUM(A2:A3)", "=#REF!", "=#REF!"]);
+    expect(after("A2:B2", "down").formulas.slice(5, 7)).toEqual(["=B3", "=SUM(A1:B4)"]);
+    // Along a row, and from another sheet.
+    let across = addSheet(book({ A2: "20", B2: "40", C2: "5", D1: "=SUM(A2:C2)", D3: "=B2" }), 1);
+    across = mapSheet(across, 1, (s) => setCellInput(s, 0, 0, "=SUM(Sheet1!A2:C2)"));
+    const pulled = shiftCells(across, 0, parseRangeName("B2:B2")!, "left");
+    expect([formula(pulled, "D1"), formula(pulled, "D3"), read(pulled, "D1")]).toEqual(["SUM(A2:B2)", "#REF!", 25]);
+    expect(getCell(pulled.sheets[1], 0, 0)?.formula).toBe("SUM(Sheet1!A2:B2)");
+    const pushed = shiftCells(across, 0, parseRangeName("B2:B2")!, "right");
+    expect([formula(pushed, "D1"), read(pushed, "D1")]).toEqual(["SUM(A2:D2)", 65]);
   });
 
   it("merges cells around the first value", () => {

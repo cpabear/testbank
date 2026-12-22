@@ -302,8 +302,13 @@ const TOPICS: Topic[] = [
             type the $ signs yourself, as in $B$2.
           </li>
           <li>
-            Drag the small square at the corner of the selection to fill neighboring cells, or use
-            Fill on the Home tab. Ctrl+C, Ctrl+X and Ctrl+V copy, cut and paste; Ctrl+Z and Ctrl+Y
+            Drag the small square at the corner of the selection to fill neighboring cells, or
+            double-click it to fill down beside your data. One cell is copied; two or more cells go
+            on as a series, so 1 and 2 are followed by 3 and 4. The button that appears afterwards
+            changes that, and Fill on the Home tab fills too.
+          </li>
+          <li>
+            Ctrl+C, Ctrl+X and Ctrl+V copy, cut and paste; Ctrl+Z and Ctrl+Y
             undo and redo.
           </li>
           <li>

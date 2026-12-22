@@ -968,6 +968,12 @@
   border: 2px solid #8a8a8a;
 }
 
+/* The cells that dragging the fill handle back would clear. */
+.ss-preview--clears {
+  border-style: dashed;
+  background: rgb(120 120 120 / 0.25);
+}
+
 .ss-editor {
   position: absolute;
   z-index: 3;

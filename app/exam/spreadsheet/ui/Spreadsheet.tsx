@@ -2,7 +2,7 @@ import { DEFAULT_ERROR, entryAllowed, listItems, validationAt } from "../engine/
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, ClipboardEvent, KeyboardEvent } from "react";
 
-import { cellName, parseKey, rangeContains, rangeName, rangeOf } from "../engine/address";
+import { cellName, columnName, parseKey, rangeContains, rangeName, rangeOf } from "../engine/address";
 import type { CellRef, Range } from "../engine/address";
 import { Calc } from "../engine/evaluate";
 import { formatGeneral, formatValue, isGeneral } from "../engine/format";
@@ -51,6 +51,7 @@ import {
   styleAt,
   usedRange,
 } from "../engine/workbook";
+import type { FillChoice } from "../engine/workbook";
 import { visibleSheets } from "../engine/names";
 import type { DialogName, RangePicker, SheetApi } from "./api";
 import { SelectionPane } from "./namedialogs";
@@ -63,6 +64,8 @@ import {
   deleteLines,
   isOneCell,
   lastCell,
+  lastFill,
+  refill,
   setNote,
   sort,
 } from "./commands";
@@ -120,6 +123,13 @@ interface SpreadsheetProps {
 
 const BAD_FORMULA =
   "This formula cannot be read. Check it for a missing bracket, comma or quotation mark.";
+
+const FILL_CHOICES: { choice: FillChoice; label: string }[] = [
+  { choice: "copy", label: "Copy Cells" },
+  { choice: "series", label: "Fill Series" },
+  { choice: "format", label: "Fill Formatting Only" },
+  { choice: "content", label: "Fill Without Formatting" },
+];
 
 /** Ctrl with these letters does nothing in the exam's spreadsheet (select all, bold, fill down, Replace, Go To and so on). */
 const DISABLED_CTRL_KEYS = ["a", "b", "i", "u", "d", "r", "h", "g"];
@@ -338,17 +348,25 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
   const call = edit && !completion ? callAt(edit.text, edit.selection[0]) : null;
 
   /** How a formula on the sheet `home` names a range of the sheet in view. */
-  const referenceTo = (anchor: CellRef, focus: CellRef, home: number) => {
-    const whole = expandToMerges(sheet, rangeOf(anchor, focus));
-    const name = isOneCell(sheet, whole) ? cellName(whole.top, whole.left) : rangeName(whole);
+  const referenceTo = (anchor: CellRef, focus: CellRef, home: number, lines?: "row" | "col") => {
+    const range = rangeOf(anchor, focus);
+    const whole = lines ? range : expandToMerges(sheet, range);
+    const name =
+      lines === "col"
+        ? `${columnName(range.left)}:${columnName(range.right)}`
+        : lines === "row"
+          ? `${range.top + 1}:${range.bottom + 1}`
+          : isOneCell(sheet, whole)
+            ? cellName(whole.top, whole.left)
+            : rangeName(whole);
     return (sheet.id !== home ? sheetPrefix(sheet.name) : "") + name;
   };
 
   /** Puts a reference to a range into the formula being typed. */
-  const pointAt = (anchor: CellRef, focus: CellRef) => {
+  const pointAt = (anchor: CellRef, focus: CellRef, lines?: "row" | "col") => {
     setEdit((now) => {
       if (!now) return now;
-      const written = referenceTo(anchor, focus, now.sheetId);
+      const written = referenceTo(anchor, focus, now.sheetId, lines);
       const again = now.point !== null && now.selection[0] === now.point.end && now.selection[1] === now.point.end;
       const [start, end] = again ? [now.point!.start, now.point!.end] : now.selection;
       const caret = start + written.length;
@@ -985,18 +1003,18 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
         editing={editingHere}
         renderEditor={renderEditor}
         pointing={pointing || (picker !== null && !edit)}
-        onPoint={(anchor, focus, extend) => {
+        onPoint={(anchor, focus, extend, lines) => {
           if (picker && !edit) {
             // A dialog box takes the range: Shift stretches the one picked last.
             const start = extend && pickStart.current ? pickStart.current : anchor;
             pickStart.current = start;
-            picker.onPick(referenceTo(start, focus, picker.sheetId));
+            picker.onPick(referenceTo(start, focus, picker.sheetId, lines));
             return;
           }
           // Shift with a click stretches the reference just pointed at.
           const last = edit?.point;
           const stretch = extend && last && last.sheetId === sheet.id && edit!.selection[0] === last.end && edit!.selection[1] === last.end;
-          pointAt(stretch ? last.anchor : anchor, focus);
+          pointAt(stretch ? last.anchor : anchor, focus, lines);
         }}
         onLeaveEdit={() => leaveEdit()}
         onStartEdit={() => {
@@ -1010,6 +1028,15 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
         onButton={(button, box) => {
           if (button.kind === "filter") {
             setFilterPanel({ owner: button.owner, col: button.col, x: box.left, y: box.bottom + 1 });
+            return;
+          }
+          if (button.kind === "fill") {
+            const now = lastFill(session)?.choice;
+            setMenu({
+              label: "Fill options",
+              place: { x: box.left, y: box.bottom + 1, flipY: box.top },
+              items: FILL_CHOICES.map(({ choice, label }) => ({ label, checked: choice === now, onPick: () => update(refill(choice)) })),
+            });
             return;
           }
           setMenu({
