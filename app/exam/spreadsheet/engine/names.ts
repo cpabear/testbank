@@ -120,19 +120,6 @@ function put(cells: Record<string, Cell>, key: string, cell: Cell): void {
   else Reflect.deleteProperty(cells, key);
 }
 
-/** Tags every cell of the ranges; an empty tag clears. */
-export function setCellTags(sheet: Sheet, ranges: Range[], tag: string): Sheet {
-  const cells = { ...sheet.cells };
-  for (const range of ranges)
-    for (let row = range.top; row <= range.bottom; row += 1)
-      for (let col = range.left; col <= range.right; col += 1) {
-        const key = cellKey(row, col);
-        if (tag === "" && !cells[key]?.tag) continue;
-        put(cells, key, { ...cells[key], tag: tag === "" ? undefined : tag });
-      }
-  return { ...sheet, cells };
-}
-
 const lookOf = (run: Run) =>
   JSON.stringify(
     Object.entries(run)

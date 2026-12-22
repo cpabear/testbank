@@ -41,7 +41,6 @@ import {
   normalizeFormula,
   colWidth,
   patchCell,
-  setCellValue,
   pasteClip,
   pasteText,
   renameSheet,
@@ -216,8 +215,6 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
   }) => {
     const cell = activeCell(session);
     if (sheet.protection && isLocked(sheet, cell.row, cell.col)) return setNotice(LOCKED);
-    const control = getCell(sheet, cell.row, cell.col)?.control;
-    if (control && control.kind !== "combo") return;
     const original = inputText(getCell(sheet, cell.row, cell.col));
     const text = options.text ?? original;
     const picked = options.select;
@@ -580,35 +577,16 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
       return commit(s, mapSheet(s.workbook, index, (each) => patchCell(each, held.cell.row, held.cell.col, { note })));
     });
   };
-  const pressControl = (cell: CellRef, item: number | null, box: DOMRect) => {
-    const control = getCell(sheet, cell.row, cell.col)?.control;
-    if (!control) {
-      // A cell held to a list offers its entries.
-      const rule = validationAt(sheet, cell.row, cell.col);
-      if (rule?.kind !== "list") return;
-      const read = { value: (row: number, col: number) => calc.value(session.active, row, col), compute: (formula: string, row: number, col: number) => calc.compute(session.active, row, col, formula) };
-      setMenu({
-        label: "Choices",
-        place: { x: box.left - colWidth(sheet, cell.col) * zoom - 1, y: box.bottom + 1, flipY: box.top },
-        items: listItems(rule, read).map((each) => ({ label: each, onPick: () => update((s) => change(s, (target) => setCellInput(target, cell.row, cell.col, each))) })),
-      });
-      return;
-    }
-    const now = calc.value(session.active, cell.row, cell.col);
-    const put = (value: string | boolean | undefined) => update((s) => change(s, (each) => setCellValue(each, cell.row, cell.col, value)));
-    if (control.kind === "checkbox") put(now !== true);
-    else if (control.kind === "combo") {
-      setMenu({
-        label: "Choices",
-        place: { x: box.right - colWidth(sheet, cell.col) * zoom, y: box.bottom + 1, flipY: box.top },
-        items: control.items.map((each) => ({ label: each, onPick: () => update((s) => change(s, (target) => setCellInput(target, cell.row, cell.col, each))) })),
-      });
-    } else if (item !== null && control.kind === "checks") {
-      const chosen = typeof now === "string" && now !== "" ? now.split(",") : [];
-      const name = control.items[item];
-      const next = control.items.filter((each) => (each === name ? !chosen.includes(each) : chosen.includes(each)));
-      put(next.length > 0 ? next.join(",") : undefined);
-    } else if (item !== null && control.kind !== "button") put(now === control.items[item] && control.kind === "buttons" ? undefined : control.items[item]);
+  /** A cell held to a list offers its entries. */
+  const offerList = (cell: CellRef, box: DOMRect) => {
+    const rule = validationAt(sheet, cell.row, cell.col);
+    if (rule?.kind !== "list") return;
+    const read = { value: (row: number, col: number) => calc.value(session.active, row, col), compute: (formula: string, row: number, col: number) => calc.compute(session.active, row, col, formula) };
+    setMenu({
+      label: "Choices",
+      place: { x: box.left - colWidth(sheet, cell.col) * zoom - 1, y: box.bottom + 1, flipY: box.top },
+      items: listItems(rule, read).map((each) => ({ label: each, onPick: () => update((s) => change(s, (target) => setCellInput(target, cell.row, cell.col, each))) })),
+    });
   };
 
   // ---- Keys on the sheet --------------------------------------------------
@@ -699,12 +677,6 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
         // Turned off in the exam: double-click a cell to edit it.
         event.preventDefault();
         return;
-      case " ":
-        if (getCell(sheet, here.row, here.col)?.control?.kind === "checkbox") {
-          event.preventDefault();
-          return pressControl(here, null, event.currentTarget.getBoundingClientRect());
-        }
-        break;
       case "Escape":
         if (session.clip) {
           event.stopPropagation();
@@ -779,10 +751,7 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
           { label: "Format Comment...", onPick: () => api.open("formatComment") },
         ]
       : [{ label: "Insert Comment", onPick: () => writeNote(here) }];
-    const naming: MenuItem[] = [
-      { label: "Define Name...", onPick: () => api.open("newName") },
-      { label: "Tag...", onPick: () => api.open("tag", "cell") },
-    ];
+    const naming: MenuItem = { label: "Define Name...", onPick: () => api.open("newName") };
     const format: MenuItem = { label: "Format Cells...", onPick: () => api.open("formatCells") };
     const line: MenuItem = { kind: "separator" };
     const items: MenuItem[] =
@@ -800,23 +769,20 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
             format,
             line,
             { label: "Rich text...", onPick: () => api.open("richText") },
-            ...naming,
+            naming,
           ]
         : kind === "corner"
-          ? [{ label: "Clear Contents", onPick: () => run(clear("content")) }, line, { label: "Filter", onPick: () => run(filterByCell) }, sorting, line, ...comments, line, format, line, ...naming]
+          ? [{ label: "Clear Contents", onPick: () => run(clear("content")) }, line, { label: "Filter", onPick: () => run(filterByCell) }, sorting, line, ...comments, line, format, line, naming]
           : [
               { label: "Insert", onPick: () => run(insertLines(kind)) },
               { label: "Delete", onPick: () => run(deleteLines(kind)) },
               { label: "Clear Contents", onPick: () => run(clear("content")) },
               line,
               format,
-              { label: "Tag...", onPick: () => api.open("tag", "cell") },
               line,
               kind === "row" ? { label: "Row Height...", onPick: () => api.open("rowHeight") } : { label: "Column Width...", onPick: () => api.open("colWidth") },
               { label: "Hide", onPick: () => run(hide(kind, true)) },
               { label: "Unhide...", onPick: () => run(hide(kind, false)) },
-              line,
-              { label: "Headers...", onPick: () => api.open("headers") },
             ];
     setMenu({ items, place: { x, y }, label: "Cell commands" });
   };
@@ -834,13 +800,6 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
         { label: "Insert", onPick: () => update((s) => insertSheet(s, index)) },
         { label: "Delete", disabled: shown < 2, onPick: () => update((s) => deleteSheet(s, index)) },
         { label: "Move or Copy...", onPick: () => api.open("moveSheet", index) },
-        {
-          label: "SheetTab Position",
-          submenu: (["left", "right", "bottom", "top"] as const).map((side) => ({
-            label: side[0].toUpperCase() + side.slice(1),
-            onPick: () => update((s) => setView(s, { tabPosition: side })),
-          })),
-        },
         target.protection
           ? { label: "Unprotect Sheet", onPick: () => api.run((s) => change(s, (each) => ({ ...each, protection: null }))) }
           : { label: "Protect Sheet...", onPick: () => api.open("protect") },
@@ -867,7 +826,6 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
         },
         { label: "Hide", disabled: shown < 2, onPick: () => update((s) => hideSheet(s, index, true)) },
         { label: "Unhide...", disabled: sheets.every((each) => !each.hidden), onPick: () => api.open("unhideSheet") },
-        { label: "Tag...", onPick: () => api.open("tag", "sheet") },
       ],
     });
   };
@@ -911,13 +869,10 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
   const editingHere = edit && edit.sheetId === sheet.id ? edit.cell : null;
   const shownEntry = inputText(getCell(sheet, at.row, at.col));
 
-  const position = session.view.tabPosition;
-  const sheetTabs = session.view.tabStrip ? (
+  const sheetTabs = (
     <SheetTabs
-      side={position === "left" || position === "right"}
       sheets={session.workbook.sheets}
       active={session.active}
-      canAdd={session.view.newTab}
       renaming={renaming}
       onShow={(index) => {
         // A formula being typed can go on to point at another sheet.
@@ -942,7 +897,7 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
         else update((s) => commit(s, renameSheet(s.workbook, index, name)));
       }}
     />
-  ) : null;
+  );
 
   return (
     <div className="ss" onContextMenu={(event) => event.preventDefault()}>
@@ -993,8 +948,7 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
         }
       />
       <div className="ss-work">
-        <div className={`ss-body ss-body--${position}`}>
-          {position !== "bottom" && sheetTabs}
+        <div className="ss-body">
       <Grid
         ref={grid}
         session={session}
@@ -1022,7 +976,7 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
         }}
         onMenu={openMenu}
         onAutofit={(axis, index) => update(autofit(axis, calc, index))}
-        onControl={pressControl}
+        onPickList={offerList}
         noteEditing={noteAt && noteAt.sheetId === sheet.id ? noteAt.cell : null}
         onNoteDone={noteDone}
         onButton={(button, box) => {
@@ -1056,7 +1010,7 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
           onCut: (event) => onCopy(event, true),
           onPaste,
         }}
-        tabs={position === "bottom" ? sheetTabs : null}
+        tabs={sheetTabs}
         />
         </div>
         {session.view.selectionPane && <SelectionPane onClose={() => update((s) => setView(s, { selectionPane: false }))} />}

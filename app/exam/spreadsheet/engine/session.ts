@@ -33,15 +33,10 @@ export interface Selection {
 export interface ViewOptions {
   rowHeaders: boolean;
   colHeaders: boolean;
-  verticalLines: boolean;
-  horizontalLines: boolean;
-  tabStrip: boolean;
-  newTab: boolean;
+  gridlines: boolean;
   /** 1 is 100%. */
   zoom: number;
   showFormulas: boolean;
-  /** The side of the cells the sheet tabs stand on. */
-  tabPosition: "bottom" | "top" | "left" | "right";
   /** The pane that lists a sheet's shapes, pictures and charts. */
   selectionPane: boolean;
 }
@@ -79,13 +74,9 @@ const HOME: Selection = { anchor: { row: 0, col: 0 }, focus: { row: 0, col: 0 } 
 export const DEFAULT_VIEW: ViewOptions = {
   rowHeaders: true,
   colHeaders: true,
-  verticalLines: true,
-  horizontalLines: true,
-  tabStrip: true,
-  newTab: true,
+  gridlines: true,
   zoom: 1,
   showFormulas: false,
-  tabPosition: "bottom",
   selectionPane: false,
 };
 

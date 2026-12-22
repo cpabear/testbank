@@ -1,12 +1,11 @@
 /** Dialogs for defined names, rich text, tags and the sheet tab's commands, and the Selection pane. */
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { ReactNode } from "react";
 
 import { formatGeneral } from "../engine/format";
-import { absoluteRef, deleteName, nameProblem, runsOf, saveName, scopeLabel, setCellTags, setRuns, tidyRuns, visibleSheets } from "../engine/names";
-import { activeCell, activeSheet, change, commit, hideSheet, moveOrCopySheet, selectedRange, selectedRanges } from "../engine/session";
+import { absoluteRef, deleteName, nameProblem, runsOf, saveName, scopeLabel, setRuns, tidyRuns, visibleSheets } from "../engine/names";
+import { activeCell, activeSheet, change, commit, hideSheet, moveOrCopySheet, selectedRange } from "../engine/session";
 import { CellError } from "../engine/values";
-import { getCell, mapSheet, mergeAt } from "../engine/workbook";
+import { getCell, mergeAt } from "../engine/workbook";
 import type { DefinedName, Run } from "../engine/workbook";
 import type { SheetApi } from "./api";
 import { Buttons, Dialog } from "./dialogs";
@@ -15,7 +14,7 @@ import { FONT_NAMES, FONT_SIZES, runCss } from "./measure";
 import { Menu } from "./Menu";
 import { Palette } from "./Palette";
 
-function OkCancel({ onCancel, children }: { onCancel: () => void; children?: ReactNode }) {
+function OkCancel({ onCancel }: { onCancel: () => void }) {
   return (
     <>
       <button type="submit" className="ss-button ss-button--primary">
@@ -24,7 +23,6 @@ function OkCancel({ onCancel, children }: { onCancel: () => void; children?: Rea
       <button type="button" className="ss-button" onClick={onCancel}>
         Cancel
       </button>
-      {children}
     </>
   );
 }
@@ -452,47 +450,6 @@ export function RichTextDialog({ api }: { api: SheetApi }) {
           ]}
         />
       )}
-    </Dialog>
-  );
-}
-
-// ---- Tags -----------------------------------------------------------------
-
-export function TagDialog({ api, arg }: { api: SheetApi; arg: unknown }) {
-  const { session } = api;
-  const ofSheet = arg === "sheet";
-  const sheet = activeSheet(session);
-  const at = activeCell(session);
-  const [tag, setTag] = useState((ofSheet ? sheet.tag : getCell(sheet, at.row, at.col)?.tag) ?? "");
-  const save = (text: string) => {
-    api.run((s) =>
-      ofSheet
-        ? commit(s, mapSheet(s.workbook, s.active, (each) => ({ ...each, tag: text === "" ? undefined : text })))
-        : change(s, (each) => setCellTags(each, selectedRanges(s), text)),
-    );
-    api.close();
-  };
-  return (
-    <Dialog title={ofSheet ? "Sheet Tag Dialog" : "Cell Tag Dialog"} className="ss-dialog--tag" onClose={api.close}>
-      <form
-        className="ss-dialog__body ss-form"
-        onSubmit={(event) => {
-          event.preventDefault();
-          save(tag);
-        }}
-      >
-        <label>
-          <span>Tag:</span>
-          <input data-first value={tag} onChange={(event) => setTag(event.currentTarget.value)} />
-        </label>
-        <Buttons>
-          <OkCancel onCancel={api.close}>
-            <button type="button" className="ss-button" onClick={() => save("")}>
-              Clear
-            </button>
-          </OkCancel>
-        </Buttons>
-      </form>
     </Dialog>
   );
 }

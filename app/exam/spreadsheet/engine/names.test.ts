@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Calc } from "./evaluate";
-import { absoluteRef, copySheet, deleteName, moveSheetBefore, nameProblem, runsOf, saveName, scopeLabel, setCellTags, setRuns, setSheetHidden, tidyRuns, visibleSheets } from "./names";
+import { absoluteRef, copySheet, deleteName, moveSheetBefore, nameProblem, runsOf, saveName, scopeLabel, setRuns, setSheetHidden, tidyRuns, visibleSheets } from "./names";
 import { deleteSheet, hideSheet, moveOrCopySheet, newSession, showSheet } from "./session";
 import { addSheet, changeLines, getCell, mapSheet, newWorkbook, removeSheet, renameSheet, setCellInput } from "./workbook";
 import type { Workbook } from "./workbook";
@@ -112,17 +112,8 @@ describe("sheet tab commands", () => {
   });
 });
 
-describe("tags and rich text", () => {
+describe("rich text", () => {
   const sheet = () => setCellInput(newWorkbook().sheets[0], 0, 0, "Total due");
-
-  it("tags a range and clears it again without leaving empty cells behind", () => {
-    const tagged = setCellTags(sheet(), [{ top: 0, left: 0, bottom: 1, right: 1 }], "review");
-    expect(getCell(tagged, 1, 1)?.tag).toBe("review");
-    expect(getCell(tagged, 0, 0)).toMatchObject({ value: "Total due", tag: "review" });
-    const cleared = setCellTags(tagged, [{ top: 0, left: 0, bottom: 1, right: 1 }], "");
-    expect(Object.keys(cleared.cells)).toEqual(Object.keys(sheet().cells));
-    expect(getCell(cleared, 0, 0)?.tag).toBeUndefined();
-  });
 
   it("joins runs that look alike and drops empty ones", () => {
     expect(tidyRuns([{ text: "To" }, { text: "tal", bold: false }, { text: "" }, { text: " due", bold: true }, { text: "!", bold: true }])).toEqual([

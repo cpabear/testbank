@@ -46,11 +46,9 @@ import {
   stepIndent,
   toggleStyle,
   toggleUnderline,
-  setControl,
   setLocked,
 } from "./commands";
 import type { Command } from "./commands";
-import { CONTROL_NAMES } from "./moredialogs";
 import { groupCommand, splitSource, wholeAxis } from "./datadialogs";
 import { autoOutline, clearOutline, setDetail } from "../engine/outline";
 import { zoomToSelection } from "./dialogs";
@@ -284,7 +282,7 @@ const SUMS = [
   ["Min", "MIN"],
 ] as const;
 
-type Toggle = "rowHeaders" | "colHeaders" | "verticalLines" | "horizontalLines" | "tabStrip" | "newTab";
+type Toggle = "rowHeaders" | "colHeaders" | "gridlines";
 
 export function Ribbon({ api }: { api: SheetApi }) {
   const { session, calc, run } = api;
@@ -358,14 +356,6 @@ export function Ribbon({ api }: { api: SheetApi }) {
     run((s) => {
       const frozen = change(s, (current) => ({ ...current, frozenRows: rows, frozenCols: cols }));
       return scrollTo(frozen, rows, cols);
-    });
-  /** Holds the last rows or columns in place; the view stays where it is, short of them. */
-  const freezeEnd = (lines: { frozenEndRows?: number; frozenEndCols?: number }) =>
-    run((s) => {
-      const frozen = change(s, (current) => ({ ...current, ...lines }));
-      const now = activeSheet(frozen);
-      const view = scrollOf(frozen);
-      return scrollTo(frozen, Math.min(view.row, now.rows - now.frozenEndRows - 1), Math.min(view.col, now.cols - now.frozenEndCols - 1));
     });
   const palette = (none: string, now: string | undefined, pick: (color: string | undefined) => CellStyle) => (): MenuItem[] => [
     {
@@ -684,23 +674,6 @@ export function Ribbon({ api }: { api: SheetApi }) {
             },
           ]}
         />
-        <BigDrop
-          title="Cell Editors"
-          label="Cell Editors"
-          icon={icon.cellEditors}
-          items={() => [
-            {
-              label: "Cell Type",
-              submenu: [
-                ...(["button", "checkbox", "combo"] as const).map((kind) => ({ label: CONTROL_NAMES[kind], onPick: () => api.open("cellType", kind) })),
-                { kind: "separator" as const },
-                ...(["checks", "radios", "buttons"] as const).map((kind) => ({ label: CONTROL_NAMES[kind], onPick: () => api.open("cellType", kind) })),
-                { kind: "separator" as const },
-                { label: "Clear CellType", onPick: () => run(setControl(undefined)) },
-              ],
-            },
-          ]}
-        />
       </Group>
 
       <Group label="Cells">
@@ -749,7 +722,6 @@ export function Ribbon({ api }: { api: SheetApi }) {
             { label: "Unhide Rows", onPick: () => run(hide("row", false)) },
             { label: "Unhide Columns", onPick: () => run(hide("col", false)) },
             { kind: "separator" },
-            { label: "Headers...", onPick: () => api.open("headers") },
             sheet.protection
               ? { label: "Unprotect Sheet", onPick: () => run((s) => change(s, (each) => ({ ...each, protection: null }))) }
               : { label: "Protect Sheet...", onPick: () => api.open("protect") },
@@ -1031,16 +1003,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
           <div className="ss-row">{check("Column Header", "Show or hide the column headers", "colHeaders")}</div>
         </div>
         <div className="ss-rows">
-          <div className="ss-row">
-            {check("Vertical Gridline", "Show or hide the vertical gridlines", "verticalLines")}
-          </div>
-          <div className="ss-row">
-            {check("Horizontal Gridline", "Show or hide the horizontal gridlines", "horizontalLines")}
-          </div>
-        </div>
-        <div className="ss-rows">
-          <div className="ss-row">{check("TabStrip", "Show or hide the sheet tabs", "tabStrip")}</div>
-          <div className="ss-row">{check("NewTab", "Show or hide the new sheet button", "newTab")}</div>
+          <div className="ss-row">{check("Gridlines", "Show or hide the gridlines", "gridlines")}</div>
         </div>
       </Group>
       <Group label="Zoom">
@@ -1066,8 +1029,6 @@ export function Ribbon({ api }: { api: SheetApi }) {
             },
             { label: "Freeze Top Row", onPick: () => freeze(1, 0) },
             { label: "Freeze First Column", onPick: () => freeze(0, 1) },
-            { label: "Freeze Bottom Row", onPick: () => freezeEnd({ frozenEndRows: 1 }) },
-            { label: "Freeze Last Column", onPick: () => freezeEnd({ frozenEndCols: 1 }) },
           ]}
         />
         <BigButton
@@ -1078,7 +1039,7 @@ export function Ribbon({ api }: { api: SheetApi }) {
             run((s) => {
               const was = activeSheet(s);
               const view = scrollOf(s);
-              const next = change(s, (current) => ({ ...current, frozenRows: 0, frozenCols: 0, frozenEndRows: 0, frozenEndCols: 0 }));
+              const next = change(s, (current) => ({ ...current, frozenRows: 0, frozenCols: 0 }));
               // Lines that were held at the top or left stay in view once they are let go.
               return next === s ? s : scrollTo(next, view.row <= was.frozenRows ? 0 : view.row, view.col <= was.frozenCols ? 0 : view.col);
             })

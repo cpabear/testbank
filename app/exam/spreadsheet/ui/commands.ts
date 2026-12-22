@@ -48,7 +48,7 @@ import {
   updateStyles,
   usedRange,
 } from "../engine/workbook";
-import type { BorderKind, Cell, CellStyle, Control, FillChoice, Note, Protection, SeriesOptions, Sheet, SortKey, Workbook } from "../engine/workbook";
+import type { BorderKind, Cell, CellStyle, FillChoice, Note, Protection, SeriesOptions, Sheet, SortKey, Workbook } from "../engine/workbook";
 import { needing } from "../engine/protection";
 import { DEFAULT_FONT_SIZE, DEFAULT_ROW_HEIGHT } from "../engine/workbook";
 import { CELL_PADDING, shownWidth } from "./display";
@@ -162,7 +162,7 @@ export const clear =
   (session) =>
     overSelection(session, (sheet, range) => clearRange(sheet, range, what));
 
-/** Changes the active cell alone: its comment, its control, its tag. */
+/** Changes the active cell alone, such as its comment. */
 export const patchActive =
   (patch: Partial<Cell>): Command =>
   (session) => {
@@ -171,20 +171,6 @@ export const patchActive =
   };
 
 export const setNote = (note: Note | undefined): Command => patchActive({ note });
-
-/** Puts a control in every selected cell, or with none takes the controls away. */
-export const setControl =
-  (control: Control | undefined): Command =>
-  (session) =>
-    overSelection(session, (sheet, range) => {
-      let next = sheet;
-      for (let row = range.top; row <= range.bottom; row += 1) {
-        for (let col = range.left; col <= range.right; col += 1) {
-          if (control || getCell(next, row, col)?.control) next = patchCell(next, row, col, { control });
-        }
-      }
-      return next;
-    });
 
 /** Locks or unlocks the selected cells; it matters once the sheet is protected. */
 export const setLocked =

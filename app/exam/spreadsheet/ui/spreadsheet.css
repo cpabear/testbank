@@ -2607,107 +2607,12 @@
   pointer-events: none;
 }
 
-.ss-text--ctl {
-  align-items: stretch;
-  padding: 1px;
-  overflow: hidden;
-}
-
-.ss-ctl {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: 4px;
-  min-width: 0;
-  cursor: default;
-}
-
-.ss-ctl[data-role],
-.ss-ctl [data-role] {
-  pointer-events: auto;
-}
-
-.ss-ctl--button {
-  justify-content: center;
-  border: 1px solid #a6a6a6;
-  border-radius: 2px;
-  background: #e6e6e6;
-}
-
-.ss-ctl--button:active,
-.ss-ctl__toggle:active {
-  background: #cfcfcf;
-}
-
-.ss-ctl--check {
-  padding-left: 2px;
-}
-
-.ss-ctl--list {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1px;
-  padding-left: 2px;
-}
-
-.ss-ctl--list.ss-ctl--across {
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px 8px;
-}
-
-.ss-ctl__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.ss-ctl__toggle {
-  padding: 0 7px;
-  border: 1px solid #a6a6a6;
-  border-radius: 2px;
-  background: #f1f1f1;
-}
-
-.ss-ctl__toggle--on {
-  border-color: var(--ss-accent);
-  background: #cfe8dc;
-}
-
-.ss-ctl__box {
-  flex: none;
-  box-sizing: border-box;
-  width: 12px;
-  height: 12px;
-  border: 1px solid #6b6b6b;
-  background: #fff;
-}
-
-.ss-ctl__box--round {
-  border-radius: 50%;
-}
-
-.ss-ctl__box--on {
-  background: #fff
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5.2l2.4 2.4 4.6-5.2' fill='none' stroke='%230e6a86' stroke-width='1.6'/%3E%3C/svg%3E")
-    center / 10px no-repeat;
-}
-
-.ss-ctl__box--round.ss-ctl__box--on {
-  background: radial-gradient(circle, var(--ss-accent) 0 3px, #fff 3.5px);
-}
-
 .ss-dialog--special {
   width: 350px;
 }
 
 .ss-dialog--protect {
   width: 270px;
-}
-
-.ss-dialog--headers {
-  width: 300px;
 }
 
 .ss-special {
@@ -2742,10 +2647,6 @@
 
 .ss-form .ss-protect .ss-check {
   margin-bottom: 5px;
-}
-
-.ss-dialog--headers .ss-fc__tabs {
-  margin-bottom: 10px;
 }
 
 .ss-form .ss-form__tall {
@@ -3296,7 +3197,7 @@
   outline: none;
 }
 
-/* ---- Names, rich text, tags and the sheet tab's commands ---------------- */
+/* ---- Names, rich text and the sheet tab's commands ---------------------- */
 
 .ss-work {
   display: flex;
@@ -3312,78 +3213,8 @@
   min-height: 0;
 }
 
-.ss-body--left {
-  flex-direction: row;
-}
-
-.ss-body--right {
-  flex-direction: row-reverse;
-}
-
 .ss-body > .ss-grid {
   min-width: 0;
-}
-
-.ss-body > .ss-tabs {
-  flex: none;
-  border-top: 1px solid var(--ss-edge);
-  background: #f6f6f6;
-}
-
-.ss-body--top > .ss-tabs {
-  height: 26px;
-}
-
-.ss-body--top > .ss-tabs::after {
-  display: none;
-}
-
-.ss .ss-body--top .ss-tab {
-  margin-top: 1px;
-  border-top-color: transparent;
-  border-bottom: 0;
-}
-
-.ss-tabs--side {
-  flex-direction: column;
-  width: 112px;
-  min-width: 0;
-  padding: 6px 0 0;
-}
-
-.ss-body--left > .ss-tabs--side {
-  border-right: 1px solid #c1c1c1;
-}
-
-.ss-body--right > .ss-tabs--side {
-  border-left: 1px solid #c1c1c1;
-}
-
-.ss-tabs--side::after {
-  display: none;
-}
-
-.ss-tabs--side .ss-tabs__strip {
-  flex-direction: column;
-  margin-left: 0;
-  overflow-y: auto;
-}
-
-.ss .ss-tabs--side .ss-tab {
-  width: 100%;
-  margin-top: 0;
-  border: 0;
-  text-align: left;
-}
-
-.ss .ss-tabs--side .ss-tab--on {
-  box-shadow: inset 3px 0 var(--ss-accent);
-}
-
-.ss .ss-tabs--side .ss-tabs__add {
-  align-self: flex-start;
-  height: 26px;
-  margin: 2px 0 0 4px;
 }
 
 /* A colored tab is filled with its color; in front it keeps a band of it. */
@@ -3401,10 +3232,6 @@
   background: linear-gradient(#fff 35%, var(--ss-tab-color) 190%);
   box-shadow: inset 0 -3px var(--ss-tab-color);
   color: #222;
-}
-
-.ss .ss-tabs--side .ss-tab--colored.ss-tab--on {
-  box-shadow: inset 4px 0 var(--ss-tab-color);
 }
 
 /* The Selection pane, docked beside the cells. */
@@ -3627,20 +3454,7 @@
   padding: 10px 0 10px;
 }
 
-/* Tags, Move or Copy, Unhide. */
-.ss-dialog--tag {
-  width: 336px;
-}
-
-.ss-form .ss-dialog--tag label > span:first-child,
-.ss-dialog--tag .ss-form label > span:first-child {
-  min-width: 34px;
-}
-
-.ss-dialog--tag .ss-button {
-  min-width: 70px;
-}
-
+/* Move or Copy, Unhide. */
 .ss-dialog--movesheet {
   width: 330px;
 }

@@ -4,9 +4,9 @@ import type { CustomFilterArg, TopFilterArg } from "./FilterPanel";
 import { FormatCellsDialog } from "./FormatCells";
 import type { FormatTab } from "./FormatCells";
 import { FunctionArgumentsDialog } from "./FunctionArguments";
-import { CellTypeDialog, CommentDialog, GoToSpecialDialog, HeadersDialog, ProtectDialog } from "./moredialogs";
+import { CommentDialog, GoToSpecialDialog, ProtectDialog } from "./moredialogs";
 import { GroupDialog, OutlineSettingsDialog, SeriesDialog, SubtotalDialog, TextToColumnsDialog, ValidationDialog } from "./datadialogs";
-import { MoveOrCopyDialog, NameManagerDialog, NewNameDialog, RichTextDialog, TagDialog, UnhideSheetDialog } from "./namedialogs";
+import { MoveOrCopyDialog, NameManagerDialog, NewNameDialog, RichTextDialog, UnhideSheetDialog } from "./namedialogs";
 import { ColorsDialog } from "./Palette";
 import { NewRuleDialog, QuickRuleDialog, RulesManagerDialog } from "./rules";
 import { CustomFilterDialog, TableRangeDialog, TopFilterDialog } from "./tabledialogs";
@@ -33,12 +33,8 @@ export function AllDialogs({ name, arg, api }: { name: DialogName | null; arg?: 
       return <GoToSpecialDialog api={api} />;
     case "protect":
       return <ProtectDialog api={api} />;
-    case "headers":
-      return <HeadersDialog api={api} />;
     case "formatComment":
       return <CommentDialog api={api} />;
-    case "cellType":
-      return <CellTypeDialog key={String(arg)} api={api} arg={arg} />;
     case "quickRule":
       return <QuickRuleDialog key={String(arg)} api={api} arg={arg} />;
     case "newRule":
@@ -63,8 +59,6 @@ export function AllDialogs({ name, arg, api }: { name: DialogName | null; arg?: 
       return <NewNameDialog api={api} arg={arg} />;
     case "richText":
       return <RichTextDialog api={api} />;
-    case "tag":
-      return <TagDialog key={String(arg)} api={api} arg={arg} />;
     case "moveSheet":
       return <MoveOrCopyDialog api={api} arg={arg} />;
     case "unhideSheet":

@@ -39,6 +39,10 @@ Earlier passes: [aicpa-sample-audit.md](aicpa-sample-audit.md) (December 10) and
 
 Two things in S5 are the exam's oddities, copied on purpose: 12/30, 1/30 goes on to 3/2 before 3/30, and "Item 1" filled upward gives Item 0, then Item 1 again. Fill > Series with AutoFill follows the same rules, so a single 5 now goes on 6, 7, 8 there, as in the exam.
 
+### Removed on purpose
+
+The exam has these and the app no longer does, because scratch work has little use for them: Cell Editors, Freeze Bottom Row and Freeze Last Column, the Headers dialog, Tag, SheetTab Position, and the TabStrip and NewTab switches. One Gridlines switch replaces the separate vertical and horizontal ones.
+
 ---
 
 ## 1. Calculator

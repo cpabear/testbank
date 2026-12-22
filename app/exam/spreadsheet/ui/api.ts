@@ -25,9 +25,7 @@ export type DialogName =
   | "moreColors"
   | "goToSpecial"
   | "protect"
-  | "headers"
   | "formatComment"
-  | "cellType"
   | "quickRule"
   | "newRule"
   | "manageRules"
@@ -39,7 +37,6 @@ export type DialogName =
   | "names"
   | "newName"
   | "richText"
-  | "tag"
   | "moveSheet"
   | "unhideSheet";
 

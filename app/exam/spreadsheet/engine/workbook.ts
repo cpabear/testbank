@@ -125,22 +125,12 @@ export interface Run {
   script?: "super" | "sub";
 }
 
-/** A control that stands in a cell and sets its value. */
-export type Control =
-  | { kind: "button"; text: string }
-  | { kind: "checkbox"; caption: string }
-  | { kind: "combo"; items: string[] }
-  | { kind: "checks" | "radios" | "buttons"; items: string[]; across: boolean };
-
 /** A cell holds a typed value or a formula (without its "="), never both. */
 export interface Cell {
   value?: number | string | boolean;
   formula?: string;
   style?: CellStyle;
   note?: Note;
-  /** Free text kept with the cell; it shows nowhere on the sheet. */
-  tag?: string;
-  control?: Control;
   /** How the text value is dressed, stretch by stretch. */
   runs?: Run[];
 }
@@ -338,16 +328,6 @@ export interface Protection {
   formatCols: boolean;
 }
 
-/** How one row or column heading has been dressed. */
-export interface Heading {
-  text?: string;
-  fill?: string;
-  color?: string;
-  bold?: boolean;
-  italic?: boolean;
-  align?: "left" | "center" | "right";
-}
-
 /** A name that stands for a formula, most often a reference. */
 export interface DefinedName {
   name: string;
@@ -373,9 +353,6 @@ export interface Sheet {
   merges: Range[];
   frozenRows: number;
   frozenCols: number;
-  /** Rows and columns held in place at the far edges. */
-  frozenEndRows: number;
-  frozenEndCols: number;
   filter: AutoFilter | null;
   /** Rows a filter has put out of sight. */
   filteredRows: Record<number, true>;
@@ -386,10 +363,7 @@ export interface Sheet {
   circled: boolean;
   outline: Outline;
   protection: Protection | null;
-  rowHeadings: Record<number, Heading>;
-  colHeadings: Record<number, Heading>;
   tabColor?: string;
-  tag?: string;
   hidden?: boolean;
 }
 
@@ -419,8 +393,6 @@ export function newSheet(id: number, name: string): Sheet {
     merges: [],
     frozenRows: 0,
     frozenCols: 0,
-    frozenEndRows: 0,
-    frozenEndCols: 0,
     filter: null,
     filteredRows: {},
     tables: [],
@@ -429,8 +401,6 @@ export function newSheet(id: number, name: string): Sheet {
     circled: false,
     outline: { rows: [], cols: [], below: true, right: true, showRows: true, showCols: true },
     protection: null,
-    rowHeadings: {},
-    colHeadings: {},
   };
 }
 
@@ -495,8 +465,6 @@ function tidy(cell: Cell): Cell | undefined {
   else if (cell.value !== undefined) out.value = cell.value;
   if (style) out.style = style;
   if (cell.note) out.note = cell.note;
-  if (cell.tag) out.tag = cell.tag;
-  if (cell.control) out.control = cell.control;
   // Dressed text is only as good as the text it dresses.
   if (cell.runs && typeof out.value === "string" && cell.runs.map((run) => run.text).join("") === out.value) {
     out.runs = cell.runs;
@@ -506,7 +474,7 @@ function tidy(cell: Cell): Cell | undefined {
 
 /** What stays with a cell when something new is typed into it. */
 function keepsakes(cell: Cell | undefined): Cell {
-  return cell ? { note: cell.note, tag: cell.tag, control: cell.control } : {};
+  return cell ? { note: cell.note } : {};
 }
 
 function put(cells: Record<string, Cell>, row: number, col: number, cell: Cell | undefined) {
@@ -670,7 +638,7 @@ export function setCellValue(sheet: Sheet, row: number, col: number, value: Cell
   return { ...sheet, cells };
 }
 
-/** Changes what a cell carries besides its value: a note, a tag, a control. */
+/** Changes what a cell carries besides its value, such as its note. */
 export function patchCell(sheet: Sheet, row: number, col: number, patch: Partial<Cell>): Sheet {
   if (!inSheet(sheet, row, col)) return sheet;
   const cells = { ...sheet.cells };
@@ -1010,7 +978,6 @@ export function changeLines(workbook: Workbook, sheetIndex: number, axis: Axis, 
   const sizes = axis === "row" ? "rowHeights" : "colWidths";
   const hidden = axis === "row" ? "hiddenRows" : "hiddenCols";
   const frozen = axis === "row" ? "frozenRows" : "frozenCols";
-  const headings = axis === "row" ? "rowHeadings" : "colHeadings";
   const carried = (range: Range) => moveRange(range, axis, index, count);
   const movedAll = (ranges: Range[]) => ranges.map(carried).filter((range): range is Range => range !== null);
   const groups = (list: Group[]): Group[] =>
@@ -1025,7 +992,6 @@ export function changeLines(workbook: Workbook, sheetIndex: number, axis: Axis, 
     [axis === "row" ? "rows" : "cols"]: length + count,
     [sizes]: moveKeys(sheet[sizes], index, count),
     [hidden]: moveKeys(sheet[hidden], index, count),
-    [headings]: moveKeys(sheet[headings], index, count),
     [frozen]: Math.min(sheet[frozen], length + count - 1),
     merges: sheet.merges
       .map((merge) => moveRange(merge, axis, index, count))

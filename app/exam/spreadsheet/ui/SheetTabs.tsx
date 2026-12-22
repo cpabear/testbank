@@ -7,9 +7,6 @@ import { chrome } from "./icons";
 interface SheetTabsProps {
   sheets: Sheet[];
   active: number;
-  canAdd: boolean;
-  /** Tabs stacked at the left or right of the cells rather than in a row. */
-  side?: boolean;
   /** The sheet whose name is being typed over, if any. */
   renaming: number | null;
   onShow: (index: number) => void;
@@ -67,19 +64,15 @@ export function SheetTabs(props: SheetTabsProps) {
   };
 
   return (
-    <div className={`ss-tabs${props.side ? " ss-tabs--side" : ""}`} onMouseDown={(event) => {
+    <div className="ss-tabs" onMouseDown={(event) => {
       if (!(event.target as HTMLElement).closest("input")) event.preventDefault();
     }}>
-      {!props.side && (
-        <>
-          <button type="button" className="ss-tabs__arrow" aria-label="Scroll to earlier sheets" disabled={!edges.left} onClick={() => scroll(-90)}>
-            {chrome.earlierSheets}
-          </button>
-          <button type="button" className="ss-tabs__arrow" aria-label="Scroll to later sheets" disabled={!edges.right} onClick={() => scroll(90)}>
-            {chrome.laterSheets}
-          </button>
-        </>
-      )}
+      <button type="button" className="ss-tabs__arrow" aria-label="Scroll to earlier sheets" disabled={!edges.left} onClick={() => scroll(-90)}>
+        {chrome.earlierSheets}
+      </button>
+      <button type="button" className="ss-tabs__arrow" aria-label="Scroll to later sheets" disabled={!edges.right} onClick={() => scroll(90)}>
+        {chrome.laterSheets}
+      </button>
       <div ref={strip} className="ss-tabs__strip" role="tablist" aria-label="Sheets" onScroll={measure}>
         {props.sheets.map((sheet, index) =>
           sheet.hidden ? null : props.renaming === index ? (
@@ -120,11 +113,9 @@ export function SheetTabs(props: SheetTabsProps) {
           ),
         )}
       </div>
-      {props.canAdd && (
-        <button type="button" className="ss-tabs__add" aria-label="New sheet" title="New sheet" onClick={props.onAdd}>
-          {chrome.addSheet}
-        </button>
-      )}
+      <button type="button" className="ss-tabs__add" aria-label="New sheet" title="New sheet" onClick={props.onAdd}>
+        {chrome.addSheet}
+      </button>
     </div>
   );
 }

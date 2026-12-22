@@ -60,16 +60,24 @@ Not here yet: saved progress, accounts, and simulations that are answered with
 research in the authoritative literature.
 
 The spreadsheet has nearly every command the sample test's spreadsheet shows.
-These are not here:
+These were left out on purpose, because scratch work on the exam has little use
+for them:
+
+- Cell Editors, which puts buttons, check boxes and lists in cells, and the
+  cell styles that set a cell type.
+- Freeze Bottom Row and Freeze Last Column.
+- The Headers dialog, tags, SheetTab Position, and the TabStrip and NewTab
+  switches.
+- Separate switches for vertical and horizontal gridlines: one switch, Gridlines,
+  does both.
+
+These are not here either:
 
 - Format Table's New Table Style, and Cell Styles' New Cell Style and Manage
   Cell States.
-- The cell styles that set a cell type (Color, DateTime, Time, Calculator,
-  Month, Slider, OKCancel and Clear), and the Range Template cell type.
 
 A few do less than the sample's:
 
-- The Header Cells dialog sets six properties of a heading, not the full list.
 - The Padding tab of Format Cells has no label margins.
 - A conditional format on a cell's state knows hover, active, selected and
   read-only.
@@ -92,7 +100,7 @@ The page never asks the browser for full screen.
 
 ## The spreadsheet's look
 
-The spreadsheet keeps the exam's layout: every command is on the same tab, in
+The spreadsheet keeps the exam's layout: every command it has is on the same tab, in
 the same group and in the same order, and does the same thing. Only its look is
 its own: [Lucide](https://lucide.dev) icons with a few drawn to match, slate
 text, a teal accent for the selection, headings and tabs, a deep teal status
