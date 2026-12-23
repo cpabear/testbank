@@ -309,7 +309,8 @@ const TOPICS: Topic[] = [
           </li>
           <li>
             Ctrl+C, Ctrl+X and Ctrl+V copy, cut and paste; Ctrl+Z and Ctrl+Y
-            undo and redo.
+            undo and redo. In the AICPA sample test, adding or deleting a sheet cannot be undone
+            as it can here, so look through a sheet before you delete it.
           </li>
           <li>
             When you paste from an exhibit, check that everything you selected has come across. If
@@ -375,9 +376,10 @@ const TOPICS: Topic[] = [
             not sorted unless it is in a table.
           </li>
           <li>
-            To name a range, select it, right-click and choose Define Name. Use the name in a
-            formula, as in =SUM(Sales). Name Manager, on the Formulas tab, lists the names you
-            have defined.
+            To name a range, select it, type the name in the box at the left of the formula bar
+            and press Enter, or right-click and choose Define Name. Use the name in a formula, as
+            in =SUM(Sales). Typing a name you have defined, or a cell such as D7, in that box goes
+            there. Name Manager, on the Formulas tab, lists your names.
           </li>
           <li>
             A cell showing ####### is too narrow for its number. Widen the column by dragging the

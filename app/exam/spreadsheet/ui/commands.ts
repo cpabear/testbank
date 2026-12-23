@@ -2,11 +2,12 @@
  * What the ribbon, the menus and the keyboard do to a spreadsheet: each takes
  * the session as it is and returns the session as it should be.
  */
-import { cellName, isSingleCell, rangeCols, rangeContains, rangeName, rangeRows, rangesIntersect } from "../engine/address";
+import { cellName, isSingleCell, parseRangeName, rangeCols, rangeContains, rangeName, rangeRows, rangesIntersect } from "../engine/address";
 import type { CellRef, Range } from "../engine/address";
 import { Calc } from "../engine/evaluate";
 import { refilter, tableBody } from "../engine/filters";
 import { FORMATS, changeDecimals, isGeneral } from "../engine/format";
+import { absoluteRef, findName, nameProblem, namedCells, saveName } from "../engine/names";
 import {
   activeCell,
   activeSheet,
@@ -17,12 +18,14 @@ import {
   selectedRange,
   selectedRanges,
   selectionOf,
+  showSheet,
   undo,
 } from "../engine/session";
 import type { Session } from "../engine/session";
 import {
   applyBorders,
   changeLines,
+  clampRange,
   clearRange,
   colWidth,
   copyRange,
@@ -550,6 +553,27 @@ export function autoSum(session: Session, calc: Calc, name: string): { totals?: 
 }
 
 // ---- Getting about ------------------------------------------------------
+
+/**
+ * What typing in the name box does. Cells are gone to, or the last row where
+ * the sheet ends before them; so are those of a name already defined. Any
+ * other name is given to the selected cells. "TAX2024" is neither: it reads as
+ * a cell, in a column the sheet does not have.
+ */
+export function fromNameBox(session: Session, typed: string): { problem?: string; command?: Command } {
+  const sheet = activeSheet(session);
+  const range = parseRangeName(typed);
+  if (range && range.right < sheet.cols) return { command: (s) => selectRange(s, clampRange(sheet, range)) };
+  const known = findName(session.workbook, session.active, typed);
+  if (known) {
+    const cells = namedCells(session.workbook, session.active, known);
+    return cells ? { command: (s) => selectRange(showSheet(s, cells.sheet), cells.range) } : { problem: `${known.name} does not stand for cells on a sheet, so there is nowhere to go.` };
+  }
+  const selected = selectedRange(session);
+  const draft = { name: typed, formula: absoluteRef(sheet, selected, isOneCell(sheet, selected)) };
+  const problem = nameProblem(session.workbook, draft);
+  return problem ? { problem } : { command: (s) => commit(s, saveName(s.workbook, draft)) };
+}
 
 /** What the name box shows for a selection while it is being dragged out. */
 export function sizeLabel(range: Range): string {

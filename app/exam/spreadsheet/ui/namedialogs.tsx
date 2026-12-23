@@ -5,9 +5,10 @@ import { formatGeneral } from "../engine/format";
 import { absoluteRef, deleteName, nameProblem, runsOf, saveName, scopeLabel, setRuns, tidyRuns, visibleSheets } from "../engine/names";
 import { activeCell, activeSheet, change, commit, hideSheet, moveOrCopySheet, selectedRange } from "../engine/session";
 import { CellError } from "../engine/values";
-import { getCell, mergeAt } from "../engine/workbook";
+import { getCell } from "../engine/workbook";
 import type { DefinedName, Run } from "../engine/workbook";
 import type { SheetApi } from "./api";
+import { isOneCell } from "./commands";
 import { Buttons, Dialog } from "./dialogs";
 import { shownText } from "./display";
 import { FONT_NAMES, FONT_SIZES, runCss } from "./measure";
@@ -137,9 +138,7 @@ export function NewNameDialog({ api, arg }: { api: SheetApi; arg: unknown }) {
   const [draft, setDraft] = useState<DefinedName>(() => {
     if (edit) return { ...edit, formula: `=${edit.formula}` };
     const range = selectedRange(session);
-    const merged = mergeAt(sheet, range.top, range.left);
-    const single = (range.top === range.bottom && range.left === range.right) || (!!merged && merged.bottom === range.bottom && merged.right === range.right);
-    return { name: "", formula: `=${absoluteRef(sheet, range, single)}` };
+    return { name: "", formula: `=${absoluteRef(sheet, range, isOneCell(sheet, range))}` };
   });
   const leave = () => (back ? api.open("names") : api.close());
   return (

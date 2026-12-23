@@ -410,7 +410,8 @@ function CellsDialog({ api, inserting }: { api: SheetApi; inserting: boolean }) 
   const choices = inserting
     ? (["Shift cells right", "Shift cells down", "Entire row", "Entire column"] as const)
     : (["Shift cells left", "Shift cells up", "Entire row", "Entire column"] as const);
-  const [choice, setChoice] = useState(1);
+  // The exam starts on "Shift cells down" and "Shift cells left".
+  const [choice, setChoice] = useState(inserting ? 1 : 0);
   const submit = (event: FormEvent) => {
     event.preventDefault();
     if (choice === 2) api.run(inserting ? insertLines("row") : deleteLines("row"));

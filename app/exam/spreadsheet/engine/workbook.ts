@@ -15,6 +15,7 @@ import {
   renameSheetInFormula,
   restructureFormula,
   shiftFormula,
+  slipError,
 } from "./formula";
 import type { BlockMove, Node, StructureEdit } from "./formula";
 import { parseInPercentCell, parseInput, signedFormula } from "./input";
@@ -626,9 +627,10 @@ export function setCellInput(sheet: Sheet, row: number, col: number, text: strin
   } else if (signedFormula(text) && normalizeFormula(text) !== null) {
     // A leading sign makes a formula of what follows: "-A1", "+B2*2".
     next = { formula: normalizeFormula(text) as string };
-  } else if (signedFormula(text) && text.startsWith("-")) {
-    // A minus sign does so even when what follows cannot be read, as in the
-    // exam: "-1,234" comes to #VALUE! and "-$1,234" to #NAME?.
+  } else if (signedFormula(text) && (text.startsWith("-") || (typed && slipError(text) !== null))) {
+    // It does so with a slip in it too, as in the exam: "+1,234" comes to
+    // #VALUE! and "-$1,234" to #NAME?. A pasted "+ Depreciation expense" stays
+    // a label.
     next = { formula: text };
   } else {
     // An entry counts as written: only its own % makes it a percentage, even in

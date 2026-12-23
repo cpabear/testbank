@@ -3,11 +3,11 @@ import { describe, expect, it } from "vitest";
 import { cellName, parseCellName, parseKey, parseRangeName } from "../engine/address";
 import { Calc } from "../engine/evaluate";
 import { addTable } from "../engine/filters";
-import { activeSheet, change, newSession, select, selectRange, selectRanges, selectedRange, undo } from "../engine/session";
+import { activeSheet, change, insertSheet, newSession, select, selectRange, selectRanges, selectedRange, undo } from "../engine/session";
 import type { Session } from "../engine/session";
 import { getCell, setCellInput, setHidden, setStyle } from "../engine/workbook";
 import type { SortKey } from "../engine/workbook";
-import { autoSum, cutsMerge, dragFill, lastFill, moveCells, refill, sort, sortArea, usualFill } from "./commands";
+import { autoSum, cutsMerge, dragFill, fromNameBox, lastFill, moveCells, refill, sort, sortArea, usualFill } from "./commands";
 
 describe("the fill handle", () => {
   it("copies one cell with the fill handle and continues several, unless told otherwise", () => {
@@ -42,6 +42,49 @@ describe("the fill handle", () => {
     // Without its formatting, a date still reads as a date.
     const date = dragFill(one, to, "content")(start([[0, "1/31/2026"]]));
     expect(getCell(activeSheet(date), 1, 0)?.style?.format).toBe(getCell(activeSheet(date), 0, 0)?.style?.format);
+  });
+});
+
+describe("the name box", () => {
+  const selected = (session: Session) => ({ ...selectedRange(session), sheet: session.active });
+  const type = (session: Session, typed: string): Session => {
+    const { problem, command } = fromNameBox(session, typed);
+    expect(problem).toBeUndefined();
+    return command!(session);
+  };
+  const amounts = parseRangeName("B2:B6")!;
+
+  it("goes to cells, as near as the sheet reaches", () => {
+    const session = newSession();
+    expect(selected(type(session, "d7"))).toEqual({ ...parseRangeName("D7")!, sheet: 0 });
+    expect(selected(type(session, "$B$4:A2"))).toEqual({ ...parseRangeName("A2:B4")!, sheet: 0 });
+    expect(selected(type(session, "A999"))).toEqual({ ...parseRangeName("A200")!, sheet: 0 });
+  });
+
+  it("names the selected cells, and goes back to them by that name", () => {
+    let session = change(newSession(), (sheet) => [10, 20, 30, 1, 5].reduce((now, value, row) => setCellInput(now, row + 1, 1, String(value)), sheet));
+    session = type(selectRange(session, amounts), "Sales");
+    expect(session.workbook.names).toEqual([{ name: "Sales", formula: "Sheet1!$B$2:$B$6" }]);
+    expect(selectedRange(session)).toEqual(amounts);
+    session = change(session, (sheet) => setCellInput(sheet, 0, 3, "=SUM(Sales)"));
+    expect(new Calc(session.workbook).value(0, 0, 3)).toBe(66);
+    // From another sheet too, whichever way it is written.
+    const away = insertSheet(session);
+    expect(away.active).toBe(1);
+    expect(selected(type(away, "SALES"))).toEqual({ ...amounts, sheet: 0 });
+    // One cell is named as a cell, and naming is undone like anything else.
+    const one = type(select(session, { row: 1, col: 1 }), "First");
+    expect(one.workbook.names[1]).toEqual({ name: "First", formula: "Sheet1!$B$2" });
+    expect(undo(one).workbook.names).toHaveLength(1);
+  });
+
+  it("says why a name will not do", () => {
+    expect(fromNameBox(newSession(), "tax rate").problem).toMatch(/not valid/);
+    expect(fromNameBox(newSession(), "2nd").problem).toMatch(/not valid/);
+    expect(fromNameBox(newSession(), "TAX2024").problem).toMatch(/reads as a cell/);
+    const session = newSession();
+    const rated = { ...session, workbook: { ...session.workbook, names: [{ name: "Rate", formula: "0.21" }] } };
+    expect(fromNameBox(rated, "Rate").problem).toMatch(/does not stand for cells/);
   });
 });
 

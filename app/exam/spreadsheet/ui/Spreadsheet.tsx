@@ -5,8 +5,9 @@ import type { CSSProperties, ClipboardEvent, KeyboardEvent } from "react";
 import { cellName, columnName, parseKey, rangeContains, rangeName, rangeOf } from "../engine/address";
 import type { CellRef, Range } from "../engine/address";
 import { Calc } from "../engine/evaluate";
-import { formatGeneral, formatValue, isGeneral, isPercentFormat } from "../engine/format";
-import { parseFormula, sheetPrefix } from "../engine/formula";
+import { formatGeneral, formatValue, isDateFormat, isGeneral, isPercentFormat, isTextFormat } from "../engine/format";
+import { parseFormula, sheetPrefix, slipError } from "../engine/formula";
+import { signedFormula } from "../engine/input";
 import { fifteen } from "../engine/values";
 import {
   activeCell,
@@ -66,6 +67,7 @@ import {
   hide,
   insertLines,
   deleteLines,
+  fromNameBox,
   isOneCell,
   lastFill,
   moveCells,
@@ -304,6 +306,14 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
         return false;
       }
     }
+    // A plus sign makes a formula too, so "+5x" is turned away as "=5x" is.
+    if (text !== edit.original && text.startsWith("+") && signedFormula(text) && normalizeFormula(text) === null && slipError(text) === null) {
+      const typedInto = session.workbook.sheets.find((each) => each.id === sheetId);
+      if (!isTextFormat(typedInto && styleAt(typedInto, cell.row, cell.col).format)) {
+        setNotice(BAD_FORMULA);
+        return false;
+      }
+    }
     // An entry that breaks its cell's validation rule is turned away, or let through with a word of warning.
     const home = session.workbook.sheets.findIndex((each) => each.id === sheetId);
     const rule = home >= 0 && text !== edit.original ? validationAt(session.workbook.sheets[home], cell.row, cell.col) : undefined;
@@ -338,6 +348,12 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     });
     setEdit(null);
     return true;
+  };
+
+  /** Gives the keyboard back to the entry being typed, or else to the cells. */
+  const leaveNameBox = () => {
+    grid.current?.focus();
+    setEdit((now) => now && { ...now, stamp: now.stamp + 1 });
   };
 
   const cancelEdit = () => {
@@ -924,11 +940,12 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     }
     if (count < 2) return null;
     // Totals take the active cell's number format, and General shows all
-    // fifteen digits, as the exam's status bar does.
+    // fifteen digits, as the exam's status bar does. The sum of dates is no
+    // date, so they are totalled as plain numbers.
     const format = getCell(sheet, at.row, at.col)?.style?.format;
     const show = (value: number) => {
       const exact = fifteen(value);
-      if (!isGeneral(format)) return formatValue(exact, format)?.text.trim() ?? String(exact);
+      if (!isGeneral(format) && !isDateFormat(format)) return formatValue(exact, format)?.text.trim() ?? String(exact);
       return /e/.test(String(exact)) ? (formatGeneral(exact) ?? String(exact)) : String(exact);
     };
     return { count, average: numbers > 0 ? show(sum / numbers) : null, sum: numbers > 0 ? show(sum) : null };
@@ -975,12 +992,12 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
             : cellName(at.row, at.col)
         }
         editing={edit !== null}
-        onGo={(range: Range) => {
-          if (leaveEdit()) update((s) => reveal(selectRange(s, range)));
-          grid.current?.focus();
+        onName={(typed) => {
+          const { problem, command } = fromNameBox(session, typed);
+          if (problem) return setNotice(problem);
+          if (command && leaveEdit((s) => reveal(command(s)))) leaveNameBox();
         }}
-        onLeaveName={() => grid.current?.focus()}
-        sheet={sheet}
+        onLeaveName={leaveNameBox}
         onCancel={() => {
           cancelEdit();
           grid.current?.focus();

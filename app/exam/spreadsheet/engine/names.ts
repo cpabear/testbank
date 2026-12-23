@@ -2,9 +2,9 @@
  * Defined names, and the smaller things a sheet tab's menu does: copying a
  * sheet, hiding it, tagging it. Pure functions over the workbook.
  */
-import { cellKey, columnName, parseCellName, type Range } from "./address";
+import { cellKey, columnName, parseCellName, rangeOf, type Range } from "./address";
 import { freeTableName, nextTableId } from "./filters";
-import { parseFormula, sheetPrefix } from "./formula";
+import { parseFormula, sheetPrefix, type Node } from "./formula";
 import { getCell, mapSheet, type Cell, type DefinedName, type Run, type Sheet, type Workbook } from "./workbook";
 
 // ---- Defined names --------------------------------------------------------
@@ -36,6 +36,32 @@ export function saveName(workbook: Workbook, draft: DefinedName, replacing?: Def
   if (draft.comment?.trim()) entry.comment = draft.comment.trim();
   const names = replacing ? workbook.names.map((each) => (each === replacing ? entry : each)) : [...workbook.names, entry];
   return { ...workbook, names };
+}
+
+/** The entry a name stands for on a sheet: one kept to that sheet comes before one for the whole workbook. */
+export function findName(workbook: Workbook, sheet: number, name: string): DefinedName | undefined {
+  const id = workbook.sheets[sheet]?.id;
+  const found = workbook.names.filter((each) => sameName(each.name, name) && (each.scope === undefined || each.scope === id));
+  return found.find((each) => each.scope !== undefined) ?? found[0];
+}
+
+/** The cells a name stands for, or null when it is a value, a calculation, or cells that are gone. */
+export function namedCells(workbook: Workbook, sheet: number, entry: DefinedName): { sheet: number; range: Range } | null {
+  let node: Node;
+  try {
+    node = parseFormula(entry.formula);
+  } catch {
+    return null;
+  }
+  if (node.type !== "ref" && node.type !== "range") return null;
+  const prefix = node.sheet;
+  const at = prefix === undefined ? sheet : workbook.sheets.findIndex((each) => sameName(each.name, prefix));
+  const home = workbook.sheets[at];
+  if (!home) return null;
+  // A whole column has no rows of its own, and a whole row no columns.
+  const [from, to] = node.type === "ref" ? [node.at, node.at] : [node.from, node.to];
+  const range = rangeOf({ row: from.row ?? 0, col: from.col ?? 0 }, { row: to.row ?? home.rows - 1, col: to.col ?? home.cols - 1 });
+  return range.bottom < home.rows && range.right < home.cols ? { sheet: at, range } : null;
 }
 
 export function deleteName(workbook: Workbook, entry: DefinedName): Workbook {

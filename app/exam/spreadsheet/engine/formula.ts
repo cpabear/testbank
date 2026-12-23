@@ -76,15 +76,7 @@ export type Node =
   | { type: "binary"; op: BinaryOperator; left: Node; right: Node }
   | { type: "call"; name: string; args: Node[] };
 
-export class FormulaSyntaxError extends Error {
-  /** `list` marks values listed with commas where one value belongs, as in "1,234". */
-  constructor(
-    message: string,
-    readonly list = false,
-  ) {
-    super(message);
-  }
-}
+export class FormulaSyntaxError extends Error {}
 
 // ---- Tokens -------------------------------------------------------------
 
@@ -125,6 +117,8 @@ const STRING = /"(?:[^"]|"")*"/y;
 const ERROR = /#DIV\/0!|#N\/A|#NAME\?|#NULL!|#NUM!|#REF!|#VALUE!/iy;
 const NAME = /[A-Za-z_][A-Za-z0-9_.]*/y;
 const OPERATOR = /<=|>=|<>|[-+*/^&=<>%]/y;
+/** A "$" that belongs to no reference, with what follows it: only read in a slip. */
+const STRAY = /\$[A-Za-z0-9_.]*/y;
 
 function matchAt(pattern: RegExp, text: string, index: number): string | null {
   pattern.lastIndex = index;
@@ -132,8 +126,8 @@ function matchAt(pattern: RegExp, text: string, index: number): string | null {
   return match ? match[0] : null;
 }
 
-/** Splits a formula into tokens. Throws on a character that fits nowhere. */
-export function tokenize(text: string): Token[] {
+/** Splits a formula into tokens. Throws on a character that fits nowhere, unless a stray "$" may pass for a name. */
+export function tokenize(text: string, stray = false): Token[] {
   const tokens: Token[] = [];
   let index = 0;
   const push = (type: TokenType, value: string) => {
@@ -162,6 +156,7 @@ export function tokenize(text: string): Token[] {
     else if (char === "{") push("arrayOpen", char);
     else if (char === "}") push("arrayClose", char);
     else if (char === ";") push("semicolon", char);
+    else if (stray && (found = matchAt(STRAY, text, index))) push("name", found);
     else throw new FormulaSyntaxError(`Unexpected "${char}"`);
   }
   return tokens;
@@ -223,16 +218,24 @@ export function sheetPrefix(name: string | undefined): string {
 // ---- Parser -------------------------------------------------------------
 
 const COMPARISONS = new Set(["=", "<>", "<", ">", "<=", ">="]);
+/** What a value can begin with, other than a sign. */
+const OPERANDS = new Set<TokenType>(["number", "string", "boolean", "error", "ref", "name", "open", "arrayOpen"]);
 
 class Parser {
   private index = 0;
-  constructor(private readonly tokens: Token[]) {}
+  /** Whether a comma here parts two arguments, so that it cannot join two values. */
+  private inArguments = false;
+  /** `joining` lets values stand side by side, as `slipError` needs. */
+  constructor(
+    private readonly tokens: Token[],
+    private readonly joining = false,
+  ) {}
 
   parse(): Node {
     if (this.tokens.length === 0) throw new FormulaSyntaxError("Empty formula");
     const node = this.comparison();
     const left = this.tokens[this.index];
-    if (left) throw new FormulaSyntaxError(`Unexpected "${left.text}"`, left.type === "comma");
+    if (left) throw new FormulaSyntaxError(`Unexpected "${left.text}"`);
     return node;
   }
 
@@ -268,8 +271,20 @@ class Parser {
     if (op) return { type: "unary", op: op as "+" | "-", operand: this.unary() };
     let node = this.primary();
     while (this.operator((text) => text === "%")) node = { type: "percent", operand: node };
+    if (this.joining && this.joined()) this.unary();
     return node;
   };
+
+  /** Whether another value follows with only a comma or a space before it. Passes over the comma. */
+  private joined(): boolean {
+    const next = this.peek();
+    if (!next) return false;
+    if (next.type === "comma" && !this.inArguments) {
+      this.index += 1;
+      return true;
+    }
+    return OPERANDS.has(next.type) && next.start > this.tokens[this.index - 1].end;
+  }
 
   private literal(token: Token): Node {
     switch (token.type) {
@@ -296,13 +311,20 @@ class Parser {
         return this.literal(token);
       case "ref":
         return parseReference(token.text);
-      case "name":
+      case "name": {
         if (this.peek()?.type !== "open") return { type: "name", name: token.text };
         this.index += 1;
-        return { type: "call", name: token.text.toUpperCase(), args: this.args() };
+        const outside = this.inArguments;
+        this.inArguments = true;
+        const args = this.args();
+        this.inArguments = outside;
+        return { type: "call", name: token.text.toUpperCase(), args };
+      }
       case "open": {
+        const outside = this.inArguments;
+        this.inArguments = false;
         const inner = this.comparison();
-        if (this.peek()?.type === "comma") throw new FormulaSyntaxError('Unexpected ","', true);
+        this.inArguments = outside;
         this.expect("close");
         return { type: "group", inner };
       }
@@ -396,6 +418,23 @@ export function parseFormula(text: string): Node {
   }
   if (result instanceof FormulaSyntaxError) throw result;
   return result;
+}
+
+/**
+ * The error that a formula with a slip in it comes to, or null when it makes
+ * no sense even so. The exam reads values with only a comma or a space between
+ * them as ranges being joined, and a stray "$" as the start of a name. After a
+ * sign, "1,234" is #VALUE!, "$5" and "hello, world" are #NAME?, and "5x" is
+ * turned away.
+ */
+export function slipError(text: string): ErrorCode | null {
+  try {
+    const tokens = tokenize(text, true);
+    new Parser(tokens, true).parse();
+    return tokens.some((token, index) => token.type === "name" && tokens[index + 1]?.type !== "open") ? "#NAME?" : "#VALUE!";
+  } catch {
+    return null;
+  }
 }
 
 export function isValidFormula(text: string): boolean {

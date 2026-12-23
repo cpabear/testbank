@@ -5,7 +5,7 @@ import type { Range } from "./address";
 import { Calc } from "./evaluate";
 import { addTable } from "./filters";
 import { changeDecimals, editText, formatGeneral, formatValue, FORMATS } from "./format";
-import { isValidFormula, parseFormula, formulaText, relocateFormula, shiftFormula, referencesIn } from "./formula";
+import { isValidFormula, parseFormula, formulaText, relocateFormula, shiftFormula, referencesIn, slipError } from "./formula";
 import { FUNCTIONS, FUNCTION_NAMES, lacksArguments } from "./functions";
 import { parseInput, signedFormula } from "./input";
 import { CellError } from "./values";
@@ -677,15 +677,31 @@ describe("typed entries", () => {
     expect(read(workbook, "E1")).toBe("#NAME?");
   });
 
-  it("reads an entry after a minus sign as a formula even when it cannot be read", () => {
-    const workbook = book({ A1: "-1,234", B1: "-$1,234", C1: "-(1,234)", D1: "+1,234", E1: "-1,234.5" });
+  it("reads an entry after a sign as a formula even with a slip in it", () => {
+    const typed = (cells: Record<string, string>) =>
+      Object.entries(cells).reduce((now, [name, text]) => {
+        const { row, col } = parseCellName(name)!;
+        return mapSheet(now, 0, (sheet) => setCellInput(sheet, row, col, text, true));
+      }, newWorkbook());
+    const workbook = typed({ A1: "-1,234", B1: "-$1,234", C1: "-(1,234)", D1: "+1,234", E1: "-1,234.5" });
     expect(read(workbook, "A1")).toBe("#VALUE!");
     expect(read(workbook, "B1")).toBe("#NAME?");
     expect(read(workbook, "C1")).toBe("#VALUE!");
     expect(read(workbook, "E1")).toBe("#VALUE!");
     expect(inputText(getCell(workbook.sheets[0], 0, 0))).toBe("=-1,234");
-    // Only a minus sign does so: "+1,234" stays text.
-    expect(read(workbook, "D1")).toBe("+1,234");
+    expect(read(workbook, "D1")).toBe("#VALUE!");
+    expect(inputText(getCell(workbook.sheets[0], 0, 3))).toBe("=+1,234");
+    // What the exam made of these, and some it would not take.
+    const others = typed({ A1: "+1,000%", B1: "+$5", C1: "+$1,234", D1: "+a b", E1: "+1 2", F1: "-1 2", G1: "-Hello, world" });
+    expect(["A1", "B1", "C1", "D1", "E1", "F1", "G1"].map((cell) => read(others, cell))).toEqual([
+      "#VALUE!", "#NAME?", "#NAME?", "#NAME?", "#VALUE!", "#VALUE!", "#NAME?",
+    ]);
+    for (const text of ["+5x", "+ ", "+a:"]) expect(slipError(text)).toBeNull();
+    // Pasted, a label with a plus sign stays as it is.
+    expect(read(book({ A1: "+ Depreciation expense" }), "A1")).toBe("+ Depreciation expense");
+    // A comma parts the arguments of a function, and one in quotes is text.
+    expect(slipError('+ROUND(1,234)&"a, b" 5')).toBe("#VALUE!");
+    expect(slipError("+SUM(1 2, 3)")).toBe("#VALUE!");
     // A formula typed with "=" is still checked before it is entered.
     expect(isValidFormula("-1,234")).toBe(false);
   });
