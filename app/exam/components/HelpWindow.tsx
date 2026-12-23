@@ -89,8 +89,8 @@ const TOPICS: Topic[] = [
         <p>
           In each of them, Cancel closes without changing anything, and Reset clears a response you
           accepted earlier: select it once and it reads Confirm; select it again to clear. A task
-          counts as attempted once it holds any response, and you can change every response until
-          you submit the testlet.
+          counts as attempted once it holds any response, except that a document to review needs a
+          response to every passage. You can change every response until you submit the testlet.
         </p>
         <p>
           In this practice test the last link among the exhibits, Show Correct Answer, opens the
@@ -165,9 +165,14 @@ const TOPICS: Topic[] = [
           <li>Any other choice replaces it.</li>
         </ul>
         <p>
-          Once you accept a choice the passage is shown in bold with a check on its tag, and a
-          deleted passage is struck through. Keeping the original is a response like any other: a
-          passage you never open is left unanswered.
+          The document shows your choice at once: the passage turns bold with a check on its tag,
+          and a deleted passage is struck through. It is not a response until you select Accept,
+          even if you go to another question and come back, so accept each choice before you
+          submit. Cancel puts the passage back as it was.
+        </p>
+        <p>
+          Keeping the original is a response like any other. A passage you never open is left
+          unanswered, and the simulation then counts as not attempted.
         </p>
       </>
     ),

@@ -923,6 +923,11 @@
   background: var(--exam-teal);
   color: #fff;
   font-style: italic;
+  outline-offset: -3px;
+}
+
+.exam-review__panel-title:focus-visible {
+  outline: 1px dotted #fff;
 }
 
 .exam-review__options {
