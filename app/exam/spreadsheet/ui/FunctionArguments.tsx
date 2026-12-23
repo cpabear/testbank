@@ -123,6 +123,8 @@ export function FunctionArgumentsDialog({ api, name }: { api: SheetApi; name: st
                 />
                 <button
                   type="button"
+                  // Tab goes from box to box, as in the exam.
+                  tabIndex={-1}
                   className="ss-args__pick"
                   aria-label={collapsed ? "Show the whole dialog" : `Pick ${box.name} on the sheet`}
                   title={collapsed ? "Show the whole dialog" : "Pick a range on the sheet"}

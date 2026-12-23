@@ -23,6 +23,7 @@ import {
   reviewSegments,
   reviewText,
   scoreSimulation,
+  simulationAttempted,
 } from "./responses";
 import { parseRichText, plainText } from "./richtext";
 import type { GridBlock, JournalBlock, ReviewDocument, TbsQuestion } from "./types";
@@ -372,6 +373,42 @@ describe("responses", () => {
 
   it("counts one response per cell, per segment and per entry", () => {
     expect(scoreSimulation(question, {})).toEqual({ correct: 0, total: 7 });
+  });
+
+  it("counts a table as attempted by one response, and a document by one to every passage", () => {
+    const table = { ...question, body: [grid] };
+    expect(simulationAttempted(table, {})).toBe(false);
+    expect(simulationAttempted(table, { "g.C2": "1" })).toBe(true);
+    const document = { ...question, body: [review] };
+    expect(simulationAttempted(document, { "r.s1": "0", "r.s2": "original" })).toBe(false);
+    expect(
+      simulationAttempted(document, { "r.s1": "0", "r.s2": "original", "r.s3": "delete" }),
+    ).toBe(true);
+  });
+
+  it("counts a journal entry as attempted by any cell, or by the box above it", () => {
+    const only = { ...question, body: [entry] };
+    expect(simulationAttempted(only, {})).toBe(false);
+    expect(simulationAttempted(only, { [journalLineIds(entry, 2).debit]: "5" })).toBe(true);
+    expect(simulationAttempted(only, { [journalNoneId(entry)]: "1" })).toBe(true);
+  });
+
+  it("counts a task as attempted only when every area that asks for a response is", () => {
+    const all = {
+      "g.B2": "1",
+      "r.s1": "0",
+      "r.s2": "0",
+      "r.s3": "0",
+      [journalLineIds(entry, 0).account]: "0",
+      [journalNoneId(noEntry)]: "1",
+    };
+    expect(simulationAttempted(question, all)).toBe(true);
+    for (const id of Object.keys(all)) {
+      const missing = Object.fromEntries(Object.entries(all).filter(([key]) => key !== id));
+      expect(simulationAttempted(question, missing)).toBe(false);
+    }
+    const reading: GridBlock = { ...grid, id: "x", rows: [[{ kind: "text", text: "Total" }]] };
+    expect(simulationAttempted({ ...question, body: [reading, grid] }, { "g.B2": "1" })).toBe(true);
   });
 
   it("marks cells and segments against the key", () => {

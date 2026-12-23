@@ -70,7 +70,7 @@ export function needing(sheet: Sheet, permission: keyof Protection): Sheet {
 export const LOCKED = "The cell or cells you are trying to change are protected and therefore read-only.";
 const REFUSED = "The sheet is protected, and this command is not among the things its protection allows.";
 
-const content = (cell: Cell | undefined) => JSON.stringify([cell?.value, cell?.formula, cell?.runs, cell?.control, cell?.tag]);
+const content = (cell: Cell | undefined) => JSON.stringify([cell?.value, cell?.formula, cell?.runs]);
 const sameJson = (a: unknown, b: unknown) => a === b || JSON.stringify(a) === JSON.stringify(b);
 
 /** Why a protected sheet refuses to become `after`, or null when it does not mind. */
@@ -100,7 +100,7 @@ export function protectionProblem(before: Sheet, after: Sheet): string | null {
   if (!sameJson(before.hiddenRows, after.hiddenRows) && !allowed.formatRows) return REFUSED;
   if ((!sameJson(before.filter, after.filter) || !sameJson(before.filteredRows, after.filteredRows)) && !allowed.filter) return REFUSED;
   if (!sameJson(before.tables, after.tables) && !allowed.editObjects && !allowed.filter) return REFUSED;
-  const fixed: (keyof Sheet)[] = ["rules", "validations", "outline", "rowHeadings", "colHeadings"];
+  const fixed: (keyof Sheet)[] = ["rules", "validations", "outline"];
   if (fixed.some((key) => !sameJson(before[key], after[key])) && !allowed.editObjects) return REFUSED;
   return null;
 }

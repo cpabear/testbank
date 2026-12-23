@@ -8,6 +8,7 @@ import {
   keyFromKeyboard,
   press,
   splitTapeLine,
+  worksOnError,
 } from "./engine";
 
 const run = (keys: CalcKey[], from: CalcState = initialCalcState) =>
@@ -131,6 +132,20 @@ describe("errors", () => {
   it("ignores operators until cleared", () => {
     const error = run(k("1÷0="));
     expect(run(k("+="), error)).toEqual(error);
+  });
+
+  it("leaves working only the keys that clear it or type a number", () => {
+    const error = run(k("9", "MS", "1÷0="));
+    const works = k("C", "CE", "⌫", "0123456789.");
+    const ignored = k("MC", "MR", "MS", "M+", "M-", "1/x", "CLEAR TAPE", "DEL", "+-×÷=%√±");
+    for (const key of works) {
+      expect(worksOnError(key)).toBe(true);
+      expect(press(error, key).error).toBeNull();
+    }
+    for (const key of ignored) {
+      expect(worksOnError(key)).toBe(false);
+      expect(press(error, key)).toEqual(error);
+    }
   });
 });
 
@@ -277,6 +292,14 @@ describe("keyboard", () => {
   it("takes the keypad's decimal key as a point, whatever it types", () => {
     expect(keyFromKeyboard(",", "NumpadDecimal")).toBe(".");
     expect(keyFromKeyboard(",", "Comma")).toBeNull();
+  });
+
+  it("takes the keypad as the exam does while Num Lock is off", () => {
+    // The decimal key is then Delete, and the digits are arrows and the like.
+    expect(keyFromKeyboard("Delete", "NumpadDecimal")).toBe("DEL");
+    expect(run([...k("3+4"), keyFromKeyboard("Delete", "NumpadDecimal")!])).toMatchObject({ display: "0", tape: ["3"] });
+    expect(keyFromKeyboard("ArrowUp", "Numpad8")).toBeNull();
+    expect(keyFromKeyboard("End", "Numpad1")).toBeNull();
   });
 
   it("ignores keys that are not on the calculator", () => {

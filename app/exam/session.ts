@@ -1,3 +1,4 @@
+import { simulationAttempted } from "./simulation/responses";
 import type { ResponseChanges, Responses } from "./simulation/types";
 import type { Exam, Question } from "./types";
 
@@ -57,10 +58,10 @@ function applyChanges(responses: Responses | undefined, changes: ResponseChanges
   return next;
 }
 
-/** Whether any answer has been given to a question. */
+/** Whether a question counts as attempted, in Overview and when a testlet is submitted. */
 export function isAttempted(progress: TestletProgress, question: Question): boolean {
   return question.kind === "tbs"
-    ? question.id in progress.responses
+    ? simulationAttempted(question, progress.responses[question.id] ?? {})
     : question.id in progress.answers;
 }
 

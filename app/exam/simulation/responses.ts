@@ -12,6 +12,7 @@ import type {
   ReviewDocument,
   ReviewSegment,
   RichText,
+  TbsBlock,
   TbsQuestion,
 } from "./types";
 
@@ -69,6 +70,40 @@ export function reviewText(segment: ReviewSegment, response: string | undefined)
   if (response === undefined || response === "original") return segment.original;
   if (response === "delete") return null;
   return segment.alternatives[Number(response)] ?? segment.original;
+}
+
+/** Whether one block of a task has been attempted. Null when it asks for no response. */
+function blockAttempted(block: TbsBlock, responses: Responses): boolean | null {
+  const given = (id: string) => id in responses;
+  if (block.kind === "grid") {
+    const ids = block.rows.flatMap((cells, row) =>
+      cells.flatMap((cell, column) =>
+        cell.kind === "options" || cell.kind === "number"
+          ? [gridResponseId(block, row, column)]
+          : [],
+      ),
+    );
+    return ids.length > 0 ? ids.some(given) : null;
+  }
+  if (block.kind === "journal") {
+    return given(journalNoneId(block)) || journalTableIds(block).some(given);
+  }
+  if (block.kind === "review") {
+    return reviewSegments(block).every((segment) => given(reviewResponseId(block, segment)));
+  }
+  return null;
+}
+
+/**
+ * Whether a simulation counts as attempted. As in the exam, each of its
+ * response areas must have been: a table or a journal entry by any response
+ * in it, and a document to review by a response to every passage.
+ */
+export function simulationAttempted(question: TbsQuestion, responses: Responses): boolean {
+  const areas = question.body
+    .map((block) => blockAttempted(block, responses))
+    .filter((attempted) => attempted !== null);
+  return areas.length > 0 && areas.every(Boolean);
 }
 
 const JOURNAL_FORMAT: NumberFormat = { style: "number" };

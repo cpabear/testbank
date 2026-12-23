@@ -60,16 +60,24 @@ Not here yet: saved progress, accounts, and simulations that are answered with
 research in the authoritative literature.
 
 The spreadsheet has nearly every command the sample test's spreadsheet shows.
-These are not here:
+These were left out on purpose, because scratch work on the exam has little use
+for them:
+
+- Cell Editors, which puts buttons, check boxes and lists in cells, and the
+  cell styles that set a cell type.
+- Freeze Bottom Row and Freeze Last Column.
+- The Headers dialog, tags, SheetTab Position, and the TabStrip and NewTab
+  switches.
+- Separate switches for vertical and horizontal gridlines: one switch, Gridlines,
+  does both.
+
+These are not here either:
 
 - Format Table's New Table Style, and Cell Styles' New Cell Style and Manage
   Cell States.
-- The cell styles that set a cell type (Color, DateTime, Time, Calculator,
-  Month, Slider, OKCancel and Clear), and the Range Template cell type.
 
 A few do less than the sample's:
 
-- The Header Cells dialog sets six properties of a heading, not the full list.
 - The Padding tab of Format Cells has no label margins.
 - A conditional format on a cell's state knows hover, active, selected and
   read-only.
@@ -78,10 +86,21 @@ A few do less than the sample's:
 - A Warning or Information validation alert shows its message and keeps the
   entry; it does not ask whether to continue.
 - Subtotal's "Page break between groups" has no effect: nothing prints.
+- Custom Sort sorts rows by the values in up to five columns. It does not sort
+  by color, by a custom list or from left to right.
 - The Selection pane is always empty. It lists shapes, pictures and charts,
   and no command adds one.
 
-Some things follow the sample even where Excel differs: Fill > Series fills
+Some things follow the sample even where Excel differs: a sort takes just the
+selected cells, a heading row included, and does nothing with a single cell
+outside a table; Percent Style shows two decimals; typing over a percent cell
+adds the %, so "5.5%" typed there ends in two and stays text, while anything
+entered without a % counts as written (5 is 500%); an amount typed in brackets,
+such as (500), stays text in a cell with a number format, where SUM still counts
+it but AVERAGE, COUNT, MIN, MAX and SUBTOTAL do not; a condition such as ">0" in
+COUNTIF or SUMIF also picks words, and TRUE as 1; the fill handle always
+copies one selected cell, dates and month names included, and always goes on
+with a series from two or more, even two cells side by side; Fill > Series fills
 the same series with Trend ticked or not, and leaves a single cell alone; each
 result is kept to 15 significant digits; and a typed mixed number such as
 "5 1/2" stays text.
@@ -90,7 +109,7 @@ The page never asks the browser for full screen.
 
 ## The spreadsheet's look
 
-The spreadsheet keeps the exam's layout: every command is on the same tab, in
+The spreadsheet keeps the exam's layout: every command it has is on the same tab, in
 the same group and in the same order, and does the same thing. Only its look is
 its own: [Lucide](https://lucide.dev) icons with a few drawn to match, slate
 text, a teal accent for the selection, headings and tabs, a deep teal status

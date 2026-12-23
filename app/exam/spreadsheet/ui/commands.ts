@@ -2,11 +2,12 @@
  * What the ribbon, the menus and the keyboard do to a spreadsheet: each takes
  * the session as it is and returns the session as it should be.
  */
-import { cellName, isSingleCell, rangeCols, rangeName, rangeRows } from "../engine/address";
+import { cellName, isSingleCell, parseRangeName, rangeCols, rangeContains, rangeName, rangeRows, rangesIntersect } from "../engine/address";
 import type { CellRef, Range } from "../engine/address";
-import type { Calc } from "../engine/evaluate";
-import { tableAt, tableBody } from "../engine/filters";
+import { Calc } from "../engine/evaluate";
+import { refilter, tableBody } from "../engine/filters";
 import { FORMATS, changeDecimals, isGeneral } from "../engine/format";
+import { absoluteRef, findName, nameProblem, namedCells, saveName } from "../engine/names";
 import {
   activeCell,
   activeSheet,
@@ -16,24 +17,30 @@ import {
   selectRange,
   selectedRange,
   selectedRanges,
+  selectionOf,
+  showSheet,
+  undo,
 } from "../engine/session";
 import type { Session } from "../engine/session";
 import {
   applyBorders,
   changeLines,
+  clampRange,
   clearRange,
-  colHidden,
   colWidth,
+  copyRange,
   currentRegion,
+  fillRange,
   fillSeries,
   fillWithin,
   getCell,
   patchCell,
   hasHeaderRow,
+  mapSheet,
   mergeAt,
   mergeRange,
+  pasteClip,
   removeDuplicates,
-  rowHidden,
   setCellInput,
   setHidden,
   setLineSizes,
@@ -45,10 +52,11 @@ import {
   updateStyles,
   usedRange,
 } from "../engine/workbook";
-import type { BorderKind, Cell, CellStyle, Control, Note, Protection, SeriesOptions, Sheet, SortKey, Workbook } from "../engine/workbook";
+import type { BorderKind, Cell, CellStyle, FillChoice, Note, Protection, SeriesOptions, Sheet, SortKey, Workbook } from "../engine/workbook";
 import { needing } from "../engine/protection";
 import { DEFAULT_FONT_SIZE, DEFAULT_ROW_HEIGHT } from "../engine/workbook";
-import { CELL_PADDING, shownWidth } from "./display";
+import type { SheetApi } from "./api";
+import { CELL_PADDING, shownText, shownWidth } from "./display";
 import { FONT_SIZES, fontOf, fontPixels, wrappedLines } from "./measure";
 
 export type Command = (session: Session) => Session;
@@ -159,7 +167,7 @@ export const clear =
   (session) =>
     overSelection(session, (sheet, range) => clearRange(sheet, range, what));
 
-/** Changes the active cell alone: its comment, its control, its tag. */
+/** Changes the active cell alone, such as its comment. */
 export const patchActive =
   (patch: Partial<Cell>): Command =>
   (session) => {
@@ -168,20 +176,6 @@ export const patchActive =
   };
 
 export const setNote = (note: Note | undefined): Command => patchActive({ note });
-
-/** Puts a control in every selected cell, or with none takes the controls away. */
-export const setControl =
-  (control: Control | undefined): Command =>
-  (session) =>
-    overSelection(session, (sheet, range) => {
-      let next = sheet;
-      for (let row = range.top; row <= range.bottom; row += 1) {
-        for (let col = range.left; col <= range.right; col += 1) {
-          if (control || getCell(next, row, col)?.control) next = patchCell(next, row, col, { control });
-        }
-      }
-      return next;
-    });
 
 /** Locks or unlocks the selected cells; it matters once the sheet is protected. */
 export const setLocked =
@@ -330,7 +324,7 @@ export function isOneCell(sheet: Sheet, range: Range): boolean {
   return !!over && over.bottom === range.bottom && over.right === range.right && over.top === range.top && over.left === range.left;
 }
 
-/** The cells a sort or a tidy-up works on: the selection, or the data around it. */
+/** The cells a filter, a table or a tidy-up works on: the selection, or the data around it. */
 export function dataRange(session: Session): Range {
   const range = selectedRange(session);
   const sheet = activeSheet(session);
@@ -346,20 +340,45 @@ export function dataRange(session: Session): Range {
   };
 }
 
+/**
+ * What a sort works on: the rows it moves and the column it goes by at first.
+ * As in the exam it takes just the selection, a heading row included, but any
+ * part of a table means all of the table's rows. Null when there is nothing to
+ * sort: one cell outside a table, several ranges, or cells both in a table and
+ * outside it. Custom Sort never takes one cell, and takes the first of several
+ * ranges.
+ */
+export function sortArea(session: Session, custom = false): { rows: Range; col: number } | null {
+  const sheet = activeSheet(session);
+  const [main, ...more] = selectedRanges(session);
+  if (more.length > 0 && !custom) return null;
+  const range = more[0] ?? main;
+  const table = sheet.tables.find((each) => rangesIntersect(each.range, range));
+  if (isOneCell(sheet, range) && (custom || !table)) return null;
+  if (table) {
+    const inside = rangeContains(table.range, range.top, range.left) && rangeContains(table.range, range.bottom, range.right);
+    return inside ? { rows: tableBody(table), col: range.left } : null;
+  }
+  const bottom = Math.min(range.bottom, usedRange(sheet)?.bottom ?? range.top);
+  return { rows: { ...range, bottom: Math.max(range.top, bottom) }, col: range.left };
+}
+
 export const sort =
-  (calc: Calc, keys: SortKey[] | "ascending" | "descending", header?: boolean): Command =>
+  (calc: Calc, by: SortKey[] | "ascending" | "descending"): Command =>
   (session) => {
-    const at = activeCell(session);
-    const table = tableAt(activeSheet(session), at.row, at.col);
-    const range = table ? tableBody(table) : dataRange(session);
+    const custom = typeof by !== "string";
+    const area = sortArea(session, custom);
+    if (!area || area.rows.top > area.rows.bottom) return session;
+    const keys = custom ? by : [{ col: area.col, descending: by === "descending" }];
     const valueAt = (row: number, col: number) => calc.value(session.active, row, col);
-    const skipTop = table ? false : (header ?? hasHeaderRow(range, valueAt));
-    const body = skipTop ? { ...range, top: range.top + 1 } : range;
-    if (body.top > body.bottom) return session;
-    const col = Math.min(Math.max(at.col, range.left), range.right);
-    const by = typeof keys === "string" ? [{ col, descending: keys === "descending" }] : keys;
-    return change(session, (sheet) => needing(sortRange(sheet, body, by, valueAt), "sort"));
+    return change(session, (sheet) => needing(sortRange(sheet, area.rows, keys, valueAt), "sort"));
   };
+
+/** Opens Custom Sort, or says what it needs first. */
+export function openSort(api: SheetApi): void {
+  if (sortArea(api.session, true)) api.open("sort");
+  else api.tell("Select the cells you want to sort, more than one, and then choose Custom Sort.");
+}
 
 /** Removes repeated rows, and reports how many went. */
 export function dropDuplicates(session: Session, calc: Calc): { session: Session; removed: number; kept: number } {
@@ -389,6 +408,36 @@ export const fill =
     return change(session, (current) => fillWithin(current, from, direction));
   };
 
+/**
+ * What the fill handle does unless told otherwise: as in the exam, one cell is
+ * always copied, and several always go on as a series. Ctrl swaps the two.
+ */
+export function usualFill(source: Range, swap = false): FillChoice {
+  return isSingleCell(source) === swap ? "series" : "copy";
+}
+
+/** Fills `target` from `source`, which it contains, and selects it. */
+export const dragFill =
+  (source: Range, target: Range, choice: FillChoice): Command =>
+  (session) => {
+    const series = (choice === "content" ? usualFill(source) : choice) === "series";
+    const part = choice === "format" || choice === "content" ? choice : "all";
+    const next = selectRange(change(session, (sheet) => fillRange(sheet, source, target, series, part)), target);
+    return { ...next, filled: { source, target, choice, workbook: next.workbook, selection: selectionOf(next) } };
+  };
+
+/** Does the last drag of the fill handle over again in another way, as one step for Undo. */
+export const refill =
+  (choice: FillChoice): Command =>
+  (session) =>
+    session.filled ? dragFill(session.filled.source, session.filled.target, choice)(undo(session)) : session;
+
+/** The last drag of the fill handle, while nothing has been done since. */
+export function lastFill(session: Session) {
+  const { filled } = session;
+  return filled && filled.workbook === session.workbook && filled.selection === selectionOf(session) ? filled : null;
+}
+
 /** Fill > Series, over the selection. */
 export const series =
   (calc: Calc, options: SeriesOptions): Command =>
@@ -397,6 +446,33 @@ export const series =
     return change(session, (sheet) => fillSeries(sheet, selectedRange(session), options, valueAt));
   };
 
+// ---- Dragging cells by the selection's border ----------------------------
+
+/** Whether cells dropped at `to` would cover only part of a merged cell. */
+export function cutsMerge(sheet: Sheet, source: Range, to: Range, copy: boolean): boolean {
+  const holds = (outer: Range, inner: Range) => rangeContains(outer, inner.top, inner.left) && rangeContains(outer, inner.bottom, inner.right);
+  return sheet.merges.some((merge) => rangesIntersect(merge, to) && !holds(to, merge) && (copy || !holds(source, merge)));
+}
+
+/** Moves cells, or a copy of them, to another place on the sheet, as a cut or a copy and a paste would. */
+export function moveCells(source: Range, to: Range, copy: boolean): Command {
+  return (session) => {
+    const pasted = pasteClip(session.workbook, session.active, to, copyRange(activeSheet(session), source, !copy));
+    let { workbook } = pasted;
+    const sheet = workbook.sheets[session.active];
+    if (sheet.tables.some((table, index) => table !== activeSheet(session).tables[index] && Object.keys(table.criteria).length > 0)) {
+      // A filtered table hides rows where it is now, not where it was.
+      const calc = new Calc(workbook);
+      const read = {
+        value: (row: number, col: number) => calc.value(session.active, row, col),
+        text: (row: number, col: number) => shownText(sheet, session.active, calc, row, col),
+      };
+      workbook = mapSheet(workbook, session.active, (each) => refilter(each, read));
+    }
+    return selectRange(commit(session, workbook, session.clip?.cut === false), pasted.range);
+  };
+}
+
 // ---- AutoSum ------------------------------------------------------------
 
 function isNumberAt(sheet: Sheet, calc: Calc, sheetIndex: number, row: number, col: number): boolean {
@@ -404,74 +480,99 @@ function isNumberAt(sheet: Sheet, calc: Calc, sheetIndex: number, row: number, c
   return typeof calc.value(sheetIndex, row, col) === "number";
 }
 
-/** The run of numbers ending just above or just left of a cell. */
+/**
+ * The cells to add up for a total in one cell, as the exam's spreadsheet picks
+ * them: from the nearest run of numbers above, or to the left, up to the cell
+ * itself. Whatever lies between the two, such as an empty cell or a word, is
+ * taken along, while the run stops at the first cell that is not a number. A
+ * number right above comes first, then one right beside, then any above.
+ */
 function runBefore(session: Session, calc: Calc, at: CellRef): Range | null {
   const sheet = activeSheet(session);
-  const number = (row: number, col: number) => isNumberAt(sheet, calc, session.active, row, col);
-  if (number(at.row - 1, at.col)) {
-    let top = at.row - 1;
-    while (number(top - 1, at.col)) top -= 1;
-    return { top, bottom: at.row - 1, left: at.col, right: at.col };
-  }
-  if (number(at.row, at.col - 1)) {
-    let left = at.col - 1;
-    while (number(at.row, left - 1)) left -= 1;
-    return { top: at.row, bottom: at.row, left, right: at.col - 1 };
-  }
-  return null;
+  const above = (steps: number) => isNumberAt(sheet, calc, session.active, at.row - steps, at.col);
+  const beside = (steps: number) => isNumberAt(sheet, calc, session.active, at.row, at.col - steps);
+  /** How many cells back the run starts, out of so many, or 0 when there are no numbers. */
+  const reach = (number: (steps: number) => boolean, cells: number) => {
+    let steps = 1;
+    while (steps <= cells && !number(steps)) steps += 1;
+    if (steps > cells) return 0;
+    while (number(steps + 1)) steps += 1;
+    return steps;
+  };
+  const up = !above(1) && beside(1) ? 0 : reach(above, at.row);
+  if (up > 0) return { top: at.row - up, bottom: at.row - 1, left: at.col, right: at.col };
+  const back = reach(beside, at.col);
+  return back > 0 ? { top: at.row, bottom: at.row, left: at.col - back, right: at.col - 1 } : null;
 }
 
 /**
- * What the Sum button does. With one cell selected it proposes a formula to
- * type, guessing the numbers above or to the left. With several selected it
- * writes the totals straight in, under each column (or beside a single row).
+ * Writes the totals of a range, as the exam's spreadsheet places them: in its
+ * last row or its last column, or both, where those are empty; otherwise in the
+ * row below, or beside a single row. A range that reaches the end of the sheet,
+ * or takes in whole rows, gets none.
  */
-export function autoSum(
-  session: Session,
-  calc: Calc,
-  name: string,
-): { entry: string; select?: [number, number] } | { session: Session } {
-  const range = selectedRange(session);
-  const sheet = activeSheet(session);
-  if (isOneCell(sheet, range)) {
-    const guess = runBefore(session, calc, activeCell(session));
-    const inside = guess ? rangeName(guess) : "";
-    const entry = `=${name}(${inside})`;
-    return { entry, select: [name.length + 2, name.length + 2 + inside.length] };
+function writeTotals(sheet: Sheet, range: Range, name: string, blank: (row: number, col: number) => boolean): Sheet {
+  const { top, left } = range;
+  let { bottom, right } = range;
+  if (bottom === sheet.rows - 1 || (left === 0 && right === sheet.cols - 1)) return sheet;
+  const lines = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, index) => from + index);
+  let below = bottom > top && lines(left, right).every((col) => blank(bottom, col));
+  let beside = right > left && lines(top, bottom).every((row) => blank(row, right));
+  if (!below && !beside) {
+    if (top === bottom) [beside, right] = [true, right + 1];
+    else [below, bottom] = [true, bottom + 1];
   }
-  const acrossOnly = range.top === range.bottom;
-  const next = change(session, (current) => {
-    let filled = current;
-    if (acrossOnly) {
-      const col = Math.min(range.right + 1, current.cols - 1);
-      if (col > range.right) filled = setCellInput(filled, range.top, col, `=${name}(${rangeName(range)})`);
-    } else {
-      const row = Math.min(range.bottom + 1, current.rows - 1);
-      if (row > range.bottom) {
-        for (let col = range.left; col <= range.right; col += 1) {
-          const above = { top: range.top, bottom: range.bottom, left: col, right: col };
-          filled = setCellInput(filled, row, col, `=${name}(${rangeName(above)})`);
-        }
-      }
-    }
-    return filled;
-  });
-  return { session: next };
+  if (right >= sheet.cols) return sheet;
+
+  let out = sheet;
+  const total = (row: number, col: number, of: Range) => (out = setCellInput(out, row, col, `=${name}(${rangeName(of)})`));
+  if (below) for (const col of lines(left, beside ? right - 1 : right)) total(bottom, col, { top, bottom: bottom - 1, left: col, right: col });
+  // The corner adds up the row of totals.
+  if (beside) for (const row of lines(top, bottom)) total(row, right, { top: row, bottom: row, left, right: right - 1 });
+  return out;
+}
+
+/**
+ * What the Sum button does. Each selected range gets its totals written
+ * straight in, with `totals`. Where the cursor is in a selection of one cell,
+ * `entry` is a formula to start typing there, with the cells it guessed selected.
+ */
+export function autoSum(session: Session, calc: Calc, name: string): { totals?: Command; entry?: { text: string; select: [number, number] } } {
+  const several = (within: Session) => selectedRanges(within).filter((range) => !isOneCell(activeSheet(within), range));
+  const totals: Command = (current) => {
+    const now = current.workbook === session.workbook ? calc : new Calc(current.workbook);
+    const blank = (row: number, col: number) => [null, ""].includes(now.value(current.active, row, col) as null);
+    return change(current, (sheet) => several(current).reduce((out, range) => writeTotals(out, range, name, blank), sheet));
+  };
+  const found = several(session).length > 0 ? { totals } : {};
+  if (!isOneCell(activeSheet(session), selectedRange(session))) return found;
+  const guess = runBefore(session, calc, activeCell(session));
+  const inside = guess ? rangeName(guess) : "";
+  const start = name.length + 2;
+  return { ...found, entry: { text: `=${name}(${inside})`, select: [start, start + inside.length] } };
 }
 
 // ---- Getting about ------------------------------------------------------
 
 /**
- * Where Ctrl+End goes: the far corner of the sheet, T200, whatever the data,
- * as in the exam. Hidden rows and columns at the edge are passed over.
+ * What typing in the name box does. Cells are gone to, or the last row where
+ * the sheet ends before them; so are those of a name already defined. Any
+ * other name is given to the selected cells. "TAX2024" is neither: it reads as
+ * a cell, in a column the sheet does not have.
  */
-export function lastCell(session: Session): CellRef {
+export function fromNameBox(session: Session, typed: string): { problem?: string; command?: Command } {
   const sheet = activeSheet(session);
-  let row = sheet.rows - 1;
-  while (row > 0 && rowHidden(sheet, row)) row -= 1;
-  let col = sheet.cols - 1;
-  while (col > 0 && colHidden(sheet, col)) col -= 1;
-  return { row, col };
+  const range = parseRangeName(typed);
+  if (range && range.right < sheet.cols) return { command: (s) => selectRange(s, clampRange(sheet, range)) };
+  const known = findName(session.workbook, session.active, typed);
+  if (known) {
+    const cells = namedCells(session.workbook, session.active, known);
+    return cells ? { command: (s) => selectRange(showSheet(s, cells.sheet), cells.range) } : { problem: `${known.name} does not stand for cells on a sheet, so there is nowhere to go.` };
+  }
+  const selected = selectedRange(session);
+  const draft = { name: typed, formula: absoluteRef(sheet, selected, isOneCell(sheet, selected)) };
+  const problem = nameProblem(session.workbook, draft);
+  return problem ? { problem } : { command: (s) => commit(s, saveName(s.workbook, draft)) };
 }
 
 /** What the name box shows for a selection while it is being dragged out. */

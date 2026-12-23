@@ -2,11 +2,12 @@ import { DEFAULT_ERROR, entryAllowed, listItems, validationAt } from "../engine/
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, ClipboardEvent, KeyboardEvent } from "react";
 
-import { cellName, parseKey, rangeContains, rangeName, rangeOf } from "../engine/address";
+import { cellName, columnName, parseKey, rangeContains, rangeName, rangeOf } from "../engine/address";
 import type { CellRef, Range } from "../engine/address";
 import { Calc } from "../engine/evaluate";
-import { formatGeneral, formatValue, isGeneral } from "../engine/format";
-import { sheetPrefix } from "../engine/formula";
+import { formatGeneral, formatValue, isDateFormat, isGeneral, isPercentFormat, isTextFormat } from "../engine/format";
+import { parseFormula, sheetPrefix, slipError } from "../engine/formula";
+import { signedFormula } from "../engine/input";
 import { fifteen } from "../engine/values";
 import {
   activeCell,
@@ -15,14 +16,18 @@ import {
   change,
   commit,
   deleteSheet,
+  goTo,
   hideSheet,
   insertSheet,
+  isArrow,
   isReplay,
-  move,
+  keyStart,
+  keyTarget,
   redo,
   select,
   selectRange,
   scrollOf,
+  scrollTo,
   selectedRange,
   selectedRanges,
   selectionOf,
@@ -30,7 +35,7 @@ import {
   showSheet,
   undo,
 } from "../engine/session";
-import type { Session } from "../engine/session";
+import type { KeyStart, Session } from "../engine/session";
 import {
   copyRange,
   expandToMerges,
@@ -41,7 +46,6 @@ import {
   normalizeFormula,
   colWidth,
   patchCell,
-  setCellValue,
   pasteClip,
   pasteText,
   renameSheet,
@@ -51,6 +55,7 @@ import {
   styleAt,
   usedRange,
 } from "../engine/workbook";
+import type { FillChoice } from "../engine/workbook";
 import { visibleSheets } from "../engine/names";
 import type { DialogName, RangePicker, SheetApi } from "./api";
 import { SelectionPane } from "./namedialogs";
@@ -58,11 +63,16 @@ import { Palette } from "./Palette";
 import {
   autofit,
   clear,
+  cutsMerge,
   hide,
   insertLines,
   deleteLines,
+  fromNameBox,
   isOneCell,
-  lastCell,
+  lastFill,
+  moveCells,
+  openSort,
+  refill,
   setNote,
   sort,
 } from "./commands";
@@ -75,7 +85,7 @@ import { filterByCell, tableTotalCell } from "./tables";
 import { TOTAL_FUNCTIONS, expandTables } from "../engine/filters";
 import { LOCKED, canSelect, isLocked, protectionProblem } from "../engine/protection";
 import { CELL_PADDING, copiedText } from "./display";
-import { callAt, canPoint, completionAt, formulaRefs, syntaxParts } from "./editing";
+import { callAt, canPoint, completionAt, formulaRefs, syntaxParts, typePercent } from "./editing";
 import { FormulaBar } from "./FormulaBar";
 import { FormulaInput } from "./FormulaInput";
 import { Grid } from "./Grid";
@@ -86,7 +96,7 @@ import type { MenuItem, MenuPlace } from "./Menu";
 import { Ribbon } from "./Ribbon";
 import { SheetTabs } from "./SheetTabs";
 import { StatusBar } from "./StatusBar";
-import { FUNCTIONS } from "../engine/functions";
+import { FUNCTIONS, lacksArguments } from "../engine/functions";
 
 import "@fontsource/carlito/400.css";
 import "@fontsource/carlito/400-italic.css";
@@ -107,6 +117,8 @@ interface Edit {
   /** In "enter" the arrow keys leave the cell; in "edit" they move the caret. */
   mode: "enter" | "edit";
   where: "cell" | "bar";
+  /** The cell is to add a % once a digit is typed. */
+  percent: boolean;
   /** The reference last put in by pointing, which pointing again replaces. */
   point: { start: number; end: number; anchor: CellRef; focus: CellRef; sheetId: number } | null;
 }
@@ -121,8 +133,27 @@ interface SpreadsheetProps {
 const BAD_FORMULA =
   "This formula cannot be read. Check it for a missing bracket, comma or quotation mark.";
 
+const MERGE_IN_THE_WAY = "Cells cannot be dropped on part of a merged cell. Unmerge it first, or drop them somewhere else.";
+
+const EMPTY_BRACKETS =
+  "A function in this formula has nothing in its brackets. Give it cells or numbers to work with, as in =SUM(A1:A3).";
+
+const FILL_CHOICES: { choice: FillChoice; label: string }[] = [
+  { choice: "copy", label: "Copy Cells" },
+  { choice: "series", label: "Fill Series" },
+  { choice: "format", label: "Fill Formatting Only" },
+  { choice: "content", label: "Fill Without Formatting" },
+];
+
 /** Ctrl with these letters does nothing in the exam's spreadsheet (select all, bold, fill down, Replace, Go To and so on). */
 const DISABLED_CTRL_KEYS = ["a", "b", "i", "u", "d", "r", "h", "g"];
+
+type KeyPress = Pick<KeyboardEvent, "key" | "shiftKey" | "ctrlKey" | "metaKey" | "altKey">;
+
+const isPage = (key: string) => key === "PageUp" || key === "PageDown";
+
+/** The keys that move around the sheet. */
+const isTravel = (key: string) => isArrow(key) || isPage(key) || key === "Home" || key === "End";
 
 function isTyping(target: EventTarget): boolean {
   return target instanceof HTMLElement && target.matches("input, textarea, select");
@@ -195,31 +226,64 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     return grid.current.reveal(s, cell);
   };
 
+  // ---- Moving around by key ------------------------------------------------
+
+  /** Where a key leads and how to bring that into view, or null if it goes nowhere. */
+  const lead = (s: Session, start: KeyStart, { key, shiftKey, ctrlKey, metaKey }: KeyPress): { cell: CellRef; show: Command } | null => {
+    if (isPage(key)) {
+      const page = grid.current?.page(s, start, key === "PageDown", shiftKey);
+      return page ? { cell: page.cell, show: (next) => scrollTo(next, page.top, scrollOf(next).col) } : null;
+    }
+    const cell = keyTarget(activeSheet(s), start, key, shiftKey, ctrlKey || metaKey);
+    return { cell, show: (next) => grid.current?.reveal(next, cell) ?? next };
+  };
+
+  /** Moves around the sheet by key, or with Shift selects up to where the key leads. */
+  const travel = (press: KeyPress): Command => (s) => {
+    const to = lead(s, keyStart(s), press);
+    return to ? to.show(goTo(s, to.cell, press.shiftKey)) : s;
+  };
+
+  /**
+   * The sheet that Ctrl+Page Up or Page Down turns to, or null for another key.
+   * As in the exam, they stop at a hidden sheet as they do at the first and last.
+   */
+  const turnsTo = ({ key, shiftKey, altKey, ctrlKey, metaKey }: KeyPress): number | null =>
+    isPage(key) && (ctrlKey || metaKey) && !shiftKey && !altKey ? session.active + (key === "PageDown" ? 1 : -1) : null;
+
   // ---- Typing into a cell -------------------------------------------------
 
   const startEdit = (options: {
     text?: string;
     mode: Edit["mode"];
+    /** The text is the first key of an entry typed over the cell. */
+    typed?: boolean;
     where?: Edit["where"];
     select?: [number, number];
     keepCaret?: boolean;
   }) => {
     const cell = activeCell(session);
     if (sheet.protection && isLocked(sheet, cell.row, cell.col)) return setNotice(LOCKED);
-    const control = getCell(sheet, cell.row, cell.col)?.control;
-    if (control && control.kind !== "combo") return;
-    const original = inputText(getCell(sheet, cell.row, cell.col));
-    const text = options.text ?? original;
+    const held = getCell(sheet, cell.row, cell.col);
+    const original = inputText(held);
+    const inPercent = isPercentFormat(held?.style?.format);
+    // Typed over with a number or a sign, a percent cell adds the % itself.
+    const typed = inPercent && options.typed && /^[-+\d]$/.test(options.text ?? "") ? typePercent(options.text!, 1) : null;
+    const text = typed?.text ?? options.text ?? original;
     const picked = options.select;
+    // The caret goes before the % of a percentage, whether added or there already.
+    const beforePercent = typed ? text !== options.text : options.text === undefined && inPercent && typeof held?.value === "number";
+    const caret = text.length - (beforePercent ? 1 : 0);
     setEdit({
       sheetId: sheet.id,
       cell,
       text,
       original,
-      selection: picked ? [picked[1], picked[1]] : [text.length, text.length],
+      selection: picked ? [picked[1], picked[1]] : [caret, caret],
       stamp: options.keepCaret ? 0 : 1,
       mode: options.mode,
       where: options.where ?? "cell",
+      percent: typed?.waiting ?? false,
       point: picked ? { start: picked[0], end: picked[1], anchor: cell, focus: cell, sheetId: sheet.id } : null,
     });
     setPicked(0);
@@ -235,15 +299,26 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     const { text, cell, sheetId } = edit;
     // An entry left as it was stands, even one that cannot be read, such as
     // the formula that "-1,234" becomes.
-    if (text !== edit.original && text.startsWith("=") && text.length > 1 && normalizeFormula(text.slice(1)) === null) {
-      setNotice(BAD_FORMULA);
-      return false;
+    if (text !== edit.original && text.startsWith("=") && text.length > 1) {
+      const formula = normalizeFormula(text.slice(1));
+      if (formula === null || lacksArguments(parseFormula(formula))) {
+        setNotice(formula === null ? BAD_FORMULA : EMPTY_BRACKETS);
+        return false;
+      }
+    }
+    // A plus sign makes a formula too, so "+5x" is turned away as "=5x" is.
+    if (text !== edit.original && text.startsWith("+") && signedFormula(text) && normalizeFormula(text) === null && slipError(text) === null) {
+      const typedInto = session.workbook.sheets.find((each) => each.id === sheetId);
+      if (!isTextFormat(typedInto && styleAt(typedInto, cell.row, cell.col).format)) {
+        setNotice(BAD_FORMULA);
+        return false;
+      }
     }
     // An entry that breaks its cell's validation rule is turned away, or let through with a word of warning.
     const home = session.workbook.sheets.findIndex((each) => each.id === sheetId);
     const rule = home >= 0 && text !== edit.original ? validationAt(session.workbook.sheets[home], cell.row, cell.col) : undefined;
     if (rule?.showError) {
-      const probe = new Calc(mapSheet(session.workbook, home, (each) => setCellInput(each, cell.row, cell.col, text)));
+      const probe = new Calc(mapSheet(session.workbook, home, (each) => setCellInput(each, cell.row, cell.col, text, true)));
       const read = { value: (row: number, col: number) => probe.value(home, row, col), compute: (formula: string, row: number, col: number) => probe.compute(home, row, col, formula) };
       if (!entryAllowed(rule, probe.value(home, cell.row, cell.col), read, cell.row, cell.col)) {
         const message = [rule.errorTitle, rule.errorMessage || DEFAULT_ERROR].filter((part) => part !== "").join(": ");
@@ -260,7 +335,7 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
       let next = s;
       if (text !== edit.original) {
         const workbook = mapSheet(s.workbook, index, (each) => {
-          const typed = setCellInput(each, cell.row, cell.col, text);
+          const typed = setCellInput(each, cell.row, cell.col, text, true);
           // Typing beside a table takes the cell into the table.
           const filled = text === "" ? typed : expandTables(typed, cell.row, cell.col);
           const lines = !text.startsWith("=") && text.includes("\n");
@@ -275,6 +350,12 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     return true;
   };
 
+  /** Gives the keyboard back to the entry being typed, or else to the cells. */
+  const leaveNameBox = () => {
+    grid.current?.focus();
+    setEdit((now) => now && { ...now, stamp: now.stamp + 1 });
+  };
+
   const cancelEdit = () => {
     if (!edit) return;
     const index = session.workbook.sheets.findIndex((each) => each.id === edit.sheetId);
@@ -282,15 +363,23 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     setEdit(null);
   };
 
-  // Give the keyboard back to the sheet when an entry ends.
+  // Give the keyboard back to the sheet when an entry ends, in the formula bar too.
   const wasEditing = useRef(false);
   useLayoutEffect(() => {
     if (wasEditing.current && !edit) {
       const holder = document.activeElement;
-      if (!holder || holder === document.body) grid.current?.focus();
+      if (!holder || holder === document.body || holder.closest(".ss-input")) grid.current?.focus();
     }
     wasEditing.current = edit !== null;
   }, [edit]);
+
+  // A cell that scrolls out of sight takes its entry box with it. The entry
+  // then goes on in the formula bar, so that no key is lost.
+  useLayoutEffect(() => {
+    const holder = document.activeElement;
+    if (edit?.where === "cell" && (!holder || holder === document.body)) setEdit({ ...edit, where: "bar", stamp: edit.stamp + 1 });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session.scrolls]);
 
   // On opening, the window takes the focus, not the cells (see
   // SpreadsheetWindow): as in the exam, keys do nothing until a cell is
@@ -338,17 +427,25 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
   const call = edit && !completion ? callAt(edit.text, edit.selection[0]) : null;
 
   /** How a formula on the sheet `home` names a range of the sheet in view. */
-  const referenceTo = (anchor: CellRef, focus: CellRef, home: number) => {
-    const whole = expandToMerges(sheet, rangeOf(anchor, focus));
-    const name = isOneCell(sheet, whole) ? cellName(whole.top, whole.left) : rangeName(whole);
+  const referenceTo = (anchor: CellRef, focus: CellRef, home: number, lines?: "row" | "col") => {
+    const range = rangeOf(anchor, focus);
+    const whole = lines ? range : expandToMerges(sheet, range);
+    const name =
+      lines === "col"
+        ? `${columnName(range.left)}:${columnName(range.right)}`
+        : lines === "row"
+          ? `${range.top + 1}:${range.bottom + 1}`
+          : isOneCell(sheet, whole)
+            ? cellName(whole.top, whole.left)
+            : rangeName(whole);
     return (sheet.id !== home ? sheetPrefix(sheet.name) : "") + name;
   };
 
   /** Puts a reference to a range into the formula being typed. */
-  const pointAt = (anchor: CellRef, focus: CellRef) => {
+  const pointAt = (anchor: CellRef, focus: CellRef, lines?: "row" | "col") => {
     setEdit((now) => {
       if (!now) return now;
-      const written = referenceTo(anchor, focus, now.sheetId);
+      const written = referenceTo(anchor, focus, now.sheetId, lines);
       const again = now.point !== null && now.selection[0] === now.point.end && now.selection[1] === now.point.end;
       const [start, end] = again ? [now.point!.start, now.point!.end] : now.selection;
       const caret = start + written.length;
@@ -362,17 +459,22 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     });
   };
 
-  const pointByKey = (rows: number, cols: number, extend: boolean) => {
+  /** Shows another sheet for the formula being typed to point at. */
+  const pointOn = (index: number) => {
+    setEdit((now) => now && { ...now, where: "bar", stamp: now.stamp + 1 });
+    update((s) => showSheet(s, index));
+  };
+
+  const pointByKey = (press: KeyPress) => {
     if (!edit) return;
     const from = edit.point && edit.point.sheetId === sheet.id ? edit.point : null;
     const home = edit.sheetId === sheet.id ? edit.cell : activeCell(session);
-    const start = from ? from.focus : home;
-    const focus = {
-      row: Math.max(0, Math.min(sheet.rows - 1, start.row + rows)),
-      col: Math.max(0, Math.min(sheet.cols - 1, start.col + cols)),
-    };
-    pointAt(extend && from ? from.anchor : focus, focus);
-    update((s) => (grid.current ? grid.current.reveal(s, focus) : s));
+    const start = { active: from?.anchor ?? home, focus: from?.focus ?? home };
+    const to = lead(session, start, press);
+    // An arrow key at the edge of the sheet picks nothing.
+    if (!to || to.cell === start.active || to.cell === start.focus) return;
+    pointAt(press.shiftKey ? start.active : to.cell, to.cell);
+    update(to.show);
   };
 
   const complete = (name: string) => {
@@ -394,11 +496,12 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
   const onEditKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
     if (!edit) return;
     const { key, shiftKey } = event;
+    const ctrl = event.ctrlKey || event.metaKey;
     const done = (after: Command) => {
       event.preventDefault();
       leaveEdit((s) => reveal(after(s)));
     };
-    if (completion && (key === "ArrowDown" || key === "ArrowUp")) {
+    if (completion && (key === "ArrowDown" || key === "ArrowUp") && !ctrl && !shiftKey && !event.altKey) {
       event.preventDefault();
       const count = completion.names.length;
       setPicked((now) => (now + (key === "ArrowDown" ? 1 : count - 1)) % count);
@@ -409,23 +512,27 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
       complete(completion.names[Math.min(picked, completion.names.length - 1)]);
       return;
     }
-    const arrows: Record<string, [number, number]> = {
-      ArrowUp: [-1, 0],
-      ArrowDown: [1, 0],
-      ArrowLeft: [0, -1],
-      ArrowRight: [0, 1],
-    };
-    if (key in arrows && edit.mode === "enter" && !event.ctrlKey && !event.metaKey) {
-      const [rows, cols] = arrows[key];
+    const turned = turnsTo(event);
+    if (turned !== null) {
       event.preventDefault();
-      if (pointing) pointByKey(rows, cols, shiftKey);
-      else leaveEdit((s) => reveal(move(s, rows, cols)));
+      if (showSheet(session, turned) === session) return;
+      if (pointing) pointOn(turned);
+      else leaveEdit((s) => showSheet(s, turned));
+      return;
+    }
+    // An entry being typed is entered, and the key then moves as it does on
+    // the sheet; in an unfinished formula it picks cells instead.
+    if (isTravel(key) && edit.mode === "enter") {
+      event.preventDefault();
+      if (event.altKey || (isPage(key) && ctrl)) return;
+      if (pointing) pointByKey(event);
+      else if (lead(session, keyStart(session), event)) leaveEdit(travel(event));
       return;
     }
     switch (key) {
       case "Enter":
         // Ctrl+Enter leaves the entry open and enters nothing, as in the exam.
-        if (event.ctrlKey || event.metaKey) {
+        if (ctrl) {
           event.preventDefault();
           return;
         }
@@ -465,7 +572,13 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     focused: edit!.where === where,
     colors: refs,
     onChange: (text: string, selection: [number, number]) => {
-      setEdit((now) => now && { ...now, text, selection, point: null });
+      setEdit((now) => {
+        if (!now) return now;
+        const next = { ...now, text, selection, point: null };
+        if (!now.percent) return next;
+        const typed = typePercent(text, selection[1]);
+        return { ...next, text: typed.text, percent: typed.waiting, stamp: typed.text === text ? now.stamp : now.stamp + 1 };
+      });
       setPicked(0);
     },
     onSelect: (selection: [number, number]) =>
@@ -562,35 +675,16 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
       return commit(s, mapSheet(s.workbook, index, (each) => patchCell(each, held.cell.row, held.cell.col, { note })));
     });
   };
-  const pressControl = (cell: CellRef, item: number | null, box: DOMRect) => {
-    const control = getCell(sheet, cell.row, cell.col)?.control;
-    if (!control) {
-      // A cell held to a list offers its entries.
-      const rule = validationAt(sheet, cell.row, cell.col);
-      if (rule?.kind !== "list") return;
-      const read = { value: (row: number, col: number) => calc.value(session.active, row, col), compute: (formula: string, row: number, col: number) => calc.compute(session.active, row, col, formula) };
-      setMenu({
-        label: "Choices",
-        place: { x: box.left - colWidth(sheet, cell.col) * zoom - 1, y: box.bottom + 1, flipY: box.top },
-        items: listItems(rule, read).map((each) => ({ label: each, onPick: () => update((s) => change(s, (target) => setCellInput(target, cell.row, cell.col, each))) })),
-      });
-      return;
-    }
-    const now = calc.value(session.active, cell.row, cell.col);
-    const put = (value: string | boolean | undefined) => update((s) => change(s, (each) => setCellValue(each, cell.row, cell.col, value)));
-    if (control.kind === "checkbox") put(now !== true);
-    else if (control.kind === "combo") {
-      setMenu({
-        label: "Choices",
-        place: { x: box.right - colWidth(sheet, cell.col) * zoom, y: box.bottom + 1, flipY: box.top },
-        items: control.items.map((each) => ({ label: each, onPick: () => update((s) => change(s, (target) => setCellInput(target, cell.row, cell.col, each))) })),
-      });
-    } else if (item !== null && control.kind === "checks") {
-      const chosen = typeof now === "string" && now !== "" ? now.split(",") : [];
-      const name = control.items[item];
-      const next = control.items.filter((each) => (each === name ? !chosen.includes(each) : chosen.includes(each)));
-      put(next.length > 0 ? next.join(",") : undefined);
-    } else if (item !== null && control.kind !== "button") put(now === control.items[item] && control.kind === "buttons" ? undefined : control.items[item]);
+  /** A cell held to a list offers its entries. */
+  const offerList = (cell: CellRef, box: DOMRect) => {
+    const rule = validationAt(sheet, cell.row, cell.col);
+    if (rule?.kind !== "list") return;
+    const read = { value: (row: number, col: number) => calc.value(session.active, row, col), compute: (formula: string, row: number, col: number) => calc.compute(session.active, row, col, formula) };
+    setMenu({
+      label: "Choices",
+      place: { x: box.left - colWidth(sheet, cell.col) * zoom - 1, y: box.bottom + 1, flipY: box.top },
+      items: listItems(rule, read).map((each) => ({ label: each, onPick: () => update((s) => change(s, (target) => setCellInput(target, cell.row, cell.col, each))) })),
+    });
   };
 
   // ---- Keys on the sheet --------------------------------------------------
@@ -601,8 +695,8 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     run: (command) => {
       leaveEdit(command);
     },
-    enter: (text, picked) => {
-      if (edit && !leaveEdit()) return;
+    enter: (text, picked, first) => {
+      if (!leaveEdit(first)) return;
       startEdit({ text, mode: "enter", select: picked });
     },
     open: (name, arg) => {
@@ -628,8 +722,6 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
       event.preventDefault();
       update((s) => reveal(command(s)));
     };
-    const to = (cell: CellRef) => go((s) => (shiftKey ? select(s, selectionOf(s).anchor, cell) : select(s, cell)));
-    const here = selectionOf(session).focus;
     if (ctrl && !event.altKey) {
       const command: Record<string, () => void> = {
         z: () => update((s) => reveal(undo(s))),
@@ -648,29 +740,18 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
         return;
       }
     }
+    if (isTravel(key)) {
+      event.preventDefault();
+      const turned = turnsTo(event);
+      if (turned !== null) return update((s) => showSheet(s, turned));
+      if (event.altKey || (isPage(key) && ctrl)) return;
+      return update(travel(event));
+    }
     switch (key) {
-      case "ArrowUp":
-        return go((s) => move(s, -1, 0, shiftKey, ctrl));
-      case "ArrowDown":
-        return go((s) => move(s, 1, 0, shiftKey, ctrl));
-      case "ArrowLeft":
-        return go((s) => move(s, 0, -1, shiftKey, ctrl));
-      case "ArrowRight":
-        return go((s) => move(s, 0, 1, shiftKey, ctrl));
       case "Tab":
         return go((s) => advance(s, 0, shiftKey ? -1 : 1));
       case "Enter":
         return go((s) => advance(s, shiftKey ? -1 : 1, 0));
-      case "Home":
-        return to(ctrl ? { row: sheet.frozenRows, col: sheet.frozenCols } : { row: here.row, col: sheet.frozenCols });
-      case "End":
-        if (ctrl) return to(lastCell(session));
-        return;
-      case "PageDown":
-      case "PageUp": {
-        const rows = (grid.current?.pageRows() ?? 10) * (key === "PageDown" ? 1 : -1);
-        return to({ row: Math.max(0, Math.min(sheet.rows - 1, here.row + rows)), col: here.col });
-      }
       case "Delete":
         event.preventDefault();
         return update(clear("content"));
@@ -681,12 +762,6 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
         // Turned off in the exam: double-click a cell to edit it.
         event.preventDefault();
         return;
-      case " ":
-        if (getCell(sheet, here.row, here.col)?.control?.kind === "checkbox") {
-          event.preventDefault();
-          return pressControl(here, null, event.currentTarget.getBoundingClientRect());
-        }
-        break;
       case "Escape":
         if (session.clip) {
           event.stopPropagation();
@@ -696,7 +771,7 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     }
     if (key.length === 1 && !ctrl && !event.altKey) {
       event.preventDefault();
-      startEdit({ text: key, mode: "enter" });
+      startEdit({ text: key, mode: "enter", typed: true });
     }
   };
 
@@ -747,7 +822,7 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
       submenu: [
         { label: "Sort A to Z", onPick: () => run(sort(calc, "ascending")) },
         { label: "Sort Z to A", onPick: () => run(sort(calc, "descending")) },
-        { label: "Custom Sort...", onPick: () => api.open("sort") },
+        { label: "Custom Sort...", onPick: () => openSort(api) },
       ],
     };
     // The selection may have moved with this very click, so the cell is the one handed in.
@@ -761,10 +836,7 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
           { label: "Format Comment...", onPick: () => api.open("formatComment") },
         ]
       : [{ label: "Insert Comment", onPick: () => writeNote(here) }];
-    const naming: MenuItem[] = [
-      { label: "Define Name...", onPick: () => api.open("newName") },
-      { label: "Tag...", onPick: () => api.open("tag", "cell") },
-    ];
+    const naming: MenuItem = { label: "Define Name...", onPick: () => api.open("newName") };
     const format: MenuItem = { label: "Format Cells...", onPick: () => api.open("formatCells") };
     const line: MenuItem = { kind: "separator" };
     const items: MenuItem[] =
@@ -782,23 +854,20 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
             format,
             line,
             { label: "Rich text...", onPick: () => api.open("richText") },
-            ...naming,
+            naming,
           ]
         : kind === "corner"
-          ? [{ label: "Clear Contents", onPick: () => run(clear("content")) }, line, { label: "Filter", onPick: () => run(filterByCell) }, sorting, line, ...comments, line, format, line, ...naming]
+          ? [{ label: "Clear Contents", onPick: () => run(clear("content")) }, line, { label: "Filter", onPick: () => run(filterByCell) }, sorting, line, ...comments, line, format, line, naming]
           : [
               { label: "Insert", onPick: () => run(insertLines(kind)) },
               { label: "Delete", onPick: () => run(deleteLines(kind)) },
               { label: "Clear Contents", onPick: () => run(clear("content")) },
               line,
               format,
-              { label: "Tag...", onPick: () => api.open("tag", "cell") },
               line,
               kind === "row" ? { label: "Row Height...", onPick: () => api.open("rowHeight") } : { label: "Column Width...", onPick: () => api.open("colWidth") },
               { label: "Hide", onPick: () => run(hide(kind, true)) },
               { label: "Unhide...", onPick: () => run(hide(kind, false)) },
-              line,
-              { label: "Headers...", onPick: () => api.open("headers") },
             ];
     setMenu({ items, place: { x, y }, label: "Cell commands" });
   };
@@ -816,13 +885,6 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
         { label: "Insert", onPick: () => update((s) => insertSheet(s, index)) },
         { label: "Delete", disabled: shown < 2, onPick: () => update((s) => deleteSheet(s, index)) },
         { label: "Move or Copy...", onPick: () => api.open("moveSheet", index) },
-        {
-          label: "SheetTab Position",
-          submenu: (["left", "right", "bottom", "top"] as const).map((side) => ({
-            label: side[0].toUpperCase() + side.slice(1),
-            onPick: () => update((s) => setView(s, { tabPosition: side })),
-          })),
-        },
         target.protection
           ? { label: "Unprotect Sheet", onPick: () => api.run((s) => change(s, (each) => ({ ...each, protection: null }))) }
           : { label: "Protect Sheet...", onPick: () => api.open("protect") },
@@ -849,7 +911,6 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
         },
         { label: "Hide", disabled: shown < 2, onPick: () => update((s) => hideSheet(s, index, true)) },
         { label: "Unhide...", disabled: sheets.every((each) => !each.hidden), onPick: () => api.open("unhideSheet") },
-        { label: "Tag...", onPick: () => api.open("tag", "sheet") },
       ],
     });
   };
@@ -879,11 +940,12 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     }
     if (count < 2) return null;
     // Totals take the active cell's number format, and General shows all
-    // fifteen digits, as the exam's status bar does.
+    // fifteen digits, as the exam's status bar does. The sum of dates is no
+    // date, so they are totalled as plain numbers.
     const format = getCell(sheet, at.row, at.col)?.style?.format;
     const show = (value: number) => {
       const exact = fifteen(value);
-      if (!isGeneral(format)) return formatValue(exact, format)?.text.trim() ?? String(exact);
+      if (!isGeneral(format) && !isDateFormat(format)) return formatValue(exact, format)?.text.trim() ?? String(exact);
       return /e/.test(String(exact)) ? (formatGeneral(exact) ?? String(exact)) : String(exact);
     };
     return { count, average: numbers > 0 ? show(sum / numbers) : null, sum: numbers > 0 ? show(sum) : null };
@@ -893,20 +955,14 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
   const editingHere = edit && edit.sheetId === sheet.id ? edit.cell : null;
   const shownEntry = inputText(getCell(sheet, at.row, at.col));
 
-  const position = session.view.tabPosition;
-  const sheetTabs = session.view.tabStrip ? (
+  const sheetTabs = (
     <SheetTabs
-      side={position === "left" || position === "right"}
       sheets={session.workbook.sheets}
       active={session.active}
-      canAdd={session.view.newTab}
       renaming={renaming}
       onShow={(index) => {
-        // A formula being typed can go on to point at another sheet.
-        if (edit && edit.text.startsWith("=")) {
-          setEdit({ ...edit, where: "bar", stamp: edit.stamp + 1 });
-          update((s) => showSheet(s, index));
-        } else leaveEdit((s) => showSheet(s, index));
+        if (edit?.text.startsWith("=")) pointOn(index);
+        else leaveEdit((s) => showSheet(s, index));
       }}
       onAdd={() => leaveEdit((s) => insertSheet(s))}
       onMenu={(index, x, y) => {
@@ -924,7 +980,7 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
         else update((s) => commit(s, renameSheet(s.workbook, index, name)));
       }}
     />
-  ) : null;
+  );
 
   return (
     <div className="ss" onContextMenu={(event) => event.preventDefault()}>
@@ -936,12 +992,12 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
             : cellName(at.row, at.col)
         }
         editing={edit !== null}
-        onGo={(range: Range) => {
-          if (leaveEdit()) update((s) => reveal(selectRange(s, range)));
-          grid.current?.focus();
+        onName={(typed) => {
+          const { problem, command } = fromNameBox(session, typed);
+          if (problem) return setNotice(problem);
+          if (command && leaveEdit((s) => reveal(command(s)))) leaveNameBox();
         }}
-        onLeaveName={() => grid.current?.focus()}
-        sheet={sheet}
+        onLeaveName={leaveNameBox}
         onCancel={() => {
           cancelEdit();
           grid.current?.focus();
@@ -975,8 +1031,7 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
         }
       />
       <div className="ss-work">
-        <div className={`ss-body ss-body--${position}`}>
-          {position !== "bottom" && sheetTabs}
+        <div className="ss-body">
       <Grid
         ref={grid}
         session={session}
@@ -985,18 +1040,18 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
         editing={editingHere}
         renderEditor={renderEditor}
         pointing={pointing || (picker !== null && !edit)}
-        onPoint={(anchor, focus, extend) => {
+        onPoint={(anchor, focus, extend, lines) => {
           if (picker && !edit) {
             // A dialog box takes the range: Shift stretches the one picked last.
             const start = extend && pickStart.current ? pickStart.current : anchor;
             pickStart.current = start;
-            picker.onPick(referenceTo(start, focus, picker.sheetId));
+            picker.onPick(referenceTo(start, focus, picker.sheetId, lines));
             return;
           }
           // Shift with a click stretches the reference just pointed at.
           const last = edit?.point;
           const stretch = extend && last && last.sheetId === sheet.id && edit!.selection[0] === last.end && edit!.selection[1] === last.end;
-          pointAt(stretch ? last.anchor : anchor, focus);
+          pointAt(stretch ? last.anchor : anchor, focus, lines);
         }}
         onLeaveEdit={() => leaveEdit()}
         onStartEdit={() => {
@@ -1004,12 +1059,21 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
         }}
         onMenu={openMenu}
         onAutofit={(axis, index) => update(autofit(axis, calc, index))}
-        onControl={pressControl}
+        onPickList={offerList}
         noteEditing={noteAt && noteAt.sheetId === sheet.id ? noteAt.cell : null}
         onNoteDone={noteDone}
         onButton={(button, box) => {
           if (button.kind === "filter") {
             setFilterPanel({ owner: button.owner, col: button.col, x: box.left, y: box.bottom + 1 });
+            return;
+          }
+          if (button.kind === "fill") {
+            const now = lastFill(session)?.choice;
+            setMenu({
+              label: "Fill options",
+              place: { x: box.left, y: box.bottom + 1, flipY: box.top },
+              items: FILL_CHOICES.map(({ choice, label }) => ({ label, checked: choice === now, onPick: () => update(refill(choice)) })),
+            });
             return;
           }
           setMenu({
@@ -1021,6 +1085,10 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
             })),
           });
         }}
+        onMoveCells={(source, to, copy) => {
+          if (cutsMerge(sheet, source, to, copy)) return setNotice(MERGE_IN_THE_WAY);
+          update(moveCells(source, to, copy));
+        }}
         onDragging={setDragging}
         highlights={highlights}
         viewportProps={{
@@ -1029,7 +1097,7 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
           onCut: (event) => onCopy(event, true),
           onPaste,
         }}
-        tabs={position === "bottom" ? sheetTabs : null}
+        tabs={sheetTabs}
         />
         </div>
         {session.view.selectionPane && <SelectionPane onClose={() => update((s) => setView(s, { selectionPane: false }))} />}

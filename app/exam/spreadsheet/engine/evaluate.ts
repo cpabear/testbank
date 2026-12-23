@@ -2,11 +2,12 @@
  * Working out what a formula comes to. `evaluate` walks a parsed formula;
  * `Calc` does that for the cells of a workbook, each one at most once.
  */
-import { FormulaSyntaxError, parseFormula } from "./formula";
+import { parseFormula, slipError } from "./formula";
 import type { BinaryOperator, Corner, Node } from "./formula";
 import { FUNCTIONS, call, plainly } from "./functions";
 import { serialOfLocal } from "./dates";
 import { cellKey } from "./address";
+import { findName } from "./names";
 import {
   CellError,
   ERR,
@@ -212,11 +213,10 @@ function settled(formula: string, scope: Scope): Scalar {
   let tree: Node;
   try {
     tree = parseFormula(formula);
-  } catch (error) {
+  } catch {
     // A cell holds a formula that cannot be read only when an entry began
-    // with a minus sign. As in the exam, numbers listed with commas ("-1,234")
-    // come to #VALUE!, and anything else ("-$1,234") to #NAME?.
-    return error instanceof FormulaSyntaxError && error.list ? ERR.VALUE : ERR.NAME;
+    // with a sign, as "-1,234" does.
+    return slipError(formula) === "#VALUE!" ? ERR.VALUE : ERR.NAME;
   }
   const value = single(evaluate(tree, scope), scope);
   // A formula that points at an empty cell shows 0.
@@ -224,13 +224,49 @@ function settled(formula: string, scope: Scope): Scalar {
 }
 
 /**
+ * How many times a formula that leads back to itself is worked out, and how
+ * small a change ends it sooner. Both are settings of the exam's spreadsheet.
+ */
+const ROUNDS = 1000;
+const LEAST_CHANGE = 0.01;
+
+/** A formula cell being worked out, or waiting for the rest of its loop. */
+interface OpenCell {
+  key: string;
+  sheet: number;
+  row: number;
+  col: number;
+  formula: string;
+  /** Its place in the chain of open cells. */
+  index: number;
+  /** What it reads as for now. */
+  value: Scalar;
+}
+
+/** Whether another round left a cell as good as it was. */
+function steady(before: Scalar, after: Scalar): boolean {
+  if (typeof before === "number" && typeof after === "number") return Math.abs(after - before) < LEAST_CHANGE;
+  if (before instanceof CellError && after instanceof CellError) return before.code === after.code;
+  return before === after;
+}
+
+/**
  * The calculated values of a workbook. A cell is worked out the first time it
  * is asked for and remembered; a workbook never changes, so neither does the
- * answer. A formula that leads back to itself reads as 0 where the loop closes.
+ * answer.
+ *
+ * Formulas that lead back to themselves are worked out over and over, as in
+ * the exam: a total that takes in its own cell comes out 1,000 times too big.
+ * The cells of such a loop start out empty and take turns in the order they
+ * lie on the sheet, so the answer does not depend on which is asked for first.
  */
 export class Calc implements Host {
   private readonly done = new Map<string, Scalar>();
-  private readonly underway = new Set<string>();
+  /** The open cells: each was needed by one before it, and none is done yet. */
+  private readonly chain: OpenCell[] = [];
+  private readonly open = new Map<string, OpenCell>();
+  /** How far back in the chain the formula being worked out has read. */
+  private reach = Infinity;
   private readonly moment = serialOfLocal(new Date());
 
   constructor(readonly workbook: Workbook) {}
@@ -242,18 +278,66 @@ export class Calc implements Host {
     const key = `${sheet}:${row}:${col}`;
     const known = this.done.get(key);
     if (known !== undefined) return known;
-    if (this.underway.has(key)) return 0;
-    this.underway.add(key);
-    let result: Scalar;
-    try {
-      result = evaluateFormula(cell.formula, { host: this, sheet, row, col });
-    } catch (error) {
-      // Running out of stack on a very long chain of cells, for one.
-      result = error instanceof CellError ? error : ERR.VALUE;
+    const open = this.open.get(key);
+    if (!open) return this.solve({ key, sheet, row, col, formula: cell.formula, index: this.chain.length, value: null });
+    this.reach = Math.min(this.reach, open.index);
+    return open.value;
+  }
+
+  /** Works out a cell not seen before, and with it the loop that it closes, if any. */
+  private solve(cell: OpenCell): Scalar {
+    const outer = this.reach;
+    this.reach = Infinity;
+    this.chain.push(cell);
+    this.open.set(cell.key, cell);
+    cell.value = this.work(cell);
+    if (this.reach === cell.index) this.repeat(cell.index);
+    if (this.reach < cell.index) {
+      // It leads to a cell further back that is still open, and waits for that one.
+      this.reach = Math.min(this.reach, outer);
+      return cell.value;
     }
-    this.underway.delete(key);
-    this.done.set(key, result);
-    return result;
+    for (const each of this.chain.slice(cell.index)) this.done.set(each.key, each.value);
+    this.shut(cell.index);
+    this.reach = outer;
+    return cell.value;
+  }
+
+  /** Works out the open cells from `first` on, which form a loop, round after round. */
+  private repeat(first: number): void {
+    let size: number;
+    do {
+      size = this.chain.length;
+      const loop = this.chain.slice(first).sort((a, b) => a.sheet - b.sheet || a.row - b.row || a.col - b.col);
+      for (const cell of loop) cell.value = null;
+      let moving = true;
+      for (let round = 0; round < ROUNDS && moving && this.chain.length === size && this.reach >= first; round += 1) {
+        moving = false;
+        for (const cell of loop) {
+          const value = this.work(cell);
+          if (!steady(cell.value, value)) moving = true;
+          cell.value = value;
+        }
+      }
+      // An IF may lead to more cells of the loop on the way: then it starts over with them.
+    } while (this.chain.length > size && this.reach >= first);
+  }
+
+  private work({ formula, sheet, row, col }: OpenCell): Scalar {
+    const size = this.chain.length;
+    try {
+      return evaluateFormula(formula, { host: this, sheet, row, col });
+    } catch (error) {
+      if (error instanceof CellError) return error;
+      // Running out of stack on a very long chain of cells, for one.
+      this.shut(size);
+      return ERR.VALUE;
+    }
+  }
+
+  /** Takes the cells from `first` on off the chain. */
+  private shut(first: number): void {
+    for (const cell of this.chain.splice(first)) this.open.delete(cell.key);
   }
 
   /** Works out a formula as though it stood in a cell, without it being there. */
@@ -280,11 +364,7 @@ export class Calc implements Host {
   }
 
   named(name: string, sheet: number): string | undefined {
-    const wanted = name.toLowerCase();
-    const id = this.workbook.sheets[sheet]?.id;
-    const found = this.workbook.names.filter((each) => each.name.toLowerCase() === wanted && (each.scope === undefined || each.scope === id));
-    // A name kept to the sheet comes before one for the whole workbook.
-    return (found.find((each) => each.scope !== undefined) ?? found[0])?.formula;
+    return findName(this.workbook, sheet, name)?.formula;
   }
 
   formula(sheet: number, row: number, col: number): string | undefined {

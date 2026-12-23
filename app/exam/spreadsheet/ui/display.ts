@@ -6,7 +6,7 @@ import type { Calc } from "../engine/evaluate";
 import { formatValue, isGeneral } from "../engine/format";
 import { CellError, fifteen } from "../engine/values";
 import type { Scalar } from "../engine/values";
-import { getCell, mergeAt } from "../engine/workbook";
+import { getCell, isCovered, mergeAt } from "../engine/workbook";
 import type { CellStyle, Sheet } from "../engine/workbook";
 import { fontOf, textWidth } from "./measure";
 
@@ -105,9 +105,11 @@ export function shownText(sheet: Sheet, sheetIndex: number, calc: Calc, row: num
 /**
  * The text a copied cell puts on the clipboard: what it shows, except that a
  * number in General keeps up to fifteen significant digits (333.333333333333),
- * as the exam copies it.
+ * as the exam copies it. What a merged cell covers is left blank, so that a
+ * hidden number does not end up in an answer.
  */
 export function copiedText(sheet: Sheet, sheetIndex: number, calc: Calc, row: number, col: number): string {
+  if (isCovered(sheet, row, col)) return "";
   const cell = getCell(sheet, row, col);
   const value = cell ? calc.value(sheetIndex, row, col) : null;
   if (typeof value === "number" && isGeneral(cell?.style?.format)) {

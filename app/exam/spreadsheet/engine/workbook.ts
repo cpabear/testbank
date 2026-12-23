@@ -15,9 +15,10 @@ import {
   renameSheetInFormula,
   restructureFormula,
   shiftFormula,
+  slipError,
 } from "./formula";
 import type { BlockMove, Node, StructureEdit } from "./formula";
-import { parseInput, signedFormula } from "./input";
+import { parseInPercentCell, parseInput, signedFormula } from "./input";
 import { CellError } from "./values";
 import type { Scalar } from "./values";
 
@@ -125,22 +126,12 @@ export interface Run {
   script?: "super" | "sub";
 }
 
-/** A control that stands in a cell and sets its value. */
-export type Control =
-  | { kind: "button"; text: string }
-  | { kind: "checkbox"; caption: string }
-  | { kind: "combo"; items: string[] }
-  | { kind: "checks" | "radios" | "buttons"; items: string[]; across: boolean };
-
 /** A cell holds a typed value or a formula (without its "="), never both. */
 export interface Cell {
   value?: number | string | boolean;
   formula?: string;
   style?: CellStyle;
   note?: Note;
-  /** Free text kept with the cell; it shows nowhere on the sheet. */
-  tag?: string;
-  control?: Control;
   /** How the text value is dressed, stretch by stretch. */
   runs?: Run[];
 }
@@ -338,16 +329,6 @@ export interface Protection {
   formatCols: boolean;
 }
 
-/** How one row or column heading has been dressed. */
-export interface Heading {
-  text?: string;
-  fill?: string;
-  color?: string;
-  bold?: boolean;
-  italic?: boolean;
-  align?: "left" | "center" | "right";
-}
-
 /** A name that stands for a formula, most often a reference. */
 export interface DefinedName {
   name: string;
@@ -373,9 +354,6 @@ export interface Sheet {
   merges: Range[];
   frozenRows: number;
   frozenCols: number;
-  /** Rows and columns held in place at the far edges. */
-  frozenEndRows: number;
-  frozenEndCols: number;
   filter: AutoFilter | null;
   /** Rows a filter has put out of sight. */
   filteredRows: Record<number, true>;
@@ -386,10 +364,7 @@ export interface Sheet {
   circled: boolean;
   outline: Outline;
   protection: Protection | null;
-  rowHeadings: Record<number, Heading>;
-  colHeadings: Record<number, Heading>;
   tabColor?: string;
-  tag?: string;
   hidden?: boolean;
 }
 
@@ -419,8 +394,6 @@ export function newSheet(id: number, name: string): Sheet {
     merges: [],
     frozenRows: 0,
     frozenCols: 0,
-    frozenEndRows: 0,
-    frozenEndCols: 0,
     filter: null,
     filteredRows: {},
     tables: [],
@@ -429,8 +402,6 @@ export function newSheet(id: number, name: string): Sheet {
     circled: false,
     outline: { rows: [], cols: [], below: true, right: true, showRows: true, showCols: true },
     protection: null,
-    rowHeadings: {},
-    colHeadings: {},
   };
 }
 
@@ -477,7 +448,9 @@ export function inputText(cell: Cell | undefined): string {
   if (!cell) return "";
   if (cell.formula !== undefined) return `=${cell.formula}`;
   if (typeof cell.value === "string" && !isTextFormat(cell.style?.format)) {
-    // Text that would read as something else is kept as text by an apostrophe.
+    // Text that would read as something else is kept as text by an apostrophe,
+    // unless the cell's format already does so.
+    if (hasOwnFormat(cell.style) && BRACKETED.test(cell.value)) return cell.value;
     const reread = parseInput(cell.value).value;
     return reread === cell.value && !signedFormula(cell.value) ? cell.value : `'${cell.value}`;
   }
@@ -495,8 +468,6 @@ function tidy(cell: Cell): Cell | undefined {
   else if (cell.value !== undefined) out.value = cell.value;
   if (style) out.style = style;
   if (cell.note) out.note = cell.note;
-  if (cell.tag) out.tag = cell.tag;
-  if (cell.control) out.control = cell.control;
   // Dressed text is only as good as the text it dresses.
   if (cell.runs && typeof out.value === "string" && cell.runs.map((run) => run.text).join("") === out.value) {
     out.runs = cell.runs;
@@ -506,7 +477,7 @@ function tidy(cell: Cell): Cell | undefined {
 
 /** What stays with a cell when something new is typed into it. */
 function keepsakes(cell: Cell | undefined): Cell {
-  return cell ? { note: cell.note, tag: cell.tag, control: cell.control } : {};
+  return cell ? { note: cell.note } : {};
 }
 
 function put(cells: Record<string, Cell>, row: number, col: number, cell: Cell | undefined) {
@@ -624,38 +595,54 @@ function impliedFormat(formula: string): string | undefined {
   return tree.type === "call" ? DATE_RESULTS[tree.name] : undefined;
 }
 
-/** Puts what was typed into a cell, working out what kind of entry it is. */
-export function setCellInput(sheet: Sheet, row: number, col: number, text: string): Sheet {
+/** Whether a cell has a number format that was given to it, rather than one that came from typing. */
+const hasOwnFormat = (style: CellStyle | undefined) => !isGeneral(style?.format) && !style?.typedFormat;
+
+const BRACKETED = /^\s*\(.*\)\s*$/;
+
+/**
+ * Puts an entry into a cell, working out what kind of entry it is. As in the
+ * exam, an amount `typed` in brackets, such as (500), stays text in a cell with
+ * a number format of its own; pasted there, or typed anywhere else, it is -500.
+ */
+export function setCellInput(sheet: Sheet, row: number, col: number, text: string, typed = false): Sheet {
   if (!inSheet(sheet, row, col)) return sheet;
   const old = getCell(sheet, row, col);
   let style = old?.style;
   const adopt = (format: string | undefined) => {
-    if (format && isGeneral(style?.format)) style = { ...style, format, typedFormat: true };
+    if (format) style = { ...style, format, typedFormat: true };
   };
   let next: Cell;
   if (isTextFormat(style?.format)) {
     next = { value: text === "" ? undefined : text };
+  } else if (typed && hasOwnFormat(style) && BRACKETED.test(text)) {
+    next = { value: text };
   } else if (text.startsWith("=") && text.length > 1) {
     const formula = normalizeFormula(text.slice(1));
     if (formula === null) next = { value: text };
     else {
-      adopt(impliedFormat(formula));
+      if (isGeneral(style?.format)) adopt(impliedFormat(formula));
       next = { formula };
     }
   } else if (signedFormula(text) && normalizeFormula(text) !== null) {
     // A leading sign makes a formula of what follows: "-A1", "+B2*2".
     next = { formula: normalizeFormula(text) as string };
-  } else if (signedFormula(text) && text.startsWith("-")) {
-    // A minus sign does so even when what follows cannot be read, as in the
-    // exam: "-1,234" comes to #VALUE! and "-$1,234" to #NAME?.
+  } else if (signedFormula(text) && (text.startsWith("-") || (typed && slipError(text) !== null))) {
+    // It does so with a slip in it too, as in the exam: "+1,234" comes to
+    // #VALUE! and "-$1,234" to #NAME?. A pasted "+ Depreciation expense" stays
+    // a label.
     next = { formula: text };
   } else {
-    const parsed = parseInput(text);
-    let value = parsed.value ?? undefined;
-    // A plain number typed into a percentage cell is that many percent.
-    if (typeof value === "number" && !parsed.format && isPercentFormat(style?.format)) value /= 100;
-    adopt(parsed.format);
-    next = { value };
+    // An entry counts as written: only its own % makes it a percentage, even in
+    // a percent cell, where typing over the cell adds one (see typePercent).
+    const own = hasOwnFormat(style) && isPercentFormat(style?.format) ? parseInPercentCell(text) : null;
+    if (own !== null) next = { value: own };
+    else {
+      const parsed = parseInput(text);
+      // A format that came from typing gives way to that of the next entry.
+      if (isGeneral(style?.format) || style?.typedFormat) adopt(parsed.format);
+      next = { value: parsed.value ?? undefined };
+    }
   }
   const cells = { ...sheet.cells };
   put(cells, row, col, { ...keepsakes(old), ...next, style });
@@ -670,7 +657,7 @@ export function setCellValue(sheet: Sheet, row: number, col: number, value: Cell
   return { ...sheet, cells };
 }
 
-/** Changes what a cell carries besides its value: a note, a tag, a control. */
+/** Changes what a cell carries besides its value, such as its note. */
 export function patchCell(sheet: Sheet, row: number, col: number, patch: Partial<Cell>): Sheet {
   if (!inSheet(sheet, row, col)) return sheet;
   const cells = { ...sheet.cells };
@@ -890,10 +877,17 @@ export function unmergeRange(sheet: Sheet, range: Range): Sheet {
   return merges.length === sheet.merges.length ? sheet : { ...sheet, merges };
 }
 
+/** Whether a cell lies under a merged cell, which shows only what its top-left cell holds. */
+export function isCovered(sheet: Sheet, row: number, col: number): boolean {
+  const merge = mergeAt(sheet, row, col);
+  return !!merge && (merge.top !== row || merge.left !== col);
+}
+
 /**
  * Merges a range into one cell ("cells"), does that and centers it ("center"),
- * or merges each of its rows separately ("across"). The top-left value is the
- * one that survives.
+ * or merges each of its rows separately ("across"). The merged cell shows what
+ * its top-left cell holds. As in the exam, the cells it covers keep their
+ * values: formulas still count them, and they show again when it is unmerged.
  */
 export function mergeRange(sheet: Sheet, target: Range, mode: "center" | "across" | "cells"): Sheet {
   const range = clampRange(sheet, target);
@@ -901,29 +895,18 @@ export function mergeRange(sheet: Sheet, target: Range, mode: "center" | "across
   if (mode === "across") {
     for (let row = range.top; row <= range.bottom; row += 1) blocks.push({ ...range, top: row, bottom: row });
   } else blocks.push(range);
-  let next = unmergeRange(sheet, range);
-  const cells = { ...next.cells };
-  const merges = [...next.merges];
+  const apart = unmergeRange(sheet, range);
+  const cells = { ...apart.cells };
+  const merges = [...apart.merges];
   for (const block of blocks) {
     if (rangeRows(block) === 1 && rangeCols(block) === 1) continue;
-    // Keep the first filled cell, reading across then down, as the survivor.
-    let kept: Cell | undefined;
-    eachInRange(block, (row, col) => {
-      const cell = cells[cellKey(row, col)];
-      if (!kept && !isBlank(cell)) kept = cell;
-    });
-    const anchor = cells[cellKey(block.top, block.left)];
-    eachInRange(block, (row, col) => {
-      const cell = cells[cellKey(row, col)];
-      if (cell) put(cells, row, col, { style: cell.style });
-    });
-    const keptCell = kept as Cell | undefined;
-    const style: CellStyle = { ...anchor?.style, ...(mode === "center" ? { align: "center" as const } : {}) };
-    put(cells, block.top, block.left, { value: keptCell?.value, formula: keptCell?.formula, style });
+    if (mode === "center") {
+      const corner = cells[cellKey(block.top, block.left)];
+      put(cells, block.top, block.left, { ...corner, style: { ...corner?.style, align: "center" } });
+    }
     merges.push(block);
   }
-  next = { ...next, cells, merges };
-  return next;
+  return { ...apart, cells, merges };
 }
 
 // ---- Rows, columns and sheets -------------------------------------------
@@ -1010,7 +993,6 @@ export function changeLines(workbook: Workbook, sheetIndex: number, axis: Axis, 
   const sizes = axis === "row" ? "rowHeights" : "colWidths";
   const hidden = axis === "row" ? "hiddenRows" : "hiddenCols";
   const frozen = axis === "row" ? "frozenRows" : "frozenCols";
-  const headings = axis === "row" ? "rowHeadings" : "colHeadings";
   const carried = (range: Range) => moveRange(range, axis, index, count);
   const movedAll = (ranges: Range[]) => ranges.map(carried).filter((range): range is Range => range !== null);
   const groups = (list: Group[]): Group[] =>
@@ -1025,7 +1007,6 @@ export function changeLines(workbook: Workbook, sheetIndex: number, axis: Axis, 
     [axis === "row" ? "rows" : "cols"]: length + count,
     [sizes]: moveKeys(sheet[sizes], index, count),
     [hidden]: moveKeys(sheet[hidden], index, count),
-    [headings]: moveKeys(sheet[headings], index, count),
     [frozen]: Math.min(sheet[frozen], length + count - 1),
     merges: sheet.merges
       .map((merge) => moveRange(merge, axis, index, count))
@@ -1062,32 +1043,11 @@ export function changeLines(workbook: Workbook, sheetIndex: number, axis: Axis, 
   );
 }
 
-/** Moves a block of cells within a sheet, taking the references to it along. */
-function moveBlock(workbook: Workbook, sheetIndex: number, block: Range, rows: number, cols: number): Workbook {
-  const sheet = workbook.sheets[sheetIndex];
-  const cells = { ...sheet.cells };
-  const lifted: [number, number, Cell][] = [];
-  eachInRange(block, (row, col) => {
-    const cell = cells[cellKey(row, col)];
-    if (!cell) return;
-    lifted.push([row, col, cell]);
-    delete cells[cellKey(row, col)];
-  });
-  for (const [row, col, cell] of lifted) {
-    if (inSheet(sheet, row + rows, col + cols)) cells[cellKey(row + rows, col + cols)] = cell;
-  }
-  const changed = { ...sheet, cells };
-  const move: BlockMove = { ...block, rows, cols };
-  const size = { rows: sheet.rows, cols: sheet.cols };
-  return rewriteFormulas(
-    mapSheet(workbook, sheetIndex, () => changed),
-    (formula, home) => relocateFormula(formula, move, pointsAt(changed, home), size),
-  );
-}
-
 /**
  * Makes room for new cells by pushing a range's cells right or down, or closes
- * a range up by pulling the cells beyond it left or up.
+ * a range up by pulling the cells beyond it left or up. References that lie
+ * within the rows or columns that move are rewritten as they are for a whole
+ * row or column: ranges stretch and shrink, and a deleted cell's becomes #REF!.
  */
 export function shiftCells(
   workbook: Workbook,
@@ -1097,21 +1057,46 @@ export function shiftCells(
 ): Workbook {
   const sheet = workbook.sheets[sheetIndex];
   const range = clampRange(sheet, target);
-  const wide = rangeCols(range);
-  const tall = rangeRows(range);
-  const cleared = () => mapSheet(workbook, sheetIndex, (s) => clearRange(s, range, "all"));
-  switch (direction) {
-    case "right":
-      return moveBlock(workbook, sheetIndex, { ...range, right: sheet.cols - 1 }, 0, wide);
-    case "down":
-      return moveBlock(workbook, sheetIndex, { ...range, bottom: sheet.rows - 1 }, tall, 0);
-    case "left":
-      if (range.right === sheet.cols - 1) return cleared();
-      return moveBlock(cleared(), sheetIndex, { ...range, left: range.right + 1, right: sheet.cols - 1 }, 0, -wide);
-    case "up":
-      if (range.bottom === sheet.rows - 1) return cleared();
-      return moveBlock(cleared(), sheetIndex, { ...range, top: range.bottom + 1, bottom: sheet.rows - 1 }, -tall, 0);
+  const down = direction === "down" || direction === "up";
+  const removing = direction === "left" || direction === "up";
+  const length = down ? rangeRows(range) : rangeCols(range);
+  const edit: StructureEdit = {
+    axis: down ? "row" : "col",
+    index: down ? range.top : range.left,
+    count: removing ? -length : length,
+  };
+  const strip: Range = down ? { ...range, top: 0, bottom: sheet.rows - 1 } : { ...range, left: 0, right: sheet.cols - 1 };
+
+  /** The cells that move, or go. */
+  const moving: Range = { ...strip, top: range.top, left: range.left };
+
+  const cells = { ...sheet.cells };
+  const moved: [number, number, Cell][] = [];
+  eachInRange(moving, (row, col) => {
+    const cell = cells[cellKey(row, col)];
+    if (!cell) return;
+    delete cells[cellKey(row, col)];
+    if (removing && rangeContains(range, row, col)) return;
+    moved.push(down ? [row + edit.count, col, cell] : [row, col + edit.count, cell]);
+  });
+  for (const [row, col, cell] of moved) {
+    if (inSheet(sheet, row, col)) cells[cellKey(row, col)] = cell;
   }
+  // A merged cell goes along with its cells. One that only some of its cells
+  // leave stays, and any that would land on it comes apart.
+  const left = removing ? sheet.merges.filter((merge) => !rangesIntersect(merge, range)) : sheet.merges;
+  const stay = left.filter((merge) => !holdsRange(moving, merge));
+  const landed = left
+    .filter((merge) => holdsRange(moving, merge))
+    .map((merge) => shiftRange(merge, down ? edit.count : 0, down ? 0 : edit.count))
+    .filter((merge) => inSheet(sheet, merge.bottom, merge.right) && !stay.some((each) => rangesIntersect(each, merge)));
+  const merges = [...stay, ...landed];
+  const changed = { ...sheet, cells, merges };
+  const size = { rows: sheet.rows, cols: sheet.cols };
+  return rewriteFormulas(
+    mapSheet(workbook, sheetIndex, () => changed),
+    (formula, home) => restructureFormula(formula, edit, pointsAt(changed, home), size, strip),
+  );
 }
 
 export function setLineSizes(sheet: Sheet, axis: Axis, from: number, to: number, size: number | undefined): Sheet {
@@ -1191,24 +1176,29 @@ export interface SortKey {
 }
 
 function sortRank(value: Scalar): number {
-  if (value === null || value === "") return 4;
+  if (value === null || value === "") return 3;
   if (typeof value === "number") return 0;
-  if (typeof value === "string") return 1;
-  return typeof value === "boolean" ? 2 : 3;
+  return typeof value === "boolean" ? 2 : 1;
 }
 
-/** Orders two values for sorting. Empty cells go last whichever way it runs. */
+const sortText = (value: Scalar) => (value instanceof CellError ? value.code : String(value).toLowerCase());
+
+/**
+ * Orders two values for sorting as the exam does: numbers, then text, then
+ * FALSE and TRUE. Text goes character by character, capitals or not, and an
+ * error counts as the text it shows. Empty cells go last whichever way it runs.
+ */
 export function sortOrder(a: Scalar, b: Scalar, descending: boolean): number {
   const rankA = sortRank(a);
   const rankB = sortRank(b);
-  if (rankA === 4 || rankB === 4) return rankA - rankB;
+  if (rankA === 3 || rankB === 3) return rankA - rankB;
   let order = rankA - rankB;
   if (order === 0) {
-    if (typeof a === "number") order = a - (b as number);
-    else if (typeof a === "string") {
-      order = a.localeCompare(b as string, "en", { sensitivity: "accent", numeric: false });
-    } else if (typeof a === "boolean") order = Number(a) - Number(b);
-    else order = (a as CellError).code.localeCompare((b as CellError).code);
+    if (rankA === 1) {
+      const textA = sortText(a);
+      const textB = sortText(b);
+      order = textA < textB ? -1 : textA > textB ? 1 : 0;
+    } else order = Number(a) - Number(b);
   }
   return descending ? -order : order;
 }
@@ -1216,7 +1206,8 @@ export function sortOrder(a: Scalar, b: Scalar, descending: boolean): number {
 /**
  * Sorts the rows of a range by one or more of its columns. Formulas move with
  * their rows and are adjusted as if copied. `valueAt` gives a cell's calculated
- * value. A range that cuts through merged cells is left alone.
+ * value. Hidden rows stay where they are, and a range that touches merged cells
+ * is left alone.
  */
 export function sortRange(
   sheet: Sheet,
@@ -1226,26 +1217,26 @@ export function sortRange(
 ): Sheet {
   const range = clampRange(sheet, target);
   if (sheet.merges.some((merge) => rangesIntersect(merge, range))) return sheet;
-  const order: number[] = [];
-  for (let row = range.top; row <= range.bottom; row += 1) order.push(row);
+  const rows: number[] = [];
+  for (let row = range.top; row <= range.bottom; row += 1) if (!rowHidden(sheet, row)) rows.push(row);
   const read = new Map<string, Scalar>();
   const value = (row: number, col: number) => {
     const key = cellKey(row, col);
     if (!read.has(key)) read.set(key, valueAt(row, col));
     return read.get(key)!;
   };
-  order.sort((a, b) => {
+  const order = [...rows].sort((a, b) => {
     for (const key of keys) {
       const by = sortOrder(value(a, key.col), value(b, key.col), key.descending);
       if (by !== 0) return by;
     }
     return a - b;
   });
-  if (order.every((row, index) => row === range.top + index)) return sheet;
+  if (order.every((row, index) => row === rows[index])) return sheet;
   const cells = { ...sheet.cells };
   const size = { rows: sheet.rows, cols: sheet.cols };
   order.forEach((from, index) => {
-    const to = range.top + index;
+    const to = rows[index];
     for (let col = range.left; col <= range.right; col += 1) {
       const cell = sheet.cells[cellKey(from, col)];
       if (cell?.formula !== undefined && from !== to) {
@@ -1330,84 +1321,133 @@ export function removeDuplicates(
 
 // ---- Filling ------------------------------------------------------------
 
-const LISTS = [MONTH_NAMES, MONTH_NAMES.map((name) => name.slice(0, 3)), DAY_NAMES, DAY_NAMES.map((name) => name.slice(0, 3))];
+const LISTS = [MONTH_NAMES.map((name) => name.slice(0, 3)), MONTH_NAMES, DAY_NAMES.map((name) => name.slice(0, 3)), DAY_NAMES];
 
-function matchCase(model: string, word: string): string {
-  if (model === model.toUpperCase() && model.length > 1) return word.toUpperCase();
-  if (model === model.toLowerCase()) return word.toLowerCase();
-  return word;
+/** What a series holds `step` places after the last of the cells it counts on from. */
+type Series = (step: number) => Cell["value"];
+
+/** The step between neighbors, when it is the same all the way along. */
+function evenStep(numbers: number[]): number | null {
+  const step = numbers[1] - numbers[0];
+  return numbers.every((value, index) => index === 0 || value - numbers[index - 1] === step) ? step : null;
 }
 
-/** What comes `step` places after the last of a run of cells, as a series. */
-function seriesMaker(source: (Cell | undefined)[]): ((step: number) => Cell["value"]) | null {
-  if (source.some((cell) => !cell || cell.formula !== undefined || cell.value === undefined)) return null;
-  const values = source.map((cell) => cell!.value!);
-  const count = values.length;
+/**
+ * Dates that are the same day of each month, or the last day of each, count on
+ * by months. A day past the end of a month runs into the next, as in the exam.
+ */
+function monthSeries(dates: number[]): Series | null {
+  if (!dates.every(Number.isInteger)) return null;
+  const parts = dates.map(partsOf);
+  const step = evenStep(parts.map(({ year, month }) => year * 12 + month));
+  if (!step) return null;
+  const { year, month, day } = parts[parts.length - 1];
+  if (dates.every((date) => partsOf(date + 1).day === 1)) return (count) => serialOf(year, month + step * count + 1, 0);
+  if (parts.every((each) => each.day === day)) return (count) => serialOf(year, month + step * count, day);
+  return null;
+}
 
-  if (values.every((value) => typeof value === "number")) {
-    const numbers = values as number[];
-    if (count === 1) {
-      // One number repeats, except a date, which counts on by days.
-      if (!isDateFormat(source[0]!.style?.format)) return null;
-      return (step) => numbers[0] + step;
-    }
-    // A straight line through the values: for an even run, the usual series.
-    const meanX = (count - 1) / 2;
-    const meanY = numbers.reduce((total, value) => total + value, 0) / count;
-    let top = 0;
-    let bottom = 0;
-    numbers.forEach((value, index) => {
-      top += (index - meanX) * (value - meanY);
-      bottom += (index - meanX) ** 2;
-    });
-    const slope = top / bottom;
-    const start = meanY - slope * meanX;
-    return (step) => Number((start + slope * (count - 1 + step)).toPrecision(15));
-  }
+function numberSeries(numbers: number[], dates: boolean, way: number): Series {
+  const count = numbers.length;
+  if (count === 1) return (step) => Number((numbers[0] + way * step).toPrecision(15));
+  const months = dates ? monthSeries(numbers) : null;
+  if (months) return months;
+  // A straight line through the values: for an even run, the usual series.
+  const meanX = (count - 1) / 2;
+  const meanY = numbers.reduce((total, value) => total + value, 0) / count;
+  let top = 0;
+  let bottom = 0;
+  numbers.forEach((value, index) => {
+    top += (index - meanX) * (value - meanY);
+    bottom += (index - meanX) ** 2;
+  });
+  const slope = top / bottom;
+  const start = meanY - slope * meanX;
+  return (step) => Number((start + slope * (count - 1 + step)).toPrecision(15));
+}
 
-  if (!values.every((value) => typeof value === "string")) return null;
-  const texts = values as string[];
-
+/** Months, weekdays, and text with a number at one end; null for any other text, which repeats. */
+function textSeries(texts: string[], way: number): Series | null {
+  const count = texts.length;
   for (const list of LISTS) {
     const places = texts.map((text) => list.findIndex((name) => name.toLowerCase() === text.toLowerCase()));
     if (places.some((place) => place < 0)) continue;
-    const stride = count > 1 ? places[1] - places[0] : 1;
-    if (places.some((place, index) => index > 0 && (place - places[index - 1] - stride) % list.length !== 0)) continue;
-    const last = places[count - 1];
-    return (step) => {
-      const place = (((last + stride * step) % list.length) + list.length) % list.length;
-      return matchCase(texts[count - 1], list[place]);
-    };
+    const turn = (place: number) => ((place % list.length) + list.length) % list.length;
+    const stride = count > 1 ? places[1] - places[0] : way;
+    if (places.some((place, index) => index > 0 && turn(place - places[index - 1] - stride) !== 0)) return null;
+    return (step) => list[turn(places[count - 1] + stride * step)];
   }
 
-  // "Item 1", "Item 2": text that ends in a number counts on.
-  const parts = texts.map((text) => /^(.*?)(\d+)$/.exec(text));
-  if (parts.some((part) => !part)) return null;
-  const prefix = parts[0]![1];
-  if (parts.some((part) => part![1] !== prefix)) return null;
-  const numbers = parts.map((part) => Number(part![2]));
-  const stride = count > 1 ? numbers[1] - numbers[0] : 1;
-  if (numbers.some((value, index) => index > 0 && value - numbers[index - 1] !== stride)) return null;
-  const width = parts[count - 1]![2].startsWith("0") ? parts[count - 1]![2].length : 0;
-  return (step) => {
-    const value = numbers[count - 1] + stride * step;
-    return value < 0 ? texts[count - 1] : prefix + String(value).padStart(width, "0");
-  };
+  // "Item 1", "Item 2", or "1 unit", "2 units": the number at the end counts, or failing that the one at the start.
+  const parts = texts.map((text) => {
+    const last = /^(.*?)(\d+)$/.exec(text);
+    if (last) return { before: last[1], digits: last[2], after: "" };
+    const first = /^(\d+)(.*)$/.exec(text);
+    return first && { before: "", digits: first[1], after: first[2] };
+  });
+  const model = parts[count - 1];
+  if (!model || parts.some((part) => part?.before !== model.before || part.after !== model.after)) return null;
+  const numbers = parts.map((part) => Number(part!.digits));
+  const stride = count > 1 ? evenStep(numbers) : way;
+  if (stride === null) return null;
+  const width = model.digits.startsWith("0") ? model.digits.length : 0;
+  // Counting down past zero, the exam drops the sign.
+  return (step) => model.before + String(Math.abs(numbers[count - 1] + stride * step)).padStart(width, "0") + model.after;
 }
+
+/**
+ * What each cell of a line counts on to when the line is filled as a series.
+ * As in the exam, every run of like cells is a series of its own, blanks
+ * within it passed over, so 5, x goes on 6, x, 7, x. A run of one counts by
+ * ones. Null for a cell that only repeats: a formula, TRUE, other text.
+ * `way` is -1 when filling up or to the left.
+ */
+function lineSeries(line: (Cell | undefined)[], way: number): (Series | null)[] {
+  const kindOf = (cell: Cell) => {
+    if (cell.formula !== undefined || typeof cell.value === "boolean") return "fixed";
+    if (typeof cell.value === "string") return "text";
+    return isDateFormat(cell.style?.format) ? "date" : "number";
+  };
+  const runs: { kind: string; at: number[] }[] = [];
+  line.forEach((cell, index) => {
+    if (!cell || (cell.formula === undefined && cell.value === undefined)) return;
+    const kind = kindOf(cell);
+    const last = runs[runs.length - 1];
+    if (last?.kind === kind) last.at.push(index);
+    else runs.push({ kind, at: [index] });
+  });
+  const result: (Series | null)[] = line.map(() => null);
+  for (const { kind, at } of runs) {
+    if (kind === "fixed") continue;
+    const values = at.map((index) => line[index]!.value);
+    const next = kind === "text" ? textSeries(values as string[], way) : numberSeries(values as number[], kind === "date", way);
+    if (!next) continue;
+    at.forEach((index, place) => {
+      // The whole line comes round again every `line.length` cells, and each time the run moves on by its own length.
+      result[index] = (round) => next(round * at.length + place + 1);
+    });
+  }
+  return result;
+}
+
+/** What the fill handle can do: the last two bring only the look of the cells, or only what is in them. */
+export type FillChoice = "copy" | "series" | "format" | "content";
 
 /**
  * Fills `target` from `source`, which it contains: the source cells repeat
  * outward, formulas adjusting as they go. With `series`, runs that look like a
  * series (1, 2, 3; Jan, Feb; Item 1) continue instead of repeating.
  */
-export function fillRange(sheet: Sheet, source: Range, target: Range, series: boolean): Sheet {
+export function fillRange(sheet: Sheet, source: Range, target: Range, series: boolean, part: "all" | "format" | "content" = "all"): Sheet {
   const into = clampRange(sheet, target);
   const cells = { ...sheet.cells };
   const size = { rows: sheet.rows, cols: sheet.cols };
   const vertical = into.top < source.top || into.bottom > source.bottom;
   const backward = vertical ? into.top < source.top : into.left < source.left;
+  const way = backward ? -1 : 1;
   const length = vertical ? rangeRows(source) : rangeCols(source);
   const [lineFrom, lineTo] = vertical ? [source.left, source.right] : [source.top, source.bottom];
+  const room = (vertical ? rangeRows(into) : rangeCols(into)) - length;
 
   for (let line = lineFrom; line <= lineTo; line += 1) {
     // The source cells of this row or column, nearest the new cells last.
@@ -1415,31 +1455,91 @@ export function fillRange(sheet: Sheet, source: Range, target: Range, series: bo
       const along = backward ? length - 1 - index : index;
       return vertical ? { row: source.top + along, col: line } : { row: line, col: source.left + along };
     };
-    const run: (Cell | undefined)[] = [];
-    for (let index = 0; index < length; index += 1) run.push(sheet.cells[cellKey(at(index).row, at(index).col)]);
-    const next = series ? seriesMaker(run) : null;
-    const room = vertical
-      ? backward
-        ? source.top - into.top
-        : into.bottom - source.bottom
-      : backward
-        ? source.left - into.left
-        : into.right - source.right;
-    for (let step = 1; step <= room; step += 1) {
-      const row = vertical ? (backward ? source.top - step : source.bottom + step) : line;
-      const col = vertical ? line : backward ? source.left - step : source.right + step;
-      const from = at((step - 1) % length);
-      const model = sheet.cells[cellKey(from.row, from.col)];
-      if (next) put(cells, row, col, { value: next(step), style: model?.style });
+    const models: (Cell | undefined)[] = [];
+    for (let index = 0; index < length; index += 1) models.push(sheet.cells[cellKey(at(index).row, at(index).col)]);
+    const next = series ? lineSeries(models, way) : [];
+    for (let step = 0; step < room; step += 1) {
+      const index = step % length;
+      const round = Math.floor(step / length);
+      const from = at(index);
+      const shift = way * length * (round + 1);
+      const row = vertical ? from.row + shift : line;
+      const col = vertical ? line : from.col + shift;
+      const model = models[index];
+      let cell = model;
+      if (next[index]) cell = { value: next[index](round), style: model?.style };
       else if (model?.formula !== undefined) {
-        put(cells, row, col, {
-          ...model,
-          formula: shiftFormula(model.formula, row - from.row, col - from.col, size),
-        });
-      } else put(cells, row, col, model);
+        cell = { ...model, formula: shiftFormula(model.formula, row - from.row, col - from.col, size) };
+      }
+      const old = sheet.cells[cellKey(row, col)];
+      if (part === "format") cell = { ...old, style: model?.style };
+      if (part === "content" && cell) cell = { ...cell, style: contentStyle(cell, old?.style) };
+      put(cells, row, col, cell ?? (part === "content" ? { style: old?.style } : undefined));
     }
   }
-  return { ...sheet, cells, merges: sheet.merges.filter((merge) => !rangesIntersect(merge, into) || rangesIntersect(merge, source)) };
+  return { ...sheet, cells, merges: part === "content" ? sheet.merges : filledMerges(sheet, source, into, vertical, way * length) };
+}
+
+/** The look a filled cell keeps when only contents are filled: its own, and a date still reads as a date. */
+function contentStyle(cell: Cell, own: CellStyle | undefined): CellStyle | undefined {
+  const format = cell.style?.format;
+  return isDateFormat(format) && isGeneral(own?.format) ? { ...own, format } : own;
+}
+
+/** Merged cells after a fill: those in the way go, and the source's repeat with its cells. */
+function filledMerges(sheet: Sheet, source: Range, into: Range, vertical: boolean, shift: number): Range[] {
+  const merges = sheet.merges.filter((merge) => !rangesIntersect(merge, into) || rangesIntersect(merge, source));
+  for (const merge of merges.slice()) {
+    if (!rangeContains(source, merge.top, merge.left) || !rangeContains(source, merge.bottom, merge.right)) continue;
+    for (let by = shift; ; by += shift) {
+      const copy = vertical
+        ? { ...merge, top: merge.top + by, bottom: merge.bottom + by }
+        : { ...merge, left: merge.left + by, right: merge.right + by };
+      if (!rangeContains(into, copy.top, copy.left) || !rangeContains(into, copy.bottom, copy.right)) break;
+      merges.push(copy);
+    }
+  }
+  return merges;
+}
+
+/**
+ * How far down a double-click on the fill handle fills: as far as the data
+ * beside the source runs, or the data under it if every column has some.
+ * Null when there is nothing to go by.
+ */
+export function fillDownTarget(sheet: Sheet, source: Range): Range | null {
+  const filled = (row: number, col: number) => {
+    const cell = getCell(sheet, row, col);
+    return cell !== undefined && (cell.formula !== undefined || cell.value !== undefined);
+  };
+  /** The last row of the unbroken data that starts just under the source. */
+  const runEnd = (col: number) => {
+    let row = source.bottom;
+    while (col >= 0 && col < sheet.cols && row + 1 < sheet.rows && filled(row + 1, col)) row += 1;
+    return row;
+  };
+  const own: number[] = [];
+  for (let col = source.left; col <= source.right; col += 1) own.push(runEnd(col));
+  let bottom = Math.min(...own);
+  if (bottom === source.bottom && Math.max(...own) === source.bottom) {
+    const beside = Math.max(runEnd(source.left - 1), runEnd(source.right + 1));
+    const free = (row: number) => own.every((_, index) => !filled(row, source.left + index));
+    while (bottom < beside && free(bottom + 1)) bottom += 1;
+  }
+  return bottom > source.bottom ? { ...source, bottom } : null;
+}
+
+/**
+ * Dragging the fill handle back over the selection: the cells it clears and
+ * those left selected. Null when the drag is as far one way as the other.
+ */
+export function fillBackTarget(source: Range, to: CellRef): { cleared: Range; left: Range } | null {
+  const rows = source.bottom - to.row;
+  const cols = source.right - to.col;
+  if (!rangeContains(source, to.row, to.col) || rows === cols) return null;
+  const cleared = rows > cols ? { ...source, top: to.row } : { ...source, left: to.col };
+  if (cleared.top === source.top && cleared.left === source.left) return { cleared, left: source };
+  return { cleared, left: rows > cols ? { ...source, bottom: to.row - 1 } : { ...source, right: to.col - 1 } };
 }
 
 /** Copies the leading row or column of a range through the rest of it. */
@@ -1540,8 +1640,23 @@ export interface Clip {
   sheetId: number;
   range: Range;
   cells: (Cell | undefined)[][];
+  /** The merged cells among them. */
+  merges: Range[];
   cut: boolean;
 }
+
+/** A range as it lies `rows` further down and `cols` further right. */
+const shiftRange = (range: Range, rows: number, cols: number): Range => ({
+  top: range.top + rows,
+  bottom: range.bottom + rows,
+  left: range.left + cols,
+  right: range.right + cols,
+});
+
+const holdsRange = (outer: Range, inner: Range) =>
+  rangeContains(outer, inner.top, inner.left) && rangeContains(outer, inner.bottom, inner.right);
+
+const sameRange = (a: Range, b: Range) => holdsRange(a, b) && holdsRange(b, a);
 
 export function copyRange(sheet: Sheet, target: Range, cut = false): Clip {
   const range = clampRange(sheet, target);
@@ -1551,14 +1666,15 @@ export function copyRange(sheet: Sheet, target: Range, cut = false): Clip {
     for (let col = range.left; col <= range.right; col += 1) line.push(sheet.cells[cellKey(row, col)]);
     cells.push(line);
   }
-  return { sheetId: sheet.id, range, cells, cut };
+  return { sheetId: sheet.id, range, cells, merges: sheet.merges.filter((merge) => holdsRange(range, merge)), cut };
 }
 
 /**
  * Pastes copied cells at a range. A target that is a whole multiple of the
  * copied block is filled with repeats of it. Copied formulas adjust to their
  * new place; cut ones keep pointing where they did, and references to the cells
- * that moved follow them. Returns the range that was filled.
+ * that moved follow them, as does a table that was cut whole. Merged cells
+ * stay merged. Returns the range that was filled.
  */
 export function pasteClip(
   workbook: Workbook,
@@ -1590,6 +1706,11 @@ export function pasteClip(
     } else put(cells, row, col, cell);
   });
   const merges = sheet.merges.filter((merge) => !rangesIntersect(merge, range));
+  for (let row = range.top; row <= range.bottom; row += rows) {
+    for (let col = range.left; col <= range.right; col += cols) {
+      merges.push(...clip.merges.map((merge) => shiftRange(merge, row - clip.range.top, col - clip.range.left)).filter((merge) => holdsRange(range, merge)));
+    }
+  }
   let next = mapSheet(workbook, sheetIndex, () => ({ ...sheet, cells, merges }));
   if (!clip.cut) return { workbook: next, range };
 
@@ -1602,7 +1723,16 @@ export function pasteClip(
       if (sourceIndex === sheetIndex && rangeContains(range, row, col)) return;
       delete left[cellKey(row, col)];
     });
-    return { ...source, cells: left };
+    if (sourceIndex !== sheetIndex) return { ...source, cells: left, merges: source.merges.filter((merge) => !holdsRange(clip.range, merge)) };
+    const tables = source.tables.map((table) =>
+      holdsRange(clip.range, table.range)
+        ? { ...table, range: shiftRange(table.range, range.top - clip.range.top, range.left - clip.range.left), criteria: moveKeys(table.criteria, 0, range.left - clip.range.left) }
+        : table,
+    );
+    // The merged cells left behind come apart; those that landed are already in place.
+    const landed = clip.merges.map((merge) => shiftRange(merge, range.top - clip.range.top, range.left - clip.range.left));
+    const stays = (merge: Range) => !holdsRange(clip.range, merge) || landed.some((each) => sameRange(each, merge));
+    return { ...source, cells: left, tables, merges: source.merges.filter(stays) };
   });
   const source = next.sheets[sourceIndex];
   const landed = next.sheets[sheetIndex];
@@ -1615,8 +1745,7 @@ export function pasteClip(
   next = rewriteFormulas(next, (formula, home) => {
     // A cross-sheet move names the new sheet, unless the formula lives there.
     const named = crossed !== undefined && home.id !== landed.id ? crossed : undefined;
-    const moved = relocateFormula(formula, move, pointsAt(source, home), size, named);
-    return moved;
+    return relocateFormula(formula, move, pointsAt(source, home), size, named, sourceIndex === sheetIndex);
   });
   return { workbook: next, range };
 }
@@ -1652,7 +1781,10 @@ function finder(query: string, options: FindOptions): (text: string) => boolean 
   };
 }
 
-/** The cells whose text contains the query, reading across then down. */
+/**
+ * The cells whose text contains the query, reading across then down. Those
+ * under a merged cell are left out, as there is nothing to see or go to there.
+ */
 export function findCells(
   sheet: Sheet,
   query: string,
@@ -1663,7 +1795,7 @@ export function findCells(
   const matches = finder(query, options);
   return Object.keys(sheet.cells)
     .map(parseKey)
-    .filter(({ row, col }) => !isBlank(getCell(sheet, row, col)) && matches(textAt(row, col)))
+    .filter(({ row, col }) => !isBlank(getCell(sheet, row, col)) && !isCovered(sheet, row, col) && matches(textAt(row, col)))
     .sort((a, b) => a.row - b.row || a.col - b.col);
 }
 

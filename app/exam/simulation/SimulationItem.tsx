@@ -105,7 +105,9 @@ export function SimulationItem(props: SimulationItemProps) {
     });
   }, []);
 
-  // Focus goes back to the cell or the text whose input has just closed.
+  const dismiss = useCallback(() => setControl(null), []);
+
+  // Focus goes back to the cell whose input has just closed.
   useEffect(() => {
     const id = refocus.current;
     if (control || id === null) return;
@@ -116,8 +118,8 @@ export function SimulationItem(props: SimulationItemProps) {
   }, [control]);
 
   const context = useMemo<SimulationContextValue>(
-    () => ({ responses, control, open: setControl, close, respond }),
-    [responses, control, close, respond],
+    () => ({ responses, control, open: setControl, close, dismiss, respond }),
+    [responses, control, close, dismiss, respond],
   );
 
   const links = useMemo(

@@ -88,9 +88,13 @@ const TOPICS: Topic[] = [
         </ul>
         <p>
           In each of them, Cancel closes without changing anything, and Reset clears a response you
-          accepted earlier: select it once and it reads Confirm; select it again to clear. A task
-          counts as attempted once it holds any response, and you can change every response until
-          you submit the testlet.
+          accepted earlier: select it once and it reads Confirm; select it again to clear. You
+          can change every response until you submit the testlet.
+        </p>
+        <p>
+          A task counts as attempted once each of its parts has been: a table or a journal entry by
+          any response in it, and a document to review by a response to every passage. Overview shows
+          which tasks do not count yet, and so does the warning when you submit.
         </p>
         <p>
           In this practice test the last link among the exhibits, Show Correct Answer, opens the
@@ -165,9 +169,14 @@ const TOPICS: Topic[] = [
           <li>Any other choice replaces it.</li>
         </ul>
         <p>
-          Once you accept a choice the passage is shown in bold with a check on its tag, and a
-          deleted passage is struck through. Keeping the original is a response like any other: a
-          passage you never open is left unanswered.
+          The document shows your choice at once: the passage turns bold with a check on its tag,
+          and a deleted passage is struck through. It is not a response until you select Accept,
+          even if you go to another question and come back, so accept each choice before you
+          submit. Cancel puts the passage back as it was.
+        </p>
+        <p>
+          Keeping the original is a response like any other. A passage you never open is left
+          unanswered, and the simulation then counts as not attempted.
         </p>
       </>
     ),
@@ -255,12 +264,20 @@ const TOPICS: Topic[] = [
             The tape records each step. Tape shows or hides it, and Clear Tape empties it without
             changing the calculation.
           </li>
+          <li>
+            After an error, such as dividing by zero, the keys that need a number are greyed out.
+            Enter a number, or press C, CE or backspace, to go on.
+          </li>
         </ul>
         <p>
           While the calculator is open and selected you can also type: digits, the point, + - * /
           and %, Enter or = for =, and Backspace. Delete clears the display but keeps the operation
           you chose. Close the calculator with its × button or the Calc. button: Escape does not
           close it.
+        </p>
+        <p>
+          Before you use the keypad, check that Num Lock is on. While it is off, the digits do
+          nothing and the decimal key works as Delete, as in the exam.
         </p>
         <p>
           To paste a number, click the display first, then press Ctrl+V. Commas are ignored, and
@@ -302,9 +319,15 @@ const TOPICS: Topic[] = [
             type the $ signs yourself, as in $B$2.
           </li>
           <li>
-            Drag the small square at the corner of the selection to fill neighboring cells, or use
-            Fill on the Home tab. Ctrl+C, Ctrl+X and Ctrl+V copy, cut and paste; Ctrl+Z and Ctrl+Y
-            undo and redo.
+            Drag the small square at the corner of the selection to fill neighboring cells, or
+            double-click it to fill down beside your data. One cell is copied; two or more cells go
+            on as a series, so 1 and 2 are followed by 3 and 4. The button that appears afterwards
+            changes that, and Fill on the Home tab fills too.
+          </li>
+          <li>
+            Ctrl+C, Ctrl+X and Ctrl+V copy, cut and paste; Ctrl+Z and Ctrl+Y
+            undo and redo. In the AICPA sample test, adding or deleting a sheet cannot be undone
+            as it can here, so look through a sheet before you delete it.
           </li>
           <li>
             When you paste from an exhibit, check that everything you selected has come across. If
@@ -316,6 +339,16 @@ const TOPICS: Topic[] = [
             to the end of your data, so select a column of numbers with the mouse or Shift+arrow.
           </li>
           <li>
+            Home and End go to columns A and T, and Page Up and Page Down move a screen at a time.
+            Press one of them, or an arrow, while typing and your entry goes in first. In an
+            unfinished formula they pick cells instead.
+          </li>
+          <li>
+            Ctrl+Page Up and Ctrl+Page Down change sheets. Your browser may use them to change its
+            own tabs unless it is in full screen (F11). In the AICPA sample test, click a cell
+            after changing sheets this way: otherwise the first thing you type is lost.
+          </li>
+          <li>
             Insert Function, beside the formula bar or on the Formulas tab, lists the functions.
             Choose one, and the Function Arguments dialog asks for each of its arguments.
           </li>
@@ -324,15 +357,55 @@ const TOPICS: Topic[] = [
             the bottom of the window.
           </li>
           <li>
+            Drag the border of the selection to move its cells, or hold Ctrl as well to copy them.
+            Formulas follow the cells you move. Check where they land: they replace what is there.
+          </li>
+          <li>
+            To total a table, select its numbers together with the empty row below them, the empty
+            column beside them, or both, and press Sum: the totals go into the empty cells.
+          </li>
+          <li>
+            Keep a total out of its own range. =SUM(B2:B6) typed in B6 adds itself up again and
+            again, 1,000 times, as in the exam. If a total is far too large, check its range first.
+          </li>
+          <li>
+            Merge &amp; Center shows only what the top-left cell holds. The other cells keep their
+            values out of sight, and formulas such as SUM still count them. Press it again to see
+            them, or clear them before you merge.
+          </li>
+          <li>
             The tabs along the top hold the commands: Home for formatting, conditional formats,
             table styles and filters; Insert for tables; Formulas for functions and defined names;
             Data for sorting, validation, Text to Columns, grouping and subtotals; View for zoom and
             frozen panes. Right-click a cell, a row or column heading, or a sheet tab for more.
           </li>
           <li>
-            To name a range, select it, right-click and choose Define Name. Use the name in a
-            formula, as in =SUM(Sales). Name Manager, on the Formulas tab, lists the names you
-            have defined.
+            In a cell that already shows a percentage, type 5.5 for 5.5%: the % is added as you
+            type, and a second one turns the entry into text. It is not added when you start with a
+            decimal point, double-click the cell first or type in the formula bar, so there you type
+            the % yourself.
+          </li>
+          <li>
+            Type a negative amount with a minus sign, as in -500. In a cell that already has a
+            number format, such as Accounting, (500) stays text: SUM still counts it, but AutoSum
+            may leave it out of the range it suggests, and AVERAGE, COUNT, MIN, MAX and SUBTOTAL
+            skip it.
+          </li>
+          <li>
+            Leave the heading out of the range you give COUNTIF, SUMIF and the like. A condition
+            such as &quot;&gt;0&quot; picks words as well as numbers, so a heading adds one to the
+            count.
+          </li>
+          <li>
+            Before you sort, select every column of the data but not its heading row. Sorting moves
+            only the cells you select: a heading is sorted in with them, and one cell on its own is
+            not sorted unless it is in a table.
+          </li>
+          <li>
+            To name a range, select it, type the name in the box at the left of the formula bar
+            and press Enter, or right-click and choose Define Name. Use the name in a formula, as
+            in =SUM(Sales). Typing a name you have defined, or a cell such as D7, in that box goes
+            there. Name Manager, on the Formulas tab, lists your names.
           </li>
           <li>
             A cell showing ####### is too narrow for its number. Widen the column by dragging the

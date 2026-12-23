@@ -144,6 +144,13 @@ describe("the sheet's filter", () => {
     const sorted = sortFilter(sheet, "sheet", 1, true, readerOf(sheet));
     expect([0, 1, 2, 3].map((row) => getCell(sorted, row, 0)?.value)).toEqual(["Paper", "Pens", "Ink", "Toner"]);
   });
+
+  it("leaves the rows it hides where they are when it sorts", () => {
+    const list = sheetOf([["Name", "Amt"], ["c", "10"], ["a", "30"], ["d", "5"], ["b", "20"]]);
+    const filtered = { ...toggleFilter(list, { top: 1, left: 0, bottom: 4, right: 1 }, readerOf(list)), filteredRows: { 2: true as const } };
+    const sorted = sortFilter(filtered, "sheet", 1, false, readerOf(filtered));
+    expect([1, 2, 3, 4].map((row) => getCell(sorted, row, 0)?.value)).toEqual(["d", "a", "c", "b"]);
+  });
 });
 
 describe("tables", () => {

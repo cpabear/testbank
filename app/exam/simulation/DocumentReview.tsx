@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { type RefObject, useEffect, useId, useRef, useState } from "react";
 
 import { ControlActions } from "./ControlActions";
 import { Fields } from "./DocBlocks";
@@ -10,28 +10,28 @@ import type { ReviewDocument, ReviewInline, ReviewSegment } from "./types";
 
 interface PanelProps {
   segment: ReviewSegment;
-  saved: string | undefined;
-  onAccept: (value: string) => void;
+  /** Whether a response has been accepted for the segment, so that there is one to reset. */
+  answered: boolean;
+  /** The revision chosen, or else the one accepted before. */
+  choice: string | undefined;
+  /** The panel's title, where the keyboard starts. */
+  titleRef: RefObject<HTMLDivElement | null>;
+  onPick: (value: string) => void;
+  onAccept: () => void;
   onReset: () => void;
   onCancel: () => void;
 }
 
 /** The choices for one stretch of text, opened under the line it is on. */
-function ReviewPanel({ segment, saved, onAccept, onReset, onCancel }: PanelProps) {
-  const [choice, setChoice] = useState(saved);
+function ReviewPanel(props: PanelProps) {
+  const { segment, choice, titleRef, onPick } = props;
   const panelRef = useRef<HTMLDivElement>(null);
   const name = useId();
 
   useEffect(() => {
-    const panel = panelRef.current!;
-    const first = panel.querySelector<HTMLElement>("input:checked") ?? panel.querySelector("input");
-    first?.focus({ preventScroll: true });
-    panel.scrollIntoView({ block: "nearest" });
-  }, []);
-
-  const accept = () => {
-    if (choice !== undefined) onAccept(choice);
-  };
+    titleRef.current!.focus({ preventScroll: true });
+    panelRef.current!.scrollIntoView({ block: "nearest" });
+  }, [titleRef]);
 
   const option = (value: string, label: React.ReactNode) => (
     <label key={value} className="exam-review__option">
@@ -39,7 +39,7 @@ function ReviewPanel({ segment, saved, onAccept, onReset, onCancel }: PanelProps
         type="radio"
         name={name}
         checked={choice === value}
-        onChange={() => setChoice(value)}
+        onChange={() => onPick(value)}
       />
       <span>{label}</span>
     </label>
@@ -51,18 +51,19 @@ function ReviewPanel({ segment, saved, onAccept, onReset, onCancel }: PanelProps
       role="dialog"
       aria-labelledby={`${name}-title`}
       className="exam-review__panel"
-      onKeyDown={(event) => {
-        if (event.key === "Enter" && !(event.target as HTMLElement).closest("button")) {
-          // Focus is about to return to the cell; without this the same key press would reopen it.
-          event.preventDefault();
-          accept();
-        }
-      }}
     >
-      <div id={`${name}-title`} className="exam-review__panel-title">
+      <div ref={titleRef} id={`${name}-title`} className="exam-review__panel-title" tabIndex={-1}>
         Choose an option below
       </div>
-      <fieldset className="exam-review__options">
+      <fieldset
+        className="exam-review__options"
+        onKeyDown={(event) => {
+          if (event.key !== "Enter") return;
+          // Focus is about to return to the passage; without this the same key press would reopen it.
+          event.preventDefault();
+          if (choice !== undefined) props.onAccept();
+        }}
+      >
         <legend className="exam-sr-only">Options</legend>
         {option(
           "original",
@@ -75,11 +76,11 @@ function ReviewPanel({ segment, saved, onAccept, onReset, onCancel }: PanelProps
       </fieldset>
       <ControlActions
         size="medium"
-        canReset={saved !== undefined}
+        canReset={props.answered}
         canAccept={choice !== undefined}
-        onReset={onReset}
-        onCancel={onCancel}
-        onAccept={accept}
+        onReset={props.onReset}
+        onCancel={props.onCancel}
+        onAccept={props.onAccept}
       />
     </div>
   );
@@ -87,11 +88,33 @@ function ReviewPanel({ segment, saved, onAccept, onReset, onCancel }: PanelProps
 
 /**
  * A draft to revise. Each marked stretch of text opens a list: keep it, delete
- * it, or put one of the alternatives in its place.
+ * it, or put one of the alternatives in its place. As in the exam, the text
+ * shows a choice as soon as it is made, but only Accept makes it a response.
+ * A list left open, and the choice in it, are still there after a visit to
+ * another question or to the task's other cells.
  */
 export function DocumentReview({ review }: { review: ReviewDocument }) {
   const sim = useSimulation();
-  const openId = sim.control?.kind === "review" ? sim.control.id : null;
+  /** The segment whose list is open, and the choice made there but not accepted yet. */
+  const [choosing, setChoosing] = useState<{ id: string; pick?: string } | null>(null);
+  const openId = choosing?.id ?? null;
+  const rootRef = useRef<HTMLDivElement>(null);
+  const panelTitle = useRef<HTMLDivElement>(null);
+  const refocus = useRef<string | null>(null);
+
+  const close = () => {
+    refocus.current = openId;
+    setChoosing(null);
+  };
+  // Focus goes back to the text whose list has just closed.
+  useEffect(() => {
+    const id = refocus.current;
+    if (choosing || id === null) return;
+    refocus.current = null;
+    for (const element of rootRef.current!.querySelectorAll<HTMLElement>("[data-response]")) {
+      if (element.dataset.response === id) element.focus({ preventScroll: true });
+    }
+  }, [choosing]);
 
   /** A line of the document, and under it the panel of the segment that is open in it. */
   const line = (parts: ReviewInline[]) => {
@@ -99,7 +122,9 @@ export function DocumentReview({ review }: { review: ReviewDocument }) {
     const inline = parts.map((part, i) => {
       if (typeof part === "string") return <Rich key={i} text={part} />;
       const id = reviewResponseId(review, part);
-      const response = sim.responses[id];
+      const accepted = sim.responses[id];
+      const pick = openId === id ? choosing?.pick : undefined;
+      const response = pick ?? accepted;
       const text = reviewText(part, response);
       const deleted = text === null;
       const shown = deleted ? part.original : text;
@@ -114,16 +139,19 @@ export function DocumentReview({ review }: { review: ReviewDocument }) {
         panel = (
           <ReviewPanel
             segment={part}
-            saved={response}
-            onAccept={(value) => {
-              sim.respond({ [id]: value });
-              sim.close();
+            answered={accepted !== undefined}
+            choice={response}
+            titleRef={panelTitle}
+            onPick={(value) => setChoosing({ id, pick: value })}
+            onAccept={() => {
+              if (response !== undefined) sim.respond({ [id]: response });
+              close();
             }}
             onReset={() => {
               sim.respond({ [id]: null });
-              sim.close();
+              close();
             }}
-            onCancel={sim.close}
+            onCancel={close}
           />
         );
       }
@@ -139,7 +167,13 @@ export function DocumentReview({ review }: { review: ReviewDocument }) {
             : response === "original"
               ? "kept"
               : "replaced";
-      const toggle = () => (open ? sim.close() : sim.open({ kind: "review", id }));
+      const pending = response !== accepted ? ", not accepted yet" : "";
+      // The passage opens the panel but does not close it: Cancel and Accept do.
+      const choose = () => {
+        if (open) return panelTitle.current?.focus();
+        sim.dismiss();
+        setChoosing({ id });
+      };
       return (
         <span
           key={i}
@@ -147,13 +181,13 @@ export function DocumentReview({ review }: { review: ReviewDocument }) {
           tabIndex={0}
           data-response={id}
           aria-expanded={open}
-          aria-label={`${shown} (${state}). Choose a revision`}
+          aria-label={`${shown} (${state}${pending}). Choose a revision`}
           className={classes.join(" ")}
-          onClick={toggle}
+          onClick={choose}
           onKeyDown={(event) => {
             if (event.key === "Enter" || event.key === " ") {
               event.preventDefault();
-              toggle();
+              choose();
             }
           }}
         >
@@ -171,7 +205,7 @@ export function DocumentReview({ review }: { review: ReviewDocument }) {
   };
 
   return (
-    <div className="exam-review">
+    <div ref={rootRef} className="exam-review">
       {review.blocks.map((block, i) => {
         if (block.kind === "fields") return <Fields key={i} rows={block.rows} />;
         if (block.kind === "p") {

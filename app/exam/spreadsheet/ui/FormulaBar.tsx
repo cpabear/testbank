@@ -1,17 +1,14 @@
 import { useRef, useState } from "react";
 import type { PointerEvent, ReactNode } from "react";
 
-import { parseRangeName } from "../engine/address";
-import type { Range } from "../engine/address";
-import type { Sheet } from "../engine/workbook";
 import { chrome } from "./icons";
 
 interface FormulaBarProps {
   /** The active cell's name, or the size of a selection being dragged out. */
   name: string;
   editing: boolean;
-  sheet: Sheet;
-  onGo: (range: Range) => void;
+  /** Something was typed in the name box: cells to go to, or a name for the ones selected. */
+  onName: (typed: string) => void;
   onLeaveName: () => void;
   onCancel: () => void;
   onAccept: () => void;
@@ -26,10 +23,10 @@ export function FormulaBar(props: FormulaBarProps) {
   const grip = useRef<{ x: number; width: number } | null>(null);
 
   const go = () => {
-    const range = typed === null ? null : parseRangeName(typed.trim().toUpperCase());
+    const wanted = typed?.trim() ?? "";
     setTyped(null);
-    if (range && range.bottom < props.sheet.rows && range.right < props.sheet.cols) props.onGo(range);
-    else props.onLeaveName();
+    if (wanted === "" || wanted === props.name) props.onLeaveName();
+    else props.onName(wanted);
   };
 
   const startResize = (event: PointerEvent<HTMLSpanElement>) => {

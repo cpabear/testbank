@@ -9,6 +9,7 @@ import { formatAsText } from "./format";
 import { numberFromText, parseInput } from "./input";
 import { columnName, parseRangeName } from "./address";
 import { ERROR_CODES, sheetPrefix } from "./formula";
+import type { Node } from "./formula";
 import {
   CellError,
   ERR,
@@ -223,24 +224,53 @@ function cells(arg: Arg): Scalar[] {
 }
 
 /**
- * Numbers the way SUM reads them: inside a range only real numbers count, while
- * a value typed straight into the formula is converted (so "3" and TRUE count).
+ * The number a cell adds to a total, or null. As in the exam, text that stands
+ * for a number or a date counts, such as an amount typed as (500) in a cell
+ * with a number format, but not a time or a sign inside brackets.
  */
-function numbers(args: Arg[]): number[] {
+function cellNumber(value: Scalar): number | null {
+  if (typeof value === "number") return value;
+  if (typeof value !== "string") return null;
+  const text = value.trim();
+  if (text === "" || /^\d+:\d|^\(\s*[-+]/.test(text)) return null;
+  // A minus sign may stand before thousands separators, or apart from the digits.
+  const minus = /^-\s*(\d[\d,.]*)$/.exec(text);
+  const number = numberFromText(minus ? minus[1] : text);
+  return minus && number !== null ? -number : number;
+}
+
+/** How the numbers of an argument are read: those held as text count in a range of cells, but not in an array. */
+const readerFor = (arg: Arg) =>
+  isMatrix(arg) && arg.origin ? cellNumber : (value: Scalar) => (typeof value === "number" ? value : null);
+
+/**
+ * The numbers of the arguments, with those that cells hold as text when `text`
+ * says so. A value typed straight into the formula is always converted, so "3"
+ * and TRUE count.
+ */
+function readNumbers(args: Arg[], text: boolean): number[] {
   const out: number[] = [];
   for (const arg of args) {
     if (isMatrix(arg)) {
+      const read = text ? readerFor(arg) : readerFor(null);
       eachCell(arg, (value) => {
         if (value instanceof CellError) throw value;
-        if (typeof value === "number") out.push(value);
+        const number = read(value);
+        if (number !== null) out.push(number);
       });
     } else out.push(toNumber(arg));
   }
   return out;
 }
 
-/** Like `numbers`, but text and TRUE/FALSE in a range count too (as 0, 1 and 0). */
-function numbersA(args: Arg[]): number[] {
+/** Numbers the way SUM and most functions read them: with those that cells hold as text. */
+const numbers = (args: Arg[]) => readNumbers(args, true);
+
+/** Numbers the way AVERAGE, COUNT, MIN, MAX, PRODUCT, STDEV and VAR read them: text in cells is passed over. */
+const plainNumbers = (args: Arg[]) => readNumbers(args, false);
+
+/** Every cell of a range that is not empty, with TRUE as 1 and text as 0, or as the number it stands for when `text` says so. */
+function numbersA(args: Arg[], text = false): number[] {
   const out: number[] = [];
   for (const arg of args) {
     if (!isMatrix(arg)) {
@@ -251,10 +281,23 @@ function numbersA(args: Arg[]): number[] {
       if (value instanceof CellError) throw value;
       if (typeof value === "number") out.push(value);
       else if (typeof value === "boolean") out.push(value ? 1 : 0);
-      else if (typeof value === "string") out.push(0);
+      else if (typeof value === "string") out.push((text ? cellNumber(value) : null) ?? 0);
     });
   }
   return out;
+}
+
+/** A range as SUBTOTAL and AGGREGATE see it: they pass over numbers held as text even where SUM does not. */
+function withoutText(arg: Arg): Arg {
+  if (!isMatrix(arg)) return arg;
+  const range = arg;
+  return {
+    ...range,
+    get: (row, col) => {
+      const value = range.get(row, col);
+      return typeof value === "string" ? null : value;
+    },
+  };
 }
 
 const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
@@ -271,20 +314,22 @@ function variance(values: number[], sample: boolean): number {
   return sum(values.map((value) => (value - center) ** 2)) / count;
 }
 
-/** Two ranges read side by side, keeping only the rows where both are numbers. */
+/** Two ranges read side by side, keeping only the rows where both hold numbers, as text or not. */
 function pairs(a: Arg, b: Arg): [number[], number[]] {
   const left = cells(a);
   const right = cells(b);
   if (left.length !== right.length) throw ERR.NA;
   const xs: number[] = [];
   const ys: number[] = [];
+  const [readX, readY] = [readerFor(a), readerFor(b)];
   left.forEach((value, index) => {
     const other = right[index];
     check(value);
     check(other);
-    if (typeof value === "number" && typeof other === "number") {
-      xs.push(value);
-      ys.push(other);
+    const [x, y] = [readX(value), readY(other)];
+    if (x !== null && y !== null) {
+      xs.push(x);
+      ys.push(y);
     }
   });
   return [xs, ys];
@@ -304,49 +349,104 @@ function wildcard(pattern: string): RegExp {
   return new RegExp(`^${source}$`, "is");
 }
 
+type Sign = "<=" | ">=" | "<>" | "<" | ">" | "=";
+
+function splitTest(test: string): { sign: Sign | undefined; rest: string } {
+  const match = /^(<=|>=|<>|<|>|=)?(.*)$/s.exec(test)!;
+  return { sign: match[1] as Sign | undefined, rest: match[2] };
+}
+
+/** Whether a sign holds for how two values compare: below 0, 0 or above 0. */
+function holds(sign: Sign, order: number): boolean {
+  if (sign === "=") return order === 0;
+  if (sign === "<>") return order !== 0;
+  if (sign === "<") return order < 0;
+  if (sign === ">") return order > 0;
+  return sign === "<=" ? order <= 0 : order >= 0;
+}
+
+/** Orders two pieces of text by the characters of their capitals, so "_" comes after "Z". */
+function compareText(a: string, b: string): number {
+  const [x, y] = [a.toUpperCase(), b.toUpperCase()];
+  return x < y ? -1 : x > y ? 1 : 0;
+}
+
+/** A cell's number for a condition, where TRUE is 1 and FALSE is 0. */
+const testedNumber = (value: Scalar) => (typeof value === "boolean" ? Number(value) : cellNumber(value));
+
 /**
- * A test for the cells a criterion picks. With `errors`, as COUNTIF and
- * AVERAGEIF have it, an error picks the cells holding that error, and so does
- * its text, such as "#N/A" ("<>#N/A" picks every other cell); otherwise an
- * error is thrown.
+ * A test for the cells that a condition such as ">5" picks in SUMIF, COUNTIF
+ * and the like, as the exam's spreadsheet has it. Next to a number, numbers are
+ * compared as such, and any other text by its characters with the condition as
+ * it is written: "Total" is above ">0". Next to text, every cell is compared as
+ * text. An empty cell is neither above nor below a number.
+ *
+ * `loose` is how COUNTIF and AVERAGEIF do it: "$5", "(500)" and "Jan 2020" are
+ * text rather than numbers, "=" picks empty text as well as empty cells, "<>"
+ * picks errors too, and an error picks the cells holding that error, as does
+ * its text, such as "#N/A". For the others an error is thrown.
  */
-function criterion(test: Scalar, errors = false): (value: Scalar) => boolean {
+function condition(test: Scalar, loose = false): (value: Scalar) => boolean {
   if (test instanceof CellError) {
-    if (!errors) throw test;
+    if (!loose) throw test;
     return (value) => value instanceof CellError && value.code === test.code;
   }
-  if (typeof test === "number") return (value) => value === test;
+  // A condition in an empty cell is 0.
+  if (test === null || typeof test === "number") return (value) => testedNumber(value) === (test ?? 0);
+  if (test === "") return (value) => value === null || value === "";
+
+  const { sign = "=", rest } = splitTest(toText(test));
+  const equality = sign === "=" || sign === "<>";
+  /** Sorts out the errors, which only a loose "<>" picks. */
+  const among = (picks: (value: Exclude<Scalar, CellError>) => boolean) => (value: Scalar) =>
+    value instanceof CellError ? loose && sign === "<>" : picks(value);
+
+  const code = loose && equality ? ERROR_CODES.find((each) => each === rest.toUpperCase()) : undefined;
+  if (code) return (value) => holds(sign, value instanceof CellError && value.code === code ? 0 : 1);
+  if (rest === "") {
+    if (sign === "=") return among((value) => value === null || (loose && value === ""));
+    return among((value) => sign === "<>" && (loose ? toText(value) : toText(value).trim()) !== "");
+  }
+
+  const wanted = loose && /^[\s+-]*[$(a-z]/i.test(rest) ? null : cellNumber(rest);
+  if (wanted !== null) {
+    return among((value) => {
+      const number = testedNumber(value);
+      if (equality) return holds(sign, number === wanted ? 0 : 1);
+      if (number !== null) return holds(sign, number - wanted);
+      const text = toText(value);
+      return text.trim() !== "" && holds(sign, compareText(text, rest));
+    });
+  }
+  if (equality) {
+    const pattern = wildcard(rest);
+    return among((value) => holds(sign, typeof value !== "number" && value !== null && pattern.test(toText(value)) ? 0 : 1));
+  }
+  return among((value) => holds(sign, compareText(toText(value), rest)));
+}
+
+/** A test for the records a criterion picks in the database functions, such as DSUM. */
+function criterion(test: Scalar): (value: Scalar) => boolean {
+  if (test instanceof CellError) throw test;
+  if (typeof test === "number") return (value) => cellNumber(value) === test;
   if (typeof test === "boolean") return (value) => value === test;
   if (test === null) return (value) => value === null || value === "";
-  const match = /^(<=|>=|<>|<|>|=)?(.*)$/s.exec(test)!;
-  const op = match[1] ?? "=";
-  const code = errors && (op === "=" || op === "<>") ? ERROR_CODES.find((each) => each === match[2].toUpperCase()) : undefined;
-  if (code) return (value) => (value instanceof CellError && value.code === code) === (op === "=");
-  const wanted = parseInput(match[2]).value;
+  const { sign: op = "=", rest: textWanted } = splitTest(test);
+  const wanted = parseInput(textWanted).value;
   if (typeof wanted === "number" || typeof wanted === "boolean") {
-    return (value) => {
+    return (cell) => {
+      // A number a cell holds as text is compared as that number.
+      const value = typeof wanted === "number" ? cellNumber(cell) : cell;
       if (typeof value !== typeof wanted) return op === "<>";
-      const order = compareValues(value, wanted);
-      if (op === "=") return order === 0;
-      if (op === "<>") return order !== 0;
-      if (op === "<") return order < 0;
-      if (op === ">") return order > 0;
-      return op === "<=" ? order <= 0 : order >= 0;
+      return holds(op, compareValues(value, wanted));
     };
   }
-  const textWanted = match[2];
   if (op === "=" || op === "<>") {
     if (textWanted === "") return (value) => (value === null || value === "") === (op === "=");
     const pattern = wildcard(textWanted);
     return (value) => (typeof value === "string" && pattern.test(value)) === (op === "=");
   }
-  return (value) => {
-    if (typeof value !== "string") return false;
-    const order = compareValues(value, textWanted);
-    if (op === "<") return order < 0;
-    if (op === ">") return order > 0;
-    return op === "<=" ? order <= 0 : order >= 0;
-  };
+  return (value) => typeof value === "string" && holds(op, compareValues(value, textWanted));
 }
 
 type Reading = (arg: Arg) => (value: Scalar) => boolean;
@@ -356,12 +456,12 @@ type Reading = (arg: Arg) => (value: Scalar) => boolean;
  * spreadsheet has it: a range gives the cell on the formula's own row, and an
  * error is the answer.
  */
-const strictly: Reading = (arg) => criterion(one(arg));
+const strictly: Reading = (arg) => condition(one(arg));
 
 /** SUMIF's way: the cell on the formula's own row, and an error, or a row the range does not reach, picks nothing. */
 const leniently: Reading = (arg) => {
   const test = one(arg);
-  return test instanceof CellError ? () => false : criterion(test);
+  return test instanceof CellError ? () => false : condition(test);
 };
 
 /**
@@ -369,9 +469,9 @@ const leniently: Reading = (arg) => {
  * formula is, and an error picks the cells holding it.
  */
 const byCorner: Reading = (arg) => {
-  if (!isMatrix(arg) || arg.rows * arg.cols === 1) return criterion(one(arg), true);
+  if (!isMatrix(arg) || arg.rows * arg.cols === 1) return condition(one(arg), true);
   several(arg);
-  return criterion(arg.rows > 0 && arg.cols > 0 ? arg.get(0, 0) : ERR.VALUE, true);
+  return condition(arg.rows > 0 && arg.cols > 0 ? arg.get(0, 0) : ERR.VALUE, true);
 };
 
 /** For each cell position, whether every range/criterion pair accepts it. */
@@ -405,7 +505,8 @@ function selected(values: Arg, criteria: Arg[], read: Reading = strictly): numbe
     if (!keep(row, col)) return;
     const value = source.get(row, col);
     if (value instanceof CellError) throw value;
-    if (typeof value === "number") out.push(value);
+    const number = cellNumber(value);
+    if (number !== null) out.push(number);
   });
   return out;
 }
@@ -448,8 +549,7 @@ define(
     eachCell(first, (_, row, col) => {
       let product = 1;
       for (const range of ranges) {
-        const value = check(range.get(row, col));
-        product *= typeof value === "number" ? value : 0;
+        product *= readerFor(range)(check(range.get(row, col))) ?? 0;
       }
       total += product;
     });
@@ -459,9 +559,10 @@ define(
 define("SUMSQ(number1, [number2], ...)", "Adds the squares of its arguments.", (args) =>
   sum(numbers(args).map((value) => value * value)),
 );
-define("PRODUCT(number1, [number2], ...)", "Multiplies its arguments.", (args) =>
-  numbers(args).reduce((total, value) => total * value, 1),
-);
+define("PRODUCT(number1, [number2], ...)", "Multiplies its arguments.", (args) => {
+  const values = plainNumbers(args);
+  return values.length === 0 ? 0 : values.reduce((total, value) => total * value, 1);
+});
 define("QUOTIENT(numerator, denominator)", "The whole-number part of a division.", (args) => {
   const bottom = num(args[1]);
   if (bottom === 0) throw ERR.DIV0;
@@ -607,7 +708,8 @@ define(
     const name = names[(pick > 100 ? pick - 100 : pick) - 1];
     if (!name) throw ERR.VALUE;
     // Other subtotals and filtered rows are left out, and with 101 to 111 rows hidden by hand as well.
-    const seen = args.slice(1).map((arg): Arg => {
+    const seen = args.slice(1).map((ref): Arg => {
+      const arg = name === "COUNTA" ? ref : withoutText(ref);
       const origin = isMatrix(arg) ? arg.origin : undefined;
       const skip = scope.host.passedOver;
       if (!isMatrix(arg) || !origin || !skip) return arg;
@@ -641,8 +743,8 @@ function roundToward(value: number, digits: number, pick: (value: number) => num
 function toMultiple(value: number, step: number, pick: (value: number) => number): number {
   if (step === 0) return 0;
   if (value > 0 && step < 0) throw ERR.NUM;
-  const size = Math.abs(step);
-  return pick(Number((value / size).toPrecision(15))) * size;
+  // With both negative, rounding "up" is away from zero: the sign stays with the step.
+  return pick(Number((value / step).toPrecision(15))) * step;
 }
 
 function factorial(value: number): number {
@@ -915,9 +1017,9 @@ define(
     // 14 to 19 take one array and a second number, such as k for LARGE.
     if (pick >= 14) {
       if (args.length !== 4) throw ERR.VALUE;
-      return FUNCTIONS[name].run([sift(args[2]), args[3]], scope);
+      return FUNCTIONS[name].run([sift(withoutText(args[2])), args[3]], scope);
     }
-    return FUNCTIONS[name].run(args.slice(2).map(sift), scope);
+    return FUNCTIONS[name].run(args.slice(2).map((arg) => sift(name === "COUNTA" ? arg : withoutText(arg))), scope);
   },
 );
 
@@ -1045,7 +1147,7 @@ function roman(value: number, form: number): string {
 category = "Statistical";
 
 define("AVERAGE(number1, [number2], ...)", "The arithmetic mean of its arguments.", (args) =>
-  mean(numbers(args)),
+  mean(plainNumbers(args)),
 );
 define(
   "AVERAGEA(value1, [value2], ...)",
@@ -1095,11 +1197,11 @@ define(
   (args) => countMatching(args),
 );
 define("MAX(number1, [number2], ...)", "The largest of its arguments.", (args) => {
-  const values = numbers(args);
+  const values = plainNumbers(args);
   return values.length === 0 ? 0 : Math.max(...values);
 });
 define("MIN(number1, [number2], ...)", "The smallest of its arguments.", (args) => {
-  const values = numbers(args);
+  const values = plainNumbers(args);
   return values.length === 0 ? 0 : Math.min(...values);
 });
 define(
@@ -1142,25 +1244,25 @@ define(
 define(
   "STDEV(number1, [number2], ...)",
   "The standard deviation of a sample.",
-  (args) => Math.sqrt(variance(numbers(args), true)),
+  (args) => Math.sqrt(variance(plainNumbers(args), true)),
   "STDEV.S",
 );
 define(
   "STDEVP(number1, [number2], ...)",
   "The standard deviation of a whole population.",
-  (args) => Math.sqrt(variance(numbers(args), false)),
+  (args) => Math.sqrt(variance(plainNumbers(args), false)),
   "STDEV.P",
 );
 define(
   "VAR(number1, [number2], ...)",
   "The variance of a sample.",
-  (args) => variance(numbers(args), true),
+  (args) => variance(plainNumbers(args), true),
   "VAR.S",
 );
 define(
   "VARP(number1, [number2], ...)",
   "The variance of a whole population.",
-  (args) => variance(numbers(args), false),
+  (args) => variance(plainNumbers(args), false),
   "VAR.P",
 );
 define("LARGE(array, k)", "The k-th largest value in a range.", (args) => {
@@ -1320,20 +1422,20 @@ define("MINA(value1, [value2], ...)", "The smallest of its arguments, counting t
 define(
   "STDEVA(value1, [value2], ...)",
   "The standard deviation of a sample, counting text as 0 and TRUE as 1.",
-  (args) => Math.sqrt(variance(numbersA(args), true)),
+  (args) => Math.sqrt(variance(numbersA(args, true), true)),
 );
 define(
   "STDEVPA(value1, [value2], ...)",
   "The standard deviation of a whole population, counting text as 0 and TRUE as 1.",
-  (args) => Math.sqrt(variance(numbersA(args), false)),
+  (args) => Math.sqrt(variance(numbersA(args, true), false)),
 );
 define("VARA(value1, [value2], ...)", "The variance of a sample, counting text as 0 and TRUE as 1.", (args) =>
-  variance(numbersA(args), true),
+  variance(numbersA(args, true), true),
 );
 define(
   "VARPA(value1, [value2], ...)",
   "The variance of a whole population, counting text as 0 and TRUE as 1.",
-  (args) => variance(numbersA(args), false),
+  (args) => variance(numbersA(args, true), false),
 );
 define("HARMEAN(number1, [number2], ...)", "The harmonic mean: the count divided by the sum of the reciprocals.", (args) => {
   const values = numbers(args);
@@ -1424,7 +1526,7 @@ define(
   (args) => {
     const quart = whole(args[1]);
     if (quart < 1 || quart > 3) throw ERR.NUM;
-    return percentileExclusive(sorted([args[0]]), quart / 4);
+    return percentileExclusive(sorted([withoutText(args[0])]), quart / 4);
   },
 );
 define(
@@ -2701,7 +2803,12 @@ define("TRIM(text)", "Text without extra spaces: none at the ends, one between w
 define("TEXT(value, format_text)", "A number written out in a format you give, such as \"0.00\".", (args) =>
   formatAsText(check(one(args[0])), str(args[1])),
 );
-define("VALUE(text)", "The number that a piece of text stands for.", (args) => num(args[0]));
+define("VALUE(text)", "The number that a piece of text stands for.", (args) => {
+  const value = one(args[0]);
+  // An amount in brackets has none here, as the exam's spreadsheet has it, though "(500)"*1 is -500.
+  if (typeof value === "string" && /^\s*\(/.test(value)) throw ERR.VALUE;
+  return toNumber(value);
+});
 define(
   "FIND(find_text, within_text, [start_num])",
   "Where one piece of text starts inside another. Capital letters matter.",
@@ -4405,4 +4512,12 @@ define("SHEETS([reference])", "How many sheets the workbook has, or a reference 
 });
 
 /** The names of the functions, in alphabetical order. */
+/** Whether a formula leaves the brackets of a function empty that needs something in them, as =SUM() does. */
+export function lacksArguments(node: Node): boolean {
+  if (node.type === "call") return (node.args.length === 0 && (FUNCTIONS[node.name]?.min ?? 0) > 0) || node.args.some(lacksArguments);
+  if (node.type === "binary") return lacksArguments(node.left) || lacksArguments(node.right);
+  if (node.type === "unary" || node.type === "percent") return lacksArguments(node.operand);
+  return node.type === "group" && lacksArguments(node.inner);
+}
+
 export const FUNCTION_NAMES = Object.keys(FUNCTIONS).sort();

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Calc } from "./evaluate";
-import { absoluteRef, copySheet, deleteName, moveSheetBefore, nameProblem, runsOf, saveName, scopeLabel, setCellTags, setRuns, setSheetHidden, tidyRuns, visibleSheets } from "./names";
+import { absoluteRef, copySheet, deleteName, findName, moveSheetBefore, nameProblem, namedCells, runsOf, saveName, scopeLabel, setRuns, setSheetHidden, tidyRuns, visibleSheets } from "./names";
 import { deleteSheet, hideSheet, moveOrCopySheet, newSession, showSheet } from "./session";
 import { addSheet, changeLines, getCell, mapSheet, newWorkbook, removeSheet, renameSheet, setCellInput } from "./workbook";
 import type { Workbook } from "./workbook";
@@ -35,6 +35,26 @@ describe("defined names", () => {
     const changed = saveName(workbook, { name: "Sales", formula: "=Sheet1!$B$2:$B$3", comment: " units " }, entry);
     expect(changed.names).toEqual([{ name: "Sales", formula: "Sheet1!$B$2:$B$3", comment: "units" }]);
     expect(deleteName(changed, changed.names[0]).names).toEqual([]);
+  });
+
+  it("finds the cells a name stands for", () => {
+    let workbook = book();
+    const cells = (name: string, sheet = 0) => {
+      const entry = findName(workbook, sheet, name);
+      return entry && namedCells(workbook, sheet, entry);
+    };
+    expect(cells("sales", 1)).toEqual({ sheet: 0, range: { top: 1, left: 1, bottom: 3, right: 1 } });
+    expect(cells("Nothing")).toBeUndefined();
+    const last = workbook.sheets[0].rows - 1;
+    workbook = saveName(workbook, { name: "Whole", formula: "Sheet2!$C:$D" });
+    workbook = saveName(workbook, { name: "Rate", formula: "0.21" });
+    workbook = saveName(workbook, { name: "Away", formula: "Sheet9!$A$1" });
+    workbook = saveName(workbook, { name: "Sales", formula: "Sheet2!$A$1", scope: workbook.sheets[1].id });
+    expect(cells("Whole")).toEqual({ sheet: 1, range: { top: 0, left: 2, bottom: last, right: 3 } });
+    expect(cells("Rate")).toBeNull();
+    expect(cells("Away")).toBeNull();
+    // The sheet's own name comes first.
+    expect(cells("Sales", 1)).toEqual({ sheet: 1, range: { top: 0, left: 0, bottom: 0, right: 0 } });
   });
 
   it("works in formulas, the sheet's own name before the workbook's", () => {
@@ -112,17 +132,8 @@ describe("sheet tab commands", () => {
   });
 });
 
-describe("tags and rich text", () => {
+describe("rich text", () => {
   const sheet = () => setCellInput(newWorkbook().sheets[0], 0, 0, "Total due");
-
-  it("tags a range and clears it again without leaving empty cells behind", () => {
-    const tagged = setCellTags(sheet(), [{ top: 0, left: 0, bottom: 1, right: 1 }], "review");
-    expect(getCell(tagged, 1, 1)?.tag).toBe("review");
-    expect(getCell(tagged, 0, 0)).toMatchObject({ value: "Total due", tag: "review" });
-    const cleared = setCellTags(tagged, [{ top: 0, left: 0, bottom: 1, right: 1 }], "");
-    expect(Object.keys(cleared.cells)).toEqual(Object.keys(sheet().cells));
-    expect(getCell(cleared, 0, 0)?.tag).toBeUndefined();
-  });
 
   it("joins runs that look alike and drops empty ones", () => {
     expect(tidyRuns([{ text: "To" }, { text: "tal", bold: false }, { text: "" }, { text: " due", bold: true }, { text: "!", bold: true }])).toEqual([
