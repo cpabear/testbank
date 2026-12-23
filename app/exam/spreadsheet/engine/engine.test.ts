@@ -182,9 +182,42 @@ describe("the formula language", () => {
     expect(read(workbook, "A2")).toBe(20);
   });
 
-  it("reads a loop as 0 where it closes", () => {
+  it("works a formula that includes its own cell out 1,000 times, as the exam does", () => {
+    // Seen in the exam: =D1+1 typed into an empty D1 gives 1000.
+    expect(read(book({ D1: "=D1+1" }), "D1")).toBe(1000);
     expect(read(book({ A1: "=A1" }), "A1")).toBe(0);
-    expect(read(book({ A1: "=B1+1", B1: "=A1+1" }), "A1")).toBe(2);
+    // A total that takes in its own cell, and what uses it.
+    const total = book({ A1: "10", A2: "20", A3: "30", A4: "=SUM(A1:A4)", B1: "=A4/2", A5: "=SUM(A1:A3)" });
+    expect(["A4", "B1", "A5"].map((name) => read(total, name))).toEqual([60000, 30000, 60]);
+    // It stops early once nothing changes by as much as 0.01.
+    expect(read(book({ A1: "10", A2: "20", A3: "=AVERAGE(A1:A3)" }), "A3")).toBe(15);
+    expect(read(book({ A1: "100", A2: "=10%*(A1-A3)", A3: "=20%*(A1-A2)" }), "A3")).toBeCloseTo(18.367, 2);
+    // Errors stay, and growth without end is #NUM!.
+    expect(read(book({ A1: "=1/A1" }), "A1")).toBe("#DIV/0!");
+    expect(read(book({ A1: "1", A2: "=SUM(A1:A3)", A3: "=SUM(A1:A3)*9" }), "A2")).toBe("#NUM!");
+  });
+
+  it("gives a loop the same values whichever cell is asked for first", () => {
+    const loops: Record<string, string>[] = [
+      { A1: "=B1+1", B1: "=A1+1" },
+      { A1: "=C3+1", B2: "=A1+D4", C3: "=B2+1", D4: "2", E5: "=C3*2" },
+      // Two loops that share a cell, and one that only leans on another.
+      { A1: "=B1+1", B1: "=A1+C1", C1: "=B1/4", D1: "=D1+A1/1000" },
+      // Cells that come into the loop only once a condition turns.
+      { A1: "=IF(B1>5,C1,0)", B1: "=A1+B1+1", C1: "=D1+1", D1: "=A1*0.5" },
+      { A1: "=A2+1", A2: "=IF(A1>3,A3,A1)", A3: "=A4", A4: "=IF(A2>9,A1,B1)", B1: "7" },
+    ];
+    for (const entries of loops) {
+      const workbook = book(entries);
+      const names = Object.keys(entries);
+      const all = names.map((first) => {
+        const calc = new Calc(workbook);
+        calc.value(0, at(first).row, at(first).col);
+        return names.map((name) => plain(calc.value(0, at(name).row, at(name).col)));
+      });
+      for (const values of all) expect(values).toEqual(all[0]);
+    }
+    expect(["A1", "B1"].map((name) => read(book(loops[0]), name))).toEqual([1999, 2000]);
   });
 
   it("picks the cell on its own row from a column", () => {

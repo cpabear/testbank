@@ -361,6 +361,10 @@ const TOPICS: Topic[] = [
             column beside them, or both, and press Sum: the totals go into the empty cells.
           </li>
           <li>
+            Keep a total out of its own range. =SUM(B2:B6) typed in B6 adds itself up again and
+            again, 1,000 times, as in the exam. If a total is far too large, check its range first.
+          </li>
+          <li>
             Merge &amp; Center shows only what the top-left cell holds. The other cells keep their
             values out of sight, and formulas such as SUM still count them. Press it again to see
             them, or clear them before you merge.
