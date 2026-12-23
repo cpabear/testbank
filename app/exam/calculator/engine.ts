@@ -354,9 +354,20 @@ function pasteNumber(s: CalcState, text: string): CalcState {
   }
 }
 
+/** Whether a key types part of a number. */
+const isEntryKey = (key: CalcKey) => key === "." || (key.length === 1 && key >= "0" && key <= "9");
+
+/**
+ * Whether a key works while an error is showing: only the ones that clear it,
+ * or start a new number in its place. The rest are greyed out, as in the exam.
+ */
+export const worksOnError = (key: CalcKey) =>
+  key === "C" || key === "CE" || key === "⌫" || isEntryKey(key);
+
 export function press(s: CalcState, action: CalcAction): CalcState {
   if (typeof action === "object") return pasteNumber(s, action.paste);
   const key = action;
+  if (s.error && !worksOnError(key)) return s;
   switch (key) {
     case "CLEAR TAPE":
       return { ...s, tape: [] };
@@ -368,12 +379,7 @@ export function press(s: CalcState, action: CalcAction): CalcState {
       return pressBackspace(s);
   }
 
-  if (key === "." || (key.length === 1 && key >= "0" && key <= "9")) {
-    return typeCharacter(s, key);
-  }
-
-  // Everything else needs a number on the display, and an error is not one.
-  if (s.error) return s;
+  if (isEntryKey(key)) return typeCharacter(s, key);
 
   switch (key) {
     case "+":

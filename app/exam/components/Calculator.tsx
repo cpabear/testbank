@@ -16,6 +16,7 @@ import {
   keyFromKeyboard,
   press as pressKey,
   splitTapeLine,
+  worksOnError,
 } from "../calculator/engine";
 import { BackspaceIcon } from "../icons";
 import { FloatingWindow } from "./FloatingWindow";
@@ -80,6 +81,9 @@ export function Calculator({ state, press, tapeOpen, onToggleTape }: CalculatorP
   const tipId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const tapeRef = useRef<HTMLDivElement>(null);
+  // Greyed out, but not disabled: a disabled key would lose the keyboard focus
+  // that the click causing the error had just given it.
+  const greyed = (key: CalcKey) => (state.error !== null && !worksOnError(key)) || undefined;
 
   // The calculator takes the keyboard whenever focus is anywhere in its window,
   // title bar included, from the moment it opens.
@@ -134,6 +138,7 @@ export function Calculator({ state, press, tapeOpen, onToggleTape }: CalculatorP
           <button
             type="button"
             className="exam-calc__tapebutton"
+            aria-disabled={greyed("CLEAR TAPE")}
             onClick={() => press("CLEAR TAPE")}
           >
             Clear Tape
@@ -168,6 +173,7 @@ export function Calculator({ state, press, tapeOpen, onToggleTape }: CalculatorP
               className={`exam-calc__key ${className ?? ""}`}
               aria-label={name ?? tip}
               title={tip}
+              aria-disabled={greyed(key)}
               onClick={() => press(key)}
             >
               {label ?? key}

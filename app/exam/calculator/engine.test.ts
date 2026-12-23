@@ -8,6 +8,7 @@ import {
   keyFromKeyboard,
   press,
   splitTapeLine,
+  worksOnError,
 } from "./engine";
 
 const run = (keys: CalcKey[], from: CalcState = initialCalcState) =>
@@ -131,6 +132,20 @@ describe("errors", () => {
   it("ignores operators until cleared", () => {
     const error = run(k("1÷0="));
     expect(run(k("+="), error)).toEqual(error);
+  });
+
+  it("leaves working only the keys that clear it or type a number", () => {
+    const error = run(k("9", "MS", "1÷0="));
+    const works = k("C", "CE", "⌫", "0123456789.");
+    const ignored = k("MC", "MR", "MS", "M+", "M-", "1/x", "CLEAR TAPE", "DEL", "+-×÷=%√±");
+    for (const key of works) {
+      expect(worksOnError(key)).toBe(true);
+      expect(press(error, key).error).toBeNull();
+    }
+    for (const key of ignored) {
+      expect(worksOnError(key)).toBe(false);
+      expect(press(error, key)).toEqual(error);
+    }
   });
 });
 

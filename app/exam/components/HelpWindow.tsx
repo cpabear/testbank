@@ -264,6 +264,10 @@ const TOPICS: Topic[] = [
             The tape records each step. Tape shows or hides it, and Clear Tape empties it without
             changing the calculation.
           </li>
+          <li>
+            After an error, such as dividing by zero, the keys that need a number are greyed out.
+            Enter a number, or press C, CE or backspace, to go on.
+          </li>
         </ul>
         <p>
           While the calculator is open and selected you can also type: digits, the point, + - * /

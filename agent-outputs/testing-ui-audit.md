@@ -4,7 +4,7 @@
 - **App version:** `6cfd028` (#10)
 - **Compared against:** the AICPA sample test, AUD ([exams.aicpa.org/Driver.Web.V13/#/sample/AUD/](https://exams.aicpa.org/Driver.Web.V13/#/sample/AUD/)). Its spreadsheet is SpreadJS 16.0.0.
 - **Goals:** the calculator should be as close to identical as possible. The spreadsheet should behave the same but deliberately not look the same. The screens before the test starts are out of scope, and the exam shell will be redesigned for practice, so shell differences count only when they change what a candidate does.
-- **Status:** S1 to S14, S16 to S19, T1 and T4 are fixed, and S15 is in Help, as described under [Fixed since](#fixed-since). The calculator's findings, T2, T3 and the [small differences](#small-differences) are still open. The tables below describe the app as it was at `6cfd028`, and their line numbers are from that version.
+- **Status:** S1 to S14, S16 to S19, C1, T1 and T4 are fixed, and S15 is in Help, as described under [Fixed since](#fixed-since). C2, C3, T2, T3 and the [small differences](#small-differences) are still open. The tables below describe the app as it was at `6cfd028`, and their line numbers are from that version.
 - **Method:** both apps ran side by side in Chromium at 1920x1080, driven with the same clicks and keys, and their cells, displays and window positions were compared.
 - **No screenshots are included**, because this repository is public.
 
@@ -14,7 +14,7 @@ Earlier passes: [aicpa-sample-audit.md](aicpa-sample-audit.md) (December 10) and
 
 | Area | Verdict |
 |---|---|
-| **Calculator** | **Matches.** About 18,800 random key clicks gave the same display, memory and tape every time. Four small differences remain; the visible one is that the exam greys out keys after an error. |
+| **Calculator** | **Matches.** About 18,800 random key clicks gave the same display, memory and tape every time. Of four small differences, the visible one, that the exam greys out keys after an error (C1), is since fixed. |
 | **Spreadsheet, behavior** | **Mostly matches, but has bugs that lose work or give wrong numbers** (S1 to S4). Filling, sorting, percent and some keys also work differently from the exam. What has been fixed since is listed below. |
 | **Spreadsheet, look** | **Colors, icons and dialogs are its own. The layout is still the exam's**, group by group. That was a deliberate choice in the README, so it needs a decision. |
 | **Testing screen** | **Matches.** Exhibits, option lists, amount boxes, highlighting, Overview and submitting all work alike. One real difference, in document review (T1), since fixed. When a task counts as attempted (T4) also followed a different rule, going by the exam page's script. |
@@ -50,6 +50,7 @@ Earlier passes: [aicpa-sample-audit.md](aicpa-sample-audit.md) (December 10) and
 | S16 | Typing over a percent cell adds the %, and only a % divides by 100. "1/2" there is 50%. A format that came from typing gives way to the next entry's, so 7.25 typed over 5% shows 7.25%. | 98 of 98 entries the same, compared key by key |
 | S17 | Typed into a cell with a chosen number format, (500) stays text. Pasted there, or typed into any other cell, it is -500. Formulas read such text as the exam does: SUM, SUMIF, SUMPRODUCT and MEDIAN count it; AVERAGE, COUNT, MIN, MAX, PRODUCT and SUBTOTAL do not. AutoSum's guess stops at it when there are numbers below it. | 38 of 38 typed entries give the same value, and 15 of 15 pasted or formatted ones are the same. One shows differently: (500) typed over a date or time you typed is 8/17/1898 or 0:00 in the exam and ######## in the app, as in Excel. For formulas, see the note below |
 | S19 | In COUNTIF, SUMIF, AVERAGEIF and the functions ending in IFS, a condition with a number compares words with it by their characters, so a heading is above `">0"`; TRUE is 1 and FALSE 0; an empty cell is neither. A condition with a word compares every cell as text. An empty condition cell means 0. | 134 of 134 formulas over ranges with headings the same, and every kind of cell against 63 conditions, except as noted below |
+| C1 | After an error the same 15 controls are greyed out as in the exam, in the same colors, and do nothing. CLEAR TAPE is one of them: in the app it still emptied the tape then, which the audit had missed. | Compared with the exam's calculator as recorded on December 22: same keys, colors and fading. That CLEAR TAPE does nothing was read in the page's script, and the look of a greyed-out key under the mouse was not recorded |
 | T1 | A passage in a document review shows the revision as soon as it is picked. Its panel stays open, with the pick, after a visit to another question. CANCEL puts back what was there, and only ACCEPT makes it a response. The simulation counts as attempted once every passage has a response. | Not side by side; see the note below |
 | T4 | A task counts as attempted, in Overview and in the skipped-questions warning, only when each of its response areas does. A table needs one response in any cell, a journal entry one response or a tick for no entry required, and a document review a response to every passage. | Read in the page's script only; see the note below |
 
@@ -79,7 +80,7 @@ Same in both: arithmetic, memory, tape, pasting (13 strings), copying, key posit
 
 | ID | What happens | Exam | App | Matters | Where |
 |---|---|---|---|---|---|
-| C1 | An error is showing, such as after dividing by zero | 15 controls are greyed out: CLEAR TAPE, the memory keys, and every operator, square root, %, 1/x, ± and = | Nothing is greyed out. The keys do nothing in both. | Medium: the only difference a candidate can see | `components/Calculator.tsx`, `exam.css` |
+| C1 | An error is showing, such as after dividing by zero | 15 controls are greyed out: CLEAR TAPE, the memory keys, and every operator, square root, %, 1/x, ± and = | Nothing is greyed out. The keys do nothing in both, except that CLEAR TAPE still empties the tape in the app. | Medium: the only difference a candidate can see | `components/Calculator.tsx`, `exam.css` |
 | C2 | The keypad's decimal key is pressed with NumLock off | Works as Delete and clears the display | Types a decimal point | Low | `calculator/engine.ts:421` |
 | C3 | CLEAR TAPE or = is held down | CLEAR TAPE looks pressed in; = has a darker border | CLEAR TAPE stays flat; the = border is lighter | Low | `exam.css:882` |
 | C4 | The calculator opens, or Tab is pressed | Focus sits on TAPE and Tab is trapped there | Focus is on the window and Tab moves through the keys | Leave as is: better for keyboard users | |
