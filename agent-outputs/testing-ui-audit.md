@@ -4,7 +4,7 @@
 - **App version:** `6cfd028` (#10)
 - **Compared against:** the AICPA sample test, AUD ([exams.aicpa.org/Driver.Web.V13/#/sample/AUD/](https://exams.aicpa.org/Driver.Web.V13/#/sample/AUD/)). Its spreadsheet is SpreadJS 16.0.0.
 - **Goals:** the calculator should be as close to identical as possible. The spreadsheet should behave the same but deliberately not look the same. The screens before the test starts are out of scope, and the exam shell will be redesigned for practice, so shell differences count only when they change what a candidate does.
-- **Status:** S1 to S14, S16 to S19, C1, T1 and T4 are fixed, and S15 is in Help, as described under [Fixed since](#fixed-since). C2, C3, T2, T3 and the [small differences](#small-differences) are still open. The tables below describe the app as it was at `6cfd028`, and their line numbers are from that version.
+- **Status:** S1 to S14, S16 to S19, C1, T1 and T4 are fixed, and S15 is in Help, as described under [Fixed since](#fixed-since). The icon, label and merging rows there have no number. C2, C3, T2, T3 and the [small differences](#small-differences) are still open. The tables below describe the app as it was at `6cfd028`, and their line numbers are from that version.
 - **Method:** both apps ran side by side in Chromium at 1920x1080, driven with the same clicks and keys, and their cells, displays and window positions were compared.
 - **No screenshots are included**, because this repository is public.
 
@@ -55,12 +55,15 @@ Earlier passes: [aicpa-sample-audit.md](aicpa-sample-audit.md) (December 10) and
 | T4 | A task counts as attempted, in Overview and in the skipped-questions warning, only when each of its response areas does. A table needs one response in any cell, a journal entry one response or a tick for no entry required, and a document review a response to every passage. | Read in the page's script only; see the note below |
 | Icon | Increase Decimal shows .0 becoming .00 with the arrow pointing left, and Decrease Decimal .00 becoming .0 with the arrow pointing right. Before, the arrows pointed the other way. | Same arrows and digits as in the exam, drawn in the app's own style |
 | Labels | "Conditional" on Home fits beside the scroll arrow at the usual window width, and so does "Show Detail" on Data, which the audit had missed. | Measured on all five tabs |
+| Merging | The cells under a merged cell keep their values out of sight. Formulas still count them, and they show again when it is unmerged. The merged cell shows what its top-left cell holds, even when that is nothing. Its outline is drawn in the sheet's gridlines, and it moves along when cells are inserted or deleted beside it; before, it stayed behind and hid its own value. | Kept, summed and shown again as recorded on December 22; see the note below for the rest |
 
 S12 to S15 and S18 were changed on December 23, when the sample test was not answering. They follow what was recorded of it on December 22, and have not been compared side by side since. Four things were not recorded, so the app does what Excel does or what seemed plainest: going to the cells of a name that is already defined, the message for a name that is not valid, a name such as `TAX2024`, which reads as a cell in a column the sheet does not have and is turned away, and the status bar over times.
 
 T1 was changed the same day, also without the sample test. That the pick shows at once, that it is still there after leaving and coming back, that CANCEL undoes it, that Esc does nothing and that the keyboard starts on the panel's title were all seen in the exam on December 22. Three things were only read in the exam page's own script and have not been seen in use: a pick that is not accepted is not a response, a document review counts as attempted only when every passage has a response, and clicking the open passage again does not close it.
 
 T4 also comes only from the page's script. The [December 10 audit](aicpa-sample-audit.md) recorded that a partly answered simulation counts as answered in both. It does not say which simulation that was. With one table, that agrees with the script; with several, it does not. Answering one table of several in the sample test would settle it.
+
+Merging was changed on December 23 too. That a merged cell with nothing in its top-left cell shows as empty comes from the maker of the exam's spreadsheet, whose support staff call it [intended](https://developer.mescius.com/forums/spreadjs/spreadjs-merge-and-center-value-from-the-right). Four things were not recorded, so the app does what seemed plainest: Delete clears the covered values too, Find passes over them, a copy pasted outside the spreadsheet leaves them out, and a merged cell moves along with its cells.
 
 The sample test was tried again on December 23 from a second machine and with a new browser profile. Both reached the AICPA's server, but the test itself did not answer.
 
@@ -136,7 +139,6 @@ For S5, S8 and S9 the app is often the friendlier of the two. I still suggest fo
 ### Small differences
 
 - **Formulas the app refuses.** The exam accepts `=A1,A2`, `=SUM A1`, `=1,000+5` and similar slips and shows an error value. The app shows a message and keeps the cell open. Both refuse `=1+` and an extra bracket, and since the fix to S9 also empty brackets, as in `=SUM()`; the exam then moves on with the cell as it was. The exam also refuses too few or too many arguments, as in `=ROUND(1)`, where the app shows `#VALUE!`.
-- **Merge & Center.** The exam keeps the values of the covered cells, and still sums them. The app deletes them.
 - **Circular formulas.** `=D1+1` in D1 gives 1000 in the exam and 1 in the app.
 - **Off the sheet.** `=A201` gives 0 in the exam and `#REF!` in the app.
 - **Dragging cells by the border.** With Shift, the exam makes room for the cells and pushes the others aside, while the app puts them over what is there. The exam cannot drag by a border that touches the headings; the app can. When a block is dropped diagonally onto a range it partly came from, the exam shrinks `SUM` to the moved part, and the app leaves the range as it was.

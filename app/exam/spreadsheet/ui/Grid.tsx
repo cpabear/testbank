@@ -37,6 +37,7 @@ import {
   fillBackTarget,
   fillDownTarget,
   getCell,
+  isCovered,
   mergeAt,
   rowHeight,
   setHidden,
@@ -313,10 +314,11 @@ function Pane(props: PaneProps) {
     const box = rect(area);
     const style = looks.style(row, col);
     const key = `${row}:${col}`;
-    if (hasFill(style) || merge) {
-      fills.push(
-        <i key={key} className="ss-fill" style={{ left: box.left, top: box.top, width: box.width + 1, height: box.height + 1, background: fillCss(style) ?? "#fff" }} />,
-      );
+    if (hasFill(style)) {
+      fills.push(<i key={key} className="ss-fill" style={{ left: box.left, top: box.top, width: box.width + 1, height: box.height + 1, background: fillCss(style) }} />);
+    } else if (merge) {
+      // Hides the gridlines inside a merged cell, but not the ones around it.
+      fills.push(<i key={key} className="ss-fill" style={{ left: box.left + 1, top: box.top + 1, width: Math.max(0, box.width - 1), height: Math.max(0, box.height - 1), background: "#fff" }} />);
     }
     for (const [side, border] of [["up", style.diagonalUp], ["down", style.diagonalDown]] as const) {
       if (!border) continue;
@@ -609,9 +611,8 @@ function Pane(props: PaneProps) {
   if (sheet.circled && sheet.validations.length > 0) {
     for (const [key, broken] of invalidOf(sheet, sheetIndex, calc)) {
       const at = { row: Math.floor(key / 16384), col: key % 16384 };
-      const merged = mergeAt(sheet, at.row, at.col);
-      if (!inPane(at) || rowHidden(sheet, at.row) || colHidden(sheet, at.col) || (merged && (merged.top !== at.row || merged.left !== at.col))) continue;
-      const box = rect(merged ?? rangeOf(at));
+      if (!inPane(at) || rowHidden(sheet, at.row) || colHidden(sheet, at.col) || isCovered(sheet, at.row, at.col)) continue;
+      const box = rect(mergeAt(sheet, at.row, at.col) ?? rangeOf(at));
       const color = broken.highlightColor || "#ff0000";
       if (broken.highlight === "dogear") {
         notes.push(<i key={`bad${key}`} className="ss-dogear" style={{ left: box.left + 1, top: box.top + 1, borderTopColor: color }} />);
@@ -667,6 +668,7 @@ function Pane(props: PaneProps) {
   for (const [key, cell] of Object.entries(sheet.cells)) {
     if (!cell.note?.pinned) continue;
     const at = parseKey(key);
+    if (isCovered(sheet, at.row, at.col)) continue;
     if (!(writing && writing.row === at.row && writing.col === at.col)) noteBox(at, false);
   }
   const hovered = props.noteShown;

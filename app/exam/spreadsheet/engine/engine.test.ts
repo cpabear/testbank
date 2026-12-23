@@ -40,6 +40,7 @@ import {
   setStyle,
   shiftCells,
   sortRange,
+  unmergeRange,
 } from "./workbook";
 import type { SeriesOptions, Workbook } from "./workbook";
 import {
@@ -1277,15 +1278,50 @@ describe("the workbook", () => {
     expect([formula(pushed, "D1"), read(pushed, "D1")]).toEqual(["SUM(A2:D2)", 65]);
   });
 
-  it("merges cells around the first value", () => {
-    let workbook = book({ B1: "kept", A2: "lost" });
-    workbook = mapSheet(workbook, 0, (s) => mergeRange(s, { top: 0, left: 0, bottom: 1, right: 1 }, "center"));
-    const sheet = workbook.sheets[0];
-    expect(getCell(sheet, 0, 0)).toEqual({ value: "kept", style: { align: "center" } });
-    expect(getCell(sheet, 1, 0)).toBeUndefined();
-    expect(sheet.merges).toEqual([{ top: 0, left: 0, bottom: 1, right: 1 }]);
-    const across = mergeRange(newWorkbook().sheets[0], { top: 0, left: 0, bottom: 1, right: 2 }, "across");
-    expect(across.merges).toHaveLength(2);
+  it("keeps the values that a merged cell covers", () => {
+    const merged = (entries: Record<string, string>, name: string, mode: "center" | "across" | "cells" = "center") =>
+      mapSheet(book(entries), 0, (s) => mergeRange(s, parseRangeName(name)!, mode));
+    // The exam kept all three of these, and still added them up.
+    const three = merged({ A1: "10", B1: "20", A2: "30", D1: "=SUM(A1:B2)" }, "A1:B2");
+    const sheet = three.sheets[0];
+    expect(sheet.merges).toEqual([parseRangeName("A1:B2")]);
+    expect(getCell(sheet, 0, 0)).toEqual({ value: 10, style: { align: "center" } });
+    expect([getCell(sheet, 0, 1), getCell(sheet, 1, 0)]).toEqual([{ value: 20 }, { value: 30 }]);
+    expect(read(three, "D1")).toBe(60);
+    // Unmerging shows them again, and only the first stays centered.
+    const apart = unmergeRange(sheet, parseRangeName("A1:A1")!);
+    expect(apart.merges).toEqual([]);
+    expect(apart.cells).toEqual(sheet.cells);
+    // With nothing in the first cell the merged cell is empty: no other value takes its place.
+    const empty = merged({ B1: "20" }, "A1:B1", "cells").sheets[0];
+    expect([getCell(empty, 0, 0), getCell(empty, 0, 1)]).toEqual([undefined, { value: 20 }]);
+    // Merge Across makes one merged cell of each row.
+    expect(merged({ B2: "5" }, "A1:C2", "across").sheets[0].merges).toEqual([parseRangeName("A1:C1"), parseRangeName("A2:C2")]);
+    // Delete empties a merged cell all the way through, and typing changes only what shows.
+    expect(clearRange(sheet, parseRangeName("A1:B2")!, "content").cells).toEqual({ "0:0": { style: { align: "center" } }, "0:3": { formula: "SUM(A1:B2)" } });
+    expect(read(mapSheet(three, 0, (s) => setCellInput(s, 0, 0, "1")), "D1")).toBe(51);
+  });
+
+  it("moves a merged cell along when cells are inserted or deleted", () => {
+    const start = mapSheet(book({ C1: "10", D1: "20", F1: "=SUM(C1:D1)" }), 0, (s) => mergeRange(s, parseRangeName("C1:D1")!, "cells"));
+    const pushed = shiftCells(start, 0, parseRangeName("A1:A1")!, "right");
+    expect(pushed.sheets[0].merges).toEqual([parseRangeName("D1:E1")]);
+    expect([read(pushed, "D1"), read(pushed, "E1"), read(pushed, "G1")]).toEqual([10, 20, 30]);
+    expect(shiftCells(pushed, 0, parseRangeName("A1:A1")!, "left").sheets[0].merges).toEqual(start.sheets[0].merges);
+    expect(shiftCells(start, 0, parseRangeName("C1:D1")!, "down").sheets[0].merges).toEqual([parseRangeName("C2:D2")]);
+    // One above or beside the cells that move stays, as does one that only partly moves.
+    for (const name of ["B2:B2", "D1:D1"]) expect(shiftCells(start, 0, parseRangeName(name)!, "down").sheets[0].merges).toEqual(start.sheets[0].merges);
+    // One pushed off the sheet, or onto one that stays, comes apart.
+    const last = mapSheet(book({}), 0, (s) => mergeRange(s, { top: 0, bottom: 0, left: s.cols - 2, right: s.cols - 1 }, "cells"));
+    expect(shiftCells(last, 0, parseRangeName("A1:A1")!, "right").sheets[0].merges).toEqual([]);
+    const two = mapSheet(book({}), 0, (s) => ({ ...s, merges: ["B1:B2", "C1:D1"].map((name) => parseRangeName(name)!) }));
+    expect(shiftCells(two, 0, parseRangeName("A1:A1")!, "left").sheets[0].merges).toEqual([parseRangeName("B1:B2")]);
+  });
+
+  it("does not find what a merged cell covers", () => {
+    const sheet = mergeRange(book({ A1: "Cash", B1: "Cash", C1: "Cash" }).sheets[0], parseRangeName("A1:B1")!, "cells");
+    const found = findCells(sheet, "cash", { matchCase: false, wholeCell: false }, (row, col) => String(getCell(sheet, row, col)?.value ?? ""));
+    expect(found).toEqual([{ row: 0, col: 0 }, { row: 0, col: 2 }]);
   });
 
   it("draws a border once, whichever cell it belongs to", () => {

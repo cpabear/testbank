@@ -877,10 +877,17 @@ export function unmergeRange(sheet: Sheet, range: Range): Sheet {
   return merges.length === sheet.merges.length ? sheet : { ...sheet, merges };
 }
 
+/** Whether a cell lies under a merged cell, which shows only what its top-left cell holds. */
+export function isCovered(sheet: Sheet, row: number, col: number): boolean {
+  const merge = mergeAt(sheet, row, col);
+  return !!merge && (merge.top !== row || merge.left !== col);
+}
+
 /**
  * Merges a range into one cell ("cells"), does that and centers it ("center"),
- * or merges each of its rows separately ("across"). The top-left value is the
- * one that survives.
+ * or merges each of its rows separately ("across"). The merged cell shows what
+ * its top-left cell holds. As in the exam, the cells it covers keep their
+ * values: formulas still count them, and they show again when it is unmerged.
  */
 export function mergeRange(sheet: Sheet, target: Range, mode: "center" | "across" | "cells"): Sheet {
   const range = clampRange(sheet, target);
@@ -888,29 +895,18 @@ export function mergeRange(sheet: Sheet, target: Range, mode: "center" | "across
   if (mode === "across") {
     for (let row = range.top; row <= range.bottom; row += 1) blocks.push({ ...range, top: row, bottom: row });
   } else blocks.push(range);
-  let next = unmergeRange(sheet, range);
-  const cells = { ...next.cells };
-  const merges = [...next.merges];
+  const apart = unmergeRange(sheet, range);
+  const cells = { ...apart.cells };
+  const merges = [...apart.merges];
   for (const block of blocks) {
     if (rangeRows(block) === 1 && rangeCols(block) === 1) continue;
-    // Keep the first filled cell, reading across then down, as the survivor.
-    let kept: Cell | undefined;
-    eachInRange(block, (row, col) => {
-      const cell = cells[cellKey(row, col)];
-      if (!kept && !isBlank(cell)) kept = cell;
-    });
-    const anchor = cells[cellKey(block.top, block.left)];
-    eachInRange(block, (row, col) => {
-      const cell = cells[cellKey(row, col)];
-      if (cell) put(cells, row, col, { style: cell.style });
-    });
-    const keptCell = kept as Cell | undefined;
-    const style: CellStyle = { ...anchor?.style, ...(mode === "center" ? { align: "center" as const } : {}) };
-    put(cells, block.top, block.left, { value: keptCell?.value, formula: keptCell?.formula, style });
+    if (mode === "center") {
+      const corner = cells[cellKey(block.top, block.left)];
+      put(cells, block.top, block.left, { ...corner, style: { ...corner?.style, align: "center" } });
+    }
     merges.push(block);
   }
-  next = { ...next, cells, merges };
-  return next;
+  return { ...apart, cells, merges };
 }
 
 // ---- Rows, columns and sheets -------------------------------------------
@@ -1071,9 +1067,12 @@ export function shiftCells(
   };
   const strip: Range = down ? { ...range, top: 0, bottom: sheet.rows - 1 } : { ...range, left: 0, right: sheet.cols - 1 };
 
+  /** The cells that move, or go. */
+  const moving: Range = { ...strip, top: range.top, left: range.left };
+
   const cells = { ...sheet.cells };
   const moved: [number, number, Cell][] = [];
-  eachInRange({ ...strip, top: range.top, left: range.left }, (row, col) => {
+  eachInRange(moving, (row, col) => {
     const cell = cells[cellKey(row, col)];
     if (!cell) return;
     delete cells[cellKey(row, col)];
@@ -1083,7 +1082,15 @@ export function shiftCells(
   for (const [row, col, cell] of moved) {
     if (inSheet(sheet, row, col)) cells[cellKey(row, col)] = cell;
   }
-  const merges = removing ? sheet.merges.filter((merge) => !rangesIntersect(merge, range)) : sheet.merges;
+  // A merged cell goes along with its cells. One that only some of its cells
+  // leave stays, and any that would land on it comes apart.
+  const left = removing ? sheet.merges.filter((merge) => !rangesIntersect(merge, range)) : sheet.merges;
+  const stay = left.filter((merge) => !holdsRange(moving, merge));
+  const landed = left
+    .filter((merge) => holdsRange(moving, merge))
+    .map((merge) => shiftRange(merge, down ? edit.count : 0, down ? 0 : edit.count))
+    .filter((merge) => inSheet(sheet, merge.bottom, merge.right) && !stay.some((each) => rangesIntersect(each, merge)));
+  const merges = [...stay, ...landed];
   const changed = { ...sheet, cells, merges };
   const size = { rows: sheet.rows, cols: sheet.cols };
   return rewriteFormulas(
@@ -1774,7 +1781,10 @@ function finder(query: string, options: FindOptions): (text: string) => boolean 
   };
 }
 
-/** The cells whose text contains the query, reading across then down. */
+/**
+ * The cells whose text contains the query, reading across then down. Those
+ * under a merged cell are left out, as there is nothing to see or go to there.
+ */
 export function findCells(
   sheet: Sheet,
   query: string,
@@ -1785,7 +1795,7 @@ export function findCells(
   const matches = finder(query, options);
   return Object.keys(sheet.cells)
     .map(parseKey)
-    .filter(({ row, col }) => !isBlank(getCell(sheet, row, col)) && matches(textAt(row, col)))
+    .filter(({ row, col }) => !isBlank(getCell(sheet, row, col)) && !isCovered(sheet, row, col) && matches(textAt(row, col)))
     .sort((a, b) => a.row - b.row || a.col - b.col);
 }
 

@@ -361,6 +361,11 @@ const TOPICS: Topic[] = [
             column beside them, or both, and press Sum: the totals go into the empty cells.
           </li>
           <li>
+            Merge &amp; Center shows only what the top-left cell holds. The other cells keep their
+            values out of sight, and formulas such as SUM still count them. Press it again to see
+            them, or clear them before you merge.
+          </li>
+          <li>
             The tabs along the top hold the commands: Home for formatting, conditional formats,
             table styles and filters; Insert for tables; Formulas for functions and defined names;
             Data for sorting, validation, Text to Columns, grouping and subtotals; View for zoom and

@@ -5,9 +5,10 @@ import { Calc } from "../engine/evaluate";
 import { addTable } from "../engine/filters";
 import { activeSheet, change, insertSheet, newSession, select, selectRange, selectRanges, selectedRange, undo } from "../engine/session";
 import type { Session } from "../engine/session";
-import { getCell, setCellInput, setHidden, setStyle } from "../engine/workbook";
+import { copyRange, getCell, mergeRange, newWorkbook, pasteClip, setCellInput, setHidden, setStyle } from "../engine/workbook";
 import type { SortKey } from "../engine/workbook";
 import { autoSum, cutsMerge, dragFill, fromNameBox, lastFill, moveCells, refill, sort, sortArea, usualFill } from "./commands";
+import { copiedText } from "./display";
 
 describe("the fill handle", () => {
   it("copies one cell with the fill handle and continues several, unless told otherwise", () => {
@@ -262,5 +263,18 @@ describe("dragging cells by the selection's border", () => {
     // A merged cell may land on part of where it was, but a copy of it may not.
     expect(cutsMerge(sheet, at("D3:E4"), at("D4:E5"), false)).toBe(false);
     expect(cutsMerge(sheet, at("D3:E4"), at("D4:E5"), true)).toBe(true);
+  });
+});
+
+describe("copying a merged cell", () => {
+  it("puts only what shows on the clipboard, while a paste in the sheet takes the hidden values along", () => {
+    const at = (name: string) => parseRangeName(name)!;
+    const sheet = mergeRange(setCellInput(setCellInput(newWorkbook().sheets[0], 0, 0, "10"), 0, 1, "20"), at("A1:B1"), "cells");
+    const workbook = { ...newWorkbook(), sheets: [sheet] };
+    const calc = new Calc(workbook);
+    expect([0, 1].map((col) => copiedText(sheet, 0, calc, 0, col))).toEqual(["10", ""]);
+    const pasted = pasteClip(workbook, 0, at("A3:B3"), copyRange(sheet, at("A1:B1"))).workbook.sheets[0];
+    expect([getCell(pasted, 2, 0)?.value, getCell(pasted, 2, 1)?.value]).toEqual([10, 20]);
+    expect(pasted.merges).toEqual([at("A1:B1"), at("A3:B3")]);
   });
 });
