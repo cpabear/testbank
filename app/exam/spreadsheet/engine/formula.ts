@@ -452,6 +452,13 @@ function numberText(value: number): string {
   return String(value).replace("e", "E");
 }
 
+/** A formula without the brackets and plus signs around it, which change nothing. */
+export function bare(node: Node): Node {
+  let inner = node;
+  while (inner.type === "group" || (inner.type === "unary" && inner.op === "+")) inner = inner.type === "group" ? inner.inner : inner.operand;
+  return inner;
+}
+
 export function formulaText(node: Node): string {
   switch (node.type) {
     case "number":

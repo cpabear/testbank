@@ -2,7 +2,8 @@
  * Working out what a formula comes to. `evaluate` walks a parsed formula;
  * `Calc` does that for the cells of a workbook, each one at most once.
  */
-import { parseFormula, slipError } from "./formula";
+import { isDateFormat, isGeneral } from "./format";
+import { bare, parseFormula, slipError } from "./formula";
 import type { BinaryOperator, Corner, Node } from "./formula";
 import { FUNCTIONS, call, plainly } from "./functions";
 import { serialOfLocal } from "./dates";
@@ -105,10 +106,7 @@ function operation(parts: Arg[], scope: Scope, work: (values: Scalar[]) => Scala
   return work(parts.map((part) => single(part, scope)));
 }
 
-const negated = (op: "+" | "-") => (values: Scalar[]) => {
-  const value = toNumber(values[0]);
-  return op === "-" ? -value : value;
-};
+const negated = ([value]: Scalar[]) => -toNumber(value);
 
 /** Works out a formula. Errors come back as values; nothing is thrown. */
 export function evaluate(node: Node, scope: Scope): Arg {
@@ -166,7 +164,9 @@ function walk(node: Node, scope: Scope): Arg {
       return rangeMatrix(scope.host, sheet, top, left, bottom, right);
     }
     case "unary":
-      return operation([walk(node.operand, scope)], scope, negated(node.op));
+      // A plus sign changes nothing: =+A1 is whatever A1 is, a word included.
+      if (node.op === "+") return walk(node.operand, scope);
+      return operation([walk(node.operand, scope)], scope, negated);
     case "percent":
       return operation([walk(node.operand, scope)], scope, ([value]) => toNumber(value) / 100);
     case "binary":
@@ -230,6 +230,26 @@ function settled(formula: string, scope: Scope): Scalar {
 const ROUNDS = 1000;
 const LEAST_CHANGE = 0.01;
 
+/** The functions whose result is a date. DATEVALUE, TIMEVALUE and WORKDAY give plain numbers, as in the exam. */
+const GIVE_DATE = new Set(["TODAY", "NOW", "DATE", "TIME", "EDATE", "EOMONTH"]);
+/** Functions that can return one of their cells as it is, and those that pick a cell out of a table. */
+const HAND_ON = new Set(["IFS", "CHOOSE", "SWITCH", "XLOOKUP", "OFFSET", "INDIRECT"]);
+const PICK = new Set(["VLOOKUP", "HLOOKUP", "INDEX"]);
+
+/** The part of a formula that its value comes from: past brackets and plus signs, and the branch that IF or IFERROR takes. */
+function deciding(node: Node, scope: Scope): Node {
+  const tree = bare(node);
+  if (tree.type !== "call" || !["IF", "IFERROR", "IFNA"].includes(tree.name)) return tree;
+  const [first, second, third] = tree.args;
+  const test: Node = tree.name === "IF" ? first : { type: "call", name: tree.name === "IFNA" ? "ISNA" : "ISERROR", args: [first] };
+  const met = plainly(() => single(evaluate({ type: "call", name: "IF", args: [test, YES, NO] }, scope), scope)) === true;
+  const taken = tree.name === "IF" ? (met ? second : third) : met ? second : first;
+  return taken ? deciding(taken, scope) : tree;
+}
+
+const YES: Node = { type: "boolean", value: true };
+const NO: Node = { type: "boolean", value: false };
+
 /** A formula cell being worked out, or waiting for the rest of its loop. */
 interface OpenCell {
   key: string;
@@ -243,8 +263,9 @@ interface OpenCell {
   value: Scalar;
 }
 
-/** Whether another round left a cell as good as it was. */
+/** Whether another round left a cell as good as it was. Before the first round it counts as 0. */
 function steady(before: Scalar, after: Scalar): boolean {
+  before ??= 0;
   if (typeof before === "number" && typeof after === "number") return Math.abs(after - before) < LEAST_CHANGE;
   if (before instanceof CellError && after instanceof CellError) return before.code === after.code;
   return before === after;
@@ -282,6 +303,45 @@ export class Calc implements Host {
     if (!open) return this.solve({ key, sheet, row, col, formula: cell.formula, index: this.chain.length, value: null });
     this.reach = Math.min(this.reach, open.index);
     return open.value;
+  }
+
+  /**
+   * The number format a cell's value shows in: its own or, for a formula in
+   * General that gives a date or only hands on one from another cell, a date's.
+   * The exam's spreadsheet marks the value itself as a date, so =TODAY() and
+   * =A1 show one, as do IF and VLOOKUP when they return it, while =A1+1 is a
+   * plain number. A time by itself falls on the day the exam counts from.
+   */
+  format(sheet: number, row: number, col: number): string | undefined {
+    const cell = this.workbook.sheets[sheet]?.cells[cellKey(row, col)];
+    const own = cell?.style?.format;
+    if (cell?.formula === undefined || !isGeneral(own)) return own;
+    const value = this.value(sheet, row, col);
+    if (typeof value !== "number" || !this.dated(sheet, row, col, new Set())) return own;
+    return (value < 1 ? '"12/30/1899"' : "m/d/yyyy") + (Number.isInteger(value) ? "" : " h:mm:ss");
+  }
+
+  /** Whether a cell holds a date: one that was entered, or that its formula gives or hands on. */
+  private dated(sheet: number, row: number, col: number, seen: Set<string>): boolean {
+    const cell = this.workbook.sheets[sheet]?.cells[cellKey(row, col)];
+    if (!cell) return false;
+    if (cell.formula === undefined) return typeof cell.value === "number" && isDateFormat(cell.style?.format);
+    const key = `${sheet}:${row}:${col}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    const found: Scope["found"] = {};
+    const scope: Scope = { host: this, sheet, row, col, found };
+    let tree: Node;
+    try {
+      tree = deciding(parseFormula(cell.formula), scope);
+    } catch {
+      return false;
+    }
+    if (tree.type === "call" && GIVE_DATE.has(tree.name)) return true;
+    if (tree.type === "call" ? !HAND_ON.has(tree.name) && !PICK.has(tree.name) : !["ref", "range", "name"].includes(tree.type)) return false;
+    const result = plainly(() => evaluate(tree, scope));
+    const at = tree.type === "call" && PICK.has(tree.name) ? found.at : isMatrix(result) && result.rows * result.cols === 1 ? result.origin : undefined;
+    return at !== undefined && this.dated(at.sheet, at.row, at.col, seen);
   }
 
   /** Works out a cell not seen before, and with it the loop that it closes, if any. */

@@ -740,6 +740,12 @@
   background: #d8d8d8;
 }
 
+/* It only sinks once the tape is out, so pressing it while raised changes nothing. */
+.exam .exam-calc__tapebutton--toggle:active {
+  border-color: #c0c0c0;
+  box-shadow: 0 1px 2px #dfdfdf;
+}
+
 .exam .exam-calc__tapebutton--toggle[aria-pressed="true"] {
   border-color: #8b8b8b;
   background: #d4d4d4;
