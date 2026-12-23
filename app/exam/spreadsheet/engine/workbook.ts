@@ -573,28 +573,6 @@ export function normalizeFormula(text: string): string | null {
   return null;
 }
 
-const DATE_RESULTS: Record<string, string> = {
-  TODAY: "m/d/yyyy",
-  DATE: "m/d/yyyy",
-  EDATE: "m/d/yyyy",
-  EOMONTH: "m/d/yyyy",
-  DATEVALUE: "m/d/yyyy",
-  WORKDAY: "m/d/yyyy",
-  NOW: "m/d/yyyy h:mm",
-  TIME: "h:mm AM/PM",
-  TIMEVALUE: "h:mm AM/PM",
-};
-
-function impliedFormat(formula: string): string | undefined {
-  let tree: Node;
-  try {
-    tree = parseFormula(formula);
-  } catch {
-    return undefined;
-  }
-  return tree.type === "call" ? DATE_RESULTS[tree.name] : undefined;
-}
-
 /** Whether a cell has a number format that was given to it, rather than one that came from typing. */
 const hasOwnFormat = (style: CellStyle | undefined) => !isGeneral(style?.format) && !style?.typedFormat;
 
@@ -620,10 +598,7 @@ export function setCellInput(sheet: Sheet, row: number, col: number, text: strin
   } else if (text.startsWith("=") && text.length > 1) {
     const formula = normalizeFormula(text.slice(1));
     if (formula === null) next = { value: text };
-    else {
-      if (isGeneral(style?.format)) adopt(impliedFormat(formula));
-      next = { formula };
-    }
+    else next = { formula };
   } else if (signedFormula(text) && normalizeFormula(text) !== null) {
     // A leading sign makes a formula of what follows: "-A1", "+B2*2".
     next = { formula: normalizeFormula(text) as string };
@@ -1082,12 +1057,13 @@ export function shiftCells(
   for (const [row, col, cell] of moved) {
     if (inSheet(sheet, row, col)) cells[cellKey(row, col)] = cell;
   }
-  // A merged cell goes along with its cells. One that only some of its cells
-  // leave stays, and any that would land on it comes apart.
+  // A merged cell goes along with its first cell, the one that shows. Any that
+  // would land on one that stays comes apart.
   const left = removing ? sheet.merges.filter((merge) => !rangesIntersect(merge, range)) : sheet.merges;
-  const stay = left.filter((merge) => !holdsRange(moving, merge));
+  const goes = (merge: Range) => rangeContains(moving, merge.top, merge.left);
+  const stay = left.filter((merge) => !goes(merge));
   const landed = left
-    .filter((merge) => holdsRange(moving, merge))
+    .filter(goes)
     .map((merge) => shiftRange(merge, down ? edit.count : 0, down ? 0 : edit.count))
     .filter((merge) => inSheet(sheet, merge.bottom, merge.right) && !stay.some((each) => rangesIntersect(each, merge)));
   const merges = [...stay, ...landed];
@@ -1642,6 +1618,8 @@ export interface Clip {
   cells: (Cell | undefined)[][];
   /** The merged cells among them. */
   merges: Range[];
+  /** Whether a merged cell sticks out of the range, which can then not be pasted. */
+  partial?: boolean;
   cut: boolean;
 }
 
@@ -1653,10 +1631,15 @@ const shiftRange = (range: Range, rows: number, cols: number): Range => ({
   right: range.right + cols,
 });
 
-const holdsRange = (outer: Range, inner: Range) =>
+export const holdsRange = (outer: Range, inner: Range) =>
   rangeContains(outer, inner.top, inner.left) && rangeContains(outer, inner.bottom, inner.right);
 
 const sameRange = (a: Range, b: Range) => holdsRange(a, b) && holdsRange(b, a);
+
+/** Whether a range takes in some of a merged cell but not all of it. */
+export function splitsMerge(sheet: Sheet, range: Range): boolean {
+  return sheet.merges.some((merge) => rangesIntersect(merge, range) && !holdsRange(range, merge));
+}
 
 export function copyRange(sheet: Sheet, target: Range, cut = false): Clip {
   const range = clampRange(sheet, target);
@@ -1666,7 +1649,8 @@ export function copyRange(sheet: Sheet, target: Range, cut = false): Clip {
     for (let col = range.left; col <= range.right; col += 1) line.push(sheet.cells[cellKey(row, col)]);
     cells.push(line);
   }
-  return { sheetId: sheet.id, range, cells, merges: sheet.merges.filter((merge) => holdsRange(range, merge)), cut };
+  const merges = sheet.merges.filter((merge) => holdsRange(range, merge));
+  return { sheetId: sheet.id, range, cells, merges, partial: splitsMerge(sheet, range), cut };
 }
 
 /**
@@ -1686,7 +1670,10 @@ export function pasteClip(
   const rows = clip.cells.length;
   const cols = clip.cells[0]?.length ?? 0;
   if (rows === 0 || cols === 0) return { workbook, range: target };
-  const tile = !clip.cut && rangeRows(target) % rows === 0 && rangeCols(target) % cols === 0;
+  // A merged cell counts as one: a paste starts there and does not fill it, and
+  // one cell pasted onto it changes what shows there, as typing does.
+  const onto = sheet.merges.find((merge) => sameRange(merge, target));
+  const tile = !clip.cut && !onto && rangeRows(target) % rows === 0 && rangeCols(target) % cols === 0;
   const range = clampRange(sheet, {
     top: target.top,
     left: target.left,
@@ -1705,7 +1692,7 @@ export function pasteClip(
       put(cells, row, col, { ...cell, formula: shiftFormula(cell.formula, down, right, size) });
     } else put(cells, row, col, cell);
   });
-  const merges = sheet.merges.filter((merge) => !rangesIntersect(merge, range));
+  const merges = sheet.merges.filter((merge) => (merge === onto && rows * cols === 1) || !rangesIntersect(merge, range));
   for (let row = range.top; row <= range.bottom; row += rows) {
     for (let col = range.left; col <= range.right; col += cols) {
       merges.push(...clip.merges.map((merge) => shiftRange(merge, row - clip.range.top, col - clip.range.left)).filter((merge) => holdsRange(range, merge)));

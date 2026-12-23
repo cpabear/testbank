@@ -68,11 +68,12 @@ export function shownAt(
     const font = fontOf(style, zoom);
     const room = width - 2 * CELL_PADDING * zoom;
     const fits = (text: string) => textWidth(text, font) <= room;
-    const formatted = formatValue(value, style.format, fits);
+    const format = isGeneral(style.format) ? calc.format(sheetIndex, row, col) : style.format;
+    const formatted = formatValue(value, format, fits);
     const align = style.align ?? natural(value);
     if (typeof value === "number") {
       const tooWide =
-        formatted === null || (!isGeneral(style.format) && !fits(formatted.text) && !style.wrap);
+        formatted === null || (!isGeneral(format) && !fits(formatted.text) && !style.wrap);
       if (tooWide) {
         // The fill runs a little closer to the edges than text does: eight
         // marks in a default 62-pixel column, as in the exam.
@@ -99,7 +100,7 @@ export function shownText(sheet: Sheet, sheetIndex: number, calc: Calc, row: num
   const cell = getCell(sheet, row, col);
   if (!cell || (cell.value === undefined && cell.formula === undefined)) return "";
   const value = calc.value(sheetIndex, row, col);
-  return formatValue(value, cell.style?.format)?.text.trim() ?? "";
+  return formatValue(value, calc.format(sheetIndex, row, col))?.text.trim() ?? "";
 }
 
 /**
@@ -112,7 +113,7 @@ export function copiedText(sheet: Sheet, sheetIndex: number, calc: Calc, row: nu
   if (isCovered(sheet, row, col)) return "";
   const cell = getCell(sheet, row, col);
   const value = cell ? calc.value(sheetIndex, row, col) : null;
-  if (typeof value === "number" && isGeneral(cell?.style?.format)) {
+  if (typeof value === "number" && isGeneral(calc.format(sheetIndex, row, col))) {
     const exact = String(fifteen(value));
     // Very large and very small numbers keep the shown form, as 1.23E+20.
     if (!/e/i.test(exact)) return exact;
@@ -125,7 +126,7 @@ export function shownWidth(sheet: Sheet, sheetIndex: number, calc: Calc, row: nu
   const cell = getCell(sheet, row, col);
   if (!cell || mergeAt(sheet, row, col)) return 0;
   const value = calc.value(sheetIndex, row, col);
-  const text = formatValue(value, cell.style?.format)?.text ?? "";
+  const text = formatValue(value, calc.format(sheetIndex, row, col))?.text ?? "";
   if (text === "") return 0;
   const indent = (cell.style?.indent ?? 0) * 8 * zoom;
   return textWidth(text, fontOf(cell.style ?? NO_STYLE, zoom)) + 2 * CELL_PADDING * zoom + indent + 3;

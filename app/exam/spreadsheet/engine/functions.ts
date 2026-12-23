@@ -3236,28 +3236,34 @@ function weekend(arg: Arg | undefined): boolean[] {
 
 category = "Lookup and Reference";
 
+/** The value at a place in a table, noting which cell it came from. */
+function picked(table: Matrix, row: number, col: number, scope: Scope): Scalar {
+  if (scope.found) scope.found.at = table.origin && { sheet: table.origin.sheet, row: table.origin.row + row, col: table.origin.col + col };
+  return table.get(row, col);
+}
+
 define(
   "VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])",
   "Finds a value in the first column of a table and returns what is in another column of that row. Pass FALSE as the last argument for an exact match.",
-  (args) => {
+  (args, scope) => {
     const table = asMatrix(args[1]);
     const column = whole(args[2]);
     if (column < 1) throw ERR.VALUE;
     if (column > table.cols) throw ERR.REF;
     const row = position(check(one(args[0])), line(table, "col", 0), flagOr(args[3], true) ? 1 : 0);
-    return table.get(row, column - 1);
+    return picked(table, row, column - 1, scope);
   },
 );
 define(
   "HLOOKUP(lookup_value, table_array, row_index_num, [range_lookup])",
   "Finds a value in the first row of a table and returns what is in another row of that column.",
-  (args) => {
+  (args, scope) => {
     const table = asMatrix(args[1]);
     const row = whole(args[2]);
     if (row < 1) throw ERR.VALUE;
     if (row > table.rows) throw ERR.REF;
     const col = position(check(one(args[0])), line(table, "row", 0), flagOr(args[3], true) ? 1 : 0);
-    return table.get(row - 1, col);
+    return picked(table, row - 1, col, scope);
   },
 );
 define(
@@ -3311,7 +3317,7 @@ define(
 define(
   "INDEX(array, row_num, [column_num])",
   "The value at a row and column of a range.",
-  (args) => {
+  (args, scope) => {
     const table = asMatrix(args[0]);
     let row = Math.trunc(numOr(args[1], 0));
     let col = Math.trunc(numOr(args[2], 0));
@@ -3321,7 +3327,7 @@ define(
     if (row > table.rows || col > table.cols) throw ERR.REF;
     if (row === 0 && table.rows === 1) row = 1;
     if (col === 0 && table.cols === 1) col = 1;
-    if (row > 0 && col > 0) return table.get(row - 1, col - 1);
+    if (row > 0 && col > 0) return picked(table, row - 1, col - 1, scope);
     return slice(table, row === 0 ? 0 : row - 1, col === 0 ? 0 : col - 1, row === 0 ? table.rows : 1, col === 0 ? table.cols : 1);
   },
 );

@@ -47,9 +47,34 @@ export function findName(workbook: Workbook, sheet: number, name: string): Defin
 
 /** The cells a name stands for, or null when it is a value, a calculation, or cells that are gone. */
 export function namedCells(workbook: Workbook, sheet: number, entry: DefinedName): { sheet: number; range: Range } | null {
+  const cells = cellsAt(workbook, sheet, entry.formula);
+  if (!cells) return null;
+  const home = workbook.sheets[cells.sheet];
+  return cells.range.bottom < home.rows && cells.range.right < home.cols ? cells : null;
+}
+
+/** The name given to exactly these cells, if there is one. */
+export function nameOfCells(workbook: Workbook, sheet: number, range: Range): string | undefined {
+  return workbook.names.find((each) => {
+    const cells = namedCells(workbook, sheet, each);
+    return (
+      cells?.sheet === sheet &&
+      cells.range.top === range.top &&
+      cells.range.left === range.left &&
+      cells.range.bottom === range.bottom &&
+      cells.range.right === range.right
+    );
+  })?.name;
+}
+
+/**
+ * The cells that a reference such as B2, B:C, 2:3 or Sheet2!A1:B4 points at, as
+ * seen from a sheet. They may lie past the edge of theirs. Null for anything else.
+ */
+export function cellsAt(workbook: Workbook, sheet: number, reference: string): { sheet: number; range: Range } | null {
   let node: Node;
   try {
-    node = parseFormula(entry.formula);
+    node = parseFormula(reference);
   } catch {
     return null;
   }
@@ -60,8 +85,7 @@ export function namedCells(workbook: Workbook, sheet: number, entry: DefinedName
   if (!home) return null;
   // A whole column has no rows of its own, and a whole row no columns.
   const [from, to] = node.type === "ref" ? [node.at, node.at] : [node.from, node.to];
-  const range = rangeOf({ row: from.row ?? 0, col: from.col ?? 0 }, { row: to.row ?? home.rows - 1, col: to.col ?? home.cols - 1 });
-  return range.bottom < home.rows && range.right < home.cols ? { sheet: at, range } : null;
+  return { sheet: at, range: rangeOf({ row: from.row ?? 0, col: from.col ?? 0 }, { row: to.row ?? home.rows - 1, col: to.col ?? home.cols - 1 }) };
 }
 
 export function deleteName(workbook: Workbook, entry: DefinedName): Workbook {

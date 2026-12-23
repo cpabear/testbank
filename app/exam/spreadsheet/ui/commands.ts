@@ -7,7 +7,7 @@ import type { CellRef, Range } from "../engine/address";
 import { Calc } from "../engine/evaluate";
 import { refilter, tableBody } from "../engine/filters";
 import { FORMATS, changeDecimals, isGeneral } from "../engine/format";
-import { absoluteRef, findName, nameProblem, namedCells, saveName } from "../engine/names";
+import { absoluteRef, cellsAt, findName, nameProblem, namedCells, saveName } from "../engine/names";
 import {
   activeCell,
   activeSheet,
@@ -36,6 +36,7 @@ import {
   getCell,
   patchCell,
   hasHeaderRow,
+  holdsRange,
   mapSheet,
   mergeAt,
   mergeRange,
@@ -47,12 +48,13 @@ import {
   setStyle,
   shiftCells,
   sortRange,
+  splitsMerge,
   styleAt,
   unmergeRange,
   updateStyles,
   usedRange,
 } from "../engine/workbook";
-import type { BorderKind, Cell, CellStyle, FillChoice, Note, Protection, SeriesOptions, Sheet, SortKey, Workbook } from "../engine/workbook";
+import type { BorderKind, Cell, CellStyle, Clip, FillChoice, Note, Protection, SeriesOptions, Sheet, SortKey, Workbook } from "../engine/workbook";
 import { needing } from "../engine/protection";
 import { DEFAULT_FONT_SIZE, DEFAULT_ROW_HEIGHT } from "../engine/workbook";
 import type { SheetApi } from "./api";
@@ -196,10 +198,12 @@ export const merge =
   (session) => {
     const range = selectedRange(session);
     const undo = mode === "unmerge" || (mode === "toggle" && isMerged(session));
-    if (undo) return change(session, (sheet) => unmergeRange(sheet, range));
-    if (isSingleCell(range)) return session;
-    const merged = change(session, (sheet) => mergeRange(sheet, range, mode === "toggle" ? "center" : mode));
-    return select(merged, { row: range.top, col: range.left }, { row: range.bottom, col: range.right });
+    // Whole rows and columns can take in part of a merged cell. Nothing is merged then, as in the exam.
+    if (!undo && (isSingleCell(range) || splitsMerge(activeSheet(session), range))) return session;
+    const next = change(session, (sheet) =>
+      undo ? unmergeRange(sheet, range) : mergeRange(sheet, range, mode === "toggle" ? "center" : mode),
+    );
+    return select(next, { row: range.top, col: range.left }, { row: range.bottom, col: range.right });
   };
 
 // ---- Rows, columns and cells --------------------------------------------
@@ -448,10 +452,19 @@ export const series =
 
 // ---- Dragging cells by the selection's border ----------------------------
 
-/** Whether cells dropped at `to` would cover only part of a merged cell. */
+/** Whether cells dropped at `to` would take or cover only part of a merged cell. */
 export function cutsMerge(sheet: Sheet, source: Range, to: Range, copy: boolean): boolean {
-  const holds = (outer: Range, inner: Range) => rangeContains(outer, inner.top, inner.left) && rangeContains(outer, inner.bottom, inner.right);
-  return sheet.merges.some((merge) => rangesIntersect(merge, to) && !holds(to, merge) && (copy || !holds(source, merge)));
+  if (splitsMerge(sheet, source)) return true;
+  return sheet.merges.some((merge) => rangesIntersect(merge, to) && !holdsRange(to, merge) && (copy || !holdsRange(source, merge)));
+}
+
+/** Whether a paste that lands on `to` would take or cover only part of a merged cell. */
+export function pasteCutsMerge(session: Session, clip: Clip | null, to: Range): boolean {
+  const sheet = activeSheet(session);
+  if (clip?.partial) return true;
+  // One cell can be copied onto a merged cell, but not moved there.
+  if (isSingleCell(to) && !clip?.cut) return false;
+  return clip?.cut && clip.sheetId === sheet.id ? cutsMerge(sheet, clip.range, to, false) : splitsMerge(sheet, to);
 }
 
 /** Moves cells, or a copy of them, to another place on the sheet, as a cut or a copy and a paste would. */
@@ -555,15 +568,15 @@ export function autoSum(session: Session, calc: Calc, name: string): { totals?: 
 // ---- Getting about ------------------------------------------------------
 
 /**
- * What typing in the name box does. Cells are gone to, or the last row where
- * the sheet ends before them; so are those of a name already defined. Any
- * other name is given to the selected cells. "TAX2024" is neither: it reads as
- * a cell, in a column the sheet does not have.
+ * What typing in the name box does. Cells, whole rows and whole columns are
+ * gone to, as near as the sheet reaches; so are the cells of a name already
+ * defined. Any other name is given to the selected cells. "TAX2024" is none:
+ * as in the exam it reads as a cell, and leads to the last one of the sheet.
  */
 export function fromNameBox(session: Session, typed: string): { problem?: string; command?: Command } {
   const sheet = activeSheet(session);
-  const range = parseRangeName(typed);
-  if (range && range.right < sheet.cols) return { command: (s) => selectRange(s, clampRange(sheet, range)) };
+  const place = cellsAt(session.workbook, session.active, typed);
+  if (place) return { command: (s) => selectRange(showSheet(s, place.sheet), clampRange(s.workbook.sheets[place.sheet], place.range)) };
   const known = findName(session.workbook, session.active, typed);
   if (known) {
     const cells = namedCells(session.workbook, session.active, known);

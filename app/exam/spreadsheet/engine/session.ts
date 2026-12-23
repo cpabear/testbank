@@ -7,6 +7,7 @@ import type { CellRef, Range } from "./address";
 import {
   addSheet,
   expandToMerges,
+  holdsRange,
   mapSheet,
   mergeAt,
   moveSheet,
@@ -125,10 +126,18 @@ export function setView(session: Session, patch: Partial<ViewOptions>): Session 
   return { ...session, view: { ...session.view, ...patch } };
 }
 
-/** The selected cells, widened so that no merged cell is cut in two. */
+/**
+ * The selected cells, widened so that no merged cell is cut in two. Whole rows
+ * and columns are not: deleting row 3 must leave row 2 alone, even when a
+ * merged cell spans both.
+ */
 export function selectedRange(session: Session): Range {
   const { anchor, focus } = selectionOf(session);
-  return expandToMerges(activeSheet(session), rangeOf(anchor, focus));
+  const sheet = activeSheet(session);
+  const range = rangeOf(anchor, focus);
+  const lines =
+    (range.left === 0 && range.right === sheet.cols - 1) || (range.top === 0 && range.bottom === sheet.rows - 1);
+  return lines ? range : expandToMerges(sheet, range);
 }
 
 /** The cell that typing goes into: the top-left one, when the anchor is merged. */
@@ -430,9 +439,10 @@ export function advance(session: Session, rows: number, cols: number): Session {
   const merge = mergeAt(sheet, start.row, start.col);
   const tall = range.bottom - range.top + 1;
   const wide = range.right - range.left + 1;
-  const single = merge
-    ? merge.top === range.top && merge.bottom === range.bottom && merge.left === range.left && merge.right === range.right
-    : tall === 1 && wide === 1;
+  // Cells that have just been merged are still a selection of several: Enter
+  // stays on them until the merged cell itself is picked, as in the exam.
+  const { anchor, focus } = selection;
+  const single = anchor.row === focus.row && anchor.col === focus.col;
   if (single) return move(session, rows, cols);
   let { row, col } = start;
   for (let guard = 0; guard < tall * wide; guard += 1) {
@@ -445,8 +455,9 @@ export function advance(session: Session, rows: number, cols: number): Session {
       if (col > range.right) (col = range.left), (row = row >= range.bottom ? range.top : row + 1);
       if (col < range.left) (col = range.right), (row = row <= range.top ? range.bottom : row - 1);
     }
+    // A merged cell is one stop, if all of it is selected.
     const over = mergeAt(sheet, row, col);
-    if ((!over || (over.top === row && over.left === col)) && visible(sheet, { row, col })) break;
+    if ((!over || (over.top === row && over.left === col && holdsRange(range, over))) && visible(sheet, { row, col })) break;
   }
   return {
     ...session,

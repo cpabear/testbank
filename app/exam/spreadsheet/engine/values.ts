@@ -97,6 +97,8 @@ export interface Scope {
    * cell rather than cut down to the cell on the formula's own row.
    */
   array?: boolean;
+  /** Where VLOOKUP, HLOOKUP and INDEX note the cell they picked, when asked to. */
+  found?: { at?: Matrix["origin"] };
 }
 
 export function rangeMatrix(

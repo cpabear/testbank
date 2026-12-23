@@ -3,11 +3,28 @@ import { describe, expect, it } from "vitest";
 import { cellName, parseCellName, parseKey, parseRangeName } from "../engine/address";
 import { Calc } from "../engine/evaluate";
 import { addTable } from "../engine/filters";
-import { activeSheet, change, insertSheet, newSession, select, selectRange, selectRanges, selectedRange, undo } from "../engine/session";
+import { activeCell, activeSheet, advance, change, insertSheet, newSession, select, selectRange, selectRanges, selectedRange, undo } from "../engine/session";
 import type { Session } from "../engine/session";
+import { nameOfCells } from "../engine/names";
 import { copyRange, getCell, mergeRange, newWorkbook, pasteClip, setCellInput, setHidden, setStyle } from "../engine/workbook";
 import type { SortKey } from "../engine/workbook";
-import { autoSum, cutsMerge, dragFill, fromNameBox, lastFill, moveCells, refill, sort, sortArea, usualFill } from "./commands";
+import {
+  autoSum,
+  clear,
+  cutsMerge,
+  deleteLines,
+  dragFill,
+  fromNameBox,
+  insertLines,
+  lastFill,
+  merge,
+  moveCells,
+  pasteCutsMerge,
+  refill,
+  sort,
+  sortArea,
+  usualFill,
+} from "./commands";
 import { copiedText } from "./display";
 
 describe("the fill handle", () => {
@@ -60,6 +77,13 @@ describe("the name box", () => {
     expect(selected(type(session, "d7"))).toEqual({ ...parseRangeName("D7")!, sheet: 0 });
     expect(selected(type(session, "$B$4:A2"))).toEqual({ ...parseRangeName("A2:B4")!, sheet: 0 });
     expect(selected(type(session, "A999"))).toEqual({ ...parseRangeName("A200")!, sheet: 0 });
+    expect(selected(type(session, "ZZ5"))).toEqual({ ...parseRangeName("T5")!, sheet: 0 });
+    // It reads as a cell, so it cannot be a name.
+    expect(selected(type(session, "TAX2024"))).toEqual({ ...parseRangeName("T200")!, sheet: 0 });
+    // Whole columns and rows, and cells of another sheet.
+    expect(selected(type(session, "b:C"))).toEqual({ ...parseRangeName("B1:C200")!, sheet: 0 });
+    expect(selected(type(session, "2:3"))).toEqual({ ...parseRangeName("A2:T3")!, sheet: 0 });
+    expect(selected(type(insertSheet(session), "Sheet1!B2"))).toEqual({ ...parseRangeName("B2")!, sheet: 0 });
   });
 
   it("names the selected cells, and goes back to them by that name", () => {
@@ -67,6 +91,8 @@ describe("the name box", () => {
     session = type(selectRange(session, amounts), "Sales");
     expect(session.workbook.names).toEqual([{ name: "Sales", formula: "Sheet1!$B$2:$B$6" }]);
     expect(selectedRange(session)).toEqual(amounts);
+    // The name box shows the name while exactly those cells are selected.
+    expect(["B2:B6", "B2:B5", "B2"].map((cells) => nameOfCells(session.workbook, 0, parseRangeName(cells)!))).toEqual(["Sales", undefined, undefined]);
     session = change(session, (sheet) => setCellInput(sheet, 0, 3, "=SUM(Sales)"));
     expect(new Calc(session.workbook).value(0, 0, 3)).toBe(66);
     // From another sheet too, whichever way it is written.
@@ -82,7 +108,8 @@ describe("the name box", () => {
   it("says why a name will not do", () => {
     expect(fromNameBox(newSession(), "tax rate").problem).toMatch(/not valid/);
     expect(fromNameBox(newSession(), "2nd").problem).toMatch(/not valid/);
-    expect(fromNameBox(newSession(), "TAX2024").problem).toMatch(/reads as a cell/);
+    expect(fromNameBox(newSession(), "R1C1").problem).toMatch(/reads as a cell/);
+    expect(fromNameBox(newSession(), "Sheet9!B2").problem).toMatch(/not valid/);
     const session = newSession();
     const rated = { ...session, workbook: { ...session.workbook, names: [{ name: "Rate", formula: "0.21" }] } };
     expect(fromNameBox(rated, "Rate").problem).toMatch(/does not stand for cells/);
@@ -263,6 +290,68 @@ describe("dragging cells by the selection's border", () => {
     // A merged cell may land on part of where it was, but a copy of it may not.
     expect(cutsMerge(sheet, at("D3:E4"), at("D4:E5"), false)).toBe(false);
     expect(cutsMerge(sheet, at("D3:E4"), at("D4:E5"), true)).toBe(true);
+    // Nor may a row that holds only part of one be moved.
+    expect(cutsMerge(sheet, at("A3:T3"), at("A8:T8"), false)).toBe(true);
+  });
+});
+
+describe("rows and columns beside a merged cell", () => {
+  const at = (name: string) => parseRangeName(name)!;
+  /** B2:C3 merged, with something in every row; the row or column named is selected. */
+  const picked = (name: string): Session => {
+    const entries = [["B2", "1"], ["C3", "4"], ["A3", "left"], ["B4", "below"]].map(([cell, text]) => [parseCellName(cell)!, text] as const);
+    const filled = change(newSession(), (sheet) => entries.reduce((now, [cell, text]) => setCellInput(now, cell.row, cell.col, text), sheet));
+    return selectRange(change(filled, (sheet) => mergeRange(sheet, at("B2:C3"), "cells")), at(name));
+  };
+  const cells = (session: Session) => Object.entries(activeSheet(session).cells).map(([key, cell]) => `${cellName(parseKey(key).row, parseKey(key).col)} ${cell.value}`).sort();
+
+  it("inserts, deletes and clears only the lines selected", () => {
+    const without = deleteLines("row")(picked("A3:T3"));
+    expect(cells(without)).toEqual(["B2 1", "B3 below"]);
+    expect(activeSheet(without).merges).toEqual([at("B2:C2")]);
+    const added = insertLines("row")(picked("A3:T3"));
+    expect(cells(added)).toEqual(["A4 left", "B2 1", "B5 below", "C4 4"]);
+    expect(activeSheet(added).merges).toEqual([at("B2:C4")]);
+    expect(cells(deleteLines("col")(picked("B1:B200")))).toEqual(["A3 left", "B3 4"]);
+    expect(cells(clear("content")(picked("A3:T3")))).toEqual(["B2 1", "B4 below"]);
+  });
+
+  it("merges nothing there, and does not paste such a row", () => {
+    const row = picked("A3:T3");
+    expect(merge("toggle")(row)).toBe(row);
+    const clip = copyRange(activeSheet(row), at("A3:T3"));
+    expect(pasteCutsMerge(row, clip, at("A8:T8"))).toBe(true);
+    expect(pasteCutsMerge(row, copyRange(activeSheet(row), at("A8:T8")), at("A3:T3"))).toBe(true);
+    expect(pasteCutsMerge(row, copyRange(activeSheet(row), at("B2:C3")), at("E2:F3"))).toBe(false);
+  });
+});
+
+describe("pasting onto a merged cell", () => {
+  const at = (name: string) => parseRangeName(name)!;
+  const session = selectRange(
+    change(newSession(), (sheet) => mergeRange([["A1", 0, 0], ["7", 0, 5], ["8", 0, 6]].reduce((now, [text, row, col]) => setCellInput(now, +row, +col, `${text}`), sheet), at("A1:B2"), "cells")),
+    at("A1:B2"),
+  );
+  const paste = (name: string, cut = false) => pasteClip(session.workbook, 0, selectedRange(session), copyRange(activeSheet(session), at(name), cut));
+
+  it("replaces what shows with one cell, and stays merged", () => {
+    const pasted = paste("F1").workbook.sheets[0];
+    expect([getCell(pasted, 0, 0)?.value, getCell(pasted, 0, 1), getCell(pasted, 1, 1)]).toEqual([7, undefined, undefined]);
+    expect(pasted.merges).toEqual([at("A1:B2")]);
+  });
+
+  it("turns down what would cover part of it, and a cell that was cut", () => {
+    const refused = (name: string, cut = false) => pasteCutsMerge(session, copyRange(activeSheet(session), at(name), cut), paste(name, cut).range);
+    expect([refused("F1"), refused("F1:G2"), refused("F1:G1"), refused("F1", true)]).toEqual([false, false, true, true]);
+  });
+
+  it("keeps the cells selected when it is merged and unmerged", () => {
+    const apart = merge("toggle")(selectRange(session, at("A1")));
+    expect([activeSheet(apart).merges, selectedRange(apart)]).toEqual([[], at("A1:B2")]);
+    // Enter stays on cells that have just been merged, as in the exam, and leaves a merged cell that was picked.
+    const again = merge("toggle")(apart);
+    expect(activeCell(advance(again, 1, 0))).toEqual({ row: 0, col: 0 });
+    expect(activeCell(advance(selectRange(again, at("A1")), 1, 0))).toEqual({ row: 2, col: 0 });
   });
 });
 

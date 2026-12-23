@@ -192,6 +192,8 @@ describe("the formula language", () => {
     // It stops early once nothing changes by as much as 0.01.
     expect(read(book({ A1: "10", A2: "20", A3: "=AVERAGE(A1:A3)" }), "A3")).toBe(15);
     expect(read(book({ A1: "100", A2: "=10%*(A1-A3)", A3: "=20%*(A1-A2)" }), "A3")).toBeCloseTo(18.367, 2);
+    // The first round is compared with 0, so a small enough step is taken only once.
+    expect(["=A1+0.001", "=A1+0.01", "=A1/2+0.004"].map((formula) => read(book({ A1: formula }), "A1"))).toEqual([0.001, expect.closeTo(0.03), 0.004]);
     // Errors stay, and growth without end is #NUM!.
     expect(read(book({ A1: "=1/A1" }), "A1")).toBe("#DIV/0!");
     expect(read(book({ A1: "1", A2: "=SUM(A1:A3)", A3: "=SUM(A1:A3)*9" }), "A2")).toBe("#NUM!");
@@ -872,7 +874,35 @@ describe("the workbook", () => {
     expect(inputText(getCell(sheet, 2, 0))).toBe("'007");
     expect(inputText(getCell(sheet, 3, 0))).toBe("1/2/2024");
     expect(inputText(getCell(sheet, 1, 0))).toBe("=SUM(A1:A1)");
-    expect(getCell(sheet, 4, 0)?.style?.format).toBe("m/d/yyyy");
+    // A formula that gives a date stays in General and still shows one.
+    expect(getCell(sheet, 4, 0)).toEqual({ formula: "TODAY()" });
+    expect(new Calc(workbook).format(0, 4, 0)).toBe("m/d/yyyy");
+  });
+
+  // Every result here was read off the exam's own spreadsheet.
+  it("shows a date that a formula gives or hands on, and a number once it is worked with", () => {
+    const cells: Record<string, string> = { A1: "1/2/2025", A2: "1/3/2025", B1: "8:30", B2: "1/2/2025 8:30", C1: "$5.00", C2: "x", C3: "=A1+30" };
+    const formulas: [string, string][] = [
+      ["=A1", "1/2/2025"], ["=(A1)", "1/2/2025"], ["=+A1", "1/2/2025"], ["=$A$1", "1/2/2025"], ["=D1", "1/2/2025"],
+      ["=IF(C1>0,A1,0)", "1/2/2025"], ["=IF(C1<0,A1,C1)", "5"], ["=IF(1,DATE(2025,1,2))", "1/2/2025"], ["=IFERROR(A1,0)", "1/2/2025"], ["=IFERROR(1/0,A2)", "1/3/2025"],
+      ["=INDEX(A1:A2,2)", "1/3/2025"], ["=VLOOKUP(A1,A1:B2,1,0)", "1/2/2025"], ["=XLOOKUP(5,C1:C1,A1:A1)", "1/2/2025"], ["=OFFSET(A1,1,0)", "1/3/2025"], ["=CHOOSE(1,A1,A2)", "1/2/2025"],
+      ["=A1+1", "45660"], ["=A1-A2", "-1"], ["=MAX(A1:A2)", "45660"], ["=SUM(A1:A1)", "45659"], ["=IF(1,A1+0)", "45659"], ["=C3", "45689"], ["=C1", "5"],
+      ["=B1", "12/30/1899 8:30:00"], ["=B2", "1/2/2025 8:30:00"], ["=TIME(13,5,0)", "12/30/1899 13:05:00"], ["=EDATE(A1,1)", "2/2/2025"],
+      ["=DATEVALUE(\"1/2/2025\")", "45659"], ["=WORKDAY(A1,1)", "45660"], ["=DATE(2025,1,2)+1", "45660"],
+    ];
+    formulas.forEach(([formula], row) => (cells[`D${row + 1}`] = formula));
+    const workbook = book(cells);
+    const calc = new Calc(workbook);
+    const shows = formulas.map(([formula], row) => [formula, formatValue(calc.value(0, row, 3), calc.format(0, row, 3))?.text]);
+    expect(shows).toEqual(formulas);
+    // Cells that lead back to themselves hold no date.
+    expect(new Calc(book({ A1: "=B1", B1: "=A1" })).format(0, 0, 0)).toBeUndefined();
+  });
+
+  it("leaves what follows a plus sign as it is", () => {
+    expect(["=+A1", "=++A1", '=+"a"', "=+TRUE", '=+A1&"x"', "=-+B1", '=IF(+A1="text",1,2)', "=SUM(+A1)"].map((formula) => read(book({ A1: "text", B1: "5", C1: formula }), "C1"))).toEqual(
+      ["text", "text", "a", true, "textx", -5, 1, 0],
+    );
   });
 
   // Read off the exam's own spreadsheet.
@@ -1342,13 +1372,17 @@ describe("the workbook", () => {
     expect([read(pushed, "D1"), read(pushed, "E1"), read(pushed, "G1")]).toEqual([10, 20, 30]);
     expect(shiftCells(pushed, 0, parseRangeName("A1:A1")!, "left").sheets[0].merges).toEqual(start.sheets[0].merges);
     expect(shiftCells(start, 0, parseRangeName("C1:D1")!, "down").sheets[0].merges).toEqual([parseRangeName("C2:D2")]);
-    // One above or beside the cells that move stays, as does one that only partly moves.
+    // It goes with its first cell, as in the exam: it stays when only others of its cells move.
     for (const name of ["B2:B2", "D1:D1"]) expect(shiftCells(start, 0, parseRangeName(name)!, "down").sheets[0].merges).toEqual(start.sheets[0].merges);
+    const tall = mapSheet(book({ B2: "10", C3: "40" }), 0, (s) => mergeRange(s, parseRangeName("B2:C3")!, "cells"));
+    const moves = [["A2:A2", "right", "C2:D3"], ["A3:A3", "left", "B2:C3"], ["B1:B1", "down", "B3:C4"], ["B1:B1", "up", "B1:C2"]] as const;
+    for (const [name, way, lands] of moves) expect(shiftCells(tall, 0, parseRangeName(name)!, way).sheets[0].merges).toEqual([parseRangeName(lands)]);
     // One pushed off the sheet, or onto one that stays, comes apart.
     const last = mapSheet(book({}), 0, (s) => mergeRange(s, { top: 0, bottom: 0, left: s.cols - 2, right: s.cols - 1 }, "cells"));
     expect(shiftCells(last, 0, parseRangeName("A1:A1")!, "right").sheets[0].merges).toEqual([]);
-    const two = mapSheet(book({}), 0, (s) => ({ ...s, merges: ["B1:B2", "C1:D1"].map((name) => parseRangeName(name)!) }));
-    expect(shiftCells(two, 0, parseRangeName("A1:A1")!, "left").sheets[0].merges).toEqual([parseRangeName("B1:B2")]);
+    const two = (...names: string[]) => mapSheet(book({}), 0, (s) => ({ ...s, merges: names.map((name) => parseRangeName(name)!) }));
+    expect(shiftCells(two("B1:B2", "C1:D1"), 0, parseRangeName("A1:A1")!, "left").sheets[0].merges).toEqual(two("A1:A2", "B1:C1").sheets[0].merges);
+    expect(shiftCells(two("B2:B3", "C3:D3"), 0, parseRangeName("A2:A2")!, "right").sheets[0].merges).toEqual([parseRangeName("C3:D3")]);
   });
 
   it("does not find what a merged cell covers", () => {
@@ -1482,6 +1516,18 @@ describe("the session", () => {
   it("stops a jump at the last row that shows", () => {
     const session = select(change(newSession(), (sheet) => setHidden(sheet, "row", 198, 199, true)), { row: 3, col: 1 });
     expect(activeCell(move(session, 1, 0, false, true))).toEqual({ row: 197, col: 1 });
+  });
+
+  it("does not widen whole rows and columns to the merged cells they cut", () => {
+    const merged = change(newSession(), (sheet) => mergeRange(sheet, { top: 1, left: 1, bottom: 2, right: 2 }, "cells"));
+    const row = select(merged, { row: 2, col: 0 }, { row: 2, col: 19 });
+    expect(selectedRange(row)).toEqual({ top: 2, left: 0, bottom: 2, right: 19 });
+    const col = select(merged, { row: 0, col: 1 }, { row: 199, col: 1 });
+    expect(selectedRange(col)).toEqual({ top: 0, left: 1, bottom: 199, right: 1 });
+    // Cells picked by dragging still take in all of it.
+    expect(selectedRange(select(merged, { row: 2, col: 0 }, { row: 2, col: 3 }))).toEqual({ top: 1, left: 0, bottom: 2, right: 3 });
+    // Enter passes over a merged cell that is only partly selected.
+    expect(activeCell(advance(select(merged, { row: 1, col: 0 }, { row: 1, col: 19 }), 1, 0))).toEqual({ row: 1, col: 3 });
   });
 
   it("treats a merged cell as one", () => {

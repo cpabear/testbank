@@ -10,7 +10,7 @@ import {
 } from "react";
 import type { CSSProperties, HTMLAttributes, PointerEvent, ReactNode } from "react";
 
-import { columnName, parseKey, rangeOf } from "../engine/address";
+import { columnName, parseKey, rangeContains, rangeOf } from "../engine/address";
 import type { CellRef, Range } from "../engine/address";
 import type { Calc } from "../engine/evaluate";
 import {
@@ -1044,8 +1044,11 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     if (held.kind === "select") {
       update((s) => {
         const { focus } = selectionOf(s);
-        if (focus.row === cell.row && focus.col === cell.col) return s;
-        return held.also ? extendTo(s, held.anchor, cell) : select(s, held.anchor, cell);
+        // A drag that stays inside a merged cell picks just that cell.
+        const merged = mergeAt(activeSheet(s), held.anchor.row, held.anchor.col);
+        const to = merged && rangeContains(merged, cell.row, cell.col) ? held.anchor : cell;
+        if (focus.row === to.row && focus.col === to.col) return s;
+        return held.also ? extendTo(s, held.anchor, to) : select(s, held.anchor, to);
       });
     } else if (held.kind === "point") props.onPoint(held.anchor, cell, held.extend);
     else if (held.kind === "table") {

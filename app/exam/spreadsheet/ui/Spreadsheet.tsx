@@ -56,7 +56,7 @@ import {
   usedRange,
 } from "../engine/workbook";
 import type { FillChoice } from "../engine/workbook";
-import { visibleSheets } from "../engine/names";
+import { nameOfCells, visibleSheets } from "../engine/names";
 import type { DialogName, RangePicker, SheetApi } from "./api";
 import { SelectionPane } from "./namedialogs";
 import { Palette } from "./Palette";
@@ -64,6 +64,7 @@ import {
   autofit,
   clear,
   cutsMerge,
+  pasteCutsMerge,
   hide,
   insertLines,
   deleteLines,
@@ -133,7 +134,7 @@ interface SpreadsheetProps {
 const BAD_FORMULA =
   "This formula cannot be read. Check it for a missing bracket, comma or quotation mark.";
 
-const MERGE_IN_THE_WAY = "Cells cannot be dropped on part of a merged cell. Unmerge it first, or drop them somewhere else.";
+const MERGE_IN_THE_WAY = "Part of a merged cell cannot be moved, copied or replaced. Unmerge it first, or use other cells.";
 
 const EMPTY_BRACKETS =
   "A function in this formula has nothing in its brackets. Give it cells or numbers to work with, as in =SUM(A1:A3).";
@@ -801,15 +802,18 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     event.preventDefault();
     const text = event.clipboardData.getData("text/plain").replace(/\r\n?/g, "\n");
     const own = clipText.current !== null && text.replace(/\n$/, "") === clipText.current.replace(/\n$/, "");
-    update((s) => {
+    const clip = own ? session.clip : null;
+    if (!clip && text === "") return;
+    const paste = (s: Session) => {
       const target = selectedRange(s);
-      if (s.clip && own) {
-        const pasted = pasteClip(s.workbook, s.active, target, s.clip);
-        return reveal(selectRange(commit(s, pasted.workbook, !s.clip.cut), pasted.range));
-      }
-      if (text === "") return s;
+      if (clip) return pasteClip(s.workbook, s.active, target, clip);
       const pasted = pasteText(activeSheet(s), { row: target.top, col: target.left }, text);
-      return reveal(selectRange(commit(s, mapSheet(s.workbook, s.active, () => pasted.sheet)), pasted.range));
+      return { workbook: mapSheet(s.workbook, s.active, () => pasted.sheet), range: pasted.range };
+    };
+    if (pasteCutsMerge(session, clip, paste(session).range)) return setNotice(MERGE_IN_THE_WAY);
+    update((s) => {
+      const pasted = paste(s);
+      return reveal(selectRange(commit(s, pasted.workbook, clip?.cut === false), pasted.range));
     });
   };
 
@@ -927,6 +931,8 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     let count = 0;
     let numbers = 0;
     let sum = 0;
+    /** The first number that is not a date. */
+    let plain: { row: number; col: number; format?: string } | undefined;
     for (const key of Object.keys(sheet.cells)) {
       const { row, col } = parseKey(key);
       if (!ranges.some((range) => rangeContains(range, row, col))) continue;
@@ -936,16 +942,19 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
       if (typeof value === "number") {
         numbers += 1;
         sum += value;
+        const format = calc.format(session.active, row, col);
+        if (!isDateFormat(format) && (!plain || row < plain.row || (row === plain.row && col < plain.col))) plain = { row, col, format };
       }
     }
     if (count < 2) return null;
-    // Totals take the active cell's number format, and General shows all
-    // fifteen digits, as the exam's status bar does. The sum of dates is no
-    // date, so they are totalled as plain numbers.
-    const format = getCell(sheet, at.row, at.col)?.style?.format;
+    // Totals take the active cell's number format, as in the exam's status bar,
+    // and General shows all fifteen digits. Dates are totalled as dates, but
+    // with other numbers among them the first of those gives the format.
+    const own = getCell(sheet, at.row, at.col)?.style?.format;
+    const format = plain && isDateFormat(own) ? plain.format : own;
     const show = (value: number) => {
       const exact = fifteen(value);
-      if (!isGeneral(format) && !isDateFormat(format)) return formatValue(exact, format)?.text.trim() ?? String(exact);
+      if (!isGeneral(format)) return formatValue(exact, format)?.text.trim() ?? String(exact);
       return /e/.test(String(exact)) ? (formatGeneral(exact) ?? String(exact)) : String(exact);
     };
     return { count, average: numbers > 0 ? show(sum / numbers) : null, sum: numbers > 0 ? show(sum) : null };
@@ -989,7 +998,7 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
         name={
           dragging && !isOneCell(sheet, selected)
             ? `${selected.bottom - selected.top + 1}R x ${selected.right - selected.left + 1}C`
-            : cellName(at.row, at.col)
+            : (nameOfCells(session.workbook, session.active, selected) ?? cellName(at.row, at.col))
         }
         editing={edit !== null}
         onName={(typed) => {
