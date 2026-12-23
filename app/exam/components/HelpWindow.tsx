@@ -329,6 +329,10 @@ const TOPICS: Topic[] = [
             the bottom of the window.
           </li>
           <li>
+            Drag the border of the selection to move its cells, or hold Ctrl as well to copy them.
+            Formulas follow the cells you move. Check where they land: they replace what is there.
+          </li>
+          <li>
             To total a table, select its numbers together with the empty row below them, the empty
             column beside them, or both, and press Sum: the totals go into the empty cells.
           </li>

@@ -5,7 +5,7 @@
 import { cellName, isSingleCell, rangeCols, rangeContains, rangeName, rangeRows, rangesIntersect } from "../engine/address";
 import type { CellRef, Range } from "../engine/address";
 import { Calc } from "../engine/evaluate";
-import { tableBody } from "../engine/filters";
+import { refilter, tableBody } from "../engine/filters";
 import { FORMATS, changeDecimals, isGeneral } from "../engine/format";
 import {
   activeCell,
@@ -26,6 +26,7 @@ import {
   clearRange,
   colHidden,
   colWidth,
+  copyRange,
   currentRegion,
   fillRange,
   fillSeries,
@@ -33,8 +34,10 @@ import {
   getCell,
   patchCell,
   hasHeaderRow,
+  mapSheet,
   mergeAt,
   mergeRange,
+  pasteClip,
   removeDuplicates,
   rowHidden,
   setCellInput,
@@ -52,7 +55,7 @@ import type { BorderKind, Cell, CellStyle, FillChoice, Note, Protection, SeriesO
 import { needing } from "../engine/protection";
 import { DEFAULT_FONT_SIZE, DEFAULT_ROW_HEIGHT } from "../engine/workbook";
 import type { SheetApi } from "./api";
-import { CELL_PADDING, shownWidth } from "./display";
+import { CELL_PADDING, shownText, shownWidth } from "./display";
 import { FONT_SIZES, fontOf, fontPixels, wrappedLines } from "./measure";
 
 export type Command = (session: Session) => Session;
@@ -441,6 +444,33 @@ export const series =
     const valueAt = (row: number, col: number) => calc.value(session.active, row, col);
     return change(session, (sheet) => fillSeries(sheet, selectedRange(session), options, valueAt));
   };
+
+// ---- Dragging cells by the selection's border ----------------------------
+
+/** Whether cells dropped at `to` would cover only part of a merged cell. */
+export function cutsMerge(sheet: Sheet, source: Range, to: Range, copy: boolean): boolean {
+  const holds = (outer: Range, inner: Range) => rangeContains(outer, inner.top, inner.left) && rangeContains(outer, inner.bottom, inner.right);
+  return sheet.merges.some((merge) => rangesIntersect(merge, to) && !holds(to, merge) && (copy || !holds(source, merge)));
+}
+
+/** Moves cells, or a copy of them, to another place on the sheet, as a cut or a copy and a paste would. */
+export function moveCells(source: Range, to: Range, copy: boolean): Command {
+  return (session) => {
+    const pasted = pasteClip(session.workbook, session.active, to, copyRange(activeSheet(session), source, !copy));
+    let { workbook } = pasted;
+    const sheet = workbook.sheets[session.active];
+    if (sheet.tables.some((table, index) => table !== activeSheet(session).tables[index] && Object.keys(table.criteria).length > 0)) {
+      // A filtered table hides rows where it is now, not where it was.
+      const calc = new Calc(workbook);
+      const read = {
+        value: (row: number, col: number) => calc.value(session.active, row, col),
+        text: (row: number, col: number) => shownText(sheet, session.active, calc, row, col),
+      };
+      workbook = mapSheet(workbook, session.active, (each) => refilter(each, read));
+    }
+    return selectRange(commit(session, workbook, session.clip?.cut === false), pasted.range);
+  };
+}
 
 // ---- AutoSum ------------------------------------------------------------
 

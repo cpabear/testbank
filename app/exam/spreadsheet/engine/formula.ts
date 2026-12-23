@@ -596,9 +596,72 @@ export interface BlockMove {
   cols: number;
 }
 
+type Axis = "row" | "col";
+type Span = [low: number, high: number];
+type Area = Record<Axis, Span>;
+
+/**
+ * Where a range lies after a block of cells was moved on the same sheet, or
+ * null when the block landed on all of it. This is how the exam's spreadsheet
+ * does it, for a drag and for a cut and paste alike.
+ */
+function areaAfterMove(area: Area, block: Area, by: Record<Axis, number>): Area | null {
+  const shifted = (each: Area): Area => ({
+    row: [each.row[0] + by.row, each.row[1] + by.row],
+    col: [each.col[0] + by.col, each.col[1] + by.col],
+  });
+  const holds = (outer: Span, inner: Span) => outer[0] <= inner[0] && outer[1] >= inner[1];
+  const covers = (outer: Area, inner: Area) => holds(outer.row, inner.row) && holds(outer.col, inner.col);
+  const meets = (one: Span, other: Span) => one[0] <= other[1] && one[1] >= other[0];
+  const landing = shifted(block);
+  if (covers(block, area)) return shifted(area);
+
+  const ways: [Axis, Axis][] = [["row", "col"], ["col", "row"]];
+  for (const [axis, across] of ways) {
+    if (!holds(block[across], area[across])) continue;
+    const [low, high] = area[axis];
+    const [first, last] = block[axis];
+    const [from, to] = landing[axis];
+    const step = by[axis];
+    const start = first <= low && last >= low;
+    if (!start && !(first <= high && last >= high)) continue;
+    // A whole side of the range moved. It takes the range with it when it went
+    // straight along, unless it went past the other end.
+    if (by[across] !== 0) {
+      if (covers(landing, area)) break;
+      return area;
+    }
+    const resized = (span: Span): Area => ({ ...area, [axis]: span }) as Area;
+    if (start) {
+      if (step < 0) return resized([low + step, high]);
+      if (from > high) return area;
+      if (to >= high) return resized([Math.min(last + 1, low + step), to]);
+      return resized([first < low ? low + step : Math.min(last + 1, low + step), high]);
+    }
+    if (step > 0) return resized([low, high + step]);
+    if (to < low) return area;
+    if (from <= low) return resized([from, Math.max(first - 1, high + step)]);
+    return resized([low, last > high ? high + step : Math.max(first - 1, high + step)]);
+  }
+
+  if (covers(landing, area)) return null;
+  if (!covers(area, block) && meets(block.row, area.row) && meets(block.col, area.col)) return area;
+  // A block that landed over one end of the range, and stuck out of it, cuts that end off.
+  for (const [axis, across] of ways) {
+    if (!holds(landing[across], area[across])) continue;
+    const [low, high] = area[axis];
+    const [from, to] = landing[axis];
+    if (from < low && to >= low) return { ...area, [axis]: [to + 1, high] } as Area;
+    if (from <= high && to > high) return { ...area, [axis]: [low, from - 1] } as Area;
+  }
+  return area;
+}
+
 /**
  * The formula as it reads after a block of cells was moved: a reference that
- * pointed into the block follows it to where it went.
+ * pointed into the block follows it to where it went. On the same sheet, a
+ * range stretches or shrinks with the end of it that moved, and a reference to
+ * cells the block landed on becomes #REF!.
  */
 export function relocateFormula(
   formula: string,
@@ -606,34 +669,43 @@ export function relocateFormula(
   applies: (sheet: string | undefined) => boolean,
   size: SheetSize,
   target?: string,
+  sameSheet = true,
 ): string {
-  const within = (corner: Corner) =>
-    corner.row !== null &&
-    corner.col !== null &&
-    corner.row >= move.top &&
-    corner.row <= move.bottom &&
-    corner.col >= move.left &&
-    corner.col <= move.right;
-  const shift = (corner: Corner): Corner => ({
-    ...corner,
-    row: corner.row! + move.rows,
-    col: corner.col! + move.cols,
-  });
-  // `target` names the sheet the block went to, when it changed sheets.
-  const sheetOf = (node: RefNode | RangeNode) => (target === undefined ? node.sheet : target);
+  const block: Area = { row: [move.top, move.bottom], col: [move.left, move.right] };
+  const by = { row: move.rows, col: move.cols };
+  const whole: Area = { row: [0, size.rows - 1], col: [0, size.cols - 1] };
   return rewriteFormula(formula, (node) => {
     if (!applies(node.sheet)) return node;
+    const [from, to] = node.type === "ref" ? [node.at, node.at] : [node.from, node.to];
+    const span = (axis: Axis): Span => {
+      const [one, other] = [from[axis], to[axis]];
+      return one === null || other === null ? whole[axis] : [Math.min(one, other), Math.max(one, other)];
+    };
+    const area: Area = { row: span("row"), col: span("col") };
+    const within = (axis: Axis) => block[axis][0] <= area[axis][0] && block[axis][1] >= area[axis][1];
+    const followed = within("row") && within("col");
+    if (!followed && !sameSheet) return node;
+    const after = areaAfterMove(area, block, by);
+    const open = from.row === null || from.col === null;
+    if (after === null) return open ? node : REF_ERROR;
+    if (after === area) return node;
+    /** Puts the low end of each side in the corner that had it, and leaves a side that takes in the whole sheet alone. */
+    const corner = (old: Corner, other: Corner): Corner => {
+      const at = (axis: Axis) => (old[axis] === null ? null : after[axis][old[axis]! <= other[axis]! ? 0 : 1]);
+      return { ...old, row: at("row"), col: at("col") };
+    };
+    // `target` names the sheet the block went to, when it changed sheets.
+    const sheet = followed && target !== undefined ? target : node.sheet;
     if (node.type === "ref") {
-      if (!within(node.at)) return node;
-      const at = shift(node.at);
-      return inside(at, size) ? { ...node, sheet: sheetOf(node), at } : REF_ERROR;
+      const at = corner(node.at, node.at);
+      return inside(at, size) ? { ...node, sheet, at } : REF_ERROR;
     }
-    if (!within(node.from) || !within(node.to)) return node;
-    const from = shift(node.from);
-    const to = shift(node.to);
-    return inside(from, size) && inside(to, size)
-      ? { ...node, sheet: sheetOf(node), from, to }
-      : REF_ERROR;
+    // Where both corners are in the same row or column, the first is the low one.
+    const first = corner(from, to);
+    const last = { ...corner(to, from) };
+    if (from.row === to.row && from.row !== null) last.row = after.row[1];
+    if (from.col === to.col && from.col !== null) last.col = after.col[1];
+    return inside(first, size) && inside(last, size) ? { ...node, sheet, from: first, to: last } : REF_ERROR;
   });
 }
 

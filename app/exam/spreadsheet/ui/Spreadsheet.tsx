@@ -58,12 +58,14 @@ import { Palette } from "./Palette";
 import {
   autofit,
   clear,
+  cutsMerge,
   hide,
   insertLines,
   deleteLines,
   isOneCell,
   lastCell,
   lastFill,
+  moveCells,
   openSort,
   refill,
   setNote,
@@ -125,6 +127,8 @@ interface SpreadsheetProps {
 
 const BAD_FORMULA =
   "This formula cannot be read. Check it for a missing bracket, comma or quotation mark.";
+
+const MERGE_IN_THE_WAY = "Cells cannot be dropped on part of a merged cell. Unmerge it first, or drop them somewhere else.";
 
 const EMPTY_BRACKETS =
   "A function in this formula has nothing in its brackets. Give it cells or numbers to work with, as in =SUM(A1:A3).";
@@ -1026,6 +1030,10 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
               onPick: () => api.run(tableTotalCell(button.table, button.col, each.code)),
             })),
           });
+        }}
+        onMoveCells={(source, to, copy) => {
+          if (cutsMerge(sheet, source, to, copy)) return setNotice(MERGE_IN_THE_WAY);
+          update(moveCells(source, to, copy));
         }}
         onDragging={setDragging}
         highlights={highlights}

@@ -7,7 +7,7 @@ import { activeSheet, change, newSession, select, selectRange, selectRanges, sel
 import type { Session } from "../engine/session";
 import { getCell, setCellInput, setHidden, setStyle } from "../engine/workbook";
 import type { SortKey } from "../engine/workbook";
-import { autoSum, dragFill, lastFill, refill, sort, sortArea, usualFill } from "./commands";
+import { autoSum, cutsMerge, dragFill, lastFill, moveCells, refill, sort, sortArea, usualFill } from "./commands";
 
 describe("the fill handle", () => {
   it("copies one cell with the fill handle and continues several, unless told otherwise", () => {
@@ -183,5 +183,41 @@ describe("the Sum button", () => {
     ["nothing at A1", {}, "A1", ""],
   ])("guesses the cells for one total: %s", (_, entries, at, guess) => {
     expect(press(entries, [at])).toEqual({ written: {}, entry: `=SUM(${guess})` });
+  });
+});
+
+describe("dragging cells by the selection's border", () => {
+  const at = (text: string) => parseRangeName(text)!;
+  const start = () =>
+    change(newSession(), (sheet) =>
+      [["A1", "1"], ["A2", "=A1*2"], ["C1", "9"], ["E1", "=SUM(A1:A2)"]].reduce((out, [name, text]) => {
+        const { row, col } = parseCellName(name)!;
+        return setCellInput(out, row, col, text);
+      }, sheet),
+    );
+  const shown = (session: Session, ...names: string[]) =>
+    names.map((name) => {
+      const { row, col } = parseCellName(name)!;
+      const cell = getCell(activeSheet(session), row, col);
+      return cell?.formula ?? cell?.value;
+    });
+
+  it("moves them, taking formulas along, or leaves a copy behind", () => {
+    const session = start();
+    const moved = moveCells(at("A1:A2"), at("C1:C2"), false)(session);
+    expect(shown(moved, "A1", "A2", "C1", "C2", "E1")).toEqual([undefined, undefined, 1, "C1*2", "SUM(C1:C2)"]);
+    expect(selectedRange(moved)).toEqual(at("C1:C2"));
+    expect(undo(moved).workbook).toBe(session.workbook);
+    const copied = moveCells(at("A1:A2"), at("C1:C2"), true)(session);
+    expect(shown(copied, "A1", "A2", "C1", "C2", "E1")).toEqual([1, "A1*2", 1, "C1*2", "SUM(A1:A2)"]);
+  });
+
+  it("turns down a drop on part of a merged cell", () => {
+    const sheet = { ...activeSheet(start()), merges: [at("D3:E4")] };
+    expect(cutsMerge(sheet, at("A1"), at("D3"), false)).toBe(true);
+    expect(cutsMerge(sheet, at("A1:B2"), at("D3:E4"), false)).toBe(false);
+    // A merged cell may land on part of where it was, but a copy of it may not.
+    expect(cutsMerge(sheet, at("D3:E4"), at("D4:E5"), false)).toBe(false);
+    expect(cutsMerge(sheet, at("D3:E4"), at("D4:E5"), true)).toBe(true);
   });
 });

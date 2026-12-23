@@ -114,6 +114,8 @@ interface GridProps {
   onNoteDone: (text: string) => void;
   /** Told when a selection starts and stops being dragged out. */
   onDragging: (dragging: boolean) => void;
+  /** The selection was dragged somewhere by its border; with `copy`, a copy of it was. */
+  onMoveCells: (source: Range, to: Range, copy: boolean) => void;
   /** Ranges the formula being typed refers to, each in its own color. */
   /** Ranges a formula being typed refers to; `active` is the one being pointed at. */
   highlights: { range: Range; color: string; active?: boolean }[];
@@ -246,6 +248,8 @@ interface PaneProps {
   session: Session;
   highlights: GridProps["highlights"];
   fillTo: Preview | null;
+  /** Whether the selection can be dragged by its border. */
+  movable: boolean;
   editing: CellRef | null;
   renderEditor: GridProps["renderEditor"];
   filters: FilterBlock[];
@@ -738,6 +742,14 @@ function Pane(props: PaneProps) {
         {!props.editing && (
           <>
             <i className="ss-frame" style={{ left: frame.left - 1, top: frame.top - 1, width: frame.width + 3, height: frame.height + 3 }} />
+            {props.movable && (
+              <>
+                <i className="ss-edge" data-role="move" style={{ left: frame.left - EDGE, top: frame.top - EDGE, width: frame.width + 2 * EDGE + 1, height: 2 * EDGE + 1 }} />
+                <i className="ss-edge" data-role="move" style={{ left: frame.left - EDGE, top: frame.top + frame.height - EDGE, width: frame.width + 2 * EDGE + 1, height: 2 * EDGE + 1 }} />
+                <i className="ss-edge" data-role="move" style={{ left: frame.left - EDGE, top: frame.top - EDGE, width: 2 * EDGE + 1, height: frame.height + 2 * EDGE + 1 }} />
+                <i className="ss-edge" data-role="move" style={{ left: frame.left + frame.width - EDGE, top: frame.top - EDGE, width: 2 * EDGE + 1, height: frame.height + 2 * EDGE + 1 }} />
+              </>
+            )}
             <i className="ss-handle" data-role="fill" style={{ left: frame.left + frame.width - 3, top: frame.top + frame.height - 3 }} />
           </>
         )}
@@ -757,18 +769,26 @@ function Pane(props: PaneProps) {
   );
 }
 
+/** How far either side of the selection's border the pointer can take hold of it, and how far it may slip before that is a drag. */
+const EDGE = 3;
+const SLIP = 4;
+
 // ---- The grid -----------------------------------------------------------
 
-/** What a drag would fill if it ended now; or would clear, when it says what stays selected (`left`). */
+/** What a drag would fill if it ended now, or where it would put its cells; or would clear, when it says what stays selected (`left`). */
 interface Preview {
   range: Range;
   left?: Range;
+  /** Set when the drag moves cells rather than filling them. */
+  moves?: boolean;
 }
 
 type Drag =
   | { kind: "select"; anchor: CellRef; also: boolean }
   | { kind: "point"; anchor: CellRef; extend: boolean }
   | { kind: "fill"; source: Range }
+  /** `grabbed` is the cell of the range that the pointer holds; `x` and `y` are where it was pressed. */
+  | { kind: "move"; source: Range; grabbed: CellRef; x: number; y: number; moved: boolean }
   | { kind: "table"; id: number; from: Range }
   | { kind: "lines"; axis: "row" | "col"; anchor: number }
   | { kind: "pointlines"; axis: "row" | "col"; anchor: number; extend: boolean }
@@ -795,6 +815,8 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
   const [fillTo, setFillTo] = useState<Preview | null>(null);
   /** Whether the left button last went down on the fill handle. */
   const onHandle = useRef(false);
+  /** Whether it last went down on the selection's border. */
+  const onEdge = useRef(false);
   const [guide, setGuide] = useState<{ axis: "row" | "col"; at: number } | null>(null);
   const [hover, setHover] = useState<CellRef | null>(null);
   const hasNotes = useMemo(() => Object.values(sheet.cells).some((cell) => cell.note), [sheet]);
@@ -938,6 +960,14 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     return { range: across > 0 ? { ...source, right: to.col } : { ...source, left: to.col } };
   };
 
+  /** Where dragging the held range to a cell would put it, kept on the sheet; or null where it would stay. */
+  const moveTarget = (source: Range, grabbed: CellRef, to: CellRef): Preview | null => {
+    const down = Math.max(-source.top, Math.min(sheet.rows - 1 - source.bottom, to.row - grabbed.row));
+    const across = Math.max(-source.left, Math.min(sheet.cols - 1 - source.right, to.col - grabbed.col));
+    if (down === 0 && across === 0) return null;
+    return { range: { top: source.top + down, bottom: source.bottom + down, left: source.left + across, right: source.right + across }, moves: true };
+  };
+
   /** Opens a filter's panel when what was pressed is one of its buttons. */
   const pressFilter = (target: HTMLElement): boolean => {
     const button = target.closest<HTMLElement>('[data-role="filter"], [data-role="total"], [data-role="fillagain"]');
@@ -958,6 +988,7 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     if (event.button !== 0) return;
     const target = event.target as HTMLElement;
     onHandle.current = target.dataset.role === "fill" && !props.pointing;
+    onEdge.current = target.dataset.role === "move" && !props.pointing;
     if (target.closest(".ss-editor, .ss-note--edit")) return;
     const picklist = props.pointing ? null : target.closest<HTMLElement>('[data-role="picklist"]');
     if (picklist) {
@@ -977,6 +1008,16 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     } else if (onHandle.current) {
       if (!props.onLeaveEdit()) return;
       drag.current = { kind: "fill", source: selectedRange(session) };
+    } else if (onEdge.current) {
+      if (!props.onLeaveEdit()) return;
+      const source = selectedRange(session);
+      // The border can be held from just outside the range as well.
+      const grabbed = {
+        row: Math.max(source.top, Math.min(source.bottom, cell.row)),
+        col: Math.max(source.left, Math.min(source.right, cell.col)),
+      };
+      drag.current = { kind: "move", source, grabbed, x: event.clientX, y: event.clientY, moved: false };
+      viewport.current!.focus({ preventScroll: true });
     } else if (props.pointing) {
       drag.current = { kind: "point", anchor: cell, extend: event.shiftKey };
       props.onPoint(cell, cell, event.shiftKey);
@@ -1006,6 +1047,11 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
       if ((next?.row ?? -1) !== (hover?.row ?? -1) || (next?.col ?? -1) !== (hover?.col ?? -1)) setHover(next);
     }
     if (!held || held.kind === "lines" || held.kind === "pointlines" || held.kind === "resize") return;
+    // A press on the border that slips a little is not a drag.
+    if (held.kind === "move" && !held.moved) {
+      if (Math.hypot(event.clientX - held.x, event.clientY - held.y) <= SLIP) return;
+      held.moved = true;
+    }
     nudge(event.clientX, event.clientY);
     const cell = cellAt(event.clientX, event.clientY);
     if (held.kind === "select") {
@@ -1018,7 +1064,8 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     else if (held.kind === "table") {
       const least = held.from.top + (sheet.tables.find((each) => each.id === held.id)?.header ? 1 : 0);
       setFillTo({ range: { ...held.from, bottom: Math.max(cell.row, least), right: Math.max(cell.col, held.from.left) } });
-    } else setFillTo(fillTarget(held.source, cell));
+    } else if (held.kind === "move") setFillTo(moveTarget(held.source, held.grabbed, cell));
+    else setFillTo(fillTarget(held.source, cell));
   };
 
   const onPointerUp = (event: PointerEvent<HTMLDivElement>) => {
@@ -1031,10 +1078,11 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
       if (wanted) update((s) => change(s, (current) => resizeTable(current, held.id, wanted) ?? current));
       return;
     }
-    if (held?.kind !== "fill") return;
+    if (held?.kind !== "fill" && held?.kind !== "move") return;
     const wanted = fillTo;
     setFillTo(null);
     if (!wanted) return;
+    if (held.kind === "move") return props.onMoveCells(held.source, wanted.range, event.ctrlKey || event.metaKey);
     const { range, left } = wanted;
     if (left) update((s) => selectRange(change(s, (current) => clearRange(current, range, "content")), left));
     else update(dragFill(held.source, range, usualFill(held.source, event.ctrlKey || event.metaKey)));
@@ -1153,6 +1201,8 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     const [low, high] = axis === "col" ? [selected.left, selected.right] : [selected.top, selected.bottom];
     const whole = axis === "col" ? selected.top === 0 && selected.bottom === sheet.rows - 1 : selected.left === 0 && selected.right === sheet.cols - 1;
     if (!whole || index < low || index > high) update(wholeLines(axis, index, index));
+    // The menu's commands act on the cells, and so do the keys after them, such as Ctrl+Z.
+    viewport.current!.focus({ preventScroll: true });
     props.onMenu(axis, event.clientX, event.clientY);
   };
 
@@ -1205,6 +1255,7 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     session,
     highlights: props.highlights,
     fillTo,
+    movable: !props.pointing && !selectionOf(session).more?.length,
     editing: props.editing,
     renderEditor: props.renderEditor,
     filters,
@@ -1288,7 +1339,7 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
       </div>
       <div
         ref={viewport}
-        className={`ss-cells${props.pointing ? " ss-cells--pointing" : ""}`}
+        className={`ss-cells${props.pointing ? " ss-cells--pointing" : ""}${fillTo?.moves ? " ss-cells--moving" : ""}`}
         tabIndex={0}
         role="grid"
         aria-label={`${sheet.name} cells`}
@@ -1304,6 +1355,7 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
         onDoubleClick={(event) => {
           // The grid holds the pointer, so it is told of a double-click on the handle.
           if (onHandle.current) fillDown();
+          else if (onEdge.current) return;
           else if (!(event.target as HTMLElement).closest(".ss-editor, .ss-handle, .ss-filterbtn, .ss-tablegrip, .ss-note")) props.onStartEdit();
         }}
         onContextMenu={(event) => {

@@ -913,6 +913,17 @@
   border: 2px solid var(--ss-accent);
 }
 
+/* The border of the selection, which moves its cells when dragged. */
+.ss-pane__sheet > .ss-edge {
+  cursor: move;
+  pointer-events: auto;
+}
+
+.ss-cells--moving,
+.ss-cells--moving i {
+  cursor: move;
+}
+
 .ss-pane__sheet > .ss-handle {
   width: 7px;
   height: 7px;

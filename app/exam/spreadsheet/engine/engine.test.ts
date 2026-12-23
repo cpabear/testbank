@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 
 import { parseCellName, parseRangeName, rangeName, rangeOf, columnName, columnIndex } from "./address";
+import type { Range } from "./address";
 import { Calc } from "./evaluate";
+import { addTable } from "./filters";
 import { changeDecimals, editText, formatGeneral, formatValue, FORMATS } from "./format";
-import { isValidFormula, parseFormula, formulaText, shiftFormula, referencesIn } from "./formula";
+import { isValidFormula, parseFormula, formulaText, relocateFormula, shiftFormula, referencesIn } from "./formula";
 import { FUNCTIONS, FUNCTION_NAMES, lacksArguments } from "./functions";
 import { parseInput, signedFormula } from "./input";
 import { CellError } from "./values";
@@ -1168,6 +1170,44 @@ describe("the workbook", () => {
     expect(formula(workbook, "B5")).toBe("A5*2");
     expect(formula(workbook, "C1")).toBe("B5+A5");
     expect(read(workbook, "C1")).toBe(15);
+  });
+
+  // What the exam's spreadsheet made of the same formulas after the same moves.
+  it.each<[string, string, string, Record<string, string>]>([
+    ["onto a cell in use", "A1", "C1", { "C1+C2": "#REF!+C2", "SUM(C1:C2)": "SUM(C1:C2)", "A1*2": "C1*2", "$A$1": "$C$1" }],
+    ["onto a whole range", "A1:A3", "C1:C3", { "SUM(C1:C2)": "SUM(#REF!)", "SUM(C1:C4)": "SUM(C1:C4)", "SUM(C2:D2)": "SUM(C2:D2)", "SUM(C:C)": "SUM(C:C)" }],
+    ["the last cell further down", "A3", "A5", { "SUM(A1:A3)": "SUM(A1:A5)", "SUM(A3:A1)": "SUM(A5:A1)", "SUM($A$1:$A$3)": "SUM($A$1:$A$5)" }],
+    ["the last cell up into the range", "A5", "A3", { "SUM(A1:A5)": "SUM(A1:A4)" }],
+    ["the first cell further up", "A3", "A1", { "SUM(A3:A4)": "SUM(A1:A4)" }],
+    ["the first cell past the last", "A3", "A6", { "SUM(A3:A4)": "SUM(A3:A4)" }],
+    ["the last cell to another column", "A3", "C3", { "SUM(A1:A3)": "SUM(A1:A3)" }],
+    ["the end of a row", "C1", "D1", { "SUM(A1:C1)": "SUM(A1:D1)" }],
+    ["a row of a block", "A2:B2", "A5:B5", { "SUM(A1:B2)": "SUM(A1:B5)", "SUM(A1:A2)": "SUM(A1:A5)" }],
+    ["one row down, over itself", "A1:A3", "A2:A4", { A4: "#REF!", "SUM(A1:A4)": "SUM(A2:A4)", "SUM(A3:A4)": "SUM(A4:A4)" }],
+    ["over one end of a range", "A1:A2", "A2:A3", { "SUM(A3:A5)": "SUM(A4:A5)" }],
+    ["a whole column", "B1:B200", "C1:C200", { "SUM(A:B)": "SUM(A:C)", "SUM(B:D)": "SUM(C:D)", "SUM(B:B)": "SUM(C:C)", "SUM(C:C)": "SUM(C:C)", "SUM(1:1)": "SUM(1:1)" }],
+  ])("rewrites formulas after moving %s", (_, from, to, formulas) => {
+    const [block, landing] = [parseRangeName(from)!, parseRangeName(to)!];
+    const move = { ...block, rows: landing.top - block.top, cols: landing.left - block.left };
+    const after = Object.keys(formulas).map((each) => relocateFormula(each, move, () => true, { rows: 200, cols: 20 }));
+    expect(after).toEqual(Object.values(formulas));
+  });
+
+  it("carries merged cells with a copy or a cut, and a table with a cut", () => {
+    const merge = { top: 0, left: 0, bottom: 1, right: 1 };
+    const merged = mapSheet(book({ A1: "1" }), 0, (s) => ({ ...s, merges: [merge] }));
+    const at = { top: 3, left: 3, bottom: 4, right: 4 };
+    const paste = (cut: boolean, target = at) => pasteClip(merged, 0, target, copyRange(merged.sheets[0], merge, cut)).workbook.sheets[0].merges;
+    expect(paste(false)).toEqual([merge, at]);
+    expect(paste(true)).toEqual([at]);
+    expect(paste(true, { top: 1, left: 1, bottom: 2, right: 2 })).toEqual([{ top: 1, left: 1, bottom: 2, right: 2 }]);
+
+    const area = { top: 0, left: 0, bottom: 2, right: 1 };
+    const tabled = mapSheet(book({ A1: "h", B1: "k", A2: "1", B2: "2" }), 0, (s) => addTable(s, area, 1, "Costs")!);
+    const moved = (source: Range) =>
+      pasteClip(tabled, 0, { top: 5, left: 3, bottom: 5, right: 3 }, copyRange(tabled.sheets[0], source, true)).workbook.sheets[0].tables[0].range;
+    expect(moved(area)).toEqual({ top: 5, left: 3, bottom: 7, right: 4 });
+    expect(moved({ ...area, top: 1 })).toEqual(area);
   });
 
   it("pastes plain text as rows and columns", () => {

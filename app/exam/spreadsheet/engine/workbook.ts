@@ -1631,8 +1631,23 @@ export interface Clip {
   sheetId: number;
   range: Range;
   cells: (Cell | undefined)[][];
+  /** The merged cells among them. */
+  merges: Range[];
   cut: boolean;
 }
+
+/** A range as it lies `rows` further down and `cols` further right. */
+const shiftRange = (range: Range, rows: number, cols: number): Range => ({
+  top: range.top + rows,
+  bottom: range.bottom + rows,
+  left: range.left + cols,
+  right: range.right + cols,
+});
+
+const holdsRange = (outer: Range, inner: Range) =>
+  rangeContains(outer, inner.top, inner.left) && rangeContains(outer, inner.bottom, inner.right);
+
+const sameRange = (a: Range, b: Range) => holdsRange(a, b) && holdsRange(b, a);
 
 export function copyRange(sheet: Sheet, target: Range, cut = false): Clip {
   const range = clampRange(sheet, target);
@@ -1642,14 +1657,15 @@ export function copyRange(sheet: Sheet, target: Range, cut = false): Clip {
     for (let col = range.left; col <= range.right; col += 1) line.push(sheet.cells[cellKey(row, col)]);
     cells.push(line);
   }
-  return { sheetId: sheet.id, range, cells, cut };
+  return { sheetId: sheet.id, range, cells, merges: sheet.merges.filter((merge) => holdsRange(range, merge)), cut };
 }
 
 /**
  * Pastes copied cells at a range. A target that is a whole multiple of the
  * copied block is filled with repeats of it. Copied formulas adjust to their
  * new place; cut ones keep pointing where they did, and references to the cells
- * that moved follow them. Returns the range that was filled.
+ * that moved follow them, as does a table that was cut whole. Merged cells
+ * stay merged. Returns the range that was filled.
  */
 export function pasteClip(
   workbook: Workbook,
@@ -1681,6 +1697,11 @@ export function pasteClip(
     } else put(cells, row, col, cell);
   });
   const merges = sheet.merges.filter((merge) => !rangesIntersect(merge, range));
+  for (let row = range.top; row <= range.bottom; row += rows) {
+    for (let col = range.left; col <= range.right; col += cols) {
+      merges.push(...clip.merges.map((merge) => shiftRange(merge, row - clip.range.top, col - clip.range.left)).filter((merge) => holdsRange(range, merge)));
+    }
+  }
   let next = mapSheet(workbook, sheetIndex, () => ({ ...sheet, cells, merges }));
   if (!clip.cut) return { workbook: next, range };
 
@@ -1693,7 +1714,16 @@ export function pasteClip(
       if (sourceIndex === sheetIndex && rangeContains(range, row, col)) return;
       delete left[cellKey(row, col)];
     });
-    return { ...source, cells: left };
+    if (sourceIndex !== sheetIndex) return { ...source, cells: left, merges: source.merges.filter((merge) => !holdsRange(clip.range, merge)) };
+    const tables = source.tables.map((table) =>
+      holdsRange(clip.range, table.range)
+        ? { ...table, range: shiftRange(table.range, range.top - clip.range.top, range.left - clip.range.left), criteria: moveKeys(table.criteria, 0, range.left - clip.range.left) }
+        : table,
+    );
+    // The merged cells left behind come apart; those that landed are already in place.
+    const landed = clip.merges.map((merge) => shiftRange(merge, range.top - clip.range.top, range.left - clip.range.left));
+    const stays = (merge: Range) => !holdsRange(clip.range, merge) || landed.some((each) => sameRange(each, merge));
+    return { ...source, cells: left, tables, merges: source.merges.filter(stays) };
   });
   const source = next.sheets[sourceIndex];
   const landed = next.sheets[sheetIndex];
@@ -1706,8 +1736,7 @@ export function pasteClip(
   next = rewriteFormulas(next, (formula, home) => {
     // A cross-sheet move names the new sheet, unless the formula lives there.
     const named = crossed !== undefined && home.id !== landed.id ? crossed : undefined;
-    const moved = relocateFormula(formula, move, pointsAt(source, home), size, named);
-    return moved;
+    return relocateFormula(formula, move, pointsAt(source, home), size, named, sourceIndex === sheetIndex);
   });
   return { workbook: next, range };
 }
