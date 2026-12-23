@@ -44,10 +44,12 @@ import {
 import type { SeriesOptions, Workbook } from "./workbook";
 import {
   activeCell,
+  activeSheet,
   advance,
   change,
   deleteSheet,
   insertSheet,
+  keyTarget,
   move,
   newSession,
   redo,
@@ -1404,6 +1406,33 @@ describe("the session", () => {
     expect(selectedRange(session)).toEqual({ top: 1, left: 1, bottom: 2, right: 2 });
     session = move(session, 1, 0);
     expect(activeCell(session)).toEqual({ row: 3, col: 2 });
+  });
+
+  it("goes to the ends of the row, and of the sheet, with Home and End", () => {
+    const sheet = activeSheet(newSession());
+    const at = { active: { row: 2, col: 2 }, focus: { row: 4, col: 5 } };
+    expect(keyTarget(sheet, at, "Home", false, false)).toEqual({ row: 2, col: 0 });
+    expect(keyTarget(sheet, at, "End", false, false)).toEqual({ row: 2, col: 19 });
+    expect(keyTarget(sheet, at, "End", true, false)).toEqual({ row: 4, col: 19 });
+    expect(keyTarget(sheet, at, "Home", false, true)).toEqual({ row: 0, col: 0 });
+    expect(keyTarget(sheet, at, "End", false, true)).toEqual({ row: 199, col: 19 });
+    expect(keyTarget(sheet, at, "ArrowDown", false, true)).toEqual({ row: 199, col: 2 });
+    const hidden = setHidden(setHidden(sheet, "col", 19, 19, true), "col", 0, 0, true);
+    expect(keyTarget(hidden, at, "Home", false, false)).toEqual({ row: 2, col: 1 });
+    expect(keyTarget(hidden, at, "End", false, false)).toEqual({ row: 2, col: 18 });
+    // Frozen columns are left out, but Shift+Home takes them in.
+    const frozen = { ...sheet, frozenRows: 2, frozenCols: 1 };
+    expect(keyTarget(frozen, at, "Home", false, false)).toEqual({ row: 2, col: 1 });
+    expect(keyTarget(frozen, at, "Home", true, false)).toEqual({ row: 4, col: 0 });
+    expect(keyTarget(frozen, at, "Home", false, true)).toEqual({ row: 2, col: 1 });
+  });
+
+  it("starts a move from the cell that Tab or Enter has walked to", () => {
+    const walked = advance(select(newSession(), { row: 1, col: 1 }, { row: 3, col: 3 }), 0, 1);
+    expect(activeCell(move(walked, 1, 0))).toEqual({ row: 2, col: 2 });
+    const more = move(walked, 1, 0, true);
+    expect(selectedRange(more)).toEqual({ top: 1, left: 1, bottom: 4, right: 3 });
+    expect(activeCell(more)).toEqual({ row: 1, col: 2 });
   });
 
   it("walks through a selection with Enter and Tab", () => {

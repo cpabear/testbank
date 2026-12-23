@@ -24,7 +24,6 @@ import {
   applyBorders,
   changeLines,
   clearRange,
-  colHidden,
   colWidth,
   copyRange,
   currentRegion,
@@ -39,7 +38,6 @@ import {
   mergeRange,
   pasteClip,
   removeDuplicates,
-  rowHidden,
   setCellInput,
   setHidden,
   setLineSizes,
@@ -552,19 +550,6 @@ export function autoSum(session: Session, calc: Calc, name: string): { totals?: 
 }
 
 // ---- Getting about ------------------------------------------------------
-
-/**
- * Where Ctrl+End goes: the far corner of the sheet, T200, whatever the data,
- * as in the exam. Hidden rows and columns at the edge are passed over.
- */
-export function lastCell(session: Session): CellRef {
-  const sheet = activeSheet(session);
-  let row = sheet.rows - 1;
-  while (row > 0 && rowHidden(sheet, row)) row -= 1;
-  let col = sheet.cols - 1;
-  while (col > 0 && colHidden(sheet, col)) col -= 1;
-  return { row, col };
-}
 
 /** What the name box shows for a selection while it is being dragged out. */
 export function sizeLabel(range: Range): string {

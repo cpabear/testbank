@@ -15,14 +15,18 @@ import {
   change,
   commit,
   deleteSheet,
+  goTo,
   hideSheet,
   insertSheet,
+  isArrow,
   isReplay,
-  move,
+  keyStart,
+  keyTarget,
   redo,
   select,
   selectRange,
   scrollOf,
+  scrollTo,
   selectedRange,
   selectedRanges,
   selectionOf,
@@ -30,7 +34,7 @@ import {
   showSheet,
   undo,
 } from "../engine/session";
-import type { Session } from "../engine/session";
+import type { KeyStart, Session } from "../engine/session";
 import {
   copyRange,
   expandToMerges,
@@ -63,7 +67,6 @@ import {
   insertLines,
   deleteLines,
   isOneCell,
-  lastCell,
   lastFill,
   moveCells,
   openSort,
@@ -143,6 +146,13 @@ const FILL_CHOICES: { choice: FillChoice; label: string }[] = [
 /** Ctrl with these letters does nothing in the exam's spreadsheet (select all, bold, fill down, Replace, Go To and so on). */
 const DISABLED_CTRL_KEYS = ["a", "b", "i", "u", "d", "r", "h", "g"];
 
+type KeyPress = Pick<KeyboardEvent, "key" | "shiftKey" | "ctrlKey" | "metaKey" | "altKey">;
+
+const isPage = (key: string) => key === "PageUp" || key === "PageDown";
+
+/** The keys that move around the sheet. */
+const isTravel = (key: string) => isArrow(key) || isPage(key) || key === "Home" || key === "End";
+
 function isTyping(target: EventTarget): boolean {
   return target instanceof HTMLElement && target.matches("input, textarea, select");
 }
@@ -213,6 +223,31 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     if (range.left === 0 && range.right === size.cols - 1) cell.col = view.col;
     return grid.current.reveal(s, cell);
   };
+
+  // ---- Moving around by key ------------------------------------------------
+
+  /** Where a key leads and how to bring that into view, or null if it goes nowhere. */
+  const lead = (s: Session, start: KeyStart, { key, shiftKey, ctrlKey, metaKey }: KeyPress): { cell: CellRef; show: Command } | null => {
+    if (isPage(key)) {
+      const page = grid.current?.page(s, start, key === "PageDown", shiftKey);
+      return page ? { cell: page.cell, show: (next) => scrollTo(next, page.top, scrollOf(next).col) } : null;
+    }
+    const cell = keyTarget(activeSheet(s), start, key, shiftKey, ctrlKey || metaKey);
+    return { cell, show: (next) => grid.current?.reveal(next, cell) ?? next };
+  };
+
+  /** Moves around the sheet by key, or with Shift selects up to where the key leads. */
+  const travel = (press: KeyPress): Command => (s) => {
+    const to = lead(s, keyStart(s), press);
+    return to ? to.show(goTo(s, to.cell, press.shiftKey)) : s;
+  };
+
+  /**
+   * The sheet that Ctrl+Page Up or Page Down turns to, or null for another key.
+   * As in the exam, they stop at a hidden sheet as they do at the first and last.
+   */
+  const turnsTo = ({ key, shiftKey, altKey, ctrlKey, metaKey }: KeyPress): number | null =>
+    isPage(key) && (ctrlKey || metaKey) && !shiftKey && !altKey ? session.active + (key === "PageDown" ? 1 : -1) : null;
 
   // ---- Typing into a cell -------------------------------------------------
 
@@ -312,15 +347,23 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     setEdit(null);
   };
 
-  // Give the keyboard back to the sheet when an entry ends.
+  // Give the keyboard back to the sheet when an entry ends, in the formula bar too.
   const wasEditing = useRef(false);
   useLayoutEffect(() => {
     if (wasEditing.current && !edit) {
       const holder = document.activeElement;
-      if (!holder || holder === document.body) grid.current?.focus();
+      if (!holder || holder === document.body || holder.closest(".ss-input")) grid.current?.focus();
     }
     wasEditing.current = edit !== null;
   }, [edit]);
+
+  // A cell that scrolls out of sight takes its entry box with it. The entry
+  // then goes on in the formula bar, so that no key is lost.
+  useLayoutEffect(() => {
+    const holder = document.activeElement;
+    if (edit?.where === "cell" && (!holder || holder === document.body)) setEdit({ ...edit, where: "bar", stamp: edit.stamp + 1 });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session.scrolls]);
 
   // On opening, the window takes the focus, not the cells (see
   // SpreadsheetWindow): as in the exam, keys do nothing until a cell is
@@ -400,17 +443,22 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
     });
   };
 
-  const pointByKey = (rows: number, cols: number, extend: boolean) => {
+  /** Shows another sheet for the formula being typed to point at. */
+  const pointOn = (index: number) => {
+    setEdit((now) => now && { ...now, where: "bar", stamp: now.stamp + 1 });
+    update((s) => showSheet(s, index));
+  };
+
+  const pointByKey = (press: KeyPress) => {
     if (!edit) return;
     const from = edit.point && edit.point.sheetId === sheet.id ? edit.point : null;
     const home = edit.sheetId === sheet.id ? edit.cell : activeCell(session);
-    const start = from ? from.focus : home;
-    const focus = {
-      row: Math.max(0, Math.min(sheet.rows - 1, start.row + rows)),
-      col: Math.max(0, Math.min(sheet.cols - 1, start.col + cols)),
-    };
-    pointAt(extend && from ? from.anchor : focus, focus);
-    update((s) => (grid.current ? grid.current.reveal(s, focus) : s));
+    const start = { active: from?.anchor ?? home, focus: from?.focus ?? home };
+    const to = lead(session, start, press);
+    // An arrow key at the edge of the sheet picks nothing.
+    if (!to || to.cell === start.active || to.cell === start.focus) return;
+    pointAt(press.shiftKey ? start.active : to.cell, to.cell);
+    update(to.show);
   };
 
   const complete = (name: string) => {
@@ -432,11 +480,12 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
   const onEditKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
     if (!edit) return;
     const { key, shiftKey } = event;
+    const ctrl = event.ctrlKey || event.metaKey;
     const done = (after: Command) => {
       event.preventDefault();
       leaveEdit((s) => reveal(after(s)));
     };
-    if (completion && (key === "ArrowDown" || key === "ArrowUp")) {
+    if (completion && (key === "ArrowDown" || key === "ArrowUp") && !ctrl && !shiftKey && !event.altKey) {
       event.preventDefault();
       const count = completion.names.length;
       setPicked((now) => (now + (key === "ArrowDown" ? 1 : count - 1)) % count);
@@ -447,23 +496,27 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
       complete(completion.names[Math.min(picked, completion.names.length - 1)]);
       return;
     }
-    const arrows: Record<string, [number, number]> = {
-      ArrowUp: [-1, 0],
-      ArrowDown: [1, 0],
-      ArrowLeft: [0, -1],
-      ArrowRight: [0, 1],
-    };
-    if (key in arrows && edit.mode === "enter" && !event.ctrlKey && !event.metaKey) {
-      const [rows, cols] = arrows[key];
+    const turned = turnsTo(event);
+    if (turned !== null) {
       event.preventDefault();
-      if (pointing) pointByKey(rows, cols, shiftKey);
-      else leaveEdit((s) => reveal(move(s, rows, cols)));
+      if (showSheet(session, turned) === session) return;
+      if (pointing) pointOn(turned);
+      else leaveEdit((s) => showSheet(s, turned));
+      return;
+    }
+    // An entry being typed is entered, and the key then moves as it does on
+    // the sheet; in an unfinished formula it picks cells instead.
+    if (isTravel(key) && edit.mode === "enter") {
+      event.preventDefault();
+      if (event.altKey || (isPage(key) && ctrl)) return;
+      if (pointing) pointByKey(event);
+      else if (lead(session, keyStart(session), event)) leaveEdit(travel(event));
       return;
     }
     switch (key) {
       case "Enter":
         // Ctrl+Enter leaves the entry open and enters nothing, as in the exam.
-        if (event.ctrlKey || event.metaKey) {
+        if (ctrl) {
           event.preventDefault();
           return;
         }
@@ -653,8 +706,6 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
       event.preventDefault();
       update((s) => reveal(command(s)));
     };
-    const to = (cell: CellRef) => go((s) => (shiftKey ? select(s, selectionOf(s).anchor, cell) : select(s, cell)));
-    const here = selectionOf(session).focus;
     if (ctrl && !event.altKey) {
       const command: Record<string, () => void> = {
         z: () => update((s) => reveal(undo(s))),
@@ -673,29 +724,18 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
         return;
       }
     }
+    if (isTravel(key)) {
+      event.preventDefault();
+      const turned = turnsTo(event);
+      if (turned !== null) return update((s) => showSheet(s, turned));
+      if (event.altKey || (isPage(key) && ctrl)) return;
+      return update(travel(event));
+    }
     switch (key) {
-      case "ArrowUp":
-        return go((s) => move(s, -1, 0, shiftKey, ctrl));
-      case "ArrowDown":
-        return go((s) => move(s, 1, 0, shiftKey, ctrl));
-      case "ArrowLeft":
-        return go((s) => move(s, 0, -1, shiftKey, ctrl));
-      case "ArrowRight":
-        return go((s) => move(s, 0, 1, shiftKey, ctrl));
       case "Tab":
         return go((s) => advance(s, 0, shiftKey ? -1 : 1));
       case "Enter":
         return go((s) => advance(s, shiftKey ? -1 : 1, 0));
-      case "Home":
-        return to(ctrl ? { row: sheet.frozenRows, col: sheet.frozenCols } : { row: here.row, col: sheet.frozenCols });
-      case "End":
-        if (ctrl) return to(lastCell(session));
-        return;
-      case "PageDown":
-      case "PageUp": {
-        const rows = (grid.current?.pageRows() ?? 10) * (key === "PageDown" ? 1 : -1);
-        return to({ row: Math.max(0, Math.min(sheet.rows - 1, here.row + rows)), col: here.col });
-      }
       case "Delete":
         event.preventDefault();
         return update(clear("content"));
@@ -904,11 +944,8 @@ export function Spreadsheet({ session, update: apply, active }: SpreadsheetProps
       active={session.active}
       renaming={renaming}
       onShow={(index) => {
-        // A formula being typed can go on to point at another sheet.
-        if (edit && edit.text.startsWith("=")) {
-          setEdit({ ...edit, where: "bar", stamp: edit.stamp + 1 });
-          update((s) => showSheet(s, index));
-        } else leaveEdit((s) => showSheet(s, index));
+        if (edit?.text.startsWith("=")) pointOn(index);
+        else leaveEdit((s) => showSheet(s, index));
       }}
       onAdd={() => leaveEdit((s) => insertSheet(s))}
       onMenu={(index, x, y) => {

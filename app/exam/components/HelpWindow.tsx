@@ -321,6 +321,16 @@ const TOPICS: Topic[] = [
             to the end of your data, so select a column of numbers with the mouse or Shift+arrow.
           </li>
           <li>
+            Home and End go to columns A and T, and Page Up and Page Down move a screen at a time.
+            Press one of them, or an arrow, while typing and your entry goes in first. In an
+            unfinished formula they pick cells instead.
+          </li>
+          <li>
+            Ctrl+Page Up and Ctrl+Page Down change sheets. Your browser may use them to change its
+            own tabs unless it is in full screen (F11). In the AICPA sample test, click a cell
+            after changing sheets this way: otherwise the first thing you type is lost.
+          </li>
+          <li>
             Insert Function, beside the formula bar or on the Formulas tab, lists the functions.
             Choose one, and the Function Arguments dialog asks for each of its arguments.
           </li>

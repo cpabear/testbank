@@ -26,7 +26,7 @@ import {
   selectedRange,
   selectionOf,
 } from "../engine/session";
-import type { Session } from "../engine/session";
+import type { KeyStart, Session } from "../engine/session";
 import { filterBlocks, resizeTable } from "../engine/filters";
 import type { FilterBlock, FilterOwner } from "../engine/filters";
 import {
@@ -52,6 +52,7 @@ import { OutlineGutter, OutlineLevels, gutterSize } from "./OutlineGutter";
 import { dragFill, lastFill, usualFill } from "./commands";
 import { CELL_PADDING, shownAt } from "./display";
 import { looksOf } from "./looks";
+import { lastScroll, lastVisible, pageFrom } from "./paging";
 import { RuleIcon } from "./ruleicons";
 import { dressingOf } from "./rulelooks";
 import { fillCss, hasFill } from "./paint";
@@ -74,8 +75,8 @@ export interface GridHandle {
   focus(): void;
   /** The session scrolled, if need be, to bring a cell into view. */
   reveal(session: Session, cell: CellRef): Session;
-  /** How many rows fit in the window, for Page Up and Page Down. */
-  pageRows(): number;
+  /** Where Page Up or Page Down leads, and the first row then in view; null when the sheet scrolls no further. */
+  page(session: Session, start: KeyStart, down: boolean, extend: boolean): { cell: CellRef; top: number } | null;
 }
 
 export interface EditorPlace {
@@ -145,22 +146,6 @@ function lineAt(offsets: number[], px: number): number {
     else high = middle - 1;
   }
   return low;
-}
-
-/** The last row or column that shows, at least in part, in `room` pixels. */
-function lastVisible(offsets: number[], first: number, room: number): number {
-  let last = first;
-  while (last + 1 < offsets.length - 1 && offsets[last + 1] - offsets[first] < room) last += 1;
-  return last;
-}
-
-/** The furthest a sheet scrolls: the first line from which the rest all fits. */
-function lastScroll(offsets: number[], frozen: number, room: number): number {
-  const end = offsets.length - 1;
-  const stop = offsets[end];
-  let first = end - 1;
-  while (first > frozen && stop - offsets[first - 1] <= room) first -= 1;
-  return Math.max(first, frozen);
 }
 
 interface Geometry {
@@ -868,10 +853,10 @@ export const Grid = forwardRef<GridHandle, GridProps>(function Grid(props, ref) 
     () => ({
       focus: () => viewport.current?.focus({ preventScroll: true }),
       reveal,
-      pageRows: () => {
-        const { session: now, geometry: shape, size: view } = live.current;
-        const first = scrollOf(now).row;
-        return Math.max(1, lastVisible(shape.rowOff, first, view.height - shape.frozenHeight) - first);
+      page: (from, start, down, extend) => {
+        const target = activeSheet(from);
+        const shape = geometryOf(target, from.view.zoom);
+        return pageFrom(target, shape.rowOff, live.current.size.height - shape.frozenHeight, scrollOf(from).row, start, down, extend);
       },
     }),
     [reveal],

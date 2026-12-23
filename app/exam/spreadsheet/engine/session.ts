@@ -2,7 +2,7 @@
  * A spreadsheet in use: the workbook, plus what the person has selected, how
  * they are looking at it, and the earlier states that Undo goes back to.
  */
-import { rangeOf } from "./address";
+import { rangeContains, rangeOf } from "./address";
 import type { CellRef, Range } from "./address";
 import {
   addSheet,
@@ -356,10 +356,66 @@ function edgeFrom(sheet: Sheet, from: CellRef, rows: number, cols: number): Cell
  */
 export function move(session: Session, rows: number, cols: number, extend = false, jump = false): Session {
   const sheet = activeSheet(session);
-  const { anchor, focus } = selectionOf(session);
-  const from = extend ? focus : anchor;
+  const start = keyStart(session);
+  const from = extend ? start.focus : start.active;
   const to = jump ? edgeFrom(sheet, from, rows, cols) : stepFrom(sheet, from, rows, cols);
-  return extend ? select(session, anchor, to) : select(session, to);
+  return goTo(session, to, extend);
+}
+
+/** Where the keys that move around a sheet start from: the active cell, or with Shift held the far corner of the selection. */
+export interface KeyStart {
+  active: CellRef;
+  focus: CellRef;
+}
+
+export function keyStart(session: Session): KeyStart {
+  const { anchor, active, focus } = selectionOf(session);
+  return { active: active ?? anchor, focus };
+}
+
+/** Selects a cell, or with `extend` everything from the anchor to it; the active cell then stays where it was, if it still can. */
+export function goTo(session: Session, cell: CellRef, extend: boolean): Session {
+  if (!extend) return select(session, cell);
+  const { anchor, active } = selectionOf(session);
+  const next = select(session, anchor, cell);
+  if (!active || !rangeContains(selectedRange(next), active.row, active.col)) return next;
+  const { id } = activeSheet(session);
+  return { ...next, selections: { ...next.selections, [id]: { ...next.selections[id], active } } };
+}
+
+const ARROWS: Record<string, [rows: number, cols: number]> = {
+  ArrowUp: [-1, 0],
+  ArrowDown: [1, 0],
+  ArrowLeft: [0, -1],
+  ArrowRight: [0, 1],
+};
+
+export const isArrow = (key: string) => key in ARROWS;
+
+/**
+ * The cell that an arrow key, Home or End leads to, which at the edge of the
+ * sheet is where it started. As in the exam, Ctrl (`jump`) and End go to the
+ * edge of the sheet, whatever the data.
+ */
+export function keyTarget(sheet: Sheet, start: KeyStart, key: string, extend: boolean, jump: boolean): CellRef {
+  const from = extend ? start.focus : start.active;
+  if (isArrow(key)) return (jump ? edgeFrom : stepFrom)(sheet, from, ...ARROWS[key]);
+  // Frozen rows and columns are left out, except that Shift+Home takes the columns in.
+  if (key === "Home" && jump) return { row: sheet.frozenRows, col: sheet.frozenCols };
+  if (key === "Home") return { row: from.row, col: nearestVisible(sheet, "col", extend ? 0 : sheet.frozenCols, 1) };
+  return edgeFrom(sheet, jump ? edgeFrom(sheet, from, 1, 0) : from, 0, 1);
+}
+
+/** The nearest line that shows, looking from `index` one way and then the other. */
+export function nearestVisible(sheet: Sheet, axis: "row" | "col", index: number, step: 1 | -1): number {
+  const hidden = axis === "row" ? rowHidden : colHidden;
+  const count = axis === "row" ? sheet.rows : sheet.cols;
+  for (const way of [step, -step]) {
+    let at = index;
+    while (at >= 0 && at < count && hidden(sheet, at)) at += way;
+    if (at >= 0 && at < count) return at;
+  }
+  return index;
 }
 
 /**
