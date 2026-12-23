@@ -34,8 +34,6 @@ import {
   CirclePlus,
   Columns3,
   CopyX,
-  DecimalsArrowLeft,
-  DecimalsArrowRight,
   Eraser,
   Funnel,
   FunnelX,
@@ -155,8 +153,24 @@ export const icon = {
   sheet: small(Sheet),
   height: small(MoveVertical),
   width: small(MoveHorizontal),
-  decimalMore: small(DecimalsArrowRight),
-  decimalLess: small(DecimalsArrowLeft),
+  /** As in Excel and the exam: .0 becomes .00, with the arrow pointing left... */
+  decimalMore: drawn(
+    <>
+      <path d="M11 6.5H2.5M5.5 3.5l-3 3 3 3M14 10h.01M7 21h.01" />
+      <rect x="17" y="3" width="4.5" height="7" rx="2.25" />
+      <rect x="10" y="14" width="4.5" height="7" rx="2.25" />
+      <rect x="17" y="14" width="4.5" height="7" rx="2.25" />
+    </>,
+  ),
+  /** ...and .00 becomes .0, with the arrow pointing right. */
+  decimalLess: drawn(
+    <>
+      <path d="M7 10h.01M2.5 17.5H11M8 14.5l3 3-3 3M14 21h.01" />
+      <rect x="10" y="3" width="4.5" height="7" rx="2.25" />
+      <rect x="17" y="3" width="4.5" height="7" rx="2.25" />
+      <rect x="17" y="14" width="4.5" height="7" rx="2.25" />
+    </>,
+  ),
   chevronUp: small(ChevronUp),
   chevronDown: small(ChevronDown),
   chevronLeft: small(ChevronLeft),

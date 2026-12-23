@@ -53,6 +53,8 @@ Earlier passes: [aicpa-sample-audit.md](aicpa-sample-audit.md) (December 10) and
 | C1 | After an error the same 15 controls are greyed out as in the exam, in the same colors, and do nothing. CLEAR TAPE is one of them: in the app it still emptied the tape then, which the audit had missed. | Compared with the exam's calculator as recorded on December 22: same keys, colors and fading. That CLEAR TAPE does nothing was read in the page's script, and the look of a greyed-out key under the mouse was not recorded |
 | T1 | A passage in a document review shows the revision as soon as it is picked. Its panel stays open, with the pick, after a visit to another question. CANCEL puts back what was there, and only ACCEPT makes it a response. The simulation counts as attempted once every passage has a response. | Not side by side; see the note below |
 | T4 | A task counts as attempted, in Overview and in the skipped-questions warning, only when each of its response areas does. A table needs one response in any cell, a journal entry one response or a tick for no entry required, and a document review a response to every passage. | Read in the page's script only; see the note below |
+| Icon | Increase Decimal shows .0 becoming .00 with the arrow pointing left, and Decrease Decimal .00 becoming .0 with the arrow pointing right. Before, the arrows pointed the other way. | Same arrows and digits as in the exam, drawn in the app's own style |
+| Labels | "Conditional" on Home fits beside the scroll arrow at the usual window width, and so does "Show Detail" on Data, which the audit had missed. | Measured on all five tabs |
 
 S12 to S15 and S18 were changed on December 23, when the sample test was not answering. They follow what was recorded of it on December 22, and have not been compared side by side since. Four things were not recorded, so the app does what Excel does or what seemed plainest: going to the cells of a name that is already defined, the message for a name that is not valid, a name such as `TAX2024`, which reads as a cell in a column the sheet does not have and is turned away, and the status bar over times.
 
@@ -144,8 +146,6 @@ For S5, S8 and S9 the app is often the friendlier of the two. I still suggest fo
 - **Find.** The exam has Find All; the app does not.
 - **Keys that do nothing in the exam but work in the app:** Ctrl+Enter, Alt+Down, Ctrl+Delete, Ctrl+Backspace.
 - **Display.** Error values are centered in the app and left-aligned in the exam. Pointing at `########` shows the number only in the exam.
-- **Confusing icon.** The app's Increase Decimal arrow points the opposite way from the exam's, so it can be taken for Decrease Decimal (`icons.tsx:159-160`).
-- **Cut-off label.** "Conditional Format" reads "Condition" at the default window width.
 
 ### Better left alone
 
