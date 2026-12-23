@@ -276,6 +276,10 @@ const TOPICS: Topic[] = [
           close it.
         </p>
         <p>
+          Before you use the keypad, check that Num Lock is on. While it is off, the digits do
+          nothing and the decimal key works as Delete, as in the exam.
+        </p>
+        <p>
           To paste a number, click the display first, then press Ctrl+V. Commas are ignored, and
           anything that is not a number shows Paste Error. With the display not selected, Ctrl+V
           does nothing.

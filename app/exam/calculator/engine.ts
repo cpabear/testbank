@@ -421,10 +421,11 @@ export function press(s: CalcState, action: CalcAction): CalcState {
 
 /**
  * The calculator key a keyboard key stands for, if any. `code` is the physical
- * key, so the keypad's decimal key is a point even where it types a comma.
+ * key, so the keypad's decimal key is a point even where it types a comma. With
+ * Num Lock off it is Delete, as in the exam, and clears the display.
  */
 export function keyFromKeyboard(key: string, code = ""): CalcKey | null {
-  if (code === "NumpadDecimal") return ".";
+  if (code === "NumpadDecimal" && key !== "Delete") return ".";
   if (key.length === 1 && key >= "0" && key <= "9") return key as CalcKey;
   switch (key) {
     case ".":

@@ -294,6 +294,14 @@ describe("keyboard", () => {
     expect(keyFromKeyboard(",", "Comma")).toBeNull();
   });
 
+  it("takes the keypad as the exam does while Num Lock is off", () => {
+    // The decimal key is then Delete, and the digits are arrows and the like.
+    expect(keyFromKeyboard("Delete", "NumpadDecimal")).toBe("DEL");
+    expect(run([...k("3+4"), keyFromKeyboard("Delete", "NumpadDecimal")!])).toMatchObject({ display: "0", tape: ["3"] });
+    expect(keyFromKeyboard("ArrowUp", "Numpad8")).toBeNull();
+    expect(keyFromKeyboard("End", "Numpad1")).toBeNull();
+  });
+
   it("ignores keys that are not on the calculator", () => {
     for (const key of ["a", "x", "X", ",", "Escape", "Tab", " "]) {
       expect(keyFromKeyboard(key)).toBeNull();
