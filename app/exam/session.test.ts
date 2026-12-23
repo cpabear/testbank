@@ -95,30 +95,6 @@ describe("simulation responses in a session", () => {
     expect(isAttempted(state.progress[1], simulation)).toBe(false);
   });
 
-  it("counts a document to review as attempted only when every passage has a response", () => {
-    const passage = (id: string) => ({ id, original: id, alternatives: ["Other"], answer: 0, why: "" });
-    const review: TbsQuestion = {
-      ...simulation,
-      body: [
-        ...simulation.body,
-        {
-          kind: "review",
-          id: "r",
-          blocks: [
-            { kind: "p", parts: ["Dear ", passage("a"), "."] },
-            { kind: "ul", items: [[passage("b")], ["Yours"]] },
-          ],
-        },
-      ],
-    };
-    const attempted = (responses: Record<string, string>) =>
-      isAttempted({ answers: {}, responses: { s1: responses }, reminders: {} }, review);
-    expect(isAttempted(start().progress[1], review)).toBe(false);
-    expect(attempted({ "r.a": "0" })).toBe(false);
-    expect(attempted({ "g.B1": "7", "r.a": "0" })).toBe(false);
-    expect(attempted({ "r.a": "0", "r.b": "original" })).toBe(true);
-  });
-
   it("does not change the state it is given", () => {
     const before = atSimulation();
     reduce(before, { type: "respond", questionId: "s1", changes: { "g.B1": "7" } });

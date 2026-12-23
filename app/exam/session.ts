@@ -1,4 +1,4 @@
-import { reviewResponseId, reviewSegments } from "./simulation/responses";
+import { simulationAttempted } from "./simulation/responses";
 import type { ResponseChanges, Responses } from "./simulation/types";
 import type { Exam, Question } from "./types";
 
@@ -58,20 +58,11 @@ function applyChanges(responses: Responses | undefined, changes: ResponseChanges
   return next;
 }
 
-/**
- * Whether a question counts as attempted: once any answer has been given to it.
- * A document to review counts, as in the exam, only when every passage in it
- * has a response.
- */
+/** Whether a question counts as attempted, in Overview and when a testlet is submitted. */
 export function isAttempted(progress: TestletProgress, question: Question): boolean {
-  if (question.kind !== "tbs") return question.id in progress.answers;
-  const responses = progress.responses[question.id];
-  if (!responses) return false;
-  return question.body.every(
-    (block) =>
-      block.kind !== "review" ||
-      reviewSegments(block).every((segment) => reviewResponseId(block, segment) in responses),
-  );
+  return question.kind === "tbs"
+    ? simulationAttempted(question, progress.responses[question.id] ?? {})
+    : question.id in progress.answers;
 }
 
 export function sessionReducer(exam: Exam) {

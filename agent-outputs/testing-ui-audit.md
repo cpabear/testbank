@@ -4,7 +4,7 @@
 - **App version:** `6cfd028` (#10)
 - **Compared against:** the AICPA sample test, AUD ([exams.aicpa.org/Driver.Web.V13/#/sample/AUD/](https://exams.aicpa.org/Driver.Web.V13/#/sample/AUD/)). Its spreadsheet is SpreadJS 16.0.0.
 - **Goals:** the calculator should be as close to identical as possible. The spreadsheet should behave the same but deliberately not look the same. The screens before the test starts are out of scope, and the exam shell will be redesigned for practice, so shell differences count only when they change what a candidate does.
-- **Status:** S1 to S14, S16 to S19 and T1 are fixed, and S15 is in Help, as described under [Fixed since](#fixed-since). The calculator's findings, T2 and the [small differences](#small-differences) are still open. The tables below describe the app as it was at `6cfd028`, and their line numbers are from that version.
+- **Status:** S1 to S14, S16 to S19, T1 and T4 are fixed, and S15 is in Help, as described under [Fixed since](#fixed-since). The calculator's findings, T2, T3 and the [small differences](#small-differences) are still open. The tables below describe the app as it was at `6cfd028`, and their line numbers are from that version.
 - **Method:** both apps ran side by side in Chromium at 1920x1080, driven with the same clicks and keys, and their cells, displays and window positions were compared.
 - **No screenshots are included**, because this repository is public.
 
@@ -17,7 +17,7 @@ Earlier passes: [aicpa-sample-audit.md](aicpa-sample-audit.md) (December 10) and
 | **Calculator** | **Matches.** About 18,800 random key clicks gave the same display, memory and tape every time. Four small differences remain; the visible one is that the exam greys out keys after an error. |
 | **Spreadsheet, behavior** | **Mostly matches, but has bugs that lose work or give wrong numbers** (S1 to S4). Filling, sorting, percent and some keys also work differently from the exam. What has been fixed since is listed below. |
 | **Spreadsheet, look** | **Colors, icons and dialogs are its own. The layout is still the exam's**, group by group. That was a deliberate choice in the README, so it needs a decision. |
-| **Testing screen** | **Matches.** Exhibits, option lists, amount boxes, highlighting, Overview and submitting all work alike. One real difference, in document review (T1), since fixed. How tasks with several tables count as attempted (T2) may be another. |
+| **Testing screen** | **Matches.** Exhibits, option lists, amount boxes, highlighting, Overview and submitting all work alike. One real difference, in document review (T1), since fixed. When a task counts as attempted (T4) also followed a different rule, going by the exam page's script. |
 
 ### Fix first
 
@@ -51,10 +51,13 @@ Earlier passes: [aicpa-sample-audit.md](aicpa-sample-audit.md) (December 10) and
 | S17 | Typed into a cell with a chosen number format, (500) stays text. Pasted there, or typed into any other cell, it is -500. Formulas read such text as the exam does: SUM, SUMIF, SUMPRODUCT and MEDIAN count it; AVERAGE, COUNT, MIN, MAX, PRODUCT and SUBTOTAL do not. AutoSum's guess stops at it when there are numbers below it. | 38 of 38 typed entries give the same value, and 15 of 15 pasted or formatted ones are the same. One shows differently: (500) typed over a date or time you typed is 8/17/1898 or 0:00 in the exam and ######## in the app, as in Excel. For formulas, see the note below |
 | S19 | In COUNTIF, SUMIF, AVERAGEIF and the functions ending in IFS, a condition with a number compares words with it by their characters, so a heading is above `">0"`; TRUE is 1 and FALSE 0; an empty cell is neither. A condition with a word compares every cell as text. An empty condition cell means 0. | 134 of 134 formulas over ranges with headings the same, and every kind of cell against 63 conditions, except as noted below |
 | T1 | A passage in a document review shows the revision as soon as it is picked. Its panel stays open, with the pick, after a visit to another question. CANCEL puts back what was there, and only ACCEPT makes it a response. The simulation counts as attempted once every passage has a response. | Not side by side; see the note below |
+| T4 | A task counts as attempted, in Overview and in the skipped-questions warning, only when each of its response areas does. A table needs one response in any cell, a journal entry one response or a tick for no entry required, and a document review a response to every passage. | Read in the page's script only; see the note below |
 
 S12 to S15 and S18 were changed on December 23, when the sample test was not answering. They follow what was recorded of it on December 22, and have not been compared side by side since. Four things were not recorded, so the app does what Excel does or what seemed plainest: going to the cells of a name that is already defined, the message for a name that is not valid, a name such as `TAX2024`, which reads as a cell in a column the sheet does not have and is turned away, and the status bar over times.
 
 T1 was changed the same day, also without the sample test. That the pick shows at once, that it is still there after leaving and coming back, that CANCEL undoes it, that Esc does nothing and that the keyboard starts on the panel's title were all seen in the exam on December 22. Three things were only read in the exam page's own script and have not been seen in use: a pick that is not accepted is not a response, a document review counts as attempted only when every passage has a response, and clicking the open passage again does not close it.
+
+T4 also comes only from the page's script. The [December 10 audit](aicpa-sample-audit.md) recorded that a partly answered simulation counts as answered in both. It does not say which simulation that was. With one table, that agrees with the script; with several, it does not. Answering one table of several in the sample test would settle it.
 
 The sample test was tried again on December 23 from a second machine and with a new browser profile. Both reached the AICPA's server, but the test itself did not answer.
 
@@ -182,7 +185,7 @@ The README says this layout is kept on purpose. If the goal is now to avoid look
 | ID | What happens | Exam | App | Matters |
 |---|---|---|---|---|
 | **T1** | In a document review, pick a revision but do not press ACCEPT | The passage changes at once (struck through, or replaced). Leave the question and come back, and the panel is still open with the pick. CANCEL undoes it. | The passage changes only after ACCEPT. Leaving the question closes the panel and forgets the pick. | Medium (`DocumentReview.tsx:22`, `SimulationItem.tsx`, which clears the open control when a question is left) |
-| **T2** | Answer one table of a task that has several, then open Overview or submit | Not seen in use. The page's script counts a question as attempted only when each of its response areas has a response. | The task counts as attempted after its first response in any table. | Small, but it changes the skipped-questions warning (`session.ts`) |
+| **T4** | Answer one table of a task that has several, then open Overview or submit | Not seen in use. The page's script counts a question as attempted only when each of its response areas has a response. | The task counts as attempted after its first response in any table. | Small, but it changes the skipped-questions warning (`session.ts`) |
 | T2 | An amount cell under a "($)" heading | Shows `$1,235` in the item tested | Shows `1,235` | Low. The exam sets this question by question. |
 | T3 | WORKSPACE watermark | Higher on the screen | About 110 px lower | None if the shell changes |
 

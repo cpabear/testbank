@@ -88,9 +88,13 @@ const TOPICS: Topic[] = [
         </ul>
         <p>
           In each of them, Cancel closes without changing anything, and Reset clears a response you
-          accepted earlier: select it once and it reads Confirm; select it again to clear. A task
-          counts as attempted once it holds any response, except that a document to review needs a
-          response to every passage. You can change every response until you submit the testlet.
+          accepted earlier: select it once and it reads Confirm; select it again to clear. You
+          can change every response until you submit the testlet.
+        </p>
+        <p>
+          A task counts as attempted once each of its parts has been: a table or a journal entry by
+          any response in it, and a document to review by a response to every passage. Overview shows
+          which tasks do not count yet, and so does the warning when you submit.
         </p>
         <p>
           In this practice test the last link among the exhibits, Show Correct Answer, opens the
